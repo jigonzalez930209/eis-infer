@@ -1,0 +1,81 @@
+{
+  "tool": "pyimpspec",
+  "version": "5.2.0",
+  "vectors_per_element": 20,
+  "frequencies": 60,
+  "range_hz": [
+    0.001,
+    1000000.0
+  ],
+  "attempted": 160,
+  "successful": 160,
+  "failed": [],
+  "by_element": {
+    "R": {
+      "vectors": 20,
+      "max_relative_complex": 0.0,
+      "median_relative_complex": 0.0,
+      "max_magnitude_error": 0.0,
+      "max_phase_error_rad": 0.0,
+      "passed": true
+    },
+    "C": {
+      "vectors": 20,
+      "max_relative_complex": 0.0,
+      "median_relative_complex": 0.0,
+      "max_magnitude_error": 0.0,
+      "max_phase_error_rad": 0.0,
+      "passed": true
+    },
+    "L": {
+      "vectors": 20,
+      "max_relative_complex": 2.503580065029918e-16,
+      "median_relative_complex": 0.0,
+      "max_magnitude_error": 2.503580065029918e-16,
+      "max_phase_error_rad": 0.0,
+      "passed": true
+    },
+    "CPE": {
+      "vectors": 20,
+      "max_relative_complex": 1.5348978390537199e-15,
+      "median_relative_complex": 1.1503708423494891e-16,
+      "max_magnitude_error": 1.5627764674925608e-15,
+      "max_phase_error_rad": 2.220446049250313e-16,
+      "passed": true
+    },
+    "W": {
+      "vectors": 20,
+      "max_relative_complex": 4.737193365848899e-16,
+      "median_relative_complex": 1.2370394280429264e-16,
+      "max_magnitude_error": 5.989196471745724e-16,
+      "max_phase_error_rad": 0.0,
+      "passed": true
+    },
+    "Wo": {
+      "vectors": 20,
+      "max_relative_complex": 8.647556438196636e-16,
+      "median_relative_complex": 2.0356995455371716e-16,
+      "max_magnitude_error": 8.078640671521981e-16,
+      "max_phase_error_rad": 6.661338147750939e-16,
+      "passed": true
+    },
+    "Ws": {
+      "vectors": 20,
+      "max_relative_complex": 7.932034540201012e-16,
+      "median_relative_complex": 1.581133286212062e-16,
+      "max_magnitude_error": 7.860721612801059e-16,
+      "max_phase_error_rad": 3.8120548384590336e-16,
+      "passed": true
+    },
+    "G": {
+      "vectors": 20,
+      "max_relative_complex": 2.2105164555552755e-16,
+      "median_relative_complex": 0.0,
+      "max_magnitude_error": 3.1573285730044613e-16,
+      "max_phase_error_rad": 1.1102230246251565e-16,
+      "passed": true
+    }
+  },
+  "tolerance": 1e-06,
+  "notes": "Exact CDC comparison with W/Wo/Ws/G exponent fixed at 0.5; complex relative error."
+}

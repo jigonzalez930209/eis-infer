@@ -1,0 +1,305 @@
+//! Descriptive multimodel decision state.
+
+use super::{AggregatedTop5, ConfidenceSet, Top5PredictionEnvelope};
+use serde::{Deserialize, Serialize};
+
+/// Structural state of the multimodel answer.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DecisionState {
+    StableSelection,
+    AmbiguousSelection,
+    NoConsensus,
+    LibraryInsufficient,
+    DataInvalid,
+    PredictionUnstable,
+    /// Several topologies remain competitive but their responses agree within
+    /// the configured spread: keep the model set and do not force a top-1.
+    PredictivelyEquivalent,
+    ParametersNotIdentifiable,
+    /// At least one competitive model is locally identifiable and at least one
+    /// is not: the parameter evidence depends on the selected topology, so no
+    /// single parameter set is reported.
+    TopologyDependent,
+    /// The measurement is valid but the training subset left by the frequency
+    /// split cannot support a reliable fit (the current contract).
+    TrainSubsetInsufficient,
+    OptimizationUnresolved,
+}
+
+/// Explicit thresholds used by the descriptive state classifier.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct DecisionCriteria {
+    /// Minimum modal top-1 frequency for `StableSelection`.
+    pub stable_top1_frequency: f64,
+    /// Minimum modal top-1 frequency for any consensus.
+    pub consensus_frequency: f64,
+    /// Maximum envelope relative spread before `PredictionUnstable`.
+    pub prediction_spread_limit: Option<f64>,
+    /// Maximum unresolved transition rate before `OptimizationUnresolved`.
+    pub max_unresolved_rate: f64,
+    /// Maximum in-sample relative RMSE for the best model before
+    /// `LibraryInsufficient`. `None` disables the absolute-fit clause.
+    #[serde(default = "default_absolute_fit_limit")]
+    pub absolute_fit_limit: Option<f64>,
+    /// Require at least one certified candidate in the aggregate.
+    #[serde(default = "default_require_certified_candidate")]
+    pub require_certified_candidate: bool,
+}
+
+fn default_absolute_fit_limit() -> Option<f64> {
+    Some(0.1)
+}
+
+fn default_require_certified_candidate() -> bool {
+    true
+}
+
+impl Default for DecisionCriteria {
+    fn default() -> Self {
+        Self {
+            stable_top1_frequency: 0.8,
+            consensus_frequency: 0.5,
+            prediction_spread_limit: Some(0.2),
+            max_unresolved_rate: 0.05,
+            absolute_fit_limit: default_absolute_fit_limit(),
+            require_certified_candidate: default_require_certified_candidate(),
+        }
+    }
+}
+
+/// Descriptive decision state with reason codes.
+///
+/// This is not a calibrated abstention policy. The thresholds are explicit and
+/// configurable; `calibrated` is always false.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ModelSetDecision {
+    pub state: DecisionState,
+    pub reason_codes: Vec<String>,
+    pub primary_model: Option<String>,
+    pub alternatives: Vec<String>,
+    pub confidence_set_size: usize,
+    pub calibrated: bool,
+    pub note: String,
+}
+
+impl ModelSetDecision {
+    /// Classifies the aggregate into one structural state.
+    ///
+    /// The order is deliberate: invalid data and an insufficient training
+    /// subset dominate; an empty library dominates; optimization and prediction
+    /// instability dominate a nominal selection; parameter warnings and mixed
+    /// per-model identifiability dominate a topology consensus; no consensus
+    /// dominates ambiguity.
+    pub fn from_aggregate(
+        aggregate: &AggregatedTop5,
+        confidence: Option<&ConfidenceSet>,
+        prediction: Option<&Top5PredictionEnvelope>,
+        data_valid: bool,
+        train_sufficient: bool,
+        criteria: DecisionCriteria,
+    ) -> Self {
+        let confidence_set_size = confidence.map_or(0, |set| set.members.len());
+        let mut reasons = Vec::new();
+        let modal = aggregate.stability.modal_top1_frequency.unwrap_or(0.0);
+        if !data_valid {
+            reasons.push("data_invalid".to_string());
+            return Self::build(
+                DecisionState::DataInvalid,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if !train_sufficient {
+            reasons.push("train_subset_insufficient".to_string());
+            return Self::build(
+                DecisionState::TrainSubsetInsufficient,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if aggregate.models.is_empty() {
+            reasons.push("library_insufficient".to_string());
+            return Self::build(
+                DecisionState::LibraryInsufficient,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if criteria.require_certified_candidate
+            && !aggregate
+                .models
+                .iter()
+                .any(|model| model.certified_count > 0)
+        {
+            reasons.push("no_certified_candidate".to_string());
+            return Self::build(
+                DecisionState::LibraryInsufficient,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if let Some(limit) = criteria.absolute_fit_limit {
+            let best_fit = aggregate
+                .models
+                .iter()
+                .filter_map(|model| model.best_fit_relative_rmse)
+                .reduce(f64::min);
+            if best_fit.is_some_and(|value| value > limit) {
+                reasons.push("best_fit_above_absolute_limit".to_string());
+                return Self::build(
+                    DecisionState::LibraryInsufficient,
+                    reasons,
+                    aggregate,
+                    confidence_set_size,
+                );
+            }
+        }
+        if aggregate
+            .stability
+            .unresolved_rate
+            .is_some_and(|rate| rate > criteria.max_unresolved_rate)
+        {
+            reasons.push("optimization_unresolved".to_string());
+            return Self::build(
+                DecisionState::OptimizationUnresolved,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if let (Some(limit), Some(envelope)) = (criteria.prediction_spread_limit, prediction) {
+            if envelope
+                .max_relative_spread()
+                .is_some_and(|spread| spread > limit)
+            {
+                reasons.push("prediction_spread_above_limit".to_string());
+                return Self::build(
+                    DecisionState::PredictionUnstable,
+                    reasons,
+                    aggregate,
+                    confidence_set_size,
+                );
+            }
+        }
+        let primary = &aggregate.models[0];
+        if primary.identifiable_count == 0 {
+            reasons.push("primary_not_identifiable".to_string());
+            return Self::build(
+                DecisionState::ParametersNotIdentifiable,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        // A model counts as identifiable when at least one stored seed reports
+        // it as locally identifiable. Policy-only entries have no raw fit and
+        // are excluded from the comparison.
+        let raw_models = aggregate
+            .models
+            .iter()
+            .filter(|model| model.seed_count > 0)
+            .collect::<Vec<_>>();
+        let identifiable_models = raw_models
+            .iter()
+            .filter(|model| model.identifiable_count > 0)
+            .count();
+        let unidentifiable_models = raw_models.len().saturating_sub(identifiable_models);
+        if raw_models.len() > 1 && identifiable_models > 0 && unidentifiable_models > 0 {
+            reasons.push("topology_dependent_identifiability".to_string());
+            return Self::build(
+                DecisionState::TopologyDependent,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        let competing =
+            modal < criteria.stable_top1_frequency || aggregate.stability.unique_classes > 1;
+        if competing {
+            if let (Some(limit), Some(envelope)) = (criteria.prediction_spread_limit, prediction) {
+                if envelope
+                    .max_relative_spread()
+                    .is_some_and(|spread| spread <= limit)
+                {
+                    reasons.push("prediction_spread_within_limit".to_string());
+                    return Self::build(
+                        DecisionState::PredictivelyEquivalent,
+                        reasons,
+                        aggregate,
+                        confidence_set_size,
+                    );
+                }
+            }
+        }
+        if modal < criteria.consensus_frequency {
+            reasons.push("no_modal_consensus".to_string());
+            return Self::build(
+                DecisionState::NoConsensus,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if aggregate.stability.unique_classes > 1 {
+            reasons.push("multiple_structural_classes".to_string());
+            return Self::build(
+                DecisionState::AmbiguousSelection,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        if modal >= criteria.stable_top1_frequency {
+            reasons.push("stable_modal_top1".to_string());
+            Self::build(
+                DecisionState::StableSelection,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            )
+        } else {
+            reasons.push("weak_modal_top1".to_string());
+            Self::build(
+                DecisionState::AmbiguousSelection,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            )
+        }
+    }
+
+    fn build(
+        state: DecisionState,
+        reason_codes: Vec<String>,
+        aggregate: &AggregatedTop5,
+        confidence_set_size: usize,
+    ) -> Self {
+        let primary_model = match state {
+            DecisionState::LibraryInsufficient
+            | DecisionState::DataInvalid
+            | DecisionState::NoConsensus => None,
+            _ => aggregate.models.first().map(|model| model.circuit.clone()),
+        };
+        let alternatives = aggregate
+            .models
+            .iter()
+            .skip(1)
+            .take(4)
+            .map(|model| model.circuit.clone())
+            .collect();
+        Self {
+            state,
+            reason_codes,
+            primary_model,
+            alternatives,
+            confidence_set_size,
+            calibrated: false,
+            note: "Descriptive state with explicit thresholds; no calibrated abstention operating point is frozen.".to_string(),
+        }
+    }
+}

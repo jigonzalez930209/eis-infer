@@ -1,0 +1,47 @@
+{
+  "campaign": "top5-identifiability-states",
+  "spectra": 150,
+  "models": 750,
+  "parameters": 5702,
+  "by_state": {
+    "not_identifiable": 951,
+    "bound_limited": 303,
+    "topology_dependent": 2521,
+    "within_model_stable": 1927
+  },
+  "by_rank": {
+    "1": {
+      "not_identifiable": 119,
+      "bound_limited": 45,
+      "topology_dependent": 601,
+      "within_model_stable": 530
+    },
+    "2": {
+      "not_identifiable": 187,
+      "topology_dependent": 536,
+      "within_model_stable": 434,
+      "bound_limited": 68
+    },
+    "3": {
+      "topology_dependent": 518,
+      "within_model_stable": 349,
+      "bound_limited": 65,
+      "not_identifiable": 211
+    },
+    "4": {
+      "within_model_stable": 310,
+      "bound_limited": 61,
+      "topology_dependent": 464,
+      "not_identifiable": 212
+    },
+    "5": {
+      "topology_dependent": 402,
+      "within_model_stable": 304,
+      "not_identifiable": 222,
+      "bound_limited": 64
+    }
+  },
+  "topology_dependent_spectra": 150,
+  "seed_sensitivity": "not_measured_per_parameter",
+  "notes": "Every parameter of every raw Top-5 model receives a state. Topology-dependent uses disjoint profile intervals for the same parameter name across models. Seed sensitivity is not measured per parameter in this 150-spectrum confirmation campaign."
+}

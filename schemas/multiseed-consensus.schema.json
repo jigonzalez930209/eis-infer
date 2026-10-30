@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/multiseed-consensus.schema.json",
+  "title": "DeterministicMultiseedConsensus",
+  "description": "Consensus of a frozen seed panel. Seed frequencies are descriptive, not probabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol",
+    "spectrum_id",
+    "dataset_hash",
+    "consensus"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "protocol": {"const": "dmcf"},
+    "spectrum_id": {"type": "string"},
+    "dataset_hash": {"type": "string"},
+    "consensus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "panel",
+        "seeds",
+        "starts_per_seed",
+        "runs_requested",
+        "runs_successful",
+        "runs_failed",
+        "failures",
+        "primary_model",
+        "primary_is_unique_claim",
+        "modal_frequency",
+        "modal_margin",
+        "top5_jaccard_median",
+        "candidate_set_stability",
+        "aicc_order_stability",
+        "causes",
+        "models",
+        "decision"
+      ],
+      "properties": {
+        "protocol": {"const": "dmcf"},
+        "panel": {"type": "string"},
+        "seeds": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "starts_per_seed": {"type": "integer", "minimum": 1},
+        "runs_requested": {"type": "integer", "minimum": 1},
+        "runs_successful": {"type": "integer", "minimum": 0},
+        "runs_failed": {"type": "integer", "minimum": 0},
+        "failures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["seed", "error"],
+            "properties": {
+              "seed": {"type": "integer", "minimum": 0},
+              "error": {"type": "string"}
+            }
+          }
+        },
+        "primary_model": {"type": ["string", "null"]},
+        "primary_is_unique_claim": {"const": false},
+        "modal_frequency": {"type": "number", "minimum": 0, "maximum": 1},
+        "modal_margin": {"type": "number", "minimum": 0, "maximum": 1},
+        "entropy": {"type": ["number", "null"]},
+        "normalized_entropy": {"type": ["number", "null"]},
+        "top5_jaccard_median": {"type": ["number", "null"]},
+        "candidate_set_stability": {"type": ["number", "null"]},
+        "aicc_order_stability": {"type": ["number", "null"]},
+        "causes": {"type": "object", "additionalProperties": {"type": "number"}},
+        "prediction_class": {"type": ["string", "null"]},
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "canonical",
+              "class",
+              "circuit",
+              "parameters",
+              "top1_frequency",
+              "top5_frequency",
+              "certification_rate",
+              "parameter_interpretation"
+            ],
+            "properties": {
+              "canonical": {"type": "string"},
+              "class": {"type": "string"},
+              "circuit": {"type": "string"},
+              "parameters": {"type": "integer", "minimum": 0},
+              "top1_frequency": {"type": "number", "minimum": 0, "maximum": 1},
+              "top5_frequency": {"type": "number", "minimum": 0, "maximum": 1},
+              "median_rank": {"type": ["number", "null"]},
+              "median_aicc": {"type": ["number", "null"]},
+              "aicc_iqr": {"type": ["number", "null"]},
+              "certification_rate": {"type": "number", "minimum": 0, "maximum": 1},
+              "test_rmse_median": {"type": ["number", "null"]},
+              "parameter_interpretation": {"type": "string"}
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "required": ["state", "reason_codes", "primary_model", "calibrated_probability", "note"],
+          "properties": {
+            "state": {
+              "enum": [
+                "stable_selection",
+                "ambiguous_selection",
+                "no_consensus",
+                "library_insufficient",
+                "data_invalid",
+                "prediction_unstable",
+                "predictively_equivalent",
+                "parameters_not_identifiable",
+                "topology_dependent",
+                "train_subset_insufficient",
+                "optimization_unresolved"
+              ]
+            },
+            "reason_codes": {"type": "array", "items": {"type": "string"}},
+            "primary_model": {"type": ["string", "null"]},
+            "calibrated_probability": {"const": false},
+            "note": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/top5-external-comparison.schema.json",
+  "title": "Top5ExternalComparison",
+  "description": "Native overlap between the workspace Top-K and an external tool Top-K.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spectrum_id", "tool", "tool_version", "workspace", "external", "overlap", "jaccard", "class_overlap", "class_jaccard", "external_available", "note"],
+  "properties": {
+    "spectrum_id": {"type": "string"},
+    "tool": {"type": "string"},
+    "tool_version": {"type": ["string", "null"]},
+    "workspace": {"$ref": "#/$defs/top_k"},
+    "external": {"$ref": "#/$defs/top_k"},
+    "overlap": {"type": "integer", "minimum": 0},
+    "jaccard": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "class_overlap": {"type": "integer", "minimum": 0},
+    "class_jaccard": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "external_available": {"type": "boolean"},
+    "note": {"type": "string"}
+  },
+  "$defs": {
+    "top_k": {
+      "type": "object",
+      "required": ["k", "truncated", "models"],
+      "properties": {
+        "k": {"type": "integer", "minimum": 1},
+        "truncated": {"type": "boolean"},
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["canonical", "class"],
+            "properties": {
+              "canonical": {"type": "string"},
+              "class": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

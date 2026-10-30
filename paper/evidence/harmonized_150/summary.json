@@ -1,0 +1,22 @@
+{
+  "spectra": 147,
+  "top1_agreement": 69,
+  "engine_truth": 49,
+  "autoeis_truth": 58,
+  "median_engine_rmse": 0.005455842623700866,
+  "median_autoeis_rmse": 0.00576813615199307,
+  "median_autoeis_seconds": 2.440547036499993,
+  "total_autoeis_seconds": 2044.7390075509684,
+  "seed": 42,
+  "warmup": 30,
+  "samples": 30,
+  "shared_circuits": [
+    "R0-C1",
+    "R0-CPE1",
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+  ]
+}

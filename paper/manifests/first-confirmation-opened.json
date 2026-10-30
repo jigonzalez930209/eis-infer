@@ -1,0 +1,614 @@
+{
+  "manifest": "first-confirmation-opened",
+  "opened": true,
+  "status": "closed; never reused as a confirmation",
+  "campaign": "paper/development/first-confirmation",
+  "replay": "paper/development/diagnostic-replay",
+  "size": 150,
+  "answered": 130,
+  "coverage": 0.8666666666666667,
+  "verdict": "NO-GO",
+  "spectra": [
+    {
+      "bank": "batterydev-all",
+      "spectrum_id": "RCPE-RCPE-RCPE-035"
+    },
+    {
+      "bank": "batterydev-all",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-007"
+    },
+    {
+      "bank": "batterydev-all",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-020"
+    },
+    {
+      "bank": "batterydev-all",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-032"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-022"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-024"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-025"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-032"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-036"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-037"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-038"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-048"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-000"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-009"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-015"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-024"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-032"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-037"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-040"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-001"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-031"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-034"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-036"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-043"
+    },
+    {
+      "bank": "bronze-conservation",
+      "spectrum_id": "BM_time0m_3"
+    },
+    {
+      "bank": "bronze-conservation",
+      "spectrum_id": "BM_time36m_3"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "05_3-soc070"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "05_4-soc050"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "05_4-soc100"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "06_3-soc060"
+    },
+    {
+      "bank": "cobalt-corrosion",
+      "spectrum_id": "multiEIS-4MNaCl-2024-05-01_ovtp-0.5V"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "passivating-0092"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0001"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0019"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0020"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0022"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0035"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0039"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0045"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0077"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0085"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0086"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0087"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "randles_ws-08"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "randles_ws-10"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "randles_ws-14"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "randles_ws-31"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "ws_series-10"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "ws_series-21"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "ws_series-24"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "ws_series-31"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc-00"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc-19"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc-27"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2-01"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2-05"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2-15"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2-24"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2-27"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2_w-03"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2_w-07"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2_w-09"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2_w-17"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c090-s008"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c090-s100"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c135-s008"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c135-s100"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c180-s047"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c180-s100"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c225-s089"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c315-s014"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c000-s028"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c000-s067"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c000-s100"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c090-s100"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c135-s018"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c135-s068"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c180-s049"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c180-s079"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c225-s059"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c315-s048"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c405-s011"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c405-s089"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c450-s100"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c540-s053"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c100-soc025"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c150-soc100"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c175-soc075"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c175-soc100"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c225-soc025"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c275-soc000"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c300-soc100"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c350-soc000"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c350-soc025"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c400-soc050"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c400-soc075"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c000-soc100"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c025-soc000"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c075-soc050"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c175-soc025"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c225-soc100"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c275-soc000"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c375-soc000"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c375-soc075"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c400-soc100"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_10_30-03-2023_04-14"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_25_04-03-2023_07-19"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_40_04-03-2023_04-30"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_40_29-03-2023_22-48"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_5_30-03-2023_05-15"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B08-Hk_IFR14500_SoC_15_24-03-2023_02-25"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B08-Hk_IFR14500_SoC_45_23-03-2023_20-59"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B08-Hk_IFR14500_SoC_85_30-03-2023_13-40"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B09-Hk_IFR14500_SoC_5_01-04-2023_05-30"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B09-Hk_IFR14500_SoC_65_10-03-2023_17-55"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B10-Hk_IFR14500_SoC_25_15-03-2023_23-43"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B10-Hk_IFR14500_SoC_35_19-04-2023_01-50"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B10-Hk_IFR14500_SoC_40_15-03-2023_20-54"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B10-Hk_IFR14500_SoC_80_18-04-2023_17-35"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B10-Hk_IFR14500_SoC_85_18-04-2023_16-47"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B11-Hk_IFR14500_SoC_5_15-03-2023_03-40"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B11-Hk_IFR14500_SoC_70_14-03-2023_15-48"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B11-Hk_IFR14500_SoC_75_26-04-2023_20-51"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0290"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0291"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0308"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0312"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0313"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0316"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0323"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0340"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0343"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0349"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0365"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0369"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0370"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0371"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0379"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0401"
+    },
+    {
+      "bank": "realhyfc-pem",
+      "spectrum_id": "50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst05"
+    },
+    {
+      "bank": "realhyfc-pem",
+      "spectrum_id": "50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst08"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "409"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "614"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "617"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "619"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "622"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "624"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "630"
+    },
+    {
+      "bank": "siox-pdms",
+      "spectrum_id": "4.Stelle_EISPOT_REFP4"
+    },
+    {
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3576_EIS00006"
+    }
+  ],
+  "note": "Documented in docs/the first framework_INTERNAL_CONFIRMATION.md and docs/EVALUATION_ERRATA.md."
+}

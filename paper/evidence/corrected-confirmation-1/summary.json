@@ -1,0 +1,48 @@
+{
+  "campaign": "corrected-confirmation",
+  "sample": 150,
+  "ok": 150,
+  "answered": 82,
+  "coverage": 0.5466666666666666,
+  "labelled": 9,
+  "top1_truth": 9,
+  "top3_truth": 9,
+  "top5_truth": 9,
+  "mrr": 1.0,
+  "median_test_rmse": 0.007523308572244787,
+  "reason_code_completeness": 1.0,
+  "data_invalid": 0,
+  "train_subset_insufficient": 68,
+  "states": {
+    "library_insufficient": 3,
+    "topology_dependent": 22,
+    "train_subset_insufficient": 68,
+    "prediction_unstable": 32,
+    "parameters_not_identifiable": 25
+  },
+  "train_states": {
+    "sufficient": 73,
+    "insufficient": 68,
+    "marginal": 9
+  },
+  "domains": {
+    "batteries": 109,
+    "conservation": 3,
+    "corrosion": 15,
+    "synthetic": 18,
+    "fuel-cells": 3,
+    "sensors": 2
+  },
+  "status": {
+    "ok": 150
+  },
+  "gates": {
+    "coverage": false,
+    "prediction": true,
+    "reason_codes": true
+  },
+  "gate_pass": false,
+  "top5_secondary": true,
+  "notes": "the corrected framework prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
+  "opened_set": true
+}

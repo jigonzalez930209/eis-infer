@@ -1,0 +1,276 @@
+//! Information criteria and candidate ranking.
+
+use crate::fitting::FitResult;
+use eis_core::{commutative_signature, Circuit, ElementKind};
+use serde::{Deserialize, Serialize};
+use std::collections::HashSet;
+
+/// Serde helper for the `aicc` field: `serde_json` serializes non-finite
+/// floats as `null`, which a plain `f64` cannot read back. These functions
+/// keep the report round trip working (`null` maps to [`f64::INFINITY`]).
+pub(crate) mod aicc_serde {
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    /// Serializes finite values normally and non-finite ones as `null`.
+    pub fn serialize<S>(value: &f64, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        if value.is_finite() {
+            serializer.serialize_f64(*value)
+        } else {
+            serializer.serialize_none()
+        }
+    }
+
+    /// Deserializes a number, or `null` as `f64::INFINITY`.
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<f64, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        Ok(Option::<f64>::deserialize(deserializer)?.unwrap_or(f64::INFINITY))
+    }
+}
+
+/// Information criteria for a fitted model.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ModelStatistics {
+    /// Scalar observations (`2 ×` number of complex points).
+    pub observations: usize,
+    /// Free parameters.
+    pub parameters: usize,
+    /// Weighted residual sum of squares.
+    pub rss: f64,
+    pub aic: f64,
+    /// AICc; `inf` when undefined. Non-finite values serialize as JSON `null`
+    /// and deserialize back to `f64::INFINITY`.
+    #[serde(with = "aicc_serde")]
+    pub aicc: f64,
+    pub bic: f64,
+}
+
+/// Computes AIC, AICc and BIC from the weighted RSS.
+///
+/// `points` is the number of complex frequencies; each contributes two scalar
+/// observations. The Gaussian likelihood constants are dropped because they
+/// cancel when comparing models on the same data. The AICc penalty is only
+/// defined for `2·points > k + 1`; otherwise it is infinite.
+pub fn statistics(points: usize, parameters: usize, rss: f64) -> ModelStatistics {
+    let observations = 2 * points;
+    let n = observations as f64;
+    let k = parameters as f64;
+    let rss = rss.max(f64::MIN_POSITIVE);
+    let aic = n * (rss / n).ln() + 2.0 * k;
+    let bic = n * (rss / n).ln() + k * n.ln();
+    let denominator = n - k - 1.0;
+    let aicc = if denominator > 0.0 {
+        aic + 2.0 * k * (k + 1.0) / denominator
+    } else {
+        f64::INFINITY
+    };
+    ModelStatistics {
+        observations,
+        parameters,
+        rss,
+        aic,
+        aicc,
+        bic,
+    }
+}
+
+/// A named fit offered to the ranking.
+pub struct Candidate<'a> {
+    pub name: &'a str,
+    pub fit: &'a FitResult,
+}
+
+/// Ranked candidate; discarded entries have `weight = 0` and a reason.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RankedCandidate {
+    pub name: String,
+    /// Circuit code of the fitted model.
+    pub circuit: String,
+    pub statistics: ModelStatistics,
+    pub relative_rmse: f64,
+    pub converged: bool,
+    pub identifiable: bool,
+    /// Akaike weight from the AICc differences, normalized among valid entries.
+    pub weight: f64,
+    /// Reason the candidate was excluded from the ranking.
+    pub discarded: Option<String>,
+}
+
+/// The Akaike-convention window used by the ranking tests and the
+/// `DecisionConfig::min_delta_aicc` default. The shipped tie-break window is
+/// `DecisionConfig::DEFAULT_PARSIMONY_DELTA_AICC` (8.0), not this constant;
+/// the two thresholds answer different questions (evidence resolution versus
+/// selection policy).
+pub const PARSIMONY_DELTA_AICC: f64 = 2.0;
+
+/// Number of diffusion elements (`W`, `Wo`, `Ws`, `Gerischer`) in a code;
+/// `None` when it does not parse.
+fn diffusion_count(code: &str) -> Option<usize> {
+    let circuit: Circuit = code.parse().ok()?;
+    Some(
+        circuit
+            .elements()
+            .iter()
+            .filter(|element| {
+                matches!(
+                    element.kind,
+                    ElementKind::W | ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer
+                )
+            })
+            .count(),
+    )
+}
+
+/// True when both circuits carry the same number of diffusion elements.
+///
+/// The parsimony tie-break never promotes across a *diffusion* drop
+///: on the nrel bank the unguarded promotion
+/// lifted no-diffusion models over the published 2-arc+Wo1+C3 truth
+/// (−17.7 pp top-1). Dropping an inductance, resistance or capacitance
+/// stays allowed (the corrosion and `frozen500` gains).
+fn diffusion_preserved(simpler: &str, complex: &str) -> bool {
+    match (diffusion_count(simpler), diffusion_count(complex)) {
+        (Some(simple), Some(complex)) => simple == complex,
+        _ => false,
+    }
+}
+
+/// Ranks candidates by AICc.
+///
+/// Discards clearly-worse non-converged fits, non-finite RSS, fits with too
+/// many parameters for AICc, and (optionally) fits with non-identifiable
+/// parameters. Akaike weights are computed only among the valid candidates;
+/// discarded candidates keep `weight = 0`.
+///
+/// A non-converged fit that is *better* than every converged fit is kept
+/// rankable: on the ill-conditioned real families (overlapping arcs,
+/// saturated CPE exponents) the optimizer stops at a boundary optimum that
+/// LM cannot certify, and hard-discarding it removed the best available
+/// topology from the ranking (docs/DATA.md). Non-converged fits
+/// that a converged fit already matches or beats are discarded as before.
+///
+/// A fit that **stalled** at a stationary point — the optimizer could not
+/// reduce the cost any further, but could not certify the convergence —
+/// competes like a converged one: it is a candidate optimum, not an
+/// incomplete fit. A fit merely *cut* by the
+/// iteration cap keeps the treatment above.
+pub fn rank_candidates(
+    candidates: &[Candidate<'_>],
+    require_identifiability: bool,
+    parsimony_delta_aicc: f64,
+) -> Vec<RankedCandidate> {
+    let best_converged = candidates
+        .iter()
+        .filter(|candidate| candidate.fit.converged && candidate.fit.rss.is_finite())
+        .map(|candidate| candidate.fit.relative_rmse)
+        .fold(f64::INFINITY, f64::min);
+    let mut ranked = candidates
+        .iter()
+        .map(|candidate| {
+            let fit = candidate.fit;
+            let identifiable = fit
+                .parameters
+                .iter()
+                .all(|parameter| parameter.identifiable);
+            let stats = statistics(fit.residuals.len(), fit.parameters.len(), fit.rss);
+            let better_than_converged =
+                best_converged.is_finite() && fit.relative_rmse < best_converged;
+            // A fit that stalled at a stationary point is a candidate optimum,
+            // not an incomplete fit: it competes like a converged one.
+            let usable = fit.converged || fit.stalled;
+            let discarded = if !usable && !better_than_converged {
+                Some("did not converge".to_string())
+            } else if !fit.rss.is_finite() {
+                Some("non-finite RSS".to_string())
+            } else if stats.aicc.is_infinite() {
+                Some("too many parameters for AICc".to_string())
+            } else if require_identifiability && !identifiable {
+                Some("non-identifiable parameters".to_string())
+            } else {
+                None
+            };
+            RankedCandidate {
+                name: candidate.name.to_string(),
+                circuit: fit.circuit.clone(),
+                statistics: stats,
+                relative_rmse: fit.relative_rmse,
+                converged: fit.converged,
+                identifiable,
+                weight: 0.0,
+                discarded,
+            }
+        })
+        .collect::<Vec<_>>();
+
+    ranked.sort_by(|a, b| {
+        a.discarded
+            .is_some()
+            .cmp(&b.discarded.is_some())
+            .then(a.statistics.aicc.total_cmp(&b.statistics.aicc))
+    });
+    // Parsimony tie-break: within the
+    // statistical-tie window (the `DecisionConfig` threshold gate D2.3
+    // already uses to adopt simplifications) promote the candidate with
+    // fewer parameters — the fits are indistinguishable and Occam's rule
+    // keeps the simpler topology.
+    for index in 0..ranked.len() {
+        if ranked[index].discarded.is_some() {
+            break;
+        }
+        let window = ranked[index].statistics.aicc + parsimony_delta_aicc;
+        let mut simplest: Option<usize> = None;
+        for (other, candidate) in ranked.iter().enumerate().skip(index + 1) {
+            if candidate.discarded.is_some() || candidate.statistics.aicc > window {
+                continue;
+            }
+            let fewer = candidate.statistics.parameters < ranked[index].statistics.parameters;
+            let better = simplest.is_none_or(|best| {
+                candidate.statistics.parameters < ranked[best].statistics.parameters
+            });
+            if fewer && better && diffusion_preserved(&candidate.circuit, &ranked[index].circuit) {
+                simplest = Some(other);
+            }
+        }
+        if let Some(other) = simplest {
+            let candidate = ranked.remove(other);
+            ranked.insert(index, candidate);
+        }
+    }
+    // Equivalent-circuit collapse: two candidates that differ only in the order of their series or
+    // parallel elements are the same electrical network (`R0-L0-p(...)` and
+    // `L0-R0-p(...)`). The candidate library can carry both spellings, so the
+    // ranking keeps the best-ranked one and drops the rest. The top-3 and
+    // top-5 therefore count distinct topologies, not spellings.
+    let mut seen: HashSet<String> = HashSet::new();
+    ranked.retain(|candidate| match candidate.circuit.parse::<Circuit>() {
+        Ok(circuit) => seen.insert(commutative_signature(&circuit.root)),
+        // A code that does not parse keeps its place: dropping it silently
+        // would hide a candidate the caller passed in.
+        Err(_) => true,
+    });
+    // The AICc weights are relative among the surviving models.
+    let best = ranked
+        .iter()
+        .filter(|candidate| candidate.discarded.is_none())
+        .map(|candidate| candidate.statistics.aicc)
+        .fold(f64::INFINITY, f64::min);
+    if best.is_finite() {
+        let mut sum = 0.0;
+        for candidate in &mut ranked {
+            if candidate.discarded.is_none() {
+                candidate.weight = (-0.5 * (candidate.statistics.aicc - best)).exp();
+                sum += candidate.weight;
+            }
+        }
+        if sum > 0.0 {
+            for candidate in &mut ranked {
+                candidate.weight /= sum;
+            }
+        }
+    }
+    ranked
+}

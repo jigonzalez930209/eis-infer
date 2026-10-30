@@ -1,0 +1,14 @@
+# Resource policy for the 14 GiB workstation (see AGENTS.md).
+#
+# Parallel rustc/rust-lld processes can push the user slice over the
+# systemd-oomd pressure limit, and then the desktop application scope is
+# killed (not the build). Heavy commands must run through
+# `scripts/mem-guard.sh`, which caps them in a user systemd scope and sizes
+# `CARGO_BUILD_JOBS` from the available memory; the value below is only the
+# fallback for raw cargo invocations outside the guard.
+[build]
+jobs = 4
+
+# Build artifacts are the main disk consumer (>30 GiB with full debug info);
+# `scripts/mem-guard.sh` aborts when the disk floor is not met, and the
+# incremental directory can be pruned safely when disk usage grows.

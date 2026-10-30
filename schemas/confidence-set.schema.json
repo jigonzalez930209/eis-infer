@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/confidence-set.schema.json",
+  "title": "ConfidenceSet",
+  "description": "Descriptive Top-5 confidence set. It is not a calibrated interval or a production operating point.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spectrum_id", "criteria", "members", "excluded", "calibrated", "note"],
+  "properties": {
+    "spectrum_id": {"type": "string"},
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delta_aicc_window",
+        "min_seed_frequency",
+        "require_certified",
+        "require_identifiable",
+        "require_top5"
+      ],
+      "properties": {
+        "delta_aicc_window": {"type": "number", "minimum": 0},
+        "min_seed_frequency": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "require_certified": {"type": "boolean"},
+        "require_identifiable": {"type": "boolean"},
+        "require_top5": {"type": "boolean"}
+      }
+    },
+    "members": {"type": "array", "items": {"$ref": "#/$defs/member"}},
+    "excluded": {"type": "array", "items": {"$ref": "#/$defs/member"}},
+    "calibrated": {"type": "boolean", "const": false},
+    "note": {"type": "string"}
+  },
+  "$defs": {
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "circuit",
+        "canonical",
+        "class",
+        "delta_aicc",
+        "weight",
+        "seed_frequency",
+        "certified",
+        "identifiable",
+        "response_equivalent",
+        "reasons",
+        "warnings"
+      ],
+      "properties": {
+        "circuit": {"type": "string"},
+        "canonical": {"type": "string"},
+        "class": {"type": "string"},
+        "delta_aicc": {"type": ["number", "null"]},
+        "weight": {"type": ["number", "null"]},
+        "seed_frequency": {"type": ["number", "null"]},
+        "certified": {"type": "boolean"},
+        "identifiable": {"type": "boolean"},
+        "response_equivalent": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,3050 @@
+{
+  "schema_version": "1.0.0",
+  "release": "public paper release",
+  "note": "Frozen published numbers. Source paths under private-archive/ are kept in the private archive; the public repository contains the summaries under paper/evidence/.",
+  "entries": [
+    {
+      "id": "R-DEV-COVERAGE",
+      "label": "Development coverage",
+      "kind": "rate",
+      "value": 0.9861906365779723,
+      "numerator": 2928,
+      "denominator": 2969,
+      "rate": 0.9861906365779723,
+      "ci95": {
+        "low": 0.9813206297270869,
+        "high": 0.9898041476921748
+      },
+      "display": "98.6 % (2 928/2 969)",
+      "display_ci": "98.6 % (2 928/2 969); 95 % CI 98.1–99.0",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/coverage"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table6_denominators.md"
+      ]
+    },
+    {
+      "id": "R-DEV-HISTORICAL",
+      "label": "Development historical functional rule (all reports)",
+      "kind": "rate",
+      "value": 0.9673290670259347,
+      "numerator": 2872,
+      "denominator": 2969,
+      "rate": 0.9673290670259347,
+      "ci95": {
+        "low": 0.9603062927305529,
+        "high": 0.9731440908297005
+      },
+      "display": "96.7 % (2 872/2 969)",
+      "display_ci": "96.7 % (2 872/2 969); 95 % CI 96.0–97.3",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/historical_clause_rate_all_reports"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table6_denominators.md"
+      ]
+    },
+    {
+      "id": "R-DEV-CPR",
+      "label": "Development certified positive relation",
+      "kind": "rate",
+      "value": 0.773224043715847,
+      "numerator": 2264,
+      "denominator": 2928,
+      "rate": 0.773224043715847,
+      "ci95": {
+        "low": 0.7577042730072011,
+        "high": 0.7880278282925687
+      },
+      "display": "77.3 % (2 264/2 928)",
+      "display_ci": "77.3 % (2 264/2 928); 95 % CI 75.8–78.8",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/positive_certified_response"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table6_denominators.md"
+      ]
+    },
+    {
+      "id": "R-DEV-INCONCLUSIVE",
+      "label": "Development inconclusive comparisons",
+      "kind": "rate",
+      "value": 0.19979508196721313,
+      "numerator": 585,
+      "denominator": 2928,
+      "rate": 0.19979508196721313,
+      "ci95": null,
+      "display": "20.0 % (585/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "Sum of 332 uncertified references and 253 uncertified selections.",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/counts/inconclusive_reference",
+          "/splits/development/counts/inconclusive_selected"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table6_denominators.md"
+      ]
+    },
+    {
+      "id": "R-DEV-NONID",
+      "label": "Development non-identifiable answered spectra",
+      "kind": "rate",
+      "value": 0.5051229508196722,
+      "numerator": 1479,
+      "denominator": 2928,
+      "rate": 0.5051229508196722,
+      "ci95": {
+        "low": 0.487018467502138,
+        "high": 0.5232140093972327
+      },
+      "display": "50.5 % (1 479/2 928)",
+      "display_ci": "50.5 % (1 479/2 928); 95 % CI 48.7–52.3",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/non_identifiable_rate_answered"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table5_identifiability.md"
+      ]
+    },
+    {
+      "id": "R-DEV-EXACT",
+      "label": "Development exact label agreement",
+      "kind": "rate",
+      "value": 0.5259938837920489,
+      "numerator": 688,
+      "denominator": 1308,
+      "rate": 0.5259938837920489,
+      "ci95": {
+        "low": 0.4988973856758911,
+        "high": 0.5529381463869011
+      },
+      "display": "52.6 % (688/1 308)",
+      "display_ci": "52.6 % (688/1 308); 95 % CI 49.9–55.3",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/exact_label_agreement"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-DEV-CLASS",
+      "label": "Development class agreement",
+      "kind": "rate",
+      "value": 0.6047400611620795,
+      "numerator": 791,
+      "denominator": 1308,
+      "rate": 0.6047400611620795,
+      "ci95": {
+        "low": 0.5779750251764764,
+        "high": 0.6308916775471269
+      },
+      "display": "60.5 % (791/1 308)",
+      "display_ci": "60.5 % (791/1 308); 95 % CI 57.8–63.1",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/conditional_class_agreement"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-DEV-RESPONSE",
+      "label": "Development response equivalence",
+      "kind": "rate",
+      "value": 0.4918032786885246,
+      "numerator": 1440,
+      "denominator": 2928,
+      "rate": 0.4918032786885246,
+      "ci95": {
+        "low": 0.4737177277109385,
+        "high": 0.5099103092500684
+      },
+      "display": "49.2 % (1 440/2 928)",
+      "display_ci": "49.2 % (1 440/2 928); 95 % CI 47.4–51.0",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/conditional_response_equivalence"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-DEV-DOMINANCE",
+      "label": "Development certified dominance",
+      "kind": "rate",
+      "value": 0.2814207650273224,
+      "numerator": 824,
+      "denominator": 2928,
+      "rate": 0.2814207650273224,
+      "ci95": {
+        "low": 0.26542693230873265,
+        "high": 0.29798738665145147
+      },
+      "display": "28.1 % (824/2 928)",
+      "display_ci": "28.1 % (824/2 928); 95 % CI 26.5–29.8",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/development/certified_reference_dominance"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-HELD-COVERAGE",
+      "label": "Held-out coverage",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 80,
+      "denominator": 80,
+      "rate": 1.0,
+      "ci95": {
+        "low": 0.9541818704644728,
+        "high": 0.9999999999999999
+      },
+      "display": "100.0 % (80/80)",
+      "display_ci": "100.0 % (80/80); 95 % CI 95.4–100.0",
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/coverage"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-HELD-HISTORICAL",
+      "label": "Held-out historical functional rule",
+      "kind": "rate",
+      "value": 0.95,
+      "numerator": 76,
+      "denominator": 80,
+      "rate": 0.95,
+      "ci95": {
+        "low": 0.8783772379535698,
+        "high": 0.9803864454644556
+      },
+      "display": "95.0 % (76/80)",
+      "display_ci": "95.0 % (76/80); 95 % CI 87.8–98.0",
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/historical_clause_rate_all_reports"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table4_certified_references.md"
+      ]
+    },
+    {
+      "id": "R-HELD-CPR",
+      "label": "Held-out certified positive relation",
+      "kind": "rate",
+      "value": 0.2,
+      "numerator": 16,
+      "denominator": 80,
+      "rate": 0.2,
+      "ci95": {
+        "low": 0.12702844043960787,
+        "high": 0.30046243728170835
+      },
+      "display": "20.0 % (16/80)",
+      "display_ci": "20.0 % (16/80); 95 % CI 12.7–30.0",
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/positive_certified_response"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table4_certified_references.md"
+      ]
+    },
+    {
+      "id": "R-HELD-INCONCLUSIVE",
+      "label": "Held-out inconclusive comparisons",
+      "kind": "rate",
+      "value": 0.775,
+      "numerator": 62,
+      "denominator": 80,
+      "rate": 0.775,
+      "ci95": null,
+      "display": "77.5 % (62/80)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "60 uncertified references plus 2 uncertified selections.",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/counts/inconclusive_reference",
+          "/splits/internal_held_out/counts/inconclusive_selected"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table4_certified_references.md"
+      ]
+    },
+    {
+      "id": "R-HELD-RESPONSE",
+      "label": "Held-out response equivalence",
+      "kind": "rate",
+      "value": 0.1625,
+      "numerator": 13,
+      "denominator": 80,
+      "rate": 0.1625,
+      "ci95": {
+        "low": 0.09749819402950367,
+        "high": 0.2584290434069771
+      },
+      "display": "16.2 % (13/80)",
+      "display_ci": "16.2 % (13/80); 95 % CI 9.7–25.8",
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/conditional_response_equivalence"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-HELD-DOMINANCE",
+      "label": "Held-out certified dominance",
+      "kind": "rate",
+      "value": 0.0375,
+      "numerator": 3,
+      "denominator": 80,
+      "rate": 0.0375,
+      "ci95": {
+        "low": 0.012834568919911402,
+        "high": 0.10454720090045115
+      },
+      "display": "3.8 % (3/80)",
+      "display_ci": "3.8 % (3/80); 95 % CI 1.3–10.5",
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/certified_reference_dominance"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+      ]
+    },
+    {
+      "id": "R-HELD-NONID",
+      "label": "Held-out non-identifiable answered spectra",
+      "kind": "rate",
+      "value": 0.3875,
+      "numerator": 31,
+      "denominator": 80,
+      "rate": 0.3875,
+      "ci95": {
+        "low": 0.2882456512530507,
+        "high": 0.49706342789244284
+      },
+      "display": "38.8 % (31/80)",
+      "display_ci": "38.8 % (31/80); 95 % CI 28.8–49.7",
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/internal_held_out/non_identifiable_rate_answered"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/tables/table5_identifiability.md"
+      ]
+    },
+    {
+      "id": "R-EXT-COVERAGE",
+      "label": "External unlabeled coverage",
+      "kind": "rate",
+      "value": 0.9842767295597484,
+      "numerator": 626,
+      "denominator": 636,
+      "rate": 0.9842767295597484,
+      "ci95": {
+        "low": 0.9713010747170958,
+        "high": 0.9914374154322658
+      },
+      "display": "98.4 % (626/636)",
+      "display_ci": "98.4 % (626/636); 95 % CI 97.1–99.1",
+      "unit": "fraction",
+      "scope": "external_unlabeled",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/external_unlabeled/coverage"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-EXT-NONID",
+      "label": "External unlabeled non-identifiable answered spectra",
+      "kind": "rate",
+      "value": 0.30670926517571884,
+      "numerator": 192,
+      "denominator": 626,
+      "rate": 0.30670926517571884,
+      "ci95": {
+        "low": 0.27185634312022594,
+        "high": 0.34391998184079325
+      },
+      "display": "30.7 % (192/626)",
+      "display_ci": "30.7 % (192/626); 95 % CI 27.2–34.4",
+      "unit": "fraction",
+      "scope": "external_unlabeled",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/splits/external_unlabeled/non_identifiable_rate_answered"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-POOLED-NONID",
+      "label": "Pooled non-identifiable answered spectra",
+      "kind": "rate",
+      "value": 0.46835443037974683,
+      "numerator": 1702,
+      "denominator": 3634,
+      "rate": 0.46835443037974683,
+      "ci95": {
+        "low": 0.4521725264138239,
+        "high": 0.4846031680182912
+      },
+      "display": "46.8 % (1 702/3 634)",
+      "display_ci": "46.8 % (1 702/3 634); 95 % CI 45.2–48.5",
+      "unit": "fraction",
+      "scope": "pooled",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/pooled/non_identifiable_rate_answered"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/tables/table2_decision_coverage.md"
+      ]
+    },
+    {
+      "id": "R-SEED-TOP1",
+      "label": "Seed-stable canonical top-1",
+      "kind": "rate",
+      "value": 0.25,
+      "numerator": 25,
+      "denominator": 100,
+      "rate": 0.25,
+      "ci95": null,
+      "display": "25.0 % (25/100)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/summary.json"
+        ],
+        "json_pointers": [
+          "/by_category"
+        ],
+        "script": "private-archive/scripts/evaluation/seeds.py",
+        "commit": "a74b222e6ff2a86581c779bbb89185ec45aea48c",
+        "generated_at": "2026-10-26T18:33:45-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/README.md"
+      ]
+    },
+    {
+      "id": "R-SEED-CLASS",
+      "label": "Seed-stable class",
+      "kind": "rate",
+      "value": 0.29,
+      "numerator": 29,
+      "denominator": 100,
+      "rate": 0.29,
+      "ci95": null,
+      "display": "29.0 % (29/100)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/summary.json"
+        ],
+        "json_pointers": [
+          "/by_category"
+        ],
+        "script": "private-archive/scripts/evaluation/seeds.py",
+        "commit": "a74b222e6ff2a86581c779bbb89185ec45aea48c",
+        "generated_at": "2026-10-26T18:33:45-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/README.md"
+      ]
+    },
+    {
+      "id": "R-SEED42-BEST",
+      "label": "Spectra where seed 42 is the best seed",
+      "kind": "rate",
+      "value": 0.1,
+      "numerator": 10,
+      "denominator": 100,
+      "rate": 0.1,
+      "ci95": null,
+      "display": "10.0 % (10/100)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/summary.json"
+        ],
+        "json_pointers": [
+          "/by_category"
+        ],
+        "script": "private-archive/scripts/evaluation/seeds.py",
+        "commit": "a74b222e6ff2a86581c779bbb89185ec45aea48c",
+        "generated_at": "2026-10-26T18:33:45-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/README.md"
+      ]
+    },
+    {
+      "id": "R-QUADRANT-SS",
+      "label": "Stable topology and stable parameters",
+      "kind": "count",
+      "value": 22,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "22",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/quadrants.json"
+        ],
+        "json_pointers": [
+          "/overall/stable~1stable"
+        ],
+        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
+        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
+        "generated_at": "2026-10-26T21:28:25-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/quadrants.md"
+      ]
+    },
+    {
+      "id": "R-QUADRANT-SU",
+      "label": "Stable topology and unstable parameters",
+      "kind": "count",
+      "value": 3,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "3",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/quadrants.json"
+        ],
+        "json_pointers": [
+          "/overall/stable~1unstable"
+        ],
+        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
+        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
+        "generated_at": "2026-10-26T21:28:25-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/quadrants.md"
+      ]
+    },
+    {
+      "id": "R-QUADRANT-US",
+      "label": "Unstable topology and stable parameters",
+      "kind": "count",
+      "value": 64,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "64",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/quadrants.json"
+        ],
+        "json_pointers": [
+          "/overall/unstable~1stable"
+        ],
+        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
+        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
+        "generated_at": "2026-10-26T21:28:25-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/quadrants.md"
+      ]
+    },
+    {
+      "id": "R-QUADRANT-UU",
+      "label": "Unstable topology and unstable parameters",
+      "kind": "count",
+      "value": 11,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "11",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/seeds/quadrants.json"
+        ],
+        "json_pointers": [
+          "/overall/unstable~1unstable"
+        ],
+        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
+        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
+        "generated_at": "2026-10-26T21:28:25-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/seeds/quadrants.md"
+      ]
+    },
+    {
+      "id": "R-SEED-CANONICAL",
+      "label": "Seed-stable canonical topology",
+      "kind": "rate",
+      "value": 0.32,
+      "numerator": 32,
+      "denominator": 100,
+      "rate": 0.32,
+      "ci95": null,
+      "display": "32.0 % (32/100)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "Alias-normalised topology; 7/100 transitions are alias-only.",
+      "source": {
+        "files": [
+          "private-archive/paper/stability/final_stability.json"
+        ],
+        "json_pointers": [
+          "/canonical_stable"
+        ],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+        "generated_at": "2026-10-27T12:42:15+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-ALIAS-ONLY",
+      "label": "Alias-only stability transitions",
+      "kind": "count",
+      "value": 7,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "7",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/stability/final_stability.json"
+        ],
+        "json_pointers": [
+          "/alias_only_transitions"
+        ],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+        "generated_at": "2026-10-27T12:42:15+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-ALIAS-SELECTED",
+      "label": "Selected-circuit alias reductions",
+      "kind": "count",
+      "value": 20,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "20",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/stability/final_stability.json"
+        ],
+        "json_pointers": [
+          "/selected_aliases"
+        ],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+        "generated_at": "2026-10-27T12:42:15+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-ALIAS-CANDIDATES",
+      "label": "Candidate-pool aliases",
+      "kind": "count",
+      "value": 104,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "104",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "seed_stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/candidates/summary.json"
+        ],
+        "json_pointers": [
+          "/aliases"
+        ],
+        "script": "private-archive/scripts/evaluation/candidate_audit.py",
+        "commit": "e51fd91041009058158b482e724d1517381238c9",
+        "generated_at": "2026-10-27T07:53:11-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-CERT-HELDOUT-SEL-ONLY",
+      "label": "Held-out certified selection with uncertified reference",
+      "kind": "rate",
+      "value": 0.6125,
+      "numerator": 49,
+      "denominator": 80,
+      "rate": 0.6125,
+      "ci95": null,
+      "display": "61.3 % (49/80)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "internal_held_out",
+      "status": "certified",
+      "notes": "Dominant 2 x 2 cell on the held-out front.",
+      "source": {
+        "files": [
+          "private-archive/paper/certification/final_certification.json"
+        ],
+        "json_pointers": [
+          "/internal_held_out/cells/certified~1uncertified"
+        ],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+        "generated_at": "2026-10-27T12:42:15+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-CHANGES",
+      "label": "Development selections changed without diffusion protection",
+      "kind": "rate",
+      "value": 0.1287568306010929,
+      "numerator": 377,
+      "denominator": 2928,
+      "rate": 0.1287568306010929,
+      "ci95": null,
+      "display": "12.9 % (377/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "Window 8, protection off.",
+      "source": {
+        "files": [
+          "private-archive/paper/ablations/final_parsimony_protection.csv"
+        ],
+        "json_pointers": [],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
+        "generated_at": "2026-10-27T09:49:06-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-CANONICAL-OFF",
+      "label": "Development canonical agreement without diffusion protection",
+      "kind": "rate",
+      "value": 0.5963114754098361,
+      "numerator": 1746,
+      "denominator": 2928,
+      "rate": 0.5963114754098361,
+      "ci95": null,
+      "display": "59.6 % (1 746/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/ablations/final_parsimony_protection.csv"
+        ],
+        "json_pointers": [],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
+        "generated_at": "2026-10-27T09:49:06-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-CLASS-OFF",
+      "label": "Development class agreement without diffusion protection",
+      "kind": "rate",
+      "value": 0.6191939890710383,
+      "numerator": 1813,
+      "denominator": 2928,
+      "rate": 0.6191939890710383,
+      "ci95": null,
+      "display": "61.9 % (1 813/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/ablations/final_parsimony_protection.csv"
+        ],
+        "json_pointers": [],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
+        "generated_at": "2026-10-27T09:49:06-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-DIFFUSION-ON",
+      "label": "Development diffusion-containing selection with protection",
+      "kind": "rate",
+      "value": 0.35348360655737704,
+      "numerator": 1035,
+      "denominator": 2928,
+      "rate": 0.35348360655737704,
+      "ci95": null,
+      "display": "35.3 % (1 035/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/ablations/final_parsimony_protection.csv"
+        ],
+        "json_pointers": [],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
+        "generated_at": "2026-10-27T09:49:06-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-DIFFUSION-OFF",
+      "label": "Development diffusion-containing selection without protection",
+      "kind": "rate",
+      "value": 0.3907103825136612,
+      "numerator": 1144,
+      "denominator": 2928,
+      "rate": 0.3907103825136612,
+      "ci95": null,
+      "display": "39.1 % (1 144/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/ablations/final_parsimony_protection.csv"
+        ],
+        "json_pointers": [],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
+        "generated_at": "2026-10-27T09:49:06-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-FH-PROD-RMSE",
+      "label": "Held-frequency production median relative RMSE",
+      "kind": "scalar",
+      "value": 0.004735564033690975,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "4.74e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/predictive-validation/final_predictive.json"
+        ],
+        "json_pointers": [
+          "/production_median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+        "generated_at": "2026-10-27T12:42:38+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-FH-AICC-RMSE",
+      "label": "Held-frequency AICc-winner median relative RMSE",
+      "kind": "scalar",
+      "value": 0.006161890599643496,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "6.16e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/predictive-validation/final_predictive.json"
+        ],
+        "json_pointers": [
+          "/aicc_median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/finalize_data.py",
+        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+        "generated_at": "2026-10-27T12:42:38+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-NATIVE-TOP1",
+      "label": "AutoEIS native canonical top-1",
+      "kind": "rate",
+      "value": 0.16666666666666666,
+      "numerator": 1,
+      "denominator": 6,
+      "rate": 0.16666666666666666,
+      "ci95": null,
+      "display": "16.7 % (1/6)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_native",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_native/summary.json"
+        ],
+        "json_pointers": [
+          "/canonical_matches",
+          "/attempted"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_native.py",
+        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
+        "generated_at": "2026-10-26T21:23:31-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-NATIVE-CLASS",
+      "label": "AutoEIS native class top-1",
+      "kind": "rate",
+      "value": 0.3333333333333333,
+      "numerator": 2,
+      "denominator": 6,
+      "rate": 0.3333333333333333,
+      "ci95": null,
+      "display": "33.3 % (2/6)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_native",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_native/summary.json"
+        ],
+        "json_pointers": [
+          "/class_matches",
+          "/attempted"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_native.py",
+        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
+        "generated_at": "2026-10-26T21:23:31-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-NATIVE-RMSE",
+      "label": "AutoEIS native median relative RMSE",
+      "kind": "scalar",
+      "value": 0.03462946094258946,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "3.46e-2",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_native",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_native/summary.json"
+        ],
+        "json_pointers": [
+          "/median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_native.py",
+        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
+        "generated_at": "2026-10-26T21:23:31-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-NATIVE-SECONDS",
+      "label": "AutoEIS native median seconds",
+      "kind": "scalar",
+      "value": 61.6756906945011,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "61.7 s",
+      "display_ci": null,
+      "unit": "s",
+      "scope": "external_native",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_native/summary.json"
+        ],
+        "json_pointers": [
+          "/median_seconds"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_native.py",
+        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
+        "generated_at": "2026-10-26T21:23:31-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-DEFAULT-RMSE",
+      "label": "AutoEIS default-hyperparameter check relative RMSE",
+      "kind": "scalar",
+      "value": 0.005491967636781312,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.49e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_default",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_native_default/summary.json"
+        ],
+        "json_pointers": [
+          "/median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_native.py",
+        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
+        "generated_at": "2026-10-26T21:23:31-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-TOP1",
+      "label": "Harmonized candidate-set top-1 agreement",
+      "kind": "rate",
+      "value": 0.47619047619047616,
+      "numerator": 10,
+      "denominator": 21,
+      "rate": 0.47619047619047616,
+      "ci95": null,
+      "display": "47.6 % (10/21)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_harmonized",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/harmonized/summary.json"
+        ],
+        "json_pointers": [
+          "/top1_agreement",
+          "/spectra"
+        ],
+        "script": "private-archive/scripts/evaluation/harmonized.py",
+        "commit": "104caeda901b620bd2be14694205dacdffbce99f",
+        "generated_at": "2026-10-26T18:58:32-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-ENGINE-RMSE",
+      "label": "Harmonized workspace median RMSE",
+      "kind": "scalar",
+      "value": 0.005375126778879215,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.38e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_harmonized",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/harmonized/summary.json"
+        ],
+        "json_pointers": [
+          "/median_engine_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/harmonized.py",
+        "commit": "104caeda901b620bd2be14694205dacdffbce99f",
+        "generated_at": "2026-10-26T18:58:32-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-AUTOEIS-RMSE",
+      "label": "Harmonized AutoEIS median RMSE",
+      "kind": "scalar",
+      "value": 0.00560430260414561,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.60e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_harmonized",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/harmonized/summary.json"
+        ],
+        "json_pointers": [
+          "/median_autoeis_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/harmonized.py",
+        "commit": "104caeda901b620bd2be14694205dacdffbce99f",
+        "generated_at": "2026-10-26T18:58:32-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-SAME-RMSE",
+      "label": "AutoEIS same-topology median RMSE",
+      "kind": "scalar",
+      "value": 0.005594357294642008,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.59e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_same_topology",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/median_auto_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_audit.py",
+        "commit": "86aa75d339be30eeca037c10184bf000325069ff",
+        "generated_at": "2026-10-26T18:20:35-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-SAME-ORACLE",
+      "label": "Workspace oracle same-topology median RMSE",
+      "kind": "scalar",
+      "value": 0.005445552339944891,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.45e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_same_topology",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/median_ours_oracle_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_audit.py",
+        "commit": "86aa75d339be30eeca037c10184bf000325069ff",
+        "generated_at": "2026-10-26T18:20:35-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-AUTOEIS-SAME-PARAM",
+      "label": "AutoEIS same-topology median parameter recovery",
+      "kind": "scalar",
+      "value": 0.003835257227616963,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "3.84e-3",
+      "display_ci": null,
+      "unit": "relative error",
+      "scope": "external_same_topology",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/autoeis_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/median_parameter_recovery"
+        ],
+        "script": "private-archive/scripts/evaluation/autoeis_audit.py",
+        "commit": "86aa75d339be30eeca037c10184bf000325069ff",
+        "generated_at": "2026-10-26T18:20:35-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-IMP-RSS-OURS",
+      "label": "impedance.py control: workspace median relative RSS",
+      "kind": "scalar",
+      "value": 3.1108071033762844e-05,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "3.111e-5",
+      "display_ci": null,
+      "unit": "relative RSS",
+      "scope": "external_same_topology",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/external_tools/impedancepy_same_topology/results.csv"
+        ],
+        "json_pointers": [
+          "/impedance_rss_relative",
+          "/ours_rss_relative"
+        ],
+        "script": "private-archive/scripts/eislibs_compare.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/external_tools/README.md"
+      ]
+    },
+    {
+      "id": "R-FH-BLOCK-COVERAGE",
+      "label": "Frequency holdout block coverage",
+      "kind": "rate",
+      "value": 0.75,
+      "numerator": 18,
+      "denominator": 24,
+      "rate": 0.75,
+      "ci95": null,
+      "display": "75.0 % (18/24)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/block/successful",
+          "/by_scheme/block/runs"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/robustness/frequency_holdout/summary.md"
+      ]
+    },
+    {
+      "id": "R-FH-BLOCK-RMSE",
+      "label": "Frequency holdout block median relative RMSE",
+      "kind": "scalar",
+      "value": 0.0019345341342836614,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "1.9e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/block/median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-FH-HIGH-TAIL-COVERAGE",
+      "label": "Frequency holdout high_tail coverage",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (24/24)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/high_tail/successful",
+          "/by_scheme/high_tail/runs"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/robustness/frequency_holdout/summary.md"
+      ]
+    },
+    {
+      "id": "R-FH-HIGH-TAIL-RMSE",
+      "label": "Frequency holdout high_tail median relative RMSE",
+      "kind": "scalar",
+      "value": 0.03666450615829428,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "3.7e-2",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/high_tail/median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-FH-INTERLEAVED-COVERAGE",
+      "label": "Frequency holdout interleaved coverage",
+      "kind": "rate",
+      "value": 0.9583333333333334,
+      "numerator": 23,
+      "denominator": 24,
+      "rate": 0.9583333333333334,
+      "ci95": null,
+      "display": "95.8 % (23/24)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/interleaved/successful",
+          "/by_scheme/interleaved/runs"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/robustness/frequency_holdout/summary.md"
+      ]
+    },
+    {
+      "id": "R-FH-INTERLEAVED-RMSE",
+      "label": "Frequency holdout interleaved median relative RMSE",
+      "kind": "scalar",
+      "value": 0.006549629455589229,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "6.6e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/interleaved/median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-FH-LOW-TAIL-COVERAGE",
+      "label": "Frequency holdout low_tail coverage",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 24,
+      "denominator": 24,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (24/24)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/low_tail/successful",
+          "/by_scheme/low_tail/runs"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/robustness/frequency_holdout/summary.md"
+      ]
+    },
+    {
+      "id": "R-FH-LOW-TAIL-RMSE",
+      "label": "Frequency holdout low_tail median relative RMSE",
+      "kind": "scalar",
+      "value": 0.023979798704915897,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2.4e-2",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/low_tail/median_relative_rmse"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-FH-RANDOM-1-COVERAGE",
+      "label": "Frequency holdout random-1 coverage",
+      "kind": "rate",
+      "value": 0.9166666666666666,
+      "numerator": 22,
+      "denominator": 24,
+      "rate": 0.9166666666666666,
+      "ci95": null,
+      "display": "91.7 % (22/24)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/random-1/successful",
+          "/by_scheme/random-1/runs"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/robustness/frequency_holdout/summary.md"
+      ]
+    },
+    {
+      "id": "R-FH-RANDOM-5-COVERAGE",
+      "label": "Frequency holdout random-5 coverage",
+      "kind": "rate",
+      "value": 0.9166666666666666,
+      "numerator": 22,
+      "denominator": 24,
+      "rate": 0.9166666666666666,
+      "ci95": null,
+      "display": "91.7 % (22/24)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme/random-5/successful",
+          "/by_scheme/random-5/runs"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/robustness/frequency_holdout/README.md",
+        "private-archive/paper/robustness/frequency_holdout/summary.md"
+      ]
+    },
+    {
+      "id": "R-FH-RANDOM-RMSE",
+      "label": "Frequency holdout random-split RMSE range",
+      "kind": "text",
+      "value": "1.2e-3–3.8e-3",
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "1.2e-3–3.8e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "Range over the five repeated missing-at-random splits.",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/frequency_holdout/README.md"
+      ]
+    },
+    {
+      "id": "R-FH-LEAKAGE-RANGE",
+      "label": "Frequency holdout leakage diagnostic range",
+      "kind": "text",
+      "value": "8.8e-4–3.3e-3",
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "1.0e-3–3.3e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "Lower bound from the full-data fit on the withheld points; diagnostic only.",
+      "source": {
+        "files": [
+          "private-archive/paper/robustness/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme"
+        ],
+        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
+        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
+        "generated_at": "2026-10-26T18:01:21-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/robustness/frequency_holdout/README.md"
+      ]
+    },
+    {
+      "id": "R-FROZEN500-CANONICAL",
+      "label": "frozen500 canonical label agreement",
+      "kind": "rate",
+      "value": 0.802734375,
+      "numerator": 411,
+      "denominator": 512,
+      "rate": 0.802734375,
+      "ci95": {
+        "low": 0.7660658916314913,
+        "high": 0.8348939472862946
+      },
+      "display": "80.3 % (411/512)",
+      "display_ci": "80.3 % (411/512); 95 % CI 76.6–83.5",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/reevaluation/summary.json"
+        ],
+        "json_pointers": [
+          "/banks/frozen500/conditional_canonical_agreement"
+        ],
+        "script": "private-archive/scripts/evaluation/run.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:06:01+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md"
+      ]
+    },
+    {
+      "id": "R-B7-DEV-CPR",
+      "label": "B7 no-abstention development CPR",
+      "kind": "rate",
+      "value": 0.7713034691815426,
+      "numerator": 2290,
+      "denominator": 2969,
+      "rate": 0.7713034691815426,
+      "ci95": {
+        "low": 0.7558513389759474,
+        "high": 0.786054451263897
+      },
+      "display": "77.1 % (2 290/2 969)",
+      "display_ci": "77.1 % (2 290/2 969); 95 % CI 75.6–78.6",
+      "unit": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/internal_baselines/stored_baselines.json"
+        ],
+        "json_pointers": [
+          "/B7_no_abstention/cpr/development/positive"
+        ],
+        "script": "private-archive/scripts/evaluation/baselines.py",
+        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
+        "generated_at": "2026-10-26T20:24:04+00:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/internal_baselines/README.md"
+      ]
+    },
+    {
+      "id": "R-FIRST-COVERAGE",
+      "label": "First confirmation coverage",
+      "kind": "rate",
+      "value": 0.8666666666666667,
+      "numerator": 130,
+      "denominator": 150,
+      "rate": 0.8666666666666667,
+      "ci95": null,
+      "display": "86.7 % (130/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "first-confirmation",
+      "status": "certified",
+      "notes": "QC on the split training subset; NO-GO.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/first-confirmation/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/first-confirmation.py",
+        "commit": "ca7c88cbd43d1f537a89de68dbf76f787e69c9b4",
+        "generated_at": "2026-10-29T14:34:00-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FIRST-TOP5",
+      "label": "First confirmation Top-5 truth on the labelled subset",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (20/20)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "first-confirmation",
+      "status": "certified",
+      "notes": "Twenty labelled synthetic spectra.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/first-confirmation/summary.json"
+        ],
+        "json_pointers": [
+          "/top5_truth",
+          "/labelled"
+        ],
+        "script": "private-archive/scripts/development/first-confirmation.py",
+        "commit": "ca7c88cbd43d1f537a89de68dbf76f787e69c9b4",
+        "generated_at": "2026-10-29T14:34:00-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-REPLAY-COVERAGE",
+      "label": "Diagnostic replay coverage",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 150,
+      "denominator": 150,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (150/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "diagnostic_replay",
+      "status": "certified",
+      "notes": "Diagnostic only; the set stays closed.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/diagnostic-replay/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/first-confirmation.py",
+        "commit": "c83b5566c5da03aa65d3822a5a70df5566c17bec",
+        "generated_at": "2026-10-29T17:37:16-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR1-COVERAGE",
+      "label": "Corrected run 1 confirmation coverage",
+      "kind": "rate",
+      "value": 0.5466666666666666,
+      "numerator": 82,
+      "denominator": 150,
+      "rate": 0.5466666666666666,
+      "ci95": null,
+      "display": "54.7 % (82/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-1_r1",
+      "status": "certified",
+      "notes": "Parameter-ratio clause over-strict; NO-GO.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-1/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "5b44036f83e29a08251bea1c7ad75b8a050b283d",
+        "generated_at": "2026-10-29T19:57:29-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR1-TRAIN",
+      "label": "Corrected run 1 train-subset-insufficient spectra",
+      "kind": "rate",
+      "value": 0.4533333333333333,
+      "numerator": 68,
+      "denominator": 150,
+      "rate": 0.4533333333333333,
+      "ci95": null,
+      "display": "45.3 % (68/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-1_r1",
+      "status": "certified",
+      "notes": "Sixty-three of them were ratio-only.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-1/summary.json"
+        ],
+        "json_pointers": [
+          "/train_subset_insufficient",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "5b44036f83e29a08251bea1c7ad75b8a050b283d",
+        "generated_at": "2026-10-29T19:57:29-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR2-COVERAGE",
+      "label": "Corrected run 2 confirmation coverage",
+      "kind": "rate",
+      "value": 0.96,
+      "numerator": 144,
+      "denominator": 150,
+      "rate": 0.96,
+      "ci95": null,
+      "display": "96.0 % (144/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-2",
+      "status": "certified",
+      "notes": "Ratio clause demoted to a warning; GO.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR2-TOP1",
+      "label": "Corrected run 2 Top-1 truth",
+      "kind": "rate",
+      "value": 0.5,
+      "numerator": 5,
+      "denominator": 10,
+      "rate": 0.5,
+      "ci95": null,
+      "display": "50.0 % (5/10)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-2",
+      "status": "certified",
+      "notes": "Secondary endpoint: ten labelled synthetic spectra.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+        ],
+        "json_pointers": [
+          "/top1_truth",
+          "/labelled"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR2-TOP5",
+      "label": "Corrected run 2 Top-5 truth",
+      "kind": "rate",
+      "value": 0.9,
+      "numerator": 9,
+      "denominator": 10,
+      "rate": 0.9,
+      "ci95": null,
+      "display": "90.0 % (9/10)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-2",
+      "status": "certified",
+      "notes": "Secondary endpoint.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+        ],
+        "json_pointers": [
+          "/top5_truth",
+          "/labelled"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR2-TRAIN",
+      "label": "Corrected run 2 train-subset-insufficient spectra",
+      "kind": "rate",
+      "value": 0.03333333333333333,
+      "numerator": 5,
+      "denominator": 150,
+      "rate": 0.03333333333333333,
+      "ci95": null,
+      "display": "3.3 % (5/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-2",
+      "status": "certified",
+      "notes": "Structural insufficiency only.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+        ],
+        "json_pointers": [
+          "/train_subset_insufficient",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FINAL-COVERAGE",
+      "label": "Sealed final test coverage",
+      "kind": "rate",
+      "value": 0.96,
+      "numerator": 96,
+      "denominator": 100,
+      "rate": 0.96,
+      "ci95": null,
+      "display": "96.0 % (96/100)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-final-test",
+      "status": "certified",
+      "notes": "Opened once after the r2 GO.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/sealed-final-test/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/sealed-final-test.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FINAL-TOP5",
+      "label": "Sealed final test Top-5 truth",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 6,
+      "denominator": 6,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (6/6)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-final-test",
+      "status": "certified",
+      "notes": "Secondary endpoint.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/sealed-final-test/summary.json"
+        ],
+        "json_pointers": [
+          "/top5_truth",
+          "/labelled"
+        ],
+        "script": "private-archive/scripts/development/sealed-final-test.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FINAL-TRAIN",
+      "label": "Sealed final test train-subset-insufficient spectra",
+      "kind": "rate",
+      "value": 0.04,
+      "numerator": 4,
+      "denominator": 100,
+      "rate": 0.04,
+      "ci95": null,
+      "display": "4.0 % (4/100)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-final-test",
+      "status": "certified",
+      "notes": "Structural insufficiency only.",
+      "source": {
+        "files": [
+          "private-archive/paper/development/sealed-final-test/summary.json"
+        ],
+        "json_pointers": [
+          "/train_subset_insufficient",
+          "/sample"
+        ],
+        "script": "private-archive/scripts/development/sealed-final-test.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FIRST-RMSE",
+      "label": "First confirmation median train-only relative RMSE",
+      "kind": "scalar",
+      "value": 0.0024899402694486825,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2.49e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "first-confirmation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/development/first-confirmation/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "private-archive/scripts/development/first-confirmation.py",
+        "commit": "ca7c88cbd43d1f537a89de68dbf76f787e69c9b4",
+        "generated_at": "2026-10-29T14:34:00-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-REPLAY-RMSE",
+      "label": "Diagnostic replay median train-only relative RMSE",
+      "kind": "scalar",
+      "value": 0.004311558574736628,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "4.31e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "diagnostic_replay",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/development/diagnostic-replay/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "private-archive/scripts/development/first-confirmation.py",
+        "commit": "c83b5566c5da03aa65d3822a5a70df5566c17bec",
+        "generated_at": "2026-10-29T17:37:16-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR1-RMSE",
+      "label": "Corrected run 1 median train-only relative RMSE",
+      "kind": "scalar",
+      "value": 0.007523308572244787,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "7.52e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "corrected-confirmation-1_r1",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-1/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "5b44036f83e29a08251bea1c7ad75b8a050b283d",
+        "generated_at": "2026-10-29T19:57:29-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR2-RMSE",
+      "label": "Corrected run 2 median train-only relative RMSE",
+      "kind": "scalar",
+      "value": 0.005293666624685521,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.29e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "corrected-confirmation-2",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORR2-MRR",
+      "label": "Corrected run 2 mean reciprocal rank",
+      "kind": "scalar",
+      "value": 0.6416666666666666,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.642",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corrected-confirmation-2",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+        ],
+        "json_pointers": [
+          "/mrr"
+        ],
+        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FINAL-RMSE",
+      "label": "Sealed final test median train-only relative RMSE",
+      "kind": "scalar",
+      "value": 0.006142856279506507,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "6.14e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "sealed-final-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "private-archive/paper/development/sealed-final-test/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "private-archive/scripts/development/sealed-final-test.py",
+        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
+        "generated_at": "2026-10-29T20:31:48-03:00"
+      },
+      "used_in": [
+        "private-archive/paper/manuscript/MAIN.md",
+        "private-archive/paper/supplement/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-EQ-SUCCESS",
+      "label": "Equation-equivalence successful vectors",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 160,
+      "denominator": 160,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (160/160)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Eight elements, 20 vectors per element, 60 frequencies.",
+      "source": {
+        "files": [
+          "paper/evidence/equation_equivalence/summary.json"
+        ],
+        "json_pointers": [
+          "/successful",
+          "/attempted"
+        ],
+        "script": "private-archive/equation_equivalence.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-28"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-EQ-MAX",
+      "label": "Maximum relative complex error against pyimpspec",
+      "kind": "scalar",
+      "value": 1.5348978390537199e-15,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "1.53e-15",
+      "display_ci": null,
+      "unit": "relative",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Largest element-level maximum over the eight elements; tolerance 1e-6.",
+      "source": {
+        "files": [
+          "paper/evidence/equation_equivalence/summary.json"
+        ],
+        "json_pointers": [
+          "/by_element"
+        ],
+        "script": "private-archive/equation_equivalence.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-28"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-PYIMPSPEC-COVERAGE",
+      "label": "pyimpspec same-topology coverage",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 480,
+      "denominator": 480,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (480/480)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "pyimpspec 5.2.0, 480 synthetic spectra, same topology.",
+      "source": {
+        "files": [
+          "paper/evidence/pyimpspec_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/successful",
+          "/attempted"
+        ],
+        "script": "private-archive/pyimpspec_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-27"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-PYIMPSPEC-RMSE",
+      "label": "pyimpspec same-topology median relative RMSE",
+      "kind": "scalar",
+      "value": 0.005686702155483076,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.69e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Same-topology fitting control.",
+      "source": {
+        "files": [
+          "paper/evidence/pyimpspec_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/median_relative_rmse"
+        ],
+        "script": "private-archive/pyimpspec_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-27"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-PYIMPSPEC-RSS",
+      "label": "pyimpspec same-topology median relative RSS",
+      "kind": "scalar",
+      "value": 3.233858569042144e-05,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "3.23e-5",
+      "display_ci": null,
+      "unit": "relative RSS",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Same-topology fitting control.",
+      "source": {
+        "files": [
+          "paper/evidence/pyimpspec_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/median_relative_rss"
+        ],
+        "script": "private-archive/pyimpspec_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-27"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-PYIMPSPEC-PARAM",
+      "label": "pyimpspec same-topology median parameter recovery",
+      "kind": "scalar",
+      "value": 0.0005917435051967601,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.92e-4",
+      "display_ci": null,
+      "unit": "relative",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Same-topology fitting control.",
+      "source": {
+        "files": [
+          "paper/evidence/pyimpspec_same_topology/summary.json"
+        ],
+        "json_pointers": [
+          "/median_parameter_recovery"
+        ],
+        "script": "private-archive/pyimpspec_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-27"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-147-TOP1",
+      "label": "Harmonized 147 top-1 agreement",
+      "kind": "rate",
+      "value": 0.46938775510204084,
+      "numerator": 69,
+      "denominator": 147,
+      "rate": 0.46938775510204084,
+      "ci95": null,
+      "display": "46.9 % (69/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Top-1 agreement on the 147-spectrum harmonized set.",
+      "source": {
+        "files": [
+          "paper/evidence/harmonized_150/summary.json"
+        ],
+        "json_pointers": [
+          "/top1_agreement",
+          "/spectra"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-147-ENGINE",
+      "label": "Harmonized 147 workspace truth",
+      "kind": "rate",
+      "value": 0.3333333333333333,
+      "numerator": 49,
+      "denominator": 147,
+      "rate": 0.3333333333333333,
+      "ci95": null,
+      "display": "33.3 % (49/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Workspace truth recovery on the harmonized set.",
+      "source": {
+        "files": [
+          "paper/evidence/harmonized_150/summary.json"
+        ],
+        "json_pointers": [
+          "/engine_truth",
+          "/spectra"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-147-AUTOEIS",
+      "label": "Harmonized 147 AutoEIS truth",
+      "kind": "rate",
+      "value": 0.3945578231292517,
+      "numerator": 58,
+      "denominator": 147,
+      "rate": 0.3945578231292517,
+      "ci95": null,
+      "display": "39.5 % (58/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "AutoEIS truth recovery on the harmonized set.",
+      "source": {
+        "files": [
+          "paper/evidence/harmonized_150/summary.json"
+        ],
+        "json_pointers": [
+          "/autoeis_truth",
+          "/spectra"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-NATIVE-147-ENGINE",
+      "label": "Native 147 workspace answered",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 147,
+      "denominator": 147,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (147/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Workspace answered on the native 147-spectrum set.",
+      "source": {
+        "files": [
+          "paper/evidence/autoeis_native_147/summary.json"
+        ],
+        "json_pointers": [
+          "/attempted"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-NATIVE-147-AUTOEIS",
+      "label": "Native 147 AutoEIS answered",
+      "kind": "rate",
+      "value": 0.7414965986394558,
+      "numerator": 109,
+      "denominator": 147,
+      "rate": 0.7414965986394558,
+      "ci95": null,
+      "display": "74.1 % (109/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "AutoEIS answered on the native 147-spectrum set.",
+      "source": {
+        "files": [
+          "paper/evidence/autoeis_native_147/summary.json"
+        ],
+        "json_pointers": [
+          "/successful",
+          "/attempted"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-NATIVE-147-ENGINE-TRUTH",
+      "label": "Native 147 workspace canonical truth",
+      "kind": "rate",
+      "value": 0.8231292517006803,
+      "numerator": 121,
+      "denominator": 147,
+      "rate": 0.8231292517006803,
+      "ci95": null,
+      "display": "82.3 % (121/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Workspace canonical truth on the native set.",
+      "source": {
+        "files": [
+          "paper/evidence/autoeis_native_147/summary.json"
+        ],
+        "json_pointers": [
+          "/note"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-NATIVE-147-AUTOEIS-TRUTH",
+      "label": "Native 147 AutoEIS canonical truth",
+      "kind": "rate",
+      "value": 0.07482993197278912,
+      "numerator": 11,
+      "denominator": 147,
+      "rate": 0.07482993197278912,
+      "ci95": null,
+      "display": "7.5 % (11/147)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "AutoEIS canonical truth on the native set.",
+      "source": {
+        "files": [
+          "paper/evidence/autoeis_native_147/summary.json"
+        ],
+        "json_pointers": [
+          "/canonical_matches",
+          "/attempted"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-EQUALCPU-14-ENGINE",
+      "label": "Equal-CPU 14 workspace answered",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 14,
+      "denominator": 14,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "100.0 % (14/14)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "Workspace answered in the 14-spectrum equal-CPU subset.",
+      "source": {
+        "files": [
+          "paper/evidence/harmonized_150/summary.json"
+        ],
+        "json_pointers": [
+          "/spectra"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-EQUALCPU-14-AUTOEIS",
+      "label": "Equal-CPU 14 AutoEIS answered",
+      "kind": "rate",
+      "value": 0.14285714285714285,
+      "numerator": 2,
+      "denominator": 14,
+      "rate": 0.14285714285714285,
+      "ci95": null,
+      "display": "14.3 % (2/14)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "external_controls",
+      "status": "certified",
+      "notes": "AutoEIS answered in the equal-CPU subset.",
+      "source": {
+        "files": [
+          "paper/evidence/harmonized_150/summary.json"
+        ],
+        "json_pointers": [
+          "/spectra"
+        ],
+        "script": "private-archive/external_audit.py",
+        "commit": "private-archive",
+        "generated_at": "2026-10-29"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    }
+  ]
+}

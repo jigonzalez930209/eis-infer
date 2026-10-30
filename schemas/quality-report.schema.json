@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/quality-report.schema.json",
+  "title": "MeasurementQualityReport",
+  "description": "Two-layer quality contract: the measurement report always describes the full ingested spectrum, and the training-subset report describes the split. They never share a reason code.",
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quality_score", "usable_for_fitting", "point_count", "frequency_decades", "points_per_decade", "qc_scope"],
+      "properties": {
+        "quality_score": {"type": "number", "minimum": 0, "maximum": 1},
+        "usable_for_fitting": {"type": "boolean"},
+        "usable_for_training": {"type": "boolean"},
+        "point_count": {"type": "integer", "minimum": 0},
+        "frequency_decades": {"type": "number", "minimum": 0},
+        "points_per_decade": {"type": "number", "minimum": 0},
+        "duplicate_count": {"type": "integer", "minimum": 0},
+        "missing_frequency_count": {"type": "integer", "minimum": 0},
+        "outlier_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "estimated_noise": {"type": "number", "minimum": 0},
+        "inductive_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "dominant_sign": {"type": "string"},
+        "phase_continuity": {"type": "number"},
+        "magnitude_continuity": {"type": "number"},
+        "suspected_drift": {"type": "boolean"},
+        "saturation": {"type": "boolean"},
+        "abrupt_change_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "qc_scope": {"const": "full_measurement"}
+      }
+    },
+    "train_sufficiency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "point_count", "frequency_decades", "points_per_decade", "disjoint", "reason_codes"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["sufficient", "marginal", "insufficient"]
+        },
+        "point_count": {"type": "integer", "minimum": 0},
+        "frequency_decades": {"type": "number", "minimum": 0},
+        "points_per_decade": {"type": "number", "minimum": 0},
+        "frequency_min_hz": {"type": "number", "minimum": 0},
+        "frequency_max_hz": {"type": "number", "minimum": 0},
+        "train_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "disjoint": {"type": "boolean"},
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "train_too_few_points",
+              "train_frequency_span_insufficient",
+              "train_density_insufficient",
+              "train_fraction_insufficient",
+              "train_parameter_ratio_insufficient",
+              "split_not_disjoint"
+            ]
+          }
+        },
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["measurement"],
+  "properties": {
+    "measurement": {"$ref": "#/$defs/measurement"},
+    "train_sufficiency": {"$ref": "#/$defs/train_sufficiency"}
+  }
+}

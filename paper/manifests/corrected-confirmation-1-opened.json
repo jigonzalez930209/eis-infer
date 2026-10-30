@@ -1,0 +1,18 @@
+{
+  "manifest": "corrected-confirmation-1_opened",
+  "opened": true,
+  "date": "2026-10-29",
+  "authorization": "audits/the first framework_1_CONFIRMATION_AUTHORIZATION.md",
+  "authorization_sha256": "b1cb2205a2c0414e9263050ecb085dc2890dc00f0922ab2a543995f8c7b8fc11",
+  "sealed_manifest_sha256": "58c1f52ab9fbb8b12b389ea011c5585d50318d5134f8fa13784a7076f343c18b",
+  "freeze_tag": "public-release",
+  "campaign": "paper/development/corrected-confirmation-1",
+  "summary_sha256": "d03db384b932cf4e3febd868f604dfd5e2d8bae5aa3e9d749975439a4b30424e",
+  "per_spectrum_sha256": "5d25134367a7954bf4bbb7b4160fc9ffcfbff528fb3c71fae5ea4d36ae2c8239",
+  "sample": 150,
+  "answered": 82,
+  "coverage": 0.5466666666666666,
+  "gate_pass": false,
+  "verdict": "NO-GO",
+  "note": "Opened once. The set is closed for confirmation purposes; a rerun is a replay."
+}

@@ -1,0 +1,1567 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs.local/schemas/result.schema.json",
+  "title": "Result contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "engine_commit",
+    "library_version",
+    "config_hash",
+    "dataset_hash",
+    "run_id",
+    "spectrum_id",
+    "seed",
+    "candidate",
+    "fit",
+    "ranking",
+    "decision",
+    "multistarts",
+    "stability",
+    "error",
+    "migration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "engine_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "library_version": {
+      "type": "string"
+    },
+    "config_hash": {
+      "type": "string"
+    },
+    "dataset_hash": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "spectrum_id": {
+      "type": "string"
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "candidate": {
+      "$ref": "#/$defs/candidate_section"
+    },
+    "fit": {
+      "$ref": "#/$defs/fit_section"
+    },
+    "ranking": {
+      "$ref": "#/$defs/ranking"
+    },
+    "decision": {
+      "$ref": "#/$defs/decision"
+    },
+    "multistarts": {
+      "$ref": "#/$defs/multistarts"
+    },
+    "stability": {
+      "$ref": "#/$defs/stability"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/typed_error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "migration": {
+      "$ref": "#/$defs/migration"
+    },
+    "split": {
+      "$ref": "#/$defs/split_evidence"
+    },
+    "top5_uncertainty": {
+      "$ref": "#/$defs/top5_uncertainty"
+    },
+    "confidence_set": {
+      "$ref": "#/$defs/confidence_set"
+    },
+    "model_set_decision": {
+      "$ref": "#/$defs/model_set_decision"
+    }
+  },
+  "$defs": {
+    "candidate_section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definitions"
+      ],
+      "properties": {
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "circuit",
+              "sources"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "circuit": {
+                "type": "string"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fit_section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attempts",
+        "fitted"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fit_attempt"
+          }
+        },
+        "fitted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fitted_candidate"
+          }
+        }
+      }
+    },
+    "fit_attempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "circuit",
+        "termination_reason",
+        "optimizer_terminated",
+        "fit_certified",
+        "active_bound_count",
+        "active_bound_parameters",
+        "nan_or_overflow",
+        "singular_normal_matrix",
+        "line_search_failure",
+        "warnings"
+      ],
+      "properties": {
+        "circuit": {
+          "type": "string"
+        },
+        "termination_reason": {
+          "type": "string"
+        },
+        "optimizer_terminated": {
+          "type": "boolean"
+        },
+        "fit_certified": {
+          "type": "boolean"
+        },
+        "certification": {
+          "type": "string"
+        },
+        "certification_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "iteration_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "function_evaluation_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "gradient_norm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "step_norm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "objective_delta": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "active_bound_count": {
+          "type": "integer"
+        },
+        "active_bound_parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "normal_matrix_condition_estimate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "jacobian_rank": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nan_or_overflow": {
+          "type": "boolean"
+        },
+        "singular_normal_matrix": {
+          "type": "boolean"
+        },
+        "line_search_failure": {
+          "type": "boolean"
+        },
+        "rss": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fitted_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "circuit",
+        "sources",
+        "parameters",
+        "covariance_available",
+        "warnings"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "circuit": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "covariance_available": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ranking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_objective_winner",
+        "raw_aicc_winner",
+        "post_parsimony_winner",
+        "returned_decision",
+        "entries",
+        "stage_changes"
+      ],
+      "properties": {
+        "raw_objective_winner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_aicc_winner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "post_parsimony_winner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "returned_decision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidate_set_hash_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidate_set_hash_canonical": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_top5": {
+          "$ref": "#/$defs/top_k"
+        },
+        "policy_top5": {
+          "$ref": "#/$defs/top_k"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ranking_entry"
+          }
+        },
+        "stage_changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stage_change"
+          }
+        }
+      }
+    },
+    "ranked_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank_raw",
+        "rank_policy",
+        "name",
+        "circuit",
+        "canonical",
+        "class",
+        "sources",
+        "parameters",
+        "rss",
+        "relative_rmse",
+        "aic",
+        "aicc",
+        "bic",
+        "delta_aicc",
+        "weight",
+        "certified",
+        "identifiable",
+        "discarded",
+        "diffusion_elements",
+        "inductance_elements",
+        "cpe_elements",
+        "policy_reason"
+      ],
+      "properties": {
+        "rank_raw": {
+          "type": "integer"
+        },
+        "rank_policy": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "circuit": {
+          "type": "string"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "integer"
+        },
+        "rss": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delta_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "certified": {
+          "type": "boolean"
+        },
+        "identifiable": {
+          "type": "boolean"
+        },
+        "discarded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diffusion_elements": {
+          "type": "integer"
+        },
+        "inductance_elements": {
+          "type": "integer"
+        },
+        "cpe_elements": {
+          "type": "integer"
+        },
+        "policy_reason": {
+          "type": "string"
+        }
+      }
+    },
+    "top_k": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "k",
+        "truncated",
+        "models"
+      ],
+      "properties": {
+        "k": {
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ranked_model"
+          }
+        }
+      }
+    },
+    "ranking_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank",
+        "name",
+        "circuit",
+        "aicc",
+        "delta_aicc",
+        "weight",
+        "relative_rmse",
+        "parameters",
+        "converged",
+        "identifiable",
+        "discarded"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "circuit": {
+          "type": "string"
+        },
+        "aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delta_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "parameters": {
+          "type": "integer"
+        },
+        "converged": {
+          "type": "boolean"
+        },
+        "identifiable": {
+          "type": "boolean"
+        },
+        "discarded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stage_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "from",
+        "to",
+        "reason"
+      ],
+      "properties": {
+        "stage": {
+          "type": "string"
+        },
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "abstain",
+        "selected",
+        "selected_circuit",
+        "reason",
+        "warnings",
+        "equivalent_variants",
+        "active_frequencies"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "abstain": {
+          "type": "boolean"
+        },
+        "selected": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selected_circuit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "equivalent_variants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active_frequencies": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "data_valid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "effective_max_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "multistarts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "root_seed",
+        "starts_requested",
+        "starts_observed",
+        "starts",
+        "note"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "root_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "starts_requested": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "starts_observed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "starts_valid": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "starts_converged": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "unique_solutions": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "approximate_basins": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "basin_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Clusters of the screening solutions at the normalized log-range threshold."
+        },
+        "supported_basins": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Basins with at least 10 % of the valid starts."
+        },
+        "multimodal": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "More than one basin at the clustering threshold."
+        },
+        "basin_sweep": {
+          "type": "array",
+          "description": "Cluster counts at the diagnostic basin-threshold sweep.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "threshold",
+              "basins",
+              "supported_basins",
+              "multimodal"
+            ],
+            "properties": {
+              "threshold": {
+                "type": "number"
+              },
+              "basins": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "supported_basins": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "multimodal": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "starts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start_index",
+              "root_seed",
+              "screening_cost",
+              "final_cost",
+              "refined",
+              "converged",
+              "stalled",
+              "iterations"
+            ],
+            "properties": {
+              "start_index": {
+                "type": "integer"
+              },
+              "root_seed": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "start_seed": {
+                "type": "integer"
+              },
+              "screening_cost": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "final_cost": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "refined": {
+                "type": "boolean"
+              },
+              "converged": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "stalled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "iterations": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "initial_parameters": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                }
+              },
+              "final_parameters": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "runs",
+        "note"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "runs": {
+          "type": "integer"
+        },
+        "modal_top1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modal_top1_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "modal_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modal_class_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "topology_entropy": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "normalized_entropy": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "modal_margin": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "production_seed_matches_modal": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "typed_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "context"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "input_invalid",
+            "no_candidates",
+            "all_fits_failed",
+            "uncertified_fit",
+            "threshold_rejection",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "context": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "value"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_schema",
+        "missing_fields",
+        "notes"
+      ],
+      "properties": {
+        "from_schema": {
+          "type": "string"
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "split_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan",
+        "train_points",
+        "test_points",
+        "strict_train_only",
+        "test_evaluated"
+      ],
+      "properties": {
+        "plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scheme",
+            "fraction_bits",
+            "train_indices",
+            "test_indices",
+            "split_hash"
+          ],
+          "properties": {
+            "scheme": {
+              "type": "string",
+              "enum": [
+                "Interleaved",
+                "Block",
+                "HighTail",
+                "LowTail",
+                "RandomLogFrequency",
+                "LeaveOneDecadeOut"
+              ]
+            },
+            "fraction_bits": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Seed of the random log-frequency holdout; absent in older reports."
+            },
+            "train_indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "test_indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "split_hash": {
+              "type": "string"
+            }
+          }
+        },
+        "train_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "test_points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strict_train_only": {
+          "type": "boolean"
+        },
+        "test_evaluated": {
+          "type": "boolean"
+        },
+        "test_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top5_prediction": {
+          "$ref": "#/$defs/prediction_envelope"
+        },
+        "prediction": {
+          "$ref": "#/$defs/prediction_metrics"
+        },
+        "top5_metrics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/model_prediction_metrics"
+          }
+        },
+        "test_relative_residuals": {
+          "type": "array",
+          "description": "Pointwise absolute relative residuals of the selected model on the held-out points.",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "top5_best_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top5_median_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top5_worst_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top1_advantage": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Median Top-K RMSE minus the selected model RMSE; positive means the selected model beats the median competitor."
+        }
+      }
+    },
+    "prediction_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "models",
+        "points"
+      ],
+      "properties": {
+        "models": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/prediction_point"
+          }
+        }
+      }
+    },
+    "prediction_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frequency_hz",
+        "real_min",
+        "real_median",
+        "real_max",
+        "imag_min",
+        "imag_median",
+        "imag_max",
+        "real_spread",
+        "imag_spread",
+        "real_relative_spread",
+        "imag_relative_spread"
+      ],
+      "properties": {
+        "frequency_hz": {
+          "type": "number"
+        },
+        "real_min": {
+          "type": "number"
+        },
+        "real_median": {
+          "type": "number"
+        },
+        "real_max": {
+          "type": "number"
+        },
+        "imag_min": {
+          "type": "number"
+        },
+        "imag_median": {
+          "type": "number"
+        },
+        "imag_max": {
+          "type": "number"
+        },
+        "real_spread": {
+          "type": "number"
+        },
+        "imag_spread": {
+          "type": "number"
+        },
+        "real_relative_spread": {
+          "type": "number"
+        },
+        "imag_relative_spread": {
+          "type": "number"
+        }
+      }
+    },
+    "top5_uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "models"
+      ],
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "circuit",
+              "canonical",
+              "class",
+              "rank_raw"
+            ],
+            "properties": {
+              "circuit": {
+                "type": "string"
+              },
+              "canonical": {
+                "type": "string"
+              },
+              "class": {
+                "type": "string"
+              },
+              "rank_raw": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "report": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "error": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "prediction_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "points",
+        "relative_rmse",
+        "real_rmse",
+        "imag_rmse",
+        "magnitude_relative_rmse",
+        "phase_rmse",
+        "median_relative",
+        "max_relative",
+        "p90_relative",
+        "p95_relative"
+      ],
+      "properties": {
+        "points": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "relative_rmse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "real_rmse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "imag_rmse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "magnitude_relative_rmse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "phase_rmse": {
+          "type": "number",
+          "minimum": 0
+        },
+        "median_relative": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_relative": {
+          "type": "number",
+          "minimum": 0
+        },
+        "p90_relative": {
+          "type": "number",
+          "minimum": 0
+        },
+        "p95_relative": {
+          "type": "number",
+          "minimum": 0
+        },
+        "low_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mid_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "high_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "model_prediction_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "metrics"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "canonical": {
+          "type": "string",
+          "description": "Commutative canonical signature of the model; absent in reports written before 1.1.0."
+        },
+        "metrics": {
+          "$ref": "#/$defs/prediction_metrics"
+        }
+      }
+    },
+    "confidence_member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "circuit",
+        "canonical",
+        "class",
+        "delta_aicc",
+        "weight",
+        "seed_frequency",
+        "certified",
+        "identifiable",
+        "response_equivalent",
+        "reasons",
+        "warnings"
+      ],
+      "properties": {
+        "circuit": {
+          "type": "string"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "delta_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "seed_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "certified": {
+          "type": "boolean"
+        },
+        "identifiable": {
+          "type": "boolean"
+        },
+        "response_equivalent": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "confidence_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spectrum_id",
+        "criteria",
+        "members",
+        "excluded",
+        "calibrated",
+        "note"
+      ],
+      "properties": {
+        "spectrum_id": {
+          "type": "string"
+        },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "delta_aicc_window",
+            "min_seed_frequency",
+            "require_certified",
+            "require_identifiable",
+            "require_top5"
+          ],
+          "properties": {
+            "delta_aicc_window": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min_seed_frequency": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "require_certified": {
+              "type": "boolean"
+            },
+            "require_identifiable": {
+              "type": "boolean"
+            },
+            "require_top5": {
+              "type": "boolean"
+            }
+          }
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/confidence_member"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/confidence_member"
+          }
+        },
+        "calibrated": {
+          "type": "boolean",
+          "const": false
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "model_set_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason_codes",
+        "primary_model",
+        "alternatives",
+        "confidence_set_size",
+        "calibrated",
+        "note"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "stable_selection",
+            "ambiguous_selection",
+            "no_consensus",
+            "library_insufficient",
+            "data_invalid",
+            "prediction_unstable",
+            "predictively_equivalent",
+            "parameters_not_identifiable",
+            "topology_dependent",
+            "optimization_unresolved"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primary_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confidence_set_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "calibrated": {
+          "type": "boolean",
+          "const": false
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

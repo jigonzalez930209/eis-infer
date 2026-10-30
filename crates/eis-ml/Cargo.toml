@@ -1,0 +1,23 @@
+[package]
+name="eis-ml"
+version.workspace=true
+edition.workspace=true
+license.workspace=true
+[features]
+default=[]
+gpu=["dep:burn","dep:tch"]
+[dependencies]
+anyhow.workspace=true
+burn={version="0.21",features=["tch","autodiff"],optional=true}
+# Direct `tch` use is limited to CUDA RNG seeding (`Cuda::manual_seed_all`);
+# burn-tch only forwards `Backend::seed` to the CPU generator, leaving GPU
+# weight initialization unseeded (see `gpu::fit`).
+tch={version="0.22",optional=true}
+clap.workspace=true
+eis-core={path="../eis-core"}
+rand.workspace=true
+rand_chacha.workspace=true
+rayon.workspace=true
+serde.workspace=true
+serde_json.workspace=true
+sha2.workspace=true

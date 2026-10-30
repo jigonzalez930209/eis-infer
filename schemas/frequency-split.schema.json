@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/frequency-split.schema.json",
+  "title": "FrequencySplitEvidence",
+  "description": "Split evidence: the plan, the training-subset sufficiency and the explicit data scopes. The test indices never enter candidate generation, fitting or selection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan", "train_points", "test_points", "strict_train_only", "qc_scope", "modeling_scope"],
+  "properties": {
+    "plan": {
+      "type": "object",
+      "required": ["scheme", "train_indices", "test_indices", "split_hash"],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "enum": ["interleaved", "block", "high_tail", "low_tail", "random_log_frequency", "leave_one_decade_out"]
+        },
+        "fraction_bits": {"type": "integer"},
+        "seed": {"type": "integer"},
+        "train_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "test_indices": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "split_hash": {"type": "string"}
+      }
+    },
+    "train_points": {"type": "integer", "minimum": 0},
+    "test_points": {"type": "integer", "minimum": 0},
+    "strict_train_only": {"const": true},
+    "test_evaluated": {"type": "boolean"},
+    "test_relative_rmse": {"type": ["number", "null"]},
+    "train_sufficiency": {
+      "type": "object",
+      "required": ["state", "disjoint", "reason_codes"],
+      "properties": {
+        "state": {"type": "string", "enum": ["sufficient", "marginal", "insufficient"]},
+        "point_count": {"type": "integer", "minimum": 0},
+        "frequency_decades": {"type": "number", "minimum": 0},
+        "points_per_decade": {"type": "number", "minimum": 0},
+        "train_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "disjoint": {"type": "boolean"},
+        "reason_codes": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "qc_scope": {"const": "full_measurement"},
+    "modeling_scope": {"const": "train_only"}
+  }
+}

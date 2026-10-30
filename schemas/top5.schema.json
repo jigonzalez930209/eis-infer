@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/top5.schema.json",
+  "title": "TopKModels",
+  "description": "Standalone Top-K contract used by the result report ranking.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "k",
+    "truncated",
+    "models"
+  ],
+  "properties": {
+    "k": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "models": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/ranked_model"
+      }
+    }
+  },
+  "$defs": {
+    "ranked_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank_raw",
+        "rank_policy",
+        "name",
+        "circuit",
+        "canonical",
+        "class",
+        "sources",
+        "parameters",
+        "rss",
+        "relative_rmse",
+        "aic",
+        "aicc",
+        "bic",
+        "delta_aicc",
+        "weight",
+        "certified",
+        "identifiable",
+        "discarded",
+        "diffusion_elements",
+        "inductance_elements",
+        "cpe_elements",
+        "policy_reason"
+      ],
+      "properties": {
+        "rank_raw": {
+          "type": "integer"
+        },
+        "rank_policy": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "circuit": {
+          "type": "string"
+        },
+        "canonical": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parameters": {
+          "type": "integer"
+        },
+        "rss": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bic": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "delta_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "weight": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "certified": {
+          "type": "boolean"
+        },
+        "identifiable": {
+          "type": "boolean"
+        },
+        "discarded": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diffusion_elements": {
+          "type": "integer"
+        },
+        "inductance_elements": {
+          "type": "integer"
+        },
+        "cpe_elements": {
+          "type": "integer"
+        },
+        "policy_reason": {
+          "type": "string"
+        }
+      }
+    },
+    "aggregated_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical",
+        "class",
+        "frequency",
+        "mean_rank"
+      ],
+      "properties": {
+        "canonical": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mean_rank": {
+          "type": "number",
+          "minimum": 1
+        },
+        "median_rank": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

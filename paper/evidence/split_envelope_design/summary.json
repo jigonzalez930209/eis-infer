@@ -1,0 +1,78 @@
+{
+  "campaign": "native-top5-envelope",
+  "role": "design",
+  "sample": 300,
+  "schemes": [
+    "interleaved",
+    "block",
+    "high-tail",
+    "low-tail",
+    "random-log-frequency",
+    "leave-one-decade-out"
+  ],
+  "fraction": 0.2,
+  "starts": 1024,
+  "mode": "full",
+  "runs": 1800,
+  "successful": 1800,
+  "status": {
+    "ok": 1800
+  },
+  "by_scheme": {
+    "interleaved": {
+      "runs": 300,
+      "median_test_relative_rmse": 0.006611421157618743,
+      "median_relative_spread": 0.008941414797255033,
+      "median_max_relative_spread": 0.1824963645660155,
+      "median_models": 5.0,
+      "abstentions": 2,
+      "envelope_fraction": 0.9933333333333333
+    },
+    "block": {
+      "runs": 300,
+      "median_test_relative_rmse": 0.00338588974779487,
+      "median_relative_spread": 0.0167439448460395,
+      "median_max_relative_spread": 0.077582464573208,
+      "median_models": 5.0,
+      "abstentions": 26,
+      "envelope_fraction": 0.9133333333333333
+    },
+    "high-tail": {
+      "runs": 300,
+      "median_test_relative_rmse": 0.032221511213145856,
+      "median_relative_spread": 0.04833709365633534,
+      "median_max_relative_spread": 0.7585002923635369,
+      "median_models": 5.0,
+      "abstentions": 0,
+      "envelope_fraction": 1.0
+    },
+    "low-tail": {
+      "runs": 300,
+      "median_test_relative_rmse": 0.01750355626178708,
+      "median_relative_spread": 0.0830532458184149,
+      "median_max_relative_spread": 1.2501913549234471,
+      "median_models": 5.0,
+      "abstentions": 2,
+      "envelope_fraction": 0.9933333333333333
+    },
+    "random-log-frequency": {
+      "runs": 300,
+      "median_test_relative_rmse": 0.004148009037936839,
+      "median_relative_spread": 0.010282103658981554,
+      "median_max_relative_spread": 0.1635190022933235,
+      "median_models": 5,
+      "abstentions": 17,
+      "envelope_fraction": 0.9433333333333334
+    },
+    "leave-one-decade-out": {
+      "runs": 300,
+      "median_test_relative_rmse": 0.005304484081872602,
+      "median_relative_spread": 0.02119565985773206,
+      "median_max_relative_spread": 0.1161884367916047,
+      "median_models": 5.0,
+      "abstentions": 26,
+      "envelope_fraction": 0.9133333333333333
+    }
+  },
+  "notes": "1024 starts, full candidate mode, 300 design spectra, native envelope on 20 % held-out points."
+}

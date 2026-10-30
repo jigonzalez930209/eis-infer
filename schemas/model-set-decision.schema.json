@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/model-set-decision.schema.json",
+  "title": "ModelSetDecision",
+  "description": "Research contract for a model-set answer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_state",
+    "policy_id",
+    "top5",
+    "confidence_set",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "decision_state": {
+      "enum": [
+        "StableSelection",
+        "AmbiguousSelection",
+        "NoConsensus",
+        "LibraryInsufficient",
+        "DataInvalid",
+        "PredictionUnstable",
+        "PredictivelyEquivalent",
+        "ParametersNotIdentifiable",
+        "TopologyDependent",
+        "OptimizationUnresolved"
+      ]
+    },
+    "policy_id": { "type": "string", "minLength": 1 },
+    "primary_model": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/model_ref" }
+      ]
+    },
+    "top5": {
+      "type": "array",
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/ranked_model" }
+    },
+    "confidence_set": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/model_ref" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stability", "prediction"],
+      "properties": {
+        "stability": { "$ref": "#/$defs/stability_evidence" },
+        "prediction": { "$ref": "#/$defs/prediction_evidence" },
+        "identification": { "$ref": "#/$defs/identification_evidence" },
+        "drt": { "$ref": "#/$defs/drt_evidence" },
+        "selection_changes": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "shared_features": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "disputed_features": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "abstention_reason": { "type": ["string", "null"] },
+    "risk_coverage": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "score": { "type": "string" },
+        "coverage": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "risk": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "calibrated": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "model_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["circuit", "canonical", "class"],
+      "properties": {
+        "circuit": { "type": "string" },
+        "canonical": { "type": "string" },
+        "class": { "type": "string" },
+        "rank_raw": { "type": ["integer", "null"], "minimum": 1 },
+        "rank_policy": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "ranked_model": {
+      "allOf": [
+        { "$ref": "#/$defs/model_ref" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "circuit": { "type": "string" },
+            "canonical": { "type": "string" },
+            "class": { "type": "string" },
+            "rank_raw": { "type": ["integer", "null"], "minimum": 1 },
+            "rank_policy": { "type": ["integer", "null"], "minimum": 1 },
+            "parameters": { "type": "integer", "minimum": 0 },
+            "aicc": { "type": ["number", "null"] },
+            "delta_aicc": { "type": ["number", "null"] },
+            "relative_rmse": { "type": ["number", "null"] },
+            "certified": { "type": "boolean" },
+            "identifiable": { "type": "boolean" },
+            "in_confidence_set": { "type": "boolean" },
+            "frequency": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "reason_code": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "stability_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seeds": { "type": "integer", "minimum": 1 },
+        "canonical_stable": { "type": ["boolean", "null"] },
+        "top5_set_stable": { "type": ["boolean", "null"] },
+        "modal_frequency": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "jaccard_median": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "entropy": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "prediction_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "median_relative_rmse": { "type": ["number", "null"], "minimum": 0 },
+        "best_relative_rmse": { "type": ["number", "null"], "minimum": 0 },
+        "worst_relative_rmse": { "type": ["number", "null"], "minimum": 0 },
+        "spread": { "type": ["number", "null"], "minimum": 0 },
+        "coverage": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "top1_is_best": { "type": ["boolean", "null"] }
+      }
+    },
+    "identification_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "local_identifiable": { "type": ["boolean", "null"] },
+        "bootstrap_identifiable": { "type": ["boolean", "null"] },
+        "profile_finite": { "type": ["boolean", "null"] },
+        "bound_active": { "type": ["boolean", "null"] },
+        "warning": { "type": ["string", "null"] }
+      }
+    },
+    "drt_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "in_band_peaks": { "type": ["integer", "null"], "minimum": 0 },
+        "dominant_frequency_hz": { "type": ["number", "null"], "minimum": 0 },
+        "dominant_persistence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "peak_count_range": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    }
+  }
+}

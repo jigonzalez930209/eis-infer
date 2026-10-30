@@ -1,0 +1,688 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eis-infer-rs/schemas/top5-analysis.schema.json",
+  "title": "Top5AnalysisReport",
+  "description": "Offline native aggregation of Top-K evidence across seeds. This contract is separate from the single-run result schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "engine",
+    "spectra",
+    "skipped"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "engine": {
+      "type": "string"
+    },
+    "spectra": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/aggregated_top5"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/spectrum_model_set"
+      }
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skipped_report"
+      }
+    }
+  },
+  "$defs": {
+    "skipped_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "reason"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "aggregated_top5": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spectrum_id",
+        "dataset_hash",
+        "k",
+        "seeds",
+        "duplicate_runs",
+        "models",
+        "stability",
+        "feature_consensus",
+        "transitions",
+        "prediction",
+        "pareto_front"
+      ],
+      "properties": {
+        "spectrum_id": {
+          "type": "string"
+        },
+        "dataset_hash": {
+          "type": "string"
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seeds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aggregated_model"
+          }
+        },
+        "stability": {
+          "$ref": "#/$defs/stability"
+        },
+        "feature_consensus": {
+          "$ref": "#/$defs/feature_consensus"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seed_transition"
+          }
+        },
+        "prediction": {
+          "$ref": "#/$defs/predictive_summary"
+        },
+        "pareto_front": {
+          "type": "array",
+          "description": "Canonical signatures on the Pareto frontier of seed frequency, held-out error and parameter count.",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aggregated_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical",
+        "class",
+        "circuit",
+        "seed_count",
+        "frequency",
+        "top1_count",
+        "top3_count",
+        "policy_top1_count",
+        "policy_seed_count",
+        "policy_frequency",
+        "certified_count",
+        "identifiable_count",
+        "mean_rank_raw",
+        "median_rank_raw",
+        "mean_aicc",
+        "parameters",
+        "diffusion_elements",
+        "inductance_elements",
+        "cpe_elements",
+        "best_aicc",
+        "median_aicc",
+        "sources",
+        "prediction_runs",
+        "mean_prediction_rmse",
+        "median_prediction_rmse",
+        "best_prediction_rmse",
+        "worst_prediction_rmse"
+      ],
+      "properties": {
+        "canonical": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "circuit": {
+          "type": "string"
+        },
+        "seed_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "top1_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top3_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_top1_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_seed_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_frequency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "certified_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "identifiable_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_rank_raw": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_rank_raw": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "parameters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "diffusion_elements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inductance_elements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpe_elements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "best_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_aicc": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "prediction_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_prediction_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_prediction_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "best_prediction_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "worst_prediction_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "best_fit_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_fit_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "predictive_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runs",
+        "models",
+        "best_mean_relative_rmse",
+        "median_mean_relative_rmse",
+        "worst_mean_relative_rmse",
+        "spread"
+      ],
+      "properties": {
+        "runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "models": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "best_mean_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_mean_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "worst_mean_relative_rmse": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "spread": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "stability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runs",
+        "unique_seeds",
+        "unique_canonical_models",
+        "unique_classes",
+        "unique_top1",
+        "modal_top1",
+        "modal_top1_frequency",
+        "modal_class",
+        "modal_class_frequency",
+        "top1_changes",
+        "top1_entropy",
+        "top1_normalized_entropy",
+        "unique_fingerprints",
+        "modal_fingerprint_frequency",
+        "mean_jaccard",
+        "median_jaccard",
+        "top5_members_at_full_frequency",
+        "transition_causes",
+        "pairwise_exact_top1_frequency",
+        "pairwise_exact_set_frequency",
+        "winner_alias_runs",
+        "winner_transition_causes",
+        "changed_transitions",
+        "no_change_transitions",
+        "unresolved_rate",
+        "mean_kendall_tau",
+        "median_kendall_tau",
+        "class_diversity",
+        "certified_top5_coverage"
+      ],
+      "properties": {
+        "runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_seeds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_canonical_models": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_classes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unique_top1": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modal_top1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modal_top1_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "modal_class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "modal_class_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top1_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "top1_entropy": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top1_normalized_entropy": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unique_fingerprints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "modal_fingerprint_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_jaccard": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_jaccard": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "top5_members_at_full_frequency": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transition_causes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "pairwise_exact_top1_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pairwise_exact_set_frequency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "winner_alias_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "winner_transition_causes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "changed_transitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "no_change_transitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolved_rate": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mean_kendall_tau": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "median_kendall_tau": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "class_diversity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "certified_top5_coverage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "feature_consensus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "models",
+        "seeds",
+        "features",
+        "shared_features",
+        "disputed_features",
+        "class_counts",
+        "branch_counts"
+      ],
+      "properties": {
+        "models": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seeds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/feature_entry"
+          }
+        },
+        "shared_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "disputed_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "class_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "branch_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "feature_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feature",
+        "models",
+        "model_fraction",
+        "seeds",
+        "seed_fraction"
+      ],
+      "properties": {
+        "feature": {
+          "type": "string"
+        },
+        "models": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "model_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "seeds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "seed_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_seed",
+        "to_seed",
+        "cause"
+      ],
+      "properties": {
+        "from_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "to_seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cause": {
+          "type": "string",
+          "enum": [
+            "alias_only",
+            "candidate_generation_difference",
+            "same_candidates_different_basins",
+            "numerical_tie",
+            "objective_reorder",
+            "information_criterion_reorder",
+            "policy_promotion",
+            "certification_change",
+            "gate_change",
+            "multimodel_competition",
+            "no_change",
+            "unresolved"
+          ]
+        }
+      }
+    },
+    "spectrum_model_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spectrum_id",
+        "dataset_hash",
+        "confidence_set",
+        "model_set_decision"
+      ],
+      "properties": {
+        "spectrum_id": {
+          "type": "string"
+        },
+        "dataset_hash": {
+          "type": "string"
+        },
+        "confidence_set": {
+          "type": "object"
+        },
+        "model_set_decision": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

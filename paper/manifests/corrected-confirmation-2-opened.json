@@ -1,0 +1,18 @@
+{
+  "manifest": "corrected-confirmation-2_opened",
+  "opened": true,
+  "iteration": 2,
+  "date": "2026-10-29",
+  "authorization": "audits/the first framework_1_R2_AUTHORIZATION.md",
+  "authorization_sha256": "d80979db724d493f82871c1385ae0276bc1c89b7d96373766bf45d08f51ee88d",
+  "sealed_manifest_sha256": "4cd97086a1ffaad28dee0abe5df183fbb8611f4d962e7542f6cf9f880d4c50c2",
+  "campaign": "paper/development/corrected-confirmation-2",
+  "summary_sha256": "84f3e86784d5fcc32b191e3236b25fb82f1708530623507579a6432becd691f6",
+  "per_spectrum_sha256": "a27182c5858ae12c87efd5d8008fedb920ac6aabd4db7694871e9e7f529ea151",
+  "sample": 150,
+  "answered": 144,
+  "coverage": 0.96,
+  "gate_pass": true,
+  "verdict": "GO",
+  "note": "Opened once. Set closed; a rerun is a replay."
+}

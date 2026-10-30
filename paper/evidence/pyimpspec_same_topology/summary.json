@@ -1,0 +1,29 @@
+{
+  "tool": "pyimpspec",
+  "version": "5.2.0",
+  "attempted": 480,
+  "successful": 480,
+  "failed": [],
+  "median_relative_rmse": 0.005686702155483076,
+  "median_relative_rss": 3.233858569042144e-05,
+  "median_parameter_recovery": 0.0005917435051967601,
+  "median_seconds": 0.5110515179840149,
+  "families": [
+    "debye",
+    "zarc",
+    "debye2",
+    "zarc2",
+    "mixed",
+    "blocking_c",
+    "blocking_cpe",
+    "inductive",
+    "inductive_rc",
+    "randles_no_c",
+    "randles_w",
+    "randles_wo",
+    "randles_ws",
+    "zarc2_w",
+    "ws_series",
+    "gerischer"
+  ]
+}

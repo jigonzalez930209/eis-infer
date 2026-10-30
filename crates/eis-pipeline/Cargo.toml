@@ -1,0 +1,29 @@
+[package]
+name = "eis-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dev-dependencies]
+csv.workspace = true
+resvg.workspace = true
+tiny-skia.workspace = true
+
+[features]
+default = []
+gpu = ["eis-ml/gpu"]
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+eis-core = { path = "../eis-core" }
+eis-fit = { path = "../eis-fit" }
+eis-ml = { path = "../eis-ml" }
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[[bin]]
+name = "eis"
+path = "src/main.rs"

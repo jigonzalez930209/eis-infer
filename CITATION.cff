@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A multimodel, stability-aware framework for auditable equivalent-circuit analysis of electrochemical impedance spectra"
+authors:
+  - family-names: "González"
+    given-names: "José Iván"
+type: software
+license: "MIT OR Apache-2.0"
+version: "public-release"
+date-released: "2026-10-30"
+repository-code: "https://github.com/jigonzalez930209/eis-infer-paper"
+abstract: "Auditable, library-constrained equivalent-circuit analysis of electrochemical impedance spectroscopy: engine, schemas, manuscript, final tables and figures, and a reproduction capsule."

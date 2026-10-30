@@ -1,0 +1,143 @@
+{
+  "campaign": "optimizer-start-generator-pilot",
+  "sample": 50,
+  "strategies": [
+    "log-uniform",
+    "latin-hypercube",
+    "halton",
+    "basin-hopping",
+    "sobol",
+    "cma-es"
+  ],
+  "starts": 128,
+  "runs": 300,
+  "successful": 300,
+  "status": {
+    "ok": 300
+  },
+  "by_strategy": {
+    "log-uniform": {
+      "runs": 50,
+      "median_best_aicc": -1018.6834969304653,
+      "median_relative_rmse": 0.005980537761531572,
+      "median_duration_ms": 1898.5,
+      "median_basins": 128.0,
+      "abstentions": 0
+    },
+    "latin-hypercube": {
+      "runs": 50,
+      "median_best_aicc": -980.9336172137273,
+      "median_relative_rmse": 0.0059805377615728276,
+      "median_duration_ms": 1736.0,
+      "median_basins": 128.0,
+      "abstentions": 0
+    },
+    "halton": {
+      "runs": 50,
+      "median_best_aicc": -1001.7174546404199,
+      "median_relative_rmse": 0.00598053776156968,
+      "median_duration_ms": 1803.0,
+      "median_basins": 128.0,
+      "abstentions": 0
+    },
+    "basin-hopping": {
+      "runs": 50,
+      "median_best_aicc": -966.1809155997884,
+      "median_relative_rmse": 0.006479462434293557,
+      "median_duration_ms": 1777.5,
+      "median_basins": 128.0,
+      "abstentions": 0
+    },
+    "sobol": {
+      "runs": 50,
+      "median_best_aicc": -968.4092260656964,
+      "median_relative_rmse": 0.006374262875755422,
+      "median_duration_ms": 1687.0,
+      "median_basins": 128.0,
+      "abstentions": 0
+    },
+    "cma-es": {
+      "runs": 50,
+      "median_best_aicc": -996.3409594348982,
+      "median_relative_rmse": 0.005980537762136656,
+      "median_duration_ms": 1852.5,
+      "median_basins": 128.0,
+      "abstentions": 0
+    }
+  },
+  "paired_best_aicc_vs_log_uniform": {
+    "latin-hypercube": {
+      "better_best_aicc": 9,
+      "worse": 19,
+      "tie": 22
+    },
+    "halton": {
+      "better_best_aicc": 17,
+      "worse": 11,
+      "tie": 22
+    },
+    "basin-hopping": {
+      "better_best_aicc": 11,
+      "worse": 13,
+      "tie": 26
+    },
+    "sobol": {
+      "better_best_aicc": 13,
+      "worse": 16,
+      "tie": 21
+    },
+    "cma-es": {
+      "better_best_aicc": 20,
+      "worse": 7,
+      "tie": 23
+    }
+  },
+  "agreement_with_log_uniform": {
+    "latin-hypercube": {
+      "same_selected": 36,
+      "same_canonical": 37,
+      "same_class": 36,
+      "runs": 50,
+      "same_selected_fraction": 0.72,
+      "same_canonical_fraction": 0.74,
+      "same_class_fraction": 0.72
+    },
+    "halton": {
+      "same_selected": 33,
+      "same_canonical": 34,
+      "same_class": 33,
+      "runs": 50,
+      "same_selected_fraction": 0.66,
+      "same_canonical_fraction": 0.68,
+      "same_class_fraction": 0.66
+    },
+    "basin-hopping": {
+      "same_selected": 31,
+      "same_canonical": 32,
+      "same_class": 31,
+      "runs": 50,
+      "same_selected_fraction": 0.62,
+      "same_canonical_fraction": 0.64,
+      "same_class_fraction": 0.62
+    },
+    "sobol": {
+      "same_selected": 32,
+      "same_canonical": 33,
+      "same_class": 32,
+      "runs": 50,
+      "same_selected_fraction": 0.64,
+      "same_canonical_fraction": 0.66,
+      "same_class_fraction": 0.64
+    },
+    "cma-es": {
+      "same_selected": 38,
+      "same_canonical": 38,
+      "same_class": 38,
+      "runs": 50,
+      "same_selected_fraction": 0.76,
+      "same_canonical_fraction": 0.76,
+      "same_class_fraction": 0.76
+    }
+  },
+  "notes": "128 starts, quick candidate set, 50 design spectra. DE is reported in its own pilot; Sobol and sep-CMA-ES are research alternatives."
+}

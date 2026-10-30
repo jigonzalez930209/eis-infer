@@ -1,0 +1,19 @@
+[package]
+name = "eis-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WebAssembly surface of the D4.2 annotator: DSL verdict and production fit"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+eis-core = { path = "../eis-core" }
+eis-fit = { path = "../eis-fit" }
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "0.2"
+# `rand` (through `eis-fit`) draws from `getrandom`, which needs its `js`
+# source on `wasm32-unknown-unknown`; the feature unifies across the graph.
+getrandom = { version = "0.2", features = ["js"] }
