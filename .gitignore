@@ -11,3 +11,8 @@ __pycache__/
 *.pyc
 reproduction/smoke/
 reproduction/manifest.json
+
+# Local credentials: never commit tokens or .env files
+.env
+.env.*
+!.env.example
