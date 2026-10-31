@@ -103,7 +103,7 @@ separation explicit.
 3. **Multiseed stability.** Every change between seeds is classified, so
    instability is reported as a mechanism, not as noise.
 4. **Train-only predictive disagreement.** Prediction is evaluated on held-out
-   frequencies and reported as a Top-5 envelope, never as a calibrated interval.
+   frequencies and reported as a production Top-5 envelope, never as a calibrated interval.
 5. **Topology-conditioned identifiability.** Parameter reliability is reported
    per model, and mixed Top-5 sets emit `TopologyDependent`.
 
@@ -326,7 +326,7 @@ promote a consensus selector.
 
 A deterministic split removes a fraction of the frequencies before fitting. The
 pipeline fits only the train indices, selects on training evidence and evaluates
-the selected model on the test indices. For the Top-5 set $\mathcal{T}_5$, the
+the selected model on the test indices. For the production Top-5 set $\mathcal{T}_5$, the
 disagreement at a held-out frequency is
 
 $$
@@ -486,7 +486,7 @@ random-log-frequency, 5.30e-3 for leave-one-decade, 3.22e-2 for high-tail and
 1.75e-2 for low-tail. The two extrapolation tails are the hardest and are
 reported separately.
 
-Figure 4 shows the relation between maximum Top-5 spread and held-out error
+Figure 4 shows the relation between maximum production Top-5 spread and held-out error
 across the 1,800 splits. Disagreement is informative but not a calibrated error
 bar: some low-spread cases still have large held-out error, and some high-spread
 cases are predictively equivalent on the measured band. The model set is the
@@ -633,7 +633,7 @@ stable-topology/stable-parameter, stable/unstable, unstable/stable and
 unstable/unstable cases. The largest group is unstable topology with stable
 conditional parameters (64/100), which means that the data often support several
 circuits whose parameters are locally well-determined. The predictive envelope
-adds the complementary question: when the raw Top-5 members disagree on
+adds the complementary question: when the production Top-5 members disagree on
 held-out frequencies, the disagreement is reported; when they agree, the model
 set is predictively equivalent on that band. Neither axis is a probability
 statement.

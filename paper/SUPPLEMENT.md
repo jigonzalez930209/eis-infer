@@ -437,8 +437,8 @@ $\mathrm{TopKRecall} = N_{eligible}^{-1} \sum_i \mathbf{1}\{y_i \in
 \mathcal{T}_{i,K}\}$ and $\mathrm{MRR} = N_{eligible}^{-1} \sum_i 1/\mathrm{rank}_i$
 over eligible labelled spectra.
 
-The Top-5 prediction envelope is defined per held-out frequency by the minimum
-and maximum of the complex predictions of the raw Top-5 models; the relative
+The production Top-5 prediction envelope is defined per held-out frequency by the minimum
+and maximum of the complex predictions of the production Top-5 models; the relative
 spread is that range divided by the median prediction at the same frequency.
 It is a disagreement envelope, not a probabilistic interval.
 

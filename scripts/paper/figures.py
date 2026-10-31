@@ -206,7 +206,7 @@ def fig04_top5() -> None:
         )
     axes[0].set_xscale("log")
     axes[0].set_yscale("log")
-    axes[0].set_xlabel("maximum relative Top-5 spread")
+    axes[0].set_xlabel("maximum relative production Top-5 spread")
     axes[0].set_ylabel("held-out relative RMSE")
     axes[0].set_title("A", loc="left", weight="bold")
     axes[0].legend(frameon=False, fontsize=6, markerscale=2)
