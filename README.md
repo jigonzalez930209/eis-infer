@@ -46,13 +46,14 @@ Seed frequencies are descriptive, not probabilities.
 | `paper/FINAL_NUMBERS.md` | human index of the published numbers |
 | `paper/results_registry.json` | canonical number source |
 | `paper/tables/final/` | twelve final tables |
-| `paper/figures/final/` | ten final figures as SVG, PDF and PNG |
+| `paper/figures/final/` | eight final figures as SVG, PDF and PNG |
 | `paper/audits/` | release, equation, claim and denominator audits |
 | `paper/submission/` | cover letter, highlights, availability and checklist |
 
-Every number in the manuscript resolves to `paper/results_registry.json`
-through a `{{R-...}}` token. Tables and figures are regenerated from the frozen
-evidence in `paper/evidence/`; they are never retyped.
+Every `{{R-...}}` token resolves to `paper/results_registry.json`; the registry
+covers the headline endpoints, while the remaining values are read from the
+frozen evidence in `paper/evidence/`. Tables and figures are regenerated from
+that evidence and are never retyped.
 
 ## Repository map
 
@@ -64,7 +65,8 @@ evidence in `paper/evidence/`; they are never retyped.
 | `crates/eis-pipeline` | orchestration, reports and the `eis` CLI |
 | `crates/eis-wasm` | WebAssembly surface for the D4.2 annotator |
 | `schemas/` | result, quality, split, Top-5 and decision contracts |
-| `docs/` | method, data, multiseed protocol, reproducibility, limitations and runbook |
+| `docs/` | method, data, campaign map, multiseed protocol, reproducibility, limitations and runbook |
+| `datasets/` | exact evaluated spectra, labels and source manifests |
 | `reproduction/` | smoke data, expected outputs and checksums |
 | `scripts/` | build, verification and paper regeneration |
 

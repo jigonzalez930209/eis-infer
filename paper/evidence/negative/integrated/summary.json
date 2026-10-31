@@ -1,0 +1,54 @@
+{
+  "spectra": 300,
+  "labelled": 112,
+  "with_prediction": 300,
+  "with_drt": 100,
+  "production": {
+    "runs": 3300,
+    "spectra": 300,
+    "canonical_stable": 159,
+    "canonical_rate": 0.53,
+    "selection_changes": 0,
+    "change_rate": 0.0,
+    "median_complexity": 9.0,
+    "diffusion_rate": 0.31333333333333335,
+    "identifiable_rate": 0.4909090909090909
+  },
+  "bic": {
+    "runs": 3300,
+    "spectra": 300,
+    "canonical_stable": 172,
+    "canonical_rate": 0.5733333333333334,
+    "selection_changes": 318,
+    "change_rate": 0.09636363636363636,
+    "median_complexity": 9.0,
+    "diffusion_rate": 0.29757575757575755,
+    "identifiable_rate": 0.5154545454545455
+  },
+  "quadrants": {
+    "stable_top1_stable_top5": 32,
+    "stable_top1_unstable_top5": 127,
+    "unstable_top1_stable_top5": 8,
+    "unstable_both": 133
+  },
+  "canonical_accuracy": 0.5357142857142857,
+  "top5_recall": 0.7857142857142857,
+  "spearman_stability_prediction": 0.17819332411154049,
+  "spearman_jaccard_spread": 0.2062221308027751,
+  "prediction_by_quadrant": {
+    "stable_top1_stable_top5": 0.0066955663428900445,
+    "stable_top1_unstable_top5": 0.005619065673878681,
+    "unstable_top1_stable_top5": 0.006752888998894842,
+    "unstable_both": 0.0023831790594032102
+  },
+  "prediction_low_by_diffusion": {
+    "False": {
+      "spectra": 257,
+      "median_low_tail": 0.01807254986586986
+    },
+    "True": {
+      "spectra": 43,
+      "median_low_tail": 0.015139393387694381
+    }
+  }
+}

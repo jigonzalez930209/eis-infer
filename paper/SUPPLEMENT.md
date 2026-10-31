@@ -1,7 +1,7 @@
 # Supporting Information
 
-**Manuscript:** A multimodel, stability-aware framework for auditable
-equivalent-circuit analysis of electrochemical impedance spectra.
+**Manuscript:** Separating topological, predictive and parametric uncertainty
+in automated equivalent-circuit analysis of electrochemical impedance spectra.
 **Release:** public paper release.
 
 ## S1. Reproducibility
@@ -32,6 +32,8 @@ and the tables are tracked.
 | `nrel-capacity-eis` | development | 402 | literature reference | 0.005–3.2e4 | development, not a label test |
 | `single-dispersion` | development | 202 | literature reference | 1–6.28e6 | development, not a label test |
 | `batterydev-all` | internal held-out | 80 | published label | 0.01–2e6 | held-out family |
+| `lg3500-cathode-eis` | stability stress test | 72 | none | 0.01–2e6 | 100 × 20 sample |
+| `zenodo-21700-eis` | stability stress test | 28 used | none | 0.05–1e4 | 100 × 20 sample |
 | `mustafa-lfp` | external unlabeled | 440 | none | 0.01–1e3 | coverage only |
 | `buchicchio` | external unlabeled | 80 | none | 0.05–1e3 | coverage only |
 | `bronze-conservation` | external unlabeled | 40 | none | 0.01–1e5 | coverage only |
@@ -40,7 +42,14 @@ and the tables are tracked.
 | `cobalt-corrosion` | external unlabeled | 13 | none | 0.001–1.26e5 | coverage only |
 | `wisconsin-panasonic` | external unlabeled | 20 | none | 0.001–6e3 | coverage only |
 
-Full datasheets: `paper/manifests/`.
+Full datasheets: `datasets/banks/*/manifest.json`. Dataset records are cited in the main
+text and in the reference list: BatteryDEV/AutoECM [@schaeffer2023], corrosion
+[@zhang2024corrosion], Galeotti [@galeotti2023], Leonardi [@leonardi2026],
+NREL/DENSO [@gasper2022nrel], single-dispersion [@dellosa2025single], Mustafa
+[@mustafa2024], Buchicchio [@buchicchio2022], bronze [@bera2026bronze],
+RealHyFC [@fensterle2026realhyfc], SiOx-PDMS [@prussner2026siox], cobalt
+[@yang2026cobalt], Wisconsin/Panasonic [@kollmeyer2018] EIS-GPT
+[@eisgpt2026], LG3500 [@lg3500_2026] and Zenodo 21700 [@zenodo21700_2026].
 
 ## S3. Outcome schema
 
@@ -79,6 +88,11 @@ Per spectrum: `decision_status`, `answered`, `candidate_exists`,
 | internal held-out | 80 | 0.0 % (0/80) | 16.2 % (13/80) | 20.0 % (16/80) | 16.2 % (13/80) | 3.8 % (3/80) | 62 |
 | external unlabeled | 626 | NA | NA | NA | NA | NA | 0 |
 
+The held-out labels are partly degenerate: 68 % of the three-arc
+`RCPE-RCPE-RCPE` spectra and 61 % of the four-arc `RCPE-RCPE-RCPE-RCPE` spectra
+carry a second block below 10 % of the largest resistance. The strict
+exact/canonical rates are conservative lower bounds on topological agreement.
+
 ## S6. Certified-reference breakdown (BatteryDEV held-out)
 
 | quantity | count |
@@ -96,8 +110,11 @@ Per spectrum: `decision_status`, `answered`, `candidate_exists`,
 | certified positive relation | 16/80 (20.0 %) |
 | inconclusive comparisons | 62/80 (77.5 %) |
 
-The historical rule is sensitivity A; the certified rate is the primary
-endpoint. The two are reported together.
+The CPR counts identity, canonical equivalence, indistinguishability or
+certified dominance; only the dominance clause requires both fits to be
+certified. The historical rule adds dominance without that certification
+filter. It is sensitivity A; the certified rate is a secondary reference
+diagnostic under the multimodel scope of this paper. Both are reported together.
 
 ### Selection/reference 2 × 2
 
@@ -115,7 +132,8 @@ reference (49/80).
 
 Every cell in these two curves uses the fixed denominator of the split:
 development 2 928 answered spectra with a reference; held-out 80. The curves
-are recomputations from the stored reports, not refits.
+are recomputations from the stored reports, not refits. The frozen grid is
+`paper/evidence/reevaluation/thresholds/thresholds.json`.
 
 | RMSE floor | development historical | development certified | held-out historical | held-out certified |
 | ---: | --- | --- | --- | --- |
@@ -153,6 +171,11 @@ Bootstrap instability: sensitivity 92.9 % (13/14), specificity 59.3 %
 (51/86). The warning is a sensitive screen for bootstrap instability, not a
 profile-likelihood test.
 
+The 150-spectrum per-model campaign in the main text is a separate screening
+campaign at 128 starts, 20 bootstrap samples and 11 profile points (Table 8);
+the 100-spectrum pilot above uses 50 samples and 21 points. The two campaigns
+are not pooled.
+
 ## S9. Internal baselines
 
 | baseline | split | coverage | canonical | CPR |
@@ -169,7 +192,7 @@ profile-likelihood test.
 
 The development and external columns are a 20-spectrum-per-split screen; the
 held-out column is the full 80-spectrum front. The exact numerators and
-denominators are in `private-archive/internal_baselines/refit/summary.json`
+denominators are in `paper/evidence/internal_baselines/refit/summary.json`
 and `refit_holdout/summary.json`.
 
 ## S10. Robustness
@@ -177,42 +200,64 @@ and `refit_holdout/summary.json`.
 | experiment | sample | result |
 | --- | --- | --- |
 | multistart 16→1 024 | 20 spectra | best objective reached on 26, 37, 37, 50, 60, 80, 100 % |
-| seed 42 + 1–10 | 100 spectra | same top-1 on 25/100; same class on 29/100; seed 42 best on 10/100; quadrants 22/3/64/11 stable/stable, stable/unstable, unstable/stable, unstable/unstable |
+| seed 42 + 1–10 | 100 `batterydev500` spectra | same top-1 on 25/100; same class on 29/100; seed 42 best on 10/100; quadrants 22/3/64/11 stable/stable, stable/unstable, unstable/stable, unstable/unstable |
 | Jacobian | 5 circuits, 3 scales, 4 steps | median 1.6e-9, p95 1.6e-7, max 4.9e-4 on meaningful entries |
 | weighting modulus vs unit | 30 spectra | same top-1 19/30; CPR 8/20 → 5/20 |
 
+The multistart, weighting and Jacobian summaries are in
+`paper/evidence/robustness/`; the seed quadrants are in
+`paper/evidence/robustness/seeds/quadrants.json`.
+
 Stability has three views: exact selected circuit 25/100, canonical topology
-32/100 and class 29/100. Seven transitions are alias-only and 68 are
-genuinely topology-unstable. The selected pools contain 20 alias reductions;
-the separate candidate-pool audit counts 104 aliases. Seed 42 is the best
-objective on 10/100, with median rank 6 and median relative regret 0.342.
-Median topology entropy is 0.655 and median modal margin is 0.455.
+32/100 and class 29/100 on the 100-spectrum `batterydev500` panel. Seven
+transitions are alias-only and 68 are genuinely topology-unstable. The selected
+pools contain 20 alias reductions; the separate candidate-pool audit counts
+104 aliases. Seed 42 is the best objective on 10/100, with median rank 6 and
+median relative regret 0.342. Median topology entropy is 0.655 and median modal
+margin is 0.455.
+
+Two further samples separate the population estimate from the stress test.
+The 300-spectrum, 11-seed, 15-bank design gives 53.0 % canonical Top-1
+stability, 13.3 % raw Top-5 stability and median Jaccard 0.667; the 150-spectrum
+replication gives 54.0 %, 16.7 % and 0.667. The 100-spectrum × 20-seed battery
+campaign gives 35/100 production Top-1 stability, 14/100 raw Top-5 stability,
+22/100 production Top-5 stability, median raw Jaccard 0.846 and median
+production Jaccard 0.907. The three samples are not pooled: the design sample
+is the population estimate, the 100 × 20 campaign is a single-bank stress test,
+and the `batterydev500` panel is deliberately enriched in hard cases.
 
 The parsimony window is 8. Disabling the diffusion protection changes
-377/2928 development selections; canonical agreement rises from 58.4 % to
-59.6 %, class from 60.5 % to 61.9 %, and the diffusion-containing selection
-rate from 35.3 % to 39.1 %. Held-out window-8 selections are unchanged. The
-protection is a declared policy trade, not an optimum.
+377/2928 development selections. On the same 2 928 answered spectra,
+canonical agreement rises from 58.4 % (1 710/2 928) to 59.6 % (1 746/2 928),
+class agreement from 60.5 % (1 771/2 928) to 61.9 % (1 813/2 928), and the
+diffusion-containing selection rate from 35.3 % (1 035/2 928) to 39.1 %
+(1 144/2 928). Held-out window-8 selections are unchanged. The protection is
+a declared policy trade, not an optimum.
 
 ## S11. Frequency holdout
 
-| scheme | coverage | median relative RMSE | leakage diagnostic |
-| --- | ---: | ---: | ---: |
-| interleaved | 95.8 % | 6.55e-3 | 2.15e-3 |
-| block | 75.0 % | 1.93e-3 | 1.06e-3 |
-| high tail | 100 % | 3.67e-2 | 1.01e-3 |
-| low tail | 100 % | 2.40e-2 | 3.28e-3 |
-| random 1–5 | 70.8–91.7 % | 1.18e-3–3.85e-3 | 0.88e-3–2.76e-3 |
+| scheme | coverage | median relative RMSE |
+| --- | ---: | ---: |
+| interleaved | 100.0 % (24/24) | 4.51e-3 |
+| block | 79.2 % (19/24) | 1.24e-3 |
+| high tail | 100 % (24/24) | 3.67e-2 |
+| low tail | 100 % (24/24) | 2.40e-2 |
+| random 1–5 | 75.0–95.8 % | 1.14e-3–2.95e-3 |
 
-Each scheme attempted 24 spectra; the successful count and the per-spectrum
-errors are in `private-archive/robustness/frequency_holdout/README.md` and
-`summary.json`. On the same 216 runs, production parsimony and the raw AICc
-winner disagree on 18 selections; production median relative RMSE is 4.74e-3
-(192 evaluated) and the AICc winner 6.16e-3 (210 evaluated). The comparison
-is descriptive, not a leaderboard, and does not change the selector.
+Each scheme attempted 24 spectra; the per-spectrum errors are in
+`paper/evidence/frequency_holdout/per_spectrum.csv` and the summary is
+`paper/evidence/frequency_holdout/summary.json`. On the same 216 runs,
+production parsimony and the raw AICc winner disagree on 18 selections;
+production median relative RMSE is 3.08e-3 (198 evaluated) and the AICc
+winner 4.12e-3 (216 evaluated). The two extrapolation tails are unchanged;
+the interpolation splits are the most sensitive to the fit-matching convention.
+The comparison is descriptive, not a leaderboard, and does not change the selector.
 
 ## S12. External tools
 
+The controls use `impedance.py` [@murbach2020], `pyimpspec`
+[@yrjana2022pyimpspec] and AutoEIS [@zhang2023autoeis; @sadeghi2025autoeis].
+The comparison summaries are in `paper/evidence/external_controls/`.
 `impedance.py` same-topology audit, 48 synthetic spectra: median relative
 RSS 3.111e-5 both sides, median Lin-KK 0.0040 both sides, median parameter
 recovery 0.0055. AutoEIS 0.0.44 same-topology audit, 21 synthetic spectra:
@@ -246,21 +291,34 @@ used.
 
 ## S14. Reproduce
 
+The public release ships the exact spectra, labels, manifests and aggregate
+evidence. The public gates are:
+
+```bash
+cargo build --release -p eis-pipeline --bin eis
+make smoke
+make check
+python3 scripts/reproduce/run_campaign.py \
+  --campaign datasets/campaigns/sealed_final_test --limit 2 --mode quick --starts 32
+```
+
+The full evaluation layer is in `scripts/evaluation/`; it expects a local
+`paper-evaluation/` tree of per-spectrum reports and normalised tables. The
+working-archive commands are kept for audit:
+
 ```bash
 python3 scripts/evaluation/run.py all
 python3 scripts/evaluation/tables.py --write
 python3 scripts/evaluation/sensitivity.py --write
 python3 -m scripts.evaluation.denominators --write
 python3 scripts/evaluation/audit.py
-python3 scripts/evaluation/capsule.py
-python3 scripts/evaluation/finalize_data.py --write
-python3 scripts/evaluation/finalize_docs.py
+python3 scripts/reproduce/run_campaign.py --campaign datasets/banks/batterydev500 --mode full
 ```
 
-The audit passes 22/22 checks. The capsule smoke test writes the twelve
-artefacts for three spectra. The final denominator audit is 9/9, the Group 2
-consistency audit is 21/21, and the claim audit is 22/22; they are different
-suites (`paper/audits/DENOMINATORS.md`).
+The public paper audit is `make check`; the capsule writes the twelve
+artefacts for three spectra. The denominator audit is 9/9 in
+`paper/audits/DENOMINATORS.md`; the full claim/consistency suites are part of
+the evaluation layer.
 
 ## S15. Grammar, canonicalisation and aliases
 
@@ -287,19 +345,41 @@ consensus thresholds remain provisional.
 
 ## S17. Evaluation history
 
-Every set is reported with its denominator; the first corrected run and the
-diagnostic replay are negative evidence and are never pooled with the promotion sets.
+Every set is reported with its denominator; corrected set A and the
+diagnostic replay are negative evidence and are never pooled with the promotion
+sets. The first confirmation, corrected set A, corrected set B and the sealed
+final test are pairwise disjoint by construction; the manifests in
+`paper/manifests/` record the exclusions.
 
 | set | coverage | median train-only relative RMSE | Top-1 / Top-5 truth | structural insufficiencies | verdict |
 | --- | --- | --- | --- | --- | --- |
 | First confirmation (150) | {{R-FIRST-COVERAGE}} | {{R-FIRST-RMSE}} | - / {{R-FIRST-TOP5}} | - | NO-GO |
 | Diagnostic replay (150) | {{R-REPLAY-COVERAGE}} | {{R-REPLAY-RMSE}} | - / - | - | not promotional |
-| Corrected run 1 (150) | {{R-CORR1-COVERAGE}} | {{R-CORR1-RMSE}} | - / - | {{R-CORR1-TRAIN}} | NO-GO |
-| Corrected run 2 (150) | {{R-CORR2-COVERAGE}} | {{R-CORR2-RMSE}} | {{R-CORR2-TOP1}} / {{R-CORR2-TOP5}} | {{R-CORR2-TRAIN}} | GO |
+| Corrected set A (150) | {{R-CORR1-COVERAGE}} | {{R-CORR1-RMSE}} | - / - | {{R-CORR1-TRAIN}} | NO-GO |
+| Corrected set B (150) | {{R-CORR2-COVERAGE}} | {{R-CORR2-RMSE}} | {{R-CORR2-TOP1}} / {{R-CORR2-TOP5}} | {{R-CORR2-TRAIN}} | GO |
 | Sealed final test (100) | {{R-FINAL-COVERAGE}} | {{R-FINAL-RMSE}} | - / {{R-FINAL-TOP5}} | {{R-FINAL-TRAIN}} | GO |
 
-MRR of the second corrected run: {{R-CORR2-MRR}}. The corrected Top-k endpoints are
+MRR of corrected set B: {{R-CORR2-MRR}}. The corrected Top-k endpoints are
 secondary because the labelled denominators are 10 and 6 spectra.
+
+### State distribution in the closed sets
+
+| state | first confirmation | replays | corrected A | corrected B | final test |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `TopologyDependent` | 65 | 66 | 22 | 49 | 32 |
+| `PredictionUnstable` | 27 | 40 | 32 | 45 | 33 |
+| `ParametersNotIdentifiable` | 30 | 36 | 25 | 44 | 27 |
+| `LibraryInsufficient` | 4 | 4 | 3 | 6 | 3 |
+| `TrainSubsetInsufficient` | 0 | 0 | 68 | 5 | 4 |
+| `PredictivelyEquivalent` | 4 | 4 | 0 | 1 | 1 |
+| `DataInvalid` | 20 | 0 | 0 | 0 | 0 |
+| `StableSelection` | 0 | 0 | 0 | 0 | 0 |
+| `AmbiguousSelection` | 0 | 0 | 0 | 0 | 0 |
+| `NoConsensus` | 0 | 0 | 0 | 0 | 0 |
+| `OptimizationUnresolved` | 0 | 0 | 0 | 0 | 0 |
+
+The table sums to the full sample in each column (150, 150, 150, 150 and 100).
+Coverage is an answered-spectrum count; it is not a count of stable selections.
 
 ## S18. Equations and implementation anchors
 
@@ -334,8 +414,8 @@ which normalises each point by its own magnitude
 (`test_relative_rmse` in `crates/eis-pipeline/src/pipeline/split.rs`); it is not
 $\sqrt{\sum|\Delta|^2/\sum|Z|^2}$.
 
-Information criteria use the fitted point count $n$ and the free parameter
-count $k$:
+Information criteria use the scalar observation count $n = 2N$ (two real
+residuals per complex frequency) and the free parameter count $k$:
 
 $$
 \mathrm{AIC} = n \ln(\mathrm{RSS}/n) + 2k, \qquad
@@ -372,3 +452,42 @@ $Z(\omega) = R_\infty + \int \gamma(\ln\tau)/(1+j\omega\tau)\,d\ln\tau$ with
 $R_p = \int \gamma(\ln\tau)\,d\ln\tau$; TR-NNLS with L-curve regularisation is
 used for candidate generation only. The external Wo/Ws mapping applied in the
 comparator is $Y = \tau/R^2$ and $B = \tau$.
+
+## References
+
+1. E. Barsoukov and J. R. Macdonald (Eds.), *Impedance Spectroscopy: Theory, Experiment, and Applications*, Wiley, Hoboken, 2nd ed., 2005.
+2. B. A. Boukamp, *A nonlinear least squares fit procedure for analysis of immittance data of electrochemical systems*, Solid State Ionics, 20, 31-44, 1986. doi:10.1016/0167-2738(86)90031-7.
+3. D. W. Marquardt, *An algorithm for least-squares estimation of nonlinear parameters*, Journal of the Society for Industrial and Applied Mathematics, 11, 431-441, 1963. doi:10.1137/0111030.
+4. B. A. Boukamp, *A linear Kronig-Kramers transform test for immittance data validation*, Journal of The Electrochemical Society, 142, 1885-1894, 1995. doi:10.1149/1.2044210.
+5. M. Schonleber, D. Klotz, and E. Ivers-Tiffee, *A method for improving the robustness of linear Kramers-Kronig validity tests*, Electrochimica Acta, 131, 20-27, 2014. doi:10.1016/j.electacta.2014.01.034.
+6. F. Ciucci, *Modeling electrochemical impedance spectroscopy*, Current Opinion in Electrochemistry, 13, 132-139, 2019. doi:10.1016/j.coelec.2018.12.005.
+7. T. H. Wan, M. Saccoccio, C. Chen, and F. Ciucci, *Influence of the discretization methods on the distribution of relaxation times inversion in electrochemical impedance spectroscopy*, Electrochimica Acta, 184, 483-499, 2015. doi:10.1016/j.electacta.2015.09.002.
+8. M. Saccoccio, T. H. Wan, C. Chen, and F. Ciucci, *Optimal regularization in distribution of relaxation times applied to electrochemical impedance spectroscopy: ridge and lasso regression methods*, Electrochimica Acta, 147, 470-482, 2014. doi:10.1016/j.electacta.2014.09.058.
+9. M. D. Murbach, B. Gerwe, N. Dawson-Elli, and L.-k. Tsui, *impedance.py: a Python package for electrochemical impedance analysis*, Journal of Open Source Software, 5, 2349, 2020. doi:10.21105/joss.02349.
+10. R. Zhang, R. Black, D. Sur, P. Karimi, K. Li, B. DeCost, J. R. Scully, and J. Hattrick-Simpers, *AutoEIS: automated Bayesian model selection and analysis for electrochemical impedance spectroscopy*, Journal of The Electrochemical Society, 170, 086502, 2023. doi:10.1149/1945-7111/aceab2.
+11. M. A. Sadeghi, R. Zhang, and J. Hattrick-Simpers, *AutoEIS: automated equivalent circuit modeling from electrochemical impedance spectroscopy data using statistical machine learning*, Journal of Open Source Software, 10, 6256, 2025. doi:10.21105/joss.06256.
+12. V. Yrjänä, *pyimpspec: a Python package for electrochemical impedance spectroscopy*, Zenodo, 2022. doi:10.5281/zenodo.7436137.
+13. H. Akaike, *A new look at the statistical model identification*, IEEE Transactions on Automatic Control, 19, 716-723, 1974. doi:10.1109/TAC.1974.1100705.
+14. C. M. Hurvich and C.-L. Tsai, *Regression and time series model selection in small samples*, Biometrika, 76, 297-307, 1989. doi:10.1093/biomet/76.2.297.
+15. K. P. Burnham and D. R. Anderson, *Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach*, Springer, New York, 2nd ed., 2002.
+16. B. Efron, *Bootstrap methods: another look at the jackknife*, The Annals of Statistics, 7, 1-26, 1979. doi:10.1214/aos/1176344552.
+17. A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmuller, and J. Timmer, *Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood*, Bioinformatics, 25, 1923-1929, 2009. doi:10.1093/bioinformatics/btp358.
+18. E. B. Wilson, *Probable inference, the law of succession, and statistical inference*, Journal of the American Statistical Association, 22, 209-212, 1927. doi:10.1080/01621459.1927.10502953.
+19. J. Schaeffer, P. Gasper, E. Garcia-Tamayo, R. Gasper, M. Adachi, J. P. Gaviria-Cardona, S. Montoya-Bedoya, A. Bhutani, A. Schiek, R. Goodall, R. Findeisen, R. D. Braatz, and S. Engelke, *Machine learning benchmarks for the classification of equivalent circuit models from electrochemical impedance spectra*, Journal of The Electrochemical Society, 170, 060512, 2023. doi:10.1149/1945-7111/acd8fb.
+20. R. Zhang and J. Hattrick-Simpers, *Dataset for assessment of commonly used equivalent circuit models for corrosion analysis and frequency reduction analysis*, Zenodo, 2024. doi:10.5281/zenodo.13351508.
+21. M. Galeotti, L. Cina, C. Giammanco, A. Di Carlo, F. Santoni, A. De Angelis, A. Moschitta, and P. Carbone, *LiPo batteries dataset: capacity, electrochemical impedance spectra, and fit of equivalent circuit model at various states-of-charge and states-of-health*, Data in Brief, 50, 109561, 2023. doi:10.17632/stcppt2r68.1.
+22. S. G. Leonardi, G. Luca Trombetta, G. Musico, D. Aloisio, G. Brunaccini, and F. Sergi, *Lithium-ion cells EIS dataset with fitting and degradation modes*, Mendeley Data, 2026. doi:10.17632/g7ncmhrcrz.2.
+23. P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida, *Predicting battery capacity from impedance at varying temperature and state of charge using machine learning*, Cell Reports Physical Science, 3, 101184, 2022. doi:10.1016/j.xcrp.2022.101184.
+24. A. H. Dell'Osa, N. Y. Bravo, and T. Villanueva Jousset, *Single dispersion EIS measurements: a compilation*, Zenodo, 2025. doi:10.5281/zenodo.15795175.
+25. H. Mustafa, C. Bourelly, M. Vitelli, F. Milano, M. Molinara, and L. Ferrigno, *SoC estimation on Li-ion batteries: a new EIS-based dataset for data-driven applications*, Data in Brief, 57, 110947, 2024. doi:10.17632/cb887gkmxw.2.
+26. E. Buchicchio, A. De Angelis, F. Santoni, P. Carbone, F. Bianconi, and F. Smeraldi, *Dataset on broadband electrochemical impedance spectroscopy of lithium-ion batteries for different values of the state-of-charge*, Data in Brief, 45, 108589, 2022. doi:10.17632/mbv3bx847g.3.
+27. I. Bera and S. Martinez, *Data-driven classification of barrier levels of conservation coatings on bronze from an EIS dataset before and after three years of urban atmospheric exposure*, Mendeley Data, 2026. doi:10.17632/tkdg8wvw4h.1.
+28. E. Fensterle, F. Rabsahl, J. Hunger, F. Wilhelm, J. Scholta, and M. Holzle, *Spatially resolved current density and electrochemical impedance spectroscopy in PEM fuel cells*, Zenodo, 2026. doi:10.5281/zenodo.19068126.
+29. T. Prussner, *Atmospheric corrosion protection of LPBF manufactured AlSi10Mg by combining SiOx-CVD and PDMS grafting*, Zenodo, 2026. doi:10.5281/zenodo.18494794.
+30. S. Yang, B. Liu, W. Yang, and H. Tan, *Corrosion and electrolysis mechanisms of elemental cobalt in NaCl solution*, ACS Omega, 11, 16946-16959, 2026. doi:10.1021/acsomega.6c01299.
+31. P. Kollmeyer, *Panasonic 18650PF Li-ion battery data*, Mendeley Data, 2018. doi:10.17632/wykht8y7tg.1.
+32. J. Zhang et al., *EIS-GPT: a dataset and model for electrochemical impedance spectra and circuit graphs*, Zenodo, 2026. doi:10.5281/zenodo.19994257.
+33. S. Wang, J. Zhang, O. Gharbi, V. Vivier, M. Gao, and M. E. Orazem, *Electrochemical impedance spectroscopy*, Nature Reviews Methods Primers, 1, 41, 2021. doi:10.1038/s43586-021-00039-w.
+34. LG3500 cathode EIS dataset, *Electrochemical impedance spectra of INR18650-LG-3500-MJ1 cathode cells across state of charge*, Zenodo, 2026. doi:10.5281/zenodo.15536917.
+35. Zenodo 21700 EIS dataset, *Electrochemical impedance spectra of 21700 NMC811 cells at 30 % state of charge*, Zenodo, 2026. doi:10.5281/zenodo.15422339.
+

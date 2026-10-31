@@ -1,0 +1,36 @@
+{
+  "_provenance": {
+    "source_commit": "6fd359d6f1652d87b4ccd8bc18643bb20fb27b5a",
+    "evaluation_commit": "6fd359d6f1652d87b4ccd8bc18643bb20fb27b5a",
+    "input_manifest_hash": "ac2e351c27f074c4e671271151d7ca4c38204861645555d390ea2320b4ac1c91",
+    "generated_at": "2026-10-26T21:20:03+00:00",
+    "operation_type": "external-tool-autoeis-same-topology",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "AutoEIS Bayesian inference on the true circuit; not native model selection."
+  },
+  "tool": "AutoEIS",
+  "version": "0.0.44",
+  "python": "3.11.16",
+  "environment": "~/.cache/eis-autoeis-venv",
+  "command": "~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/autoeis_audit.py",
+  "seed": 42,
+  "num_warmup": 50,
+  "num_samples": 50,
+  "circuits": "published truth circuit translated with p(a,b) -> [a,b]",
+  "sample": "21 frozen500 spectra, 3 per R/C/CPE family",
+  "summary": {
+    "attempted": 21,
+    "successful": 21,
+    "failed": [],
+    "median_auto_relative_rss": 3.129683354011425e-05,
+    "median_auto_relative_rmse": 0.005594357294642008,
+    "median_ours_oracle_relative_rmse": 0.005445552339944891,
+    "median_parameter_recovery": 0.003835257227616963,
+    "median_seconds": 2.643507647999286,
+    "seed": 42,
+    "warmup": 50,
+    "samples": 50
+  }
+}

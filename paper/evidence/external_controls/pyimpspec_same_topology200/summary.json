@@ -1,0 +1,20 @@
+{
+  "tool": "pyimpspec",
+  "version": "5.2.0",
+  "attempted": 210,
+  "successful": 210,
+  "failed": [],
+  "median_relative_rmse": 0.005689095534961845,
+  "median_relative_rss": 3.2365808110443104e-05,
+  "median_parameter_recovery": 0.000529708810313596,
+  "median_seconds": 0.4256816599954618,
+  "families": [
+    "debye",
+    "zarc",
+    "debye2",
+    "zarc2",
+    "mixed",
+    "blocking_c",
+    "blocking_cpe"
+  ]
+}

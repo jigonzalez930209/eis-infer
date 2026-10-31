@@ -16,12 +16,19 @@ number.
 | Rust | toolchain in `rust-toolchain.toml`, edition 2021 |
 | Cargo | workspace lockfile `Cargo.lock` |
 | Python | 3.10+ for the paper scripts |
+| Python packages | `requirements.txt` (`jsonschema` for checks; `matplotlib` for figure regeneration) |
 | PDF | `tectonic` for the manuscript and supplement |
 | figures | `matplotlib` for regeneration only; the committed masters are final |
 | memory guard | `scripts/mem-guard.sh` for heavy commands |
 
 The engine itself has no Python dependency. The Python scripts use the standard
 library except for `matplotlib` in the optional figure regeneration.
+
+The source adapters are in `scripts/adapters/`; `scripts/fetch_datasets.py`,
+`scripts/fetch-batterydev.sh` and `scripts/fetch-real-data.sh` fetch the public
+sources. The exact normalized spectra, labels and source manifests used by the
+paper are committed under `datasets/`, so the paper can be audited without
+re-downloading the original archives.
 
 ## 2. Build and test
 
@@ -38,6 +45,17 @@ The scientific evaluation profile is:
 ```bash
 scripts/build-eval.sh
 ```
+
+A public spot check runs the frozen engine on the committed exact inputs:
+
+```bash
+python3 scripts/reproduce/run_campaign.py \
+  --campaign datasets/campaigns/sealed_final_test --limit 2 --mode quick --starts 32
+```
+
+The full evaluation layer is `scripts/evaluation/`; it reads the per-spectrum
+reports and regenerates the paper tables. The exact inputs, labels and source
+manifests are in `datasets/`.
 
 It builds `target/eval/eis` with locked dependencies and no default features.
 The `eis` binary writes twelve artefacts per run (`normalized_spectrum.csv`,

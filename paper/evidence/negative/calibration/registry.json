@@ -1,0 +1,64 @@
+{
+  "schema": "domain-abstention-registry-v1",
+  "protocol": "docs/DOMAIN_ABSTENTION_PROTOCOL.md",
+  "calibrated": false,
+  "operating_point": null,
+  "domains": [
+    {
+      "domain": "batterydev500",
+      "score": "ratio_median",
+      "direction": "lower_is_better",
+      "threshold": 0.0733075428933606,
+      "target_coverage": 0.5,
+      "calibration_spectra": 140,
+      "confirmation_spectra": 139,
+      "confirmation_coverage": 0.5611510791366906,
+      "confirmation_risk": 0.5512820512820513,
+      "baseline_risk": 0.7050359712230216,
+      "status": "candidate",
+      "calibrated": false
+    },
+    {
+      "domain": "batterydev-independent",
+      "score": "ratio_median",
+      "direction": "lower_is_better",
+      "threshold": 0.0733075428933606,
+      "target_coverage": 0.5,
+      "calibration_spectra": 283,
+      "confirmation_spectra": 283,
+      "confirmation_coverage": 0.6678445229681979,
+      "confirmation_risk": 0.2698412698412699,
+      "baseline_risk": 0.4664310954063604,
+      "status": "candidate",
+      "calibrated": false
+    },
+    {
+      "domain": "frozen500",
+      "score": "spread_rel",
+      "direction": "lower_is_better",
+      "threshold": null,
+      "target_coverage": 0.5,
+      "calibration_spectra": 150,
+      "confirmation_spectra": 150,
+      "confirmation_coverage": 0.0,
+      "confirmation_risk": null,
+      "baseline_risk": 0.4633333333333334,
+      "status": "rejected",
+      "calibrated": false
+    },
+    {
+      "domain": "corrosion-bayesian-sets",
+      "score": "ratio_best",
+      "direction": "lower_is_better",
+      "threshold": null,
+      "target_coverage": 0.5,
+      "calibration_spectra": 79,
+      "confirmation_spectra": 78,
+      "confirmation_coverage": 0.369,
+      "confirmation_risk": 0.879,
+      "baseline_risk": 0.9171974522292994,
+      "status": "rejected",
+      "calibrated": false
+    }
+  ]
+}

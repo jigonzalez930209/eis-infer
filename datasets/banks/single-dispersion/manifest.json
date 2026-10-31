@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "slug": "single-dispersion",
+  "spectra": 1457,
+  "points": 328260,
+  "source": "Zenodo 10.5281/zenodo.15795175 (single-dispersion bioimpedance measurements compilation, 1457 records)",
+  "source_sha256": [
+    {
+      "name": "registros_EIS.mat",
+      "size": 8685232,
+      "sha256": "5a86433319a1e7cf0c8c200f83765e1a940d0803133fbab1a7d5a1678cc2131c"
+    },
+    {
+      "name": "readme_en.txt",
+      "size": 2059,
+      "md5": "4a1ee44a7eda1b0f69b8dd8457365a57"
+    },
+    {
+      "name": "references.txt",
+      "size": 1031,
+      "md5": "3856a9ac309c5e9e68b28ea0703d4d69"
+    },
+    {
+      "name": "Data detail.txt",
+      "size": 677,
+      "md5": "04baa0fac8dfbccd85085b711ef70125"
+    }
+  ],
+  "labels": {
+    "Ayllon2016-free-error": "",
+    "Ayllon2016-S2-error": "",
+    "Ayllon2016-S3-error": "",
+    "Ayllon2016-S4-error": "",
+    "Ayllon2016-S5-error": "",
+    "Ayllon2016-S6-error": "",
+    "Ayllon2016-S7-error": "",
+    "DeLorenzo1997": "",
+    "BertemesFilho-experimental": "",
+    "GonzalezCorrea-experimental": "",
+    "DellOsa2019": ""
+  },
+  "notes": "One spectrum per record (256 points; eis columns = frequency, Z', Z'', |Z|, phase). Label = ID-range source from Data detail.txt; the numeric code fields (device, electrode, sample, freq_range, excitation, v_i, origin) and the record id go to labels.csv (the code legend lives in the source paper). Records: 1457.",
+  "spectra_sha256": "a205f24bfd315e6cc1504a61d9459f8ca33c0233bc824a91e0a8abdc823efae7",
+  "truth_sha256": "e7c75dc1fa7f9f77196863bb3937ab9af09cf55ea693c658c1d88cb3349b2f0c"
+}

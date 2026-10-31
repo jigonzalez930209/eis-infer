@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "slug": "realhyfc-pem",
+  "spectra": 30,
+  "points": 1380,
+  "source": "Zenodo 10.5281/zenodo.19068126 (RealHyFC PEM stack: cell-level EIS per operating point)",
+  "source_sha256": [
+    {
+      "name": "PartialSensitivityTest_Stoic_BoL.csv",
+      "size": 89253462,
+      "md5": "279c031a624871330c324ffc52a96846"
+    },
+    {
+      "name": "PartialSensitivityTest_Pressure_BoL.csv",
+      "size": 154403496,
+      "md5": "23b3919d838806e6cf6957af7ba7db1e"
+    },
+    {
+      "name": "PartialSensitivityTest_Temperature_BoL.csv",
+      "size": 173931204,
+      "sha256": "82d892d5f004babeb993f7dc09f87c44c9f9c49cb3f1d034219f1421b6370239"
+    },
+    {
+      "name": "spatiallyResolvedEIS.zip",
+      "size": 98339,
+      "md5": "c29bd49fe810e8df8ed9c2514e16dbc1"
+    },
+    {
+      "name": "Polcurve_Nominal_RHFC_BoL.csv",
+      "size": 220143705,
+      "md5": "9ab3d8a67d0ddd516f7690ad11dd999c"
+    },
+    {
+      "name": "PartialSensitivityTest_Humidity_BoL.csv",
+      "size": 165246822,
+      "md5": "6f989699093a05b20984524f2f9e78c0"
+    },
+    {
+      "name": "EIS.zip",
+      "size": 45174,
+      "md5": "4d4767385d3c59f4cb1876d3494e30a3"
+    },
+    {
+      "name": "ReadMe_EIS_measurements.txt",
+      "size": 777,
+      "md5": "ee6c11b591734a508b009a17881c7f2d"
+    },
+    {
+      "name": "Fuel Cells - 2026 - Fensterle - Spatially Resolved Current Density and Electrochemical Impedance Spectroscopy in PEM Fuel.pdf",
+      "size": 4827566,
+      "md5": "e1bad650e3602bfef94fd2d578af7383"
+    }
+  ],
+  "labels": {
+    "25A_6-3A_ampl_101_tst": "",
+    "40A_12-6A_ampl_212A_tst": "",
+    "50A_25-2A_ampl_454A_tst": ""
+  },
+  "notes": "One spectrum per instrument file (46 points); z = |Z|*exp(j*phase) from the impedance/phase columns. Label = operating-point folder; id = folder + file stem. The spatially resolved maps and the pulse CSVs are companion material, not spectra.",
+  "spectra_sha256": "bcc8f86b499edf38fcc62ec8342cfde0cd15ebd62290891553db13a1d4d04643",
+  "truth_sha256": "2e49a19fcfe216d77bb2976f0120b01ea1a447ac8924de034d3ce61b0e9a9eff"
+}

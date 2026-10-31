@@ -1,0 +1,18 @@
+{
+  "attempted": 6,
+  "successful": 6,
+  "no_candidate": 0,
+  "median_relative_rmse": 0.03462946094258946,
+  "median_seconds": 61.6756906945011,
+  "iters": 3,
+  "generations": 5,
+  "population": 30,
+  "head": 8,
+  "tolerance": 0.05,
+  "warmup": 100,
+  "samples": 100,
+  "seed": 42,
+  "note": "Reduced-budget native workflow. perform_full_analysis is not implemented in AutoEIS 0.0.44; this is the documented step-by-step path with EquivalentCircuits.jl 0.3.1 and Optim 1.7.0.",
+  "canonical_matches": 1,
+  "class_matches": 2
+}

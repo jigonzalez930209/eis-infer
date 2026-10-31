@@ -47,7 +47,7 @@ limitation, not a hidden claim.
 | `reproduction/manifest.json` | binary hash and three-spectrum artefact hashes |
 | `reproduction/smoke/<name>/` | twelve artefacts plus `report.json` |
 | `paper/tables/final/` | twelve final tables |
-| `paper/figures/final/` | ten final figures |
+| `paper/figures/final/` | eight final figures |
 | `paper/MANUSCRIPT.pdf` | compiled manuscript |
 | `paper/SUPPLEMENT.pdf` | compiled supplement |
 | `paper/CHECKSUMS.json` | SHA-256 of every paper artefact |

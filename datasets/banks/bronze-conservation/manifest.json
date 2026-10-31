@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "slug": "bronze-conservation",
+  "spectra": 84,
+  "points": 3024,
+  "source": "Mendeley 10.17632/tkdg8wvw4h.1 (bronze conservation coatings, 3 years urban exposure; |Z|+phase table)",
+  "source_sha256": [
+    {
+      "name": "bronze-conservation-1.zip",
+      "size": 38853653,
+      "sha256": "66e18ba19baa33ff4accf54931792ab40518baaa1615b789abf9fec682ea6d2e"
+    }
+  ],
+  "labels": {
+    "initial": "",
+    "aged-36m": ""
+  },
+  "notes": "One spectrum per field measurement (36 points, 1e-2..1e5 Hz, 0.2 decades/step, from the column names). Complex Z rebuilt from log10|Z| and the capacitive-positive phase: Z = |Z|(cos phi - j sin phi). Labels: initial vs aged-36m (3-year urban exposure). Companion Orange workflows/results in the source tree are not consumed.",
+  "spectra_sha256": "b40b39c391ecb2c15cc47f8654c4b04290c8b221d4d4ead58e33b0d0016be5af",
+  "truth_sha256": "b7674be69854d5804044c01c0f15ffff123cd40d183fbec8c270b8b62332fa70"
+}

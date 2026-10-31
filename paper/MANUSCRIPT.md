@@ -2,6 +2,10 @@
 
 **José Iván González**
 
+*Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina*
+
+*Corresponding author: jigonzalez930209@gmail.com*
+
 *Manuscript — public release*
 
 ---
@@ -20,10 +24,11 @@ and canonicalized, and the system returns a Top-5 model set together with
 multiseed stability, held-frequency prediction disagreement and
 topology-conditioned parameter diagnostics. In a critical multispectrum
 campaign, only 35 % of spectra retained the same top-ranked topology across
-seeds, while the complete Top-5 set was stable in 22 %, showing that
-computational reproducibility does not imply selection uniqueness. The corrected
-frozen workflow achieved 96 % coverage in an independent confirmation set and
-96 % in a sealed final test while retaining complete reason-code traceability.
+seeds, while the complete raw Top-5 set was stable in 14 % (22 % under the
+production parsimony policy), showing that computational reproducibility does
+not imply selection uniqueness. The corrected set-B workflow achieved 96 %
+coverage in both an independent confirmation set and a sealed final test, with
+a reason code on every answered spectrum.
 External controls confirmed equation and same-topology fitting consistency,
 whereas candidate ranking remained method-dependent. Calibrated probabilistic
 intervals, a universal abstention threshold and universal selector superiority
@@ -44,7 +49,7 @@ Electrochemical impedance spectroscopy (EIS) separates processes that overlap in
 frequency: charge transfer, double-layer charging, diffusion, coatings, porous
 electrodes and instrumental artefacts. The measured spectrum is a complex
 function of frequency, and the usual interpretation is an equivalent circuit
-whose elements are fitted to the data. The circuit is not unique. Different
+whose elements are fitted to the data [@barsoukov2005; @wang2021eis]. The circuit is not unique [@boukamp1986]. Different
 topologies can describe the same band within the noise, and a better fit is not
 evidence of a better mechanism.
 
@@ -74,9 +79,10 @@ separate them cannot say whether a change of circuit matters.
 
 Existing tools provide excellent fitters and, in some cases, automatic model
 generation. `impedance.py` isolates the complex nonlinear least-squares (CNLS)
-implementation. `pyimpspec` provides fitting, circuit utilities and an
-independent implementation of the standard elements. AutoEIS provides a native
-candidate-generation and ranking workflow. These tools are used here as
+implementation [@murbach2020]. `pyimpspec` provides fitting, circuit utilities
+and an independent implementation of the standard elements [@yrjana2022pyimpspec].
+AutoEIS provides a native candidate-generation and ranking workflow
+[@zhang2023autoeis; @sadeghi2025autoeis]. These tools are used here as
 controls, not as a leaderboard.
 
 What remains missing is an integrated decision contract: the candidate space,
@@ -112,7 +118,7 @@ not an adjudicated truth.
 
 ### Data partitions and governance
 
-The evaluation uses six populations, never pooled into one headline. Table 1
+The evaluation uses several partitions, never pooled into one headline. Table 1
 summarises their roles. Development banks are used to build and sanity-check the
 method. The internal held-out front is never used to select candidates or
 thresholds. External unlabeled banks have no circuit truth and are used for
@@ -123,12 +129,15 @@ confirmation and final-test sets were frozen, opened once and are never reused.
 
 | partition | spectra | role | used for |
 | --- | ---: | --- | --- |
-| development | 2 969 reports | method development | fitting, ranking, QC, stability |
+| development | 2 969 reports (2 457 real + 512 synthetic) | method development | fitting, ranking, QC, stability |
 | internal held-out | 80 | leave-family-out front | prediction and CPR |
 | external unlabeled | 636 | no circuit truth | coverage and workflow |
-| synthetic truth | 512 | exact generating circuit | fitting and candidate controls |
-| corrected confirmation | 150 | frozen, opened once | coverage and prediction |
-| sealed final test | 100 | frozen, opened once | final coverage and prediction |
+| synthetic truth | 512 | exact generating circuit, subset of development | fitting and candidate controls |
+| critical stability sample | 100 | two battery sources, 20 seeds | single-bank stress test |
+| design / replication | 300 + 150 | 15 banks, 11 seeds | population stability |
+| corrected set A | 150 | frozen, opened once | NO-GO governance |
+| corrected set B | 150 | disjoint from set A, opened once | coverage and prediction |
+| sealed final test | 100 | disjoint from A and B, opened once | final coverage and prediction |
 
 The measurement-QC sequence is deliberate. The earlier pipeline assessed quality on the
 training subset after the split, so deliberately removed frequencies looked like
@@ -136,6 +145,17 @@ acquisition gaps and valid measurements were rejected as `data_invalid`. The
 current pipeline computes measurement quality before the split and keeps the two
 layers separate. The first confirmation and its diagnostic replay are reported
 as governance evidence, not as a promotion set.
+
+The dataset records are cited in the reference list: BatteryDEV/AutoECM
+[@schaeffer2023], the corrosion bank [@zhang2024corrosion], frozen500 (this
+work), Galeotti et al. [@galeotti2023], Leonardi et al. [@leonardi2026],
+NREL/DENSO [@gasper2022nrel], single-dispersion [@dellosa2025single], Mustafa
+et al. [@mustafa2024], Buchicchio et al. [@buchicchio2022], bronze conservation
+[@bera2026bronze], RealHyFC [@fensterle2026realhyfc], SiOx-PDMS
+[@prussner2026siox], cobalt corrosion [@yang2026cobalt] and
+Wisconsin/Panasonic [@kollmeyer2018]. The EIS-GPT synthetic corpus is
+[@eisgpt2026]; the stability stress-test records are
+[@lg3500_2026; @zenodo21700_2026].
 
 ### Complex impedance and circuit representation
 
@@ -158,7 +178,10 @@ Measurement QC is computed on the full ingested spectrum. It reports point
 count, frequency span, density, duplicates, real acquisition gaps, robust
 outliers, noise, phase and magnitude continuity, drift, saturation and sign
 mix. The score is a descriptive penalty sum, not a probability. A spectrum below
-the usability threshold is `DataInvalid` before any fit.
+the usability threshold is `DataInvalid` before any fit. Lin-KK is evaluated on
+the modelling subset and is reported separately from the full-spectrum
+measurement QC; a Lin-KK failure is a modelling-consistency abstention, not a
+missing-frequency artefact.
 
 Train sufficiency is computed after the deterministic split, on the train
 indices only. A subset is structurally insufficient when it has fewer than ten
@@ -184,15 +207,15 @@ Z(\omega) = R_\infty + \int_{-\infty}^{\infty}
 \tag{2}
 $$
 
-TR-NNLS with an L-curve selector is the production solver. TR-RBF is an
-audit/sensitivity solver; BHT, Loewner and m(RQ)fit are audit implementations.
-GCV, modified GCV and LOO-CV were rejected as production selectors on the current
-grid. Peaks are not interpreted as mechanisms without independent evidence.
+TR-NNLS with an L-curve selector is the production solver [@saccoccio2014;
+@wan2015; @ciucci2019]. TR-RBF is an audit/sensitivity solver; BHT, Loewner and
+m(RQ)fit are audit implementations. GCV, modified GCV and LOO-CV were rejected
+as production selectors on the current grid. Peaks are not interpreted as mechanisms without independent evidence.
 
 ### CNLS fitting and certification
 
 Each candidate is fitted by Levenberg–Marquardt multistart with an analytic
-Jacobian. The normalized complex residual and the objective are
+Jacobian [@marquardt1963; @boukamp1986]. The normalized complex residual and the objective are
 
 $$
 r_i(\theta) = \frac{Z_i^{\mathrm{obs}} - Z_i^{\mathrm{model}}(\theta)}
@@ -221,9 +244,29 @@ only when both the selection and the reference are certified, the selected
 relative RMSE is inside the acceptance band and the selected AICc is at least
 eight units better than the reference. An abstention is `unknown`, not `failed`.
 
+### Reference certification and the certified positive relation
+
+The reference circuit is fitted with the same protocol but outside the ranking,
+so it audits the answer without changing it. A reference is certified when its
+hypothesis row converged, carries a finite ΔAICc, a finite relative RMSE and a
+positive parameter count. A selection is certified when its fit converged and
+did not stall. A dominance is certified only when both sides are certified, the
+selected relative RMSE is inside the acceptance band and the selected AICc is
+at least eight units better than the reference.
+
+The **certified positive relation (CPR)** is the number of answered spectra
+whose reference is the selection, canonically equivalent to it, indistinguishable
+from it, or certified-dominated by it, divided by the answered spectra with a
+reference. The historical rule (identity + indistinguishability + dominance
+without the certification filter) is reported only as a sensitivity analysis.
+An abstention is never in the CPR numerator. Under the multimodel scope of this
+paper the CPR is a secondary reference diagnostic, not the organising endpoint;
+the primary evidence is the stability, prediction and identifiability report.
+
 ### Ranking and canonical Top-5
 
-The ranking uses AICc with the effective number of observations:
+The ranking uses AICc with the effective number of observations [@akaike1974;
+@hurvich1989; @burnham2002]:
 
 $$
 AIC = n_{\mathrm{eff}}\ln\left(\frac{RSS}{n_{\mathrm{eff}}}\right) + 2k,
@@ -243,10 +286,13 @@ $$
 \tag{8}
 $$
 
-The raw Top-5 is immutable. A policy Top-5 keeps the raw rank and adds a reason
-code. The confidence set is a descriptive set of certified candidates within the
-ΔAICc window; it is not a coverage statement and does not assign a probability
-of truth.
+The raw Top-5 is the AICc order after certification and canonical
+deduplication, before the parsimony/decision policy. The policy Top-5 moves the
+selected model to the first position and keeps the remaining raw order; it never
+rewrites the raw list. The production Top-5 applies the frozen window-8
+parsimony policy and is reported separately. The confidence set is a descriptive
+set of certified candidates within the ΔAICc window; it is not a coverage
+statement and does not assign a probability of truth.
 
 ### Multiseed stability
 
@@ -295,10 +341,11 @@ intervals were tested and are retained as negative evidence.
 
 ### Topology-conditioned identifiability
 
-Every parameter of every raw Top-5 model receives one state:
+Every parameter of every model in the per-model Top-5 campaign receives one state:
 `within_model_stable`, `topology_dependent`, `bound_limited` or
 `not_identifiable`. The assessment combines the weighted Jacobian rank, the
-relative covariance and profile likelihood/bootstrap diagnostics. For parameter
+relative covariance and profile likelihood/bootstrap diagnostics [@raue2009;
+@efron1979]. For parameter
 $j$,
 
 $$
@@ -329,13 +376,17 @@ Unsupported families are separated from failed runs. No track is a leaderboard.
 
 ### Confirmation and final-test protocol
 
-The corrected pipeline was frozen before the confirmation. The confirmation set
-was opened once; its first run exposed an over-strict points-per-parameter
-clause, and the second run, with that clause demoted to a warning, passed the
-pre-registered gates. A final test, sealed before the confirmation, was opened
-once after the second-run GO and evaluated with the same endpoints. The first
-confirmation and its diagnostic replay are reported as governance evidence and
-are never reused as promotion sets. Table 2 lists the frozen configuration.
+The corrected pipeline was frozen before the first corrected confirmation. Set
+A (150 spectra) was opened once; its first run exposed an over-strict
+points-per-parameter clause and was NO-GO. A second, disjoint 150-spectrum set
+B, excluding every spectrum opened in set A and the sealed test, was then
+frozen and opened once; with the ratio clause demoted to a warning it passed the
+pre-registered gates. Set A is never reused as a promotion set. The sealed
+100-spectrum final test was opened once after the set-B GO and evaluated with
+the same endpoints; it is disjoint from set A, set B, the first confirmation and
+its replay. The first confirmation and its diagnostic replay are reported as
+governance evidence and are never reused as promotion sets. Table 2 lists the
+frozen configuration.
 
 **Table 2. Frozen configuration.**
 
@@ -349,9 +400,9 @@ are never reused as promotion sets. Table 2 lists the frozen configuration.
 | split | random log-frequency, 20 %, seed 7 |
 | measurement QC scope | full ingested spectrum |
 | modelling scope | training indices only |
-| ranking | raw AICc |
-| parsimony window | ΔAICc 8, sensitivity only |
-| Top-5 | canonical unique certified models |
+| ranking | AICc; raw Top-5 and production policy reported separately |
+| parsimony window | ΔAICc 8 (production policy; raw AICc reported separately) |
+| Top-5 | canonical unique certified models; raw and production views |
 | confidence set | ΔAICc 8, descriptive, `calibrated = false` |
 | probabilistic intervals | disabled |
 | universal abstention | disabled |
@@ -380,11 +431,12 @@ implementation; they do not support a ranking claim.
 
 | outcome | value |
 | --- | --- |
-| Top-1 stable in all seeds | 35/100 (35 %) |
-| Top-5 stable in all seeds | 22/100 (22 %) |
-| Stable topology and stable parameters | 22/100 |
-| Median Top-5 Jaccard | 0.892 |
-| Median normalized seed entropy | 0.325 |
+| Top-1 selected stable in all 20 seeds | 35/100 (35 %) |
+| Raw Top-5 stable in all 20 seeds | 14/100 (14 %) |
+| Production Top-5 stable in all 20 seeds | 22/100 (22 %) |
+| Median raw Top-5 Jaccard | 0.846 |
+| Median production Top-5 Jaccard | 0.907 |
+| Median seed entropy (nats) | 0.325 |
 | Transition causes (stable / AICc / candidate) | 77.7 % / 17.1 % / 5.3 % |
 | Corrected confirmation coverage | 96.0 % (144/150) |
 | Corrected confirmation median RMSE | 5.29e-3 |
@@ -396,23 +448,28 @@ implementation; they do not support a ranking claim.
 
 ### Topological stability across seeds
 
-The critical campaign fits 100 spectra with 20 seeds at 1,024 starts; this
-20-seed audit is the reference evidence, while the 11-seed panel is the standard
-scientific unit. Only 35 %
-retain the same top-ranked canonical topology in all 20 seeds; the complete Top-5
-set is stable in 22 %. The stable-topology/stable-parameter quadrant contains 22
-spectra, while 64 have unstable topology and stable conditional parameters. The
-median Top-5 Jaccard is 0.892, the median normalized seed entropy is 0.325 and
-the median modal frequency is 0.90.
+The critical campaign fits 100 spectra from two battery sources
+(`lg3500-cathode-eis`, 72, and `zenodo-21700-eis`, 28) with 20 seeds at
+1,024 starts. This is a single-bank stress test, not a population estimate.
+The production Top-1 is stable on 35/100 spectra. The raw AICc Top-5 is
+stable on 14/100, and the production Top-5 (the same ranking with the frozen
+window-8 parsimony policy) is stable on 22/100. The median raw Top-5 Jaccard
+is 0.846 (production 0.907), the median seed entropy is 0.325 nats, and the
+median modal frequency is 0.90. The separate 300-spectrum, 11-seed,
+15-bank design gives 53.0 % canonical Top-1 stability and 13.3 % raw Top-5
+stability, with median Jaccard 0.667; the 11-seed `batterydev500` hard-case
+panel gives 25/100 exact, 32/100 canonical and 29/100 class stability, with
+quadrants 22/3/64/11. The three samples are reported separately and are not
+pooled.
 
 The full-budget causal audit classifies all 19,000 seed pairs: 77.7 % are stable,
-17.1 % are AICc-order changes and 5.3 % are candidate-set changes. No pair is
-attributed to acceptance, basin, numerical-tie or parsimony changes. The
+17.1 % are AICc-order changes and 5.3 % are candidate-set changes; the
+remaining taxonomy categories have zero assigned pairs in this run. The
 instability is therefore multimodel competition and criterion reordering, not an
 unexplained numerical artifact. Reducing the budget does not remove it: 512
-starts reproduces the 1,024-start top-1 on 86.0 % of spectra, below the 95 %
-gate, and the best post-hoc adaptive policy reaches 88.5 % at 0.86x cost. The
-1,024-start budget stays.
+starts reproduces the 1,024-start top-1 on 86.0 % of the 1,000 spectrum-seed
+pairs, below the 95 % gate, and the best post-hoc adaptive policy reaches
+88.5 % at 0.86x cost. The 1,024-start budget stays.
 
 [[FIG02]]
 
@@ -441,7 +498,8 @@ disagreement.
 ### Parameter interpretation depends on topology
 
 The per-model campaign covers 150 spectra x 5 models = 750 fitted models and
-5,702 parameters. Each parameter is classified independently: 1,927 are
+5,702 parameters at 128 starts, 20 bootstrap samples and 11 profile points.
+Each parameter is classified independently: 1,927 are
 within-model stable, 2,521 are topology-dependent, 303 are bound-limited and 951
 are not identifiable. Bootstrap success is 9,732/15,000 (64.9 %); profile
 likelihood is finite for 5,472/5,702 points (96.0 %). A parameter that is stable
@@ -455,7 +513,7 @@ topology-free statement.
 
 The external tracks separate fitting from ranking. Equation equivalence and
 same-topology fitting agree with independent implementations to numerical
-precision. The harmonized candidate set gives a top-1 agreement of {{R-HARMONIZED-147-TOP1}}; the
+precision [@murbach2020; @yrjana2022pyimpspec]. The harmonized candidate set gives a top-1 agreement of {{R-HARMONIZED-147-TOP1}}; the
 workspace recovers the generating truth on {{R-HARMONIZED-147-ENGINE}} and AutoEIS on
 {{R-HARMONIZED-147-AUTOEIS}}. On the native workflow, the workspace answers
 {{R-NATIVE-147-ENGINE}} and AutoEIS {{R-NATIVE-147-AUTOEIS}}; canonical truth is
@@ -483,7 +541,7 @@ leaderboard and they do not establish universal superiority.
 The 304-spectrum ablation compares the default candidate source with the same
 pipeline without DRT. Top-5 recall is 186/304 with DRT and 134/304 without it;
 Top-1 truth is 170/304 and 128/304. Median run time is 235 ms and 222 ms, a
-5.5 % increase. DRT is therefore useful for candidate generation, but the peaks
+5.9 % increase. DRT is therefore useful for candidate generation, but the peaks
 are not interpreted as a physical mechanism and no alternative DRT solver is
 promoted.
 
@@ -491,26 +549,39 @@ promoted.
 
 ### Certified-reference analysis
 
-The certified positive response relation is a secondary analysis, not the
-organising result. On development material it is {{R-DEV-CPR}}; on the held-out
-front it is {{R-HELD-CPR}} with {{R-HELD-INCONCLUSIVE}} inconclusive comparisons
-because the reference fit is not certified, while the historical rule would
-report {{R-HELD-HISTORICAL}}. The difference is not a contradiction: the
-historical rule counts label agreement, while the certified rule requires both
-sides of the comparison to be certified. The held-out result therefore says
-that most reference fits cannot support a dominance claim, not that the
-framework fails to fit.
+The certified positive response relation is a secondary reference diagnostic,
+not the organising result. On development material it is {{R-DEV-CPR}}; on the
+held-out front it is {{R-HELD-CPR}} with {{R-HELD-INCONCLUSIVE}} inconclusive
+comparisons because the reference fit is not certified, while the historical
+rule would report {{R-HELD-HISTORICAL}}. The difference is not a contradiction:
+the historical rule counts identity, indistinguishability and dominance without
+a certification filter, while the certified rate counts identity,
+indistinguishability and certified dominance. Only the dominance clause requires
+both fits to be certified. The held-out result therefore says that most
+reference fits cannot support a dominance claim, not that the framework fails to
+fit.
+
+The `batterydev-all` labels are partly degenerate: 68 % of the three-arc
+`RCPE-RCPE-RCPE` spectra and 61 % of the four-arc `RCPE-RCPE-RCPE-RCPE` spectra
+carry a second block below 10 % of the largest resistance. The strict
+exact/canonical rates are therefore conservative lower bounds on topological
+agreement, not a complete failure of the fit.
 
 ### Confirmation and final test
 
-The corrected confirmation answered {{R-CORR2-COVERAGE}} with a median train-only
+Corrected set B answered {{R-CORR2-COVERAGE}} with a median train-only
 relative RMSE of {{R-CORR2-RMSE}}, {{R-CORR2-TOP5}} Top-5 truth, {{R-CORR2-TOP1}}
 Top-1 truth and {{R-CORR2-MRR}} MRR; {{R-CORR2-TRAIN}} spectra were structurally
 insufficient. The sealed final test answered {{R-FINAL-COVERAGE}} with
 {{R-FINAL-RMSE}}, {{R-FINAL-TOP5}} Top-5 truth and {{R-FINAL-TRAIN}} structural
-insufficiencies. `data_invalid` is zero in both sets. The first confirmation,
-its diagnostic replay and the first corrected run remain visible as governance
-evidence in the inset of Figure 8; they are not pooled with the promotion sets.
+insufficiencies. `data_invalid` is zero in both sets. Coverage counts answered
+spectra, not stable selections: in set B the dominant states were
+`TopologyDependent` (49/150), `PredictionUnstable` (45/150) and
+`ParametersNotIdentifiable` (44/150), with six `LibraryInsufficient`, five
+`TrainSubsetInsufficient` and one `PredictivelyEquivalent`; `StableSelection`
+was not emitted in any closed set. The first confirmation, its diagnostic replay
+and corrected set A remain visible as governance evidence in the inset
+of Figure 8; they are not pooled with the promotion sets.
 
 [[FIG08]]
 
@@ -523,19 +594,21 @@ cross-bank transfer failed. A calibrated topology probability was not adopted
 because the 192-spectrum audit gave an expected calibration error of 0.055-0.078,
 above the 0.05 gate. Adaptive start budgets, alternative optimizers, alternative
 DRT solvers and a predictive tie-break were tested and not promoted. Universal
-superiority over external tools is not supported by the evidence.
+superiority over external tools is not supported by the evidence. The
+calibration, abstention, risk-coverage, DRT-selector and adaptive-budget
+summaries are in `paper/evidence/negative/`.
 
 **Table 5. Negative decisions.**
 
 | proposal | evidence | decision |
 | --- | --- | --- |
-| calibrated probabilistic intervals | plus/minus 5-point band | not adopted |
-| universal abstention | cross-bank transfer | not adopted |
-| calibrated topology probability | ECE 0.055-0.078 > 0.05 | not adopted |
-| adaptive start budget | 88.5 % at 0.86x cost | rejected |
-| alternative optimizers | six-strategy pilot | not promoted |
-| alternative DRT solvers | 100-spectrum audit | not promoted |
-| predictive tie-break | policy grid | not promoted |
+| calibrated probabilistic intervals | `paper/evidence/negative/calibration/`; plus/minus 5-point band | not adopted |
+| universal abstention | `paper/evidence/negative/abstention/`; cross-bank transfer | not adopted |
+| calibrated topology probability | `paper/evidence/negative/topology_calibration/`; ECE 0.055-0.078 > 0.05 | not adopted |
+| adaptive start budget | `paper/evidence/negative/adaptive_budget/`; 88.5 % at 0.86x cost | rejected |
+| alternative optimizers | `paper/evidence/optimizer_pilot/`; six-strategy pilot | not promoted |
+| alternative DRT solvers | `paper/evidence/negative/drt_*/`; 100-spectrum audit | not promoted |
+| predictive tie-break | `paper/evidence/negative/policy/`; policy grid | not promoted |
 | universal superiority | external tracks | forbidden claim |
 
 ## Discussion
@@ -547,20 +620,23 @@ changes across seeds. Exact reproducibility is therefore not inferential
 robustness. The dominant uncertainty is multimodel competition: a different
 initialization lands in a different basin, the AICc order changes among
 near-equivalent candidates, or the candidate set itself changes. More starts
-reduce but do not remove this competition. A report that shows only the
-production seed hides the instability that the campaign makes measurable.
+reduce but do not remove this competition: the production Top-1 is stable on
+35/100 spectra and the raw Top-5 on 14/100 in the 100 × 20 battery stress test.
+A report that shows only the production seed hides the instability that the
+campaign makes measurable.
 
 ### Topological and predictive uncertainty are different axes
 
 Changing the topology does not always change the response inside the measured
-band. The quadrant analysis separates stable-topology/stable-parameter,
-stable/unstable, unstable/stable and unstable/unstable cases. The largest group
-is unstable topology with stable conditional parameters (64/100), which means
-that the data often support several circuits whose parameters are locally
-well-determined. The predictive envelope adds the complementary question: when
-the Top-5 members disagree on held-out frequencies, the disagreement is reported;
-when they agree, the model set is predictively equivalent on that band. Neither
-axis is a probability statement.
+band. The quadrant analysis on the 11-seed `batterydev500` panel separates
+stable-topology/stable-parameter, stable/unstable, unstable/stable and
+unstable/unstable cases. The largest group is unstable topology with stable
+conditional parameters (64/100), which means that the data often support several
+circuits whose parameters are locally well-determined. The predictive envelope
+adds the complementary question: when the raw Top-5 members disagree on
+held-out frequencies, the disagreement is reported; when they agree, the model
+set is predictively equivalent on that band. Neither axis is a probability
+statement.
 
 ### Parameter interpretation must be model-conditioned
 
@@ -584,7 +660,7 @@ a leaderboard: fitting can agree while selection differs.
 
 The framework does not search all possible circuits and does not identify a
 unique physical mechanism. The labelled denominators are small (10 and 6 spectra
-for the corrected Top-k endpoints), so Top-1/3/5 are secondary. The first confirmation and the first corrected run are reported as failures and are not
+for the corrected Top-k endpoints), so Top-1/3/5 are secondary. The first confirmation and corrected set A are reported as failures and are not
 reused. No expert panel, dummy cells or multi-institutional validation was
 performed. No independent third-party reproduction was performed. Calibrated
 probabilistic intervals, a universal abstention threshold and a calibrated
@@ -623,11 +699,17 @@ for physical interpretation.
 
 ## Data and code availability
 
-The engine, schemas, paper scripts, final tables, figures, registry and
-reproduction capsule are in this repository. The raw per-spectrum campaign trees
-are not committed; they are large, regenerable from the public banks and kept in
-the private archive. The smoke capsule runs the engine on three small spectra and
-verifies the twelve report artefacts plus `report.json`.
+The engine, schemas, paper scripts, exact evaluated spectra, labels, source
+manifests, final tables, figures, registry and reproduction capsule are in the
+public repository at
+`https://github.com/jigonzalez930209/eis-infer-paper`. The per-spectrum campaign
+reports are not committed; they are large and are regenerated from the exact
+inputs in `datasets/` with the frozen engine. The smoke capsule runs the engine
+on three small spectra and verifies the twelve report artefacts plus
+`report.json`. The dataset sources and licences are listed in `datasets/README.md`
+and cited in the reference list. The full source catalogue (45 adapters, 48
+banks, 142 691 spectra) is described in `docs/DATA.md`; not every catalogued
+source enters every campaign.
 
 ## Supporting information
 
@@ -636,3 +718,42 @@ tables, the full identifiability counts, the DRT methods and selectors, the
 external-tool logs, the optimizer grid, the equations with their code anchors,
 and the twelve long-form tables. The main text keeps five tables and eight
 figures; the supplement keeps the audit detail.
+
+## References
+
+1. E. Barsoukov and J. R. Macdonald (Eds.), *Impedance Spectroscopy: Theory, Experiment, and Applications*, Wiley, Hoboken, 2nd ed., 2005.
+2. B. A. Boukamp, *A nonlinear least squares fit procedure for analysis of immittance data of electrochemical systems*, Solid State Ionics, 20, 31-44, 1986. doi:10.1016/0167-2738(86)90031-7.
+3. D. W. Marquardt, *An algorithm for least-squares estimation of nonlinear parameters*, Journal of the Society for Industrial and Applied Mathematics, 11, 431-441, 1963. doi:10.1137/0111030.
+4. B. A. Boukamp, *A linear Kronig-Kramers transform test for immittance data validation*, Journal of The Electrochemical Society, 142, 1885-1894, 1995. doi:10.1149/1.2044210.
+5. M. Schonleber, D. Klotz, and E. Ivers-Tiffee, *A method for improving the robustness of linear Kramers-Kronig validity tests*, Electrochimica Acta, 131, 20-27, 2014. doi:10.1016/j.electacta.2014.01.034.
+6. F. Ciucci, *Modeling electrochemical impedance spectroscopy*, Current Opinion in Electrochemistry, 13, 132-139, 2019. doi:10.1016/j.coelec.2018.12.005.
+7. T. H. Wan, M. Saccoccio, C. Chen, and F. Ciucci, *Influence of the discretization methods on the distribution of relaxation times inversion in electrochemical impedance spectroscopy*, Electrochimica Acta, 184, 483-499, 2015. doi:10.1016/j.electacta.2015.09.002.
+8. M. Saccoccio, T. H. Wan, C. Chen, and F. Ciucci, *Optimal regularization in distribution of relaxation times applied to electrochemical impedance spectroscopy: ridge and lasso regression methods*, Electrochimica Acta, 147, 470-482, 2014. doi:10.1016/j.electacta.2014.09.058.
+9. M. D. Murbach, B. Gerwe, N. Dawson-Elli, and L.-k. Tsui, *impedance.py: a Python package for electrochemical impedance analysis*, Journal of Open Source Software, 5, 2349, 2020. doi:10.21105/joss.02349.
+10. R. Zhang, R. Black, D. Sur, P. Karimi, K. Li, B. DeCost, J. R. Scully, and J. Hattrick-Simpers, *AutoEIS: automated Bayesian model selection and analysis for electrochemical impedance spectroscopy*, Journal of The Electrochemical Society, 170, 086502, 2023. doi:10.1149/1945-7111/aceab2.
+11. M. A. Sadeghi, R. Zhang, and J. Hattrick-Simpers, *AutoEIS: automated equivalent circuit modeling from electrochemical impedance spectroscopy data using statistical machine learning*, Journal of Open Source Software, 10, 6256, 2025. doi:10.21105/joss.06256.
+12. V. Yrjänä, *pyimpspec: a Python package for electrochemical impedance spectroscopy*, Zenodo, 2022. doi:10.5281/zenodo.7436137.
+13. H. Akaike, *A new look at the statistical model identification*, IEEE Transactions on Automatic Control, 19, 716-723, 1974. doi:10.1109/TAC.1974.1100705.
+14. C. M. Hurvich and C.-L. Tsai, *Regression and time series model selection in small samples*, Biometrika, 76, 297-307, 1989. doi:10.1093/biomet/76.2.297.
+15. K. P. Burnham and D. R. Anderson, *Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach*, Springer, New York, 2nd ed., 2002.
+16. B. Efron, *Bootstrap methods: another look at the jackknife*, The Annals of Statistics, 7, 1-26, 1979. doi:10.1214/aos/1176344552.
+17. A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmuller, and J. Timmer, *Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood*, Bioinformatics, 25, 1923-1929, 2009. doi:10.1093/bioinformatics/btp358.
+18. E. B. Wilson, *Probable inference, the law of succession, and statistical inference*, Journal of the American Statistical Association, 22, 209-212, 1927. doi:10.1080/01621459.1927.10502953.
+19. J. Schaeffer, P. Gasper, E. Garcia-Tamayo, R. Gasper, M. Adachi, J. P. Gaviria-Cardona, S. Montoya-Bedoya, A. Bhutani, A. Schiek, R. Goodall, R. Findeisen, R. D. Braatz, and S. Engelke, *Machine learning benchmarks for the classification of equivalent circuit models from electrochemical impedance spectra*, Journal of The Electrochemical Society, 170, 060512, 2023. doi:10.1149/1945-7111/acd8fb.
+20. R. Zhang and J. Hattrick-Simpers, *Dataset for assessment of commonly used equivalent circuit models for corrosion analysis and frequency reduction analysis*, Zenodo, 2024. doi:10.5281/zenodo.13351508.
+21. M. Galeotti, L. Cina, C. Giammanco, A. Di Carlo, F. Santoni, A. De Angelis, A. Moschitta, and P. Carbone, *LiPo batteries dataset: capacity, electrochemical impedance spectra, and fit of equivalent circuit model at various states-of-charge and states-of-health*, Data in Brief, 50, 109561, 2023. doi:10.17632/stcppt2r68.1.
+22. S. G. Leonardi, G. Luca Trombetta, G. Musico, D. Aloisio, G. Brunaccini, and F. Sergi, *Lithium-ion cells EIS dataset with fitting and degradation modes*, Mendeley Data, 2026. doi:10.17632/g7ncmhrcrz.2.
+23. P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida, *Predicting battery capacity from impedance at varying temperature and state of charge using machine learning*, Cell Reports Physical Science, 3, 101184, 2022. doi:10.1016/j.xcrp.2022.101184.
+24. A. H. Dell'Osa, N. Y. Bravo, and T. Villanueva Jousset, *Single dispersion EIS measurements: a compilation*, Zenodo, 2025. doi:10.5281/zenodo.15795175.
+25. H. Mustafa, C. Bourelly, M. Vitelli, F. Milano, M. Molinara, and L. Ferrigno, *SoC estimation on Li-ion batteries: a new EIS-based dataset for data-driven applications*, Data in Brief, 57, 110947, 2024. doi:10.17632/cb887gkmxw.2.
+26. E. Buchicchio, A. De Angelis, F. Santoni, P. Carbone, F. Bianconi, and F. Smeraldi, *Dataset on broadband electrochemical impedance spectroscopy of lithium-ion batteries for different values of the state-of-charge*, Data in Brief, 45, 108589, 2022. doi:10.17632/mbv3bx847g.3.
+27. I. Bera and S. Martinez, *Data-driven classification of barrier levels of conservation coatings on bronze from an EIS dataset before and after three years of urban atmospheric exposure*, Mendeley Data, 2026. doi:10.17632/tkdg8wvw4h.1.
+28. E. Fensterle, F. Rabsahl, J. Hunger, F. Wilhelm, J. Scholta, and M. Holzle, *Spatially resolved current density and electrochemical impedance spectroscopy in PEM fuel cells*, Zenodo, 2026. doi:10.5281/zenodo.19068126.
+29. T. Prussner, *Atmospheric corrosion protection of LPBF manufactured AlSi10Mg by combining SiOx-CVD and PDMS grafting*, Zenodo, 2026. doi:10.5281/zenodo.18494794.
+30. S. Yang, B. Liu, W. Yang, and H. Tan, *Corrosion and electrolysis mechanisms of elemental cobalt in NaCl solution*, ACS Omega, 11, 16946-16959, 2026. doi:10.1021/acsomega.6c01299.
+31. P. Kollmeyer, *Panasonic 18650PF Li-ion battery data*, Mendeley Data, 2018. doi:10.17632/wykht8y7tg.1.
+32. J. Zhang et al., *EIS-GPT: a dataset and model for electrochemical impedance spectra and circuit graphs*, Zenodo, 2026. doi:10.5281/zenodo.19994257.
+33. S. Wang, J. Zhang, O. Gharbi, V. Vivier, M. Gao, and M. E. Orazem, *Electrochemical impedance spectroscopy*, Nature Reviews Methods Primers, 1, 41, 2021. doi:10.1038/s43586-021-00039-w.
+34. LG3500 cathode EIS dataset, *Electrochemical impedance spectra of INR18650-LG-3500-MJ1 cathode cells across state of charge*, Zenodo, 2026. doi:10.5281/zenodo.15536917.
+35. Zenodo 21700 EIS dataset, *Electrochemical impedance spectra of 21700 NMC811 cells at 30 % state of charge*, Zenodo, 2026. doi:10.5281/zenodo.15422339.
+

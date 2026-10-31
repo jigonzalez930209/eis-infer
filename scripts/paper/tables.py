@@ -100,8 +100,8 @@ def table_versions() -> str:
     campaigns = (
         ("First confirmation", DEV / "first-confirmation" / "summary.json", "NO-GO"),
         ("Diagnostic replay", DEV / "diagnostic-replay" / "summary.json", "not promotional"),
-        ("Corrected run 1", DEV / "corrected-confirmation-1" / "summary.json", "NO-GO"),
-        ("Corrected run 2", DEV / "corrected-confirmation-2" / "summary.json", "GO"),
+        ("Corrected set A", DEV / "corrected-confirmation-1" / "summary.json", "NO-GO"),
+        ("Corrected set B", DEV / "corrected-confirmation-2" / "summary.json", "GO"),
         ("Sealed final test", DEV / "sealed-final-test" / "summary.json", "GO"),
     )
     lines = [
@@ -123,24 +123,31 @@ def table_stability() -> str:
     """Table 4: multiseed stability."""
     data = load(DEV / "stability_100x20_full" / "summary.json")
     detail = data["detail"]
+    aggregate = data["aggregate"]
     top1 = sum(1 for row in detail if row["top1_stable"])
-    top5 = sum(1 for row in detail if row["top5_stable"])
-    jaccard = statistics.median(row["mean_jaccard"] for row in detail)
+    raw_top5 = sum(1 for row in detail if row["raw_top5_stable"])
+    production_top5 = sum(1 for row in detail if row["production_top5_stable"])
+    jaccard_raw = statistics.median(row["mean_jaccard_raw"] for row in detail)
+    jaccard_production = statistics.median(
+        row["mean_jaccard_production"] for row in detail
+    )
     entropy = statistics.median(row["entropy"] for row in detail)
     return "\n".join(
         [
             "# Table 4 — multiseed stability",
             "",
-            "| campaign | spectra | seeds | starts | Top-1 stable | Top-5 stable | median Jaccard | median entropy |",
-            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
-            f"| 100 × 20 full budget | {data['aggregate']['spectra']} | "
-            f"{data['aggregate']['seeds']} | {data['starts']} | "
+            "| campaign | spectra | seeds | starts | Top-1 selected | raw Top-5 | production Top-5 | median Jaccard raw | median Jaccard production | median entropy |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+            f"| 100 × 20 full budget | {aggregate['spectra']} | "
+            f"{aggregate['seeds']} | {data['starts']} | "
             f"{pct(top1 / len(detail))} ({top1}/{len(detail)}) | "
-            f"{pct(top5 / len(detail))} ({top5}/{len(detail)}) | "
-            f"{jaccard:.3f} | {entropy:.3f} |",
+            f"{pct(raw_top5 / len(detail))} ({raw_top5}/{len(detail)}) | "
+            f"{pct(production_top5 / len(detail))} ({production_top5}/{len(detail)}) | "
+            f"{jaccard_raw:.3f} | {jaccard_production:.3f} | {entropy:.3f} |",
             "",
-            "Stability is exact canonical stability in all seeds; the representative",
-            "campaign is reported in `paper/MANUSCRIPT.md`.",
+            "`Top-1 selected` is the production decision; `raw Top-5` is the AICc",
+            "order before the parsimony policy; `production Top-5` applies the frozen",
+            "window-8 policy. Stability is exact canonical stability in all seeds.",
         ]
     )
 
@@ -211,8 +218,8 @@ def table_confirmations() -> str:
     campaigns = (
         ("First confirmation", DEV / "first-confirmation" / "summary.json"),
         ("Diagnostic replay", DEV / "diagnostic-replay" / "summary.json"),
-        ("Corrected run 1", DEV / "corrected-confirmation-1" / "summary.json"),
-        ("Corrected run 2", DEV / "corrected-confirmation-2" / "summary.json"),
+        ("Corrected set A", DEV / "corrected-confirmation-1" / "summary.json"),
+        ("Corrected set B", DEV / "corrected-confirmation-2" / "summary.json"),
         ("Sealed final test", DEV / "sealed-final-test" / "summary.json"),
     )
     lines = [

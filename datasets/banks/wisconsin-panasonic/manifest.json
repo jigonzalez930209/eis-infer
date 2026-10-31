@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "slug": "wisconsin-panasonic",
+  "spectra": 58,
+  "points": 3087,
+  "source": "Mendeley 10.17632/wykht8y7tg.1 (Panasonic NCR18650PF, EIS characterisation per aging test at -20..10 degC)",
+  "source_sha256": [
+    {
+      "name": "wisconsin-panasonic-1.zip",
+      "size": 190413325,
+      "sha256": "0098dc90cfb645beb7a1daff1d9721f7eebfa85dca272e5f6adb6e6ca46c14d8"
+    }
+  ],
+  "labels": {
+    "Panasonic 18650PF Data": ""
+  },
+  "notes": "One spectrum per EIS export; label = temperature directory, id = file stem. Frequencies from ActFreq, Z from Zreal1/Zimg1 (as measured). The row count per file is the instrument's actual sweep (no re-gridding).",
+  "spectra_sha256": "f392d383d50b1a86af8ceeca0b5c95ca25959f6ae2e0150b4a8d8e222bce6b1e",
+  "truth_sha256": "9d6ad4c69ab437ca26c4bca4ea8cebb642b9e5f546112ff486d055994c94ef99"
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "slug": "siox-pdms",
+  "spectra": 13,
+  "points": 793,
+  "source": "Zenodo 10.5281/zenodo.18494794 (SiOx-CVD + PDMS coatings on AlSi10Mg; Zahner potentiostatic EIS, 0.1 M NaCl)",
+  "source_sha256": [
+    {
+      "name": "raw experimental data.zip",
+      "size": 64572108,
+      "sha256": "2b6df150ef1db581f24dd92c49bed4871ce7102c916c42509d4e9b3258396f15"
+    }
+  ],
+  "labels": {
+    "pdms": "",
+    "reference": "",
+    "siox-cvd+pdms": "",
+    "siox-cvd": ""
+  },
+  "notes": "One spectrum per Zahner EIS export in the 'EIS (used for circuit fitting)' directory (61 points, 100 kHz-0.1 Hz). Columns Freq/Zreal/Zimag of the ZCURVE table; Z'' as stored (capacitive-negative). Chronoamperometry/LSV DTA and the XPS/PM-IRRAS companions are not EIS and stay out.",
+  "spectra_sha256": "a37ef7ad82357db8ae4f472438c198f60ce0fb136bd53f268ce3b877f5a076dd",
+  "truth_sha256": "ae3eb0276bf50a58ff9564a90e8f1357c48446170eaf6c0d8a1a580556c421dd"
+}

@@ -5,7 +5,15 @@
   "description": "Descriptive decision state: the ten model-set states plus TrainSubsetInsufficient. Not a calibrated abstention policy.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["state", "reason_codes", "primary_model", "alternatives", "confidence_set_size", "calibrated", "note"],
+  "required": [
+    "state",
+    "reason_codes",
+    "primary_model",
+    "alternatives",
+    "confidence_set_size",
+    "calibrated",
+    "note"
+  ],
   "properties": {
     "state": {
       "type": "string",
@@ -23,11 +31,33 @@
         "optimization_unresolved"
       ]
     },
-    "reason_codes": {"type": "array", "items": {"type": "string"}},
-    "primary_model": {"type": ["string", "null"]},
-    "alternatives": {"type": "array", "items": {"type": "string"}},
-    "confidence_set_size": {"type": "integer", "minimum": 0},
-    "calibrated": {"const": false},
-    "note": {"type": "string"}
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primary_model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence_set_size": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "calibrated": {
+      "const": false
+    },
+    "note": {
+      "type": "string"
+    }
   }
 }

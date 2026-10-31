@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "slug": "nrel-capacity-eis",
+  "spectra": 402,
+  "points": 27738,
+  "source": "GitHub NatLabRockies/battery_capacity_from_eis (NREL/DENSO: EIS at varying T and SoC; 402 Denso measurements with published fits)",
+  "source_sha256": [
+    {
+      "name": "battery_capacity_from_eis-main.tar.gz",
+      "size": 303784202,
+      "sha256": "0b1947a24d0f845f877f73e2c15bf4f0d9622f6c768af4ef051a4cd8d9834263"
+    }
+  ],
+  "labels": {
+    "Storage_1-1_D50B-A913-095": "",
+    "Storage_1-2_D50B-A913-096": "",
+    "Storage_1-3_D50B-A913-097": "",
+    "Storage_1-4_D50B-A913-098": "",
+    "Storage_1-5_D50B-A913-099": "",
+    "Storage_1-6_D50B-A913-100": "",
+    "Storage_1-7_D50B-A913-102": "",
+    "Storage_1-8_D50B-A913-103": "",
+    "Storage_1-9_D50B-A913-104": "",
+    "Storage_1-10_D50B-A913-105": "",
+    "Storage_1-11_D50B-A913-107": "",
+    "Cyc_2-1-1_D50B-A913-108": "",
+    "Cyc_2-1-2_D50B-A913-121": "",
+    "Cyc_2-1-3_D50B-A913-122": "",
+    "Cyc_2-1-4_D50B-A913-123": "",
+    "Cyc_2-1-5_D50B-A913-124": "",
+    "Cyc_2-1-6_D50B-A913-126": "",
+    "Cyc_2-1-7_D50B-A913-127": "",
+    "Cyc_2-1-8_D50B-A913-129": "",
+    "Cyc_2-1-9_D50B-A913-152": "",
+    "Cyc_2-1-10_D50B-A913-132": "",
+    "Cyc_2-1-11_D50B-A913-133": "",
+    "Cyc_2-1-12_D50B-A913-147": "",
+    "Cyc_2-1-13_D50B-A913-148": "",
+    "Cyc_2-1-14_D50B-A913-149": "",
+    "Cyc_2-1-15_D50B-A913-140": "",
+    "Cyc_2-2-1_D50B-A913-135": "",
+    "Cyc_2-3-1_D50B-A913-136": "",
+    "Cyc_2-3-2_D50B-A913-138": "",
+    "Cyc_2-4-2_D50B-A913-143": "",
+    "Cyc_2-4-2_D50B-A913-153": ""
+  },
+  "notes": "One spectrum per DensoData_EIS.csv row (69 frequencies, 3.2e4 down to 0.005 Hz); z_re/z_im from Zreal_*/Zimag_* columns. TdegC_EIS/soc_EIS recorded by row; isInterpEIS rows are flagged by the source's own interpolation column (kept: the spectra themselves are the measurements). The published fit table is not attached: it has no ids and its row order is unreproducible (see the adapter docstring); the documented circuit `L0-R0-p(R1,C1)-p(R2,C2)-Wo2-C3` lives in the notebook and is the validation truth. Zhang-2020 and Faraji-Niri (.mat) not adapted yet.",
+  "spectra_sha256": "1c70e31d51bec55fcd368bc0c04c3fbf5edde58e7253830256218f60e4f20668",
+  "truth_sha256": "1d3a63b63d9830685e0cf50e4fe3f94716e8dde3c3bed2abae14515d5ec9a17a"
+}

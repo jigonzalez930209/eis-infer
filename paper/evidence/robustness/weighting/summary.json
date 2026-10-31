@@ -1,0 +1,17 @@
+{
+  "spectra": 30,
+  "top1_same": 19,
+  "class_same": 19,
+  "transition_matrix": {
+    "Qualified->Qualified": 9,
+    "Qualified->Rejected": 2,
+    "Qualified->Valid": 6,
+    "Valid->Qualified": 4,
+    "Valid->Valid": 9
+  },
+  "median_relative_rmse_shift": 0.017672590744242746,
+  "median_aicc_shift": -170.5970442192032,
+  "modulus_cpr": 8,
+  "unit_cpr": 5,
+  "reference_spectra": 20
+}

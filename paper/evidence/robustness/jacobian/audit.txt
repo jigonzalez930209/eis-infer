@@ -1,0 +1,13 @@
+[mem-guard] cargo jobs: 2 (2000 MiB/job, 3719 MiB headroom)
+   Compiling eis-fit v0.2.0 (/home/alukard/github/eis-infer-rs-v0.2/crates/eis-fit)
+    Finished `test` profile [optimized + debuginfo] target(s) in 2.59s
+     Running unittests src/lib.rs (target/debug/deps/eis_fit-adb6edd6c7c46eea)
+
+running 1 test
+jacobian audit: n=9248 near_zero=23224 median_rel=1.597e-9 p95_rel=1.551e-7 max_rel=4.862e-4
+worst: expression=R0-p(CPE1,R1-p(CPE2,R2-CPE3)) fraction=0.5 step=1.0e-7 analytic=-4.855e-2 numeric=-4.853e-2
+test fitting::tests::jacobian_error_distribution ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.02s
+
+[mem-guard] peak scope memory: 233 MiB (cap 10240 MiB)

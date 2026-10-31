@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "slug": "corrosion-bayesian-sets",
+  "spectra": 3000,
+  "points": 180000,
+  "source": "Zenodo 10.5281/zenodo.13351508 (three canonical corrosion ECMs, 1 000 generated spectra each, 2 % noise)",
+  "source_sha256": [],
+  "labels": {
+    "coating": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "passivating": "p(CPE1,CPE2-R0)-R1",
+    "uniform": "R0-p(R1,CPE1)"
+  },
+  "notes": "One spectrum per generated CSV (three canonical corrosion ECMs, 1 000 each, 2 % noise). truth.csv carries the exact expression; params.csv the DSL-order values (CPE admittance = 1/Q of the file name). See the adapter docstring for the circuit/parameter mapping.",
+  "spectra_sha256": "235c42544dff7f400c6e527b3c0d4e9cd55c060fc4e62cb07d06c7ae3e024400",
+  "truth_sha256": "11f8796b869acace09dce0b72e17b9bd33857388f4dfb5fbd0b1fb0bbc315b73"
+}

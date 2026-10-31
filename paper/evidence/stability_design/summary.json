@@ -1,0 +1,158 @@
+{
+  "campaign": "stability_design",
+  "sample": 300,
+  "seeds": 11,
+  "runs": 3300,
+  "raw_stable": 144,
+  "canonical_stable": 159,
+  "class_stable": 156,
+  "top5_set_stable": 40,
+  "median_jaccard": 0.6666666666666666,
+  "by_domain": {
+    "batteries": {
+      "spectra": 208,
+      "canonical_stable": {
+        "successes": 94,
+        "total": 208,
+        "rate": 0.4519230769230769,
+        "wilson_low": 0.3857693958718076,
+        "wilson_high": 0.5198204410629589
+      },
+      "class_stable": {
+        "successes": 93,
+        "total": 208,
+        "rate": 0.44711538461538464,
+        "wilson_low": 0.38111339138921496,
+        "wilson_high": 0.5150354292390281
+      },
+      "top5_set_stable": {
+        "successes": 19,
+        "total": 208,
+        "rate": 0.09134615384615384,
+        "wilson_low": 0.05925868160639376,
+        "wilson_high": 0.13825493233912023
+      }
+    },
+    "conservation": {
+      "spectra": 4,
+      "canonical_stable": {
+        "successes": 0,
+        "total": 4,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.48990002040399916
+      },
+      "class_stable": {
+        "successes": 0,
+        "total": 4,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.48990002040399916
+      },
+      "top5_set_stable": {
+        "successes": 0,
+        "total": 4,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.48990002040399916
+      }
+    },
+    "corrosion": {
+      "spectra": 26,
+      "canonical_stable": {
+        "successes": 21,
+        "total": 26,
+        "rate": 0.8076923076923077,
+        "wilson_low": 0.6212336384535001,
+        "wilson_high": 0.9149306422821174
+      },
+      "class_stable": {
+        "successes": 22,
+        "total": 26,
+        "rate": 0.8461538461538461,
+        "wilson_low": 0.6646841558168644,
+        "wilson_high": 0.9385006600107053
+      },
+      "top5_set_stable": {
+        "successes": 8,
+        "total": 26,
+        "rate": 0.3076923076923077,
+        "wilson_low": 0.16501120939792674,
+        "wilson_high": 0.49988611514231246
+      }
+    },
+    "fuel-cells": {
+      "spectra": 3,
+      "canonical_stable": {
+        "successes": 0,
+        "total": 3,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.5615060804490177
+      },
+      "class_stable": {
+        "successes": 0,
+        "total": 3,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.5615060804490177
+      },
+      "top5_set_stable": {
+        "successes": 0,
+        "total": 3,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.5615060804490177
+      }
+    },
+    "sensors": {
+      "spectra": 3,
+      "canonical_stable": {
+        "successes": 2,
+        "total": 3,
+        "rate": 0.6666666666666666,
+        "wilson_low": 0.2076549551264879,
+        "wilson_high": 0.9385096847238394
+      },
+      "class_stable": {
+        "successes": 2,
+        "total": 3,
+        "rate": 0.6666666666666666,
+        "wilson_low": 0.2076549551264879,
+        "wilson_high": 0.9385096847238394
+      },
+      "top5_set_stable": {
+        "successes": 0,
+        "total": 3,
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.5615060804490177
+      }
+    },
+    "synthetic": {
+      "spectra": 56,
+      "canonical_stable": {
+        "successes": 42,
+        "total": 56,
+        "rate": 0.75,
+        "wilson_low": 0.6230710799856808,
+        "wilson_high": 0.8448308477702616
+      },
+      "class_stable": {
+        "successes": 39,
+        "total": 56,
+        "rate": 0.6964285714285714,
+        "wilson_low": 0.5666388751588567,
+        "wilson_high": 0.8009983537922407
+      },
+      "top5_set_stable": {
+        "successes": 13,
+        "total": 56,
+        "rate": 0.23214285714285715,
+        "wilson_low": 0.1409924724565329,
+        "wilson_high": 0.35768403351924316
+      }
+    }
+  },
+  "note": "Population-estimate design sample"
+}

@@ -15,21 +15,21 @@
 - [x] `paper/submission/code_availability.md`
 - [x] `paper/submission/data_availability.md`
 - [x] `paper/submission/conflict_of_interest.md`
-- [ ] ORCID completed by the corresponding author
+- [ ] ORCID completed by the corresponding author (placeholder; no ORCID invented)
 - [ ] Suggested reviewers completed by the PI
-- [ ] Journal-specific LaTeX class, if required
+- [ ] Journal-specific LaTeX class, if required (JES/ECS template)
 
 ## Preflight
 
-- [x] Numbers resolve to `paper/results_registry.json`.
+- [x] Headline tokens and registry entries resolve to `paper/results_registry.json`; tables read the frozen evidence.
 - [x] No `physical non-inferiority` headline in the manuscript.
 - [x] Held-out presented as 16 positive / 62 inconclusive / 2 negative.
 - [x] Seed instability declared in the abstract and conclusions.
 - [x] Uncertified references do not support primary dominance.
 - [x] AutoEIS described as executed, not blocked.
 - [x] Identifiability limited to the local covariance warning.
-- [ ] Authors, affiliations and corresponding author confirmed by the PI.
-- [ ] References and DOIs checked by a human.
+- [x] Authors, affiliation and corresponding author added (PI confirmation pending).
+- [x] Numeric reference system and dataset citations added; [ ] DOIs checked by a human.
 - [ ] Figures inspected at final resolution.
 - [ ] Track changes and comments removed.
 - [ ] Files opened from a clean environment.

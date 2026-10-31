@@ -1,0 +1,54 @@
+{
+  "_provenance": {
+    "source_commit": "e5f9e0cd653e0f06e6458b54f03a1df0c42d2394",
+    "evaluation_commit": "e5f9e0cd653e0f06e6458b54f03a1df0c42d2394",
+    "input_manifest_hash": "3e4b0fae6d4ba07efa4e64530a98e29016a179016f93f0f09a2d691a0e06caea",
+    "generated_at": "2026-10-27T00:22:07+00:00",
+    "operation_type": "external-tool-autoeis-native-default-hyperparameters",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "One native iteration at the default per-iteration settings."
+  },
+  "tool": "AutoEIS",
+  "version": "0.0.44",
+  "backend": "EquivalentCircuits.jl 0.3.1",
+  "optim": "Optim.jl 1.7.0",
+  "julia": "1.10.12",
+  "python": "3.11.16",
+  "environment": "~/.cache/eis-autoeis-venv",
+  "command": "scripts/evaluation/autoeis_native.py --ids zarc-00 --iters 1 --generations 30 --population 100 --head 8 --tolerance 0.01 --warmup 100 --samples 100 --out paper-evaluation/external_tools/autoeis_native_default",
+  "budget_label": "one iteration, AutoEIS default per-iteration hyperparameters",
+  "auto_eis_defaults": {
+    "iters": 100,
+    "generations": 30,
+    "population_size": 100,
+    "convergence_threshold": 0.01
+  },
+  "used_budget": {
+    "iters": 1,
+    "generations": 30,
+    "population_size": 100,
+    "head": 8,
+    "convergence_threshold": 0.01
+  },
+  "seed": 42,
+  "summary": {
+    "attempted": 1,
+    "successful": 1,
+    "no_candidate": 0,
+    "median_relative_rmse": 0.005491967636781312,
+    "median_seconds": 56.1580034840008,
+    "canonical_matches": 1,
+    "class_matches": 1,
+    "iters": 1,
+    "generations": 30,
+    "population": 100,
+    "head": 8,
+    "tolerance": 0.01,
+    "warmup": 100,
+    "samples": 100,
+    "seed": 42,
+    "note": "One iteration with AutoEIS default per-iteration hyperparameters (generations=30, population=100, head=8, convergence_threshold=0.01); iters=1, not the AutoEIS default of 100 iterations. perform_full_analysis is not implemented in 0.0.44; the step-by-step path is used."
+  }
+}

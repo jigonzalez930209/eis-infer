@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "slug": "zenodo-21700-eis",
+  "spectra": 54,
+  "points": 2376,
+  "source": "Zenodo 10.5281/zenodo.15422339 (54 x 21700 NMC811 cells, EIS at 30 % SoC, Keysight Scienlab, CC-BY)",
+  "source_sha256": [
+    {
+      "name": "metadata.jsonld",
+      "size": 201934,
+      "sha256": "340323bcd602057599bed7820dea171490942545a656dfc8c0af6d741e5ed46f"
+    },
+    {
+      "name": "keysight_eis_csvw_schema_0.1.0.json",
+      "size": 3930,
+      "sha256": "75c7e042259f2cf27e82b3a430c0f0ee02ef1a137f9b888d0d5a8d1ca048eaaf"
+    },
+    {
+      "name": "metadata.html",
+      "size": 202452,
+      "sha256": "1166a329667ebb5b69852f4baa4b08ad4b29312d4a9c50bb8b5f6f8e0f35af06"
+    },
+    {
+      "name": "ID15.csv",
+      "size": 2551,
+      "sha256": "d6625f82d39312377aa5f5aeadf6cc7ce926953ff055b296086c38b748fb85a0"
+    },
+    {
+      "name": "ID34.csv",
+      "size": 2557,
+      "sha256": "5e3a1bf5499948ea32647fef8e68b90c305e585dbfce08a19b8bb9f687d51a72"
+    },
+    {
+      "name": "ID39.csv",
+      "size": 2556,
+      "sha256": "ac10e68523001eb5642006098a07f6ec7d40da5ebdd79aaa80291eea51d96b64"
+    },
+    {
+      "name": "ID44.csv",
+      "size": 2557,
+      "sha256": "1dff8e3282763bf40eb495d379dc0dd38bdbda572e3d4f4de56ed50d2ca7742c"
+    },
+    {
+      "name": "ID53.csv",
+      "size": 2551,
+      "sha256": "2e1fef94c92232fc063ed07830911d61751a2331afe3534c51e1261a20f96177"
+    },
+    {
+      "name": "ID27.csv",
+      "size": 2560,
+      "sha256": "4e81ae5471cd9496020c911edfe0a4265bea20748fc712095f80b05879c8c212"
+    },
+    {
+      "name": "ID31.csv",
+      "size": 2553,
+      "sha256": "5633e8b79efbad9583e0956a2423cefdd4920e2eaa9b2e099e24e8d1e79010f6"
+    },
+    {
+      "name": "ID47.csv",
+      "size": 2557,
+      "sha256": "d0b314e153101f3c5981b5e88f10689ad9239d5b25e45aa433f8ae12178d4989"
+    },
+    {
+      "name": "ID02.csv",
+      "size": 2556,
+      "sha256": "d49054498ae4d03e62e963e056f2e2553a6e1743577ce906e66412c482dbe602"
+    },
+    {
+      "name": "ID09.csv",
+      "size": 2549,
+      "sha256": "112666406a5bf3dc91d30e559b7c8a299da1712513f35a6381ce49518beda2fd"
+    },
+    {
+      "name": "ID13.csv",
+      "size": 2558,
+      "sha256": "8ef30ce569c214b28f77dc6839c0c98451bba4b30a4d814c5f472b3fcb25e181"
+    },
+    {
+      "name": "ID29.csv",
+      "size": 2558,
+      "sha256": "d791fbb46d03fc1d7b5d880c5d4246da249b2daeedbe008d7d690847d5aed192"
+    },
+    {
+      "name": "ID35.csv",
+      "size": 2551,
+      "sha256": "cc7997edceb1972c233808d1d98850ae690ae18697391330a328f593c2492f33"
+    },
+    {
+      "name": "ID06.csv",
+      "size": 2557,
+      "sha256": "519bcc143aec18579fe553ff196934b41b3b302eab6f85638b049248f4784ee7"
+    },
+    {
+      "name": "ID21.csv",
+      "size": 2557,
+      "sha256": "240e48515ba977d8fd6288fe7a80e53d7f81f49060331d31fa295e55dd362c46"
+    },
+    {
+      "name": "ID42.csv",
+      "size": 2552,
+      "sha256": "ebbd76c57e53956074e7db83db9b404a98e04d4e5f1fe9d88b219ca2417060fc"
+    },
+    {
+      "name": "ID51.csv",
+      "size": 2557,
+      "sha256": "8b07b7254982e64fac8e25ab835c995d6b39db765393d4cc069a0219a8e7e0c4"
+    },
+    {
+      "name": "ID49.csv",
+      "size": 2558,
+      "sha256": "a5bb9c70db81481ec8b1ffbf6ca4886e61533f40655aa126722f4f4d8b811998"
+    },
+    {
+      "name": "ID26.csv",
+      "size": 2558,
+      "sha256": "3a6f0e8f816531bbfa1add33c755217bc5aae8c284823c0f54ce4b8f1b2cc09f"
+    },
+    {
+      "name": "ID48.csv",
+      "size": 2561,
+      "sha256": "b0c42600cd72ec95ccc53243533a9b2a8e883560444e9ca8861233d30e578bae"
+    },
+    {
+      "name": "ID04.csv",
+      "size": 2554,
+      "sha256": "514d84f29ccc45278dddf55bbae8802b00a3fd5c598893c83f41df2dfa896af6"
+    },
+    {
+      "name": "ID23.csv",
+      "size": 2557,
+      "sha256": "0653378677d53312a7390cc8e2c8f14ebf9a34bb15c5ccbb83a7b77d4d6d211c"
+    },
+    {
+      "name": "ID33.csv",
+      "size": 2558,
+      "sha256": "c9a992c025577da279f2cefd646c655bbc038b9180d648ade173941848104aa4"
+    },
+    {
+      "name": "ID30.csv",
+      "size": 2553,
+      "sha256": "573e4d032e4812504bb001637213c32e5f4bde1c2b9835f84ece860d79825e84"
+    },
+    {
+      "name": "ID22.csv",
+      "size": 2553,
+      "sha256": "b682b5931d53140d198d9fda4d2bad3a2a4a64e0e34e36acee44380bad1027bf"
+    },
+    {
+      "name": "ID01.csv",
+      "size": 2557,
+      "sha256": "1d39c825e8004fd526055fa778c3329205480c787db3c767d5ea143535ffe08e"
+    },
+    {
+      "name": "ID05.csv",
+      "size": 2554,
+      "sha256": "988d886e1e6704dba47769cd399fea8c263e4f1fc68b446d53474046f44bcff9"
+    },
+    {
+      "name": "ID24.csv",
+      "size": 2552,
+      "sha256": "39b554f9c4c3924816c60e5e0139c28967a19a5832c53a2241e0bbec560ab2bb"
+    },
+    {
+      "name": "ID32.csv",
+      "size": 2554,
+      "sha256": "ac202f1d22e069b7f9583433c367dc5f71b4c2c7948baa570d6e6e4a24efd7fa"
+    },
+    {
+      "name": "ID03.csv",
+      "size": 2556,
+      "sha256": "c268685c818760ebf12b2383aca395b9ba38f3c96039ec331e3f8e211c3c9c44"
+    },
+    {
+      "name": "ID18.csv",
+      "size": 2560,
+      "sha256": "8b4b39bd99f7e6efb4365f818abdf82a843b71d8ec4f97e7aa16783b6d6b6b14"
+    },
+    {
+      "name": "ID20.csv",
+      "size": 2545,
+      "sha256": "91bf9c388ee088c1966cc25c83fbb31ba3c90bc586204d98a521bb711bd585e0"
+    },
+    {
+      "name": "ID07.csv",
+      "size": 2555,
+      "sha256": "f8dbdd8ec1c8e498a52b87c4d4cd78125887c7222fb72e06597a0d7b94118423"
+    },
+    {
+      "name": "ID08.csv",
+      "size": 2553,
+      "sha256": "c8d5ae35c0e437d12612f00da6b3935a496b1a93016987b070eb4a48e243d068"
+    },
+    {
+      "name": "ID10.csv",
+      "size": 2549,
+      "sha256": "589f678767facf684d8f7ab9716bc94b0c626f5336b0c6a94300f1585a8f040a"
+    },
+    {
+      "name": "ID17.csv",
+      "size": 2559,
+      "sha256": "bd6932f3ed09fc66cb81d0ab5fd9b5fa038cd57685b7b5272e1e6dd53d267ae4"
+    },
+    {
+      "name": "ID11.csv",
+      "size": 2556,
+      "sha256": "c1dae5105fe9d280394288aa483c299ed578838ed82d5368da66fd8dd56c267a"
+    },
+    {
+      "name": "ID14.csv",
+      "size": 2549,
+      "sha256": "c1d80f88dda0a900bedf36cd730bf9cbf3127970ffa966bde0f192ff2f7569eb"
+    },
+    {
+      "name": "ID45.csv",
+      "size": 2556,
+      "sha256": "0781eaab867fc4f56ed939b5610b5ca6b7e2434c2764ed5b0889ce07a4bf4135"
+    },
+    {
+      "name": "ID50.csv",
+      "size": 2554,
+      "sha256": "9679b0ee5123a182dfaf089226c68ba977bdedb2bcb4f6d97cde52bb64076c6c"
+    },
+    {
+      "name": "ID12.csv",
+      "size": 2553,
+      "sha256": "25ce3a8b05cd4d189f778dc847ef6ffcd3d3c16a3d3dba73c6e3345b714f71fa"
+    },
+    {
+      "name": "ID28.csv",
+      "size": 2554,
+      "sha256": "28ef6fbaaf43075f97ebed1c351883e5ccc1172663fd3e49a6e2717af642c93e"
+    },
+    {
+      "name": "ID36.csv",
+      "size": 2558,
+      "sha256": "749c936744482c1bd7a2f13aaab7c80c99f6a1b88fdbc2456e7357c206400fdd"
+    },
+    {
+      "name": "ID52.csv",
+      "size": 2557,
+      "sha256": "0a8975c4e0aba0afcff5c9fa9b7c5aa454cf3f7ed00242e7f2da2a109cd94035"
+    },
+    {
+      "name": "ID16.csv",
+      "size": 2552,
+      "sha256": "23ff61fecfea732284a976097e08248eb76ce0c331a27441588968aeac657859"
+    },
+    {
+      "name": "ID19.csv",
+      "size": 2557,
+      "sha256": "16873ce13e77e144bd880577b69594343157d729b3c72b9cb0d03731455b6dac"
+    },
+    {
+      "name": "ID25.csv",
+      "size": 2552,
+      "sha256": "6c1b5f4f11831fa11ea4a16cad2da8cf191a4c80d0516e747dc668065d3c77c9"
+    },
+    {
+      "name": "ID37.csv",
+      "size": 2557,
+      "sha256": "2c9ff493031b31f39985b705c43d5fbe9943f3128d43196abee3e64914a63ca5"
+    },
+    {
+      "name": "ID38.csv",
+      "size": 2554,
+      "sha256": "1db4a63efd1cf89914d7bd14a6a08d5444d683b83467101b1be13f8319b4b54b"
+    },
+    {
+      "name": "ID40.csv",
+      "size": 2554,
+      "sha256": "3ebfabc01ac5f86ea0f3f45e0194efab5e554bb6a2e1d154896072bba043defd"
+    },
+    {
+      "name": "ID41.csv",
+      "size": 2555,
+      "sha256": "9e4158e25e237f5d3ac1620a5fd001bae51d19f51042caa2e671041357be5a00"
+    },
+    {
+      "name": "ID43.csv",
+      "size": 2557,
+      "sha256": "5cca1dff9adca2ff476ae73c400fb384317a2c80cb825bd9bb1bf4d50b316211"
+    },
+    {
+      "name": "ID46.csv",
+      "size": 2548,
+      "sha256": "2c0a0e281d80e05125e22a749d1ab30f4e921ea1c128ef0e588ee2d3da9031b6"
+    },
+    {
+      "name": "ID54.csv",
+      "size": 2560,
+      "sha256": "3b0068639e959b34ff921d2598344b935193ef3bbb3e487294012f79bf7cfc76"
+    }
+  ],
+  "labels": {
+    "ID01": "",
+    "ID02": "",
+    "ID03": "",
+    "ID04": "",
+    "ID05": "",
+    "ID06": "",
+    "ID07": "",
+    "ID08": "",
+    "ID09": "",
+    "ID10": "",
+    "ID11": "",
+    "ID12": "",
+    "ID13": "",
+    "ID14": "",
+    "ID15": "",
+    "ID16": "",
+    "ID17": "",
+    "ID18": "",
+    "ID19": "",
+    "ID20": "",
+    "ID21": "",
+    "ID22": "",
+    "ID23": "",
+    "ID24": "",
+    "ID25": "",
+    "ID26": "",
+    "ID27": "",
+    "ID28": "",
+    "ID29": "",
+    "ID30": "",
+    "ID31": "",
+    "ID32": "",
+    "ID33": "",
+    "ID34": "",
+    "ID35": "",
+    "ID36": "",
+    "ID37": "",
+    "ID38": "",
+    "ID39": "",
+    "ID40": "",
+    "ID41": "",
+    "ID42": "",
+    "ID43": "",
+    "ID44": "",
+    "ID45": "",
+    "ID46": "",
+    "ID47": "",
+    "ID48": "",
+    "ID49": "",
+    "ID50": "",
+    "ID51": "",
+    "ID52": "",
+    "ID53": "",
+    "ID54": ""
+  },
+  "notes": "One spectrum per cell (44 points, 10 kHz-0.05 Hz). Imag_Ohm is the signed imaginary part as measured. Each cell is its own label: the value of the set is the cell-to-cell spread of one batch.",
+  "spectra_sha256": "0f5ac74edefe6069dd6aec5807d3cba62a0b55fcd0491b75b87a8524fd42cc9b",
+  "truth_sha256": "1ee3e69623b4ba3514057741f4eace00d655676eccd317d1655c8dca2bff8955"
+}

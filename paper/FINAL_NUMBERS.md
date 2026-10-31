@@ -1,9 +1,14 @@
 # Final numbers — EIS
 
-> Every row resolves to `paper/results_registry.json`.
-> The registry is the canonical source; this sheet is a human index.
+> Every numeric row resolves to `paper/results_registry.json` unless marked as
+> a suite result. The registry is the canonical source; this sheet is a human
+> index.
 
-## Primary endpoints
+## Primary endpoints and reference diagnostics
+
+The CPR rows are secondary reference diagnostics under the multimodel scope of
+this paper; the stability, prediction, identifiability and confirmation rows are
+the primary evidence.
 
 | ID | quantity | value |
 | --- | --- | --- |
@@ -42,22 +47,47 @@
 | R-QUADRANT-US | Unstable topology and stable parameters | 64 |
 | R-QUADRANT-UU | Unstable topology and unstable parameters | 11 |
 
+## Critical 100 × 20 battery stress test
+
+| ID | quantity | value |
+| --- | --- | --- |
+| R-STAB-20-TOP1 | Production Top-1 stable in all 20 seeds | 35/100 (35.0 %) |
+| R-STAB-20-RAW-TOP5 | Raw AICc Top-5 stable in all 20 seeds | 14/100 (14.0 %) |
+| R-STAB-20-PROD-TOP5 | Production Top-5 stable in all 20 seeds | 22/100 (22.0 %) |
+| R-STAB-20-JACCARD-RAW | Median raw Top-5 Jaccard | 0.846 |
+| R-STAB-20-JACCARD-PROD | Median production Top-5 Jaccard | 0.907 |
+| R-STAB-20-ENTROPY | Median seed entropy (nats) | 0.325 |
+| R-STAB-20-MODAL | Median modal frequency | 0.90 |
+
+## Design and replication stability (11 seeds)
+
+| ID | quantity | value |
+| --- | --- | --- |
+| R-DESIGN-300-CANONICAL | 300 × 11 design canonical Top-1 stable | 53.0 % (159/300) |
+| R-DESIGN-300-TOP5 | 300 × 11 design raw Top-5 stable | 13.3 % (40/300) |
+| R-DESIGN-300-JACCARD | 300 × 11 design median Top-5 Jaccard | 0.667 |
+| R-REPLICATION-150-CANONICAL | 150 × 11 replication canonical Top-1 stable | 54.0 % (81/150) |
+| R-REPLICATION-150-TOP5 | 150 × 11 replication raw Top-5 stable | 16.7 % (25/150) |
+| R-REPLICATION-150-JACCARD | 150 × 11 replication median Top-5 Jaccard | 0.667 |
+
 ## Predictive validation (24 spectra × 9 schemes = 216 runs)
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-FH-INTERLEAVED-COVERAGE | Frequency holdout interleaved coverage | 95.8 % (23/24) |
-| R-FH-INTERLEAVED-RMSE | Frequency holdout interleaved median relative RMSE | 6.6e-3 |
-| R-FH-BLOCK-COVERAGE | Frequency holdout block coverage | 75.0 % (18/24) |
-| R-FH-BLOCK-RMSE | Frequency holdout block median relative RMSE | 1.9e-3 |
+| R-FH-INTERLEAVED-COVERAGE | Frequency holdout interleaved coverage | 100.0 % (24/24) |
+| R-FH-INTERLEAVED-RMSE | Frequency holdout interleaved median relative RMSE | 4.51e-3 |
+| R-FH-BLOCK-COVERAGE | Frequency holdout block coverage | 79.2 % (19/24) |
+| R-FH-BLOCK-RMSE | Frequency holdout block median relative RMSE | 1.24e-3 |
 | R-FH-HIGH-TAIL-COVERAGE | Frequency holdout high_tail coverage | 100.0 % (24/24) |
-| R-FH-HIGH-TAIL-RMSE | Frequency holdout high_tail median relative RMSE | 3.7e-2 |
+| R-FH-HIGH-TAIL-RMSE | Frequency holdout high_tail median relative RMSE | 3.67e-2 |
 | R-FH-LOW-TAIL-COVERAGE | Frequency holdout low_tail coverage | 100.0 % (24/24) |
-| R-FH-LOW-TAIL-RMSE | Frequency holdout low_tail median relative RMSE | 2.4e-2 |
-| R-FH-RANDOM-1-COVERAGE | Frequency holdout random-1 coverage | 91.7 % (22/24) |
+| R-FH-LOW-TAIL-RMSE | Frequency holdout low_tail median relative RMSE | 2.40e-2 |
+| R-FH-RANDOM-1-COVERAGE | Frequency holdout random-1 coverage | 95.8 % (23/24) |
 | R-FH-RANDOM-5-COVERAGE | Frequency holdout random-5 coverage | 91.7 % (22/24) |
-| R-FH-PROD-RMSE | Held-frequency production median relative RMSE | 4.74e-3 |
-| R-FH-AICC-RMSE | Held-frequency AICc-winner median relative RMSE | 6.16e-3 |
+| R-FH-PROD-EVALUATED | Held-frequency production evaluated | 198/216 |
+| R-FH-AICC-EVALUATED | Held-frequency AICc-winner evaluated | 216/216 |
+| R-FH-PROD-RMSE | Held-frequency production median relative RMSE | 3.08e-3 |
+| R-FH-AICC-RMSE | Held-frequency AICc-winner median relative RMSE | 4.12e-3 |
 
 ## Evaluation history
 
@@ -68,15 +98,15 @@
 | R-FIRST-TOP5 | First confirmation Top-5 truth on the labelled subset | 100.0 % (20/20) |
 | R-REPLAY-COVERAGE | Diagnostic replay coverage | 100.0 % (150/150) |
 | R-REPLAY-RMSE | Diagnostic replay median train-only relative RMSE | 4.31e-3 |
-| R-CORR1-COVERAGE | Corrected run 1 coverage | 54.7 % (82/150) |
-| R-CORR1-RMSE | Corrected run 1 median train-only relative RMSE | 7.52e-3 |
-| R-CORR1-TRAIN | Corrected run 1 train-subset-insufficient spectra | 45.3 % (68/150) |
-| R-CORR2-COVERAGE | Corrected run 2 coverage | 96.0 % (144/150) |
-| R-CORR2-RMSE | Corrected run 2 median train-only relative RMSE | 5.29e-3 |
-| R-CORR2-TOP1 | Corrected run 2 Top-1 truth | 50.0 % (5/10) |
-| R-CORR2-TOP5 | Corrected run 2 Top-5 truth | 90.0 % (9/10) |
-| R-CORR2-MRR | Corrected run 2 mean reciprocal rank | 0.642 |
-| R-CORR2-TRAIN | Corrected run 2 train-subset-insufficient spectra | 3.3 % (5/150) |
+| R-CORR1-COVERAGE | Corrected set A coverage | 54.7 % (82/150) |
+| R-CORR1-RMSE | Corrected set A median train-only relative RMSE | 7.52e-3 |
+| R-CORR1-TRAIN | Corrected set A train-subset-insufficient spectra | 45.3 % (68/150) |
+| R-CORR2-COVERAGE | Corrected set B coverage | 96.0 % (144/150) |
+| R-CORR2-RMSE | Corrected set B median train-only relative RMSE | 5.29e-3 |
+| R-CORR2-TOP1 | Corrected set B Top-1 truth | 50.0 % (5/10) |
+| R-CORR2-TOP5 | Corrected set B Top-5 truth | 90.0 % (9/10) |
+| R-CORR2-MRR | Corrected set B mean reciprocal rank | 0.642 |
+| R-CORR2-TRAIN | Corrected set B train-subset-insufficient spectra | 3.3 % (5/150) |
 | R-FINAL-COVERAGE | Sealed final test coverage | 96.0 % (96/100) |
 | R-FINAL-RMSE | Sealed final test median train-only relative RMSE | 6.14e-3 |
 | R-FINAL-TOP5 | Sealed final test Top-5 truth | 100.0 % (6/6) |
@@ -89,7 +119,9 @@
 | R-CERT-HELDOUT-SEL-ONLY | Held-out certified selection with uncertified reference | 61.3 % (49/80) |
 | R-B7-DEV-CPR | B7 no-abstention development CPR | 77.1 % (2 290/2 969); 95 % CI 75.6–78.6 |
 | R-PARSIMONY-CHANGES | Development selections changed without diffusion protection | 12.9 % (377/2 928) |
+| R-PARSIMONY-CANONICAL-ON | Development canonical agreement with diffusion protection | 58.4 % (1 710/2 928) |
 | R-PARSIMONY-CANONICAL-OFF | Development canonical agreement without diffusion protection | 59.6 % (1 746/2 928) |
+| R-PARSIMONY-CLASS-ON | Development class agreement with diffusion protection | 60.5 % (1 771/2 928) |
 | R-PARSIMONY-CLASS-OFF | Development class agreement without diffusion protection | 61.9 % (1 813/2 928) |
 | R-PARSIMONY-DIFFUSION-ON | Development diffusion-containing selection with protection | 35.3 % (1 035/2 928) |
 | R-PARSIMONY-DIFFUSION-OFF | Development diffusion-containing selection without protection | 39.1 % (1 144/2 928) |
@@ -134,12 +166,13 @@ The development cells sum to 2 928; the held-out cells sum to 80. The
 
 | suite | result |
 | --- | --- |
-| `audit_consistency.py --check` (Group 2 invariants) | 21/21 pass |
-| `audit.py` (claims and denominators) | 22/22 pass |
-| `finalize_data.py` final denominator audit | 9/9 pass |
+| `make check` (tokens, tables, references, schemas, checksums) | pass |
+| `make smoke` (three-spectrum capsule) | 3/3 pass |
+| `cargo test --workspace` | 415 passed, 0 failed |
+| `cargo clippy --workspace --all-targets -- -D warnings` | clean |
+| `scripts/evaluation/audit.py` (full evaluation layer) | 22/22 in the working archive |
+| `scripts/evaluation/audit_consistency.py` (Group 2) | 21/21 in the working archive |
 
-The 21 and 22 suites are different sets; see `audits/AUDIT_SUITES.md`.
-
-`1 400/2 928` is not a canonical count; the canonical parameter-vector
-flag is 1 479/2 928 on development and 1 702/3 634 pooled. The 1 400
-value is a covariance-threshold recomputation at 0.5.
+The canonical parameter-vector flag is 1 479/2 928 on development and
+1 702/3 634 pooled. A covariance-threshold recomputation at 0.5 defines a
+different estimand and is not used here.

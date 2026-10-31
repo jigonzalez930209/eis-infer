@@ -7,8 +7,10 @@
 
 - The engine reproduces deterministic fits, rankings and reports for the same
   input, seed and configuration.
-- The raw Top-5 is a fixed, auditable candidate set; its stability is reported
-  as a distribution, not as a probability of truth.
+- The raw Top-5 is the AICc order after certification and canonical
+  deduplication, before the parsimony policy; the production Top-5 applies the
+  frozen window-8 policy. Both are fixed, auditable candidate sets and their
+  stability is reported as a distribution, not as a probability of truth.
 - Top-1 is stable on 35 % of the critical 100 × 20 spectra and Top-5 on 22 %
   at 1 024 starts. This is a measured limitation.
 - The 100 × 20 causal audit classifies 19 000/19 000 seed pairs: 77.7 %
@@ -21,7 +23,7 @@
   success and 96.0 % finite profiles.
 - `TopologyDependent` is a native state for a mixed Top-5.
 - DRT is useful for candidate generation: 304-spectrum Top-5 recall 186 vs
-  134 and Top-1 truth 170 vs 128 without DRT, at +5.5 % median time.
+  134 and Top-1 truth 170 vs 128 without DRT, at +5.9 % median time.
 - L-curve is the production DRT selector; GCV/mGCV/LOO over-resolve on this
   grid.
 - Track C and Track D are controls, not a leaderboard. Track D equal-deadline
@@ -69,11 +71,11 @@ The record is deliberately reported including its failures:
 - First confirmation: 150 spectra, coverage 86.7 % (130/150), NO-GO.
 - Diagnostic replay: coverage 150/150; the 20 `data_invalid` cases were a
   quality-report artefact of the split; not promotional.
-- Corrected run 1: QC-before-split plus a strict ratio gate; 54.7 % (82/150), NO-GO.
+- Corrected set A: QC-before-split plus a strict ratio gate; 54.7 % (82/150), NO-GO.
   Sixty-three of the 68 abstentions came from a 4-points-per-parameter clause
   frozen without calibration.
-- Corrected run 2: the ratio clause became a warning; coverage 96.0 % (144/150), GO.
-- Sealed final test: 96.0 % (96/100), GO. The test was opened once after the r2 GO.
+- Corrected set B (disjoint from set A): the ratio clause became a warning; coverage 96.0 % (144/150), GO.
+- Sealed final test: 96.0 % (96/100), GO. Disjoint from A and B; opened once after the set-B GO.
 - This release: editorial and packaging closure; no algorithm change, no new dataset,
   no new threshold.
 

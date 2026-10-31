@@ -1,0 +1,47 @@
+{
+  "campaign": "drt-alternatives-audit",
+  "sample": 100,
+  "successful": 100,
+  "methods": [
+    "bht",
+    "loewner",
+    "mrq"
+  ],
+  "per_method": {
+    "bht": {
+      "spectra": 80,
+      "all_spectra": 100,
+      "median_peak_count": 3.0,
+      "median_jaccard": 0.4,
+      "dominant_within_half_decade": 30,
+      "dominant_compared": 69,
+      "median_dominant_distance_decades": 0.8811122734918291,
+      "median_residual_rms": 0.005289009966099739,
+      "median_relative_resistance_difference": 0.19600074658241862
+    },
+    "loewner": {
+      "spectra": 80,
+      "all_spectra": 100,
+      "median_peak_count": 1.0,
+      "median_jaccard": 0.3333333333333333,
+      "dominant_within_half_decade": 47,
+      "dominant_compared": 71,
+      "median_dominant_distance_decades": 0.19092169168095396,
+      "median_residual_rms": 0.12743108390731736,
+      "median_relative_resistance_difference": 0.20370684908679437
+    },
+    "mrq": {
+      "spectra": 80,
+      "all_spectra": 100,
+      "median_peak_count": 1.0,
+      "median_jaccard": 0.5,
+      "dominant_within_half_decade": 37,
+      "dominant_compared": 77,
+      "median_dominant_distance_decades": 0.5889582236976396,
+      "median_residual_rms": 0.04845965566776971,
+      "median_relative_resistance_difference": 0.10294629687428622
+    }
+  },
+  "notes": "100 design spectra; TR-NNLS reference from the production binary; BHT, Loewner and m(RQ)fit are audit implementations; no method is promoted to production. Metrics use the DRT-resolvable subset: reference peaks present and reference residual <= 0.05.",
+  "reference_usable": 80
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "release": "public paper release",
-  "note": "Frozen published numbers. Source paths under private-archive/ are kept in the private archive; the public repository contains the summaries under paper/evidence/.",
+  "note": "Frozen published numbers. Every source file resolves to a path in this public repository; the per-spectrum campaign trees are regenerated locally from datasets/.",
   "entries": [
     {
       "id": "R-DEV-COVERAGE",
@@ -23,18 +23,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/coverage"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table6_denominators.md"
+        "paper/MANUSCRIPT.md",
+        "paper/audits/DENOMINATORS.md"
       ]
     },
     {
@@ -57,18 +57,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/historical_clause_rate_all_reports"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table6_denominators.md"
+        "paper/MANUSCRIPT.md",
+        "paper/audits/DENOMINATORS.md"
       ]
     },
     {
@@ -91,18 +91,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/positive_certified_response"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table6_denominators.md"
+        "paper/MANUSCRIPT.md",
+        "paper/audits/DENOMINATORS.md"
       ]
     },
     {
@@ -122,19 +122,18 @@
       "notes": "Sum of 332 uncertified references and 253 uncertified selections.",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/counts/inconclusive_reference",
-          "/splits/development/counts/inconclusive_selected"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table6_denominators.md"
+        "paper/MANUSCRIPT.md",
+        "paper/audits/DENOMINATORS.md"
       ]
     },
     {
@@ -157,18 +156,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/non_identifiable_rate_answered"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table5_identifiability.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/identifiability_states/summary.json"
       ]
     },
     {
@@ -191,18 +190,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/exact_label_agreement"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -225,18 +224,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/conditional_class_agreement"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -259,18 +258,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/conditional_response_equivalence"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -293,18 +292,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/development/certified_reference_dominance"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -327,18 +326,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/coverage"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -361,18 +360,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/historical_clause_rate_all_reports"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table4_certified_references.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/certified_references.json"
       ]
     },
     {
@@ -395,18 +394,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/positive_certified_response"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table4_certified_references.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/certified_references.json"
       ]
     },
     {
@@ -426,19 +425,18 @@
       "notes": "60 uncertified references plus 2 uncertified selections.",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/counts/inconclusive_reference",
-          "/splits/internal_held_out/counts/inconclusive_selected"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table4_certified_references.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/certified_references.json"
       ]
     },
     {
@@ -461,18 +459,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/conditional_response_equivalence"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -495,18 +493,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/certified_reference_dominance"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table3_hierarchical_agreement.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -529,18 +527,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/internal_held_out/non_identifiable_rate_answered"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/tables/table5_identifiability.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/identifiability_states/summary.json"
       ]
     },
     {
@@ -563,17 +561,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/external_unlabeled/coverage"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -596,17 +594,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/splits/external_unlabeled/non_identifiable_rate_answered"
+          "/splits"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -629,17 +627,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/pooled/non_identifiable_rate_answered"
+          "/pooled"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/tables/table2_decision_coverage.md"
+        "paper/evidence/reevaluation/summary.json"
       ]
     },
     {
@@ -659,18 +657,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/summary.json"
+          "paper/evidence/robustness/seeds/summary.json"
         ],
         "json_pointers": [
-          "/by_category"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/seeds.py",
-        "commit": "a74b222e6ff2a86581c779bbb89185ec45aea48c",
-        "generated_at": "2026-10-26T18:33:45-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/README.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/README.md"
       ]
     },
     {
@@ -690,18 +688,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/summary.json"
+          "paper/evidence/robustness/seeds/summary.json"
         ],
         "json_pointers": [
-          "/by_category"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/seeds.py",
-        "commit": "a74b222e6ff2a86581c779bbb89185ec45aea48c",
-        "generated_at": "2026-10-26T18:33:45-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/README.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/README.md"
       ]
     },
     {
@@ -721,18 +719,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/summary.json"
+          "paper/evidence/robustness/seeds/final_stability.json"
         ],
         "json_pointers": [
-          "/by_category"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/seeds.py",
-        "commit": "a74b222e6ff2a86581c779bbb89185ec45aea48c",
-        "generated_at": "2026-10-26T18:33:45-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/README.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/README.md"
       ]
     },
     {
@@ -752,18 +750,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/quadrants.json"
+          "paper/evidence/robustness/seeds/quadrants.json"
         ],
         "json_pointers": [
-          "/overall/stable~1stable"
+          "/overall"
         ],
-        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
-        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
-        "generated_at": "2026-10-26T21:28:25-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/quadrants.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/quadrants.json"
       ]
     },
     {
@@ -783,18 +781,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/quadrants.json"
+          "paper/evidence/robustness/seeds/quadrants.json"
         ],
         "json_pointers": [
-          "/overall/stable~1unstable"
+          "/overall"
         ],
-        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
-        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
-        "generated_at": "2026-10-26T21:28:25-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/quadrants.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/quadrants.json"
       ]
     },
     {
@@ -814,18 +812,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/quadrants.json"
+          "paper/evidence/robustness/seeds/quadrants.json"
         ],
         "json_pointers": [
-          "/overall/unstable~1stable"
+          "/overall"
         ],
-        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
-        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
-        "generated_at": "2026-10-26T21:28:25-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/quadrants.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/quadrants.json"
       ]
     },
     {
@@ -845,18 +843,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/seeds/quadrants.json"
+          "paper/evidence/robustness/seeds/quadrants.json"
         ],
         "json_pointers": [
-          "/overall/unstable~1unstable"
+          "/overall"
         ],
-        "script": "private-archive/scripts/evaluation/stability_quadrants.py",
-        "commit": "6c454a3f0e4faa0472e48aa834ea8a791a31c255",
-        "generated_at": "2026-10-26T21:28:25-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/seeds/quadrants.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/robustness/seeds/quadrants.json"
       ]
     },
     {
@@ -876,17 +874,17 @@
       "notes": "Alias-normalised topology; 7/100 transitions are alias-only.",
       "source": {
         "files": [
-          "private-archive/paper/stability/final_stability.json"
+          "paper/evidence/robustness/seeds/summary.json"
         ],
         "json_pointers": [
-          "/canonical_stable"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
-        "generated_at": "2026-10-27T12:42:15+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -906,17 +904,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/stability/final_stability.json"
+          "paper/evidence/robustness/seeds/final_stability.json"
         ],
         "json_pointers": [
-          "/alias_only_transitions"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
-        "generated_at": "2026-10-27T12:42:15+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -936,17 +934,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/stability/final_stability.json"
+          "paper/evidence/robustness/seeds/final_stability.json"
         ],
         "json_pointers": [
-          "/selected_aliases"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
-        "generated_at": "2026-10-27T12:42:15+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -966,17 +964,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/candidates/summary.json"
+          "paper/evidence/robustness/candidates/summary.json"
         ],
         "json_pointers": [
-          "/aliases"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/candidate_audit.py",
-        "commit": "e51fd91041009058158b482e724d1517381238c9",
-        "generated_at": "2026-10-27T07:53:11-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -996,17 +994,17 @@
       "notes": "Dominant 2 x 2 cell on the held-out front.",
       "source": {
         "files": [
-          "private-archive/paper/certification/final_certification.json"
+          "paper/evidence/reevaluation/certified_references.json"
         ],
         "json_pointers": [
-          "/internal_held_out/cells/certified~1uncertified"
+          "/banks/batterydev-all"
         ],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
-        "generated_at": "2026-10-27T12:42:15+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -1026,15 +1024,17 @@
       "notes": "Window 8, protection off.",
       "source": {
         "files": [
-          "private-archive/paper/ablations/final_parsimony_protection.csv"
+          "paper/evidence/parsimony/summary.json"
         ],
-        "json_pointers": [],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
-        "generated_at": "2026-10-27T09:49:06-03:00"
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -1054,15 +1054,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/ablations/final_parsimony_protection.csv"
+          "paper/evidence/parsimony/summary.json"
         ],
-        "json_pointers": [],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
-        "generated_at": "2026-10-27T09:49:06-03:00"
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -1082,15 +1084,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/ablations/final_parsimony_protection.csv"
+          "paper/evidence/parsimony/summary.json"
         ],
-        "json_pointers": [],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
-        "generated_at": "2026-10-27T09:49:06-03:00"
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -1110,15 +1114,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/ablations/final_parsimony_protection.csv"
+          "paper/evidence/parsimony/summary.json"
         ],
-        "json_pointers": [],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
-        "generated_at": "2026-10-27T09:49:06-03:00"
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -1138,27 +1144,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/ablations/final_parsimony_protection.csv"
+          "paper/evidence/parsimony/summary.json"
         ],
-        "json_pointers": [],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
-        "generated_at": "2026-10-27T09:49:06-03:00"
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
       "id": "R-FH-PROD-RMSE",
       "label": "Held-frequency production median relative RMSE",
       "kind": "scalar",
-      "value": 0.004735564033690975,
+      "value": 0.003075995634303823,
       "numerator": null,
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "4.74e-3",
+      "display": "3.08e-3",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1166,29 +1174,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/predictive-validation/final_predictive.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/production_median_relative_rmse"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
-        "generated_at": "2026-10-27T12:42:38+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-AICC-RMSE",
       "label": "Held-frequency AICc-winner median relative RMSE",
       "kind": "scalar",
-      "value": 0.006161890599643496,
+      "value": 0.004122777631386283,
       "numerator": null,
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "6.16e-3",
+      "display": "4.12e-3",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1196,17 +1204,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/predictive-validation/final_predictive.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/aicc_median_relative_rmse"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/finalize_data.py",
-        "commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
-        "generated_at": "2026-10-27T12:42:38+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1226,18 +1234,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_native/summary.json"
+          "paper/evidence/external_controls/autoeis_native/summary.json"
         ],
         "json_pointers": [
-          "/canonical_matches",
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_native.py",
-        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
-        "generated_at": "2026-10-26T21:23:31-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1257,18 +1264,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_native/summary.json"
+          "paper/evidence/external_controls/autoeis_native/summary.json"
         ],
         "json_pointers": [
-          "/class_matches",
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_native.py",
-        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
-        "generated_at": "2026-10-26T21:23:31-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1288,17 +1294,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_native/summary.json"
+          "paper/evidence/external_controls/autoeis_native/summary.json"
         ],
         "json_pointers": [
-          "/median_relative_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_native.py",
-        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
-        "generated_at": "2026-10-26T21:23:31-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1318,17 +1324,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_native/summary.json"
+          "paper/evidence/external_controls/autoeis_native/summary.json"
         ],
         "json_pointers": [
-          "/median_seconds"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_native.py",
-        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
-        "generated_at": "2026-10-26T21:23:31-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1348,17 +1354,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_native_default/summary.json"
+          "paper/evidence/external_controls/autoeis_native_default/summary.json"
         ],
         "json_pointers": [
-          "/median_relative_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_native.py",
-        "commit": "07c6759946fdee4843160e78874c3fd561bcb79d",
-        "generated_at": "2026-10-26T21:23:31-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1378,18 +1384,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/harmonized/summary.json"
+          "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
-          "/top1_agreement",
-          "/spectra"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/harmonized.py",
-        "commit": "104caeda901b620bd2be14694205dacdffbce99f",
-        "generated_at": "2026-10-26T18:58:32-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1409,17 +1414,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/harmonized/summary.json"
+          "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
-          "/median_engine_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/harmonized.py",
-        "commit": "104caeda901b620bd2be14694205dacdffbce99f",
-        "generated_at": "2026-10-26T18:58:32-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1439,17 +1444,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/harmonized/summary.json"
+          "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
-          "/median_autoeis_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/harmonized.py",
-        "commit": "104caeda901b620bd2be14694205dacdffbce99f",
-        "generated_at": "2026-10-26T18:58:32-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1469,17 +1474,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_same_topology/summary.json"
+          "paper/evidence/external_controls/autoeis_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/median_auto_relative_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_audit.py",
-        "commit": "86aa75d339be30eeca037c10184bf000325069ff",
-        "generated_at": "2026-10-26T18:20:35-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1499,17 +1504,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_same_topology/summary.json"
+          "paper/evidence/external_controls/autoeis_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/median_ours_oracle_relative_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_audit.py",
-        "commit": "86aa75d339be30eeca037c10184bf000325069ff",
-        "generated_at": "2026-10-26T18:20:35-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1529,17 +1534,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/autoeis_same_topology/summary.json"
+          "paper/evidence/external_controls/autoeis_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/median_parameter_recovery"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/autoeis_audit.py",
-        "commit": "86aa75d339be30eeca037c10184bf000325069ff",
-        "generated_at": "2026-10-26T18:20:35-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/external_tools/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1559,31 +1564,30 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/external_tools/impedancepy_same_topology/results.csv"
+          "paper/evidence/external_controls/impedancepy_same_topology/results.csv"
         ],
         "json_pointers": [
-          "/impedance_rss_relative",
-          "/ours_rss_relative"
+          "/"
         ],
-        "script": "private-archive/scripts/eislibs_compare.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/external_tools/README.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-BLOCK-COVERAGE",
       "label": "Frequency holdout block coverage",
       "kind": "rate",
-      "value": 0.75,
-      "numerator": 18,
+      "value": 0.7916666666666666,
+      "numerator": 19,
       "denominator": 24,
-      "rate": 0.75,
+      "rate": 0.7916666666666666,
       "ci95": null,
-      "display": "75.0 % (18/24)",
+      "display": "79.2 % (19/24)",
       "display_ci": null,
       "unit": "fraction",
       "scope": "predictive_validation",
@@ -1591,31 +1595,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/block/successful",
-          "/by_scheme/block/runs"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/robustness/frequency_holdout/summary.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-BLOCK-RMSE",
       "label": "Frequency holdout block median relative RMSE",
       "kind": "scalar",
-      "value": 0.0019345341342836614,
+      "value": 0.0012446033184063767,
       "numerator": null,
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "1.9e-3",
+      "display": "1.24e-3",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1623,18 +1625,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/block/median_relative_rmse"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1654,19 +1655,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/high_tail/successful",
-          "/by_scheme/high_tail/runs"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/robustness/frequency_holdout/summary.md"
+        "paper/evidence/frequency_holdout/summary.json",
+        "paper/evidence/frequency_holdout/summary.json"
       ]
     },
     {
@@ -1678,7 +1678,7 @@
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "3.7e-2",
+      "display": "3.67e-2",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1686,30 +1686,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/high_tail/median_relative_rmse"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-INTERLEAVED-COVERAGE",
       "label": "Frequency holdout interleaved coverage",
       "kind": "rate",
-      "value": 0.9583333333333334,
-      "numerator": 23,
+      "value": 1.0,
+      "numerator": 24,
       "denominator": 24,
-      "rate": 0.9583333333333334,
+      "rate": 1.0,
       "ci95": null,
-      "display": "95.8 % (23/24)",
+      "display": "100.0 % (24/24)",
       "display_ci": null,
       "unit": "fraction",
       "scope": "predictive_validation",
@@ -1717,31 +1716,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/interleaved/successful",
-          "/by_scheme/interleaved/runs"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/robustness/frequency_holdout/summary.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-INTERLEAVED-RMSE",
       "label": "Frequency holdout interleaved median relative RMSE",
       "kind": "scalar",
-      "value": 0.006549629455589229,
+      "value": 0.004510955945115205,
       "numerator": null,
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "6.6e-3",
+      "display": "4.51e-3",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1749,18 +1746,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/interleaved/median_relative_rmse"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1780,19 +1776,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/low_tail/successful",
-          "/by_scheme/low_tail/runs"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/robustness/frequency_holdout/summary.md"
+        "paper/evidence/frequency_holdout/summary.json",
+        "paper/evidence/frequency_holdout/summary.json"
       ]
     },
     {
@@ -1804,7 +1799,7 @@
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "2.4e-2",
+      "display": "2.40e-2",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1812,30 +1807,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/low_tail/median_relative_rmse"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-RANDOM-1-COVERAGE",
       "label": "Frequency holdout random-1 coverage",
       "kind": "rate",
-      "value": 0.9166666666666666,
-      "numerator": 22,
+      "value": 0.9583333333333334,
+      "numerator": 23,
       "denominator": 24,
-      "rate": 0.9166666666666666,
+      "rate": 0.9583333333333334,
       "ci95": null,
-      "display": "91.7 % (22/24)",
+      "display": "95.8 % (23/24)",
       "display_ci": null,
       "unit": "fraction",
       "scope": "predictive_validation",
@@ -1843,19 +1837,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/random-1/successful",
-          "/by_scheme/random-1/runs"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/robustness/frequency_holdout/summary.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1875,31 +1867,29 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
-          "/by_scheme/random-5/successful",
-          "/by_scheme/random-5/runs"
+          "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/robustness/frequency_holdout/README.md",
-        "private-archive/paper/robustness/frequency_holdout/summary.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-FH-RANDOM-RMSE",
       "label": "Frequency holdout random-split RMSE range",
       "kind": "text",
-      "value": "1.2e-3–3.8e-3",
+      "value": null,
       "numerator": null,
       "denominator": null,
       "rate": null,
       "ci95": null,
-      "display": "1.2e-3–3.8e-3",
+      "display": "1.14e-3–2.95e-3",
       "display_ci": null,
       "unit": "relative RMSE",
       "scope": "predictive_validation",
@@ -1907,49 +1897,17 @@
       "notes": "Range over the five repeated missing-at-random splits.",
       "source": {
         "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
+          "paper/evidence/frequency_holdout/summary.json"
         ],
         "json_pointers": [
           "/by_scheme"
         ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/frequency_holdout/README.md"
-      ]
-    },
-    {
-      "id": "R-FH-LEAKAGE-RANGE",
-      "label": "Frequency holdout leakage diagnostic range",
-      "kind": "text",
-      "value": "8.8e-4–3.3e-3",
-      "numerator": null,
-      "denominator": null,
-      "rate": null,
-      "ci95": null,
-      "display": "1.0e-3–3.3e-3",
-      "display_ci": null,
-      "unit": "relative RMSE",
-      "scope": "predictive_validation",
-      "status": "certified",
-      "notes": "Lower bound from the full-data fit on the withheld points; diagnostic only.",
-      "source": {
-        "files": [
-          "private-archive/paper/robustness/frequency_holdout/summary.json"
-        ],
-        "json_pointers": [
-          "/by_scheme"
-        ],
-        "script": "private-archive/scripts/evaluation/frequency_holdout.py",
-        "commit": "4a953a021d56c15a046395a1f58e9f76d0f159ad",
-        "generated_at": "2026-10-26T18:01:21-03:00"
-      },
-      "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/robustness/frequency_holdout/README.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1972,17 +1930,17 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/reevaluation/summary.json"
+          "paper/evidence/reevaluation/summary.json"
         ],
         "json_pointers": [
-          "/banks/frozen500/conditional_canonical_agreement"
+          "/banks/frozen500"
         ],
-        "script": "private-archive/scripts/evaluation/run.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:06:01+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -2005,18 +1963,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/internal_baselines/stored_baselines.json"
+          "paper/evidence/internal_baselines/refit/summary.json"
         ],
         "json_pointers": [
-          "/B7_no_abstention/cpr/development/positive"
+          "/"
         ],
-        "script": "private-archive/scripts/evaluation/baselines.py",
-        "commit": "528d583339812d1646172ca208b7b8e264ea9561",
-        "generated_at": "2026-10-26T20:24:04+00:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/internal_baselines/README.md"
+        "paper/MANUSCRIPT.md",
+        "paper/evidence/internal_baselines/refit/summary.json"
       ]
     },
     {
@@ -2036,19 +1994,18 @@
       "notes": "QC on the split training subset; NO-GO.",
       "source": {
         "files": [
-          "private-archive/paper/development/first-confirmation/summary.json"
+          "paper/evidence/first-confirmation/summary.json"
         ],
         "json_pointers": [
-          "/answered",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/first-confirmation.py",
-        "commit": "ca7c88cbd43d1f537a89de68dbf76f787e69c9b4",
-        "generated_at": "2026-10-29T14:34:00-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2068,19 +2025,18 @@
       "notes": "Twenty labelled synthetic spectra.",
       "source": {
         "files": [
-          "private-archive/paper/development/first-confirmation/summary.json"
+          "paper/evidence/first-confirmation/summary.json"
         ],
         "json_pointers": [
-          "/top5_truth",
-          "/labelled"
+          "/"
         ],
-        "script": "private-archive/scripts/development/first-confirmation.py",
-        "commit": "ca7c88cbd43d1f537a89de68dbf76f787e69c9b4",
-        "generated_at": "2026-10-29T14:34:00-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2100,24 +2056,23 @@
       "notes": "Diagnostic only; the set stays closed.",
       "source": {
         "files": [
-          "private-archive/paper/development/diagnostic-replay/summary.json"
+          "paper/evidence/diagnostic-replay/summary.json"
         ],
         "json_pointers": [
-          "/answered",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/first-confirmation.py",
-        "commit": "c83b5566c5da03aa65d3822a5a70df5566c17bec",
-        "generated_at": "2026-10-29T17:37:16-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR1-COVERAGE",
-      "label": "Corrected run 1 confirmation coverage",
+      "label": "Corrected set A confirmation coverage",
       "kind": "rate",
       "value": 0.5466666666666666,
       "numerator": 82,
@@ -2132,24 +2087,23 @@
       "notes": "Parameter-ratio clause over-strict; NO-GO.",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-1/summary.json"
+          "paper/evidence/corrected-confirmation-1/summary.json"
         ],
         "json_pointers": [
-          "/answered",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "5b44036f83e29a08251bea1c7ad75b8a050b283d",
-        "generated_at": "2026-10-29T19:57:29-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR1-TRAIN",
-      "label": "Corrected run 1 train-subset-insufficient spectra",
+      "label": "Corrected set A train-subset-insufficient spectra",
       "kind": "rate",
       "value": 0.4533333333333333,
       "numerator": 68,
@@ -2164,24 +2118,23 @@
       "notes": "Sixty-three of them were ratio-only.",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-1/summary.json"
+          "paper/evidence/corrected-confirmation-1/summary.json"
         ],
         "json_pointers": [
-          "/train_subset_insufficient",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "5b44036f83e29a08251bea1c7ad75b8a050b283d",
-        "generated_at": "2026-10-29T19:57:29-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR2-COVERAGE",
-      "label": "Corrected run 2 confirmation coverage",
+      "label": "Corrected set B confirmation coverage",
       "kind": "rate",
       "value": 0.96,
       "numerator": 144,
@@ -2196,24 +2149,23 @@
       "notes": "Ratio clause demoted to a warning; GO.",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+          "paper/evidence/corrected-confirmation-2/summary.json"
         ],
         "json_pointers": [
-          "/answered",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR2-TOP1",
-      "label": "Corrected run 2 Top-1 truth",
+      "label": "Corrected set B Top-1 truth",
       "kind": "rate",
       "value": 0.5,
       "numerator": 5,
@@ -2228,24 +2180,23 @@
       "notes": "Secondary endpoint: ten labelled synthetic spectra.",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+          "paper/evidence/corrected-confirmation-2/summary.json"
         ],
         "json_pointers": [
-          "/top1_truth",
-          "/labelled"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR2-TOP5",
-      "label": "Corrected run 2 Top-5 truth",
+      "label": "Corrected set B Top-5 truth",
       "kind": "rate",
       "value": 0.9,
       "numerator": 9,
@@ -2260,24 +2211,23 @@
       "notes": "Secondary endpoint.",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+          "paper/evidence/corrected-confirmation-2/summary.json"
         ],
         "json_pointers": [
-          "/top5_truth",
-          "/labelled"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR2-TRAIN",
-      "label": "Corrected run 2 train-subset-insufficient spectra",
+      "label": "Corrected set B train-subset-insufficient spectra",
       "kind": "rate",
       "value": 0.03333333333333333,
       "numerator": 5,
@@ -2292,19 +2242,18 @@
       "notes": "Structural insufficiency only.",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+          "paper/evidence/corrected-confirmation-2/summary.json"
         ],
         "json_pointers": [
-          "/train_subset_insufficient",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2324,19 +2273,18 @@
       "notes": "Opened once after the r2 GO.",
       "source": {
         "files": [
-          "private-archive/paper/development/sealed-final-test/summary.json"
+          "paper/evidence/sealed-final-test/summary.json"
         ],
         "json_pointers": [
-          "/answered",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/sealed-final-test.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2356,19 +2304,18 @@
       "notes": "Secondary endpoint.",
       "source": {
         "files": [
-          "private-archive/paper/development/sealed-final-test/summary.json"
+          "paper/evidence/sealed-final-test/summary.json"
         ],
         "json_pointers": [
-          "/top5_truth",
-          "/labelled"
+          "/"
         ],
-        "script": "private-archive/scripts/development/sealed-final-test.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2388,19 +2335,18 @@
       "notes": "Structural insufficiency only.",
       "source": {
         "files": [
-          "private-archive/paper/development/sealed-final-test/summary.json"
+          "paper/evidence/sealed-final-test/summary.json"
         ],
         "json_pointers": [
-          "/train_subset_insufficient",
-          "/sample"
+          "/"
         ],
-        "script": "private-archive/scripts/development/sealed-final-test.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2420,18 +2366,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/development/first-confirmation/summary.json"
+          "paper/evidence/first-confirmation/summary.json"
         ],
         "json_pointers": [
-          "/median_test_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/development/first-confirmation.py",
-        "commit": "ca7c88cbd43d1f537a89de68dbf76f787e69c9b4",
-        "generated_at": "2026-10-29T14:34:00-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2451,23 +2397,23 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/development/diagnostic-replay/summary.json"
+          "paper/evidence/diagnostic-replay/summary.json"
         ],
         "json_pointers": [
-          "/median_test_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/development/first-confirmation.py",
-        "commit": "c83b5566c5da03aa65d3822a5a70df5566c17bec",
-        "generated_at": "2026-10-29T17:37:16-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR1-RMSE",
-      "label": "Corrected run 1 median train-only relative RMSE",
+      "label": "Corrected set A median train-only relative RMSE",
       "kind": "scalar",
       "value": 0.007523308572244787,
       "numerator": null,
@@ -2482,23 +2428,23 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-1/summary.json"
+          "paper/evidence/corrected-confirmation-1/summary.json"
         ],
         "json_pointers": [
-          "/median_test_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "5b44036f83e29a08251bea1c7ad75b8a050b283d",
-        "generated_at": "2026-10-29T19:57:29-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR2-RMSE",
-      "label": "Corrected run 2 median train-only relative RMSE",
+      "label": "Corrected set B median train-only relative RMSE",
       "kind": "scalar",
       "value": 0.005293666624685521,
       "numerator": null,
@@ -2513,23 +2459,23 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+          "paper/evidence/corrected-confirmation-2/summary.json"
         ],
         "json_pointers": [
-          "/median_test_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
       "id": "R-CORR2-MRR",
-      "label": "Corrected run 2 mean reciprocal rank",
+      "label": "Corrected set B mean reciprocal rank",
       "kind": "scalar",
       "value": 0.6416666666666666,
       "numerator": null,
@@ -2544,18 +2490,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/development/corrected-confirmation-2/summary.json"
+          "paper/evidence/corrected-confirmation-2/summary.json"
         ],
         "json_pointers": [
-          "/mrr"
+          "/"
         ],
-        "script": "private-archive/scripts/development/corrected-confirmation-1.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2575,18 +2521,18 @@
       "notes": "",
       "source": {
         "files": [
-          "private-archive/paper/development/sealed-final-test/summary.json"
+          "paper/evidence/sealed-final-test/summary.json"
         ],
         "json_pointers": [
-          "/median_test_rmse"
+          "/"
         ],
-        "script": "private-archive/scripts/development/sealed-final-test.py",
-        "commit": "63f3c48329fe90abc057fc0644f63f3a5649141c",
-        "generated_at": "2026-10-29T20:31:48-03:00"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
-        "private-archive/paper/manuscript/MAIN.md",
-        "private-archive/paper/supplement/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2609,12 +2555,11 @@
           "paper/evidence/equation_equivalence/summary.json"
         ],
         "json_pointers": [
-          "/successful",
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/equation_equivalence.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-28"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2640,11 +2585,11 @@
           "paper/evidence/equation_equivalence/summary.json"
         ],
         "json_pointers": [
-          "/by_element"
+          "/"
         ],
-        "script": "private-archive/equation_equivalence.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-28"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2670,12 +2615,11 @@
           "paper/evidence/pyimpspec_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/successful",
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/pyimpspec_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-27"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2701,11 +2645,11 @@
           "paper/evidence/pyimpspec_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/median_relative_rmse"
+          "/"
         ],
-        "script": "private-archive/pyimpspec_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-27"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2731,11 +2675,11 @@
           "paper/evidence/pyimpspec_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/median_relative_rss"
+          "/"
         ],
-        "script": "private-archive/pyimpspec_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-27"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2761,11 +2705,11 @@
           "paper/evidence/pyimpspec_same_topology/summary.json"
         ],
         "json_pointers": [
-          "/median_parameter_recovery"
+          "/"
         ],
-        "script": "private-archive/pyimpspec_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-27"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2791,12 +2735,11 @@
           "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
-          "/top1_agreement",
-          "/spectra"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2822,12 +2765,11 @@
           "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
-          "/engine_truth",
-          "/spectra"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2853,12 +2795,11 @@
           "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
-          "/autoeis_truth",
-          "/spectra"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2884,11 +2825,11 @@
           "paper/evidence/autoeis_native_147/summary.json"
         ],
         "json_pointers": [
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2914,12 +2855,11 @@
           "paper/evidence/autoeis_native_147/summary.json"
         ],
         "json_pointers": [
-          "/successful",
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2945,11 +2885,11 @@
           "paper/evidence/autoeis_native_147/summary.json"
         ],
         "json_pointers": [
-          "/note"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -2975,12 +2915,11 @@
           "paper/evidence/autoeis_native_147/summary.json"
         ],
         "json_pointers": [
-          "/canonical_matches",
-          "/attempted"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -3003,14 +2942,14 @@
       "notes": "Workspace answered in the 14-spectrum equal-CPU subset.",
       "source": {
         "files": [
-          "paper/evidence/harmonized_150/summary.json"
+          "paper/evidence/external_controls/equal_compute_14/summary.json"
         ],
         "json_pointers": [
-          "/spectra"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
@@ -3033,18 +2972,549 @@
       "notes": "AutoEIS answered in the equal-CPU subset.",
       "source": {
         "files": [
-          "paper/evidence/harmonized_150/summary.json"
+          "paper/evidence/external_controls/equal_compute_14/summary.json"
         ],
         "json_pointers": [
-          "/spectra"
+          "/"
         ],
-        "script": "private-archive/external_audit.py",
-        "commit": "private-archive",
-        "generated_at": "2026-10-29"
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
       ]
+    },
+    {
+      "id": "R-FH-PROD-EVALUATED",
+      "label": "Frequency holdout production evaluated",
+      "kind": "rate",
+      "value": 0.9166666666666666,
+      "numerator": 198,
+      "denominator": 216,
+      "rate": 0.9166666666666666,
+      "ci95": null,
+      "display": "198/216",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FH-AICC-EVALUATED",
+      "label": "Frequency holdout AICc-winner evaluated",
+      "kind": "rate",
+      "value": 1.0,
+      "numerator": 216,
+      "denominator": 216,
+      "rate": 1.0,
+      "ci95": null,
+      "display": "216/216",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "predictive_validation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/frequency_holdout/summary.json"
+        ],
+        "json_pointers": [
+          "/by_scheme"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-CANONICAL-ON",
+      "label": "Development canonical agreement with diffusion protection",
+      "kind": "rate",
+      "value": 0.5840163934426229,
+      "numerator": 1710,
+      "denominator": 2928,
+      "rate": 0.5840163934426229,
+      "ci95": null,
+      "display": "58.4 % (1 710/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "All 2,928 answered development spectra; like-for-like parsimony protection comparison.",
+      "source": {
+        "files": [
+          "paper/evidence/parsimony/summary.json"
+        ],
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-PARSIMONY-CLASS-ON",
+      "label": "Development class agreement with diffusion protection",
+      "kind": "rate",
+      "value": 0.6048497267759563,
+      "numerator": 1771,
+      "denominator": 2928,
+      "rate": 0.6048497267759563,
+      "ci95": null,
+      "display": "60.5 % (1 771/2 928)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "thresholds",
+      "status": "certified",
+      "notes": "All 2,928 answered development spectra; like-for-like parsimony protection comparison.",
+      "source": {
+        "files": [
+          "paper/evidence/parsimony/summary.json"
+        ],
+        "json_pointers": [
+          "/rows"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-TOP1",
+      "label": "Critical 100x20 production Top-1 stable",
+      "kind": "count",
+      "value": 35,
+      "numerator": 35,
+      "denominator": 100,
+      "rate": 0.35,
+      "ci95": null,
+      "display": "35/100",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-RAW-TOP5",
+      "label": "Critical 100x20 raw Top-5 stable",
+      "kind": "count",
+      "value": 14,
+      "numerator": 14,
+      "denominator": 100,
+      "rate": 0.14,
+      "ci95": null,
+      "display": "14/100",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-PROD-TOP5",
+      "label": "Critical 100x20 production Top-5 stable",
+      "kind": "count",
+      "value": 22,
+      "numerator": 22,
+      "denominator": 100,
+      "rate": 0.22,
+      "ci95": null,
+      "display": "22/100",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-JACCARD-RAW",
+      "label": "Critical 100x20 median raw Top-5 Jaccard",
+      "kind": "scalar",
+      "value": 0.846,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.846",
+      "display_ci": null,
+      "unit": "index",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-JACCARD-PROD",
+      "label": "Critical 100x20 median production Top-5 Jaccard",
+      "kind": "scalar",
+      "value": 0.907,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.907",
+      "display_ci": null,
+      "unit": "index",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-ENTROPY",
+      "label": "Critical 100x20 median seed entropy",
+      "kind": "scalar",
+      "value": 0.325,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.325",
+      "display_ci": null,
+      "unit": "nats",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-STAB-20-MODAL",
+      "label": "Critical 100x20 median modal frequency",
+      "kind": "scalar",
+      "value": 0.9,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.90",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/summary.json"
+        ],
+        "json_pointers": [
+          "/aggregate"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-DESIGN-300-CANONICAL",
+      "label": "300x11 design canonical Top-1 stable",
+      "kind": "rate",
+      "value": 0.53,
+      "numerator": 159,
+      "denominator": 300,
+      "rate": 0.53,
+      "ci95": null,
+      "display": "53.0 % (159/300)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_design/summary.json"
+        ],
+        "json_pointers": [
+          "/"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-DESIGN-300-TOP5",
+      "label": "300x11 design raw Top-5 stable",
+      "kind": "rate",
+      "value": 0.13333333333333333,
+      "numerator": 40,
+      "denominator": 300,
+      "rate": 0.13333333333333333,
+      "ci95": null,
+      "display": "13.3 % (40/300)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_design/summary.json"
+        ],
+        "json_pointers": [
+          "/"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-DESIGN-300-JACCARD",
+      "label": "300x11 design median Top-5 Jaccard",
+      "kind": "scalar",
+      "value": 0.6666666666666666,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.667",
+      "display_ci": null,
+      "unit": "index",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_design/summary.json"
+        ],
+        "json_pointers": [
+          "/"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-REPLICATION-150-CANONICAL",
+      "label": "150x11 replication canonical Top-1 stable",
+      "kind": "rate",
+      "value": 0.54,
+      "numerator": 81,
+      "denominator": 150,
+      "rate": 0.54,
+      "ci95": null,
+      "display": "54.0 % (81/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_replication/summary.json"
+        ],
+        "json_pointers": [
+          "/"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-REPLICATION-150-TOP5",
+      "label": "150x11 replication raw Top-5 stable",
+      "kind": "rate",
+      "value": 0.16666666666666666,
+      "numerator": 25,
+      "denominator": 150,
+      "rate": 0.16666666666666666,
+      "ci95": null,
+      "display": "16.7 % (25/150)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_replication/summary.json"
+        ],
+        "json_pointers": [
+          "/"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-REPLICATION-150-JACCARD",
+      "label": "150x11 replication median Top-5 Jaccard",
+      "kind": "scalar",
+      "value": 0.6666666666666666,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0.667",
+      "display_ci": null,
+      "unit": "index",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_replication/summary.json"
+        ],
+        "json_pointers": [
+          "/"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     }
-  ]
+  ],
+  "generated_from": {
+    "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+    "evaluation_commit": "f451c10807e4f54b90fe39c05c752bced9ba0a33",
+    "environment_lock": "Cargo.lock",
+    "environment_lock_sha256": "4888fb94685d5924d16c718d5269ee1849fcd5b2dbc37299b61c749127b19bf0",
+    "generated_at": "2026-10-30",
+    "generator": "scripts/paper/references.py + scripts/paper/tables.py"
+  }
 }

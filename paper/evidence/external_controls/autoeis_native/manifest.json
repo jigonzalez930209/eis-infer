@@ -1,0 +1,54 @@
+{
+  "_provenance": {
+    "source_commit": "e5f9e0cd653e0f06e6458b54f03a1df0c42d2394",
+    "evaluation_commit": "e5f9e0cd653e0f06e6458b54f03a1df0c42d2394",
+    "input_manifest_hash": "3e4b0fae6d4ba07efa4e64530a98e29016a179016f93f0f09a2d691a0e06caea",
+    "generated_at": "2026-10-27T00:12:26+00:00",
+    "operation_type": "external-tool-autoeis-native",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "Step-by-step AutoEIS workflow; reduced budget, no manual intervention."
+  },
+  "tool": "AutoEIS",
+  "version": "0.0.44",
+  "backend": "EquivalentCircuits.jl 0.3.1",
+  "optim": "Optim.jl 1.7.0",
+  "julia": "1.10.12",
+  "python": "3.11.16",
+  "environment": "~/.cache/eis-autoeis-venv",
+  "command": "scripts/evaluation/autoeis_native.py --iters 3 --generations 5 --population 30 --head 8 --tolerance 0.05 --warmup 100 --samples 100",
+  "budget_label": "reduced budget (not AutoEIS defaults)",
+  "auto_eis_defaults": {
+    "iters": 100,
+    "generations": 30,
+    "population_size": 100,
+    "convergence_threshold": 0.01
+  },
+  "used_budget": {
+    "iters": 3,
+    "generations": 5,
+    "population_size": 30,
+    "head": 8,
+    "convergence_threshold": 0.05
+  },
+  "seed": 42,
+  "summary": {
+    "attempted": 6,
+    "successful": 6,
+    "no_candidate": 0,
+    "median_relative_rmse": 0.03462946094258946,
+    "median_seconds": 61.6756906945011,
+    "iters": 3,
+    "generations": 5,
+    "population": 30,
+    "head": 8,
+    "tolerance": 0.05,
+    "warmup": 100,
+    "samples": 100,
+    "seed": 42,
+    "note": "Reduced-budget native workflow. perform_full_analysis is not implemented in AutoEIS 0.0.44; this is the documented step-by-step path with EquivalentCircuits.jl 0.3.1 and Optim 1.7.0.",
+    "canonical_matches": 1,
+    "class_matches": 2
+  }
+}

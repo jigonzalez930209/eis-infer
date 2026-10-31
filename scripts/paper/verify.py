@@ -59,6 +59,16 @@ def main() -> int:
     if not ok:
         failures.append("tables")
 
+    ok, detail = run([sys.executable, "scripts/paper/references.py", "--check"])
+    print(f"references: {'PASS' if ok else 'FAIL'} ({detail})")
+    if not ok:
+        failures.append("references")
+
+    ok, detail = run([sys.executable, "scripts/paper/schema_check.py"])
+    print(f"schemas: {'PASS' if ok else 'FAIL'} ({detail})")
+    if not ok:
+        failures.append("schemas")
+
     ok, detail = run([sys.executable, "scripts/paper/checksums.py", "--check"])
     print(f"checksums: {'PASS' if ok else 'FAIL'} ({detail})")
     if not ok:

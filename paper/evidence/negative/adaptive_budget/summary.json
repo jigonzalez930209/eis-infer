@@ -1,0 +1,577 @@
+{
+  "campaign": "adaptive-budget-post-hoc",
+  "source": "paper-evaluation/development/seed_budget/runs",
+  "trajectories": 1000,
+  "reference": "stored 1024-start selection of the same spectrum and seed",
+  "policies": [
+    {
+      "name": "always-1024",
+      "first_budget": 1024,
+      "margin": null,
+      "require_identifiable": null,
+      "direct_1024": null,
+      "trajectories": 1000,
+      "same_top1_as_1024": 1000,
+      "agreement": 1.0,
+      "changed_top1": 0,
+      "changed_fraction": 0.0,
+      "median_spent_starts": 1024.0,
+      "mean_spent_starts": 1024.0,
+      "worst_spent_starts": 1024,
+      "cost_ratio_vs_1024": 1.0,
+      "chosen": {
+        "1024": 1000
+      }
+    },
+    {
+      "name": "start-128-margin-6-ident-direct1024",
+      "first_budget": 128,
+      "margin": 6.0,
+      "require_identifiable": true,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 885,
+      "agreement": 0.885,
+      "changed_top1": 115,
+      "changed_fraction": 0.115,
+      "median_spent_starts": 1152.0,
+      "mean_spent_starts": 885.76,
+      "worst_spent_starts": 1152,
+      "cost_ratio_vs_1024": 0.865,
+      "chosen": {
+        "1024": 740,
+        "128": 260
+      }
+    },
+    {
+      "name": "start-128-margin-4-ident-direct1024",
+      "first_budget": 128,
+      "margin": 4.0,
+      "require_identifiable": true,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 883,
+      "agreement": 0.883,
+      "changed_top1": 117,
+      "changed_fraction": 0.117,
+      "median_spent_starts": 1152.0,
+      "mean_spent_starts": 870.4,
+      "worst_spent_starts": 1152,
+      "cost_ratio_vs_1024": 0.85,
+      "chosen": {
+        "1024": 725,
+        "128": 275
+      }
+    },
+    {
+      "name": "start-128-margin-6-ident",
+      "first_budget": 128,
+      "margin": 6.0,
+      "require_identifiable": true,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 874,
+      "agreement": 0.874,
+      "changed_top1": 126,
+      "changed_fraction": 0.126,
+      "median_spent_starts": 1664.0,
+      "mean_spent_starts": 1204.224,
+      "worst_spent_starts": 1664,
+      "cost_ratio_vs_1024": 1.176,
+      "chosen": {
+        "1024": 681,
+        "128": 260,
+        "512": 59
+      }
+    },
+    {
+      "name": "start-128-margin-4-ident",
+      "first_budget": 128,
+      "margin": 4.0,
+      "require_identifiable": true,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 872,
+      "agreement": 0.872,
+      "changed_top1": 128,
+      "changed_fraction": 0.128,
+      "median_spent_starts": 1664.0,
+      "mean_spent_starts": 1180.16,
+      "worst_spent_starts": 1664,
+      "cost_ratio_vs_1024": 1.1525,
+      "chosen": {
+        "1024": 665,
+        "128": 275,
+        "512": 60
+      }
+    },
+    {
+      "name": "start-128-margin-2-ident-direct1024",
+      "first_budget": 128,
+      "margin": 2.0,
+      "require_identifiable": true,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 864,
+      "agreement": 0.864,
+      "changed_top1": 136,
+      "changed_fraction": 0.136,
+      "median_spent_starts": 1152.0,
+      "mean_spent_starts": 757.76,
+      "worst_spent_starts": 1152,
+      "cost_ratio_vs_1024": 0.74,
+      "chosen": {
+        "1024": 615,
+        "128": 385
+      }
+    },
+    {
+      "name": "always-512",
+      "first_budget": 512,
+      "margin": null,
+      "require_identifiable": null,
+      "direct_1024": null,
+      "trajectories": 1000,
+      "same_top1_as_1024": 860,
+      "agreement": 0.86,
+      "changed_top1": 140,
+      "changed_fraction": 0.14,
+      "median_spent_starts": 512.0,
+      "mean_spent_starts": 512.0,
+      "worst_spent_starts": 512,
+      "cost_ratio_vs_1024": 0.5,
+      "chosen": {
+        "512": 1000
+      }
+    },
+    {
+      "name": "start-128-margin-2-ident",
+      "first_budget": 128,
+      "margin": 2.0,
+      "require_identifiable": true,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 852,
+      "agreement": 0.852,
+      "changed_top1": 148,
+      "changed_fraction": 0.148,
+      "median_spent_starts": 1664.0,
+      "mean_spent_starts": 1004.032,
+      "worst_spent_starts": 1664,
+      "cost_ratio_vs_1024": 0.9805,
+      "chosen": {
+        "1024": 548,
+        "128": 385,
+        "512": 67
+      }
+    },
+    {
+      "name": "start-32-margin-6-ident-direct1024",
+      "first_budget": 32,
+      "margin": 6.0,
+      "require_identifiable": true,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 794,
+      "agreement": 0.794,
+      "changed_top1": 206,
+      "changed_fraction": 0.206,
+      "median_spent_starts": 1056.0,
+      "mean_spent_starts": 717.056,
+      "worst_spent_starts": 1056,
+      "cost_ratio_vs_1024": 0.70025,
+      "chosen": {
+        "1024": 669,
+        "32": 331
+      }
+    },
+    {
+      "name": "start-128-margin-6-direct1024",
+      "first_budget": 128,
+      "margin": 6.0,
+      "require_identifiable": false,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 793,
+      "agreement": 0.793,
+      "changed_top1": 207,
+      "changed_fraction": 0.207,
+      "median_spent_starts": 1152.0,
+      "mean_spent_starts": 721.92,
+      "worst_spent_starts": 1152,
+      "cost_ratio_vs_1024": 0.705,
+      "chosen": {
+        "1024": 580,
+        "128": 420
+      }
+    },
+    {
+      "name": "start-128-margin-4-direct1024",
+      "first_budget": 128,
+      "margin": 4.0,
+      "require_identifiable": false,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 789,
+      "agreement": 0.789,
+      "changed_top1": 211,
+      "changed_fraction": 0.211,
+      "median_spent_starts": 1152.0,
+      "mean_spent_starts": 684.032,
+      "worst_spent_starts": 1152,
+      "cost_ratio_vs_1024": 0.668,
+      "chosen": {
+        "1024": 543,
+        "128": 457
+      }
+    },
+    {
+      "name": "start-32-margin-4-ident-direct1024",
+      "first_budget": 32,
+      "margin": 4.0,
+      "require_identifiable": true,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 789,
+      "agreement": 0.789,
+      "changed_top1": 211,
+      "changed_fraction": 0.211,
+      "median_spent_starts": 1056.0,
+      "mean_spent_starts": 705.792,
+      "worst_spent_starts": 1056,
+      "cost_ratio_vs_1024": 0.68925,
+      "chosen": {
+        "1024": 658,
+        "32": 342
+      }
+    },
+    {
+      "name": "start-128-margin-6",
+      "first_budget": 128,
+      "margin": 6.0,
+      "require_identifiable": false,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 781,
+      "agreement": 0.781,
+      "changed_top1": 219,
+      "changed_fraction": 0.219,
+      "median_spent_starts": 1664.0,
+      "mean_spent_starts": 958.464,
+      "worst_spent_starts": 1664,
+      "cost_ratio_vs_1024": 0.936,
+      "chosen": {
+        "512": 59,
+        "128": 420,
+        "1024": 521
+      }
+    },
+    {
+      "name": "start-32-margin-6-ident",
+      "first_budget": 32,
+      "margin": 6.0,
+      "require_identifiable": true,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 780,
+      "agreement": 0.78,
+      "changed_top1": 220,
+      "changed_fraction": 0.22,
+      "median_spent_starts": 1568.0,
+      "mean_spent_starts": 977.664,
+      "worst_spent_starts": 1568,
+      "cost_ratio_vs_1024": 0.95475,
+      "chosen": {
+        "1024": 589,
+        "32": 331,
+        "512": 80
+      }
+    },
+    {
+      "name": "start-128-margin-4",
+      "first_budget": 128,
+      "margin": 4.0,
+      "require_identifiable": false,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 778,
+      "agreement": 0.778,
+      "changed_top1": 222,
+      "changed_fraction": 0.222,
+      "median_spent_starts": 640.0,
+      "mean_spent_starts": 902.656,
+      "worst_spent_starts": 1664,
+      "cost_ratio_vs_1024": 0.8815,
+      "chosen": {
+        "512": 58,
+        "128": 457,
+        "1024": 485
+      }
+    },
+    {
+      "name": "start-32-margin-4-ident",
+      "first_budget": 32,
+      "margin": 4.0,
+      "require_identifiable": true,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 775,
+      "agreement": 0.775,
+      "changed_top1": 225,
+      "changed_fraction": 0.225,
+      "median_spent_starts": 1568.0,
+      "mean_spent_starts": 958.72,
+      "worst_spent_starts": 1568,
+      "cost_ratio_vs_1024": 0.93625,
+      "chosen": {
+        "1024": 576,
+        "32": 342,
+        "512": 82
+      }
+    },
+    {
+      "name": "start-32-margin-2-ident-direct1024",
+      "first_budget": 32,
+      "margin": 2.0,
+      "require_identifiable": true,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 755,
+      "agreement": 0.755,
+      "changed_top1": 245,
+      "changed_fraction": 0.245,
+      "median_spent_starts": 1056.0,
+      "mean_spent_starts": 595.2,
+      "worst_spent_starts": 1056,
+      "cost_ratio_vs_1024": 0.58125,
+      "chosen": {
+        "1024": 550,
+        "32": 450
+      }
+    },
+    {
+      "name": "start-128-margin-2-direct1024",
+      "first_budget": 128,
+      "margin": 2.0,
+      "require_identifiable": false,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 754,
+      "agreement": 0.754,
+      "changed_top1": 246,
+      "changed_fraction": 0.246,
+      "median_spent_starts": 128.0,
+      "mean_spent_starts": 548.864,
+      "worst_spent_starts": 1152,
+      "cost_ratio_vs_1024": 0.536,
+      "chosen": {
+        "1024": 411,
+        "128": 589
+      }
+    },
+    {
+      "name": "start-128-margin-2",
+      "first_budget": 128,
+      "margin": 2.0,
+      "require_identifiable": false,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 743,
+      "agreement": 0.743,
+      "changed_top1": 257,
+      "changed_fraction": 0.257,
+      "median_spent_starts": 128.0,
+      "mean_spent_starts": 692.736,
+      "worst_spent_starts": 1664,
+      "cost_ratio_vs_1024": 0.6765,
+      "chosen": {
+        "512": 65,
+        "128": 589,
+        "1024": 346
+      }
+    },
+    {
+      "name": "start-32-margin-2-ident",
+      "first_budget": 32,
+      "margin": 2.0,
+      "require_identifiable": true,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 740,
+      "agreement": 0.74,
+      "changed_top1": 260,
+      "changed_fraction": 0.26,
+      "median_spent_starts": 544.0,
+      "mean_spent_starts": 767.232,
+      "worst_spent_starts": 1568,
+      "cost_ratio_vs_1024": 0.74925,
+      "chosen": {
+        "1024": 443,
+        "32": 450,
+        "512": 107
+      }
+    },
+    {
+      "name": "start-32-margin-6-direct1024",
+      "first_budget": 32,
+      "margin": 6.0,
+      "require_identifiable": false,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 663,
+      "agreement": 0.663,
+      "changed_top1": 337,
+      "changed_fraction": 0.337,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 539.904,
+      "worst_spent_starts": 1056,
+      "cost_ratio_vs_1024": 0.52725,
+      "chosen": {
+        "1024": 496,
+        "32": 504
+      }
+    },
+    {
+      "name": "start-32-margin-6",
+      "first_budget": 32,
+      "margin": 6.0,
+      "require_identifiable": false,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 651,
+      "agreement": 0.651,
+      "changed_top1": 349,
+      "changed_fraction": 0.349,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 703.744,
+      "worst_spent_starts": 1568,
+      "cost_ratio_vs_1024": 0.68725,
+      "chosen": {
+        "512": 88,
+        "32": 504,
+        "1024": 408
+      }
+    },
+    {
+      "name": "start-32-margin-4-direct1024",
+      "first_budget": 32,
+      "margin": 4.0,
+      "require_identifiable": false,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 645,
+      "agreement": 0.645,
+      "changed_top1": 355,
+      "changed_fraction": 0.355,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 508.16,
+      "worst_spent_starts": 1056,
+      "cost_ratio_vs_1024": 0.49625,
+      "chosen": {
+        "1024": 465,
+        "32": 535
+      }
+    },
+    {
+      "name": "start-32-margin-4",
+      "first_budget": 32,
+      "margin": 4.0,
+      "require_identifiable": false,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 634,
+      "agreement": 0.634,
+      "changed_top1": 366,
+      "changed_fraction": 0.366,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 647.936,
+      "worst_spent_starts": 1568,
+      "cost_ratio_vs_1024": 0.63275,
+      "chosen": {
+        "512": 96,
+        "32": 535,
+        "1024": 369
+      }
+    },
+    {
+      "name": "always-128",
+      "first_budget": 128,
+      "margin": null,
+      "require_identifiable": null,
+      "direct_1024": null,
+      "trajectories": 1000,
+      "same_top1_as_1024": 614,
+      "agreement": 0.614,
+      "changed_top1": 386,
+      "changed_fraction": 0.386,
+      "median_spent_starts": 128.0,
+      "mean_spent_starts": 128.0,
+      "worst_spent_starts": 128,
+      "cost_ratio_vs_1024": 0.125,
+      "chosen": {
+        "128": 1000
+      }
+    },
+    {
+      "name": "start-32-margin-2-direct1024",
+      "first_budget": 32,
+      "margin": 2.0,
+      "require_identifiable": false,
+      "direct_1024": true,
+      "trajectories": 1000,
+      "same_top1_as_1024": 596,
+      "agreement": 0.596,
+      "changed_top1": 404,
+      "changed_fraction": 0.404,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 377.088,
+      "worst_spent_starts": 1056,
+      "cost_ratio_vs_1024": 0.36825,
+      "chosen": {
+        "1024": 337,
+        "32": 663
+      }
+    },
+    {
+      "name": "start-32-margin-2",
+      "first_budget": 32,
+      "margin": 2.0,
+      "require_identifiable": false,
+      "direct_1024": false,
+      "trajectories": 1000,
+      "same_top1_as_1024": 585,
+      "agreement": 0.585,
+      "changed_top1": 415,
+      "changed_fraction": 0.415,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 458.496,
+      "worst_spent_starts": 1568,
+      "cost_ratio_vs_1024": 0.44775,
+      "chosen": {
+        "512": 89,
+        "32": 663,
+        "1024": 248
+      }
+    },
+    {
+      "name": "always-32",
+      "first_budget": 32,
+      "margin": null,
+      "require_identifiable": null,
+      "direct_1024": null,
+      "trajectories": 1000,
+      "same_top1_as_1024": 413,
+      "agreement": 0.413,
+      "changed_top1": 587,
+      "changed_fraction": 0.587,
+      "median_spent_starts": 32.0,
+      "mean_spent_starts": 32.0,
+      "worst_spent_starts": 32,
+      "cost_ratio_vs_1024": 0.03125,
+      "chosen": {
+        "32": 1000
+      }
+    }
+  ],
+  "notes": "Replay of the provisional rule on stored reports; design simulation, not prospective validation. Cumulative spent starts count the 32/128 screening run plus each escalation."
+}

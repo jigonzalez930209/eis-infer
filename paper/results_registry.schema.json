@@ -7,7 +7,6 @@
   "additionalProperties": false,
   "required": [
     "schema_version",
-    "generated_from",
     "entries"
   ],
   "properties": {
@@ -55,6 +54,12 @@
       "items": {
         "$ref": "#/$defs/entry"
       }
+    },
+    "release": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
     }
   },
   "$defs": {

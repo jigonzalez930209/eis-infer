@@ -1,0 +1,20 @@
+{
+  "tool": "autoeis",
+  "version": "0.0.44",
+  "attempted": 150,
+  "successful": 79,
+  "failed": 71,
+  "status": {
+    "translate": 15,
+    "inference": 49,
+    "no-reference-fit": 7,
+    "no-report": 0,
+    "no-source": 0
+  },
+  "median_auto_relative_rmse": 0.06979672423927044,
+  "median_ours_reference_relative_rmse": 0.06862679576333529,
+  "median_seconds": 4.002124750986695,
+  "seed": 42,
+  "warmup": 50,
+  "samples": 50
+}

@@ -1,0 +1,50 @@
+{
+  "batterydev500": {
+    "spectra": 300,
+    "evaluated": 279,
+    "accuracy": 0.2867383512544803,
+    "median_test_rmse": 9.045452552454056e-05,
+    "transfer_coverage": 0.5611510791366906,
+    "transfer_risk": 0.5512820512820513,
+    "internal_coverage": 0.5611510791366906,
+    "internal_risk": 0.5512820512820513,
+    "baseline_risk": 0.7050359712230216,
+    "note": "same-bank confirmation"
+  },
+  "frozen500": {
+    "spectra": 300,
+    "evaluated": 300,
+    "accuracy": 0.5366666666666666,
+    "median_test_rmse": 0.006109183274461884,
+    "transfer_coverage": 0.0,
+    "transfer_risk": null,
+    "internal_coverage": 0.41333333333333333,
+    "internal_risk": 0.4838709677419355,
+    "baseline_risk": 0.46,
+    "note": "BatteryDEV threshold covers 0 %; internal threshold gives no risk gain"
+  },
+  "galeotti-lipo": {
+    "spectra": 300,
+    "evaluated": 300,
+    "accuracy": 0.0,
+    "median_test_rmse": 0.0010095915904111904,
+    "transfer_coverage": 0.0,
+    "transfer_risk": null,
+    "internal_coverage": 0.4266666666666667,
+    "internal_risk": 1.0,
+    "baseline_risk": 1.0,
+    "note": "truth expressions empty; not evaluable"
+  },
+  "nasa-pcoe": {
+    "spectra": 300,
+    "evaluated": 0,
+    "accuracy": 0.0,
+    "median_test_rmse": 0.0,
+    "transfer_coverage": 0.0,
+    "transfer_risk": null,
+    "internal_coverage": null,
+    "internal_risk": null,
+    "baseline_risk": null,
+    "note": "0 answered; all rejected by Lin-KK"
+  }
+}

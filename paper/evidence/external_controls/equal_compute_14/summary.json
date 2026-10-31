@@ -1,0 +1,22 @@
+{
+  "sample": 14,
+  "cpu_seconds_per_spectrum": 60,
+  "workspace_answered": 14,
+  "autoeis_answered": 2,
+  "workspace_truth": 10,
+  "autoeis_truth": 0,
+  "top1_agree": 0,
+  "workspace_median_cpu_seconds": 11.48880350000006,
+  "autoeis_median_cpu_seconds": 60.09274549999998,
+  "workspace_cpu_timeouts": 0,
+  "autoeis_cpu_timeouts": 9,
+  "workspace_status": {
+    "ok": 14
+  },
+  "autoeis_status": {
+    "cpu-timeout": 9,
+    "no_candidate": 3,
+    "ok": 2
+  },
+  "notes": "Strict equal-CPU-budget comparison: both tools receive the same RLIMIT_CPU per spectrum. It is not an equal-wall-clock or equal-sampler claim."
+}

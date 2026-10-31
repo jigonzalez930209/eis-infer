@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "slug": "lg3500-cathode-eis",
+  "spectra": 72,
+  "points": 5184,
+  "source": "Zenodo 10.5281/zenodo.15536917 (INR18650-LG-3500-MJ1 cathode, raw EIS per condition)",
+  "source_sha256": [
+    {
+      "name": "08i_nmc_charge_25t_000_0022_SOC65eis.csv",
+      "size": 6513,
+      "md5": "8c9be739ebd1a585e8fa3abe2ac030e3"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0019_SOC50eis.csv",
+      "size": 6488,
+      "md5": "fab370b08ca82c4e4105c254c546437d"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0001_SOC00eis.csv",
+      "size": 6452,
+      "md5": "7c2dcc4afa3695a107f537f3cb4fab6e"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0003_SOC02eis.csv",
+      "size": 6460,
+      "md5": "ec85e1d1159fad0f7002c168cacde633"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0010_SOC-91eis.csv",
+      "size": 6498,
+      "md5": "9fd60cf60260076db68adc7be28a9d96"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0013_SOC-80eis.csv",
+      "size": 6508,
+      "md5": "590138fd464b0a242a756f60e1979b18"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0026_SOC85eis.csv",
+      "size": 6499,
+      "md5": "7cfe5cac97568e6ab260e8e9e48a83b4"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0035_SOC98eis.csv",
+      "size": 6486,
+      "md5": "64e08b1fa798fc5f361915efd7aae453"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0036_SOC-01eis.csv",
+      "size": 6472,
+      "md5": "93b9043557381aea6aa14de05beba98b"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0023_SOC70eis.csv",
+      "size": 6515,
+      "md5": "19098c5e750defafbfdef050f916a9ec"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0008_SOC-93eis.csv",
+      "size": 6483,
+      "md5": "5b12fe39d716c7fab2b5de2598231718"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0012_SOC15eis.csv",
+      "size": 6479,
+      "md5": "7546ab69c622502f7f3326393ca960b1"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0021_SOC60eis.csv",
+      "size": 6496,
+      "md5": "61dd91f6be8c2a9f15cf770f7555a660"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0033_SOC96eis.csv",
+      "size": 6473,
+      "md5": "005bb94213eeab406a31a5c6fbdb75af"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0006_SOC05eis.csv",
+      "size": 6469,
+      "md5": "5d2c1966f1af4fe89b5a1268a1a2580c"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0008_SOC07eis.csv",
+      "size": 6460,
+      "md5": "7e200da9003810c06ae559091a33c3b4"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0012_SOC-85eis.csv",
+      "size": 6488,
+      "md5": "7a9e7083ae99b88a92efb19510b8adc7"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0018_SOC-55eis.csv",
+      "size": 6520,
+      "md5": "2cd3a3114df1eaaf67a2736265cf09dc"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0017_SOC40eis.csv",
+      "size": 6499,
+      "md5": "f0709c6ac42799e94b16fa2a8efd3497"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0018_SOC45eis.csv",
+      "size": 6495,
+      "md5": "54c4149c54768ce4b5853e0c1bac1ef0"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0021_SOC-40eis.csv",
+      "size": 6510,
+      "md5": "7f96735a20909ddb8c3e3499d7d946a1"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0028_SOC91eis.csv",
+      "size": 6474,
+      "md5": "234a247c1f0cb29465da2962418d7672"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0007_SOC-94eis.csv",
+      "size": 6484,
+      "md5": "816a0f951cfe688ff2e61f92772c40c1"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0011_SOC-90eis.csv",
+      "size": 6479,
+      "md5": "b0a3d991b95ba5e7635a25fd696b1be2"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0001_SOC-100eis.csv",
+      "size": 6478,
+      "md5": "c0a5fdb1724e97f8947ce1e274dbaa5e"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0034_SOC-03eis.csv",
+      "size": 6473,
+      "md5": "ba1a6767de3f9e1a2fe992e3b3139536"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0022_SOC-35eis.csv",
+      "size": 6500,
+      "md5": "8ab21eea2740caa59586c8b6450d42b2"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0009_SOC-92eis.csv",
+      "size": 6477,
+      "md5": "96fe489322efdf0bd3d1c13ace9a9616"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0007_SOC06eis.csv",
+      "size": 6481,
+      "md5": "6f4bdb339a569161350f0c896b75c8c3"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0009_SOC08eis.csv",
+      "size": 6495,
+      "md5": "abb2ce1f65015a80206c3556232d31d9"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0015_SOC30eis.csv",
+      "size": 6501,
+      "md5": "f31fe7d45848ab81219bfc846db8fe6e"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0036_SOC99eis.csv",
+      "size": 6484,
+      "md5": "545c80cbe62f3477bb105a35a7c0f9fa"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0011_SOC10eis.csv",
+      "size": 6476,
+      "md5": "05457fa182374c5aceff998f871cd2e0"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0014_SOC25eis.csv",
+      "size": 6488,
+      "md5": "b8bf6416667e7aa93e63c722cbcf5d0d"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0004_SOC03eis.csv",
+      "size": 6480,
+      "md5": "f0e0c157456e7c4b08a59faf5f6d5828"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0030_SOC-07eis.csv",
+      "size": 6478,
+      "md5": "835ab205f3f7a32b9bd661614d1e71d9"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0025_SOC80eis.csv",
+      "size": 6496,
+      "md5": "4cc0b52fad552b6ec383236f09f02b79"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0034_SOC97eis.csv",
+      "size": 6478,
+      "md5": "4e30be49dfc8a86ed061c1f0b8fc199c"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0014_SOC-75eis.csv",
+      "size": 6490,
+      "md5": "a603c9c515816b6b775064c46705fffd"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0020_SOC55eis.csv",
+      "size": 6498,
+      "md5": "6c5fba66dc253cde2197c741819026d5"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0019_SOC-50eis.csv",
+      "size": 6517,
+      "md5": "8b60dd6f8b7a6e55b3781d705a11c95f"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0027_SOC90eis.csv",
+      "size": 6462,
+      "md5": "c46fcb172caa8b6077bb9fb5a015e8fc"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0015_SOC-70eis.csv",
+      "size": 6519,
+      "md5": "365ce487dfb767ce073e283b1c08642c"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0029_SOC92eis.csv",
+      "size": 6476,
+      "md5": "d48ee90c9d450c6ba2505cf6d46c2116"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0030_SOC93eis.csv",
+      "size": 6484,
+      "md5": "5bae77e5611e8a5ea36e422a2a8d2acf"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0033_SOC-04eis.csv",
+      "size": 6477,
+      "md5": "93dfacfb57e2938df92af219a2ff55c6"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0031_SOC94eis.csv",
+      "size": 6464,
+      "md5": "8dfc6648cd6209d53365380fb849750c"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0031_SOC-06eis.csv",
+      "size": 6484,
+      "md5": "ff80e1dcd181aa5e6a53da8ab572e95b"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0005_SOC-96eis.csv",
+      "size": 6478,
+      "md5": "27ec2962043243228723bae7d612700b"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0035_SOC-02eis.csv",
+      "size": 6474,
+      "md5": "22981f017e79f45138d9e59823a1712d"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0032_SOC95eis.csv",
+      "size": 6493,
+      "md5": "cd6239beb94a78eb8082278dc15de100"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0005_SOC04eis.csv",
+      "size": 6472,
+      "md5": "53db5f38cfef716cec36de955ba0eb90"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0023_SOC-30eis.csv",
+      "size": 6502,
+      "md5": "9b2b5b1349d0d8f63abe148e49bf2b60"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0020_SOC-45eis.csv",
+      "size": 6510,
+      "md5": "1c85650128fa40d9b464b071d555392b"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0024_SOC-25eis.csv",
+      "size": 6493,
+      "md5": "a4b59121bd89db6146d9deb07cb987d3"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0003_SOC-98eis.csv",
+      "size": 6483,
+      "md5": "2f61231502b29eddb72a9531aea70f7a"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0027_SOC-10eis.csv",
+      "size": 6478,
+      "md5": "f546083b1a4d05c8d7ca4f92bfa903fe"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0028_SOC-09eis.csv",
+      "size": 6476,
+      "md5": "832a9fb1213586f2445cfe228d90ac32"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0002_SOC-99eis.csv",
+      "size": 6484,
+      "sha256": "832c5e4f7dddc688a55c5d84ce240f201e7e0d9640478ea42e77ce57b32d47bc"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0026_SOC-15eis.csv",
+      "size": 6486,
+      "sha256": "2f0540d3eb8497da6ae6612f77455213be783bdfa462068978cbd1b4404a1a3c"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0032_SOC-05eis.csv",
+      "size": 6473,
+      "sha256": "c0f95956772a4eda342edafd8edb3e209abc5e0819027e14fda64283449fa019"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0004_SOC-97eis.csv",
+      "size": 6484,
+      "sha256": "6d3b3c06eaec94d854422460471e0e16f948a51a26741b282928a69b89676fa8"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0029_SOC-08eis.csv",
+      "size": 6478,
+      "sha256": "22c51bf0d94482d21afb89cdfa004a7dd7d37775c51b5e224ea9ef84011afa7b"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0006_SOC-95eis.csv",
+      "size": 6489,
+      "sha256": "bd18e136c1c1caa7822f7e0dc95dd9961e7919024a345e67496f759bcd9d39ed"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0010_SOC09eis.csv",
+      "size": 6486,
+      "sha256": "c6f94f69b95d67509707bdf8c55a2f7d09c035eed4f7184fc2f98399c3a4672d"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0016_SOC-65eis.csv",
+      "size": 6524,
+      "sha256": "3414002c85b237bf317791a5ad1472440be74f9ee2b3133936dc6d71a1dcd205"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0017_SOC-60eis.csv",
+      "size": 6520,
+      "sha256": "6f0d0358c6738f533b3e9019ab57be401194d016dc647562b3af0e90ca1a03e3"
+    },
+    {
+      "name": "08e_nmc_discharge_25t_000_0025_SOC-20eis.csv",
+      "size": 6499,
+      "sha256": "4ede0c631cbda8a6c45c9570f2535a893db0dd1afc6797a3a6ce7709d74f992e"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0016_SOC35eis.csv",
+      "size": 6472,
+      "sha256": "c4af3baaca4eada765ed896209cb857d57bc68c476c871589822d32c942ef908"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0024_SOC75eis.csv",
+      "size": 6502,
+      "sha256": "862a5858ed47a5b0461a2d3afb0c5be8f66412e894ce074064026f23a0f1deba"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0013_SOC20eis.csv",
+      "size": 6496,
+      "sha256": "f108dd4c108835abe55c0bf6ce26b2e647938375982cb88862d3e7ec377a28ac"
+    },
+    {
+      "name": "08i_nmc_charge_25t_000_0002_SOC01eis.csv",
+      "size": 6463,
+      "sha256": "2c85fb4e98fd3b8d062353b22f6d3fb1164b31b6a981bada6e79c1454fb59af6"
+    },
+    {
+      "name": "ro-crate-preview.html",
+      "size": 68724,
+      "sha256": "a9b61e2b3ab647619b99a2a348bd8d0543f77c01e1acddae8312cf095f56d7ea"
+    },
+    {
+      "name": "ro-crate-metadata.json",
+      "size": 68416,
+      "sha256": "ee98c55c2938cc4e2ef14846a7ece7ca0807041179f965bbcda044ede536ff5a"
+    }
+  ],
+  "labels": {
+    "08e_nmc_discharge_25t_000_0001_SOC-100": "",
+    "08e_nmc_discharge_25t_000_0002_SOC-99": "",
+    "08e_nmc_discharge_25t_000_0003_SOC-98": "",
+    "08e_nmc_discharge_25t_000_0004_SOC-97": "",
+    "08e_nmc_discharge_25t_000_0005_SOC-96": "",
+    "08e_nmc_discharge_25t_000_0006_SOC-95": "",
+    "08e_nmc_discharge_25t_000_0007_SOC-94": "",
+    "08e_nmc_discharge_25t_000_0008_SOC-93": "",
+    "08e_nmc_discharge_25t_000_0009_SOC-92": "",
+    "08e_nmc_discharge_25t_000_0010_SOC-91": "",
+    "08e_nmc_discharge_25t_000_0011_SOC-90": "",
+    "08e_nmc_discharge_25t_000_0012_SOC-85": "",
+    "08e_nmc_discharge_25t_000_0013_SOC-80": "",
+    "08e_nmc_discharge_25t_000_0014_SOC-75": "",
+    "08e_nmc_discharge_25t_000_0015_SOC-70": "",
+    "08e_nmc_discharge_25t_000_0016_SOC-65": "",
+    "08e_nmc_discharge_25t_000_0017_SOC-60": "",
+    "08e_nmc_discharge_25t_000_0018_SOC-55": "",
+    "08e_nmc_discharge_25t_000_0019_SOC-50": "",
+    "08e_nmc_discharge_25t_000_0020_SOC-45": "",
+    "08e_nmc_discharge_25t_000_0021_SOC-40": "",
+    "08e_nmc_discharge_25t_000_0022_SOC-35": "",
+    "08e_nmc_discharge_25t_000_0023_SOC-30": "",
+    "08e_nmc_discharge_25t_000_0024_SOC-25": "",
+    "08e_nmc_discharge_25t_000_0025_SOC-20": "",
+    "08e_nmc_discharge_25t_000_0026_SOC-15": "",
+    "08e_nmc_discharge_25t_000_0027_SOC-10": "",
+    "08e_nmc_discharge_25t_000_0028_SOC-09": "",
+    "08e_nmc_discharge_25t_000_0029_SOC-08": "",
+    "08e_nmc_discharge_25t_000_0030_SOC-07": "",
+    "08e_nmc_discharge_25t_000_0031_SOC-06": "",
+    "08e_nmc_discharge_25t_000_0032_SOC-05": "",
+    "08e_nmc_discharge_25t_000_0033_SOC-04": "",
+    "08e_nmc_discharge_25t_000_0034_SOC-03": "",
+    "08e_nmc_discharge_25t_000_0035_SOC-02": "",
+    "08e_nmc_discharge_25t_000_0036_SOC-01": "",
+    "08i_nmc_charge_25t_000_0001_SOC00": "",
+    "08i_nmc_charge_25t_000_0002_SOC01": "",
+    "08i_nmc_charge_25t_000_0003_SOC02": "",
+    "08i_nmc_charge_25t_000_0004_SOC03": "",
+    "08i_nmc_charge_25t_000_0005_SOC04": "",
+    "08i_nmc_charge_25t_000_0006_SOC05": "",
+    "08i_nmc_charge_25t_000_0007_SOC06": "",
+    "08i_nmc_charge_25t_000_0008_SOC07": "",
+    "08i_nmc_charge_25t_000_0009_SOC08": "",
+    "08i_nmc_charge_25t_000_0010_SOC09": "",
+    "08i_nmc_charge_25t_000_0011_SOC10": "",
+    "08i_nmc_charge_25t_000_0012_SOC15": "",
+    "08i_nmc_charge_25t_000_0013_SOC20": "",
+    "08i_nmc_charge_25t_000_0014_SOC25": "",
+    "08i_nmc_charge_25t_000_0015_SOC30": "",
+    "08i_nmc_charge_25t_000_0016_SOC35": "",
+    "08i_nmc_charge_25t_000_0017_SOC40": "",
+    "08i_nmc_charge_25t_000_0018_SOC45": "",
+    "08i_nmc_charge_25t_000_0019_SOC50": "",
+    "08i_nmc_charge_25t_000_0020_SOC55": "",
+    "08i_nmc_charge_25t_000_0021_SOC60": "",
+    "08i_nmc_charge_25t_000_0022_SOC65": "",
+    "08i_nmc_charge_25t_000_0023_SOC70": "",
+    "08i_nmc_charge_25t_000_0024_SOC75": "",
+    "08i_nmc_charge_25t_000_0025_SOC80": "",
+    "08i_nmc_charge_25t_000_0026_SOC85": "",
+    "08i_nmc_charge_25t_000_0027_SOC90": "",
+    "08i_nmc_charge_25t_000_0028_SOC91": "",
+    "08i_nmc_charge_25t_000_0029_SOC92": "",
+    "08i_nmc_charge_25t_000_0030_SOC93": "",
+    "08i_nmc_charge_25t_000_0031_SOC94": "",
+    "08i_nmc_charge_25t_000_0032_SOC95": "",
+    "08i_nmc_charge_25t_000_0033_SOC96": "",
+    "08i_nmc_charge_25t_000_0034_SOC97": "",
+    "08i_nmc_charge_25t_000_0035_SOC98": "",
+    "08i_nmc_charge_25t_000_0036_SOC99": ""
+  },
+  "notes": "One spectrum per CSV (69 frequencies, 0.01 Hz upwards). The source column `-Zimag` is the plotted quantity: the bank stores z_im = -(-Zimag). Labels keep the experiment stem (cell, chemistry, operation, temperature, SOC).",
+  "spectra_sha256": "ca7fbb5e2a61d3b8192d3d841e6bb53e8d4dee546c4d58612fc3a58c2cd0a4c4",
+  "truth_sha256": "ead4391a52bf0526c617434b0909ce0443d3f020dbd1edb41d534c8c183054c0"
+}

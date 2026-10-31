@@ -44,7 +44,7 @@ make check
 | target | output |
 | --- | --- |
 | `make tables` | `paper/tables/final/table01…table12.md` |
-| `make figures` | `paper/figures/final/fig01…fig10.{svg,pdf,png}` |
+| `make figures` | `paper/figures/final/fig01…fig08.{svg,pdf,png}` |
 | `make paper` | `paper/MANUSCRIPT.pdf`, `paper/SUPPLEMENT.pdf` |
 | `make check` | registry tokens, table freshness, checksums |
 

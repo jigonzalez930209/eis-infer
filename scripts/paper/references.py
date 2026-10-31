@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Numeric reference system for the manuscript and supplement.
+
+Markers are written as ``[@key]`` or ``[@key1; @key2]``.  The numbering is
+fixed by ``paper/references.json`` so the Markdown source, the PDF and the
+supplement always agree.  The script also renders the bibliography used by
+``make_pdf.py``.
+
+Usage:
+    python3 scripts/paper/references.py --check
+    python3 scripts/paper/references.py --bibliography
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+REFERENCES = ROOT / "paper" / "references.json"
+MARKER = re.compile(r"\[@([^\]]+)\]")
+
+
+def load(path: Path = REFERENCES) -> dict:
+    """Load the reference catalogue and assign fixed numbers."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    entries = payload["entries"]
+    numbers = {entry["key"]: index + 1 for index, entry in enumerate(entries)}
+    return {"entries": entries, "numbers": numbers}
+
+
+def _lookup(catalogue: dict, raw: str) -> int:
+    key = raw.strip().lstrip("@").strip()
+    number = catalogue["numbers"].get(key)
+    if number is None:
+        raise KeyError(f"unknown reference key: {key}")
+    return number
+
+
+def render(text: str, catalogue: dict | None = None) -> str:
+    """Replace citation markers with fixed numeric citations."""
+    catalogue = catalogue or load()
+
+    def replacement(match: re.Match) -> str:
+        numbers = [_lookup(catalogue, part) for part in match.group(1).split(";")]
+        unique = sorted(set(numbers))
+        return "[" + ",".join(str(number) for number in unique) + "]"
+
+    return MARKER.sub(replacement, text)
+
+
+def unresolved(text: str, catalogue: dict | None = None) -> list[str]:
+    """Return markers whose keys are not in the catalogue."""
+    catalogue = catalogue or load()
+    missing = []
+    for match in MARKER.finditer(text):
+        for part in match.group(1).split(";"):
+            key = part.strip().lstrip("@").strip()
+            if key not in catalogue["numbers"]:
+                missing.append(key)
+    return missing
+
+
+def _format(entry: dict, number: int) -> str:
+    parts = [f"{number}. {entry['authors']}, *{entry['title']}*"]
+    venue = entry.get("venue")
+    if venue:
+        parts.append(venue)
+    if entry.get("volume"):
+        parts.append(entry["volume"])
+    if entry.get("pages"):
+        parts.append(entry["pages"])
+    if entry.get("edition"):
+        parts.append(f"{entry['edition']} ed.")
+    parts.append(entry["year"])
+    line = ", ".join(parts) + "."
+    if entry.get("doi"):
+        line += f" doi:{entry['doi']}."
+    elif entry.get("url"):
+        line += f" {entry['url']}."
+    return line
+
+
+def bibliography(catalogue: dict | None = None) -> str:
+    """Render the numbered bibliography as Markdown."""
+    catalogue = catalogue or load()
+    lines = ["## References", ""]
+    for index, entry in enumerate(catalogue["entries"], 1):
+        lines.append(_format(entry, index))
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--bibliography", action="store_true")
+    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--input", type=Path)
+    args = parser.parse_args()
+    catalogue = load()
+    if args.bibliography:
+        print(bibliography(catalogue))
+        return 0
+    if args.write:
+        rendered = bibliography(catalogue)
+        for relative in ("paper/MANUSCRIPT.md", "paper/SUPPLEMENT.md"):
+            path = ROOT / relative
+            text = path.read_text(encoding="utf-8")
+            if "[[REFERENCES]]" in text:
+                path.write_text(text.replace("[[REFERENCES]]", rendered))
+        print("wrote the bibliography into the manuscript and supplement")
+        return 0
+    if args.check:
+        paths = [ROOT / "paper" / "MANUSCRIPT.md", ROOT / "paper" / "SUPPLEMENT.md"]
+        if args.input:
+            paths = [args.input]
+        failures = []
+        for path in paths:
+            if not path.is_file():
+                continue
+            missing = unresolved(path.read_text(encoding="utf-8"), catalogue)
+            if missing:
+                failures.append(f"{path}: {sorted(set(missing))}")
+        if failures:
+            for failure in failures:
+                print(f"unresolved reference: {failure}", file=sys.stderr)
+            return 1
+        print(f"references resolve: {len(catalogue['entries'])} entries")
+        return 0
+    parser.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,7 @@
+id,family,truth,status,candidates,selected_circuit,selected_our_syntax,canonical_match,class_match,relative_rmse,seconds
+debye-00,debye,"R0-p(R1,C1)",ok,2,"[P1,R2]-R3","p(CPE1,R2)-R3",False,True,0.00555812910440441,98.36612655300087
+zarc-00,zarc,"R0-p(R1,CPE1)",ok,2,"R1-[R2,P3]","R1-p(R2,CPE3)",True,True,0.005480736666692178,76.7394974889994
+debye2-00,debye2,"R0-p(R1,C1)-p(R2,C2)",ok,1,"R1-[P2,R3]","R1-p(CPE2,R3)",False,False,0.277621545878763,62.41791268000088
+zarc2-00,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",ok,3,"[P1,R2]-R3","p(CPE1,R2)-R3",False,False,0.0637007927807745,45.986348012000235
+mixed-00,mixed,"R0-p(R1,CPE1)-p(R2,C2)",ok,2,"R1-[P2,R3]","R1-p(CPE2,R3)",False,False,0.16374216654402116,60.93346870900132
+blocking_cpe-00,blocking_cpe,R0-CPE1,ok,3,"[R1,P2]-R3","p(R1,CPE2)-R3",False,False,0.005278781983089259,29.413346713001374

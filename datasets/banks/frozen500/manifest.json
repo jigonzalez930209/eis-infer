@@ -1,0 +1,81 @@
+{
+  "families": [
+    {
+      "expression": "R0-p(R1,C1)",
+      "name": "debye"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)",
+      "name": "zarc"
+    },
+    {
+      "expression": "R0-p(R1,C1)-p(R2,C2)",
+      "name": "debye2"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-p(R2,CPE2)",
+      "name": "zarc2"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-p(R2,C2)",
+      "name": "mixed"
+    },
+    {
+      "expression": "R0-L0-p(R1,CPE1)",
+      "name": "inductive"
+    },
+    {
+      "expression": "R0-L0-p(R1,C1)",
+      "name": "inductive_rc"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-W1",
+      "name": "randles_w"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Wo1",
+      "name": "randles_wo"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Ws1",
+      "name": "randles_ws"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+      "name": "zarc2_w"
+    },
+    {
+      "expression": "R0-C1",
+      "name": "blocking_c"
+    },
+    {
+      "expression": "R0-CPE1",
+      "name": "blocking_cpe"
+    },
+    {
+      "expression": "R0-G1",
+      "name": "gerischer"
+    },
+    {
+      "expression": "R0-Ws1",
+      "name": "ws_series"
+    },
+    {
+      "expression": "R0-p(R1,W1)",
+      "name": "randles_no_c"
+    }
+  ],
+  "generator": "eis-pipeline examples/frozen_benchmark.rs",
+  "grid": {
+    "high_hz": 1000000.0,
+    "low_hz": 0.01,
+    "points": 41
+  },
+  "noise": 0.01,
+  "per_family": 32,
+  "seed": 2026,
+  "spectra": 512,
+  "spectra_sha256": "e7f4d74e6eee17b94c25d7add318b0414c9477c9355839f60a257ead2af2f273",
+  "truth_sha256": "7e78ed049c8f79da9c87901cb18d4dc7f86e9761ec4bbe197372cda4766319cf",
+  "version": 1
+}

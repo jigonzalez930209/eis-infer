@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "paper"))
 
+import references  # noqa: E402
 import registry_tokens  # noqa: E402
 
 VERSION = re.compile(r"\b" + chr(86) + r"[0-9](?:\.[0-9]+)?\b|" + chr(86) + r"3_[0-9]")
@@ -35,6 +36,22 @@ class PaperPackageTest(unittest.TestCase):
         )
         for path in required:
             self.assertTrue((ROOT / path).is_file(), path)
+
+    def test_reference_markers_resolve(self) -> None:
+        catalogue = references.load()
+        for path in (ROOT / "paper" / "MANUSCRIPT.md", ROOT / "paper" / "SUPPLEMENT.md"):
+            text = path.read_text(encoding="utf-8")
+            self.assertEqual(references.unresolved(text, catalogue), [], path.name)
+
+    def test_expected_figure_count(self) -> None:
+        figures = sorted((ROOT / "paper" / "figures" / "final").glob("fig*.svg"))
+        self.assertEqual(len(figures), 8)
+
+    def test_capsule_sources_exist(self) -> None:
+        for name in ("spectrum-01", "spectrum-02", "spectrum-03"):
+            self.assertTrue(
+                (ROOT / "reproduction" / "data" / f"{name}.csv").is_file(), name
+            )
 
     def test_no_project_version_labels(self) -> None:
         paths = list((ROOT / "paper").glob("*.md"))

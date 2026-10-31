@@ -90,6 +90,42 @@ fn report_contract_separates_candidates_fits_ranking_and_decision() {
 }
 
 #[test]
+fn raw_top5_is_aicc_order_before_the_parsimony_policy() {
+    // A single CPE arc can win on AICc while the parsimony window promotes
+    // the simpler RC arc. The raw view must still be the AICc order.
+    let text = csv_from_circuit("R0-p(R1,CPE1)", &[10.0, 100.0, 2e-5, 0.85], (-2.0, 5.0), 48);
+    let imported =
+        ImportedSpectrum::from_csv_str(&text, "synthetic.csv", &IngestConfig::default()).unwrap();
+    let config = AnalysisConfig::for_mode(AnalysisMode::Quick);
+    let report = analyze(&imported, &config).unwrap();
+    let schema = report.schema();
+    let raw = &schema.ranking.raw_top5.models;
+    assert!(raw.len() >= 2, "expected at least two certified candidates");
+    for pair in raw.windows(2) {
+        let left = pair[0].aicc.expect("raw AICc");
+        let right = pair[1].aicc.expect("raw AICc");
+        assert!(
+            left <= right,
+            "raw Top-5 is not AICc-sorted: {left} > {right}"
+        );
+    }
+    let winner = schema
+        .ranking
+        .raw_aicc_winner
+        .clone()
+        .expect("raw AICc winner");
+    let best = raw
+        .iter()
+        .min_by(|left, right| {
+            left.aicc
+                .unwrap_or(f64::INFINITY)
+                .total_cmp(&right.aicc.unwrap_or(f64::INFINITY))
+        })
+        .expect("raw model");
+    assert_eq!(winner, best.name);
+}
+
+#[test]
 fn the_report_is_written_next_to_the_legacy_report() {
     let text = csv_from_circuit("R0-p(R1,C1)", &[10.0, 200.0, 1e-3], (-2.0, 4.0), 50);
     let imported =

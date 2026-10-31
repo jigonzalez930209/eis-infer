@@ -1,0 +1,42 @@
+{
+  "policy_id": "v2-bic-w8-diffusion-2026-10-27",
+  "frozen": true,
+  "frozen_at": "2026-10-27",
+  "ranking": "bic",
+  "window": 8.0,
+  "protect_diffusion": true,
+  "protect_inductance": false,
+  "top_k": 5,
+  "confidence_delta": 4.0,
+  "abstention": "engine",
+  "policy_top5": "selected-first-then-raw-order",
+  "selection_data": "development split of dev-20261027-parsimony-001",
+  "selection_rule": "highest development canonical/class among diffusion-protected configurations with the production window 8; BIC is the only change against production",
+  "development_result": {
+    "canonical": 0.602,
+    "class": 0.625,
+    "changed_vs_production": 308,
+    "identifiable_rate": 0.526,
+    "diffusion_rate": 0.353
+  },
+  "production_reference": {
+    "ranking": "aicc",
+    "window": 8.0,
+    "protect_diffusion": true,
+    "protect_inductance": false,
+    "canonical": 0.584,
+    "class": 0.605,
+    "identifiable_rate": 0.495,
+    "diffusion_rate": 0.353
+  },
+  "gates": {
+    "G1_canonical_heldout": "V2 >= production on the 69 internal held-out spectra",
+    "G2_class_heldout": "V2 >= production on the 69 internal held-out spectra",
+    "G3_canonical_stability": "V2 >= production across 11 seeds on the 150 external confirmation spectra",
+    "G4_prediction": "V2 median relative RMSE <= 1.05 x production on the 150 external confirmation spectra",
+    "G5_coverage": "V2 coverage >= production - 1 percentage point",
+    "G6_complexity": "V2 median parameter count <= production",
+    "G7_diffusion": "V2 diffusion rate <= production + 1 percentage point",
+    "G8_identifiable": "V2 identifiable rate >= production"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "attempted": 1,
+  "successful": 1,
+  "no_candidate": 0,
+  "median_relative_rmse": 0.005491967636781312,
+  "median_seconds": 56.1580034840008,
+  "canonical_matches": 1,
+  "class_matches": 1,
+  "iters": 1,
+  "generations": 30,
+  "population": 100,
+  "head": 8,
+  "tolerance": 0.01,
+  "warmup": 100,
+  "samples": 100,
+  "seed": 42,
+  "note": "One iteration with AutoEIS default per-iteration hyperparameters (generations=30, population=100, head=8, convergence_threshold=0.01); iters=1, not the AutoEIS default of 100 iterations. perform_full_analysis is not implemented in 0.0.44; the step-by-step path is used."
+}

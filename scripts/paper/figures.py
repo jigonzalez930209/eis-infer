@@ -137,24 +137,24 @@ def fig02_stability() -> None:
     """Multiseed stability, disagreement and transition causes."""
     data = load(DEV / "stability_100x20_full" / "summary.json")["detail"]
     causal = load(DEV / "stability_causal" / "summary.json")["taxonomy"]["causes"]
-    quadrants = load(DEV / "robustness" / "seeds" / "quadrants.json")["overall"]
     top1 = sum(1 for row in data if row["top1_stable"])
-    top5 = sum(1 for row in data if row["top5_stable"])
+    raw_top5 = sum(1 for row in data if row["raw_top5_stable"])
+    production_top5 = sum(1 for row in data if row["production_top5_stable"])
     fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.2))
     axes[0, 0].bar(
-        ["Top-1", "Top-5", "stable/stable"],
-        [pct(top1 / len(data)), pct(top5 / len(data)), pct(quadrants["stable/stable"] / 100)],
+        ["Top-1\nselected", "raw\nTop-5", "production\nTop-5"],
+        [pct(top1 / len(data)), pct(raw_top5 / len(data)), pct(production_top5 / len(data))],
         color=[BLUE, ORANGE, GREEN],
     )
     axes[0, 0].set_ylabel("stable in all 20 seeds (%)")
     axes[0, 0].set_ylim(0, 60)
     axes[0, 0].set_title("A", loc="left", weight="bold")
-    axes[0, 1].hist([row["mean_jaccard"] for row in data], bins=20, color=BLUE, edgecolor="white")
-    axes[0, 1].set_xlabel("mean Top-5 Jaccard")
+    axes[0, 1].hist([row["mean_jaccard_raw"] for row in data], bins=20, color=BLUE, edgecolor="white")
+    axes[0, 1].set_xlabel("mean raw Top-5 Jaccard")
     axes[0, 1].set_ylabel("spectra")
     axes[0, 1].set_title("B", loc="left", weight="bold")
     axes[1, 0].hist([row["entropy"] for row in data], bins=20, color=ORANGE, edgecolor="white")
-    axes[1, 0].set_xlabel("normalised seed entropy")
+    axes[1, 0].set_xlabel("seed entropy (nats)")
     axes[1, 0].set_ylabel("spectra")
     axes[1, 0].set_title("C", loc="left", weight="bold")
     names = ["stable", "AICc order", "candidate set"]
@@ -233,8 +233,8 @@ def fig08_confirmation() -> None:
     sets = (
         ("first", DEV / "first-confirmation" / "summary.json"),
         ("replay", DEV / "diagnostic-replay" / "summary.json"),
-        ("run 1", DEV / "corrected-confirmation-1" / "summary.json"),
-        ("run 2", DEV / "corrected-confirmation-2" / "summary.json"),
+        ("set A", DEV / "corrected-confirmation-1" / "summary.json"),
+        ("set B", DEV / "corrected-confirmation-2" / "summary.json"),
         ("final", DEV / "sealed-final-test" / "summary.json"),
     )
     labels = [name for name, _ in sets]
@@ -249,7 +249,7 @@ def fig08_confirmation() -> None:
     axes[0].tick_params(axis="x", labelrotation=20, labelsize=7)
     run2 = load(DEV / "corrected-confirmation-2" / "summary.json")
     final = load(DEV / "sealed-final-test" / "summary.json")
-    axes[1].bar(["run 2", "final"], [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3], color=[GREEN, GREEN])
+    axes[1].bar(["set B", "final"], [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3], color=[GREEN, GREEN])
     axes[1].axhline(8.9, color=INK, lw=0.8, ls="--")
     axes[1].text(1.45, 9.1, "limit 8.9e-3", ha="right", fontsize=7)
     axes[1].set_ylabel("median train-only RMSE (x1e-3)")
@@ -378,7 +378,7 @@ def fig10_quadrant() -> None:
     ax.set_xticklabels(["parameters stable", "parameters unstable"])
     ax.set_yticks([0.5, 1.5])
     ax.set_yticklabels(["unstable\ntopology", "stable\ntopology"])
-    ax.set_title("Topology and parameter stability quadrants")
+    ax.set_title("Topology and parameter stability quadrants\nbatterydev500, 11 seeds")
     save(fig, "fig03_quadrant")
 
 

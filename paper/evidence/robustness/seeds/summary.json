@@ -1,0 +1,13 @@
+{
+  "spectra": 100,
+  "runs": 1100,
+  "causes": {
+    "topology_change": 61,
+    "stable": 25,
+    "same_class_topology_shift": 4,
+    "same_topology_parameter_shift": 10
+  },
+  "seed42_modal_match": 72,
+  "median_topology_entropy": 0.6554817739013927,
+  "median_modal_margin": 0.45454545454545453
+}

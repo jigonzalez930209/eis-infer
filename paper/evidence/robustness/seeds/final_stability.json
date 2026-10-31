@@ -1,0 +1,31 @@
+{
+  "_provenance": {
+    "source_commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+    "evaluation_commit": "3a2cd357e5e2301bb8aee4b45ecb038b37ce4566",
+    "input_manifest_hash": "e778566a232dcd8de8be24f3411e8659dfa7267b26bbfa201eab38a0c234b5eb",
+    "generated_at": "2026-10-27T12:42:15+00:00",
+    "operation_type": "final-stability-summary",
+    "refit": false,
+    "rerank": false,
+    "evaluation_version": "1.0.0"
+  },
+  "spectra": 100,
+  "runs": 1100,
+  "raw_stable": 25,
+  "canonical_stable": 32,
+  "class_stable": 29,
+  "alias_only_transitions": 7,
+  "genuine_topology_changes": 68,
+  "selected_aliases": 20,
+  "seed42_best": 10,
+  "median_seed42_rank": 6.0,
+  "median_seed42_regret": 0.3419586530634507,
+  "median_topology_entropy": 0.6554817739013927,
+  "median_modal_margin": 0.45454545454545453,
+  "quadrants": {
+    "stable_stable": 22,
+    "stable_unstable": 3,
+    "unstable_stable": 64,
+    "unstable_unstable": 11
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "budgets": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "summary": {
+    "16": {
+      "spectra": 19,
+      "reaches_within_1pct_of_best": 5,
+      "probability": 0.2631578947368421,
+      "median_objective": 8.424813222652085e-06,
+      "median_gap": 1.785885996566482,
+      "same_top1_as_1024": 6,
+      "top1_denominator": 19,
+      "median_runtime_ms": 90
+    },
+    "32": {
+      "spectra": 19,
+      "reaches_within_1pct_of_best": 7,
+      "probability": 0.3684210526315789,
+      "median_objective": 5.808829295319823e-06,
+      "median_gap": 0.5139925492818769,
+      "same_top1_as_1024": 8,
+      "top1_denominator": 19,
+      "median_runtime_ms": 143
+    },
+    "64": {
+      "spectra": 19,
+      "reaches_within_1pct_of_best": 7,
+      "probability": 0.3684210526315789,
+      "median_objective": 5.3285108193161596e-06,
+      "median_gap": 0.28182292137418985,
+      "same_top1_as_1024": 10,
+      "top1_denominator": 19,
+      "median_runtime_ms": 213
+    },
+    "128": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 10,
+      "probability": 0.5,
+      "median_objective": 2.4751018759077453e-06,
+      "median_gap": 0.08785241411069332,
+      "same_top1_as_1024": 14,
+      "top1_denominator": 20,
+      "median_runtime_ms": 339.0
+    },
+    "256": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 12,
+      "probability": 0.6,
+      "median_objective": 1.827535989397745e-06,
+      "median_gap": 8.710815474946074e-05,
+      "same_top1_as_1024": 15,
+      "top1_denominator": 20,
+      "median_runtime_ms": 521.0
+    },
+    "512": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 16,
+      "probability": 0.8,
+      "median_objective": 1.536114755716001e-06,
+      "median_gap": 5.103488835928773e-10,
+      "same_top1_as_1024": 18,
+      "top1_denominator": 20,
+      "median_runtime_ms": 910.0
+    },
+    "1024": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 20,
+      "probability": 1.0,
+      "median_objective": 8.451802094714338e-07,
+      "median_gap": 0.0,
+      "same_top1_as_1024": 20,
+      "top1_denominator": 20,
+      "median_runtime_ms": 1601.5
+    }
+  }
+}

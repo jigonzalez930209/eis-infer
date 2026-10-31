@@ -72,19 +72,26 @@ fn candidate_model(
 }
 
 pub(super) fn top_five(report: &AnalysisReport) -> (TopKModels, TopKModels) {
-    let leader = report
+    // The raw view is the AICc order *before* the parsimony/decision policy:
+    // `report.ranked` is already in policy order, so sort a copy by AICc.
+    let mut raw_entries = report
         .ranked
         .iter()
-        .find(|entry| entry.discarded.is_none())
+        .filter(|entry| entry.converged && entry.discarded.is_none())
+        .collect::<Vec<_>>();
+    raw_entries.sort_by(|left, right| {
+        left.statistics
+            .aicc
+            .total_cmp(&right.statistics.aicc)
+            .then_with(|| left.name.cmp(&right.name))
+    });
+    let leader = raw_entries
+        .first()
         .map(|entry| entry.statistics.aicc)
         .unwrap_or(f64::INFINITY);
     let mut raw_models = Vec::new();
     let mut seen = HashSet::new();
-    for entry in report
-        .ranked
-        .iter()
-        .filter(|entry| entry.discarded.is_none())
-    {
+    for entry in raw_entries {
         let canonical = canonical_candidate(&entry.circuit);
         if !seen.insert(canonical) {
             continue;
@@ -99,7 +106,7 @@ pub(super) fn top_five(report: &AnalysisReport) -> (TopKModels, TopKModels) {
             raw_models.len() + 1,
             0,
             delta,
-            "raw_order",
+            "raw_aicc_order",
         ));
         if raw_models.len() == 5 {
             break;

@@ -1,0 +1,22 @@
+{
+  "campaign": "topology-bootstrap-top5",
+  "spectra": 100,
+  "runs": 100,
+  "successful_runs": 100,
+  "requested_samples": 100,
+  "total_samples": 10000,
+  "successful_samples": 9192,
+  "median_top1_fraction": 0.9,
+  "mean_top1_fraction": 0.783243728624613,
+  "median_modal_fraction": 0.9,
+  "top1_modal": 89,
+  "top1_fraction_ge_0_5": 89,
+  "top1_fraction_ge_0_8": 67,
+  "stable_spectra": 35,
+  "unstable_spectra": 65,
+  "median_top1_fraction_stable": 0.9,
+  "median_top1_fraction_unstable": 0.89,
+  "seed": 42,
+  "top_k": 5,
+  "notes": "100 stored Top-5 reports; 100 residual-bootstrap replicas each; reference is the stored top-1; fractions are descriptive, not calibrated."
+}

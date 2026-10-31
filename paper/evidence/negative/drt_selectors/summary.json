@@ -1,0 +1,55 @@
+{
+  "campaign": "drt-selector-comparison",
+  "sample": 100,
+  "successful": 100,
+  "methods": [
+    "lcurve",
+    "gcv",
+    "mgcv",
+    "loo"
+  ],
+  "mgcv_factor": 1.5,
+  "per_method": {
+    "lcurve": {
+      "spectra": 100,
+      "median_peaks": 3.0,
+      "median_jaccard": 1.0,
+      "dominant_within_half_decade": 91,
+      "dominant_compared": 91,
+      "median_residual_rms": 0.022064804591507847,
+      "median_lambda": 0.001,
+      "median_relative_resistance_difference": 0.0
+    },
+    "gcv": {
+      "spectra": 100,
+      "median_peaks": 5.0,
+      "median_jaccard": 0.6,
+      "dominant_within_half_decade": 78,
+      "dominant_compared": 90,
+      "median_residual_rms": 0.009787249647998358,
+      "median_lambda": 1e-06,
+      "median_relative_resistance_difference": 0.09372785566105024
+    },
+    "mgcv": {
+      "spectra": 100,
+      "median_peaks": 5.0,
+      "median_jaccard": 0.6,
+      "dominant_within_half_decade": 77,
+      "dominant_compared": 90,
+      "median_residual_rms": 0.009787249647998358,
+      "median_lambda": 1e-06,
+      "median_relative_resistance_difference": 0.09167451600068605
+    },
+    "loo": {
+      "spectra": 100,
+      "median_peaks": 4.0,
+      "median_jaccard": 0.625,
+      "dominant_within_half_decade": 78,
+      "dominant_compared": 90,
+      "median_residual_rms": 0.01122716355786586,
+      "median_lambda": 1e-06,
+      "median_relative_resistance_difference": 0.0863789492751364
+    }
+  },
+  "notes": "100 design spectra; shared TR-NNLS grid; only the regularization selector changes. L-curve is the production reference; no selector is promoted."
+}

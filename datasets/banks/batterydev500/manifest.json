@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "spectra": 504,
+  "source": "BatteryDEV/QuantumScape (data/real/batterydev, fetched by scripts/fetch-batterydev.sh)",
+  "labels": {
+    "L-R-RCPE": "L0-R0-p(R1,CPE1)",
+    "L-R-RCPE-RCPE": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L-R-RCPE-RCPE-RCPE": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "RC-G-G": "p(R0,C0)-G1-G2",
+    "RC-RC-RCPE-RCPE": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "RCPE-RCPE": "p(R0,CPE0)-p(R1,CPE1)",
+    "RCPE-RCPE-RCPE": "p(R0,CPE0)-p(R1,CPE1)-p(R2,CPE2)",
+    "RCPE-RCPE-RCPE-RCPE": "p(R0,CPE0)-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "Rs_Ws": "R0-Ws1"
+  },
+  "note": "Real instrument spectra with their dataset topology label; the circuit mapping is the DSL equivalent used by the pipeline. The dataset 'Parameters' column is not included (it mixes reference nomenclature).",
+  "spectra_sha256": "f99c086c424b4b3c5aebd435564d29dbd7192361af1b04d758042f2dce27158c"
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "slug": "cobalt-corrosion",
+  "spectra": 13,
+  "points": 991,
+  "source": "Figshare 10.1021/acsomega.6c01299.s001 (cobalt corrosion/electrolysis in NaCl; VersaSTAT4 potentiostatic EIS)",
+  "source_sha256": [
+    {
+      "name": "ao6c01299_si_001.zip",
+      "size": 3860208,
+      "sha256": "50fc8fe2ae0852207212e78d9e7796d9db45448de56746bc848467606e196dc6"
+    }
+  ],
+  "labels": {
+    "0.3M-0V": "",
+    "0.6M-0V": "",
+    "0.7M-0V": "",
+    "1M-0V": "",
+    "2M-0V": "",
+    "3M-0V": "",
+    "4M-0V": "",
+    "5M-0V": "",
+    "1M-0.5V": "",
+    "2M-0.5V": "",
+    "3M-0.5V": "",
+    "4M-0.5V": "",
+    "5M-0.5V": ""
+  },
+  "notes": "One spectrum per inner raw-data export (71-82 points; 125.9 kHz down to 1 mHz, or 10 mHz in the shorter runs). Labels carry the molality and the applied voltage (0 V or 0.5 V overpotential); the multiEIS runs are periodic acquisitions of the same condition. Z'' as measured. Built with the Autoeis venv (openpyxl).",
+  "spectra_sha256": "8c2658cbebd8ce970d0c844e4da45ee7a55368503fc992315a89339b6b713794",
+  "truth_sha256": "1fc7087b0546cb080157c3dd5465008bb9501181294a19845b4e02cd60ef0edb"
+}

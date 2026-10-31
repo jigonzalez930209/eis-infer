@@ -37,8 +37,8 @@ ingest and normalise
   -> DRT (auxiliary)
   -> candidate generation
   -> CNLS fitting and certification
-  -> raw AICc ranking
-  -> raw Top-5 and confidence set
+  -> AICc ranking (raw order and production policy)
+  -> raw Top-5, production Top-5 and confidence set
   -> held-out prediction envelope
   -> identifiability, decision state and report
 ```
@@ -58,9 +58,9 @@ with a reason code and remains in the denominator.
 | split | random log-frequency, 20 %, seed 7 |
 | measurement QC scope | full ingested spectrum |
 | modelling scope | training indices only |
-| ranking | raw AICc |
-| parsimony window | ΔAICc 8, sensitivity only |
-| Top-5 | canonical unique certified models |
+| ranking | AICc; raw and production orders reported separately |
+| parsimony window | ΔAICc 8 (production policy) |
+| Top-5 | canonical unique certified models; raw and production views |
 | confidence set | ΔAICc 8, certified fits, identifiability warning |
 | probabilistic intervals | disabled |
 | universal abstention | disabled |
@@ -128,12 +128,12 @@ The first matching rule wins.
 | 3 | `LibraryInsufficient` | no candidate, no certified candidate, or best fit above the absolute limit | `library_insufficient`, `no_certified_candidate`, `best_fit_above_absolute_limit` |
 | 4 | `OptimizationUnresolved` | unresolved seed-transition rate above 5 % | `optimization_unresolved` |
 | 5 | `PredictionUnstable` | envelope relative spread above 0.20 | `prediction_spread_above_limit` |
-| 6 | `ParametersNotIdentifiable` | the selection is not locally identifiable | `parameters_not_identifiable` |
+| 6 | `ParametersNotIdentifiable` | the selection is not locally identifiable | `primary_not_identifiable` |
 | 7 | `TopologyDependent` | the Top-5 mixes identifiable and non-identifiable models | `topology_dependent_identifiability` |
-| 8 | `PredictivelyEquivalent` | competitive models agree within the response spread | `predictively_equivalent` |
-| 9 | `NoConsensus` | modal top-1 frequency below 0.50 | `no_consensus` |
-| 10 | `AmbiguousSelection` | modal top-1 frequency below 0.80 | `ambiguous_selection` |
-| 11 | `StableSelection` | modal top-1 frequency at or above 0.80 | `stable_selection` |
+| 8 | `PredictivelyEquivalent` | competitive models agree within the response spread | `prediction_spread_within_limit` |
+| 9 | `NoConsensus` | modal top-1 frequency below 0.50 | `no_modal_consensus` |
+| 10 | `AmbiguousSelection` | modal top-1 frequency below 0.80 | `multiple_structural_classes` or `weak_modal_top1` |
+| 11 | `StableSelection` | modal top-1 frequency at or above 0.80 | `stable_modal_top1` |
 
 The states are descriptive. `calibrated` is always false. No parameter vector
 is reported for `TrainSubsetInsufficient`, `DataInvalid` or
@@ -161,8 +161,9 @@ rate.
 
 ## 7. Top-5, confidence set and prediction
 
-- **Raw Top-5** is immutable.
-- **Policy Top-5** keeps the raw rank and adds a reason code.
+- **Raw Top-5** is the AICc order after certification and canonical deduplication, before any policy.
+- **Policy Top-5** moves the selected model first and keeps the remaining raw order.
+- **Production Top-5** applies the frozen window-8 parsimony policy.
 - **Aggregated Top-5** merges seeds by canonical signature and reports
   frequency, rank, AICc, prediction and feature consensus.
 - **Confidence set** is a descriptive set of certified candidates within the
@@ -178,7 +179,7 @@ called a calibrated 95 % predictive interval.
 
 ## 8. Identifiability
 
-Every parameter of every raw Top-5 model receives one state:
+Every parameter of every model in the per-model Top-5 campaign receives one state:
 
 - `within_model_stable`;
 - `topology_dependent`;
@@ -208,9 +209,8 @@ candidate-generation effect.
 ## 10. Fitting, certification and ranking
 
 Each candidate is fitted with LM. The fit records convergence, certification,
-parameter intervals, Jacobian rank and relative covariance. The raw AICc
-ranking is the reference. The policy ranking and the parsimony tie-break are
-sensitivity analyses. `LibraryInsufficient` is an absolute-fit and
+parameter intervals, Jacobian rank and relative covariance. The raw AICc ranking is the reference. The production policy applies the frozen
+parsimony window and is reported separately from the raw order. `LibraryInsufficient` is an absolute-fit and
 certification gate evaluated before information criteria.
 
 ## 11. Determinism

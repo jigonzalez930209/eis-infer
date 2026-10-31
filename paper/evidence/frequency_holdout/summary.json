@@ -1,0 +1,89 @@
+{
+  "campaign": "frequency-holdout-24x9",
+  "sample": 24,
+  "schemes": 9,
+  "runs": 216,
+  "note": "Exact-spelling fit matching; no refit of the engine.",
+  "production": {
+    "evaluated": 198,
+    "median_relative_rmse": 0.003075995634303823
+  },
+  "aicc_winner": {
+    "evaluated": 216,
+    "median_relative_rmse": 0.004122777631386283
+  },
+  "by_scheme": {
+    "block": {
+      "runs": 24,
+      "successful": 19,
+      "coverage": 0.7916666666666666,
+      "median_relative_rmse": 0.0012446033184063767,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.0020339614880692638
+    },
+    "high_tail": {
+      "runs": 24,
+      "successful": 24,
+      "coverage": 1.0,
+      "median_relative_rmse": 0.03666450615829428,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.03666450615829428
+    },
+    "interleaved": {
+      "runs": 24,
+      "successful": 24,
+      "coverage": 1.0,
+      "median_relative_rmse": 0.004510955945115205,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.004510955945115205
+    },
+    "low_tail": {
+      "runs": 24,
+      "successful": 24,
+      "coverage": 1.0,
+      "median_relative_rmse": 0.023979798704915897,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.023979798704915897
+    },
+    "random-1": {
+      "runs": 24,
+      "successful": 23,
+      "coverage": 0.9583333333333334,
+      "median_relative_rmse": 0.0015626074294220855,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.0016558736960244039
+    },
+    "random-2": {
+      "runs": 24,
+      "successful": 21,
+      "coverage": 0.875,
+      "median_relative_rmse": 0.0029515776285305973,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.0049403792987463575
+    },
+    "random-3": {
+      "runs": 24,
+      "successful": 23,
+      "coverage": 0.9583333333333334,
+      "median_relative_rmse": 0.001430070141273309,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.0014110221197252627
+    },
+    "random-4": {
+      "runs": 24,
+      "successful": 18,
+      "coverage": 0.75,
+      "median_relative_rmse": 0.0011411963450268228,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.0011778007517485307
+    },
+    "random-5": {
+      "runs": 24,
+      "successful": 22,
+      "coverage": 0.9166666666666666,
+      "median_relative_rmse": 0.0025262175909497578,
+      "aicc_evaluated": 24,
+      "aicc_median_relative_rmse": 0.0025262175909497578
+    }
+  }
+}

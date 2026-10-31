@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 FIGURES = ROOT / "paper" / "figures" / "final"
 TABLES = ROOT / "paper" / "tables" / "final"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import references  # noqa: E402
 import registry_tokens  # noqa: E402
 
 
@@ -107,8 +108,9 @@ def convert(markdown: str) -> tuple[str, str, str]:
             author = stripped[2:-2].strip()
             index += 1
             continue
-        if stripped.startswith("*") and stripped.endswith("*") and not note and not stripped.startswith("**"):
-            note = stripped[1:-1].strip()
+        if stripped.startswith("*") and stripped.endswith("*") and not stripped.startswith("**"):
+            value = stripped[1:-1].strip()
+            note = value if not note else note + r"\\" + "\n" + value
             index += 1
             continue
         if stripped == "## Abstract":
@@ -198,8 +200,8 @@ def convert(markdown: str) -> tuple[str, str, str]:
 
 FIGURE_LIST = (
     ("fig01_framework", "Pipeline and data scopes: measurement, train-only modelling and test-only evaluation."),
-    ("fig02_stability", "Multiseed stability, Top-5 Jaccard, seed entropy and transition causes."),
-    ("fig03_quadrant", "Topology and parameter stability quadrants over 100 spectra."),
+    ("fig02_stability", "Multiseed stability: selected Top-1, raw and production Top-5, raw Jaccard, entropy and transition causes."),
+    ("fig03_quadrant", "Topology and parameter stability quadrants over 100 batterydev500 spectra with 11 seeds."),
     ("fig04_top5", "Predictive disagreement versus held-out error across split schemes."),
     ("fig05_identifiability", "Topology-conditioned parameter states and per-rank uncertainty success."),
     ("fig06_external", "External comparison by track: equations, fitting, ranking and native workflow."),
@@ -276,7 +278,11 @@ def main() -> int:
     source = registry_tokens.render(
         args.input.read_text(encoding="utf-8"), registry_tokens.load()
     )
+    source = references.render(source)
     title, author, body = convert(source)
+    if "[[REFERENCES]]" in body:
+        reference_body = convert(references.bibliography())[2]
+        body = body.replace("[[REFERENCES]]", reference_body)
     for index, (name, caption) in enumerate(FIGURE_LIST, 1):
         path = FIGURES / f"{name}.png"
         if not path.exists():
@@ -292,7 +298,7 @@ def main() -> int:
     if author:
         center.append(r"{\large %s}" % escape(author))
     center.append(r"{\small %s}" % escape("Public paper release"))
-    engine = "pdflatex"
+    engine = "tectonic" if shutil.which("tectonic") else "pdflatex"
     font_preamble = r"""\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}

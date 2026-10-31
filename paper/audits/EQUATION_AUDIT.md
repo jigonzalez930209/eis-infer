@@ -1,6 +1,6 @@
 # Equation audit
 
-**Status:** every published equation has a code anchor; two corrections are
+**Status:** every published equation has a code anchor; three corrections are
 recorded against the historical draft.  
 **Scope:** `paper/MANUSCRIPT.md` and `paper/SUPPLEMENT.md` §S18.
 
@@ -35,6 +35,10 @@ recorded against the historical draft.
 2. **Information weights.** The draft text could be read as a probability of
    the physical circuit; the supplement states that $w_i$ is conditional on the
    evaluated candidate set.
+3. **Information-criterion count.** The supplement now states that $n=2N$ is
+   the scalar observation count (two real residuals per complex frequency),
+   matching `crates/eis-fit/src/stats.rs`; the main text already used
+   $n_{\mathrm{eff}}=2N$.
 
 ## 3. Units and conventions
 
@@ -55,5 +59,5 @@ recorded against the historical draft.
 - [x] every equation is present and non-empty;
 - [x] every equation has a code anchor;
 - [x] symbols and units are defined once;
-- [x] the two draft mismatches are corrected in the supplement;
+- [x] the draft mismatches are corrected in the supplement;
 - [x] no equation without a test or a frozen campaign behind it.

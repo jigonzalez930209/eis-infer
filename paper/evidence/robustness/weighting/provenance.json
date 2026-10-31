@@ -1,0 +1,30 @@
+{
+  "_provenance": {
+    "source_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+    "evaluation_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+    "input_manifest_hash": "5624575fdb219c4b4f1150fa639aeea592f1f2123c665d3f9647c15ea7b9ca9f",
+    "generated_at": "2026-10-26T20:56:19+00:00",
+    "operation_type": "weighting-sensitivity-refit",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "30 spectra x 2 weightings"
+  },
+  "summary": {
+    "spectra": 30,
+    "top1_same": 19,
+    "class_same": 19,
+    "transition_matrix": {
+      "Qualified->Qualified": 9,
+      "Qualified->Rejected": 2,
+      "Qualified->Valid": 6,
+      "Valid->Qualified": 4,
+      "Valid->Valid": 9
+    },
+    "median_relative_rmse_shift": 0.017672590744242746,
+    "median_aicc_shift": -170.5970442192032,
+    "modulus_cpr": 8,
+    "unit_cpr": 5,
+    "reference_spectra": 20
+  }
+}

@@ -305,9 +305,9 @@ fn ranking_result(report: &AnalysisReport) -> RankingResult {
     let leader = report
         .ranked
         .iter()
-        .find(|entry| entry.discarded.is_none())
+        .filter(|entry| entry.converged && entry.discarded.is_none())
         .map(|entry| entry.statistics.aicc)
-        .unwrap_or(f64::INFINITY);
+        .fold(f64::INFINITY, f64::min);
     let entries = report
         .ranked
         .iter()
@@ -335,7 +335,8 @@ fn ranking_result(report: &AnalysisReport) -> RankingResult {
     let raw_aicc = report
         .ranked
         .iter()
-        .find(|entry| entry.discarded.is_none())
+        .filter(|entry| entry.converged && entry.discarded.is_none())
+        .min_by(|left, right| left.statistics.aicc.total_cmp(&right.statistics.aicc))
         .map(|entry| entry.name.clone());
     let post = report
         .decision

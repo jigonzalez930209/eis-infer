@@ -1,0 +1,25 @@
+{
+  "campaign": "drt-method-comparison",
+  "sample": 100,
+  "methods": [
+    "tr-nnls",
+    "tr-rbf"
+  ],
+  "rbf_width_decades": 0.2,
+  "runs": 200,
+  "successful": 200,
+  "status": {
+    "ok": 200
+  },
+  "spectra_with_both": 100,
+  "peak_count_median_nnls": 1.0,
+  "peak_count_median_rbf": 1.0,
+  "jaccard_median": 0.5,
+  "dominant_within_half_decade": 51,
+  "dominant_compared": 75,
+  "median_dominant_distance_decades": 0.1371693166346348,
+  "median_relative_resistance_difference": 0.14290929865642824,
+  "median_residual_nnls": 0.007443780997708337,
+  "median_residual_rbf": 0.00997870250490502,
+  "notes": "100 design spectra; diagnose mode; TR-NNLS vs Gaussian TR-RBF; peak matching within 0.5 decades; descriptive comparison."
+}
