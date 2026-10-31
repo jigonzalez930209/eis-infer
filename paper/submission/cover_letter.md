@@ -43,7 +43,7 @@ failures remain in the record.
 
 The code, the schemas, the registry, the exact evaluated inputs, the final
 tables and figures, and the reproduction capsule are in the repository
-`https://github.com/jigonzalez930209/eis-infer-paper` (private during review;
+`https://github.com/jigonzalez930209/eis-infer` (private during review;
 public with the library release). The per-spectrum campaign reports are
 regenerable from the public banks and are not committed.
 

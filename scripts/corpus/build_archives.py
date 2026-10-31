@@ -73,7 +73,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sector", default="all")
     parser.add_argument("--source", type=Path, default=Path("/home/alukard/github/eis-infer-rs-v0.2"))
-    parser.add_argument("--output", type=Path, default=ROOT.parent / "eis-infer-paper-corpus-release")
+    parser.add_argument("--output", type=Path, default=ROOT.parent / "eis-infer-corpus-release")
     args = parser.parse_args()
     manifest = json.loads((CORPUS / "manifest.json").read_text())
     sectors = list(manifest["sectors"]) if args.sector == "all" else [args.sector]
@@ -83,7 +83,7 @@ def main() -> int:
     for sector in sectors:
         print(f"building {sector}...", flush=True)
         results.append(build(sector, args.output, args.source))
-    payload = {"generated_at": manifest["generated_at"], "release_dir": "eis-infer-paper-corpus-release", "archives": results}
+    payload = {"generated_at": manifest["generated_at"], "release_dir": "eis-infer-corpus-release", "archives": results}
     (CORPUS / "archives.json").write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
     return 0

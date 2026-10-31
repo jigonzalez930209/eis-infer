@@ -22,7 +22,7 @@ python3 scripts/corpus/build_archives.py --sector all
 sha256sum -c datasets/CHECKSUMS.txt   # the paper's exact subset
 ```
 
-The archives are written to `../eis-infer-paper-corpus-release/` (outside the
+The archives are written to `../eis-infer-corpus-release/` (outside the
 repository) and the Zenodo metadata are in `corpus/zenodo/`. See
 `corpus/ZENODO.md` for the upload procedure and `corpus/LICENSE-NOTES.md` for
 the source licence boundary.

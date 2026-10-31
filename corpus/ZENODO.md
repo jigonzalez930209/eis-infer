@@ -36,7 +36,7 @@ python3 scripts/corpus/build_archives.py --sector all
 ```
 
 The archives and their `.sha256` companions are written to
-`../eis-infer-paper-corpus-release/` by default. `corpus/archives.json` records
+`../eis-infer-corpus-release/` by default. `corpus/archives.json` records
 the archive hashes.
 
 ## Token

@@ -701,7 +701,7 @@ for physical interpretation.
 
 The engine, schemas, paper scripts, exact evaluated spectra, labels, source
 manifests, final tables, figures, registry and reproduction capsule are in the
-repository at `https://github.com/jigonzalez930209/eis-infer-paper`. The
+repository at `https://github.com/jigonzalez930209/eis-infer`. The
 repository is private during review and becomes public with the library
 release; reviewers can request access. The per-spectrum campaign
 reports are not committed; they are large and are regenerated from the exact

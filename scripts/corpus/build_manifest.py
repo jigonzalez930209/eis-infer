@@ -174,7 +174,7 @@ def main() -> int:
             "keywords": ["electrochemical impedance spectroscopy", "EIS", "equivalent circuit", sector],
             "license": "cc-by-4.0",
             "related_identifiers": [
-                {"identifier": "https://github.com/jigonzalez930209/eis-infer-paper", "relation": "isSupplementTo", "resource_type": "software"},
+                {"identifier": "https://github.com/jigonzalez930209/eis-infer", "relation": "isSupplementTo", "resource_type": "software"},
             ],
             "notes": "Source identifiers and original licences are in each bank manifest; the deposit is a normalized evaluation corpus, not a re-licensing of the original archives.",
             "files": [f"{sector}.tar.zst", f"{sector}.sha256"],

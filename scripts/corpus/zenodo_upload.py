@@ -211,7 +211,7 @@ def main() -> int:
     parser.add_argument(
         "--archive-dir",
         type=Path,
-        default=ROOT.parent / "eis-infer-paper-corpus-release",
+        default=ROOT.parent / "eis-infer-corpus-release",
     )
     parser.add_argument("--token", default=None)
     parser.add_argument("--publish", action="store_true")

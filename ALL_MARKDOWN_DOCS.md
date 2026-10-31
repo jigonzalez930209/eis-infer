@@ -1,6 +1,6 @@
 # EIS Infer — complete Markdown documentation
 
-> Generated from the working tree of `eis-infer-paper`.
+> Generated from the working tree of `eis-infer`.
 > Documents: **41** · Generated: 2026-10-30
 > The file itself is excluded from the inventory.
 

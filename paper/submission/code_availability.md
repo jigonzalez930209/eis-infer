@@ -1,7 +1,7 @@
 # Code availability
 
 The Rust engine, the schemas, the paper scripts and the evaluation layer are in
-the repository `https://github.com/jigonzalez930209/eis-infer-paper`. The
+the repository `https://github.com/jigonzalez930209/eis-infer`. The
 repository is private during review and becomes public with the library
 release; reviewers can request access. The reproduction capsule is
 `reproduction/`; the smoke test is `make smoke`.
