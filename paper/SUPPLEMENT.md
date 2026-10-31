@@ -380,6 +380,9 @@ secondary because the labelled denominators are 10 and 6 spectra.
 
 The table sums to the full sample in each column (150, 150, 150, 150 and 100).
 Coverage is an answered-spectrum count; it is not a count of stable selections.
+The state table is a descriptive re-read of the stored confirmation reports; the
+raw-AICc Top-5 is used for the stability and identifiability layers, and the
+state counts are not a second confirmation.
 
 ## S18. Equations and implementation anchors
 
