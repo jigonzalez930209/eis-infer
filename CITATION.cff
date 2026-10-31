@@ -8,28 +8,10 @@ authors:
 type: software
 license: "MIT OR Apache-2.0"
 version: "public-release"
-date-released: "2026-10-30"
+date-released: "2026-10-31"
 repository-code: "https://github.com/jigonzalez930209/eis-infer"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.23826660"
-    description: "EIS corpus — batteries sector"
-  - type: doi
-    value: "10.5281/zenodo.23826618"
-    description: "EIS corpus — corrosion and coatings sector"
-  - type: doi
-    value: "10.5281/zenodo.23826598"
-    description: "EIS corpus — fuel cells sector"
-  - type: doi
-    value: "10.5281/zenodo.23826592"
-    description: "EIS corpus — biosensors sector"
-  - type: doi
-    value: "10.5281/zenodo.23826587"
-    description: "EIS corpus — biointerfaces and tissue sector"
-  - type: doi
-    value: "10.5281/zenodo.23826566"
-    description: "EIS corpus — materials and devices sector"
-  - type: doi
-    value: "10.5281/zenodo.23826579"
-    description: "EIS corpus — synthetic sector"
+    value: "10.5281/zenodo.23835930"
+    description: "EIS corpus — normalized engine-ready spectra (complete dataset)"
 abstract: "Auditable, library-constrained equivalent-circuit analysis of electrochemical impedance spectroscopy: engine, schemas, manuscript, final tables and figures, and a reproduction capsule."

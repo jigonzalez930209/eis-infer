@@ -1,0 +1,49 @@
+{
+  "title": "EIS corpus — complete 142,691-spectrum dataset (v1)",
+  "upload_type": "dataset",
+  "publication_date": "2026-10-31",
+  "description": "Complete electrochemical impedance spectroscopy corpus: 142,691 spectra in 48 banks, distributed as seven sector archives (batteries, corrosion and coatings, fuel cells, biosensors, biointerfaces and tissue, materials and devices, synthetic). Each archive contains the normalized spectra, labels, source manifests and bank-level checksums. The record also includes a combined CHECKSUMS.txt, the corpus manifest, the archive manifest and the licence notes. The compilation metadata, manifests, checksums and the selection and arrangement are CC BY 4.0; the normalized spectra are redistributed under the terms recorded in each source manifest, and the original source data retain their own licences. See LICENSE-NOTES.md.",
+  "creators": [
+    {
+      "name": "González, José Iván",
+      "affiliation": "Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires"
+    }
+  ],
+  "keywords": [
+    "electrochemical impedance spectroscopy",
+    "EIS",
+    "equivalent circuit",
+    "batteries",
+    "corrosion",
+    "fuel cells",
+    "biosensors",
+    "biointerfaces",
+    "materials",
+    "synthetic"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jigonzalez930209/eis-infer",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "One complete-corpus record with seven sector archives. The earlier sector-level deposits are component records created during preparation; cite this record for the complete corpus.",
+  "files": [
+    "batteries.tar.zst",
+    "corrosion-coatings.tar.zst",
+    "fuel-cells.tar.zst",
+    "biosensors.tar.zst",
+    "biointerfaces-tissue.tar.zst",
+    "materials-devices.tar.zst",
+    "synthetic.tar.zst",
+    "CHECKSUMS.txt",
+    "LICENSE-NOTES.md",
+    "manifest.json",
+    "archives.json"
+  ]
+}

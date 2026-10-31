@@ -9,6 +9,13 @@ result and decision schemas, the compact method/data documentation, the final
 manuscript, the supporting information, the canonical result registry and the
 small artefacts needed to audit a published number.
 
+## Dataset
+
+The normalized, engine-ready corpus (142 691 spectra, 48 banks) is published in
+Zenodo: [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930). It
+contains the exact `spectra.csv` used by the library, with the source reference,
+adapter and transformation recorded for every bank.
+
 ## Quick start
 
 ```bash
@@ -67,7 +74,7 @@ that evidence and are never retyped.
 | `schemas/` | result, quality, split, Top-5 and decision contracts |
 | `docs/` | method, data, campaign map, multiseed protocol, reproducibility, limitations and runbook |
 | `datasets/` | exact evaluated spectra, labels and source manifests |
-| `corpus/` | sector manifests, checksums and Zenodo metadata for the complete corpus |
+| `corpus/` | single normalized Zenodo dataset: manifest, provenance, format, checksums and build scripts |
 | `reproduction/` | smoke data, expected outputs and checksums |
 | `scripts/` | build, verification and paper regeneration |
 

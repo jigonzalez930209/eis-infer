@@ -1,1147 +1,18 @@
 {
-  "generated_at": "2026-10-30",
-  "source_root": "/home/alukard/github/eis-infer-rs-v0.2",
-  "format": "normalized evaluation corpus; original archives are not redistributed",
-  "banks": [
-    {
-      "bank": "ammonia-gas-sensor",
-      "sector": "biosensors",
-      "spectra": 80,
-      "files": 7,
-      "bytes": 1876556,
-      "source_dirs": [
-        "benchmarks/ammonia-gas-sensor",
-        "data/real/ammonia-gas-sensor"
-      ],
-      "source": "Zenodo 10.5281/zenodo.20341379 (Fe3O4@MoS2/MoO3/rGO nanocomposite ammonia gas sensor; EIS at 100 C under N2/NH3/synthetic air)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/ammonia-gas-sensor.sha256"
-    },
-    {
-      "bank": "batterydev-all",
-      "sector": "batteries",
-      "spectra": 9327,
-      "files": 91,
-      "bytes": 100045954,
-      "source_dirs": [
-        "benchmarks/batterydev-all",
-        "benchmarks/batterydev-all/pipeline-holdout",
-        "benchmarks/batterydev-all/pipeline-holdout/spectra",
-        "data/real/batterydev"
-      ],
-      "source": "BatteryDEV/QuantumScape (data/real/batterydev, fetched by scripts/fetch-batterydev.sh)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/batterydev-all.sha256"
-    },
-    {
-      "bank": "batterydev-unlabeled",
-      "sector": "batteries",
-      "spectra": 18568,
-      "files": 7,
-      "bytes": 125316389,
-      "source_dirs": [
-        "benchmarks/batterydev-unlabeled",
-        "data/real/batterydev"
-      ],
-      "source": "BatteryDEV/AutoECM unlabeled_data.csv (18 568 real spectra, no labels; the generator's semi-supervised complement)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/batterydev-unlabeled.sha256"
-    },
-    {
-      "bank": "batterydev500",
-      "sector": "batteries",
-      "spectra": 504,
-      "files": 515,
-      "bytes": 65515849,
-      "source_dirs": [
-        "benchmarks/batterydev500",
-        "benchmarks/batterydev500/pipeline",
-        "benchmarks/batterydev500/pipeline/spectra",
-        "data/real/batterydev"
-      ],
-      "source": "BatteryDEV/QuantumScape (data/real/batterydev, fetched by scripts/fetch-batterydev.sh)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/batterydev500.sha256"
-    },
-    {
-      "bank": "bronze-conservation",
-      "sector": "corrosion-coatings",
-      "spectra": 84,
-      "files": 79,
-      "bytes": 43250883,
-      "source_dirs": [
-        "benchmarks/bronze-conservation",
-        "benchmarks/bronze-conservation/pipeline-holdout",
-        "benchmarks/bronze-conservation/pipeline-holdout/spectra",
-        "data/real/bronze-conservation",
-        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co",
-        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Input spectra",
-        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Results all data 2.5 Hz",
-        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Results_82 data_ 2.5 Hz",
-        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Results_84 data_0.01Hz"
-      ],
-      "source": "Mendeley 10.17632/tkdg8wvw4h.1 (bronze conservation coatings, 3 years urban exposure; |Z|+phase table)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/bronze-conservation.sha256"
-    },
-    {
-      "bank": "buchicchio",
-      "sector": "batteries",
-      "spectra": 240,
-      "files": 88,
-      "bytes": 590621,
-      "source_dirs": [
-        "benchmarks/buchicchio",
-        "benchmarks/buchicchio/pipeline-holdout",
-        "benchmarks/buchicchio/pipeline-holdout/spectra",
-        "data/real/buchicchio",
-        "data/real/buchicchio/Dataset on broadband Electrochemical Impedance Spectroscopy of Lithium-Ion Batteries for Different Values of the State of Charge"
-      ],
-      "source": "Mendeley 10.17632/mbv3bx847g.3 (Buchicchio et al., ICR18650-26J multi-sine EIS, 4 cells x 10 SoC x 6 reps)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/buchicchio.sha256"
-    },
-    {
-      "bank": "buchicchio-allsoc",
-      "sector": "batteries",
-      "spectra": 130,
-      "files": 18,
-      "bytes": 248385,
-      "source_dirs": [
-        "benchmarks/buchicchio-allsoc",
-        "data/real/buchicchio-allsoc",
-        "data/real/buchicchio-allsoc/ch3sydbbrg-2"
-      ],
-      "source": "Mendeley 10.17632/ch3sydbbrg.2 (Buchicchio companion: 13 cells, EIS at all SoC; same instrument grid as mbv3bx847g)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/buchicchio-allsoc.sha256"
-    },
-    {
-      "bank": "candida-aptasensor",
-      "sector": "biosensors",
-      "spectra": 945,
-      "files": 951,
-      "bytes": 20052092,
-      "source_dirs": [
-        "benchmarks/candida-aptasensor",
-        "data/real/candida-aptasensor",
-        "data/real/candida-aptasensor/dataset",
-        "data/real/candida-aptasensor/dataset/2E",
-        "data/real/candida-aptasensor/dataset/3E"
-      ],
-      "source": "Figshare 10.6084/m9.figshare.30986587 (impedimetric aptasensor for Candida albicans; VersaStudio EIS exports)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/candida-aptasensor.sha256"
-    },
-    {
-      "bank": "carbon-microelectrode-eis",
-      "sector": "materials-devices",
-      "spectra": 1,
-      "files": 5,
-      "bytes": 3035903,
-      "source_dirs": [
-        "benchmarks/carbon-microelectrode-eis",
-        "data/real/carbon-microelectrode-eis"
-      ],
-      "source": "Zenodo 10.5281/zenodo.16741479 (carbon microelectrode impedance; full EIS spectrum plus single-frequency tracking)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/carbon-microelectrode-eis.sha256"
-    },
-    {
-      "bank": "cavallaro-pathogens",
-      "sector": "biosensors",
-      "spectra": 84,
-      "files": 8,
-      "bytes": 1470843,
-      "source_dirs": [
-        "benchmarks/cavallaro-pathogens",
-        "data/real/cavallaro-pathogens"
-      ],
-      "source": "Zenodo 10.5281/zenodo.10719208 (Listeria / E. coli electrochemical sensor calibration; VersaStudio exports)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/cavallaro-pathogens.sha256"
-    },
-    {
-      "bank": "cobalt-corrosion",
-      "sector": "corrosion-coatings",
-      "spectra": 13,
-      "files": 19,
-      "bytes": 3987518,
-      "source_dirs": [
-        "benchmarks/cobalt-corrosion",
-        "benchmarks/cobalt-corrosion/pipeline-holdout",
-        "benchmarks/cobalt-corrosion/pipeline-holdout/spectra",
-        "data/real/cobalt-corrosion"
-      ],
-      "source": "Figshare 10.1021/acsomega.6c01299.s001 (cobalt corrosion/electrolysis in NaCl; VersaSTAT4 potentiostatic EIS)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/cobalt-corrosion.sha256"
-    },
-    {
-      "bank": "copper-inhibitors",
-      "sector": "corrosion-coatings",
-      "spectra": 4,
-      "files": 37,
-      "bytes": 12196582,
-      "source_dirs": [
-        "benchmarks/copper-inhibitors",
-        "data/real/copper-inhibitors",
-        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/AFM Data",
-        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/Electrochemical Impedance Spectroscopy Data",
-        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/Potentiodynamic Polarization Data",
-        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/SEM",
-        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/XRD Data"
-      ],
-      "source": "Mendeley 10.17632/mj6jd2cp75.4 (copper in 1 M acid with gum-arabic/alginate inhibitors; CHI604D A.C. impedance)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/copper-inhibitors.sha256"
-    },
-    {
-      "bank": "corrosion-bayesian",
-      "sector": "corrosion-coatings",
-      "spectra": 3,
-      "files": 3010,
-      "bytes": 376242708,
-      "source_dirs": [
-        "benchmarks/corrosion-bayesian",
-        "data/real/corrosion-bayesian",
-        "data/real/corrosion-bayesian/generated/Coating",
-        "data/real/corrosion-bayesian/generated/Passivating",
-        "data/real/corrosion-bayesian/generated/Uniform"
-      ],
-      "source": "Zenodo 10.5281/zenodo.13351508 (three corrosion regimes, characteristic spectra; arXiv 2407.20297)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/corrosion-bayesian.sha256"
-    },
-    {
-      "bank": "corrosion-bayesian-sets",
-      "sector": "corrosion-coatings",
-      "spectra": 3000,
-      "files": 305,
-      "bytes": 15010617,
-      "source_dirs": [
-        "benchmarks/corrosion-bayesian-sets",
-        "benchmarks/corrosion-bayesian-sets/pipeline",
-        "benchmarks/corrosion-bayesian-sets/pipeline/spectra"
-      ],
-      "source": "Zenodo 10.5281/zenodo.13351508 (three canonical corrosion ECMs, 1 000 generated spectra each, 2 % noise)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/corrosion-bayesian-sets.sha256"
-    },
-    {
-      "bank": "eis-gpt",
-      "sector": "synthetic",
-      "spectra": 81000,
-      "files": 9,
-      "bytes": 360020584,
-      "source_dirs": [
-        "benchmarks/eis-gpt",
-        "data/real/eis-gpt"
-      ],
-      "source": "Zenodo 10.5281/zenodo.19994257 (EIS-GPT training corpus: 81 000 synthetic spectra, 50 points each, 1 Hz-100 kHz)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/eis-gpt.sha256"
-    },
-    {
-      "bank": "flexum-soec",
-      "sector": "fuel-cells",
-      "spectra": 108,
-      "files": 135,
-      "bytes": 1158444,
-      "source_dirs": [
-        "benchmarks/flexum-soec",
-        "data/real/flexum-soec",
-        "data/real/flexum-soec/research_data/data",
-        "data/real/flexum-soec/research_data/data/computational",
-        "data/real/flexum-soec/research_data/data/computational/H2O_flow_rate",
-        "data/real/flexum-soec/research_data/data/computational/H2O_supply",
-        "data/real/flexum-soec/research_data/data/computational/current_density",
-        "data/real/flexum-soec/research_data/data/computational/delamination_breakaway_corrosion",
-        "data/real/flexum-soec/research_data/data/computational/uniform&nonuniform_degradation_fuel_electrode",
-        "data/real/flexum-soec/research_data/data/experimental/test_700C_-075Acm2",
-        "data/real/flexum-soec/research_data/data/experimental/test_700C_-1Acm2"
-      ],
-      "source": "Figshare 10.11583/DTU.32852171 (FLEXUM WP2 SOEC impedance, DTU; 700 degC tests at -0.75 and -1 A/cm2)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/flexum-soec.sha256"
-    },
-    {
-      "bank": "frozen500",
-      "sector": "synthetic",
-      "spectra": 512,
-      "files": 519,
-      "bytes": 3395543,
-      "source_dirs": [
-        "benchmarks/frozen500",
-        "benchmarks/frozen500/pipeline",
-        "benchmarks/frozen500/pipeline/spectra"
-      ],
-      "source": "",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/frozen500.sha256"
-    },
-    {
-      "bank": "galeotti-lipo",
-      "sector": "batteries",
-      "spectra": 549,
-      "files": 7561,
-      "bytes": 646413192,
-      "source_dirs": [
-        "benchmarks/galeotti-lipo",
-        "benchmarks/galeotti-lipo/pipeline",
-        "benchmarks/galeotti-lipo/pipeline/spectra",
-        "data/real/galeotti-lipo",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/Capacity",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/Discharge_curve",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_0",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_116",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_135",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_180",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_204",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_45",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1/EIS_Charge_discharge/EIS_90",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_1_fit",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/Capacity",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/Discharge_curve",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_0",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_100",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_120",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_140",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_160",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_180",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_20",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_200",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_220",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_240",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_260",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_280",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_300",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_320",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_40",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_60",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2/EIS_Charge_discharge/EIS_80",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_2_fit",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/Capacity",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/Discharge_curve",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_0",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_135",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_180",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_225",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_270",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_315",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_360",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_405",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_45",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_450",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_80",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3/EIS_Charge_discharge/EIS_90",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_3_fit",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/Capacity",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/Discharge_curve",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_0",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_135",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_180",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_225",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_270",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_315",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_45",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4/EIS_Charge_Discharge/EIS_90",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_4_fit",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/Capacity",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/Discharge_curve",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_0",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_135",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_180",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_225",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_270",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_315",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_360",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_405",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_45",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_450",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_495",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_540",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5/EIS_Charge_discharge/EIS_90",
-        "data/real/galeotti-lipo/LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data/LiPO_5_fit"
-      ],
-      "source": "Mendeley 10.17632/stcppt2r68.1 (Galeotti et al., LiPo LP-503562-IS-3, 5 cells x aging cycles x 11 SoC; EIS + ECM fits)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/galeotti-lipo.sha256"
-    },
-    {
-      "bank": "gas-evolution-eis",
-      "sector": "corrosion-coatings",
-      "spectra": 4,
-      "files": 54,
-      "bytes": 91582593,
-      "source_dirs": [
-        "benchmarks/gas-evolution-eis",
-        "data/real/gas-evolution-eis",
-        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution",
-        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data",
-        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V1/CSV Data",
-        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V1/EC-Lab Data",
-        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V2/CSV Data",
-        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V2/EC-Lab Data"
-      ],
-      "source": "Zenodo 10.5281/zenodo.21890823 (physically motivated impedance expressions for EIS under gas evolution; experimental data)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/gas-evolution-eis.sha256"
-    },
-    {
-      "bank": "graphene-epoxy-corrosion",
-      "sector": "corrosion-coatings",
-      "spectra": 18,
-      "files": 9,
-      "bytes": 249792,
-      "source_dirs": [
-        "benchmarks/graphene-epoxy-corrosion",
-        "data/real/graphene-epoxy-corrosion"
-      ],
-      "source": "Zenodo 10.5281/zenodo.4985780 (corrosion resistance of graphene/waterborne epoxy coatings; EIS per immersion time)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/graphene-epoxy-corrosion.sha256"
-    },
-    {
-      "bank": "impedance-mixed",
-      "sector": "materials-devices",
-      "spectra": 3,
-      "files": 18,
-      "bytes": 178684,
-      "source_dirs": [
-        "benchmarks/impedance-mixed",
-        "data/real/impedance-mixed"
-      ],
-      "source": "Zenodo 10.5281/zenodo.10794584 (impedance of Li-ion, LiFePO4 and redox-flow systems in one record)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/impedance-mixed.sha256"
-    },
-    {
-      "bank": "jaric-mmp2",
-      "sector": "biosensors",
-      "spectra": 84,
-      "files": 571,
-      "bytes": 44849284,
-      "source_dirs": [
-        "benchmarks/jaric-mmp2",
-        "data/real/jaric-mmp2",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/Biosensor functionalization",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/Electrode preparation",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/Graphene oxide deposition and reduction",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/MMP-2 biosensor testing",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Microfluidic chip 3D printing/AutoCAD drawings",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor functionalization",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor functionalization/EIS fitting",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor selectivity testing/EIS fitting",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor selectivity testing/Octave figures",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor selectivity testing/Raw data",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor sensitivity testing/EIS fitting",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor sensitivity testing/Octave figures",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor sensitivity testing/Raw data",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/GO reduction optimization/EIS fitting",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/GO reduction optimization/Octave figures",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/GO reduction optimization/Raw data",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Raman data",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Biosensor specificity - MMP-9",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Biosensor specificity - MMP-9/EIS fitting",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Biosensor specificity - MMP-9/Octave figures",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Real samples testing",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Real samples testing/EIS fitting",
-        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Real samples testing/Octave figures"
-      ],
-      "source": "Zenodo 10.5281/zenodo.13857064 (MMP-2 aptasensor on graphene IDE; Eurosensors 2023 / Talanta 2024 exports)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/jaric-mmp2.sha256"
-    },
-    {
-      "bank": "kana-aptasensor",
-      "sector": "biosensors",
-      "spectra": 3,
-      "files": 17,
-      "bytes": 3291950,
-      "source_dirs": [
-        "benchmarks/kana-aptasensor",
-        "data/real/kana-aptasensor"
-      ],
-      "source": "Zenodo 10.5281/zenodo.15128334 (kanamycin aptasensor; impedance spectroscopy before/after immobilization and blocking)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/kana-aptasensor.sha256"
-    },
-    {
-      "bank": "leonardi-18650q",
-      "sector": "batteries",
-      "spectra": 500,
-      "files": 531,
-      "bytes": 12266383,
-      "source_dirs": [
-        "benchmarks/leonardi-18650q",
-        "benchmarks/leonardi-18650q/pipeline",
-        "benchmarks/leonardi-18650q/pipeline/spectra",
-        "data/real/leonardi-18650q",
-        "data/real/leonardi-18650q/Lithium-ion cells EIS dataset with fitting and deg/ExperimentalDATA",
-        "data/real/leonardi-18650q/Lithium-ion cells EIS dataset with fitting and deg/OutputDATA"
-      ],
-      "source": "Mendeley 10.17632/g7ncmhrcrz.2 (Leonardi et al., INR18650-30Q, 8 cells, EIS + 9-parameter fits + LAM/LLI/CL degradation modes)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/leonardi-18650q.sha256"
-    },
-    {
-      "bank": "lg3500-cathode-eis",
-      "sector": "batteries",
-      "spectra": 72,
-      "files": 78,
-      "bytes": 1280027,
-      "source_dirs": [
-        "benchmarks/lg3500-cathode-eis",
-        "data/real/lg3500-cathode-eis"
-      ],
-      "source": "Zenodo 10.5281/zenodo.15536917 (INR18650-LG-3500-MJ1 cathode, raw EIS per condition)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/lg3500-cathode-eis.sha256"
-    },
-    {
-      "bank": "liion-100kcycles",
-      "sector": "batteries",
-      "spectra": 1197,
-      "files": 11,
-      "bytes": 17616062,
-      "source_dirs": [
-        "benchmarks/liion-100kcycles",
-        "data/real/liion-100kcycles",
-        "data/real/liion-100kcycles/.csv files"
-      ],
-      "source": "Figshare 10.6084/m9.figshare.32787192 (lithium-ion capacitor EIS: Capxx / Vinatech / Eaton x SOH x SOC, LIC_Dataset.mat v7.3)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/liion-100kcycles.sha256"
-    },
-    {
-      "bank": "microneedle-eis",
-      "sector": "biosensors",
-      "spectra": 1,
-      "files": 24,
-      "bytes": 26213847,
-      "source_dirs": [
-        "benchmarks/microneedle-eis",
-        "data/real/microneedle-eis"
-      ],
-      "source": "Zenodo 10.5281/zenodo.13381456 (wearable microneedle graphene FET sensor; microneedle impedance spectrum)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/microneedle-eis.sha256"
-    },
-    {
-      "bank": "multistage-aging",
-      "sector": "batteries",
-      "spectra": 360,
-      "files": 7,
-      "bytes": 674253028,
-      "source_dirs": [
-        "benchmarks/multistage-aging",
-        "data/real/multistage-aging",
-        "data/real/multistage-aging/DIB_Data"
-      ],
-      "source": "Mendeley 10.17632/mn9fb7xdx6.3 (multi-stage aging of various commercial cells; EIS per SOH/temperature/SOC)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/multistage-aging.sha256"
-    },
-    {
-      "bank": "mustafa-lfp",
-      "sector": "batteries",
-      "spectra": 440,
-      "files": 908,
-      "bytes": 17571557,
-      "source_dirs": [
-        "benchmarks/mustafa-lfp",
-        "benchmarks/mustafa-lfp/pipeline-holdout",
-        "benchmarks/mustafa-lfp/pipeline-holdout/spectra",
-        "data/real/mustafa-lfp",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B01/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B01/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B01/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B02/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B02/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B02/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B03/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B03/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B03/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B04/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B04/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B04/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B05/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B05/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B05/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B06/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B06/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B06/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B07/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B07/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B07/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B08/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B08/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B08/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B09/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B09/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B09/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B10/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B10/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B10/EIS measurements/Test_2/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B11/Capacity measurements",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B11/EIS measurements/Test_1/Hioki",
-        "data/real/mustafa-lfp/SoC Estimation on Li-ion Batteries A New EIS-based Dataset for data-driven applications/B11/EIS measurements/Test_2/Hioki"
-      ],
-      "source": "Mendeley 10.17632/cb887gkmxw.2 (Mustafa et al., LFP IFR14500, 11 cells x 10-90 % SoC, Hioki EIS)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/mustafa-lfp.sha256"
-    },
-    {
-      "bank": "nasa-pcoe",
-      "sector": "batteries",
-      "spectra": 1956,
-      "files": 59,
-      "bytes": 636372439,
-      "source_dirs": [
-        "benchmarks/nasa-pcoe",
-        "data/real/nasa-pcoe",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set/1. BatteryAgingARC-FY08Q4",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set/2. BatteryAgingARC_25_26_27_28_P1",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set/3. BatteryAgingARC_25-44",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set/4. BatteryAgingARC_45_46_47_48",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set/5. BatteryAgingARC_49_50_51_52",
-        "data/real/nasa-pcoe/5.+Battery+Data+Set/5. Battery Data Set/6. BatteryAgingARC_53_54_55_56"
-      ],
-      "source": "NASA PCoE Battery Data Set (BatteryAgingARC lots; EIS 0.1 Hz-5 kHz, 48 points per sweep)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/nasa-pcoe.sha256"
-    },
-    {
-      "bank": "neural-electrode-eis",
-      "sector": "biointerfaces-tissue",
-      "spectra": 1133,
-      "files": 1960,
-      "bytes": 258778580,
-      "source_dirs": [
-        "benchmarks/neural-electrode-eis",
-        "data/real/neural-electrode-eis",
-        "data/real/neural-electrode-eis/EIS_data",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/CSF/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/PBS/2-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/PBS/3-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech BF BF08R-SP05X-000/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/CSF/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/PBS/2-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/PBS/3-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Depth RD10R-SP05X-000/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Grid FG64C-SP10X-0CB/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Grid FG64C-SP10X-0CB/CSF/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Grid FG64C-SP10X-0CB/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Grid FG64C-SP10X-0CB/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Grid FG64C-SP10X-0CB/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Grid FG64C-SP10X-0CB/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Strip IS04R-SP10X-000/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Strip IS04R-SP10X-000/CSF/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Strip IS04R-SP10X-000/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Strip IS04R-SP10X-000/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Strip IS04R-SP10X-000/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Adtech Strip IS04R-SP10X-000/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Bak vs PalmSens",
-        "data/real/neural-electrode-eis/EIS_data/CorTec Fetz Spinal Cord ECoG/in vitro/2 electrode",
-        "data/real/neural-electrode-eis/EIS_data/CorTec Fetz Spinal Cord ECoG/in vitro/3 electrode",
-        "data/real/neural-electrode-eis/EIS_data/CorTec Fetz Spinal Cord ECoG/in vivo/Animal 2",
-        "data/real/neural-electrode-eis/EIS_data/CorTec Micro Square ECoG/in vitro",
-        "data/real/neural-electrode-eis/EIS_data/CorTec Micro Square ECoG/in vivo/Animal 1",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/GM/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/PBS/2-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/PBS/3-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Dixi Depth D08-15CM/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/FHC Microelectrode",
-        "data/real/neural-electrode-eis/EIS_data/Fitted Model Example (using Heaeus in vitro data)",
-        "data/real/neural-electrode-eis/EIS_data/Heraeus segmented NHP DBS/in vitro/2 electrode",
-        "data/real/neural-electrode-eis/EIS_data/Heraeus segmented NHP DBS/in vitro/3 electrode",
-        "data/real/neural-electrode-eis/EIS_data/Heraeus segmented NHP DBS/in vivo/Animal 1",
-        "data/real/neural-electrode-eis/EIS_data/Heraeus segmented NHP DBS/in vivo/Animal 2",
-        "data/real/neural-electrode-eis/EIS_data/MDT SenSight",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/CSF/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/PBS/2-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/PBS/3-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace depth DL-330-3.5/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/CSF",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/CSF/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/CSF/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/GM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/PBS/2-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/PBS/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/PBS/3-Electrode/20C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/PBS/3-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/Neuropace strip CL-335-10/WM/2-Electrode/37C",
-        "data/real/neural-electrode-eis/EIS_data/NuMED unsegmented DBS lead",
-        "data/real/neural-electrode-eis/EIS_data/Thomas Recording 3D Heptrode"
-      ],
-      "source": "Zenodo 10.5281/zenodo.11624656 (in-vivo and in-vitro EIS of implantable neural electrodes)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/neural-electrode-eis.sha256"
-    },
-    {
-      "bank": "nrel-capacity-eis",
-      "sector": "batteries",
-      "spectra": 402,
-      "files": 2134,
-      "bytes": 1174476852,
-      "source_dirs": [
-        "benchmarks/nrel-capacity-eis",
-        "benchmarks/nrel-capacity-eis/pipeline",
-        "benchmarks/nrel-capacity-eis/pipeline/spectra",
-        "data/real/nrel-capacity-eis",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/data",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/data/Denso",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/data/Faraji-Niri_2023",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/data/Zhang2020",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/data/Zhang2020/EIS",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/data/Zhang2020/capacity",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/brewermap",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/matplotlib",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/epp",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/epp/cpp",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/epp/cpp/mac",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/epp/cpp/mswin64",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/epp/cpp/suh",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/mlp",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/umap",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/umap/nndescent/C++",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/umap/sgdCpp_files",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/util",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/umapAndEpp/util/javaSrc/edu/stanford/facs/swing",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/functions/vis",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/python",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/python/.ipynb_checkpoints",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/python/impedance csvs/DensoData_EIS",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/python/impedance csvs/DensoData_EIS_vSOCvT",
-        "data/real/nrel-capacity-eis/battery_capacity_from_eis-main/results"
-      ],
-      "source": "GitHub NatLabRockies/battery_capacity_from_eis (NREL/DENSO: EIS at varying T and SoC; 402 Denso measurements with published fits)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/nrel-capacity-eis.sha256"
-    },
-    {
-      "bank": "oect-il6",
-      "sector": "biosensors",
-      "spectra": 2,
-      "files": 27,
-      "bytes": 115000188,
-      "source_dirs": [
-        "benchmarks/oect-il6",
-        "data/real/oect-il6",
-        "data/real/oect-il6/Data/Figure 2",
-        "data/real/oect-il6/Data/Figure 3",
-        "data/real/oect-il6/Data/Figure 4",
-        "data/real/oect-il6/Data/Figure 5",
-        "data/real/oect-il6/Data/SI/Figure S1",
-        "data/real/oect-il6/Data/SI/Figure S2",
-        "data/real/oect-il6/Data/SI/Figure S3",
-        "data/real/oect-il6/Data/SI/Figure S5"
-      ],
-      "source": "Zenodo 10.5281/zenodo.10053241 (OECT aptasensor for interleukin-6; electrode interface impedance)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/oect-il6.sha256"
-    },
-    {
-      "bank": "organ-on-chip",
-      "sector": "biointerfaces-tissue",
-      "spectra": 90,
-      "files": 100,
-      "bytes": 2837601,
-      "source_dirs": [
-        "benchmarks/organ-on-chip",
-        "data/real/organ-on-chip",
-        "data/real/organ-on-chip/EIS Analysis",
-        "data/real/organ-on-chip/EIS Analysis/EIS data",
-        "data/real/organ-on-chip/EIS Analysis/output files"
-      ],
-      "source": "Zenodo 10.5281/zenodo.17085953 (organ-on-chip tissue-barrier CPE toolkit; ZView ASCII EIS)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/organ-on-chip.sha256"
-    },
-    {
-      "bank": "porous-microelectrode-eis",
-      "sector": "materials-devices",
-      "spectra": 9,
-      "files": 15,
-      "bytes": 609349,
-      "source_dirs": [
-        "benchmarks/porous-microelectrode-eis",
-        "data/real/porous-microelectrode-eis",
-        "data/real/porous-microelectrode-eis/EIS"
-      ],
-      "source": "Zenodo 10.5281/zenodo.18184436 (3D porous microelectrode; EC-Lab PEIS characterization)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/porous-microelectrode-eis.sha256"
-    },
-    {
-      "bank": "realhyfc-pem",
-      "sector": "fuel-cells",
-      "spectra": 30,
-      "files": 124,
-      "bytes": 803874353,
-      "source_dirs": [
-        "benchmarks/realhyfc-pem",
-        "benchmarks/realhyfc-pem/pipeline-holdout",
-        "benchmarks/realhyfc-pem/pipeline-holdout/spectra",
-        "data/real/realhyfc-pem",
-        "data/real/realhyfc-pem/EIS/25A_6-3A_ampl_101_tst",
-        "data/real/realhyfc-pem/EIS/40A_12-6A_ampl_212A_tst",
-        "data/real/realhyfc-pem/EIS/50A_25-2A_ampl_454A_tst",
-        "data/real/realhyfc-pem/spatiallyResolvedEIS/ortsaufgeloest_25_8-8A_ampl_101_tst",
-        "data/real/realhyfc-pem/spatiallyResolvedEIS/ortsaufgeloest_40_17-6A_ampl_212A_tst",
-        "data/real/realhyfc-pem/spatiallyResolvedEIS/ortsaufgeloest_50A_35-2A_ampl_454_tst"
-      ],
-      "source": "Zenodo 10.5281/zenodo.19068126 (RealHyFC PEM stack: cell-level EIS per operating point)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/realhyfc-pem.sha256"
-    },
-    {
-      "bank": "rgo-egt-immunosensor",
-      "sector": "biosensors",
-      "spectra": 3,
-      "files": 10,
-      "bytes": 1182047,
-      "source_dirs": [
-        "benchmarks/rgo-egt-immunosensor",
-        "data/real/rgo-egt-immunosensor"
-      ],
-      "source": "Zenodo 10.5281/zenodo.8138121 (reduced graphene oxide electrolyte-gated transistor immunosensor; EIS during functionalization)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/rgo-egt-immunosensor.sha256"
-    },
-    {
-      "bank": "single-dispersion",
-      "sector": "materials-devices",
-      "spectra": 1457,
-      "files": 207,
-      "bytes": 16645185,
-      "source_dirs": [
-        "benchmarks/single-dispersion",
-        "benchmarks/single-dispersion/pipeline",
-        "benchmarks/single-dispersion/pipeline/spectra"
-      ],
-      "source": "Zenodo 10.5281/zenodo.15795175 (single-dispersion bioimpedance measurements compilation, 1457 records)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/single-dispersion.sha256"
-    },
-    {
-      "bank": "siox-pdms",
-      "sector": "corrosion-coatings",
-      "spectra": 13,
-      "files": 180,
-      "bytes": 73328671,
-      "source_dirs": [
-        "benchmarks/siox-pdms",
-        "benchmarks/siox-pdms/pipeline-holdout",
-        "benchmarks/siox-pdms/pipeline-holdout/spectra",
-        "data/real/siox-pdms",
-        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion",
-        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/Reference/NaCl deposition",
-        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/Reference/after exposure_overview",
-        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/SiOx-CVD+PDMS/after exposure_overview",
-        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/SiOx-CVD/after exposure_overview",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/Reference",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/SiOx-CVD",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/SiOx-CVD+PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/Reference",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/SiOx-CVD",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/SiOx-CVD+PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/Reference",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/SiOx-CVD",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/SiOx-CVD+PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/Reference",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/SiOx-CVD",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/SiOx-CVD+PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/PDMS",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/Reference",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/SiOx-CVD",
-        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/SiOx-CVD+PDMS",
-        "data/real/siox-pdms/raw experimental data/FE-SEM_EDX",
-        "data/real/siox-pdms/raw experimental data/PM-IRRAS/Baseline corrected data",
-        "data/real/siox-pdms/raw experimental data/PM-IRRAS/Raw data",
-        "data/real/siox-pdms/raw experimental data/XPS/Reihe A _Reference into CVD into CVD+PDMS/Reference Reihe A",
-        "data/real/siox-pdms/raw experimental data/XPS/Reihe A _Reference into CVD into CVD+PDMS/SiOx-CVD Reihe A",
-        "data/real/siox-pdms/raw experimental data/XPS/Reihe A _Reference into CVD into CVD+PDMS/SiOx-CVD+PDMS Reihe A",
-        "data/real/siox-pdms/raw experimental data/XPS/Reihe B_Reference into PDMS/PDMS_Reihe B",
-        "data/real/siox-pdms/raw experimental data/XPS/Reihe B_Reference into PDMS/Reference Reihe B",
-        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/CVD+PDMS/1. sample",
-        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/CVD+PDMS/2. sample",
-        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/PDMS/1. PDMS sample",
-        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/PDMS/2. PDMS sample"
-      ],
-      "source": "Zenodo 10.5281/zenodo.18494794 (SiOx-CVD + PDMS coatings on AlSi10Mg; Zahner potentiostatic EIS, 0.1 M NaCl)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/siox-pdms.sha256"
-    },
-    {
-      "bank": "skin-contact-impedance",
-      "sector": "biosensors",
-      "spectra": 16,
-      "files": 31,
-      "bytes": 467820,
-      "source_dirs": [
-        "benchmarks/skin-contact-impedance",
-        "data/real/skin-contact-impedance"
-      ],
-      "source": "Zenodo 10.5281/zenodo.17691766 (skin contact impedance of MXene-based Ecoflex dry electrodes for sEMG)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/skin-contact-impedance.sha256"
-    },
-    {
-      "bank": "textrode-mxene",
-      "sector": "biosensors",
-      "spectra": 7,
-      "files": 17,
-      "bytes": 198990,
-      "source_dirs": [
-        "benchmarks/textrode-mxene",
-        "data/real/textrode-mxene"
-      ],
-      "source": "Zenodo 10.5281/zenodo.17691812 (MXene-based Ecoflex dry electrodes; textrode EIS with reference textile electrode)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/textrode-mxene.sha256"
-    },
-    {
-      "bank": "thermo-electrochemical-cell",
-      "sector": "corrosion-coatings",
-      "spectra": 1,
-      "files": 7,
-      "bytes": 44355,
-      "source_dirs": [
-        "benchmarks/thermo-electrochemical-cell",
-        "data/real/thermo-electrochemical-cell"
-      ],
-      "source": "Zenodo 10.5281/zenodo.7467855 (impedance spectroscopy of a thermo-electrochemical cell; experimental + fit)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/thermo-electrochemical-cell.sha256"
-    },
-    {
-      "bank": "tissue-bioimpedance",
-      "sector": "biointerfaces-tissue",
-      "spectra": 21,
-      "files": 265,
-      "bytes": 82300383,
-      "source_dirs": [
-        "benchmarks/tissue-bioimpedance",
-        "data/real/tissue-bioimpedance",
-        "data/real/tissue-bioimpedance/PreparedData",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task1",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task2",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task3/B1",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task3/D2",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task4",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task5/B1",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task5/D2",
-        "data/real/tissue-bioimpedance/PreparedData/byExperimentalTask/_task6",
-        "data/real/tissue-bioimpedance/PreparedData/byOriginalSubset/subset A",
-        "data/real/tissue-bioimpedance/PreparedData/byOriginalSubset/subset B1",
-        "data/real/tissue-bioimpedance/PreparedData/byOriginalSubset/subset B2",
-        "data/real/tissue-bioimpedance/PreparedData/byOriginalSubset/subset C",
-        "data/real/tissue-bioimpedance/PreparedData/byOriginalSubset/subset D",
-        "data/real/tissue-bioimpedance/PreparedData/byOriginalSubset/subset E",
-        "data/real/tissue-bioimpedance/Supplementary/ClassificationLearnerSession",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData/SmartProbe/Pig1/bipolarScan/frequencyScan/variousTissues",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData/SmartProbe/Pig1/bipolarScan/singleFrequency/bloodVessels",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData/SmartProbe/Pig1/bipolarScan/singleFrequency/variousTissues",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData/SmartProbe/Pig1/monopolarScan/bloodVessels",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData/SmartProbe/Pig2/bipolarScan/frequencyScan",
-        "data/real/tissue-bioimpedance/Supplementary/OriginalData/SmartProbe/Pig2/bipolarScan/singleFrequency",
-        "data/real/tissue-bioimpedance/Tissue Analysis Scripts",
-        "data/real/tissue-bioimpedance/Tissue Analysis Scripts/_ANALYSIS_&_TASKS",
-        "data/real/tissue-bioimpedance/Tissue Analysis Scripts/_DATA_PROCESSING",
-        "data/real/tissue-bioimpedance/Tissue Analysis Scripts/_UTILITIES",
-        "data/real/tissue-bioimpedance/Tissue Analysis Scripts/needle calibrations"
-      ],
-      "source": "Zenodo 10.5281/zenodo.20408128 (in-vivo tissue bioimpedance; nine spot frequencies per sweep)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/tissue-bioimpedance.sha256"
-    },
-    {
-      "bank": "tullii-p3ht",
-      "sector": "biosensors",
-      "spectra": 2,
-      "files": 6,
-      "bytes": 24431,
-      "source_dirs": [
-        "benchmarks/tullii-p3ht",
-        "data/real/tullii-p3ht"
-      ],
-      "source": "Zenodo 10.5281/zenodo.3837333 (P3HT on flat/pillar ITO; organic biointerface EIS)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/tullii-p3ht.sha256"
-    },
-    {
-      "bank": "wisconsin-panasonic",
-      "sector": "batteries",
-      "spectra": 58,
-      "files": 544,
-      "bytes": 585801191,
-      "source_dirs": [
-        "benchmarks/wisconsin-panasonic",
-        "benchmarks/wisconsin-panasonic/pipeline-holdout",
-        "benchmarks/wisconsin-panasonic/pipeline-holdout/spectra",
-        "data/real/wisconsin-panasonic",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-10degC/5 pulse test",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-10degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-10degC/Drive Cycles",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-10degC/EIS",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-20degC Trise",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-20degC Trise with pause",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-20degC/5 pulse disch",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-20degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-20degC/Drive cycles",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/-20degC/EIS",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/0degC/5 pulse",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/0degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/0degC/Drive cycles",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/0degC/EIS",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/10degC Trise",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/10degC Trise with pause",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/10degC/5 pulse test",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/10degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/10degC/Drive Cycles",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/10degC/EIS",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/1C discharge tests_end_of_tests",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/5 pulse disch",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/C20 OCV and 1C discharge tests_start_of_tests",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/Drive cycles",
-        "data/real/wisconsin-panasonic/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/EIS",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-10degC/5 pulse test",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-10degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-10degC/Drive Cycles",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-10degC/EIS",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-20degC Trise",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-20degC Trise with pause",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-20degC/5 pulse disch",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-20degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-20degC/Drive cycles",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/-20degC/EIS",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/0degC/5 pulse",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/0degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/0degC/Drive cycles",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/0degC/EIS",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/10degC Trise",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/10degC Trise with pause",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/10degC/5 pulse test",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/10degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/10degC/Drive Cycles",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/10degC/EIS",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/1C discharge tests_end_of_tests",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/5 pulse disch",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/C20 OCV and 1C discharge tests_start_of_tests",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/Charges and Pauses",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/Drive cycles",
-        "data/real/wisconsin-panasonic/wisconsin-panasonic-1/Panasonic 18650PF Data/Panasonic 18650PF Data/25degC/EIS"
-      ],
-      "source": "Mendeley 10.17632/wykht8y7tg.1 (Panasonic NCR18650PF, EIS characterisation per aging test at -20..10 degC)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/wisconsin-panasonic.sha256"
-    },
-    {
-      "bank": "zenodo-21700-eis",
-      "sector": "batteries",
-      "spectra": 54,
-      "files": 61,
-      "bytes": 727784,
-      "source_dirs": [
-        "benchmarks/zenodo-21700-eis",
-        "data/real/zenodo-21700-eis"
-      ],
-      "source": "Zenodo 10.5281/zenodo.15422339 (54 x 21700 NMC811 cells, EIS at 30 % SoC, Keysight Scienlab, CC-BY)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/zenodo-21700-eis.sha256"
-    },
-    {
-      "bank": "zhu-zenodo",
-      "sector": "batteries",
-      "spectra": 19597,
-      "files": 209,
-      "bytes": 667456043,
-      "source_dirs": [
-        "benchmarks/zhu-zenodo",
-        "data/real/zhu-zenodo",
-        "data/real/zhu-zenodo/Capacity data/Capacity data",
-        "data/real/zhu-zenodo/Capacity data/__MACOSX/Capacity data",
-        "data/real/zhu-zenodo/EIS data/EIS data",
-        "data/real/zhu-zenodo/EIS data/__MACOSX",
-        "data/real/zhu-zenodo/EIS data/__MACOSX/EIS data"
-      ],
-      "source": "Zenodo 10.5281/zenodo.3633835 (aging EIS, 88 files x ~250-310 sweeps x 60 frequencies; unlabeled)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/zhu-zenodo.sha256"
-    },
-    {
-      "bank": "zr-alloys-14981665",
-      "sector": "corrosion-coatings",
-      "spectra": 6,
-      "files": 59,
-      "bytes": 150087458,
-      "source_dirs": [
-        "benchmarks/zr-alloys-14981665",
-        "data/real/zr-alloys-14981665",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/AESEC_RAW_FILES",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.10",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.11",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.12",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.2",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.3/Fig.3a",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.3/Fig.3b",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.4",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5a",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5b",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5c",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5d",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5e",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5f",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.6",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.7",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.8",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.9",
-        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/OCP_EIS_RAW_FILES"
-      ],
-      "source": "Zenodo 10.5281/zenodo.14981665 (TiMo / TiMoZr passive films, OCP-EIS protocol; Autolab Nova .irf)",
-      "license": "see source record; compilation metadata CC BY 4.0",
-      "checksums": "corpus/checksums/zr-alloys-14981665.sha256"
-    }
-  ],
+  "dataset": "EIS corpus — normalized engine-ready spectra",
+  "version": "1.0.0",
+  "generated_at": "2026-10-31",
+  "format": "long CSV: id,label,frequency_hz,z_re,z_im",
+  "license": "compilation CC BY 4.0; source data retain their own licences",
+  "totals": {
+    "banks": 48,
+    "sectors": 7,
+    "spectra": 142691,
+    "points": 7580436,
+    "files": 100
+  },
   "sectors": {
     "batteries": {
-      "sector": "batteries",
       "banks": [
         "batterydev-all",
         "batterydev-unlabeled",
@@ -1161,11 +32,9 @@
         "zhu-zenodo"
       ],
       "spectra": 53954,
-      "files": 12822,
-      "bytes": 4725951756
+      "points": 2853025
     },
     "corrosion-coatings": {
-      "sector": "corrosion-coatings",
       "banks": [
         "bronze-conservation",
         "cobalt-corrosion",
@@ -1179,21 +48,17 @@
         "zr-alloys-14981665"
       ],
       "spectra": 3146,
-      "files": 3759,
-      "bytes": 765981177
+      "points": 186945
     },
     "fuel-cells": {
-      "sector": "fuel-cells",
       "banks": [
         "flexum-soec",
         "realhyfc-pem"
       ],
       "spectra": 138,
-      "files": 259,
-      "bytes": 805032797
+      "points": 9155
     },
     "biosensors": {
-      "sector": "biosensors",
       "banks": [
         "ammonia-gas-sensor",
         "candida-aptasensor",
@@ -1208,22 +73,18 @@
         "tullii-p3ht"
       ],
       "spectra": 1227,
-      "files": 1669,
-      "bytes": 214628048
+      "points": 79493
     },
     "biointerfaces-tissue": {
-      "sector": "biointerfaces-tissue",
       "banks": [
         "neural-electrode-eis",
         "organ-on-chip",
         "tissue-bioimpedance"
       ],
       "spectra": 1244,
-      "files": 2325,
-      "bytes": 343916564
+      "points": 51299
     },
     "materials-devices": {
-      "sector": "materials-devices",
       "banks": [
         "carbon-microelectrode-eis",
         "impedance-mixed",
@@ -1231,25 +92,993 @@
         "single-dispersion"
       ],
       "spectra": 1470,
-      "files": 245,
-      "bytes": 20469121
+      "points": 329527
     },
     "synthetic": {
-      "sector": "synthetic",
       "banks": [
         "eis-gpt",
         "frozen500"
       ],
       "spectra": 81512,
-      "files": 528,
-      "bytes": 363416127
+      "points": 4070992
     }
   },
-  "totals": {
-    "banks": 48,
-    "sectors": 7,
-    "spectra": 142691,
-    "files": 21607,
-    "bytes": 7239395590
-  }
+  "banks": [
+    {
+      "bank": "batterydev-all",
+      "sector": "batteries",
+      "spectra": 9327,
+      "points": 458567,
+      "source": "BatteryDEV/QuantumScape (data/real/batterydev, fetched by scripts/fetch-batterydev.sh)",
+      "source_doi": null,
+      "source_url": null,
+      "adapter": "scripts/fetch-batterydev.sh",
+      "files": {
+        "spectra.csv": {
+          "bytes": 30599821,
+          "sha256": "ed8529370ca5dccfa992a40b2e8cf958bd638963a34e6e16ea6fd72e3c319e41"
+        },
+        "truth.csv": {
+          "bytes": 746506,
+          "sha256": "e7885bcacfd19af94e14517bc0d3dd446e36deb3e80263cfd1604393354c81c6"
+        }
+      }
+    },
+    {
+      "bank": "batterydev-unlabeled",
+      "sector": "batteries",
+      "spectra": 18568,
+      "points": 908886,
+      "source": "BatteryDEV/AutoECM unlabeled_data.csv (18 568 real spectra, no labels; the generator's semi-supervised complement)",
+      "source_doi": null,
+      "source_url": null,
+      "adapter": "scripts/adapters/batterydev_unlabeled.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 62115751,
+          "sha256": "3a2627825307e9c6362286b9111c472014570514abb802aba4fb089bf67ff4b3"
+        },
+        "truth.csv": {
+          "bytes": 928434,
+          "sha256": "2023c5409993d0a9abf0e443ceb5dd5988b046ddbc7c3cf462f6b097b70c47e4"
+        }
+      }
+    },
+    {
+      "bank": "batterydev500",
+      "sector": "batteries",
+      "spectra": 504,
+      "points": 25570,
+      "source": "BatteryDEV/QuantumScape (data/real/batterydev, fetched by scripts/fetch-batterydev.sh)",
+      "source_doi": null,
+      "source_url": null,
+      "adapter": "scripts/batterydev_bank.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 1674054,
+          "sha256": "f99c086c424b4b3c5aebd435564d29dbd7192361af1b04d758042f2dce27158c"
+        },
+        "truth.csv": {
+          "bytes": 38842,
+          "sha256": "f3b19f8a98994c73246cd241718eb9e913b3c3f4c2f27f5698e2cd7c7d7e0b47"
+        }
+      }
+    },
+    {
+      "bank": "buchicchio",
+      "sector": "batteries",
+      "spectra": 240,
+      "points": 3360,
+      "source": "Mendeley 10.17632/mbv3bx847g.3 (Buchicchio et al., ICR18650-26J multi-sine EIS, 4 cells x 10 SoC x 6 reps)",
+      "source_doi": "10.17632/mbv3bx847g.3",
+      "source_url": "https://doi.org/10.17632/mbv3bx847g.3",
+      "adapter": "scripts/adapters/buchicchio.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 236472,
+          "sha256": "7ee818d8117aae7f1717a308bb539b55407703d1ac71ed22c9ec60e61993317a"
+        },
+        "truth.csv": {
+          "bytes": 9874,
+          "sha256": "d61c92893e8fb8e0eb7bef35f10dd52a41bfcfb8f4d374d2106d6171e15a51fb"
+        }
+      }
+    },
+    {
+      "bank": "buchicchio-allsoc",
+      "sector": "batteries",
+      "spectra": 130,
+      "points": 1820,
+      "source": "Mendeley 10.17632/ch3sydbbrg.2 (Buchicchio companion: 13 cells, EIS at all SoC; same instrument grid as mbv3bx847g)",
+      "source_doi": "10.17632/ch3sydbbrg.2",
+      "source_url": "https://doi.org/10.17632/ch3sydbbrg.2",
+      "adapter": "scripts/adapters/buchicchio_allsoc.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 129874,
+          "sha256": "28cb1646c2b48118aa0b36696abe6c2e285963cd9d181b6362cfc911340b1916"
+        },
+        "truth.csv": {
+          "bytes": 6354,
+          "sha256": "08f284e2a3870ceb61c3c25a8d7cc95c3c5d7a23710c30497657c16dec835211"
+        }
+      }
+    },
+    {
+      "bank": "galeotti-lipo",
+      "sector": "batteries",
+      "spectra": 549,
+      "points": 24705,
+      "source": "Mendeley 10.17632/stcppt2r68.1 (Galeotti et al., LiPo LP-503562-IS-3, 5 cells x aging cycles x 11 SoC; EIS + ECM fits)",
+      "source_doi": "10.17632/stcppt2r68.1",
+      "source_url": "https://doi.org/10.17632/stcppt2r68.1",
+      "adapter": "scripts/adapters/galeotti_lipo.py",
+      "files": {
+        "params.csv": {
+          "bytes": 114926,
+          "sha256": "37fb649e3604f857b6b285a2ede4ed2977a0b3261eeb0905a24ae044fdb47e82"
+        },
+        "spectra.csv": {
+          "bytes": 1498336,
+          "sha256": "3d320a99c24af82fd26900166e2afc72a45c980625f1c99fcd8c8d0fe5538fb2"
+        },
+        "truth.csv": {
+          "bytes": 26935,
+          "sha256": "0ef48fae286d9697774beff5b9c7727fe848b7465c55039034762fc9e0ee55b7"
+        }
+      }
+    },
+    {
+      "bank": "leonardi-18650q",
+      "sector": "batteries",
+      "spectra": 500,
+      "points": 25500,
+      "source": "Mendeley 10.17632/g7ncmhrcrz.2 (Leonardi et al., INR18650-30Q, 8 cells, EIS + 9-parameter fits + LAM/LLI/CL degradation modes)",
+      "source_doi": "10.17632/g7ncmhrcrz.2",
+      "source_url": "https://doi.org/10.17632/g7ncmhrcrz.2",
+      "adapter": "scripts/adapters/leonardi_18650q.py",
+      "files": {
+        "params.csv": {
+          "bytes": 206796,
+          "sha256": "f4770ddd9b7c11c29427aeda9f1cefb99fecb12595c98b39e67abc862b453e00"
+        },
+        "spectra.csv": {
+          "bytes": 2409086,
+          "sha256": "e575cf601e78bd033877c5e40ebdb942c8faabc32e2bf30a358f333c76eae6ef"
+        },
+        "truth.csv": {
+          "bytes": 26534,
+          "sha256": "38278fc5d7b4472d31795f077c61672d9b6ceb0bd22ed994bf4b7cd251284a49"
+        }
+      }
+    },
+    {
+      "bank": "lg3500-cathode-eis",
+      "sector": "batteries",
+      "spectra": 72,
+      "points": 5184,
+      "source": "Zenodo 10.5281/zenodo.15536917 (INR18650-LG-3500-MJ1 cathode, raw EIS per condition)",
+      "source_doi": "10.5281/zenodo.15536917",
+      "source_url": "https://doi.org/10.5281/zenodo.15536917",
+      "adapter": "scripts/adapters/lg3500_cathode.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 636194,
+          "sha256": "ca7fbb5e2a61d3b8192d3d841e6bb53e8d4dee546c4d58612fc3a58c2cd0a4c4"
+        },
+        "truth.csv": {
+          "bytes": 7092,
+          "sha256": "ead4391a52bf0526c617434b0909ce0443d3f020dbd1edb41d534c8c183054c0"
+        }
+      }
+    },
+    {
+      "bank": "liion-100kcycles",
+      "sector": "batteries",
+      "spectra": 1197,
+      "points": 62244,
+      "source": "Figshare 10.6084/m9.figshare.32787192 (lithium-ion capacitor EIS: Capxx / Vinatech / Eaton x SOH x SOC, LIC_Dataset.mat v7.3)",
+      "source_doi": "10.6084/m9.figshare.32787192",
+      "source_url": "https://doi.org/10.6084/m9.figshare.32787192",
+      "adapter": "scripts/adapters/liion_100kcycles.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 5138921,
+          "sha256": "e0224080cc48d39f4c057620f7e14ef8d2a1cd24e683a646e5eb27086b73c602"
+        },
+        "truth.csv": {
+          "bytes": 74611,
+          "sha256": "45b04ad47e4b931a4d558da738af421d4787105491b607618b0805f51af9561b"
+        }
+      }
+    },
+    {
+      "bank": "multistage-aging",
+      "sector": "batteries",
+      "spectra": 360,
+      "points": 21960,
+      "source": "Mendeley 10.17632/mn9fb7xdx6.3 (multi-stage aging of various commercial cells; EIS per SOH/temperature/SOC)",
+      "source_doi": "10.17632/mn9fb7xdx6.3",
+      "source_url": "https://doi.org/10.17632/mn9fb7xdx6.3",
+      "adapter": "scripts/adapters/multistage_aging.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 1795132,
+          "sha256": "a0b9e55446ae756ef4a876e26d76eb189f8358e3cc29ef998332806adc6a07c9"
+        },
+        "truth.csv": {
+          "bytes": 28339,
+          "sha256": "106a458bdd170f70572ed33adedd1080528f995de80167f404d0f05a188ae7a3"
+        }
+      }
+    },
+    {
+      "bank": "mustafa-lfp",
+      "sector": "batteries",
+      "spectra": 440,
+      "points": 12320,
+      "source": "Mendeley 10.17632/cb887gkmxw.2 (Mustafa et al., LFP IFR14500, 11 cells x 10-90 % SoC, Hioki EIS)",
+      "source_doi": "10.17632/cb887gkmxw.2",
+      "source_url": "https://doi.org/10.17632/cb887gkmxw.2",
+      "adapter": "scripts/adapters/mustafa_lfp.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 951338,
+          "sha256": "09f94db6210841306bddc5faecc93ba523d74b2a12dec4ec8c6ef34ab7dbefc2"
+        },
+        "truth.csv": {
+          "bytes": 29514,
+          "sha256": "b6d8e4603f11da95501e57fdca13e5424ddb1a5c487bebad2acf99b30be50d51"
+        }
+      }
+    },
+    {
+      "bank": "nasa-pcoe",
+      "sector": "batteries",
+      "spectra": 1956,
+      "points": 93888,
+      "source": "NASA PCoE Battery Data Set (BatteryAgingARC lots; EIS 0.1 Hz-5 kHz, 48 points per sweep)",
+      "source_doi": null,
+      "source_url": null,
+      "adapter": "scripts/adapters/nasa_pcoe.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 7250702,
+          "sha256": "d719b68bb76e37db34acffcdfb8e7e1f8c86859bda00ae19e6f861b5b02b848a"
+        },
+        "truth.csv": {
+          "bytes": 80229,
+          "sha256": "85fb5c1bf20496016d9854ca60f06fbaa60e9517d16fa8787bc137a2b6c94a69"
+        }
+      }
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "sector": "batteries",
+      "spectra": 402,
+      "points": 27738,
+      "source": "GitHub NatLabRockies/battery_capacity_from_eis (NREL/DENSO: EIS at varying T and SoC; 402 Denso measurements with published fits)",
+      "source_doi": null,
+      "source_url": null,
+      "adapter": "scripts/adapters/nrel_capacity_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 1750239,
+          "sha256": "1c70e31d51bec55fcd368bc0c04c3fbf5edde58e7253830256218f60e4f20668"
+        },
+        "truth.csv": {
+          "bytes": 30156,
+          "sha256": "1d3a63b63d9830685e0cf50e4fe3f94716e8dde3c3bed2abae14515d5ec9a17a"
+        }
+      }
+    },
+    {
+      "bank": "wisconsin-panasonic",
+      "sector": "batteries",
+      "spectra": 58,
+      "points": 3087,
+      "source": "Mendeley 10.17632/wykht8y7tg.1 (Panasonic NCR18650PF, EIS characterisation per aging test at -20..10 degC)",
+      "source_doi": "10.17632/wykht8y7tg.1",
+      "source_url": "https://doi.org/10.17632/wykht8y7tg.1",
+      "adapter": "scripts/adapters/wisconsin_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 267022,
+          "sha256": "f392d383d50b1a86af8ceeca0b5c95ca25959f6ae2e0150b4a8d8e222bce6b1e"
+        },
+        "truth.csv": {
+          "bytes": 4905,
+          "sha256": "9d6ad4c69ab437ca26c4bca4ea8cebb642b9e5f546112ff486d055994c94ef99"
+        }
+      }
+    },
+    {
+      "bank": "zenodo-21700-eis",
+      "sector": "batteries",
+      "spectra": 54,
+      "points": 2376,
+      "source": "Zenodo 10.5281/zenodo.15422339 (54 x 21700 NMC811 cells, EIS at 30 % SoC, Keysight Scienlab, CC-BY)",
+      "source_doi": "10.5281/zenodo.15422339",
+      "source_url": "https://doi.org/10.5281/zenodo.15422339",
+      "adapter": "scripts/adapters/zenodo_21700_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 157870,
+          "sha256": "0f5ac74edefe6069dd6aec5807d3cba62a0b55fcd0491b75b87a8524fd42cc9b"
+        },
+        "truth.csv": {
+          "bytes": 1708,
+          "sha256": "1ee3e69623b4ba3514057741f4eace00d655676eccd317d1655c8dca2bff8955"
+        }
+      }
+    },
+    {
+      "bank": "zhu-zenodo",
+      "sector": "batteries",
+      "spectra": 19597,
+      "points": 1175820,
+      "source": "Zenodo 10.5281/zenodo.3633835 (aging EIS, 88 files x ~250-310 sweeps x 60 frequencies; unlabeled)",
+      "source_doi": "10.5281/zenodo.3633835",
+      "source_url": "https://doi.org/10.5281/zenodo.3633835",
+      "adapter": "scripts/adapters/zhu_zenodo.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 79376530,
+          "sha256": "d6c6ae4e48dbe7756a670188eab56c6834b48380ce024b43a22c3b1dca1c341a"
+        },
+        "truth.csv": {
+          "bytes": 1133900,
+          "sha256": "14faabcb48f7d4e2784e35e0120ef550cc37628ffb694641eb519c7504f31e59"
+        }
+      }
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "sector": "biointerfaces-tissue",
+      "spectra": 1133,
+      "points": 47850,
+      "source": "Zenodo 10.5281/zenodo.11624656 (in-vivo and in-vitro EIS of implantable neural electrodes)",
+      "source_doi": "10.5281/zenodo.11624656",
+      "source_url": "https://doi.org/10.5281/zenodo.11624656",
+      "adapter": "scripts/adapters/neural_electrode_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 6352529,
+          "sha256": "65fd27c01422ac3f5078ea23ba2a887a1ebb207c95b1fe7742bc467dcee54a37"
+        },
+        "truth.csv": {
+          "bytes": 151391,
+          "sha256": "d6f697e1888b4501ebcd6cd52775116ca7a9aa1ca1cd2ba87a6076993af54dba"
+        }
+      }
+    },
+    {
+      "bank": "organ-on-chip",
+      "sector": "biointerfaces-tissue",
+      "spectra": 90,
+      "points": 3240,
+      "source": "Zenodo 10.5281/zenodo.17085953 (organ-on-chip tissue-barrier CPE toolkit; ZView ASCII EIS)",
+      "source_doi": "10.5281/zenodo.17085953",
+      "source_url": "https://doi.org/10.5281/zenodo.17085953",
+      "adapter": "scripts/adapters/organ_on_chip.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 198976,
+          "sha256": "349c749b495f3392ee7b8240cc1d2945a6d5c1a3709c95d8df6edded44dc33c4"
+        },
+        "truth.csv": {
+          "bytes": 4714,
+          "sha256": "1dd0316ef48ed4255606df5aa519d7604c109120e947568e272b079c88831a44"
+        }
+      }
+    },
+    {
+      "bank": "tissue-bioimpedance",
+      "sector": "biointerfaces-tissue",
+      "spectra": 21,
+      "points": 209,
+      "source": "Zenodo 10.5281/zenodo.20408128 (in-vivo tissue bioimpedance; nine spot frequencies per sweep)",
+      "source_doi": "10.5281/zenodo.20408128",
+      "source_url": "https://doi.org/10.5281/zenodo.20408128",
+      "adapter": "scripts/adapters/tissue_bioimpedance.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 16299,
+          "sha256": "b9c9f5ba371b5e582af25366c0f73cc9927be79409548dcc07ba8cc6db5caa6b"
+        },
+        "truth.csv": {
+          "bytes": 1557,
+          "sha256": "ae8d398ba63458856029f2fb60b7346133245e371c819396664e304562d2bbdb"
+        }
+      }
+    },
+    {
+      "bank": "ammonia-gas-sensor",
+      "sector": "biosensors",
+      "spectra": 80,
+      "points": 16080,
+      "source": "Zenodo 10.5281/zenodo.20341379 (Fe3O4@MoS2/MoO3/rGO nanocomposite ammonia gas sensor; EIS at 100 C under N2/NH3/synthetic air)",
+      "source_doi": "10.5281/zenodo.20341379",
+      "source_url": "https://doi.org/10.5281/zenodo.20341379",
+      "adapter": "scripts/adapters/ammonia_gas_sensor.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 1276009,
+          "sha256": "ed302fe730d575fafd735ed787154c0445d913ce1d4267f197e09e6485ef9e8e"
+        },
+        "truth.csv": {
+          "bytes": 6110,
+          "sha256": "2f5fc153a44c45e49e59ad622ef9ebfc04a6d2c8af24f9699ed462adb0eddb62"
+        }
+      }
+    },
+    {
+      "bank": "candida-aptasensor",
+      "sector": "biosensors",
+      "spectra": 945,
+      "points": 48195,
+      "source": "Figshare 10.6084/m9.figshare.30986587 (impedimetric aptasensor for Candida albicans; VersaStudio EIS exports)",
+      "source_doi": "10.6084/m9.figshare.30986587",
+      "source_url": "https://doi.org/10.6084/m9.figshare.30986587",
+      "adapter": "scripts/adapters/candida_aptasensor.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 3501236,
+          "sha256": "d968766a42a22800a65aea3e5e11c7353137e2941022dfe14f6571af5196c4bd"
+        },
+        "truth.csv": {
+          "bytes": 43138,
+          "sha256": "7931f887d91e53f5748084b9b745a9d161822865ae1980bc555868870b28b64c"
+        }
+      }
+    },
+    {
+      "bank": "cavallaro-pathogens",
+      "sector": "biosensors",
+      "spectra": 84,
+      "points": 6228,
+      "source": "Zenodo 10.5281/zenodo.10719208 (Listeria / E. coli electrochemical sensor calibration; VersaStudio exports)",
+      "source_doi": "10.5281/zenodo.10719208",
+      "source_url": "https://doi.org/10.5281/zenodo.10719208",
+      "adapter": "scripts/adapters/cavallaro_pathogens.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 653097,
+          "sha256": "d99e3ea8d7db194f1cfa754c90db87b9ac860c0ff2d883a659d2fd2f4b5f8d7d"
+        },
+        "truth.csv": {
+          "bytes": 7222,
+          "sha256": "ab4f431a98504aae1cc9b55c6f338acfaa0e360eca1a460b416ecb26a841dd52"
+        }
+      }
+    },
+    {
+      "bank": "jaric-mmp2",
+      "sector": "biosensors",
+      "spectra": 84,
+      "points": 3783,
+      "source": "Zenodo 10.5281/zenodo.13857064 (MMP-2 aptasensor on graphene IDE; Eurosensors 2023 / Talanta 2024 exports)",
+      "source_doi": "10.5281/zenodo.13857064",
+      "source_url": "https://doi.org/10.5281/zenodo.13857064",
+      "adapter": "scripts/adapters/jaric_mmp2.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 450990,
+          "sha256": "3072c991b9409bc42745fe39ecae37eb27c73dd5b3f0fc36932c606a5294f913"
+        },
+        "truth.csv": {
+          "bytes": 8799,
+          "sha256": "bb5bbb0204f024f15ba4be67fe2427a2b2dafd1034c1764251e46f17339698e3"
+        }
+      }
+    },
+    {
+      "bank": "kana-aptasensor",
+      "sector": "biosensors",
+      "spectra": 3,
+      "points": 3000,
+      "source": "Zenodo 10.5281/zenodo.15128334 (kanamycin aptasensor; impedance spectroscopy before/after immobilization and blocking)",
+      "source_doi": "10.5281/zenodo.15128334",
+      "source_url": "https://doi.org/10.5281/zenodo.15128334",
+      "adapter": "scripts/adapters/kana_aptasensor.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 162064,
+          "sha256": "1469d1e5c9acbf17ef0261e283db23e1224c266fe484753c47d1d6bd721ead60"
+        },
+        "truth.csv": {
+          "bytes": 188,
+          "sha256": "5b032472bac34b65f9de8accd1eaa90ad05414ad7ad8934d5a180a5a9abb3767"
+        }
+      }
+    },
+    {
+      "bank": "microneedle-eis",
+      "sector": "biosensors",
+      "spectra": 1,
+      "points": 64,
+      "source": "Zenodo 10.5281/zenodo.13381456 (wearable microneedle graphene FET sensor; microneedle impedance spectrum)",
+      "source_doi": "10.5281/zenodo.13381456",
+      "source_url": "https://doi.org/10.5281/zenodo.13381456",
+      "adapter": "scripts/adapters/microneedle_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 4255,
+          "sha256": "31661b47c87550ca53904ced845b7511891916d7790d4b34fb2da5c5920905d6"
+        },
+        "truth.csv": {
+          "bytes": 89,
+          "sha256": "750c484bc7ff4e33ed7dfbcfb4e344c6523ea9e464c0d823de0cacb604a11929"
+        }
+      }
+    },
+    {
+      "bank": "oect-il6",
+      "sector": "biosensors",
+      "spectra": 2,
+      "points": 144,
+      "source": "Zenodo 10.5281/zenodo.10053241 (OECT aptasensor for interleukin-6; electrode interface impedance)",
+      "source_doi": "10.5281/zenodo.10053241",
+      "source_url": "https://doi.org/10.5281/zenodo.10053241",
+      "adapter": "scripts/adapters/oect_il6.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 8597,
+          "sha256": "95a91f51e5064168608666a3424cec80741bdf2d30c5750432a110f8c4740b94"
+        },
+        "truth.csv": {
+          "bytes": 136,
+          "sha256": "fa82a6897c29a60f1ec41cb52031a29e831154c8e217ba27d7bbc11f76152b4d"
+        }
+      }
+    },
+    {
+      "bank": "rgo-egt-immunosensor",
+      "sector": "biosensors",
+      "spectra": 3,
+      "points": 216,
+      "source": "Zenodo 10.5281/zenodo.8138121 (reduced graphene oxide electrolyte-gated transistor immunosensor; EIS during functionalization)",
+      "source_doi": "10.5281/zenodo.8138121",
+      "source_url": "https://doi.org/10.5281/zenodo.8138121",
+      "adapter": "scripts/adapters/rgo_egt_immunosensor.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 6532,
+          "sha256": "ed594a16f3e4b70ba157b5a086903954518d57f0f5b0d885825b5f0ce5185bca"
+        },
+        "truth.csv": {
+          "bytes": 139,
+          "sha256": "b8be991e50d040f33ae63497efa3eb273d4b9f4bb828349d63890530c4ad33a2"
+        }
+      }
+    },
+    {
+      "bank": "skin-contact-impedance",
+      "sector": "biosensors",
+      "spectra": 16,
+      "points": 1200,
+      "source": "Zenodo 10.5281/zenodo.17691766 (skin contact impedance of MXene-based Ecoflex dry electrodes for sEMG)",
+      "source_doi": "10.5281/zenodo.17691766",
+      "source_url": "https://doi.org/10.5281/zenodo.17691766",
+      "adapter": "scripts/adapters/skin_contact_impedance.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 118345,
+          "sha256": "43f03afac9a88242d41b69d290329eeb3f2d5ced347e1e3f6573b3b94692fb2d"
+        },
+        "truth.csv": {
+          "bytes": 1347,
+          "sha256": "c73949a61916829a63c653da147de9ef09c49eda8c48bded918cea6bef23802e"
+        }
+      }
+    },
+    {
+      "bank": "textrode-mxene",
+      "sector": "biosensors",
+      "spectra": 7,
+      "points": 497,
+      "source": "Zenodo 10.5281/zenodo.17691812 (MXene-based Ecoflex dry electrodes; textrode EIS with reference textile electrode)",
+      "source_doi": "10.5281/zenodo.17691812",
+      "source_url": "https://doi.org/10.5281/zenodo.17691812",
+      "adapter": "scripts/adapters/textrode_mxene.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 51519,
+          "sha256": "5eaf3600f00b70d0789b9dfb32594e474a5f40b1c91552b0cd74ea89efb1fa1b"
+        },
+        "truth.csv": {
+          "bytes": 569,
+          "sha256": "cee1e13da80db73cd1f59a063e867902f27113ced97d77f7a25d1f990d43ccec"
+        }
+      }
+    },
+    {
+      "bank": "tullii-p3ht",
+      "sector": "biosensors",
+      "spectra": 2,
+      "points": 86,
+      "source": "Zenodo 10.5281/zenodo.3837333 (P3HT on flat/pillar ITO; organic biointerface EIS)",
+      "source_doi": "10.5281/zenodo.3837333",
+      "source_url": "https://doi.org/10.5281/zenodo.3837333",
+      "adapter": "scripts/adapters/tullii_p3ht.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 6738,
+          "sha256": "d18cb08e224137fbfd5f29ad16559de4b24bacaacc61ab2d1ffddf65cb830350"
+        },
+        "truth.csv": {
+          "bytes": 118,
+          "sha256": "16b4500c575d12a273084e9d6f6547f250aa7a6c2a3d10316b19760924ad903e"
+        }
+      }
+    },
+    {
+      "bank": "bronze-conservation",
+      "sector": "corrosion-coatings",
+      "spectra": 84,
+      "points": 3024,
+      "source": "Mendeley 10.17632/tkdg8wvw4h.1 (bronze conservation coatings, 3 years urban exposure; |Z|+phase table)",
+      "source_doi": "10.17632/tkdg8wvw4h.1",
+      "source_url": "https://doi.org/10.17632/tkdg8wvw4h.1",
+      "adapter": "scripts/adapters/bronze_conservation.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 200427,
+          "sha256": "b40b39c391ecb2c15cc47f8654c4b04290c8b221d4d4ead58e33b0d0016be5af"
+        },
+        "truth.csv": {
+          "bytes": 3922,
+          "sha256": "b7674be69854d5804044c01c0f15ffff123cd40d183fbec8c270b8b62332fa70"
+        }
+      }
+    },
+    {
+      "bank": "cobalt-corrosion",
+      "sector": "corrosion-coatings",
+      "spectra": 13,
+      "points": 991,
+      "source": "Figshare 10.1021/acsomega.6c01299.s001 (cobalt corrosion/electrolysis in NaCl; VersaSTAT4 potentiostatic EIS)",
+      "source_doi": "10.1021/acsomega.6c01299.s001",
+      "source_url": "https://doi.org/10.1021/acsomega.6c01299.s001",
+      "adapter": "scripts/adapters/cobalt_corrosion.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 75792,
+          "sha256": "8c2658cbebd8ce970d0c844e4da45ee7a55368503fc992315a89339b6b713794"
+        },
+        "truth.csv": {
+          "bytes": 730,
+          "sha256": "1fc7087b0546cb080157c3dd5465008bb9501181294a19845b4e02cd60ef0edb"
+        }
+      }
+    },
+    {
+      "bank": "copper-inhibitors",
+      "sector": "corrosion-coatings",
+      "spectra": 4,
+      "points": 240,
+      "source": "Mendeley 10.17632/mj6jd2cp75.4 (copper in 1 M acid with gum-arabic/alginate inhibitors; CHI604D A.C. impedance)",
+      "source_doi": "10.17632/mj6jd2cp75.4",
+      "source_url": "https://doi.org/10.17632/mj6jd2cp75.4",
+      "adapter": "scripts/adapters/copper_inhibitors.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 7768,
+          "sha256": "b9e10b397bc9a01cdc9f123164fbea47815ce01303ca957a10212bb5992d7bdd"
+        },
+        "truth.csv": {
+          "bytes": 172,
+          "sha256": "41d8ccc93a2d25a02feb42ac1e93702ef89c9997d1bbb20bfb53dd9783493d14"
+        }
+      }
+    },
+    {
+      "bank": "corrosion-bayesian",
+      "sector": "corrosion-coatings",
+      "spectra": 3,
+      "points": 195,
+      "source": "Zenodo 10.5281/zenodo.13351508 (three corrosion regimes, characteristic spectra; arXiv 2407.20297)",
+      "source_doi": "10.5281/zenodo.13351508",
+      "source_url": "https://doi.org/10.5281/zenodo.13351508",
+      "adapter": "scripts/adapters/corrosion_bayesian.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 15760,
+          "sha256": "8c2d03b1e6f78020d355cc8d83aa316e10b70dc35b6313a224b440a0a2a0f55f"
+        },
+        "truth.csv": {
+          "bytes": 180,
+          "sha256": "43431b147e0c0155f1ee1b972fd2718b4aa507bdf190d075b457a72c084964e7"
+        }
+      }
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "sector": "corrosion-coatings",
+      "spectra": 3000,
+      "points": 180000,
+      "source": "Zenodo 10.5281/zenodo.13351508 (three canonical corrosion ECMs, 1 000 generated spectra each, 2 % noise)",
+      "source_doi": "10.5281/zenodo.13351508",
+      "source_url": "https://doi.org/10.5281/zenodo.13351508",
+      "adapter": "scripts/adapters/corrosion_bayesian_sets.py",
+      "files": {
+        "params.csv": {
+          "bytes": 765161,
+          "sha256": "478642cd4bc09c1aa931c777a264e22af2480ea427e3d3d64a7b02bebf1641dc"
+        },
+        "spectra.csv": {
+          "bytes": 12987762,
+          "sha256": "235c42544dff7f400c6e527b3c0d4e9cd55c060fc4e62cb07d06c7ae3e024400"
+        },
+        "truth.csv": {
+          "bytes": 221034,
+          "sha256": "11f8796b869acace09dce0b72e17b9bd33857388f4dfb5fbd0b1fb0bbc315b73"
+        }
+      }
+    },
+    {
+      "bank": "gas-evolution-eis",
+      "sector": "corrosion-coatings",
+      "spectra": 4,
+      "points": 156,
+      "source": "Zenodo 10.5281/zenodo.21890823 (physically motivated impedance expressions for EIS under gas evolution; experimental data)",
+      "source_doi": "10.5281/zenodo.21890823",
+      "source_url": "https://doi.org/10.5281/zenodo.21890823",
+      "adapter": "scripts/adapters/gas_evolution_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 9276,
+          "sha256": "decfcc381d1e47d0afda397bffad2ef1799991fe445b9ef632dcd55e8c0c38c8"
+        },
+        "truth.csv": {
+          "bytes": 248,
+          "sha256": "088c01a1726a0aabba9ec4fafa6bbb3bde4081efd5cac8b417fb9d9f480ff508"
+        }
+      }
+    },
+    {
+      "bank": "graphene-epoxy-corrosion",
+      "sector": "corrosion-coatings",
+      "spectra": 18,
+      "points": 1062,
+      "source": "Zenodo 10.5281/zenodo.4985780 (corrosion resistance of graphene/waterborne epoxy coatings; EIS per immersion time)",
+      "source_doi": "10.5281/zenodo.4985780",
+      "source_url": "https://doi.org/10.5281/zenodo.4985780",
+      "adapter": "scripts/adapters/graphene_epoxy_corrosion.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 58302,
+          "sha256": "0b762d07fc22b3a15eb2211382540eb9ddda56a304aae44720e19b6fa37af523"
+        },
+        "truth.csv": {
+          "bytes": 1066,
+          "sha256": "53f111d043602c2ba79066f82069d9e728968cb524e69eea835de15e174bc996"
+        }
+      }
+    },
+    {
+      "bank": "siox-pdms",
+      "sector": "corrosion-coatings",
+      "spectra": 13,
+      "points": 793,
+      "source": "Zenodo 10.5281/zenodo.18494794 (SiOx-CVD + PDMS coatings on AlSi10Mg; Zahner potentiostatic EIS, 0.1 M NaCl)",
+      "source_doi": "10.5281/zenodo.18494794",
+      "source_url": "https://doi.org/10.5281/zenodo.18494794",
+      "adapter": "scripts/adapters/siox_pdms.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 49485,
+          "sha256": "a37ef7ad82357db8ae4f472438c198f60ce0fb136bd53f268ce3b877f5a076dd"
+        },
+        "truth.csv": {
+          "bytes": 665,
+          "sha256": "ae3eb0276bf50a58ff9564a90e8f1357c48446170eaf6c0d8a1a580556c421dd"
+        }
+      }
+    },
+    {
+      "bank": "thermo-electrochemical-cell",
+      "sector": "corrosion-coatings",
+      "spectra": 1,
+      "points": 40,
+      "source": "Zenodo 10.5281/zenodo.7467855 (impedance spectroscopy of a thermo-electrochemical cell; experimental + fit)",
+      "source_doi": "10.5281/zenodo.7467855",
+      "source_url": "https://doi.org/10.5281/zenodo.7467855",
+      "adapter": "scripts/adapters/thermo_electrochemical_cell.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 2344,
+          "sha256": "34750f78f1b9b69311d05a22fc2a040111036cf190bbe0a48fa0c8b64ff6f975"
+        },
+        "truth.csv": {
+          "bytes": 95,
+          "sha256": "308aa85ea1f2e787c616cafc5211eb2677352ee7a36c6bd21a001927f9132cc8"
+        }
+      }
+    },
+    {
+      "bank": "zr-alloys-14981665",
+      "sector": "corrosion-coatings",
+      "spectra": 6,
+      "points": 444,
+      "source": "Zenodo 10.5281/zenodo.14981665 (TiMo / TiMoZr passive films, OCP-EIS protocol; Autolab Nova .irf)",
+      "source_doi": "10.5281/zenodo.14981665",
+      "source_url": "https://doi.org/10.5281/zenodo.14981665",
+      "adapter": "scripts/adapters/zr_alloys_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 31337,
+          "sha256": "100fdb354212fb0435619046ed7d008e3200c22b78916dbc0d0d323a438c82e1"
+        },
+        "truth.csv": {
+          "bytes": 256,
+          "sha256": "da655c719314f6ddf5b27ca8d22aa2fc89d5c2b8ef356f5d5b10bfd963ea7029"
+        }
+      }
+    },
+    {
+      "bank": "flexum-soec",
+      "sector": "fuel-cells",
+      "spectra": 108,
+      "points": 7775,
+      "source": "Figshare 10.11583/DTU.32852171 (FLEXUM WP2 SOEC impedance, DTU; 700 degC tests at -0.75 and -1 A/cm2)",
+      "source_doi": "10.11583/DTU.32852171",
+      "source_url": "https://doi.org/10.11583/DTU.32852171",
+      "adapter": "scripts/adapters/flexum_soec.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 662149,
+          "sha256": "bb7930509e2bcff9e07b87eccfd80ecc099d90b4e958d49fd5d460452de0014d"
+        },
+        "truth.csv": {
+          "bytes": 8087,
+          "sha256": "3f3e3de097a585e999d9797b743e37b769ada1e87d2491af96517a34baebadd5"
+        }
+      }
+    },
+    {
+      "bank": "realhyfc-pem",
+      "sector": "fuel-cells",
+      "spectra": 30,
+      "points": 1380,
+      "source": "Zenodo 10.5281/zenodo.19068126 (RealHyFC PEM stack: cell-level EIS per operating point)",
+      "source_doi": "10.5281/zenodo.19068126",
+      "source_url": "https://doi.org/10.5281/zenodo.19068126",
+      "adapter": "scripts/adapters/realhyfc_pem.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 170459,
+          "sha256": "bcc8f86b499edf38fcc62ec8342cfde0cd15ebd62290891553db13a1d4d04643"
+        },
+        "truth.csv": {
+          "bytes": 2674,
+          "sha256": "2e49a19fcfe216d77bb2976f0120b01ea1a447ac8924de034d3ce61b0e9a9eff"
+        }
+      }
+    },
+    {
+      "bank": "carbon-microelectrode-eis",
+      "sector": "materials-devices",
+      "spectra": 1,
+      "points": 61,
+      "source": "Zenodo 10.5281/zenodo.16741479 (carbon microelectrode impedance; full EIS spectrum plus single-frequency tracking)",
+      "source_doi": "10.5281/zenodo.16741479",
+      "source_url": "https://doi.org/10.5281/zenodo.16741479",
+      "adapter": "scripts/adapters/carbon_microelectrode_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 4220,
+          "sha256": "b97105e374dce27dd58824274b0248ffb9a0ec4bcd213cd1f12dce405056ed0b"
+        },
+        "truth.csv": {
+          "bytes": 96,
+          "sha256": "d1b557268ef406e37a080abf847263f4f22c4bf84f44e489e924bff2eab5f781"
+        }
+      }
+    },
+    {
+      "bank": "impedance-mixed",
+      "sector": "materials-devices",
+      "spectra": 3,
+      "points": 170,
+      "source": "Zenodo 10.5281/zenodo.10794584 (impedance of Li-ion, LiFePO4 and redox-flow systems in one record)",
+      "source_doi": "10.5281/zenodo.10794584",
+      "source_url": "https://doi.org/10.5281/zenodo.10794584",
+      "adapter": "scripts/adapters/impedance_mixed.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 8828,
+          "sha256": "305f1401ff1a151d4c016f0553b5bb309e391d7ddfef4380ed800ba6507907db"
+        },
+        "truth.csv": {
+          "bytes": 176,
+          "sha256": "ab6ac730a7d3f3f7319d784c9cde1a5b8373f40e08c0dbd00cf99028776f9ca7"
+        }
+      }
+    },
+    {
+      "bank": "porous-microelectrode-eis",
+      "sector": "materials-devices",
+      "spectra": 9,
+      "points": 1036,
+      "source": "Zenodo 10.5281/zenodo.18184436 (3D porous microelectrode; EC-Lab PEIS characterization)",
+      "source_doi": "10.5281/zenodo.18184436",
+      "source_url": "https://doi.org/10.5281/zenodo.18184436",
+      "adapter": "scripts/adapters/porous_microelectrode_eis.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 50567,
+          "sha256": "bc898abb59d7683226466a4350765642a4678af1157fa2b340ffcb989bd64ed5"
+        },
+        "truth.csv": {
+          "bytes": 475,
+          "sha256": "fb0f0b06f8dbc71cbadae7f2666ed958e799d892c85872f7c1cfffd9bccff6ea"
+        }
+      }
+    },
+    {
+      "bank": "single-dispersion",
+      "sector": "materials-devices",
+      "spectra": 1457,
+      "points": 328260,
+      "source": "Zenodo 10.5281/zenodo.15795175 (single-dispersion bioimpedance measurements compilation, 1457 records)",
+      "source_doi": "10.5281/zenodo.15795175",
+      "source_url": "https://doi.org/10.5281/zenodo.15795175",
+      "adapter": "scripts/adapters/single_dispersion.py",
+      "files": {
+        "labels.csv": {
+          "bytes": 61952,
+          "sha256": "12c7affb70e8c602bc541aed8ac00058eb53f461acc1f867d157c09bb3761d3f"
+        },
+        "spectra.csv": {
+          "bytes": 15445466,
+          "sha256": "a205f24bfd315e6cc1504a61d9459f8ca33c0233bc824a91e0a8abdc823efae7"
+        },
+        "truth.csv": {
+          "bytes": 74106,
+          "sha256": "e7c75dc1fa7f9f77196863bb3937ab9af09cf55ea693c658c1d88cb3349b2f0c"
+        }
+      }
+    },
+    {
+      "bank": "eis-gpt",
+      "sector": "synthetic",
+      "spectra": 81000,
+      "points": 4050000,
+      "source": "Zenodo 10.5281/zenodo.19994257 (EIS-GPT training corpus: 81 000 synthetic spectra, 50 points each, 1 Hz-100 kHz)",
+      "source_doi": "10.5281/zenodo.19994257",
+      "source_url": "https://doi.org/10.5281/zenodo.19994257",
+      "adapter": "scripts/adapters/eis_gpt.py",
+      "files": {
+        "spectra.csv": {
+          "bytes": 306929133,
+          "sha256": "b9f748447810767aaa442985472019cfe0a15b394a4ea7321c6f86da22a6a4c5"
+        },
+        "truth.csv": {
+          "bytes": 2673034,
+          "sha256": "2799c8e5adb64079c137d80709cb28f9c3ccd088e995c0839fc407f6ac7d8082"
+        }
+      }
+    },
+    {
+      "bank": "frozen500",
+      "sector": "synthetic",
+      "spectra": 512,
+      "points": 20992,
+      "source": "eis-pipeline examples/frozen_benchmark.rs",
+      "source_doi": null,
+      "source_url": null,
+      "adapter": "crates/eis-pipeline/examples/frozen_benchmark.rs",
+      "files": {
+        "spectra.csv": {
+          "bytes": 1606973,
+          "sha256": "767b800980383e8a0bdeb67127b866e331b7da5d5bbbdf9abf8695b7a5bb18c6"
+        },
+        "truth.csv": {
+          "bytes": 79652,
+          "sha256": "cdab9136fbd08d593ed5a80f19b5ce94eba111797c55525af4d3659956f543e6"
+        }
+      }
+    }
+  ]
 }

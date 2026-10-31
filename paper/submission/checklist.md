@@ -30,6 +30,8 @@
 - [x] Identifiability limited to the local covariance warning.
 - [x] Authors, affiliation and corresponding author added (PI confirmation pending).
 - [x] Numeric reference system and dataset citations added; [ ] DOIs checked by a human.
+- [x] Single normalized dataset DOI inserted in the manuscript, data availability, datasets README and CITATION.cff.
+- [ ] Optional: ask Zenodo support to remove the seven superseded sector records (`corpus/legacy/DELETION-REQUEST.md`).
 - [ ] Figures inspected at final resolution.
 - [ ] Track changes and comments removed.
 - [ ] Files opened from a clean environment.

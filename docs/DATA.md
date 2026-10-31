@@ -35,13 +35,14 @@ truth:
 
 The full source catalogue (45 adapter slugs, 48 banks, 142 691 spectra) is
 summarised in the manuscript's data-availability statement. The complete corpus
-is published as seven sector datasets; `corpus/manifest.json` records every
-bank, source, size and checksum, `corpus/sectors/` splits the banks by sector,
-`corpus/DOIS.md` lists the seven Zenodo DOIs and `corpus/ZENODO.md` describes
-the deposit. The paper repository keeps the
-exact evaluated subset under `datasets/`, not the whole raw catalogue. The
-repository does not claim that every catalogued source was used in every
-campaign.
+is published as a single normalized Zenodo dataset
+(`10.5281/zenodo.23835930`); it contains the engine-ready spectra, labels,
+per-bank source/transformation manifests, one `CHECKSUMS.txt` and the licence
+notes. `corpus/manifest.json` mirrors the global manifest, `corpus/DOI.md`
+records the DOI and `corpus/ZENODO.md` describes the deposit. The paper
+repository keeps the exact evaluated subset under `datasets/`, not the whole raw
+catalogue. The repository does not claim that every catalogued source was used
+in every campaign.
 
 ## 2. Banks and roles
 

@@ -75,18 +75,14 @@ sha256sum -c datasets/CHECKSUMS.txt
 
 ## Complete corpus
 
-The complete 142 691-spectrum corpus is published as seven sector datasets in
-Zenodo:
+The complete corpus is published as a single normalized dataset in Zenodo:
 
-| sector | spectra | DOI |
+| dataset | spectra | DOI |
 | --- | ---: | --- |
-| batteries | 53 954 | [10.5281/zenodo.23826660](https://doi.org/10.5281/zenodo.23826660) |
-| corrosion-coatings | 3 146 | [10.5281/zenodo.23826618](https://doi.org/10.5281/zenodo.23826618) |
-| fuel-cells | 138 | [10.5281/zenodo.23826598](https://doi.org/10.5281/zenodo.23826598) |
-| biosensors | 1 227 | [10.5281/zenodo.23826592](https://doi.org/10.5281/zenodo.23826592) |
-| biointerfaces-tissue | 1 244 | [10.5281/zenodo.23826587](https://doi.org/10.5281/zenodo.23826587) |
-| materials-devices | 1 470 | [10.5281/zenodo.23826566](https://doi.org/10.5281/zenodo.23826566) |
-| synthetic | 81 512 | [10.5281/zenodo.23826579](https://doi.org/10.5281/zenodo.23826579) |
+| normalized complete corpus | 142 691 | [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930) |
 
-See `corpus/DOIS.md` for record links and `corpus/ZENODO.md` for the deposit
-metadata.
+The record contains the engine-ready spectra for all 48 banks, with the source
+DOI/URL, adapter and transformation in each bank manifest, plus one
+`CHECKSUMS.txt` and the licence notes. The raw source archives are not
+redistributed. See `corpus/DOI.md` for the record links and `corpus/ZENODO.md`
+for the deposit metadata.

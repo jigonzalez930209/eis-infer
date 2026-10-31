@@ -1,0 +1,45 @@
+{
+  "title": "EIS corpus — normalized engine-ready spectra (v1)",
+  "upload_type": "dataset",
+  "publication_date": "2026-10-31",
+  "description": "Normalized, engine-ready electrochemical impedance spectroscopy corpus: 142,691 spectra in 48 banks and 7 sectors. Every bank contains the exact tidy spectra used by the engine (id,label,frequency_hz,z_re,z_im), the published circuit labels where available, optional parameters/metadata, and a manifest with the source DOI/URL, adapter and transformation notes. The raw source archives are not redistributed. The record also includes a format guide, a provenance table, licence notes and a combined CHECKSUMS.txt; the archive includes validation tools. The selection, arrangement, normalization, manifests and checksums are CC BY 4.0; the normalized spectra are derived from the sources and each source retains its own licence.",
+  "creators": [
+    {
+      "name": "González, José Iván",
+      "affiliation": "Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires"
+    }
+  ],
+  "keywords": [
+    "electrochemical impedance spectroscopy",
+    "EIS",
+    "equivalent circuit",
+    "normalized dataset",
+    "batteries",
+    "corrosion",
+    "fuel cells",
+    "biosensors",
+    "biointerfaces",
+    "materials"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jigonzalez930209/eis-infer",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Normalized spectra, not raw source archives. Source references and transformation notes are in PROVENANCE.md and in each bank manifest.",
+  "files": [
+    "eis-corpus-normalized-v1.tar.zst",
+    "README.md",
+    "FORMAT.md",
+    "PROVENANCE.md",
+    "LICENSE-NOTES.md",
+    "manifest.json",
+    "CHECKSUMS.txt"
+  ]
+}
