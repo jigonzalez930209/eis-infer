@@ -1,0 +1,193 @@
+{
+  "sector": "biosensors",
+  "banks": [
+    {
+      "bank": "ammonia-gas-sensor",
+      "sector": "biosensors",
+      "spectra": 80,
+      "files": 7,
+      "bytes": 1876556,
+      "source_dirs": [
+        "benchmarks/ammonia-gas-sensor",
+        "data/real/ammonia-gas-sensor"
+      ],
+      "source": "Zenodo 10.5281/zenodo.20341379 (Fe3O4@MoS2/MoO3/rGO nanocomposite ammonia gas sensor; EIS at 100 C under N2/NH3/synthetic air)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/ammonia-gas-sensor.sha256"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "sector": "biosensors",
+      "spectra": 945,
+      "files": 951,
+      "bytes": 20052092,
+      "source_dirs": [
+        "benchmarks/candida-aptasensor",
+        "data/real/candida-aptasensor",
+        "data/real/candida-aptasensor/dataset",
+        "data/real/candida-aptasensor/dataset/2E",
+        "data/real/candida-aptasensor/dataset/3E"
+      ],
+      "source": "Figshare 10.6084/m9.figshare.30986587 (impedimetric aptasensor for Candida albicans; VersaStudio EIS exports)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/candida-aptasensor.sha256"
+    },
+    {
+      "bank": "cavallaro-pathogens",
+      "sector": "biosensors",
+      "spectra": 84,
+      "files": 8,
+      "bytes": 1470843,
+      "source_dirs": [
+        "benchmarks/cavallaro-pathogens",
+        "data/real/cavallaro-pathogens"
+      ],
+      "source": "Zenodo 10.5281/zenodo.10719208 (Listeria / E. coli electrochemical sensor calibration; VersaStudio exports)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/cavallaro-pathogens.sha256"
+    },
+    {
+      "bank": "jaric-mmp2",
+      "sector": "biosensors",
+      "spectra": 84,
+      "files": 571,
+      "bytes": 44849284,
+      "source_dirs": [
+        "benchmarks/jaric-mmp2",
+        "data/real/jaric-mmp2",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/Biosensor functionalization",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/Electrode preparation",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/Graphene oxide deposition and reduction",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Conference - Eurosensors/MMP-2 biosensor testing",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2022/Microfluidic chip 3D printing/AutoCAD drawings",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor functionalization",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor functionalization/EIS fitting",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor selectivity testing/EIS fitting",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor selectivity testing/Octave figures",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor selectivity testing/Raw data",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor sensitivity testing/EIS fitting",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor sensitivity testing/Octave figures",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Biosensor sensitivity testing/Raw data",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/GO reduction optimization/EIS fitting",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/GO reduction optimization/Octave figures",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/GO reduction optimization/Raw data",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2023/Paper - Talanta/Raman data",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Biosensor specificity - MMP-9",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Biosensor specificity - MMP-9/EIS fitting",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Biosensor specificity - MMP-9/Octave figures",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Real samples testing",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Real samples testing/EIS fitting",
+        "data/real/jaric-mmp2/Jaric, Eurosensors conf 2023 and Talanta 2024/2024/Paper revision - Talanta/Real samples testing/Octave figures"
+      ],
+      "source": "Zenodo 10.5281/zenodo.13857064 (MMP-2 aptasensor on graphene IDE; Eurosensors 2023 / Talanta 2024 exports)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/jaric-mmp2.sha256"
+    },
+    {
+      "bank": "kana-aptasensor",
+      "sector": "biosensors",
+      "spectra": 3,
+      "files": 17,
+      "bytes": 3291950,
+      "source_dirs": [
+        "benchmarks/kana-aptasensor",
+        "data/real/kana-aptasensor"
+      ],
+      "source": "Zenodo 10.5281/zenodo.15128334 (kanamycin aptasensor; impedance spectroscopy before/after immobilization and blocking)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/kana-aptasensor.sha256"
+    },
+    {
+      "bank": "microneedle-eis",
+      "sector": "biosensors",
+      "spectra": 1,
+      "files": 24,
+      "bytes": 26213847,
+      "source_dirs": [
+        "benchmarks/microneedle-eis",
+        "data/real/microneedle-eis"
+      ],
+      "source": "Zenodo 10.5281/zenodo.13381456 (wearable microneedle graphene FET sensor; microneedle impedance spectrum)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/microneedle-eis.sha256"
+    },
+    {
+      "bank": "oect-il6",
+      "sector": "biosensors",
+      "spectra": 2,
+      "files": 27,
+      "bytes": 115000188,
+      "source_dirs": [
+        "benchmarks/oect-il6",
+        "data/real/oect-il6",
+        "data/real/oect-il6/Data/Figure 2",
+        "data/real/oect-il6/Data/Figure 3",
+        "data/real/oect-il6/Data/Figure 4",
+        "data/real/oect-il6/Data/Figure 5",
+        "data/real/oect-il6/Data/SI/Figure S1",
+        "data/real/oect-il6/Data/SI/Figure S2",
+        "data/real/oect-il6/Data/SI/Figure S3",
+        "data/real/oect-il6/Data/SI/Figure S5"
+      ],
+      "source": "Zenodo 10.5281/zenodo.10053241 (OECT aptasensor for interleukin-6; electrode interface impedance)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/oect-il6.sha256"
+    },
+    {
+      "bank": "rgo-egt-immunosensor",
+      "sector": "biosensors",
+      "spectra": 3,
+      "files": 10,
+      "bytes": 1182047,
+      "source_dirs": [
+        "benchmarks/rgo-egt-immunosensor",
+        "data/real/rgo-egt-immunosensor"
+      ],
+      "source": "Zenodo 10.5281/zenodo.8138121 (reduced graphene oxide electrolyte-gated transistor immunosensor; EIS during functionalization)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/rgo-egt-immunosensor.sha256"
+    },
+    {
+      "bank": "skin-contact-impedance",
+      "sector": "biosensors",
+      "spectra": 16,
+      "files": 31,
+      "bytes": 467820,
+      "source_dirs": [
+        "benchmarks/skin-contact-impedance",
+        "data/real/skin-contact-impedance"
+      ],
+      "source": "Zenodo 10.5281/zenodo.17691766 (skin contact impedance of MXene-based Ecoflex dry electrodes for sEMG)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/skin-contact-impedance.sha256"
+    },
+    {
+      "bank": "textrode-mxene",
+      "sector": "biosensors",
+      "spectra": 7,
+      "files": 17,
+      "bytes": 198990,
+      "source_dirs": [
+        "benchmarks/textrode-mxene",
+        "data/real/textrode-mxene"
+      ],
+      "source": "Zenodo 10.5281/zenodo.17691812 (MXene-based Ecoflex dry electrodes; textrode EIS with reference textile electrode)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/textrode-mxene.sha256"
+    },
+    {
+      "bank": "tullii-p3ht",
+      "sector": "biosensors",
+      "spectra": 2,
+      "files": 6,
+      "bytes": 24431,
+      "source_dirs": [
+        "benchmarks/tullii-p3ht",
+        "data/real/tullii-p3ht"
+      ],
+      "source": "Zenodo 10.5281/zenodo.3837333 (P3HT on flat/pillar ITO; organic biointerface EIS)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/tullii-p3ht.sha256"
+    }
+  ]
+}

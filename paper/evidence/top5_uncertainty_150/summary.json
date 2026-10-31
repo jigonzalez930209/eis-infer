@@ -1,5 +1,5 @@
 {
-  "campaign": "top5-per-model-uncertainty",
+  "campaign": "top5-per-model-uncertainty-raw-aicc",
   "sample": 150,
   "spectra_ok": 150,
   "bootstrap_samples": 20,
@@ -7,44 +7,41 @@
   "starts": 128,
   "models": 750,
   "with_report": 750,
-  "bootstrap_success": 9732,
+  "bootstrap_success": 10602,
   "bootstrap_requested": 15000,
-  "profiles": 5702,
-  "profiles_finite": 5472,
+  "profiles": 5956,
+  "profiles_finite": 5782,
   "by_rank": {
     "1": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.7006666666666667,
-      "profile_finite_rate": 0.9915057915057915
+      "bootstrap_success_rate": 0.8233333333333334,
+      "profile_finite_rate": 0.9715415019762846
     },
     "2": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.6293333333333333,
-      "profile_finite_rate": 0.9722448979591837
+      "bootstrap_success_rate": 0.718,
+      "profile_finite_rate": 0.9865659109991604
     },
     "3": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.692,
-      "profile_finite_rate": 0.9247594050743657
+      "bootstrap_success_rate": 0.6886666666666666,
+      "profile_finite_rate": 0.9774247491638796
     },
     "4": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.621,
-      "profile_finite_rate": 0.944603629417383
+      "bootstrap_success_rate": 0.6456666666666667,
+      "profile_finite_rate": 0.9494097807757167
     },
     "5": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.601,
-      "profile_finite_rate": 0.9586693548387096
+      "bootstrap_success_rate": 0.6583333333333333,
+      "profile_finite_rate": 0.9686940966010733
     }
   },
-  "status": {
-    "ok": 150
-  },
-  "notes": "150 confirmation spectra, 128 starts, quick candidate set, per-model bootstrap/profile."
+  "note": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points."
 }

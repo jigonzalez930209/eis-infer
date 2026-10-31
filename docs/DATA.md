@@ -34,8 +34,13 @@ truth:
 | Zenodo 21700 | real 21700 NMC811 EIS batch | `10.5281/zenodo.15422339` |
 
 The full source catalogue (45 adapter slugs, 48 banks, 142 691 spectra) is
-summarised in the manuscript's data-availability statement. The repository
-does not claim that every catalogued source was used in every campaign.
+summarised in the manuscript's data-availability statement. The complete corpus
+is published as seven sector datasets; `corpus/manifest.json` records every
+bank, source, size and checksum, `corpus/sectors/` splits the banks by sector,
+and `corpus/ZENODO.md` describes the deposit. The paper repository keeps the
+exact evaluated subset under `datasets/`, not the whole raw catalogue. The
+repository does not claim that every catalogued source was used in every
+campaign.
 
 ## 2. Banks and roles
 

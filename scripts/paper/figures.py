@@ -206,7 +206,7 @@ def fig04_top5() -> None:
         )
     axes[0].set_xscale("log")
     axes[0].set_yscale("log")
-    axes[0].set_xlabel("maximum relative production Top-5 spread")
+    axes[0].set_xlabel("maximum relative raw Top-5 spread")
     axes[0].set_ylabel("held-out relative RMSE")
     axes[0].set_title("A", loc="left", weight="bold")
     axes[0].legend(frameon=False, fontsize=6, markerscale=2)
@@ -266,7 +266,7 @@ def fig07_identifiability() -> None:
     counts = [states["by_state"][name] for name in names]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
     axes[0].barh(names, counts, color=[GREEN, GREY, ORANGE, BLUE][: len(names)])
-    axes[0].set_xlabel("parameters (of 5 702)")
+    axes[0].set_xlabel(f"parameters (of {states['parameters']:,})")
     axes[0].invert_yaxis()
     ranks = list(uncertainty["by_rank"])
     bootstrap = [pct(uncertainty["by_rank"][rank]["bootstrap_success_rate"]) for rank in ranks]

@@ -3507,6 +3507,336 @@
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
+    },
+    {
+      "id": "R-IDENT-STABLE",
+      "label": "Within-model stable parameters",
+      "kind": "count",
+      "value": 2267,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2 267",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-TOPOLOGY",
+      "label": "Topology-dependent parameters",
+      "kind": "count",
+      "value": 2599,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2 599",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-BOUND",
+      "label": "Bound-limited parameters",
+      "kind": "count",
+      "value": 295,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "295",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-NONID",
+      "label": "Not-identifiable parameters",
+      "kind": "count",
+      "value": 795,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "795",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-PARAMS",
+      "label": "Parameters in the per-model campaign",
+      "kind": "count",
+      "value": 5956,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5 956",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-SPECTRA",
+      "label": "Spectra in the per-model campaign",
+      "kind": "count",
+      "value": 150,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "150",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-MODELS",
+      "label": "Models in the per-model campaign",
+      "kind": "count",
+      "value": 750,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "750",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-BOOTSTRAP",
+      "label": "Bootstrap success",
+      "kind": "rate",
+      "value": 0.7068,
+      "numerator": 10602,
+      "denominator": 15000,
+      "rate": 0.7068,
+      "ci95": null,
+      "display": "70.7 % (10 602/15 000)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-PROFILES",
+      "label": "Finite profile likelihoods",
+      "kind": "rate",
+      "value": 0.970785762256548,
+      "numerator": 5782,
+      "denominator": 5956,
+      "rate": 0.970785762256548,
+      "ci95": null,
+      "display": "97.1 % (5 782/5 956)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-IDENT-TOPO-SPECTRA",
+      "label": "Spectra with at least one topology-dependent parameter",
+      "kind": "rate",
+      "value": 0.9733333333333334,
+      "numerator": 146,
+      "denominator": 150,
+      "rate": 0.9733333333333334,
+      "ci95": null,
+      "display": "146/150",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "identifiability",
+      "status": "certified",
+      "notes": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points.",
+      "source": {
+        "files": [
+          "paper/evidence/identifiability_states/summary.json",
+          "paper/evidence/top5_uncertainty_150/summary.json"
+        ],
+        "json_pointers": [
+          "/by_state",
+          "/"
+        ],
+        "script": "scripts/reproduce/identifiability_states.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-30"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     }
   ],
   "generated_from": {

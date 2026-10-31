@@ -1,0 +1,34 @@
+{
+  "sector": "synthetic",
+  "banks": [
+    {
+      "bank": "eis-gpt",
+      "sector": "synthetic",
+      "spectra": 81000,
+      "files": 9,
+      "bytes": 360020584,
+      "source_dirs": [
+        "benchmarks/eis-gpt",
+        "data/real/eis-gpt"
+      ],
+      "source": "Zenodo 10.5281/zenodo.19994257 (EIS-GPT training corpus: 81 000 synthetic spectra, 50 points each, 1 Hz-100 kHz)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/eis-gpt.sha256"
+    },
+    {
+      "bank": "frozen500",
+      "sector": "synthetic",
+      "spectra": 512,
+      "files": 519,
+      "bytes": 3395543,
+      "source_dirs": [
+        "benchmarks/frozen500",
+        "benchmarks/frozen500/pipeline",
+        "benchmarks/frozen500/pipeline/spectra"
+      ],
+      "source": "",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/frozen500.sha256"
+    }
+  ]
+}

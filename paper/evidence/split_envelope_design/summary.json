@@ -22,57 +22,57 @@
     "interleaved": {
       "runs": 300,
       "median_test_relative_rmse": 0.006611421157618743,
-      "median_relative_spread": 0.008941414797255033,
-      "median_max_relative_spread": 0.1824963645660155,
+      "median_relative_spread": 0.015052424077116466,
+      "median_max_relative_spread": 0.28420942064868326,
       "median_models": 5.0,
       "abstentions": 2,
-      "envelope_fraction": 0.9933333333333333
+      "envelope_fraction": 0.9866666666666667
     },
     "block": {
       "runs": 300,
       "median_test_relative_rmse": 0.00338588974779487,
-      "median_relative_spread": 0.0167439448460395,
-      "median_max_relative_spread": 0.077582464573208,
+      "median_relative_spread": 0.029238557249136245,
+      "median_max_relative_spread": 0.13256167445610129,
       "median_models": 5.0,
       "abstentions": 26,
-      "envelope_fraction": 0.9133333333333333
+      "envelope_fraction": 0.9066666666666666
     },
     "high-tail": {
       "runs": 300,
       "median_test_relative_rmse": 0.032221511213145856,
-      "median_relative_spread": 0.04833709365633534,
-      "median_max_relative_spread": 0.7585002923635369,
+      "median_relative_spread": 0.027806281142598806,
+      "median_max_relative_spread": 0.2951400967355842,
       "median_models": 5.0,
       "abstentions": 0,
-      "envelope_fraction": 1.0
+      "envelope_fraction": 0.9866666666666667
     },
     "low-tail": {
       "runs": 300,
       "median_test_relative_rmse": 0.01750355626178708,
-      "median_relative_spread": 0.0830532458184149,
-      "median_max_relative_spread": 1.2501913549234471,
-      "median_models": 5.0,
+      "median_relative_spread": 0.0561576297304964,
+      "median_max_relative_spread": 0.890274199717695,
+      "median_models": 5,
       "abstentions": 2,
-      "envelope_fraction": 0.9933333333333333
+      "envelope_fraction": 0.9833333333333333
     },
     "random-log-frequency": {
       "runs": 300,
       "median_test_relative_rmse": 0.004148009037936839,
-      "median_relative_spread": 0.010282103658981554,
-      "median_max_relative_spread": 0.1635190022933235,
+      "median_relative_spread": 0.013912082161503487,
+      "median_max_relative_spread": 0.1764458035662097,
       "median_models": 5,
       "abstentions": 17,
-      "envelope_fraction": 0.9433333333333334
+      "envelope_fraction": 0.9333333333333333
     },
     "leave-one-decade-out": {
       "runs": 300,
       "median_test_relative_rmse": 0.005304484081872602,
-      "median_relative_spread": 0.02119565985773206,
-      "median_max_relative_spread": 0.1161884367916047,
-      "median_models": 5.0,
+      "median_relative_spread": 0.028076731759831264,
+      "median_max_relative_spread": 0.17173763338658998,
+      "median_models": 5,
       "abstentions": 26,
-      "envelope_fraction": 0.9133333333333333
+      "envelope_fraction": 0.9033333333333333
     }
   },
-  "notes": "1024 starts, full candidate mode, 300 design spectra, production Top-5 envelope on 20 % held-out points."
+  "notes": "1024 starts, full candidate mode, 300 design spectra, raw AICc Top-5 envelope on 20 % held-out points."
 }

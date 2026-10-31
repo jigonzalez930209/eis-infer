@@ -204,7 +204,19 @@ fn top5_envelope(
     let mut seen = std::collections::BTreeSet::new();
     let mut series = Vec::new();
     let mut metrics = Vec::new();
-    for candidate in ranked.iter().filter(|entry| entry.discarded.is_none()) {
+    // The prediction envelope is the raw AICc Top-5, before the parsimony
+    // policy; `ranked` is in policy order, so sort a copy by AICc first.
+    let mut raw = ranked
+        .iter()
+        .filter(|entry| entry.converged && entry.discarded.is_none())
+        .collect::<Vec<_>>();
+    raw.sort_by(|left, right| {
+        left.statistics
+            .aicc
+            .total_cmp(&right.statistics.aicc)
+            .then_with(|| left.name.cmp(&right.name))
+    });
+    for candidate in raw {
         let canonical = candidate
             .circuit
             .parse::<Circuit>()

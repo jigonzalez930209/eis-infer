@@ -1,0 +1,63 @@
+{
+  "sector": "materials-devices",
+  "banks": [
+    {
+      "bank": "carbon-microelectrode-eis",
+      "sector": "materials-devices",
+      "spectra": 1,
+      "files": 5,
+      "bytes": 3035903,
+      "source_dirs": [
+        "benchmarks/carbon-microelectrode-eis",
+        "data/real/carbon-microelectrode-eis"
+      ],
+      "source": "Zenodo 10.5281/zenodo.16741479 (carbon microelectrode impedance; full EIS spectrum plus single-frequency tracking)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/carbon-microelectrode-eis.sha256"
+    },
+    {
+      "bank": "impedance-mixed",
+      "sector": "materials-devices",
+      "spectra": 3,
+      "files": 18,
+      "bytes": 178684,
+      "source_dirs": [
+        "benchmarks/impedance-mixed",
+        "data/real/impedance-mixed"
+      ],
+      "source": "Zenodo 10.5281/zenodo.10794584 (impedance of Li-ion, LiFePO4 and redox-flow systems in one record)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/impedance-mixed.sha256"
+    },
+    {
+      "bank": "porous-microelectrode-eis",
+      "sector": "materials-devices",
+      "spectra": 9,
+      "files": 15,
+      "bytes": 609349,
+      "source_dirs": [
+        "benchmarks/porous-microelectrode-eis",
+        "data/real/porous-microelectrode-eis",
+        "data/real/porous-microelectrode-eis/EIS"
+      ],
+      "source": "Zenodo 10.5281/zenodo.18184436 (3D porous microelectrode; EC-Lab PEIS characterization)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/porous-microelectrode-eis.sha256"
+    },
+    {
+      "bank": "single-dispersion",
+      "sector": "materials-devices",
+      "spectra": 1457,
+      "files": 207,
+      "bytes": 16645185,
+      "source_dirs": [
+        "benchmarks/single-dispersion",
+        "benchmarks/single-dispersion/pipeline",
+        "benchmarks/single-dispersion/pipeline/spectra"
+      ],
+      "source": "Zenodo 10.5281/zenodo.15795175 (single-dispersion bioimpedance measurements compilation, 1457 records)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/single-dispersion.sha256"
+    }
+  ]
+}

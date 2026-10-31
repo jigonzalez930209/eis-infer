@@ -4,7 +4,7 @@
 schemes, 1,800 runs. **Starts:** 1,024. **Mode:** full.
 
 The envelope is the minimum-to-maximum complex prediction of the
-**production Top-5** models at each held-out frequency. It is a disagreement
+**raw AICc Top-5** models at each held-out frequency. It is a disagreement
 envelope, not a calibrated predictive interval. The selected model is fitted on
 the training indices only; the test indices never enter candidate generation,
 fitting or selection.

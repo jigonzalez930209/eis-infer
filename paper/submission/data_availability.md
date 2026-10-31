@@ -10,4 +10,7 @@ summaries and the final tables are in `paper/manifests/`, `paper/evidence/` and
 `paper/results_registry.json`.
 
 Per-spectrum campaign reports are large and regenerable from the committed
-inputs; they are not committed.
+inputs; they are not committed. The complete 142 691-spectrum corpus is
+published separately as seven sector datasets; `corpus/` contains the sector
+manifests, source checksums and Zenodo metadata, and `corpus/ZENODO.md`
+documents the deposit.

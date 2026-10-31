@@ -1,0 +1,31 @@
+{
+  "title": "EIS corpus \u2014 biointerfaces tissue sector",
+  "upload_type": "dataset",
+  "publication_date": "2026-10-30",
+  "description": "Electrochemical impedance spectroscopy corpus, biointerfaces-tissue sector. 1244 spectra across 3 banks, with source manifests, labels and checksums. The compilation metadata are CC BY 4.0; source data retain their original licences (see LICENSE-NOTES.md).",
+  "creators": [
+    {
+      "name": "Gonz\u00e1lez, Jos\u00e9 Iv\u00e1n",
+      "affiliation": "Facultad de Farmacia y Bioqu\u00edmica, Universidad de Buenos Aires"
+    }
+  ],
+  "keywords": [
+    "electrochemical impedance spectroscopy",
+    "EIS",
+    "equivalent circuit",
+    "biointerfaces-tissue"
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jigonzalez930209/eis-infer-paper",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Source identifiers and original licences are in each bank manifest; the deposit is a normalized evaluation corpus, not a re-licensing of the original archives.",
+  "files": [
+    "biointerfaces-tissue.tar.zst",
+    "biointerfaces-tissue.sha256"
+  ]
+}

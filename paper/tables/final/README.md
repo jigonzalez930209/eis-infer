@@ -10,9 +10,9 @@
 | `table03_evaluation_history.md` | `0662d3e91b266525…` | 459 |
 | `table04_stability.md` | `bd8404c411ee8228…` | 595 |
 | `table05_starts.md` | `ef82bc0bf1cb9a33…` | 875 |
-| `table06_prediction.md` | `e6fd062852a74e4d…` | 616 |
+| `table06_prediction.md` | `946a67e2b5462e25…` | 615 |
 | `table07_confirmations.md` | `8f900c98a98c6694…` | 709 |
-| `table08_identifiability.md` | `e1487e510490dc18…` | 461 |
+| `table08_identifiability.md` | `50f02614437af512…` | 462 |
 | `table09_drt.md` | `8ffd89b55e622554…` | 462 |
 | `table10_external.md` | `b4cc204d2ccd4f1b…` | 608 |
 | `table11_negative.md` | `aaebc12470cd2aee…` | 782 |

@@ -70,6 +70,21 @@ the primary evidence.
 | R-REPLICATION-150-TOP5 | 150 × 11 replication raw Top-5 stable | 16.7 % (25/150) |
 | R-REPLICATION-150-JACCARD | 150 × 11 replication median Top-5 Jaccard | 0.667 |
 
+## Identifiability (raw AICc Top-5)
+
+| ID | quantity | value |
+| --- | --- | --- |
+| R-IDENT-SPECTRA | Spectra | 150 |
+| R-IDENT-MODELS | Models | 750 |
+| R-IDENT-PARAMS | Parameters | 5 956 |
+| R-IDENT-STABLE | Within-model stable | 2 267 |
+| R-IDENT-TOPOLOGY | Topology-dependent | 2 599 |
+| R-IDENT-BOUND | Bound-limited | 295 |
+| R-IDENT-NONID | Not identifiable | 795 |
+| R-IDENT-BOOTSTRAP | Bootstrap success | 70.7 % (10 602/15 000) |
+| R-IDENT-PROFILES | Finite profile likelihoods | 97.1 % (5 782/5 956) |
+| R-IDENT-TOPO-SPECTRA | Spectra with at least one topology-dependent parameter | 146/150 |
+
 ## Predictive validation (24 spectra × 9 schemes = 216 runs)
 
 | ID | quantity | value |

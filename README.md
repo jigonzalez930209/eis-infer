@@ -67,6 +67,7 @@ that evidence and are never retyped.
 | `schemas/` | result, quality, split, Top-5 and decision contracts |
 | `docs/` | method, data, campaign map, multiseed protocol, reproducibility, limitations and runbook |
 | `datasets/` | exact evaluated spectra, labels and source manifests |
+| `corpus/` | sector manifests, checksums and Zenodo metadata for the complete corpus |
 | `reproduction/` | smoke data, expected outputs and checksums |
 | `scripts/` | build, verification and paper regeneration |
 

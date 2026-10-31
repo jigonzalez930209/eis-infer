@@ -1,0 +1,57 @@
+{
+  "campaign": "top5-identifiability-states-raw-aicc",
+  "split_id": "confirmation-150",
+  "root_seed": 42,
+  "start_budget": 128,
+  "bootstrap_samples": 20,
+  "profile_points": 11,
+  "refit": true,
+  "notes": "Every parameter of every raw-AICc Top-5 model receives a state. Topology-dependent uses disjoint profile intervals for the same parameter name across models. Seed sensitivity is not measured per parameter in this 150-spectrum confirmation campaign.",
+  "summary": {
+    "campaign": "top5-identifiability-states",
+    "spectra": 150,
+    "models": 750,
+    "parameters": 5956,
+    "by_state": {
+      "topology_dependent": 2599,
+      "not_identifiable": 795,
+      "within_model_stable": 2267,
+      "bound_limited": 295
+    },
+    "by_rank": {
+      "1": {
+        "topology_dependent": 578,
+        "not_identifiable": 115,
+        "within_model_stable": 528,
+        "bound_limited": 44
+      },
+      "2": {
+        "topology_dependent": 566,
+        "within_model_stable": 463,
+        "not_identifiable": 115,
+        "bound_limited": 47
+      },
+      "3": {
+        "topology_dependent": 540,
+        "within_model_stable": 431,
+        "not_identifiable": 151,
+        "bound_limited": 74
+      },
+      "4": {
+        "bound_limited": 73,
+        "topology_dependent": 470,
+        "within_model_stable": 423,
+        "not_identifiable": 220
+      },
+      "5": {
+        "not_identifiable": 194,
+        "topology_dependent": 445,
+        "within_model_stable": 422,
+        "bound_limited": 57
+      }
+    },
+    "topology_dependent_spectra": 146,
+    "seed_sensitivity": "not_measured_per_parameter",
+    "notes": "Every parameter of every raw-AICc Top-5 model receives a state. Topology-dependent uses disjoint profile intervals for the same parameter name across models. Seed sensitivity is not measured per parameter in this 150-spectrum confirmation campaign."
+  }
+}

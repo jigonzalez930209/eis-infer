@@ -1,0 +1,50 @@
+{
+  "sector": "fuel-cells",
+  "banks": [
+    {
+      "bank": "flexum-soec",
+      "sector": "fuel-cells",
+      "spectra": 108,
+      "files": 135,
+      "bytes": 1158444,
+      "source_dirs": [
+        "benchmarks/flexum-soec",
+        "data/real/flexum-soec",
+        "data/real/flexum-soec/research_data/data",
+        "data/real/flexum-soec/research_data/data/computational",
+        "data/real/flexum-soec/research_data/data/computational/H2O_flow_rate",
+        "data/real/flexum-soec/research_data/data/computational/H2O_supply",
+        "data/real/flexum-soec/research_data/data/computational/current_density",
+        "data/real/flexum-soec/research_data/data/computational/delamination_breakaway_corrosion",
+        "data/real/flexum-soec/research_data/data/computational/uniform&nonuniform_degradation_fuel_electrode",
+        "data/real/flexum-soec/research_data/data/experimental/test_700C_-075Acm2",
+        "data/real/flexum-soec/research_data/data/experimental/test_700C_-1Acm2"
+      ],
+      "source": "Figshare 10.11583/DTU.32852171 (FLEXUM WP2 SOEC impedance, DTU; 700 degC tests at -0.75 and -1 A/cm2)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/flexum-soec.sha256"
+    },
+    {
+      "bank": "realhyfc-pem",
+      "sector": "fuel-cells",
+      "spectra": 30,
+      "files": 124,
+      "bytes": 803874353,
+      "source_dirs": [
+        "benchmarks/realhyfc-pem",
+        "benchmarks/realhyfc-pem/pipeline-holdout",
+        "benchmarks/realhyfc-pem/pipeline-holdout/spectra",
+        "data/real/realhyfc-pem",
+        "data/real/realhyfc-pem/EIS/25A_6-3A_ampl_101_tst",
+        "data/real/realhyfc-pem/EIS/40A_12-6A_ampl_212A_tst",
+        "data/real/realhyfc-pem/EIS/50A_25-2A_ampl_454A_tst",
+        "data/real/realhyfc-pem/spatiallyResolvedEIS/ortsaufgeloest_25_8-8A_ampl_101_tst",
+        "data/real/realhyfc-pem/spatiallyResolvedEIS/ortsaufgeloest_40_17-6A_ampl_212A_tst",
+        "data/real/realhyfc-pem/spatiallyResolvedEIS/ortsaufgeloest_50A_35-2A_ampl_454_tst"
+      ],
+      "source": "Zenodo 10.5281/zenodo.19068126 (RealHyFC PEM stack: cell-level EIS per operating point)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/realhyfc-pem.sha256"
+    }
+  ]
+}

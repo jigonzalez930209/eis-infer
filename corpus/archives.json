@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-10-30",
+  "archives": [
+    {
+      "sector": "batteries",
+      "archive": "batteries.tar.zst",
+      "bytes": 3102645564,
+      "sha256": "f8410a25664bd3f04d625b0c62379671e9869cea7ce79ad0b6a845235c2cf59c",
+      "files": 12814
+    },
+    {
+      "sector": "corrosion-coatings",
+      "archive": "corrosion-coatings.tar.zst",
+      "bytes": 618256886,
+      "sha256": "fec9fb6b9331a120c11fbc88c812e2af25c5ce568ca18f619fc4ac6d994370ee",
+      "files": 3759
+    },
+    {
+      "sector": "fuel-cells",
+      "archive": "fuel-cells.tar.zst",
+      "bytes": 194518926,
+      "sha256": "2696c51df13014117d3f593260e1dec11b18b83c8924510baaeac5d923192aa2",
+      "files": 259
+    },
+    {
+      "sector": "biosensors",
+      "archive": "biosensors.tar.zst",
+      "bytes": 136905420,
+      "sha256": "3d75e7cc9ace0b8bc4cf51587b3b7c08a72ab0c3a552ecf2560d0c44cfca4f9a",
+      "files": 1669
+    },
+    {
+      "sector": "biointerfaces-tissue",
+      "archive": "biointerfaces-tissue.tar.zst",
+      "bytes": 107236250,
+      "sha256": "e373dd168c88e1d05f1641a8d9112d73c8283076d79d0c0096a6c7b15f32754f",
+      "files": 2325
+    },
+    {
+      "sector": "materials-devices",
+      "archive": "materials-devices.tar.zst",
+      "bytes": 5486292,
+      "sha256": "8287434400bbfb278226ced7236310c939046167486d5dbfa3cf67e26bb66b37",
+      "files": 245
+    },
+    {
+      "sector": "synthetic",
+      "archive": "synthetic.tar.zst",
+      "bytes": 117341295,
+      "sha256": "20ca2c679b957c0c9dcfdadc75dfa4f5384ca353d1ddb614200c9b85bda4adef",
+      "files": 528
+    }
+  ],
+  "release_dir": "eis-infer-paper-corpus-release"
+}

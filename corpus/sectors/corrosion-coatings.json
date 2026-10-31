@@ -1,0 +1,228 @@
+{
+  "sector": "corrosion-coatings",
+  "banks": [
+    {
+      "bank": "bronze-conservation",
+      "sector": "corrosion-coatings",
+      "spectra": 84,
+      "files": 79,
+      "bytes": 43250883,
+      "source_dirs": [
+        "benchmarks/bronze-conservation",
+        "benchmarks/bronze-conservation/pipeline-holdout",
+        "benchmarks/bronze-conservation/pipeline-holdout/spectra",
+        "data/real/bronze-conservation",
+        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co",
+        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Input spectra",
+        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Results all data 2.5 Hz",
+        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Results_82 data_ 2.5 Hz",
+        "data/real/bronze-conservation/Data-Driven Classification of Barrier Levels of Co/Results_84 data_0.01Hz"
+      ],
+      "source": "Mendeley 10.17632/tkdg8wvw4h.1 (bronze conservation coatings, 3 years urban exposure; |Z|+phase table)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/bronze-conservation.sha256"
+    },
+    {
+      "bank": "cobalt-corrosion",
+      "sector": "corrosion-coatings",
+      "spectra": 13,
+      "files": 19,
+      "bytes": 3987518,
+      "source_dirs": [
+        "benchmarks/cobalt-corrosion",
+        "benchmarks/cobalt-corrosion/pipeline-holdout",
+        "benchmarks/cobalt-corrosion/pipeline-holdout/spectra",
+        "data/real/cobalt-corrosion"
+      ],
+      "source": "Figshare 10.1021/acsomega.6c01299.s001 (cobalt corrosion/electrolysis in NaCl; VersaSTAT4 potentiostatic EIS)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/cobalt-corrosion.sha256"
+    },
+    {
+      "bank": "copper-inhibitors",
+      "sector": "corrosion-coatings",
+      "spectra": 4,
+      "files": 37,
+      "bytes": 12196582,
+      "source_dirs": [
+        "benchmarks/copper-inhibitors",
+        "data/real/copper-inhibitors",
+        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/AFM Data",
+        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/Electrochemical Impedance Spectroscopy Data",
+        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/Potentiodynamic Polarization Data",
+        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/SEM",
+        "data/real/copper-inhibitors/An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper/XRD Data"
+      ],
+      "source": "Mendeley 10.17632/mj6jd2cp75.4 (copper in 1 M acid with gum-arabic/alginate inhibitors; CHI604D A.C. impedance)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/copper-inhibitors.sha256"
+    },
+    {
+      "bank": "corrosion-bayesian",
+      "sector": "corrosion-coatings",
+      "spectra": 3,
+      "files": 3010,
+      "bytes": 376242708,
+      "source_dirs": [
+        "benchmarks/corrosion-bayesian",
+        "data/real/corrosion-bayesian",
+        "data/real/corrosion-bayesian/generated/Coating",
+        "data/real/corrosion-bayesian/generated/Passivating",
+        "data/real/corrosion-bayesian/generated/Uniform"
+      ],
+      "source": "Zenodo 10.5281/zenodo.13351508 (three corrosion regimes, characteristic spectra; arXiv 2407.20297)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/corrosion-bayesian.sha256"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "sector": "corrosion-coatings",
+      "spectra": 3000,
+      "files": 305,
+      "bytes": 15010617,
+      "source_dirs": [
+        "benchmarks/corrosion-bayesian-sets",
+        "benchmarks/corrosion-bayesian-sets/pipeline",
+        "benchmarks/corrosion-bayesian-sets/pipeline/spectra"
+      ],
+      "source": "Zenodo 10.5281/zenodo.13351508 (three canonical corrosion ECMs, 1 000 generated spectra each, 2 % noise)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/corrosion-bayesian-sets.sha256"
+    },
+    {
+      "bank": "gas-evolution-eis",
+      "sector": "corrosion-coatings",
+      "spectra": 4,
+      "files": 54,
+      "bytes": 91582593,
+      "source_dirs": [
+        "benchmarks/gas-evolution-eis",
+        "data/real/gas-evolution-eis",
+        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution",
+        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data",
+        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V1/CSV Data",
+        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V1/EC-Lab Data",
+        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V2/CSV Data",
+        "data/real/gas-evolution-eis/Dataset_Seidenberg_et_al_Impedance_Gas_Evolution/Raw Data/V2/EC-Lab Data"
+      ],
+      "source": "Zenodo 10.5281/zenodo.21890823 (physically motivated impedance expressions for EIS under gas evolution; experimental data)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/gas-evolution-eis.sha256"
+    },
+    {
+      "bank": "graphene-epoxy-corrosion",
+      "sector": "corrosion-coatings",
+      "spectra": 18,
+      "files": 9,
+      "bytes": 249792,
+      "source_dirs": [
+        "benchmarks/graphene-epoxy-corrosion",
+        "data/real/graphene-epoxy-corrosion"
+      ],
+      "source": "Zenodo 10.5281/zenodo.4985780 (corrosion resistance of graphene/waterborne epoxy coatings; EIS per immersion time)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/graphene-epoxy-corrosion.sha256"
+    },
+    {
+      "bank": "siox-pdms",
+      "sector": "corrosion-coatings",
+      "spectra": 13,
+      "files": 180,
+      "bytes": 73328671,
+      "source_dirs": [
+        "benchmarks/siox-pdms",
+        "benchmarks/siox-pdms/pipeline-holdout",
+        "benchmarks/siox-pdms/pipeline-holdout/spectra",
+        "data/real/siox-pdms",
+        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion",
+        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/Reference/NaCl deposition",
+        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/Reference/after exposure_overview",
+        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/SiOx-CVD+PDMS/after exposure_overview",
+        "data/real/siox-pdms/raw experimental data/Digital microscopy_atm corrosion/SiOx-CVD/after exposure_overview",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/Reference",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/SiOx-CVD",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/Chronoamperometry/SiOx-CVD+PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/Reference",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/SiOx-CVD",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/EIS (used for circuit fitting)/SiOx-CVD+PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/Reference",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/SiOx-CVD",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Anodic polarisation/SiOx-CVD+PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/Reference",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/SiOx-CVD",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Shown in manuscript/SiOx-CVD+PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/PDMS",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/Reference",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/SiOx-CVD",
+        "data/real/siox-pdms/raw experimental data/Electrochemistry/LSV/Cathodic+anodic polarisation/Used for Tafel evaluation/SiOx-CVD+PDMS",
+        "data/real/siox-pdms/raw experimental data/FE-SEM_EDX",
+        "data/real/siox-pdms/raw experimental data/PM-IRRAS/Baseline corrected data",
+        "data/real/siox-pdms/raw experimental data/PM-IRRAS/Raw data",
+        "data/real/siox-pdms/raw experimental data/XPS/Reihe A _Reference into CVD into CVD+PDMS/Reference Reihe A",
+        "data/real/siox-pdms/raw experimental data/XPS/Reihe A _Reference into CVD into CVD+PDMS/SiOx-CVD Reihe A",
+        "data/real/siox-pdms/raw experimental data/XPS/Reihe A _Reference into CVD into CVD+PDMS/SiOx-CVD+PDMS Reihe A",
+        "data/real/siox-pdms/raw experimental data/XPS/Reihe B_Reference into PDMS/PDMS_Reihe B",
+        "data/real/siox-pdms/raw experimental data/XPS/Reihe B_Reference into PDMS/Reference Reihe B",
+        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/CVD+PDMS/1. sample",
+        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/CVD+PDMS/2. sample",
+        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/PDMS/1. PDMS sample",
+        "data/real/siox-pdms/raw experimental data/XPS/Statistical measurements PDMS and CVD+PDMS/PDMS/2. PDMS sample"
+      ],
+      "source": "Zenodo 10.5281/zenodo.18494794 (SiOx-CVD + PDMS coatings on AlSi10Mg; Zahner potentiostatic EIS, 0.1 M NaCl)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/siox-pdms.sha256"
+    },
+    {
+      "bank": "thermo-electrochemical-cell",
+      "sector": "corrosion-coatings",
+      "spectra": 1,
+      "files": 7,
+      "bytes": 44355,
+      "source_dirs": [
+        "benchmarks/thermo-electrochemical-cell",
+        "data/real/thermo-electrochemical-cell"
+      ],
+      "source": "Zenodo 10.5281/zenodo.7467855 (impedance spectroscopy of a thermo-electrochemical cell; experimental + fit)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/thermo-electrochemical-cell.sha256"
+    },
+    {
+      "bank": "zr-alloys-14981665",
+      "sector": "corrosion-coatings",
+      "spectra": 6,
+      "files": 59,
+      "bytes": 150087458,
+      "source_dirs": [
+        "benchmarks/zr-alloys-14981665",
+        "data/real/zr-alloys-14981665",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/AESEC_RAW_FILES",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.10",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.11",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.12",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.2",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.3/Fig.3a",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.3/Fig.3b",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.4",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5a",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5b",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5c",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5d",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5e",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.5/Fig.5f",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.6",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.7",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.8",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/Fig.9",
+        "data/real/zr-alloys-14981665/zenodo_APSUC_2024/OCP_EIS_RAW_FILES"
+      ],
+      "source": "Zenodo 10.5281/zenodo.14981665 (TiMo / TiMoZr passive films, OCP-EIS protocol; Autolab Nova .irf)",
+      "license": "see source record; compilation metadata CC BY 4.0",
+      "checksums": "corpus/checksums/zr-alloys-14981665.sha256"
+    }
+  ]
+}

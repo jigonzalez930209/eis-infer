@@ -103,7 +103,7 @@ separation explicit.
 3. **Multiseed stability.** Every change between seeds is classified, so
    instability is reported as a mechanism, not as noise.
 4. **Train-only predictive disagreement.** Prediction is evaluated on held-out
-   frequencies and reported as a production Top-5 envelope, never as a calibrated interval.
+   frequencies and reported as a raw AICc Top-5 envelope, never as a calibrated interval.
 5. **Topology-conditioned identifiability.** Parameter reliability is reported
    per model, and mixed Top-5 sets emit `TopologyDependent`.
 
@@ -326,7 +326,7 @@ promote a consensus selector.
 
 A deterministic split removes a fraction of the frequencies before fitting. The
 pipeline fits only the train indices, selects on training evidence and evaluates
-the selected model on the test indices. For the production Top-5 set $\mathcal{T}_5$, the
+the selected model on the test indices. For the raw AICc Top-5 set $\mathcal{T}_5$, the
 disagreement at a held-out frequency is
 
 $$
@@ -442,7 +442,7 @@ implementation; they do not support a ranking claim.
 | Corrected confirmation median RMSE | 5.29e-3 |
 | Sealed final-test coverage | 96.0 % (96/100) |
 | Sealed final-test median RMSE | 6.14e-3 |
-| Identifiability states (stable / topology / bound / non-identifiable) | 1 927 / 2 521 / 303 / 951 |
+| Identifiability states (stable / topology / bound / non-identifiable) | 2 267 / 2 599 / 295 / 795 |
 | DRT Top-5 truth, with / without | 186 / 134 |
 | DRT Top-1 truth, with / without | 170 / 128 |
 
@@ -478,15 +478,15 @@ pairs, below the 95 % gate, and the best post-hoc adaptive policy reaches
 ### Top-5 membership and predictive disagreement
 
 The native envelope campaign evaluates 1,800 train-only splits (300 design
-spectra x 6 schemes) at 1,024 starts. The envelope is present on 99.3 % of
-interleaved runs, 94.3 % of random-log-frequency runs, 91.3 % of block and
-leave-one-decade runs, and 100 % of the high-frequency tail runs. Median test
-relative RMSE is 6.61e-3 for interleaved, 3.39e-3 for block, 4.15e-3 for
-random-log-frequency, 5.30e-3 for leave-one-decade, 3.22e-2 for high-tail and
-1.75e-2 for low-tail. The two extrapolation tails are the hardest and are
-reported separately.
+spectra x 6 schemes) at 1,024 starts. The raw AICc Top-5 envelope is present on
+98.7 % of interleaved runs, 93.3 % of random-log-frequency runs, 90.7 % of block
+runs, 90.3 % of leave-one-decade runs, 98.7 % of high-frequency tail runs and
+98.3 % of low-frequency tail runs. Median test relative RMSE is 6.61e-3 for
+interleaved, 3.39e-3 for block, 4.15e-3 for random-log-frequency, 5.30e-3 for
+leave-one-decade, 3.22e-2 for high-tail and 1.75e-2 for low-tail. The two
+extrapolation tails are the hardest and are reported separately.
 
-Figure 4 shows the relation between maximum production Top-5 spread and held-out error
+Figure 4 shows the relation between maximum raw Top-5 spread and held-out error
 across the 1,800 splits. Disagreement is informative but not a calibrated error
 bar: some low-spread cases still have large held-out error, and some high-spread
 cases are predictively equivalent on the measured band. The model set is the
@@ -498,11 +498,11 @@ disagreement.
 ### Parameter interpretation depends on topology
 
 The per-model campaign covers 150 spectra x 5 models = 750 fitted models and
-5,702 parameters at 128 starts, 20 bootstrap samples and 11 profile points.
-Each parameter is classified independently: 1,927 are
-within-model stable, 2,521 are topology-dependent, 303 are bound-limited and 951
-are not identifiable. Bootstrap success is 9,732/15,000 (64.9 %); profile
-likelihood is finite for 5,472/5,702 points (96.0 %). A parameter that is stable
+5,956 parameters at 128 starts, 20 bootstrap samples and 11 profile points.
+Each parameter is classified independently: 2,267 are
+within-model stable, 2,599 are topology-dependent, 295 are bound-limited and 795
+are not identifiable. Bootstrap success is 10,602/15,000 (70.7 %); profile
+likelihood is finite for 5,782/5,956 points (97.1 %). A parameter that is stable
 inside one topology can change sign or interval when a competing topology is
 used, so reporting a single parameter vector without the model is not a
 topology-free statement.
@@ -633,7 +633,7 @@ stable-topology/stable-parameter, stable/unstable, unstable/stable and
 unstable/unstable cases. The largest group is unstable topology with stable
 conditional parameters (64/100), which means that the data often support several
 circuits whose parameters are locally well-determined. The predictive envelope
-adds the complementary question: when the production Top-5 members disagree on
+adds the complementary question: when the raw Top-5 members disagree on
 held-out frequencies, the disagreement is reported; when they agree, the model
 set is predictively equivalent on that band. Neither axis is a probability
 statement.
@@ -709,7 +709,9 @@ on three small spectra and verifies the twelve report artefacts plus
 `report.json`. The dataset sources and licences are listed in `datasets/README.md`
 and cited in the reference list. The full source catalogue (45 adapters, 48
 banks, 142 691 spectra) is described in `docs/DATA.md`; not every catalogued
-source enters every campaign.
+source enters every campaign. The complete 142 691-spectrum corpus is published
+as seven sector datasets; `corpus/ZENODO.md` records the deposit, and the
+manuscript's exact evaluated subset is the `datasets/` tree.
 
 ## Supporting information
 
