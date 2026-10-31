@@ -3837,6 +3837,316 @@
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
+    },
+    {
+      "id": "R-CORPUS-SPECTRA",
+      "label": "Full-corpus descriptive pass: spectra",
+      "kind": "count",
+      "value": 142691,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "142 691",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/spectra"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-ANSWERED",
+      "label": "Full-corpus descriptive pass: answered",
+      "kind": "count",
+      "value": 132144,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "132 144",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/answered"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-ABSTAINED",
+      "label": "Full-corpus descriptive pass: abstained",
+      "kind": "rate",
+      "value": 0.07391496310208773,
+      "numerator": 10547,
+      "denominator": 142691,
+      "rate": 0.07391496310208773,
+      "ci95": null,
+      "display": "7.39 % (10 547/142 691)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/abstained"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-VALID",
+      "label": "Full-corpus descriptive pass: Valid",
+      "kind": "count",
+      "value": 65234,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "65 234",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/valid"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-QUALIFIED",
+      "label": "Full-corpus descriptive pass: Qualified",
+      "kind": "count",
+      "value": 66910,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "66 910",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/qualified"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-REJECTED",
+      "label": "Full-corpus descriptive pass: Rejected",
+      "kind": "count",
+      "value": 10547,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "10 547",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/rejected"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-REAL-ABSTAINED",
+      "label": "Full-corpus descriptive pass: real abstained",
+      "kind": "rate",
+      "value": 0.16887536740060846,
+      "numerator": 9825,
+      "denominator": 58179,
+      "rate": 0.16887536740060846,
+      "ci95": null,
+      "display": "16.89 % (9 825/58 179)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/groups/real/abstained"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-SYNTHETIC-ABSTAINED",
+      "label": "Full-corpus descriptive pass: synthetic abstained",
+      "kind": "rate",
+      "value": 0.0085431654676259,
+      "numerator": 722,
+      "denominator": 84512,
+      "rate": 0.0085431654676259,
+      "ci95": null,
+      "display": "0.85 % (722/84 512)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/groups/synthetic/abstained"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-KK-FAIL",
+      "label": "Full-corpus descriptive pass: Lin-KK failures",
+      "kind": "rate",
+      "value": 0.05330399254332789,
+      "numerator": 7606,
+      "denominator": 142691,
+      "rate": 0.05330399254332789,
+      "ci95": null,
+      "display": "5.33 % (7 606/142 691)",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/kk_fail"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-ERRORS",
+      "label": "Full-corpus descriptive pass: errors",
+      "kind": "count",
+      "value": 0,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0",
+      "display_ci": null,
+      "unit": "count",
+      "scope": "corpus-survey",
+      "status": "provisional",
+      "notes": "Descriptive full-corpus quick pass, 2026-10-31; not used by the confirmation or final-test primary evidence.",
+      "source": {
+        "files": [
+          "paper/evidence/corpus_survey_20261031/summary.json"
+        ],
+        "json_pointers": [
+          "/errors"
+        ],
+        "script": "external: eis-infer-rs scripts/evaluate_corpus.py",
+        "commit": "public-release",
+        "generated_at": "2026-10-31"
+      },
+      "used_in": [
+        "docs/DATA.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
     }
   ],
   "generated_from": {

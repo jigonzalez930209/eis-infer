@@ -70,6 +70,28 @@ the primary evidence.
 | R-REPLICATION-150-TOP5 | 150 × 11 replication raw Top-5 stable | 16.7 % (25/150) |
 | R-REPLICATION-150-JACCARD | 150 × 11 replication median Top-5 Jaccard | 0.667 |
 
+## Full corpus descriptive pass (2026-10-31)
+
+Descriptive `quick` pass over all 142,691 spectra. Not used by the
+confirmation or final-test primary evidence.
+
+| ID | quantity | value |
+| --- | --- | --- |
+| R-CORPUS-SPECTRA | Spectra | 142 691 |
+| R-CORPUS-ANSWERED | Answered | 132 144 |
+| R-CORPUS-ABSTAINED | Abstained | 7.39 % (10 547/142 691) |
+| R-CORPUS-VALID | Valid | 65 234 |
+| R-CORPUS-QUALIFIED | Qualified | 66 910 |
+| R-CORPUS-REJECTED | Rejected | 10 547 |
+| R-CORPUS-REAL-ABSTAINED | Real spectra abstained | 16.89 % (9 825/58 179) |
+| R-CORPUS-SYNTHETIC-ABSTAINED | Synthetic spectra abstained | 0.85 % (722/84 512) |
+| R-CORPUS-KK-FAIL | Lin-KK failures | 5.33 % (7 606/142 691) |
+| R-CORPUS-ERRORS | Errors | 0 |
+
+The 2026-10-25 snapshot answered 131,056 and abstained on 11,635 (8.15 %).
+The difference is the quick candidate set; the primary full-mode evidence uses
+the 24-candidate set and is unchanged. Lin-KK is identical.
+
 ## Identifiability (raw AICc Top-5)
 
 | ID | quantity | value |

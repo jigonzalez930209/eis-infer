@@ -62,7 +62,14 @@ in every campaign.
 | Track D native | 147 | native AutoEIS workflow |
 | external same-topology controls | 203 synthetic + up to 150 real | fitting controls |
 | pyimpspec controls | 480 | same-topology fitting control |
-| full corpus quick pass | 142 691 | descriptive corpus-wide pass |
+| full corpus quick pass | 142 691 | 132 144 answered / 10 547 abstained (7.39 %); 65 234 Valid, 66 910 Qualified, 10 547 Rejected |
+
+The full-corpus quick pass is descriptive and is not used by the primary
+confirmation or final-test evidence. The 2026-10-31 current-release pass uses
+the quick candidate set with the six literature diffusion/Gerischer shapes; the
+2026-10-25 snapshot used a smaller quick set and abstained on 1,088 more
+spectra. The primary full-mode results use the 24-candidate set and are
+unchanged; Lin-KK is identical (7,606 failures, 5.33 %).
 
 The seven tier-B banks in the production measurement are `batterydev500`,
 `corrosion-bayesian-sets`, `frozen500`, `galeotti-lipo`, `leonardi-18650q`,
