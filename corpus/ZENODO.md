@@ -14,6 +14,21 @@ mirror, so **Zenodo is the public route**.
 | materials-devices | `materials-devices.tar.zst` | 1 470 | 0.02 GB |
 | synthetic | `synthetic.tar.zst` | 81 512 | 0.3 GB |
 
+## Published records
+
+All seven records are published and verified (size, MD5 and DOI resolution).
+The generated table with links is `corpus/DOIS.md`:
+
+| sector | DOI |
+| --- | --- |
+| batteries | [10.5281/zenodo.23826660](https://doi.org/10.5281/zenodo.23826660) |
+| corrosion-coatings | [10.5281/zenodo.23826618](https://doi.org/10.5281/zenodo.23826618) |
+| fuel-cells | [10.5281/zenodo.23826598](https://doi.org/10.5281/zenodo.23826598) |
+| biosensors | [10.5281/zenodo.23826592](https://doi.org/10.5281/zenodo.23826592) |
+| biointerfaces-tissue | [10.5281/zenodo.23826587](https://doi.org/10.5281/zenodo.23826587) |
+| materials-devices | [10.5281/zenodo.23826566](https://doi.org/10.5281/zenodo.23826566) |
+| synthetic | [10.5281/zenodo.23826579](https://doi.org/10.5281/zenodo.23826579) |
+
 ## Build
 
 ```bash
@@ -39,8 +54,8 @@ chmod 600 ~/.config/zenodo/token
 
 ## Upload
 
-Upload the seven records as drafts first, review them in the Zenodo web
-interface, then publish:
+To publish a new version, upload the seven records as drafts first, review them
+in the Zenodo web interface, then publish:
 
 ```bash
 python3 scripts/corpus/zenodo_upload.py --sector all

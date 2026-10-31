@@ -710,10 +710,13 @@ on three small spectra and verifies the twelve report artefacts plus
 and cited in the reference list. The full source catalogue (45 adapters, 48
 banks, 142 691 spectra) is described in `docs/DATA.md`; not every catalogued
 source enters every campaign. The complete 142 691-spectrum corpus is published
-as seven sector datasets at
-`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`;
-`corpus/ZENODO.md` records the deposit, and the manuscript's exact evaluated
-subset is the `datasets/` tree.
+as seven sector datasets in Zenodo: batteries (10.5281/zenodo.23826660),
+corrosion and coatings (10.5281/zenodo.23826618), fuel cells
+(10.5281/zenodo.23826598), biosensors (10.5281/zenodo.23826592), biointerfaces
+and tissue (10.5281/zenodo.23826587), materials and devices
+(10.5281/zenodo.23826566) and synthetic (10.5281/zenodo.23826579). The linked
+table is in `corpus/DOIS.md`, and the manuscript's exact evaluated subset is the
+`datasets/` tree.
 
 ## Supporting information
 

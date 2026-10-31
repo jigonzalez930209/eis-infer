@@ -46,6 +46,19 @@ their original licences; see `corpus/LICENSE-NOTES.md`.
 | materials-devices | `materials-devices.tar.zst` | 0.01 GB |
 | synthetic | `synthetic.tar.zst` | 0.11 GB |
 
-## Published release
+## Published records
 
-`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`
+The seven sector archives are published in Zenodo:
+
+| sector | spectra | DOI |
+| --- | ---: | --- |
+| batteries | 53 954 | [10.5281/zenodo.23826660](https://doi.org/10.5281/zenodo.23826660) |
+| corrosion-coatings | 3 146 | [10.5281/zenodo.23826618](https://doi.org/10.5281/zenodo.23826618) |
+| fuel-cells | 138 | [10.5281/zenodo.23826598](https://doi.org/10.5281/zenodo.23826598) |
+| biosensors | 1 227 | [10.5281/zenodo.23826592](https://doi.org/10.5281/zenodo.23826592) |
+| biointerfaces-tissue | 1 244 | [10.5281/zenodo.23826587](https://doi.org/10.5281/zenodo.23826587) |
+| materials-devices | 1 470 | [10.5281/zenodo.23826566](https://doi.org/10.5281/zenodo.23826566) |
+| synthetic | 81 512 | [10.5281/zenodo.23826579](https://doi.org/10.5281/zenodo.23826579) |
+
+`corpus/DOIS.md` is generated from `corpus/zenodo/*-deposit.json`. The private
+GitHub `corpus-v1` release is retained only as a reviewer mirror.

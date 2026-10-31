@@ -75,6 +75,18 @@ sha256sum -c datasets/CHECKSUMS.txt
 
 ## Complete corpus
 
-The complete 142 691-spectrum corpus is published as seven sector datasets at
-`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`.
-See `corpus/ZENODO.md` for the Zenodo deposit metadata.
+The complete 142 691-spectrum corpus is published as seven sector datasets in
+Zenodo:
+
+| sector | spectra | DOI |
+| --- | ---: | --- |
+| batteries | 53 954 | [10.5281/zenodo.23826660](https://doi.org/10.5281/zenodo.23826660) |
+| corrosion-coatings | 3 146 | [10.5281/zenodo.23826618](https://doi.org/10.5281/zenodo.23826618) |
+| fuel-cells | 138 | [10.5281/zenodo.23826598](https://doi.org/10.5281/zenodo.23826598) |
+| biosensors | 1 227 | [10.5281/zenodo.23826592](https://doi.org/10.5281/zenodo.23826592) |
+| biointerfaces-tissue | 1 244 | [10.5281/zenodo.23826587](https://doi.org/10.5281/zenodo.23826587) |
+| materials-devices | 1 470 | [10.5281/zenodo.23826566](https://doi.org/10.5281/zenodo.23826566) |
+| synthetic | 81 512 | [10.5281/zenodo.23826579](https://doi.org/10.5281/zenodo.23826579) |
+
+See `corpus/DOIS.md` for record links and `corpus/ZENODO.md` for the deposit
+metadata.

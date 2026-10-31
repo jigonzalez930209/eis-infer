@@ -1,12 +1,12 @@
 {
-  "title": "EIS corpus \u2014 materials devices sector",
+  "title": "EIS corpus — materials devices sector",
   "upload_type": "dataset",
   "publication_date": "2026-10-30",
   "description": "Electrochemical impedance spectroscopy corpus, materials-devices sector. 1470 spectra across 4 banks, with source manifests, labels and checksums. The compilation metadata are CC BY 4.0; source data retain their original licences (see LICENSE-NOTES.md).",
   "creators": [
     {
-      "name": "Gonz\u00e1lez, Jos\u00e9 Iv\u00e1n",
-      "affiliation": "Facultad de Farmacia y Bioqu\u00edmica, Universidad de Buenos Aires"
+      "name": "González, José Iván",
+      "affiliation": "Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires"
     }
   ],
   "keywords": [
@@ -27,5 +27,8 @@
   "files": [
     "materials-devices.tar.zst",
     "materials-devices.sha256"
-  ]
+  ],
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng"
 }

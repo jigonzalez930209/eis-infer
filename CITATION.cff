@@ -11,7 +11,25 @@ version: "public-release"
 date-released: "2026-10-30"
 repository-code: "https://github.com/jigonzalez930209/eis-infer-paper"
 identifiers:
-  - type: url
-    value: "https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1"
-    description: "Complete EIS corpus, seven sector datasets"
+  - type: doi
+    value: "10.5281/zenodo.23826660"
+    description: "EIS corpus — batteries sector"
+  - type: doi
+    value: "10.5281/zenodo.23826618"
+    description: "EIS corpus — corrosion and coatings sector"
+  - type: doi
+    value: "10.5281/zenodo.23826598"
+    description: "EIS corpus — fuel cells sector"
+  - type: doi
+    value: "10.5281/zenodo.23826592"
+    description: "EIS corpus — biosensors sector"
+  - type: doi
+    value: "10.5281/zenodo.23826587"
+    description: "EIS corpus — biointerfaces and tissue sector"
+  - type: doi
+    value: "10.5281/zenodo.23826566"
+    description: "EIS corpus — materials and devices sector"
+  - type: doi
+    value: "10.5281/zenodo.23826579"
+    description: "EIS corpus — synthetic sector"
 abstract: "Auditable, library-constrained equivalent-circuit analysis of electrochemical impedance spectroscopy: engine, schemas, manuscript, final tables and figures, and a reproduction capsule."
