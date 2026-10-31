@@ -11,6 +11,7 @@ summaries and the final tables are in `paper/manifests/`, `paper/evidence/` and
 
 Per-spectrum campaign reports are large and regenerable from the committed
 inputs; they are not committed. The complete 142 691-spectrum corpus is
-published separately as seven sector datasets; `corpus/` contains the sector
-manifests, source checksums and Zenodo metadata, and `corpus/ZENODO.md`
-documents the deposit.
+published separately as seven sector datasets at
+`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`;
+`corpus/` contains the sector manifests, source checksums and Zenodo metadata,
+and `corpus/ZENODO.md` documents the deposit.

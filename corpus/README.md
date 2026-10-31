@@ -45,3 +45,7 @@ their original licences; see `corpus/LICENSE-NOTES.md`.
 | biointerfaces-tissue | `biointerfaces-tissue.tar.zst` | 0.10 GB |
 | materials-devices | `materials-devices.tar.zst` | 0.01 GB |
 | synthetic | `synthetic.tar.zst` | 0.11 GB |
+
+## Published release
+
+`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`

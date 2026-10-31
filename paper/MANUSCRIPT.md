@@ -710,8 +710,10 @@ on three small spectra and verifies the twelve report artefacts plus
 and cited in the reference list. The full source catalogue (45 adapters, 48
 banks, 142 691 spectra) is described in `docs/DATA.md`; not every catalogued
 source enters every campaign. The complete 142 691-spectrum corpus is published
-as seven sector datasets; `corpus/ZENODO.md` records the deposit, and the
-manuscript's exact evaluated subset is the `datasets/` tree.
+as seven sector datasets at
+`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`;
+`corpus/ZENODO.md` records the deposit, and the manuscript's exact evaluated
+subset is the `datasets/` tree.
 
 ## Supporting information
 

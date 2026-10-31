@@ -10,4 +10,8 @@ license: "MIT OR Apache-2.0"
 version: "public-release"
 date-released: "2026-10-30"
 repository-code: "https://github.com/jigonzalez930209/eis-infer-paper"
+identifiers:
+  - type: url
+    value: "https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1"
+    description: "Complete EIS corpus, seven sector datasets"
 abstract: "Auditable, library-constrained equivalent-circuit analysis of electrochemical impedance spectroscopy: engine, schemas, manuscript, final tables and figures, and a reproduction capsule."

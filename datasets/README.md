@@ -72,3 +72,9 @@ checksums are in `paper/CHECKSUMS.json`; the capsule checksums are in
 ```bash
 sha256sum -c datasets/CHECKSUMS.txt
 ```
+
+## Complete corpus
+
+The complete 142 691-spectrum corpus is published as seven sector datasets at
+`https://github.com/jigonzalez930209/eis-infer-paper/releases/tag/corpus-v1`.
+See `corpus/ZENODO.md` for the Zenodo deposit metadata.
