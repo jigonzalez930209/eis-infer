@@ -1,6 +1,8 @@
 # Zenodo publication
 
-The corpus is published as **seven sector datasets**, not as one giant record:
+The corpus is published as **seven sector datasets**, not as one giant record.
+The GitHub repository is private; the `corpus-v1` release is only a reviewer
+mirror, so **Zenodo is the public route**.
 
 | sector | archive | spectra | source size |
 | --- | --- | ---: | ---: |
@@ -22,16 +24,34 @@ The archives and their `.sha256` companions are written to
 `../eis-infer-paper-corpus-release/` by default. `corpus/archives.json` records
 the archive hashes.
 
-## Upload
+## Token
+
+Create a Zenodo personal access token with the `deposit:write` and
+`deposit:actions` scopes, then store it outside the repository:
 
 ```bash
-export ZENODO_TOKEN=...
+mkdir -p ~/.config/zenodo
+printf '%s' 'YOUR_TOKEN' > ~/.config/zenodo/token
+chmod 600 ~/.config/zenodo/token
+```
+
+`ZENODO_TOKEN` in the environment takes precedence over the file.
+
+## Upload
+
+Upload the seven records as drafts first, review them in the Zenodo web
+interface, then publish:
+
+```bash
+python3 scripts/corpus/zenodo_upload.py --sector all
+# review the seven draft records, then:
 python3 scripts/corpus/zenodo_upload.py --sector all --publish
 ```
 
-The uploader creates one deposition per sector, sets the metadata from
-`corpus/zenodo/<sector>.json`, uploads the archive and the checksum, and
-publishes it. The resulting DOI is written to
+The uploader validates each archive against `corpus/archives.json` and its
+`.sha256` file before sending it, and checks the size and MD5 returned by
+Zenodo. It strips the local `files` field because Zenodo's metadata schema does
+not accept it. The resulting record id, DOI and URL are written to
 `corpus/zenodo/<sector>-deposit.json`.
 
 If the token is not available, upload the seven archives manually. Use the
@@ -44,6 +64,7 @@ After publication, put the seven DOIs in:
 - `paper/submission/data_availability.md`;
 - `paper/MANUSCRIPT.md` §Data and code availability;
 - `datasets/README.md`;
+- `corpus/README.md`;
 - `CITATION.cff` (preferred citation for the corpus).
 
 The paper's exact evaluated subset remains `datasets/`; the sector deposits are
