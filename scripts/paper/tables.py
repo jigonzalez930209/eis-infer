@@ -254,8 +254,13 @@ def table_identifiability() -> str:
         "| state | parameters |",
         "| --- | ---: |",
     ]
-    for name, count in states["by_state"].items():
-        lines.append(f"| `{name}` | {count} |")
+    for name in (
+        "within_model_stable",
+        "topology_dependent",
+        "bound_limited",
+        "not_identifiable",
+    ):
+        lines.append(f"| `{name}` | {states['by_state'].get(name, 0)} |")
     lines += [
         "",
         "| quantity | value |",

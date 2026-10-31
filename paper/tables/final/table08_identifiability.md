@@ -2,10 +2,10 @@
 
 | state | parameters |
 | --- | ---: |
-| `topology_dependent` | 2599 |
-| `not_identifiable` | 795 |
 | `within_model_stable` | 2267 |
+| `topology_dependent` | 2599 |
 | `bound_limited` | 295 |
+| `not_identifiable` | 795 |
 
 | quantity | value |
 | --- | ---: |

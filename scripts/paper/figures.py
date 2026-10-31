@@ -262,7 +262,16 @@ def fig07_identifiability() -> None:
     """Parameter states and per-rank uncertainty success."""
     states = load(DEV / "identifiability_states" / "summary.json")
     uncertainty = load(DEV / "top5_uncertainty_150" / "summary.json")
-    names = list(states["by_state"])
+    names = [
+        name
+        for name in (
+            "within_model_stable",
+            "topology_dependent",
+            "bound_limited",
+            "not_identifiable",
+        )
+        if name in states["by_state"]
+    ]
     counts = [states["by_state"][name] for name in names]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
     axes[0].barh(names, counts, color=[GREEN, GREY, ORANGE, BLUE][: len(names)])

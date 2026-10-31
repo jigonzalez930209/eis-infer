@@ -12,7 +12,7 @@
 | `table05_starts.md` | `ef82bc0bf1cb9a33…` | 875 |
 | `table06_prediction.md` | `946a67e2b5462e25…` | 615 |
 | `table07_confirmations.md` | `8f900c98a98c6694…` | 709 |
-| `table08_identifiability.md` | `50f02614437af512…` | 462 |
+| `table08_identifiability.md` | `953a321eb181324d…` | 462 |
 | `table09_drt.md` | `8ffd89b55e622554…` | 462 |
 | `table10_external.md` | `b4cc204d2ccd4f1b…` | 608 |
 | `table11_negative.md` | `aaebc12470cd2aee…` | 782 |
