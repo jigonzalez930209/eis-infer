@@ -42,9 +42,9 @@ sealed before the confirmation and opened once after the set-B GO, answered
 failures remain in the record.
 
 The code, the schemas, the registry, the exact evaluated inputs, the final
-tables and figures, and the reproduction capsule are in the public repository
-`https://github.com/jigonzalez930209/eis-infer-paper`. The per-spectrum campaign
-reports are
+tables and figures, and the reproduction capsule are in the repository
+`https://github.com/jigonzalez930209/eis-infer-paper` (private during review;
+public with the library release). The per-spectrum campaign reports are
 regenerable from the public banks and are not committed.
 
 The manuscript is not under consideration elsewhere. The claim is limited to

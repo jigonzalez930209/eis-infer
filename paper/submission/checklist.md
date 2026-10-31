@@ -37,6 +37,7 @@
 ## Human-only blockers
 
 - Reviewer names.
+- Make the code repository public with the library release and re-check the URL.
 - Independent stability confirmation.
 - External review and reproduction.
 - Expert panel.
