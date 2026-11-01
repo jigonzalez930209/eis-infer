@@ -194,9 +194,33 @@ impl DataScale {
                 ElementKind::W => {
                     ranges.push((self.sigma / 1e4, self.sigma * 1e4));
                 }
-                ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => {
+                ElementKind::Wo
+                | ElementKind::Ws
+                | ElementKind::Gerischer
+                | ElementKind::WarburgSpherical => {
                     ranges.push((self.r_pol * 0.001, self.r_pol * 100.0));
                     ranges.push((self.tau_min / 1e4, self.tau_max * 1e4));
+                }
+                ElementKind::WoGeneral
+                | ElementKind::WsGeneral
+                | ElementKind::GerischerFractal
+                | ElementKind::GerischerFinite => {
+                    ranges.push((self.r_pol * 0.001, self.r_pol * 100.0));
+                    ranges.push((self.tau_min / 1e4, self.tau_max * 1e4));
+                    ranges.push(match element.kind {
+                        // Anomalous diffusion exponent: sub-diffusive
+                        // (a CPE interface, φ = n/2) up to mildly
+                        // super-diffusive; beyond ~0.75 the shape develops
+                        // the resonances of tan(ωτ).
+                        ElementKind::WoGeneral | ElementKind::WsGeneral => (0.2, 0.75),
+                        // A broad Gerischer up to just below the parallel RC
+                        // (α = 1 is exactly `p(R, C)`, which the library
+                        // already carries; the box keeps the two apart).
+                        ElementKind::GerischerFractal => (0.2, 0.95),
+                        // Dimensionless length: short (RC-like) to
+                        // semi-infinite (tanh ≈ 1 beyond ~3).
+                        _ => (0.05, 5.0),
+                    });
                 }
             }
         }

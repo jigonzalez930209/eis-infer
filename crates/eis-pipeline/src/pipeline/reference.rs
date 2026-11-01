@@ -43,7 +43,7 @@ pub(crate) fn fit_reference(
         .map(|(lo, hi)| (lo * hi).sqrt())
         .collect::<Vec<_>>();
     let fitting = FitConfig {
-        initial_guesses: crate::pipeline::initial_guesses(
+        initial_guesses: crate::pipeline::helpers::initial_guesses(
             ParameterOrder::from_values(guess),
             &config.fitting.initial_guesses,
         ),

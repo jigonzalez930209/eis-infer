@@ -51,6 +51,9 @@ fn main() -> anyhow::Result<()> {
             weighting,
             identifiability_ratio,
             no_structural,
+            no_neighbours,
+            candidates,
+            extended_diffusion,
             max_elements,
             top_k,
             max_candidates,
@@ -164,6 +167,9 @@ fn main() -> anyhow::Result<()> {
                 config.fitting.identifiability_ratio = value;
             }
             config.structural_search = !no_structural;
+            config.neighbour_search = !no_neighbours;
+            config.candidates = candidates.unwrap_or_default();
+            config.extended_diffusion = extended_diffusion;
             if let Some(value) = max_elements {
                 config.max_elements = value;
             }
@@ -248,6 +254,8 @@ fn main() -> anyhow::Result<()> {
             println!("reports written to {}", output.display());
             Ok(())
         }
+        Cmd::Bench(args) => eis_pipeline::bench::command(&args),
+        Cmd::BenchStability(args) => eis_pipeline::bench::stability::command(&args),
         Cmd::Multiseed {
             input,
             output,

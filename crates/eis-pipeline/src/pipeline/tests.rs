@@ -6,7 +6,8 @@
 //! duplicate-name candidate resolution and the engine manifest.
 
 use super::evidence::{apply_evidence, reject_ml_disagreement};
-use super::{initial_guesses, selected_candidate_index, successful_pairs};
+use super::helpers::initial_guesses;
+use super::{selected_candidate_index, successful_pairs};
 use crate::candidates::Candidate as ProposedCandidate;
 use eis_core::{Circuit, ParameterOrder, Point, Spectrum};
 use eis_fit::decision::{Decision, DecisionStatus, Hypothesis};

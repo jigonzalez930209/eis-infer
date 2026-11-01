@@ -65,3 +65,31 @@ fn fit_reports_the_startup_error_of_a_bad_circuit() {
     let response: Value = serde_json::from_str(&eis_wasm::fit(&request.to_string())).unwrap();
     assert_eq!(response["ok"], false);
 }
+
+#[test]
+fn the_extended_elements_need_the_flag() {
+    let verdict: Value =
+        serde_json::from_str(&eis_wasm::parse_circuit("R0-p(R1,CPE1)-Wog1")).unwrap();
+    assert_eq!(verdict["ok"], true);
+    assert_eq!(verdict["extended"], true);
+    let classical: Value = serde_json::from_str(&eis_wasm::parse_circuit("R0-Wo1")).unwrap();
+    assert_eq!(classical["extended"], false);
+
+    let circuit: Circuit = "R0-Wog1".parse().unwrap();
+    let grid = frequencies(40);
+    let impedance = circuit.simulate(&grid, &[5.0, 80.0, 0.1, 0.45]);
+    let mut request = serde_json::json!({
+        "frequencies": grid,
+        "z_re": impedance.iter().map(|z| z.re).collect::<Vec<_>>(),
+        "z_im": impedance.iter().map(|z| z.im).collect::<Vec<_>>(),
+        "circuit": "R0-Wog1",
+        "multistarts": 8,
+        "max_evaluations": 5_000,
+    });
+    let refused: Value = serde_json::from_str(&eis_wasm::fit(&request.to_string())).unwrap();
+    assert_eq!(refused["ok"], false);
+    assert!(refused["error"].as_str().unwrap().contains("extended"));
+    request["extended_diffusion"] = Value::Bool(true);
+    let fitted: Value = serde_json::from_str(&eis_wasm::fit(&request.to_string())).unwrap();
+    assert_eq!(fitted["ok"], true, "{}", fitted["error"]);
+}

@@ -1,5 +1,7 @@
 //! Candidate circuit generation from DRT evidence, heuristics and ML proposals.
 
+mod fixed;
+pub mod neighbours;
 mod structural;
 
 use eis_core::{Circuit, DataScale, Spectrum};
@@ -9,6 +11,7 @@ use eis_ml::Model;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
+pub use fixed::fixed_candidates;
 use structural::{structural_entries, STRUCTURAL_BUDGET};
 
 /// Fitting configuration of the production baseline.
@@ -30,7 +33,27 @@ pub fn baseline_fit_config() -> FitConfig {
     }
 }
 
+/// The classical distributed elements in their canonical positions not
+/// already in the literature tier: the Randles circuit with a Gerischer
+/// element.
+const DIFFUSION_TIER: [(&str, &str); 1] = [("randles_g", "R0-p(R1,CPE1)-G1")];
+
+/// The extended distributed elements in their canonical positions: after
+/// the charge-transfer arc (Randles) and alone in series with the ohmic
+/// resistance. Proposed only with `extended_diffusion`.
+const EXTENDED_TIER: [(&str, &str); 8] = [
+    ("randles_wog", "R0-p(R1,CPE1)-Wog1"),
+    ("randles_wsg", "R0-p(R1,CPE1)-Wsg1"),
+    ("randles_gf", "R0-p(R1,CPE1)-Gf1"),
+    ("randles_gs", "R0-p(R1,CPE1)-Gs1"),
+    ("randles_wsph", "R0-p(R1,CPE1)-Wsph1"),
+    ("tline_blocking", "R0-Wog1"),
+    ("wsg_series", "R0-Wsg1"),
+    ("gf_series", "R0-Gf1"),
+];
+
 /// A candidate circuit with its parameter ranges and origin.
+#[derive(Clone, Debug)]
 pub struct Candidate {
     pub name: String,
     pub circuit: Circuit,
@@ -64,6 +87,10 @@ pub struct CandidateOptions {
     /// unchanged when the list is empty.
     #[serde(default)]
     pub disabled_sources: Vec<String>,
+    /// Propose the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
+    /// `Wsph`).
+    #[serde(default)]
+    pub extended_diffusion: bool,
 }
 
 impl Default for CandidateOptions {
@@ -74,6 +101,7 @@ impl Default for CandidateOptions {
             structural_search: true,
             max_elements: 10,
             disabled_sources: Vec::new(),
+            extended_diffusion: false,
         }
     }
 }
@@ -158,18 +186,6 @@ pub fn generate_candidates(
         ));
     }
     let diffusion = diffusion_suspected(spectrum);
-    if diffusion && in_band_peaks > 0 {
-        entries.push((
-            "warburg".to_string(),
-            "R0-p(R1,CPE1)-W1".to_string(),
-            "drt".to_string(),
-        ));
-        entries.push((
-            "finite_open".to_string(),
-            "R0-p(R1,CPE1)-Wo1".to_string(),
-            "drt".to_string(),
-        ));
-    }
     // The bounded-diffusion and Gerischer families are always proposed: the
     // phase signatures of a CPE arc, a finite Warburg and a Gerischer overlap
     // inside a narrow window, and the corpus spans all of them
@@ -177,11 +193,18 @@ pub fn generate_candidates(
     // `ws_series`/`gerischer`/`randles_ws`/`randles_no_c`/`finite_open`).
     // The AICc ranking decides; each extra fit is cheap.
     //
-    // These six shapes are the **literature** tier: they are the published
+    // The semi-infinite Randles circuit (`warburg`) joined them in v0.3: it
+    // was gated on the low-frequency tail and the in-band DRT peaks, and the
+    // gate missed 19 of the 22 `frozen500` `randles_w` spectra whose truth
+    // never reached the pool (the finite variants, always proposed, won by
+    // default).
+    //
+    // These seven shapes are the **literature** tier: they are the published
     // equivalent circuits of the development banks, proposed for every
     // spectrum. The source tag says so, and the run manifest publishes the
     // tally (`docs/LIMITATIONS.md` §3).
     for (name, code) in [
+        ("warburg", "R0-p(R1,CPE1)-W1"),
         ("ws_series", "R0-Ws1"),
         ("gerischer", "R0-G1"),
         ("rc_g_g", "p(R0,C0)-G1-G2"),
@@ -189,6 +212,23 @@ pub fn generate_candidates(
         ("randles_no_c", "R0-p(R1,W1)"),
         ("finite_open", "R0-p(R1,CPE1)-Wo1"),
     ] {
+        entries.push((name.to_string(), code.to_string(), "literature".to_string()));
+    }
+    // The diffusion-complete tier (v0.3): every distributed element in its
+    // canonical position. A finite element's in-band shape is otherwise
+    // absorbed by a ladder of two or three RC arcs (the DRT picture), and the
+    // neighbourhood search cannot reach the Randles form from the ladder in
+    // one edit: on `eisbench-d` the Gerischer, generalised-Warburg and
+    // transmission-line families never reached the pool without it. The
+    // tier keeps reserved slots, so it never displaces the two-arc families.
+    let tier: &[(&str, &str)] = if options.extended_diffusion {
+        &[DIFFUSION_TIER.as_slice(), EXTENDED_TIER.as_slice()].concat()
+    } else {
+        &DIFFUSION_TIER
+    };
+    extra_budget += tier.len();
+    for &(name, code) in tier {
+        protected.insert(code.to_string());
         entries.push((name.to_string(), code.to_string(), "literature".to_string()));
     }
     // Two-arc families are always proposed too, after the evidence-gated and

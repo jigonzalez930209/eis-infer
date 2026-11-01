@@ -14,6 +14,7 @@
 //! the chain rule.
 
 use crate::circuit::{Circuit, ElementKind, Node};
+use crate::diffusion::{anomalous_argument, reflective, spherical, transmissive};
 use crate::math::complex_tanh;
 use num_complex::Complex64;
 
@@ -146,6 +147,45 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
             // Z = R / √(1 + j ω τ).
             let q = 1.0 + j * w * p[1];
             vec![value / p[0], -value * (j * w) / (2.0 * q)]
+        }
+        ElementKind::WoGeneral | ElementKind::WsGeneral => {
+            // Z = R f(x) with x = (j ω τ)^φ: the chain rule through x.
+            let (x, dx_dtau, dx_dphi) = anomalous_argument(w, p[1], p[2]);
+            let (_, f_prime) = if kind == ElementKind::WoGeneral {
+                reflective(x)
+            } else {
+                transmissive(x)
+            };
+            vec![
+                value / p[0],
+                p[0] * f_prime * dx_dtau,
+                p[0] * f_prime * dx_dphi,
+            ]
+        }
+        ElementKind::GerischerFractal => {
+            // Z = R q^(-α) with q = 1 + j ω τ.
+            let q = 1.0 + j * w * p[1];
+            vec![value / p[0], -value * p[2] * (j * w) / q, -value * q.ln()]
+        }
+        ElementKind::GerischerFinite => {
+            // Z = R / D with D = s tanh(φ s) and s = √(1 + j ω τ).
+            let s = (1.0 + j * w * p[1]).sqrt();
+            let tanh = complex_tanh(p[2] * s);
+            let sech2 = Complex64::new(1.0, 0.0) - tanh * tanh;
+            let denominator = s * tanh;
+            let d_ds = tanh + p[2] * s * sech2;
+            let ds_dtau = (j * w) / (2.0 * s);
+            vec![
+                value / p[0],
+                -value / denominator * d_ds * ds_dtau,
+                -value / denominator * s * s * sech2,
+            ]
+        }
+        ElementKind::WarburgSpherical => {
+            // Z = R h(x) with x = √(j ω τ), dx/dτ = x / (2τ).
+            let x = (j * w * p[1]).sqrt();
+            let (_, h_prime) = spherical(x);
+            vec![value / p[0], p[0] * h_prime * x / (2.0 * p[1])]
         }
     };
     (value, gradient)

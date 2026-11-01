@@ -163,14 +163,14 @@ fn report_round_trips_and_renders_markdown() {
     let back = std::fs::read_to_string(&json_path).unwrap();
     let parsed: eis_pipeline::AnalysisReport = serde_json::from_str(&back).unwrap();
     // the legacy report deliberately omits the large per-start diagnostics; the persisted
-    // decision surface must still round-trip exactly. The the result contract contract carries
+    // decision surface must still round-trip exactly. The the result contract carries
     // the diagnostics and is tested in `tests/report.rs`.
     assert_eq!(report.decision, parsed.decision);
     assert_eq!(report.ranked, parsed.ranked);
     assert!(report.fit_diagnostics.len() > parsed.fit_diagnostics.len());
     assert!(
         eis_pipeline::max_deviation(&report, &parsed) <= 1e-12,
-        "persisted the legacy report report drifted"
+        "persisted the legacy report drifted"
     );
     let markdown = report.to_markdown();
     assert!(markdown.contains("# EIS analysis report"));
@@ -249,6 +249,7 @@ fn structural_search_adds_topologies() {
         structural_search: true,
         max_elements: 10,
         disabled_sources: Vec::new(),
+        extended_diffusion: false,
     };
     let with = eis_pipeline::generate_candidates(&spectrum, &drt, None, &options);
     let without = eis_pipeline::generate_candidates(
@@ -381,6 +382,7 @@ fn parallel_first_spectrum_proposes_r0_free_zarcs() {
             structural_search: false,
             max_elements: 10,
             disabled_sources: Vec::new(),
+            extended_diffusion: false,
         },
     );
     assert!(

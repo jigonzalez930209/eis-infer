@@ -5,7 +5,7 @@ use crate::circuit::{Circuit, ElementKind, Node};
 /// Index-free structural signature of a subtree (kinds only, no identifiers).
 pub fn index_free_signature(node: &Node) -> String {
     match node {
-        Node::Element(element) => kind_token(element.kind).to_string(),
+        Node::Element(element) => element.kind.token().to_string(),
         Node::Series(children) => {
             let inner = children
                 .iter()
@@ -25,22 +25,9 @@ pub fn index_free_signature(node: &Node) -> String {
     }
 }
 
-fn kind_token(kind: ElementKind) -> &'static str {
-    match kind {
-        ElementKind::R => "R",
-        ElementKind::C => "C",
-        ElementKind::L => "L",
-        ElementKind::Cpe => "CPE",
-        ElementKind::W => "W",
-        ElementKind::Wo => "Wo",
-        ElementKind::Ws => "Ws",
-        ElementKind::Gerischer => "G",
-    }
-}
-
 /// Structural equivalence signature: like [`index_free_signature`] but with
 /// element kinds collapsed to their physical class — ideal `C` and `CPE` are
-/// capacitive, `W`, `Wo`, `Ws` and `Gerischer` are diffusion. Two circuits
+/// capacitive, every diffusion element ([`ElementKind::is_diffusion`]) is `D`. Two circuits
 /// with the same signature are variants of one another: the free fit can
 /// separate them only through their extra degrees of freedom, so the decision
 /// reports the class alongside the winner (`docs/DATA.md`, the
@@ -76,7 +63,7 @@ pub fn equivalence_signature(node: &Node) -> String {
 /// when the physical class (not the exact element) is what matters.
 pub fn commutative_signature(node: &Node) -> String {
     match node {
-        Node::Element(element) => kind_token(element.kind).to_string(),
+        Node::Element(element) => element.kind.token().to_string(),
         Node::Series(children) => {
             let mut inner = children
                 .iter()
@@ -101,7 +88,7 @@ fn class_token(kind: ElementKind) -> &'static str {
         ElementKind::R => "R",
         ElementKind::L => "L",
         ElementKind::C | ElementKind::Cpe => "C",
-        ElementKind::W | ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => "D",
+        _ => "D",
     }
 }
 

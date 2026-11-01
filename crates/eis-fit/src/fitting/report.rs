@@ -4,7 +4,7 @@ use super::lm::{condition_estimate, invert, jtj, LmOutcome, Problem, Transform};
 use super::widen::at_bound_value;
 use super::{FitConfig, FitResult, ParameterEstimate, ResidualPoint};
 use crate::covariance::is_positive_semidefinite;
-use eis_core::{Circuit, ElementKind};
+use eis_core::Circuit;
 
 /// Overwrites fixed parameter entries.
 pub(super) fn apply_fixed(params: &mut [f64], fixed: &[Option<f64>]) {
@@ -20,16 +20,12 @@ pub(super) fn apply_fixed(params: &mut [f64], fixed: &[Option<f64>]) {
 pub(super) fn parameter_names(circuit: &Circuit) -> Vec<String> {
     let mut names = Vec::new();
     for element in circuit.elements() {
-        match element.kind {
-            ElementKind::Cpe => {
-                names.push(format!("{}.Q", element.name));
-                names.push(format!("{}.n", element.name));
-            }
-            ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => {
-                names.push(format!("{}.R", element.name));
-                names.push(format!("{}.tau", element.name));
-            }
-            _ => names.push(element.name.clone()),
+        for suffix in element.kind.parameter_suffixes() {
+            names.push(if suffix.is_empty() {
+                element.name.clone()
+            } else {
+                format!("{}.{suffix}", element.name)
+            });
         }
     }
     names

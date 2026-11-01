@@ -216,13 +216,15 @@ fn walk(
         Node::Element(element) => match element.kind {
             ElementKind::Cpe => *cpe = true,
             ElementKind::C => *capacitance = true,
-            ElementKind::W | ElementKind::Wo | ElementKind::Ws => *diffusion = true,
-            ElementKind::Gerischer => {
+            ElementKind::Gerischer
+            | ElementKind::GerischerFractal
+            | ElementKind::GerischerFinite => {
                 *diffusion = true;
                 *gerischer = true;
             }
+            kind if kind.is_diffusion() => *diffusion = true,
             ElementKind::L => *inductance = true,
-            ElementKind::R => {}
+            _ => {}
         },
         Node::Series(children) => {
             for child in children {

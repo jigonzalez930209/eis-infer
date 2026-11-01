@@ -82,6 +82,21 @@ pub struct AnalysisConfig {
     /// Enumerate additional topologies from the DRT evidence.
     #[serde(default = "default_true")]
     pub structural_search: bool,
+    /// Fit the one-edit neighbours of the best-ranked models after the
+    /// library pass (`crate::candidates::neighbours`).
+    #[serde(default = "default_true")]
+    pub neighbour_search: bool,
+    /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
+    /// `Wsph`): their library tier, their neighbourhood moves, and their use
+    /// in the explicit candidate set and the reference circuit. Off by
+    /// default: the default engine works with `W`, `Wo`, `Ws` and `G`.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub extended_diffusion: bool,
+    /// An explicit candidate set (circuit codes). When non-empty it replaces
+    /// the library and the neighbourhood search: exactly these circuits are
+    /// fitted and ranked (`crate::candidates::fixed_candidates`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub candidates: Vec<String>,
     /// Maximum number of elements in structurally generated circuits.
     #[serde(default = "default_max_elements")]
     pub max_elements: usize,
@@ -151,6 +166,9 @@ impl AnalysisConfig {
             top_k: 5,
             max_candidates,
             structural_search: mode == AnalysisMode::Full,
+            neighbour_search: true,
+            candidates: Vec::new(),
+            extended_diffusion: false,
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,
@@ -160,6 +178,38 @@ impl AnalysisConfig {
             split: None,
             top5_uncertainty: false,
         }
+    }
+}
+
+impl AnalysisConfig {
+    /// Rejects an explicit candidate or a reference circuit that uses the
+    /// extended distributed elements while [`Self::extended_diffusion`] is
+    /// off. Codes that do not parse are left to the stage that reads them.
+    ///
+    /// # Errors
+    ///
+    /// Names the first offending circuit.
+    pub fn validate_elements(&self) -> anyhow::Result<()> {
+        if self.extended_diffusion {
+            return Ok(());
+        }
+        let codes = self
+            .candidates
+            .iter()
+            .map(String::as_str)
+            .chain(self.reference_expression.as_deref());
+        for code in codes {
+            if code
+                .parse::<eis_core::Circuit>()
+                .is_ok_and(|circuit| circuit.uses_extended_elements())
+            {
+                anyhow::bail!(
+                    "circuit '{code}' uses an extended diffusion element (Wog, Wsg, Gf, Gs, Wsph); \
+                     enable `extended_diffusion` (CLI: --extended-diffusion)"
+                );
+            }
+        }
+        Ok(())
     }
 }
 

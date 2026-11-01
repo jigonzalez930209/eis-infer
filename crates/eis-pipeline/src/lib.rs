@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod artifacts;
+pub mod bench;
 pub mod candidates;
 pub mod config;
 pub mod connector;

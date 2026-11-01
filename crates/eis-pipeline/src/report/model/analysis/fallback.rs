@@ -135,12 +135,11 @@ fn element_counts(code: &str) -> (usize, usize, usize) {
     let mut cpe = 0;
     for element in circuit.elements() {
         match element.kind {
-            ElementKind::W | ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => {
-                diffusion += 1;
-            }
+            kind if kind.is_diffusion() => diffusion += 1,
             ElementKind::L => inductance += 1,
             ElementKind::Cpe => cpe += 1,
             ElementKind::R | ElementKind::C => {}
+            _ => {}
         }
     }
     (diffusion, inductance, cpe)

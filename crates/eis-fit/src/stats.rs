@@ -1,9 +1,11 @@
 //! Information criteria and candidate ranking.
 
 use crate::fitting::FitResult;
-use eis_core::{commutative_signature, Circuit, ElementKind};
+use eis_core::{commutative_signature, Circuit};
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
+
+pub mod diffusion;
 
 /// Serde helper for the `aicc` field: `serde_json` serializes non-finite
 /// floats as `null`, which a plain `f64` cannot read back. These functions
@@ -107,34 +109,25 @@ pub struct RankedCandidate {
 /// selection policy).
 pub const PARSIMONY_DELTA_AICC: f64 = 2.0;
 
-/// Number of diffusion elements (`W`, `Wo`, `Ws`, `Gerischer`) in a code;
-/// `None` when it does not parse.
-fn diffusion_count(code: &str) -> Option<usize> {
-    let circuit: Circuit = code.parse().ok()?;
-    Some(
-        circuit
-            .elements()
-            .iter()
-            .filter(|element| {
-                matches!(
-                    element.kind,
-                    ElementKind::W | ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer
-                )
-            })
-            .count(),
-    )
-}
-
-/// True when both circuits carry the same number of diffusion elements.
+/// True when the tie-break may promote `simpler` over `complex`: it keeps
+/// at least as many diffusion elements (dropping an inductance, resistance
+/// or capacitance stays allowed — the corrosion and `frozen500` gains; a CPE
+/// of exponent ½ may become a Warburg element), or the data cannot tell the
+/// two fitted models apart ([`diffusion::indistinguishable`]).
 ///
-/// The parsimony tie-break never promotes across a *diffusion* drop
-///: on the nrel bank the unguarded promotion
-/// lifted no-diffusion models over the published 2-arc+Wo1+C3 truth
-/// (−17.7 pp top-1). Dropping an inductance, resistance or capacitance
-/// stays allowed (the corrosion and `frozen500` gains).
-fn diffusion_preserved(simpler: &str, complex: &str) -> bool {
-    match (diffusion_count(simpler), diffusion_count(complex)) {
-        (Some(simple), Some(complex)) => simple == complex,
+/// The rule never promotes across an evidenced *diffusion* drop: on the
+/// nrel bank the unguarded promotion lifted no-diffusion models over the
+/// published 2-arc+Wo1+C3 truth (−17.7 pp top-1). Inside the window the
+/// promotions are otherwise unconditional: on `frozen500` those beyond the
+/// Akaike tie (ΔAICc 2–8) fix 44 decisions and break 4.
+fn diffusion_preserved(simpler: &FitResult, complex: &FitResult) -> bool {
+    match (
+        diffusion::diffusion_count(&simpler.circuit),
+        diffusion::diffusion_count(&complex.circuit),
+    ) {
+        (Some(simple), Some(rich)) => {
+            simple >= rich || diffusion::indistinguishable(simpler, complex)
+        }
         _ => false,
     }
 }
@@ -206,17 +199,21 @@ pub fn rank_candidates(
         })
         .collect::<Vec<_>>();
 
+    // The fit of every ranked model, by circuit code.
+    let fit_of: HashMap<&str, &FitResult> = candidates
+        .iter()
+        .map(|candidate| (candidate.fit.circuit.as_str(), candidate.fit))
+        .collect();
     ranked.sort_by(|a, b| {
         a.discarded
             .is_some()
             .cmp(&b.discarded.is_some())
             .then(a.statistics.aicc.total_cmp(&b.statistics.aicc))
     });
-    // Parsimony tie-break: within the
-    // statistical-tie window (the `DecisionConfig` threshold gate D2.3
-    // already uses to adopt simplifications) promote the candidate with
-    // fewer parameters — the fits are indistinguishable and Occam's rule
-    // keeps the simpler topology.
+    // Parsimony tie-break: within the window (the `DecisionConfig`
+    // threshold gate D2.3 already uses to adopt simplifications) promote the
+    // candidate with fewer parameters — Occam's rule keeps the simpler
+    // topology — unless it drops an evidenced diffusion element.
     for index in 0..ranked.len() {
         if ranked[index].discarded.is_some() {
             break;
@@ -231,7 +228,16 @@ pub fn rank_candidates(
             let better = simplest.is_none_or(|best| {
                 candidate.statistics.parameters < ranked[best].statistics.parameters
             });
-            if fewer && better && diffusion_preserved(&candidate.circuit, &ranked[index].circuit) {
+            if fewer
+                && better
+                && match (
+                    fit_of.get(candidate.circuit.as_str()),
+                    fit_of.get(ranked[index].circuit.as_str()),
+                ) {
+                    (Some(simpler), Some(complex)) => diffusion_preserved(simpler, complex),
+                    _ => false,
+                }
+            {
                 simplest = Some(other);
             }
         }

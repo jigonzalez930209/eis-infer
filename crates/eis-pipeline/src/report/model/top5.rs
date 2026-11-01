@@ -1,4 +1,4 @@
-//! Top-K reconstruction from the the legacy report ranking.
+//! Top-K reconstruction from the legacy report ranking.
 //!
 //! The raw list is the AICc order before policy; the policy list moves the
 //! selected model first and keeps the remaining raw order. Exact duplicates
@@ -26,12 +26,11 @@ fn candidate_features(code: &str) -> (String, String, usize, usize, usize) {
     let mut cpe = 0;
     for element in circuit.elements() {
         match element.kind {
-            ElementKind::W | ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => {
-                diffusion += 1;
-            }
+            kind if kind.is_diffusion() => diffusion += 1,
             ElementKind::L => inductance += 1,
             ElementKind::Cpe => cpe += 1,
             ElementKind::R | ElementKind::C => {}
+            _ => {}
         }
     }
     (canonical, class, diffusion, inductance, cpe)

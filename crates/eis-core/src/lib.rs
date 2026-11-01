@@ -5,8 +5,12 @@
 pub mod canonical;
 pub mod circuit;
 pub mod derivative;
+pub mod diffusion;
 pub mod discrepancy;
+pub mod edit;
+pub mod element;
 pub mod ingest;
+pub mod limits;
 pub mod math;
 pub mod parameters;
 pub mod scale;
@@ -24,6 +28,7 @@ pub use ingest::{
     DuplicatePolicy, ImportedSpectrum, IngestConfig, Provenance, SignConvention, SpectrumMetadata,
     Transformation,
 };
+pub use limits::{in_band_form, Band};
 pub use math::complex_tanh;
 pub use parameters::ParameterOrder;
 pub use scale::{

@@ -65,6 +65,12 @@ fn every_element_matches_the_central_difference() {
         ("R0-Wo1", vec![12.0, 90.0, 0.4]),
         ("R0-Ws1", vec![12.0, 90.0, 0.4]),
         ("R0-G1", vec![12.0, 90.0, 0.4]),
+        ("R0-Wog1", vec![12.0, 90.0, 0.4, 0.42]),
+        ("R0-Wsg1", vec![12.0, 90.0, 0.4, 0.38]),
+        ("R0-Gf1", vec![12.0, 90.0, 0.4, 0.7]),
+        ("R0-Gs1", vec![12.0, 90.0, 0.4, 0.8]),
+        ("R0-Wsph1", vec![12.0, 90.0, 0.4]),
+        ("R0-Wsph1", vec![12.0, 90.0, 1e-3]),
     ];
     for (code, params) in cases {
         let circuit: Circuit = code.parse().expect("the circuit parses");

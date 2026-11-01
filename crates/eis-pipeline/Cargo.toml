@@ -16,6 +16,7 @@ gpu = ["eis-ml/gpu"]
 [dependencies]
 anyhow.workspace = true
 clap.workspace = true
+csv.workspace = true
 eis-core = { path = "../eis-core" }
 eis-fit = { path = "../eis-fit" }
 eis-ml = { path = "../eis-ml" }

@@ -85,9 +85,17 @@ fn ranges_for(circuit: &Circuit) -> Vec<(f64, f64)> {
                 ranges.push((0.45, 0.99));
             }
             ElementKind::W => ranges.push((1e-6, 1e3)),
-            ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => {
+            ElementKind::Wo
+            | ElementKind::Ws
+            | ElementKind::Gerischer
+            | ElementKind::WarburgSpherical => {
                 ranges.push((1e-6, 1e3));
                 ranges.push((1e-6, 1e3));
+            }
+            _ => {
+                ranges.push((1e-6, 1e3));
+                ranges.push((1e-6, 1e3));
+                ranges.push((0.2, 0.75));
             }
         }
     }

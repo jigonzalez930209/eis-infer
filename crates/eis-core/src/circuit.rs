@@ -1,6 +1,6 @@
 //! Equivalent-circuit elements, series/parallel AST, parser and evaluation.
 
-use crate::math::complex_tanh;
+pub use crate::element::ElementKind;
 use num_complex::Complex64;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashSet, fmt, str::FromStr};
@@ -9,75 +9,6 @@ use std::{collections::HashSet, fmt, str::FromStr};
 pub const MAX_DEPTH: usize = 16;
 /// Maximum number of elements per circuit.
 pub const MAX_ELEMENTS: usize = 64;
-
-/// Supported equivalent-circuit elements.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum ElementKind {
-    /// Ideal resistance: `Z = R`.
-    R,
-    /// Ideal capacitance: `Z = 1 / (j ω C)`.
-    C,
-    /// Ideal inductance: `Z = j ω L`.
-    L,
-    /// Constant phase element: `Z = 1 / (Q (j ω)^n)`.
-    Cpe,
-    /// Semi-infinite Warburg: `Z = (1 - j) σ / √ω`.
-    W,
-    /// Finite-length Warburg, open circuit: `Z = R coth(√(j ω τ)) / √(j ω τ)`.
-    Wo,
-    /// Finite-length Warburg, short circuit: `Z = R tanh(√(j ω τ)) / √(j ω τ)`.
-    Ws,
-    /// Gerischer element (diffusion with reaction): `Z = R / √(1 + j ω τ)`.
-    Gerischer,
-}
-
-impl ElementKind {
-    /// Number of free parameters (CPE, Wo, Ws and G consume two).
-    pub fn param_count(self) -> usize {
-        match self {
-            ElementKind::Cpe | ElementKind::Wo | ElementKind::Ws | ElementKind::Gerischer => 2,
-            _ => 1,
-        }
-    }
-
-    fn from_token(token: &str) -> Option<Self> {
-        Some(match token {
-            "R" => ElementKind::R,
-            "C" => ElementKind::C,
-            "L" => ElementKind::L,
-            "CPE" => ElementKind::Cpe,
-            "W" => ElementKind::W,
-            "Wo" => ElementKind::Wo,
-            "Ws" => ElementKind::Ws,
-            "G" => ElementKind::Gerischer,
-            _ => return None,
-        })
-    }
-
-    /// Impedance at angular frequency `w` (rad/s).
-    ///
-    /// `p` must contain at least `param_count()` consecutive values. Its
-    /// length is not validated here; the caller upholds the invariant.
-    pub fn impedance_at(self, w: f64, p: &[f64]) -> Complex64 {
-        let j = Complex64::new(0.0, 1.0);
-        match self {
-            ElementKind::R => Complex64::new(p[0], 0.0),
-            ElementKind::C => 1.0 / (j * w * p[0]),
-            ElementKind::L => j * w * p[0],
-            ElementKind::Cpe => 1.0 / (p[0] * (j * w).powf(p[1])),
-            ElementKind::W => Complex64::new(1.0, -1.0) * p[0] / w.sqrt(),
-            ElementKind::Wo => {
-                let x = (j * w * p[1]).sqrt();
-                p[0] / (x * complex_tanh(x))
-            }
-            ElementKind::Ws => {
-                let x = (j * w * p[1]).sqrt();
-                p[0] * complex_tanh(x) / x
-            }
-            ElementKind::Gerischer => p[0] / (1.0 + j * w * p[1]).sqrt(),
-        }
-    }
-}
 
 /// Element with a unique identifier inside the circuit (e.g. `CPE1`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -214,7 +145,7 @@ pub struct Circuit {
 }
 
 impl Circuit {
-    /// Number of free parameters (CPE, Wo and Ws consume two).
+    /// Number of free parameters (see [`ElementKind::param_count`]).
     pub fn param_count(&self) -> usize {
         self.root.param_count()
     }
@@ -227,6 +158,14 @@ impl Circuit {
     /// Elements in the order in which their parameters are consumed.
     pub fn elements(&self) -> Vec<&Element> {
         self.root.elements()
+    }
+
+    /// True when the circuit uses an element of the extended set
+    /// ([`ElementKind::is_extended`]).
+    pub fn uses_extended_elements(&self) -> bool {
+        self.elements()
+            .iter()
+            .any(|element| element.kind.is_extended())
     }
 
     /// Complex impedance at frequency `f` (Hz) with parameters `p`.
@@ -274,7 +213,8 @@ impl FromStr for Circuit {
     /// element  := kind identifier
     /// ```
     ///
-    /// where `kind` is one of `R`, `C`, `L`, `CPE`, `W`, `Wo`, `Ws` and
+    /// where `kind` is one of `R`, `C`, `L`, `CPE`, `W`, `Wo`, `Ws`, `G`,
+    /// `Wog`, `Wsg`, `Gf`, `Gs`, `Wsph` and
     /// `identifier` is alphanumeric or `_`. Whitespace around symbols is
     /// allowed.
     ///

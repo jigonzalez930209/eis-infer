@@ -9,7 +9,8 @@
 //!   two-phase multistart (1 024 starts by default) and the fitted curve.
 //!
 //! The app never runs the candidate generator: the engine's top-5 comes from
-//! `benchmarks/expert-100/candidates.json` (a recorded pipeline run), so the
+//! a recorded pipeline run supplied by the host application (the expert-annotation
+//! benchmark is not part of this repository), so the
 //! browser only *fits a circuit the user chose* — the same computation the
 //! pipeline performs for every candidate, with the same configuration.
 #![forbid(unsafe_code)]
@@ -48,6 +49,9 @@ struct CircuitVerdict {
     signature: String,
     /// The canonical code (the parsed node's display form).
     code: String,
+    /// The circuit uses an extended distributed element (`Wog`, `Wsg`, `Gf`,
+    /// `Gs`, `Wsph`); `fit` needs `extended_diffusion: true` for it.
+    extended: bool,
 }
 
 /// Parses a circuit code and reports its parameter count and signature.
@@ -64,6 +68,7 @@ pub fn parse_circuit(code: &str) -> String {
             parameters: circuit.param_count(),
             signature: eis_core::equivalence_signature(&circuit.root),
             code: circuit.root.to_string(),
+            extended: circuit.uses_extended_elements(),
         },
         Err(error) => CircuitVerdict {
             ok: false,
@@ -71,6 +76,7 @@ pub fn parse_circuit(code: &str) -> String {
             parameters: 0,
             signature: String::new(),
             code: String::new(),
+            extended: false,
         },
     };
     serde_json::to_string(&verdict).unwrap_or_else(|_| "{\"ok\":false}".to_string())
@@ -89,6 +95,10 @@ struct FitRequest {
     max_evaluations: usize,
     #[serde(default = "default_seed")]
     seed: u64,
+    /// Allow the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
+    /// `Wsph`); off by default, like the engine.
+    #[serde(default)]
+    extended_diffusion: bool,
 }
 
 /// One fitted parameter.
@@ -186,6 +196,13 @@ pub fn fit(request_json: &str) -> String {
         Ok(circuit) => circuit,
         Err(error) => return failure(format!("invalid circuit: {error}")),
     };
+    if circuit.uses_extended_elements() && !request.extended_diffusion {
+        return failure(
+            "the circuit uses an extended diffusion element (Wog, Wsg, Gf, Gs, Wsph); \
+             set `extended_diffusion: true`"
+                .to_string(),
+        );
+    }
     let points: Vec<eis_core::Point> = (0..request.frequencies.len())
         .map(|index| eis_core::Point {
             frequency_hz: request.frequencies[index],

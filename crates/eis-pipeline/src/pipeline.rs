@@ -1,24 +1,20 @@
 //! End-to-end orchestration of the analysis pipeline.
 
-use crate::candidates::{generate_candidates, CandidateOptions};
+use crate::candidates::{fixed_candidates, generate_candidates, CandidateOptions};
 use crate::config::{AnalysisConfig, AnalysisMode, RunManifest};
 use crate::hints::HintReport;
 use crate::report::{AnalysisReport, InputSummary};
 use crate::trace::Trace;
 use eis_core::ingest::{now_iso8601, sha256_hex, ImportedSpectrum};
-use eis_core::ParameterOrder;
 use eis_fit::decision::{decide_with_noise, Comparison, Decision, DecisionStatus};
 use eis_fit::drt::drt;
-use eis_fit::fitting::{fit_circuit_with_diagnostics, FitConfig, FitDiagnostics, FitResult};
 use eis_fit::kk::lin_kk;
 use eis_fit::quality::{
     apply_parameter_ratio, assess_imported, assess_train_sufficiency, TrainSufficiencyConfig,
 };
-use eis_fit::rng_policy::SeedPolicy;
 use eis_fit::stats::rank_candidates;
 use eis_fit::uncertainty::analyze_uncertainty;
 use eis_ml::{Model, Taxonomy};
-use rayon::prelude::*;
 use std::path::Path;
 use std::time::Instant;
 
@@ -69,6 +65,7 @@ pub fn analyze(
     imported: &ImportedSpectrum,
     config: &AnalysisConfig,
 ) -> anyhow::Result<AnalysisReport> {
+    config.validate_elements()?;
     let started = Instant::now();
     // The manifest must record when the run started, not when it finished.
     let started_at = now_iso8601();
@@ -106,73 +103,46 @@ pub fn analyze(
         .as_ref()
         .map(|model| propose(model, spectrum, config.top_k));
 
-    let mut warnings = Vec::new();
-    // Index-aligned with `candidates`: `None` marks a candidate whose fit
-    // failed, so names and fits can never drift apart after a failure.
-    let mut fits: Vec<Option<FitResult>> = Vec::new();
-    let mut fit_diagnostics: Vec<Option<FitDiagnostics>> = Vec::new();
-    let mut candidates = Vec::new();
+    let mut pool = FitPool::default();
     if config.mode != AnalysisMode::Diagnose {
-        candidates = generate_candidates(
+        let generated = if config.candidates.is_empty() {
+            generate_candidates(
+                spectrum,
+                &drt_report,
+                model.as_ref(),
+                &CandidateOptions {
+                    top_k: config.top_k,
+                    max_candidates: config.max_candidates,
+                    structural_search: config.structural_search,
+                    max_elements: config.max_elements,
+                    disabled_sources: config.disabled_sources.clone(),
+                    extended_diffusion: config.extended_diffusion,
+                },
+            )
+        } else {
+            fixed_candidates(&config.candidates, spectrum, &drt_report)?
+        };
+        let context = FitContext {
             spectrum,
-            &drt_report,
-            model.as_ref(),
-            &CandidateOptions {
-                top_k: config.top_k,
-                max_candidates: config.max_candidates,
-                structural_search: config.structural_search,
-                max_elements: config.max_elements,
-                disabled_sources: config.disabled_sources.clone(),
-            },
-        );
-        // Candidates are independent: fit them in parallel with Rayon.
-        let results = candidates
-            .par_iter()
-            .map(|candidate| {
-                let guess = candidate
-                    .ranges
-                    .iter()
-                    .map(|(lo, hi)| (lo * hi).sqrt())
-                    .collect::<Vec<_>>();
-                let fitting = FitConfig {
-                    initial_guesses: initial_guesses(
-                        ParameterOrder::from_values(guess),
-                        &config.fitting.initial_guesses,
-                    ),
-                    spectrum_id: imported.provenance.file_name.clone(),
-                    candidate_id: candidate.circuit.code.clone(),
-                    seed_policy: if config.derived_seeds {
-                        SeedPolicy::PerStart
-                    } else {
-                        SeedPolicy::RootStream
-                    },
-                    ..config.fitting.clone()
-                };
-                fit_circuit_with_diagnostics(
-                    spectrum,
-                    &candidate.circuit,
-                    &candidate.ranges,
-                    &fitting,
-                )
-            })
-            .collect::<Vec<_>>();
-        for (candidate, result) in candidates.iter().zip(results) {
-            match result {
-                Ok((fit, diagnostics)) => {
-                    fits.push(Some(fit));
-                    fit_diagnostics.push(Some(diagnostics));
-                }
-                Err(error) => {
-                    warnings.push(format!(
-                        "candidate '{}' could not be fitted: {error:#}",
-                        candidate.name
-                    ));
-                    fits.push(None);
-                    fit_diagnostics.push(None);
-                }
-            }
+            drt: &drt_report,
+            spectrum_id: &imported.provenance.file_name,
+            config,
+        };
+        let warm = vec![None; generated.len()];
+        // Candidates are independent: they are fitted in parallel.
+        pool.fit_and_extend(&context, generated, warm);
+        if config.neighbour_search && config.candidates.is_empty() {
+            pool.explore_neighbourhood(&context);
         }
     }
+    // Index-aligned with `candidates`: `None` marks a candidate whose fit
+    // failed, so names and fits can never drift apart after a failure.
+    let FitPool {
+        candidates,
+        fits,
+        diagnostics: fit_diagnostics,
+        mut warnings,
+    } = pool;
 
     let candidate_refs = successful_pairs(&candidates, &fits);
     let ranked = rank_candidates(&candidate_refs, false, config.decision.parsimony_delta_aicc);
@@ -461,14 +431,18 @@ mod design;
 mod evidence;
 mod helpers;
 mod hypotheses;
+mod neighbourhood;
 mod reference;
 mod split;
 mod top5_uncertainty;
 
 use evidence::{apply_evidence, reject_ml_disagreement};
-use helpers::{initial_guesses, propose, selected_candidate_index, successful_pairs};
+use helpers::{propose, selected_candidate_index, successful_pairs};
+use neighbourhood::{FitContext, FitPool};
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_neighbourhood;
 #[cfg(test)]
 mod tests_ranges;

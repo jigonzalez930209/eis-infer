@@ -314,6 +314,18 @@ pub(crate) enum Cmd {
         /// heuristics, the literature entries and the ML proposals.
         #[arg(long, default_value_t = false)]
         no_structural: bool,
+        /// Disable the neighbourhood search (the one-edit neighbours of the
+        /// best-ranked models fitted after the library pass).
+        #[arg(long, default_value_t = false)]
+        no_neighbours: bool,
+        /// Fit and rank exactly these circuits (`;`-separated codes; the
+        /// codes themselves contain commas) instead of the library: a
+        /// harmonized comparison with another tool.
+        #[arg(long, value_delimiter = ';')]
+        candidates: Option<Vec<String>>,
+        /// Enable the extended distributed elements (Wog, Wsg, Gf, Gs, Wsph).
+        #[arg(long, default_value_t = false)]
+        extended_diffusion: bool,
         /// Maximum number of elements in structurally generated circuits.
         #[arg(long)]
         max_elements: Option<usize>,
@@ -416,6 +428,10 @@ pub(crate) enum Cmd {
         #[arg(long, default_value_t = 42)]
         seed: u64,
     },
+    /// Runs and scores a synthetic-truth bank (`eis_pipeline::bench`).
+    Bench(eis_pipeline::bench::BenchArgs),
+    /// Seed stability of scored banks (`eis_pipeline::bench::stability`).
+    BenchStability(eis_pipeline::bench::stability::StabilityArgs),
     /// Runs quality control, Lin-KK and DRT only.
     Diagnose {
         /// Input file (CSV or instrument export).
