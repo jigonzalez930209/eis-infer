@@ -1,4 +1,4 @@
-//! Typed scientific errors for the the result contract contract.
+//! Typed scientific errors for the result contract.
 //!
 //! The the legacy report path reports scientific failures as free-form strings. the result contract keeps a
 //! machine-readable code and a context vector, so a consumer can branch on

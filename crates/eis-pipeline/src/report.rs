@@ -97,7 +97,7 @@ pub struct SplitEvidence {
     /// property of the experiment and must never be reported as invalid data.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub train_sufficiency: Option<TrainSufficiencyReport>,
-    /// Scope of the quality report (the current contract contract marker).
+    /// Scope of the quality report (the current contract marker).
     #[serde(default = "full_measurement_scope")]
     pub qc_scope: String,
     /// Scope of candidate generation, fitting and selection (the current contract marker).
@@ -217,12 +217,12 @@ impl AnalysisReport {
         Ok(())
     }
 
-    /// Builds the versioned the result contract contract from this the legacy report report.
+    /// Builds the versioned the result contract from this the legacy report.
     pub fn schema(&self) -> model::ResultSchema {
         model::ResultSchema::from_analysis(self)
     }
 
-    /// Writes `report.json` next to the the legacy report report.
+    /// Writes `report.json` next to the legacy report.
     ///
     /// # Errors
     ///

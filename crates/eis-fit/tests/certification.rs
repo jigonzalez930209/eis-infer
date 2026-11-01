@@ -1,4 +1,4 @@
-//! Synthetic cases of the the result contract fit certification.
+//! Synthetic cases of the result contract fit certification.
 
 use eis_fit::fitting::{
     certify_fit, CertificationConfig, CertificationStatus, FitResult, ParameterEstimate,

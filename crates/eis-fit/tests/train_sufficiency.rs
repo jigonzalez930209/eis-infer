@@ -1,4 +1,4 @@
-//! Training-subset sufficiency: the second layer of the the current contract QC contract.
+//! Training-subset sufficiency: the second layer of the current contract QC contract.
 //!
 //! The measurement report describes the ingested spectrum; this report
 //! describes the subset a frequency split leaves for fitting. The suite pins

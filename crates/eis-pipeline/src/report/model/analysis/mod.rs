@@ -75,7 +75,7 @@ impl SeedEvidence {
     /// Extracts the aggregation evidence from a stored the result contract report.
     ///
     /// The function only reads fields already present in `report.json`; it
-    /// does not rerun the fit and does not require the the legacy report report. Reports
+    /// does not rerun the fit and does not require the legacy report. Reports
     /// written before the Top-5 contract are reconstructed from
     /// `ranking.entries` without refitting.
     pub fn from_report(report: &ResultSchema) -> Self {

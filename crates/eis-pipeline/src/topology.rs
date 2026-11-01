@@ -27,7 +27,7 @@ pub struct TopologyBootstrapOptions {
     pub seed: u64,
 }
 
-/// Runs a topology-switching bootstrap from a stored the legacy report report.
+/// Runs a topology-switching bootstrap from a stored the legacy report.
 ///
 /// The report must have been produced from `spectrum_path`; the input hash is
 /// checked before any fit. Candidates are the first `top_k` non-discarded

@@ -1,6 +1,6 @@
 //! Versioned result contract the result contract.
 //!
-//! The the legacy report report is a flat document. the result contract separates the candidate definition,
+//! The the legacy report is a flat document. the result contract separates the candidate definition,
 //! the fit attempt, the fitted candidate, the ranking and the decision, so a
 //! consumer can tell which stage produced each value. Missing diagnostics are
 //! `Option`/`null`, never zero or `false`.
@@ -271,7 +271,7 @@ pub struct StabilitySummary {
     pub note: String,
 }
 
-/// Fields that a the legacy report report could not provide during migration.
+/// Fields that a the legacy report could not provide during migration.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct MigrationInfo {
     pub from_schema: String,

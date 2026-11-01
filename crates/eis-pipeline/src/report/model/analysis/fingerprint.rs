@@ -8,7 +8,7 @@ use sha2::{Digest, Sha256};
 /// Stable hashes of the raw and canonical candidate sets.
 ///
 /// The hash is the SHA-256 of the sorted values, each followed by a NUL byte,
-/// matching the algorithm used by the the result contract report. `raw_count` counts every
+/// matching the algorithm used by the result contract report. `raw_count` counts every
 /// ranked candidate (including aliases); `canonical_count` counts the distinct
 /// canonical signatures.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

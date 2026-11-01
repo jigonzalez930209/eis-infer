@@ -134,7 +134,7 @@ pub fn fit_circuit(
 ///
 /// This is the diagnostic counterpart of [`fit_circuit`]. The fit is
 /// identical; the extra value records the screening starts and the counts the
-/// the result contract contract needs.
+/// the result contract needs.
 ///
 /// # Errors
 ///

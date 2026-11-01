@@ -1,4 +1,4 @@
-//! Graduated decision rules based on the ranked candidates (plan Phase 5).
+//! Graduated decision rules based on the ranked candidates.
 //!
 //! Instead of the binary `selected`/`abstain` outcome, the analysis reports a
 //! [`DecisionStatus`]: `Valid` (excellent fit, identifiable parameters and
@@ -57,8 +57,8 @@ fn default_noise_factor() -> f64 {
 /// production curve. On the 2,969 production reports the functional rate
 /// falls monotonically with the window (98.1 % at 0, 96.7 % at 8, 92.6 % at
 /// 16) and there is no plateau. The value stays at 8.0 because it is the
-/// shipped policy; the curve is reported in `paper/tables/final/` and
-/// Figure 6, not hidden behind this comment.
+/// shipped policy; the curve is reported in `paper/tables/final/` and in
+/// the supplement (S7), not hidden behind this comment.
 fn default_parsimony_delta_aicc() -> f64 {
     DEFAULT_PARSIMONY_DELTA_AICC
 }
@@ -107,7 +107,7 @@ pub fn effective_max_relative_rmse(config: &DecisionConfig, noise_scale: Option<
     }
 }
 
-/// Graduated decision status (plan Phase 5).
+/// Graduated decision status.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum DecisionStatus {
     /// Excellent fit, fully identifiable parameters and separated hypotheses.
@@ -123,7 +123,7 @@ pub enum DecisionStatus {
 /// Outcome of the abstention analysis.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Decision {
-    /// Graduated status (plan Phase 5).
+    /// Graduated status.
     pub status: DecisionStatus,
     /// Legacy binary flag: `true` exactly when the status is `Rejected`.
     pub abstain: bool,

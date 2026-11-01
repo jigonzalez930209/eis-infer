@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AggregatedModel {
     pub canonical: String,
-    /// Structural class from the the result contract contract.
+    /// Structural class from the result contract.
     pub class: String,
     /// Most frequent circuit spelling among the seeds.
     pub circuit: String,

@@ -39,7 +39,7 @@ use std::path::Path;
 use top5::top_five;
 
 impl ResultSchema {
-    /// Builds the the result contract contract from a the legacy report report without refitting or reranking.
+    /// Builds the result contract from a the legacy report without refitting or reranking.
     pub fn from_analysis(report: &AnalysisReport) -> Self {
         let sources = source_map(report);
         let mut definitions: BTreeMap<String, CandidateDefinition> = BTreeMap::new();
@@ -156,7 +156,7 @@ impl ResultSchema {
         Ok(serde_json::from_str(&text)?)
     }
 
-    /// Writes the the result contract report as deterministic pretty JSON.
+    /// Writes the result contract report as deterministic pretty JSON.
     ///
     /// # Errors
     ///

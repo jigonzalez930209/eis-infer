@@ -27,7 +27,7 @@ fn artifacts_are_written_and_the_run_reproduces() {
     let _ = std::fs::remove_dir_all(&directory);
     write_artifacts(&report, &imported.spectrum, &directory, &config).unwrap();
 
-    // The twelve the legacy report artifacts and the the result contract report exist and carry content.
+    // The twelve the legacy report artifacts and the result contract report exist and carry content.
     for name in [
         "normalized_spectrum.csv",
         "quality_report.json",

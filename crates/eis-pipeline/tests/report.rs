@@ -1,4 +1,4 @@
-//! Integration tests of the the result contract result contract.
+//! Integration tests of the result contract result contract.
 
 use eis_core::ingest::{ImportedSpectrum, IngestConfig};
 use eis_core::Circuit;

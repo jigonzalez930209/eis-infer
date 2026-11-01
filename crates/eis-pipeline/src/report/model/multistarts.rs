@@ -7,7 +7,7 @@
 use super::{BasinSweepEntry, MultistartSummary, StartDiagnostic};
 use crate::report::AnalysisReport;
 
-/// Builds the the result contract multistart block from the the legacy report diagnostics.
+/// Builds the result contract multistart block from the legacy report diagnostics.
 pub(super) fn multistart_summary(report: &AnalysisReport) -> MultistartSummary {
     let selected = report.decision.selected_circuit.as_deref();
     let index = report

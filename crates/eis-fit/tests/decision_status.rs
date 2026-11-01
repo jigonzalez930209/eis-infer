@@ -1,4 +1,4 @@
-//! Integration tests of the graduated decision status (plan Phase 5).
+//! Integration tests of the graduated decision status.
 
 use eis_core::Circuit;
 use eis_fit::decision::{

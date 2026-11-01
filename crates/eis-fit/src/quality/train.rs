@@ -41,7 +41,7 @@ impl TrainSufficiencyState {
 
 /// Thresholds of the training-subset check.
 ///
-/// The defaults are the the current contract frozen values: they mirror the measurement
+/// The defaults are the current contract frozen values: they mirror the measurement
 /// thresholds of [`super::QualityConfig`] but apply to the train indices only.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TrainSufficiencyConfig {

@@ -1,4 +1,4 @@
-//! Fit certification the result contract.
+//! Fit certification under the result contract.
 //!
 //! The the legacy report `converged` flag conflates a numerical stop with scientific
 //! acceptability. the result contract keeps the termination taxonomy separate and applies an
@@ -51,7 +51,7 @@ pub struct FitCertification {
     pub optimizer_terminated: bool,
 }
 
-/// Certifies one fit under the the result contract rules.
+/// Certifies one fit under the result contract rules.
 ///
 /// A certified fit must have a finite objective, finite residuals, parameters
 /// inside their ranges, a converged optimizer and a relative RMSE within the
