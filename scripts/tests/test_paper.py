@@ -10,8 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "paper"))
 
+import consistency  # noqa: E402
 import references  # noqa: E402
 import registry_tokens  # noqa: E402
+
+sys.path.insert(0, str(ROOT))
+from scripts.evaluation import reports  # noqa: E402
 
 VERSION = re.compile(r"\b" + chr(86) + r"[0-9](?:\.[0-9]+)?\b|" + chr(86) + r"3_[0-9]")
 
@@ -64,6 +68,33 @@ class PaperPackageTest(unittest.TestCase):
                 if VERSION.search(line):
                     hits.append(f"{path.relative_to(ROOT)}:{number}")
         self.assertEqual(hits, [])
+
+    def test_registry_numerators_are_stored_or_derived(self) -> None:
+        self.assertEqual(consistency.check_numerators(consistency.entries()), [])
+
+    def test_registry_counts_are_not_retyped(self) -> None:
+        self.assertEqual(consistency.check_retyped(consistency.entries()), [])
+
+    def test_references_are_cited_in_order_of_appearance(self) -> None:
+        self.assertEqual(consistency.check_references(), [])
+
+    def test_structural_class_ignores_series_order(self) -> None:
+        pairs = (
+            ("L0-R0-p(R1,C1)", "R0-L0-p(R1,C1)"),
+            ("R0-p(R1,C1)-p(R2,CPE2)", "p(R2,CPE2)-R0-p(R1,C1)"),
+            ("R0-W1-p(R1,CPE1)", "p(R1,CPE1)-W1-R0"),
+        )
+        for first, second in pairs:
+            self.assertEqual(reports.canonical(first), reports.canonical(second))
+            self.assertEqual(reports.structural_class(first), reports.structural_class(second))
+
+    def test_native_147_engine_evidence_matches_registry(self) -> None:
+        import json
+
+        registry = consistency.entries()
+        engine = json.loads((ROOT / "paper/evidence/autoeis_native_147/engine_summary.json").read_text())
+        self.assertEqual(registry["R-NATIVE-147-ENGINE"]["numerator"], engine["answered"])
+        self.assertEqual(registry["R-NATIVE-147-ENGINE-TRUTH"]["numerator"], engine["canonical_matches"])
 
 
 if __name__ == "__main__":

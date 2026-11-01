@@ -159,7 +159,7 @@ def per_spectrum(groups: dict) -> list[dict]:
     result = []
     for (bank, spectrum, category), runs in sorted(groups.items()):
         topologies = Counter(run["selected_circuit"] for run in runs)
-        classes = Counter(run.get("class") or reports.structural_class(run["selected_circuit"]) for run in runs)
+        classes = Counter(reports.class_key(run.get("class")) or reports.structural_class(run["selected_circuit"]) for run in runs)
         top1 = modal(topologies, runs)
         top_class = modal(classes, runs)
         entropy_value, normalized = entropy(topologies)
@@ -220,7 +220,7 @@ def consensus_rows(groups: dict) -> list[dict]:
         baseline = seed42(runs)
         if baseline is None:
             continue
-        class42 = baseline.get("class") or reports.structural_class(baseline["selected_circuit"])
+        class42 = reports.class_key(baseline.get("class")) or reports.structural_class(baseline["selected_circuit"])
         selectors = {
             "modal": modal(Counter(run["selected_circuit"] for run in runs), runs),
             "best_objective": best_objective(runs),
@@ -233,7 +233,7 @@ def consensus_rows(groups: dict) -> list[dict]:
             selected = next(
                 run for run in runs if run["selected_circuit"] == circuit
             )
-            selected_class = selected.get("class") or reports.structural_class(circuit)
+            selected_class = reports.class_key(selected.get("class")) or reports.structural_class(circuit)
             positive = bool(
                 selected.get("reference_dominates") or selected.get("reference_indistinguishable")
             )

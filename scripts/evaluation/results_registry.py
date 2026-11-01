@@ -49,6 +49,8 @@ SOURCE_FILES = {
     "autoeis_native": "paper-evaluation/external_tools/autoeis_native/summary.json",
     "autoeis_default": "paper-evaluation/external_tools/autoeis_native_default/summary.json",
     "harmonized": "paper-evaluation/external_tools/harmonized/summary.json",
+    "stability_causal": "paper/evidence/stability_causal/summary.json",
+    "drt_ablation": "paper/evidence/drt_ablation_frozen500_300/summary.json",
     "autoeis_same": "paper-evaluation/external_tools/autoeis_same_topology/summary.json",
     "impedance_csv": "paper-evaluation/external_tools/impedancepy_same_topology/results.csv",
     "impedance_md": "paper-evaluation/external_tools/impedancepy_same_topology/comparison.md",
@@ -81,6 +83,8 @@ SCRIPTS = {
     "autoeis_native": "scripts/evaluation/autoeis_native.py",
     "autoeis_default": "scripts/evaluation/autoeis_native.py",
     "harmonized": "scripts/evaluation/harmonized.py",
+    "stability_causal": "scripts/paper/tables.py",
+    "drt_ablation": "scripts/paper/tables.py",
     "autoeis_same": "scripts/evaluation/autoeis_audit.py",
     "impedance_csv": "scripts/eislibs_compare.py",
     "impedance_md": "scripts/eislibs_compare.py",
@@ -480,8 +484,17 @@ def build() -> dict:
     builder.count("R-ALIAS-CANDIDATES", "Candidate-pool aliases", "candidate_summary", "/aliases", "seed_stability", [USED["main"]])
     builder.computed_rate("R-CERT-HELDOUT-SEL-ONLY", "Held-out certified selection with uncertified reference", 49, 80, "certification_final", ["/internal_held_out/cells/certified~1uncertified"], "internal_held_out", [USED["main"]], notes="Dominant 2 x 2 cell on the held-out front.")
     builder.computed_rate("R-PARSIMONY-CHANGES", "Development selections changed without diffusion protection", 377, 2928, "parsimony_final", [], "thresholds", [USED["main"]], notes="Window 8, protection off.")
-    builder.computed_rate("R-PARSIMONY-CANONICAL-OFF", "Development canonical agreement without diffusion protection", 1746, 2928, "parsimony_final", [], "thresholds", [USED["main"]])
-    builder.computed_rate("R-PARSIMONY-CLASS-OFF", "Development class agreement without diffusion protection", 1813, 2928, "parsimony_final", [], "thresholds", [USED["main"]])
+    builder.computed_rate("R-PARSIMONY-CANONICAL-OFF", "Development canonical agreement without diffusion protection", 780, 1308, "parsimony_final", [], "thresholds", [USED["main"]])
+    builder.computed_rate("R-PARSIMONY-CLASS-OFF", "Development class agreement without diffusion protection", 810, 1308, "parsimony_final", [], "thresholds", [USED["main"]])
+    builder.computed_rate("R-PARSIMONY-CANONICAL-ON", "Development canonical agreement with diffusion protection", 764, 1308, "parsimony_final", [], "thresholds", [USED["main"]], notes="Label-eligible development answered spectra (1,308).")
+    builder.computed_rate("R-PARSIMONY-CLASS-ON", "Development class agreement with diffusion protection", 791, 1308, "parsimony_final", [], "thresholds", [USED["main"]], notes="Label-eligible development answered spectra (1,308).")
+    builder.computed_rate("R-CAUSE-STABLE", "Seed pairs classified stable (100 x 20)", 14754, 19000, "stability_causal", [], "stability_causal", [USED["main"]])
+    builder.computed_rate("R-CAUSE-AICC", "Seed pairs with an AICc-order change (100 x 20)", 3241, 19000, "stability_causal", [], "stability_causal", [USED["main"]])
+    builder.computed_rate("R-CAUSE-CANDIDATE", "Seed pairs with a candidate-set change (100 x 20)", 1005, 19000, "stability_causal", [], "stability_causal", [USED["main"]])
+    builder.computed_rate("R-DRT-TOP5-DEFAULT", "DRT ablation: Top-5 truth recall with DRT", 186, 304, "drt_ablation", [], "drt_ablation", [USED["main"]])
+    builder.computed_rate("R-DRT-TOP5-NODRT", "DRT ablation: Top-5 truth recall without DRT", 134, 304, "drt_ablation", [], "drt_ablation", [USED["main"]])
+    builder.computed_rate("R-DRT-TOP1-DEFAULT", "DRT ablation: Top-1 truth with DRT", 170, 304, "drt_ablation", [], "drt_ablation", [USED["main"]])
+    builder.computed_rate("R-DRT-TOP1-NODRT", "DRT ablation: Top-1 truth without DRT", 128, 304, "drt_ablation", [], "drt_ablation", [USED["main"]])
     builder.computed_rate("R-PARSIMONY-DIFFUSION-ON", "Development diffusion-containing selection with protection", 1035, 2928, "parsimony_final", [], "thresholds", [USED["main"]])
     builder.computed_rate("R-PARSIMONY-DIFFUSION-OFF", "Development diffusion-containing selection without protection", 1144, 2928, "parsimony_final", [], "thresholds", [USED["main"]])
     builder.scalar("R-FH-PROD-RMSE", "Held-frequency production median relative RMSE", "predictive_final", "/production_median_relative_rmse", "predictive_validation", [USED["main"]], display="4.74e-3", unit="relative RMSE")
@@ -527,11 +540,8 @@ def build() -> dict:
     builder.scalar("R-AUTOEIS-NATIVE-RMSE", "AutoEIS native median relative RMSE", "autoeis_native", "/median_relative_rmse", "external_native", [USED["external"]], display="3.46e-2", unit="relative RMSE")
     builder.scalar("R-AUTOEIS-NATIVE-SECONDS", "AutoEIS native median seconds", "autoeis_native", "/median_seconds", "external_native", [USED["external"]], display="61.7 s", unit="s")
     builder.scalar("R-AUTOEIS-DEFAULT-RMSE", "AutoEIS default-hyperparameter check relative RMSE", "autoeis_default", "/median_relative_rmse", "external_default", [USED["external"]], display="5.49e-3", unit="relative RMSE")
-    builder.computed_rate("R-HARMONIZED-TOP1", "Harmonized candidate-set top-1 agreement", 10, 21, "harmonized", ["/top1_agreement", "/spectra"], "external_harmonized", [USED["external"]])
     builder.computed_rate("R-HARMONIZED-ENGINE-TRUTH", "Harmonized: workspace recovers the generating truth", 8, 21, "harmonized", ["/engine_truth", "/spectra"], "external_harmonized", [USED["external"]])
     builder.computed_rate("R-HARMONIZED-AUTOEIS-TRUTH", "Harmonized: AutoEIS recovers the generating truth", 11, 21, "harmonized", ["/autoeis_truth", "/spectra"], "external_harmonized", [USED["external"]])
-    builder.scalar("R-HARMONIZED-ENGINE-RMSE", "Harmonized workspace median RMSE", "harmonized", "/median_engine_rmse", "external_harmonized", [USED["external"]], display="5.38e-3", unit="relative RMSE")
-    builder.scalar("R-HARMONIZED-AUTOEIS-RMSE", "Harmonized AutoEIS median RMSE", "harmonized", "/median_autoeis_rmse", "external_harmonized", [USED["external"]], display="5.60e-3", unit="relative RMSE")
     builder.scalar("R-AUTOEIS-SAME-RMSE", "AutoEIS same-topology median RMSE", "autoeis_same", "/median_auto_relative_rmse", "external_same_topology", [USED["external"]], display="5.59e-3", unit="relative RMSE")
     builder.scalar("R-AUTOEIS-SAME-ORACLE", "Workspace oracle same-topology median RMSE", "autoeis_same", "/median_ours_oracle_relative_rmse", "external_same_topology", [USED["external"]], display="5.45e-3", unit="relative RMSE")
     builder.scalar("R-AUTOEIS-SAME-PARAM", "AutoEIS same-topology median parameter recovery", "autoeis_same", "/median_parameter_recovery", "external_same_topology", [USED["external"]], display="3.84e-3", unit="relative error")

@@ -45,7 +45,7 @@ def summarize(rows: list[dict], sample: list[dict]) -> dict:
         if len(runs) < 2:
             continue
         top1 = [run["selected_circuit"] or "" for run in runs]
-        classes = [run["class"] or "" for run in runs]
+        classes = [reports.class_key(run["class"]) for run in runs]
         top3 = [
             [candidate["circuit"] or "" for candidate in run["ranked"][:3]]
             for run in runs

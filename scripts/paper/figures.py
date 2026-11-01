@@ -347,8 +347,9 @@ def fig06_external() -> None:
     axes[1, 0].set_ylabel(f"spectra (of {harmonized['spectra']})")
     axes[1, 0].set_title("C  harmonized ranking", loc="left", weight="bold", fontsize=8)
     axes[1, 0].tick_params(labelsize=6)
-    labels = ["engine answered", "AutoEIS answered", "AutoEIS truth"]
-    values = [native["attempted"], native["successful"], native["canonical_matches"]]
+    engine = load(ROOT / "paper" / "evidence" / "autoeis_native_147" / "engine_summary.json")
+    labels = ["engine answered", "AutoEIS answered", "engine truth", "AutoEIS truth"]
+    values = [engine["answered"], native["successful"], engine["canonical_matches"], native["canonical_matches"]]
     axes[1, 1].bar(labels, values, color=[BLUE, GREY, BLUE, ORANGE])
     axes[1, 1].set_ylabel(f"spectra (of {native['attempted']})")
     axes[1, 1].set_title("D  native workflow", loc="left", weight="bold", fontsize=8)

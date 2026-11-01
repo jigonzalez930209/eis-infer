@@ -310,6 +310,7 @@ def table_external() -> str:
     pyimpspec = load(EXT / "pyimpspec_same_topology" / "summary.json")
     harmonized = load(EXT / "harmonized_150" / "summary.json")
     native = load(EXT / "autoeis_native_147" / "summary.json")
+    engine = load(EXT / "autoeis_native_147" / "engine_summary.json")
     return "\n".join(
         [
             "# Table 10 — external comparison by track",
@@ -324,8 +325,8 @@ def table_external() -> str:
             f"top-1 agreement {harmonized['top1_agreement']}/{harmonized['spectra']}; "
             f"truth {harmonized['engine_truth']} vs {harmonized['autoeis_truth']} |",
             f"| native workflow | AutoEIS 0.0.44 | {native['attempted']} | "
-            f"answered {native['attempted']} vs {native['successful']}; "
-            f"canonical truth 121 vs {native['canonical_matches']} |",
+            f"answered {engine['answered']} vs {native['successful']}; "
+            f"canonical truth {engine['canonical_matches']} vs {native['canonical_matches']} |",
             "",
             "The comparison is descriptive: unsupported families, reduced budgets and",
             "equal-CPU subsets are documented in `paper/MANUSCRIPT.md`.",

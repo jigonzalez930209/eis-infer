@@ -17,9 +17,9 @@ reportable objects rather than as a single number.
 The evaluation reports seed dependence directly. On the 100 × 20 battery stress
 test the selected Top-1 is stable on 35/100 spectra and the raw Top-5 on 14/100
 (22/100 under the production parsimony policy). On the 300 × 11 multi-bank
-design the canonical Top-1 is stable on 53.0/100 and the raw Top-5 on 13.3/100;
-the 100 × 11 hard-case panel gives 25/100 exact, 32/100 canonical and 29/100
-class stability. The multimodel report, not a forced top-1, is the honest
+design the canonical Top-1 is stable on 53.0 % and the raw Top-5 on 13.3 % of 300
+spectra; the 100-spectrum, 11-seed hard-case panel gives 25/100 exact,
+32/100 canonical and 34/100 class stability. The multimodel report, not a forced top-1, is the honest
 output.
 
 The contribution is a decision contract, not a leaderboard. The framework

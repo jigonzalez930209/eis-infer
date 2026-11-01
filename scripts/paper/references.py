@@ -81,6 +81,8 @@ def _format(entry: dict, number: int) -> str:
         line += f" doi:{entry['doi']}."
     elif entry.get("url"):
         line += f" {entry['url']}."
+    if entry.get("dataset_doi"):
+        line += f" Dataset: doi:{entry['dataset_doi']}."
     return line
 
 

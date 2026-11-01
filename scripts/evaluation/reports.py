@@ -16,6 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 BENCHMARKS = ROOT / "benchmarks"
+# Element tokens of the engine (`eis_core::ElementKind`): diffusion elements
+# and parameter counts of the elements with more than one parameter.
+DIFFUSION = {"W", "Wo", "Ws", "G", "Wog", "Wsg", "Gf", "Gs", "Wsph"}
+PARAMETERS = {"CPE": 2, "Wo": 2, "Ws": 2, "G": 2, "Wsph": 2, "Wog": 3, "Wsg": 3, "Gf": 3, "Gs": 3}
 
 # Evaluative role of every bank that has stored reports. The split is the
 # roadmap's taxonomy (K2), not a property inferred from the engine.
@@ -165,20 +169,15 @@ def structural_class(expression: str) -> str:
     Only used when a report carries a reference circuit but no class token
     (the stored hypothesis row normally carries the engine's class). The
     rule follows the engine's own coarse family: relaxation arcs, diffusion
-    elements and inductive terms.
+    elements and inductive terms. The result depends on the element set and
+    on the number of parallel groups only, so it is invariant under the order
+    of series blocks and canonically equal circuits share one class.
     """
     if not expression:
         return ""
-    if expression.startswith("L"):
-        prefix = "L-"
-        expression = expression[2:]
-    else:
-        prefix = ""
     tokens = re.findall(r"[A-Za-z]+", expression)
-    if any(token in {"W", "Wo", "Ws", "G"} for token in tokens):
-        family = "D"
-    else:
-        family = "R"
+    prefix = "L-" if "L" in tokens else ""
+    family = "D" if any(token in DIFFUSION for token in tokens) else "R"
     arcs = len(re.findall(r"p\(", expression))
     return f"{prefix}{family}-{arcs}"
 
@@ -287,7 +286,7 @@ def parameter_count(expression: str) -> int:
     for token in re.findall(r"[A-Za-z]+", expression):
         if token == "p":
             continue
-        total += 2 if token in {"CPE", "Wo", "Ws", "G"} else 1
+        total += PARAMETERS.get(token, 1)
     return total
 
 

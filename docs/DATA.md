@@ -153,7 +153,7 @@ test was opened once, after the second corrected GO, and is not reusable.
 | `paper/evidence/internal_baselines/` | B0-B8 baseline summaries |
 | `paper/evidence/parsimony/` | window and diffusion-protection grid |
 | `paper/evidence/*/per_spectrum.csv` | per-spectrum confirmation records |
-| `paper/evidence/stability_100x20_full/summary.json` | 100 × 20 single-bank stress test |
+| `paper/evidence/stability_100x20_full/summary.json` | 100 × 20 two-source battery stress test |
 | `paper/evidence/stability_design/summary.json` | 300 × 11 population design |
 | `paper/evidence/stability_replication/summary.json` | 150 × 11 replication |
 | `paper/evidence/frequency_holdout/summary.json` | corrected 24 × 9 frequency holdout |

@@ -8,7 +8,7 @@
 | Element equations and same-topology fitting agree with independent implementations | `R-EQ-SUCCESS`, `R-PYIMPSPEC-COVERAGE`, `R-IMP-RSS-OURS` | external controls | supported |
 | The corrected confirmation and the sealed final test pass coverage and prediction gates | `R-CORR2-COVERAGE`, `R-FINAL-COVERAGE` | confirmation, final test | supported |
 | The certified positive relation is a secondary reference diagnostic; most held-out references are inconclusive | `R-HELD-CPR`, `R-HELD-INCONCLUSIVE` | certified references | supported |
-| The 300x11 design is the stability population estimate; the 100x20 campaign is a single-bank stress test | `R-DESIGN-300-CANONICAL`, `R-DESIGN-300-TOP5`, `R-STAB-20-TOP1` | stability | supported |
+| The 300x11 design is the stability population estimate; the 100x20 campaign is a two-source battery stress test | `R-DESIGN-300-CANONICAL`, `R-DESIGN-300-TOP5`, `R-STAB-20-TOP1` | stability | supported |
 | Coverage counts answered spectra, not stable selections | `paper/evidence/corrected-confirmation-2/summary.json`, `paper/SUPPLEMENT.md` S17 | confirmation | supported |
 | The frequency-holdout pilot uses exact-spelling fit matching | `paper/evidence/frequency_holdout/summary.json` | prediction | supported |
 | The first confirmation and corrected set A failed their coverage gates | `R-FIRST-COVERAGE`, `R-CORR1-COVERAGE` | governance history | supported |

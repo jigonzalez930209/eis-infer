@@ -27,7 +27,7 @@
 - [x] Seed instability declared in the abstract and conclusions.
 - [x] Uncertified references do not support primary dominance.
 - [x] AutoEIS described as executed, not blocked.
-- [x] Identifiability limited to the local covariance warning.
+- [x] Identifiability reported per parameter and per topology; the local covariance warning is a screen, not a structural test.
 - [x] Authors, affiliation and corresponding author added (PI confirmation pending).
 - [x] Numeric reference system and dataset citations added; [ ] DOIs checked by a human.
 - [x] Single normalized dataset DOI inserted in the manuscript, data availability, datasets README and CITATION.cff.

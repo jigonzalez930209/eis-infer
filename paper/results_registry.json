@@ -134,7 +134,8 @@
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/audits/DENOMINATORS.md"
-      ]
+      ],
+      "derivation": "counts.inconclusive_reference (332) + counts.inconclusive_selected (253) of splits/development in paper/evidence/reevaluation/summary.json."
     },
     {
       "id": "R-DEV-NONID",
@@ -437,7 +438,8 @@
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/evidence/reevaluation/certified_references.json"
-      ]
+      ],
+      "derivation": "counts.inconclusive_reference (60) + counts.inconclusive_selected (2) of splits/internal_held_out in paper/evidence/reevaluation/summary.json."
     },
     {
       "id": "R-HELD-RESPONSE",
@@ -675,25 +677,28 @@
       "id": "R-SEED-CLASS",
       "label": "Seed-stable class",
       "kind": "rate",
-      "value": 0.29,
-      "numerator": 29,
+      "value": 0.34,
+      "numerator": 34,
       "denominator": 100,
-      "rate": 0.29,
-      "ci95": null,
-      "display": "29.0 % (29/100)",
-      "display_ci": null,
+      "rate": 0.34,
+      "ci95": {
+        "low": 0.25461520797348164,
+        "high": 0.43722271145275377
+      },
+      "display": "34.0 % (34/100)",
+      "display_ci": "34.0 % (34/100); 95 % CI 25.5–43.7",
       "unit": "fraction",
       "scope": "seed_stability",
       "status": "certified",
-      "notes": "",
+      "notes": "Alias-normalised class token (class_key), recomputed from the committed per-run rows by scripts/reproduce/class_agreement.py. The class token compared as emitted gave 29/100 (published before the normalisation).",
       "source": {
         "files": [
-          "paper/evidence/robustness/seeds/summary.json"
+          "paper/evidence/robustness/seeds/class_stability.json"
         ],
         "json_pointers": [
-          "/"
+          "/class_token_normalised"
         ],
-        "script": "scripts/paper/tables.py",
+        "script": "scripts/reproduce/class_agreement.py",
         "commit": "public-release",
         "generated_at": "2026-10-30"
       },
@@ -874,10 +879,10 @@
       "notes": "Alias-normalised topology; 7/100 transitions are alias-only.",
       "source": {
         "files": [
-          "paper/evidence/robustness/seeds/summary.json"
+          "paper/evidence/robustness/seeds/final_stability.json"
         ],
         "json_pointers": [
-          "/"
+          "/canonical_stable"
         ],
         "script": "scripts/paper/tables.py",
         "commit": "public-release",
@@ -994,7 +999,7 @@
       "notes": "Dominant 2 x 2 cell on the held-out front.",
       "source": {
         "files": [
-          "paper/evidence/reevaluation/certified_references.json"
+          "paper/evidence/reevaluation/outcomes.csv"
         ],
         "json_pointers": [
           "/banks/batterydev-all"
@@ -1005,7 +1010,8 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
-      ]
+      ],
+      "derivation": "Rows of internal_held_out with selection_fit_certified = True and reference_fit_certified = False among answered spectra (49 of 80); the other cells are 9, 3 and 19."
     },
     {
       "id": "R-PARSIMONY-CHANGES",
@@ -1041,17 +1047,20 @@
       "id": "R-PARSIMONY-CANONICAL-OFF",
       "label": "Development canonical agreement without diffusion protection",
       "kind": "rate",
-      "value": 0.5963114754098361,
-      "numerator": 1746,
-      "denominator": 2928,
-      "rate": 0.5963114754098361,
-      "ci95": null,
-      "display": "59.6 % (1 746/2 928)",
-      "display_ci": null,
+      "value": 0.5963302752293578,
+      "numerator": 780,
+      "denominator": 1308,
+      "rate": 0.5963302752293578,
+      "ci95": {
+        "low": 0.569496729467768,
+        "high": 0.6225996540590497
+      },
+      "display": "59.6 % (780/1 308)",
+      "display_ci": "59.6 % (780/1 308); 95 % CI 56.9–62.3",
       "unit": "fraction",
       "scope": "thresholds",
       "status": "certified",
-      "notes": "",
+      "notes": "Label-eligible development answered spectra (1,308); canonical and class agreement need a published label. Like-for-like parsimony protection comparison.",
       "source": {
         "files": [
           "paper/evidence/parsimony/summary.json"
@@ -1065,23 +1074,27 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
-      ]
+      ],
+      "derivation": "Sum over batterydev500, corrosion-bayesian-sets and frozen500 of canonical rate x answered in row aicc-w8-d0-l0 of paper/evidence/parsimony/summary.json."
     },
     {
       "id": "R-PARSIMONY-CLASS-OFF",
       "label": "Development class agreement without diffusion protection",
       "kind": "rate",
-      "value": 0.6191939890710383,
-      "numerator": 1813,
-      "denominator": 2928,
-      "rate": 0.6191939890710383,
-      "ci95": null,
-      "display": "61.9 % (1 813/2 928)",
-      "display_ci": null,
+      "value": 0.6192660550458715,
+      "numerator": 810,
+      "denominator": 1308,
+      "rate": 0.6192660550458715,
+      "ci95": {
+        "low": 0.5926386332332028,
+        "high": 0.6451949844666667
+      },
+      "display": "61.9 % (810/1 308)",
+      "display_ci": "61.9 % (810/1 308); 95 % CI 59.3–64.5",
       "unit": "fraction",
       "scope": "thresholds",
       "status": "certified",
-      "notes": "",
+      "notes": "Label-eligible development answered spectra (1,308); canonical and class agreement need a published label. Like-for-like parsimony protection comparison.",
       "source": {
         "files": [
           "paper/evidence/parsimony/summary.json"
@@ -1095,7 +1108,8 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
-      ]
+      ],
+      "derivation": "Sum over batterydev500, corrosion-bayesian-sets and frozen500 of class rate x answered in row aicc-w8-d0-l0 of paper/evidence/parsimony/summary.json."
     },
     {
       "id": "R-PARSIMONY-DIFFUSION-ON",
@@ -1125,7 +1139,8 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
-      ]
+      ],
+      "derivation": "Sum over the development banks of diffusion_rate x answered in row aicc-w8-d1-l0 of paper/evidence/parsimony/summary.json."
     },
     {
       "id": "R-PARSIMONY-DIFFUSION-OFF",
@@ -1155,7 +1170,8 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
-      ]
+      ],
+      "derivation": "Sum over the development banks of diffusion_rate x answered in row aicc-w8-d0-l0 of paper/evidence/parsimony/summary.json."
     },
     {
       "id": "R-FH-PROD-RMSE",
@@ -1355,96 +1371,6 @@
       "source": {
         "files": [
           "paper/evidence/external_controls/autoeis_native_default/summary.json"
-        ],
-        "json_pointers": [
-          "/"
-        ],
-        "script": "scripts/paper/tables.py",
-        "commit": "public-release",
-        "generated_at": "2026-10-30"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md"
-      ]
-    },
-    {
-      "id": "R-HARMONIZED-TOP1",
-      "label": "Harmonized candidate-set top-1 agreement",
-      "kind": "rate",
-      "value": 0.47619047619047616,
-      "numerator": 10,
-      "denominator": 21,
-      "rate": 0.47619047619047616,
-      "ci95": null,
-      "display": "47.6 % (10/21)",
-      "display_ci": null,
-      "unit": "fraction",
-      "scope": "external_harmonized",
-      "status": "certified",
-      "notes": "",
-      "source": {
-        "files": [
-          "paper/evidence/harmonized_150/summary.json"
-        ],
-        "json_pointers": [
-          "/"
-        ],
-        "script": "scripts/paper/tables.py",
-        "commit": "public-release",
-        "generated_at": "2026-10-30"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md"
-      ]
-    },
-    {
-      "id": "R-HARMONIZED-ENGINE-RMSE",
-      "label": "Harmonized workspace median RMSE",
-      "kind": "scalar",
-      "value": 0.005375126778879215,
-      "numerator": null,
-      "denominator": null,
-      "rate": null,
-      "ci95": null,
-      "display": "5.38e-3",
-      "display_ci": null,
-      "unit": "relative RMSE",
-      "scope": "external_harmonized",
-      "status": "certified",
-      "notes": "",
-      "source": {
-        "files": [
-          "paper/evidence/harmonized_150/summary.json"
-        ],
-        "json_pointers": [
-          "/"
-        ],
-        "script": "scripts/paper/tables.py",
-        "commit": "public-release",
-        "generated_at": "2026-10-30"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md"
-      ]
-    },
-    {
-      "id": "R-HARMONIZED-AUTOEIS-RMSE",
-      "label": "Harmonized AutoEIS median RMSE",
-      "kind": "scalar",
-      "value": 0.00560430260414561,
-      "numerator": null,
-      "denominator": null,
-      "rate": null,
-      "ci95": null,
-      "display": "5.60e-3",
-      "display_ci": null,
-      "unit": "relative RMSE",
-      "scope": "external_harmonized",
-      "status": "certified",
-      "notes": "",
-      "source": {
-        "files": [
-          "paper/evidence/harmonized_150/summary.json"
         ],
         "json_pointers": [
           "/"
@@ -1960,13 +1886,13 @@
       "unit": "fraction",
       "scope": "development",
       "status": "certified",
-      "notes": "",
+      "notes": "Stored baseline B7 (no abstention) over all 2,969 development reports.",
       "source": {
         "files": [
-          "paper/evidence/internal_baselines/refit/summary.json"
+          "paper/evidence/internal_baselines/stored_baselines.json"
         ],
         "json_pointers": [
-          "/"
+          "/B7_no_abstention"
         ],
         "script": "scripts/paper/tables.py",
         "commit": "public-release",
@@ -2819,15 +2745,16 @@
       "unit": "fraction",
       "scope": "external_controls",
       "status": "certified",
-      "notes": "Workspace answered on the native 147-spectrum set.",
+      "notes": "Workspace answered on the native 147-spectrum set. Regenerated from the committed frozen500 spectra by scripts/reproduce/native147_engine.py.",
       "source": {
         "files": [
-          "paper/evidence/autoeis_native_147/summary.json"
+          "paper/evidence/autoeis_native_147/engine_summary.json"
         ],
         "json_pointers": [
-          "/"
+          "/answered",
+          "/spectra"
         ],
-        "script": "scripts/paper/tables.py",
+        "script": "scripts/reproduce/native147_engine.py",
         "commit": "public-release",
         "generated_at": "2026-10-30"
       },
@@ -2879,15 +2806,16 @@
       "unit": "fraction",
       "scope": "external_controls",
       "status": "certified",
-      "notes": "Workspace canonical truth on the native set.",
+      "notes": "Workspace canonical truth on the native set. Regenerated from the committed frozen500 spectra by scripts/reproduce/native147_engine.py.",
       "source": {
         "files": [
-          "paper/evidence/autoeis_native_147/summary.json"
+          "paper/evidence/autoeis_native_147/engine_summary.json"
         ],
         "json_pointers": [
-          "/"
+          "/canonical_matches",
+          "/spectra"
         ],
-        "script": "scripts/paper/tables.py",
+        "script": "scripts/reproduce/native147_engine.py",
         "commit": "public-release",
         "generated_at": "2026-10-30"
       },
@@ -3049,17 +2977,20 @@
       "id": "R-PARSIMONY-CANONICAL-ON",
       "label": "Development canonical agreement with diffusion protection",
       "kind": "rate",
-      "value": 0.5840163934426229,
-      "numerator": 1710,
-      "denominator": 2928,
-      "rate": 0.5840163934426229,
-      "ci95": null,
-      "display": "58.4 % (1 710/2 928)",
-      "display_ci": null,
+      "value": 0.5840978593272171,
+      "numerator": 764,
+      "denominator": 1308,
+      "rate": 0.5840978593272171,
+      "ci95": {
+        "low": 0.557179059874655,
+        "high": 0.6105241320932017
+      },
+      "display": "58.4 % (764/1 308)",
+      "display_ci": "58.4 % (764/1 308); 95 % CI 55.7–61.1",
       "unit": "fraction",
       "scope": "thresholds",
       "status": "certified",
-      "notes": "All 2,928 answered development spectra; like-for-like parsimony protection comparison.",
+      "notes": "Label-eligible development answered spectra (1,308); canonical and class agreement need a published label. Like-for-like parsimony protection comparison.",
       "source": {
         "files": [
           "paper/evidence/parsimony/summary.json"
@@ -3073,23 +3004,27 @@
       },
       "used_in": [
         "paper/SUPPLEMENT.md"
-      ]
+      ],
+      "derivation": "Sum over batterydev500, corrosion-bayesian-sets and frozen500 of canonical rate x answered in row aicc-w8-d1-l0 of paper/evidence/parsimony/summary.json."
     },
     {
       "id": "R-PARSIMONY-CLASS-ON",
       "label": "Development class agreement with diffusion protection",
       "kind": "rate",
-      "value": 0.6048497267759563,
-      "numerator": 1771,
-      "denominator": 2928,
-      "rate": 0.6048497267759563,
-      "ci95": null,
-      "display": "60.5 % (1 771/2 928)",
-      "display_ci": null,
+      "value": 0.6047400611620795,
+      "numerator": 791,
+      "denominator": 1308,
+      "rate": 0.6047400611620795,
+      "ci95": {
+        "low": 0.5779750251764764,
+        "high": 0.6308916775471269
+      },
+      "display": "60.5 % (791/1 308)",
+      "display_ci": "60.5 % (791/1 308); 95 % CI 57.8–63.1",
       "unit": "fraction",
       "scope": "thresholds",
       "status": "certified",
-      "notes": "All 2,928 answered development spectra; like-for-like parsimony protection comparison.",
+      "notes": "Label-eligible development answered spectra (1,308); canonical and class agreement need a published label. Like-for-like parsimony protection comparison.",
       "source": {
         "files": [
           "paper/evidence/parsimony/summary.json"
@@ -3103,7 +3038,8 @@
       },
       "used_in": [
         "paper/SUPPLEMENT.md"
-      ]
+      ],
+      "derivation": "Sum over batterydev500, corrosion-bayesian-sets and frozen500 of class rate x answered in row aicc-w8-d1-l0 of paper/evidence/parsimony/summary.json."
     },
     {
       "id": "R-STAB-20-TOP1",
@@ -4146,6 +4082,237 @@
       "used_in": [
         "docs/DATA.md",
         "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CAUSE-STABLE",
+      "label": "Seed pairs classified stable (100 x 20)",
+      "kind": "rate",
+      "value": 0.7765263157894737,
+      "numerator": 14754,
+      "denominator": 19000,
+      "rate": 0.7765263157894737,
+      "ci95": {
+        "low": 0.7705474691196188,
+        "high": 0.7823933677511645
+      },
+      "display": "77.7 % (14 754/19 000)",
+      "display_ci": "77.7 % (14 754/19 000); 95 % CI 77.1–78.2",
+      "unit": "fraction",
+      "scope": "stability_causal",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_causal/summary.json"
+        ],
+        "json_pointers": [
+          "/taxonomy/causes/stable"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-CAUSE-AICC",
+      "label": "Seed pairs with an AICc-order change (100 x 20)",
+      "kind": "rate",
+      "value": 0.17057894736842105,
+      "numerator": 3241,
+      "denominator": 19000,
+      "rate": 0.17057894736842105,
+      "ci95": {
+        "low": 0.16529729186347347,
+        "high": 0.17599378198992743
+      },
+      "display": "17.1 % (3 241/19 000)",
+      "display_ci": "17.1 % (3 241/19 000); 95 % CI 16.5–17.6",
+      "unit": "fraction",
+      "scope": "stability_causal",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_causal/summary.json"
+        ],
+        "json_pointers": [
+          "/taxonomy/causes/aicc_order_change"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-CAUSE-CANDIDATE",
+      "label": "Seed pairs with a candidate-set change (100 x 20)",
+      "kind": "rate",
+      "value": 0.052894736842105265,
+      "numerator": 1005,
+      "denominator": 19000,
+      "rate": 0.052894736842105265,
+      "ci95": {
+        "low": 0.049801593413697456,
+        "high": 0.05616863703599741
+      },
+      "display": "5.3 % (1 005/19 000)",
+      "display_ci": "5.3 % (1 005/19 000); 95 % CI 5.0–5.6",
+      "unit": "fraction",
+      "scope": "stability_causal",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_causal/summary.json"
+        ],
+        "json_pointers": [
+          "/taxonomy/causes/candidate_set_change"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-DRT-TOP5-DEFAULT",
+      "label": "DRT ablation: Top-5 truth recall with DRT",
+      "kind": "rate",
+      "value": 0.6118421052631579,
+      "numerator": 186,
+      "denominator": 304,
+      "rate": 0.6118421052631579,
+      "ci95": {
+        "low": 0.555989789339693,
+        "high": 0.6649031347664371
+      },
+      "display": "61.2 % (186/304)",
+      "display_ci": "61.2 % (186/304); 95 % CI 55.6–66.5",
+      "unit": "fraction",
+      "scope": "drt_ablation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/drt_ablation_frozen500_300/summary.json"
+        ],
+        "json_pointers": [
+          "/by_arm/default/top5_recall"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-DRT-TOP5-NODRT",
+      "label": "DRT ablation: Top-5 truth recall without DRT",
+      "kind": "rate",
+      "value": 0.4407894736842105,
+      "numerator": 134,
+      "denominator": 304,
+      "rate": 0.4407894736842105,
+      "ci95": {
+        "low": 0.3860624071451334,
+        "high": 0.49699428009279767
+      },
+      "display": "44.1 % (134/304)",
+      "display_ci": "44.1 % (134/304); 95 % CI 38.6–49.7",
+      "unit": "fraction",
+      "scope": "drt_ablation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/drt_ablation_frozen500_300/summary.json"
+        ],
+        "json_pointers": [
+          "/by_arm/no-drt/top5_recall"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-DRT-TOP1-DEFAULT",
+      "label": "DRT ablation: Top-1 truth with DRT",
+      "kind": "rate",
+      "value": 0.5592105263157895,
+      "numerator": 170,
+      "denominator": 304,
+      "rate": 0.5592105263157895,
+      "ci95": {
+        "low": 0.5030057199072023,
+        "high": 0.6139375928548666
+      },
+      "display": "55.9 % (170/304)",
+      "display_ci": "55.9 % (170/304); 95 % CI 50.3–61.4",
+      "unit": "fraction",
+      "scope": "drt_ablation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/drt_ablation_frozen500_300/summary.json"
+        ],
+        "json_pointers": [
+          "/by_arm/default/top1_truth"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-DRT-TOP1-NODRT",
+      "label": "DRT ablation: Top-1 truth without DRT",
+      "kind": "rate",
+      "value": 0.42105263157894735,
+      "numerator": 128,
+      "denominator": 304,
+      "rate": 0.42105263157894735,
+      "ci95": {
+        "low": 0.36687559596546276,
+        "high": 0.4771999870184454
+      },
+      "display": "42.1 % (128/304)",
+      "display_ci": "42.1 % (128/304); 95 % CI 36.7–47.7",
+      "unit": "fraction",
+      "scope": "drt_ablation",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/drt_ablation_frozen500_300/summary.json"
+        ],
+        "json_pointers": [
+          "/by_arm/no-drt/top1_truth"
+        ],
+        "script": "scripts/paper/tables.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-01"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
       ]
     }
   ],

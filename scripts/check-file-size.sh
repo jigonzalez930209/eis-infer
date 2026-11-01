@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Enforces the AGENTS.md rule: at most 500 lines per .rs file.
+# Enforces the CONTRIBUTING.md rule: at most 500 lines per .rs file.
 set -euo pipefail
 
 limit=500

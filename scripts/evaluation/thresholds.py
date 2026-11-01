@@ -50,7 +50,7 @@ def diffusion_count(expression: str) -> int:
     import re
 
     tokens = re.findall(r"[A-Za-z]+", expression)
-    return sum(1 for token in tokens if token in {"W", "Wo", "Ws", "G"})
+    return sum(1 for token in tokens if token in reports.DIFFUSION)
 
 
 def candidate_rows(report: dict) -> list[dict]:

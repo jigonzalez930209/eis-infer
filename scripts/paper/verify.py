@@ -64,6 +64,11 @@ def main() -> int:
     if not ok:
         failures.append("references")
 
+    ok, detail = run([sys.executable, "scripts/paper/consistency.py"])
+    print(f"consistency: {'PASS' if ok else 'FAIL'} ({detail})")
+    if not ok:
+        failures.append("consistency")
+
     ok, detail = run([sys.executable, "scripts/paper/schema_check.py"])
     print(f"schemas: {'PASS' if ok else 'FAIL'} ({detail})")
     if not ok:
@@ -79,10 +84,10 @@ def main() -> int:
     abstract = _re.search(r"## Abstract\n(.*?)\n---", text, _re.S)
     if abstract:
         abstract_words = len(_re.findall(r"\S+", abstract.group(1)))
-        abstract_numbers = _re.findall(r"\d+(?:\.\d+)?\s*%|\d+/\d+", abstract.group(1))
+        abstract_numbers = _re.findall(r"\d+(?:\.\d+)?\s*%|\d+/\d+|\{\{R-[A-Z0-9-]+\}\}", abstract.group(1))
         if abstract_words > 260:
             failures.append(f"abstract too long: {abstract_words} words")
-        if len(abstract_numbers) > 4:
+        if len(abstract_numbers) > 5:
             failures.append(f"abstract has {len(abstract_numbers)} numeric results")
     body_tables = len(_re.findall(r"\*\*Table [1-5]\.", text))
     if body_tables != 5:

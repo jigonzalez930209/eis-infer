@@ -37,7 +37,7 @@ the primary evidence.
 | --- | --- | --- |
 | R-SEED-TOP1 | Seed-stable canonical top-1 | 25.0 % (25/100) |
 | R-SEED-CANONICAL | Seed-stable canonical topology | 32.0 % (32/100) |
-| R-SEED-CLASS | Seed-stable class | 29.0 % (29/100) |
+| R-SEED-CLASS | Seed-stable class | 34.0 % (34/100) |
 | R-SEED42-BEST | Spectra where seed 42 is the best seed | 10.0 % (10/100) |
 | R-ALIAS-ONLY | Alias-only stability transitions | 7 |
 | R-ALIAS-SELECTED | Selected-circuit alias reductions | 20 |
@@ -156,10 +156,10 @@ the 24-candidate set and is unchanged. Lin-KK is identical.
 | R-CERT-HELDOUT-SEL-ONLY | Held-out certified selection with uncertified reference | 61.3 % (49/80) |
 | R-B7-DEV-CPR | B7 no-abstention development CPR | 77.1 % (2 290/2 969); 95 % CI 75.6–78.6 |
 | R-PARSIMONY-CHANGES | Development selections changed without diffusion protection | 12.9 % (377/2 928) |
-| R-PARSIMONY-CANONICAL-ON | Development canonical agreement with diffusion protection | 58.4 % (1 710/2 928) |
-| R-PARSIMONY-CANONICAL-OFF | Development canonical agreement without diffusion protection | 59.6 % (1 746/2 928) |
-| R-PARSIMONY-CLASS-ON | Development class agreement with diffusion protection | 60.5 % (1 771/2 928) |
-| R-PARSIMONY-CLASS-OFF | Development class agreement without diffusion protection | 61.9 % (1 813/2 928) |
+| R-PARSIMONY-CANONICAL-ON | Development canonical agreement with diffusion protection | 58.4 % (764/1 308) |
+| R-PARSIMONY-CANONICAL-OFF | Development canonical agreement without diffusion protection | 59.6 % (780/1 308) |
+| R-PARSIMONY-CLASS-ON | Development class agreement with diffusion protection | 60.5 % (791/1 308) |
+| R-PARSIMONY-CLASS-OFF | Development class agreement without diffusion protection | 61.9 % (810/1 308) |
 | R-PARSIMONY-DIFFUSION-ON | Development diffusion-containing selection with protection | 35.3 % (1 035/2 928) |
 | R-PARSIMONY-DIFFUSION-OFF | Development diffusion-containing selection without protection | 39.1 % (1 144/2 928) |
 
@@ -171,7 +171,6 @@ the 24-candidate set and is unchanged. Lin-KK is identical.
 | R-AUTOEIS-SAME-ORACLE | Workspace oracle same-topology median RMSE | 5.45e-3 |
 | R-AUTOEIS-NATIVE-TOP1 | AutoEIS native canonical top-1 | 16.7 % (1/6) |
 | R-AUTOEIS-NATIVE-CLASS | AutoEIS native class top-1 | 33.3 % (2/6) |
-| R-HARMONIZED-TOP1 | Harmonized candidate-set top-1 agreement | 47.6 % (10/21) |
 | R-IMP-RSS-OURS | impedance.py control: workspace median relative RSS | 3.111e-5 |
 | R-EQ-SUCCESS | pyimpspec equation-equivalence vectors | 100.0 % (160/160) |
 | R-EQ-MAX | maximum relative complex error against pyimpspec | 1.53e-15 |

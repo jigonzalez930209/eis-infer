@@ -1,17 +1,26 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Separating topological, predictive and parametric uncertainty in automated equivalent-circuit analysis of electrochemical impedance spectra"
+title: "EIS-Infer: auditable, library-constrained equivalent-circuit analysis of electrochemical impedance spectra"
 authors:
   - family-names: "González"
     given-names: "José Iván"
     affiliation: "Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina"
 type: software
 license: "MIT OR Apache-2.0"
-version: "public-release"
+version: "0.2.0"
 date-released: "2026-10-31"
 repository-code: "https://github.com/jigonzalez930209/eis-infer"
+abstract: "Rust engine, schemas, manuscript, final tables and figures, and a reproduction capsule for multimodel equivalent-circuit analysis of electrochemical impedance spectroscopy."
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23835930"
     description: "EIS corpus — normalized engine-ready spectra (complete dataset)"
-abstract: "Auditable, library-constrained equivalent-circuit analysis of electrochemical impedance spectroscopy: engine, schemas, manuscript, final tables and figures, and a reproduction capsule."
+preferred-citation:
+  type: article
+  title: "Separating topological, predictive and parametric uncertainty in automated equivalent-circuit analysis of electrochemical impedance spectra"
+  authors:
+    - family-names: "González"
+      given-names: "José Iván"
+      affiliation: "Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina"
+  year: 2026
+  status: in-preparation

@@ -25,7 +25,7 @@ certification and canonical deduplication, before the parsimony policy.
 
 ## Reading
 
-This is a single-bank stress test, not a population estimate. The 300-spectrum,
+This is a two-source battery stress test, not a population estimate. The 300-spectrum,
 11-seed, 15-bank design is the population estimate (53.0 % canonical Top-1,
 13.3 % raw Top-5); the 100-spectrum `batterydev500` panel is a deliberately
 hard-case sample (25/100 exact, 32/100 canonical, 29/100 class, quadrants

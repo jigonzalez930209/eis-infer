@@ -1,238 +1,242 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://eis-infer-rs.local/schemas/results-registry-v1.json",
-  "title": "EIS results registry",
-  "description": "Canonical registry of numeric results, denominators, exclusions, intervals and provenance. Every number cited by the manuscript, supplement, tables or figures must resolve to one entry.",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "entries"
-  ],
-  "properties": {
-    "schema_version": {
-      "const": "1.0.0"
-    },
-    "generated_from": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "engine_commit",
-        "evaluation_commit",
-        "environment_lock",
-        "environment_lock_sha256",
-        "generated_at",
-        "generator"
-      ],
-      "properties": {
-        "engine_commit": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        },
-        "evaluation_commit": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{40}$"
-        },
-        "environment_lock": {
-          "type": "string"
-        },
-        "environment_lock_sha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        },
-        "generated_at": {
-          "type": "string"
-        },
-        "generator": {
-          "type": "string"
-        }
-      }
-    },
-    "entries": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/entry"
-      }
-    },
-    "release": {
-      "type": "string"
-    },
-    "note": {
-      "type": "string"
-    }
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://eis-infer-rs.local/schemas/results-registry-v1.json",
+ "title": "EIS results registry",
+ "description": "Canonical registry of numeric results, denominators, exclusions, intervals and provenance. Every number cited by the manuscript, supplement, tables or figures must resolve to one entry.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "entries"
+ ],
+ "properties": {
+  "schema_version": {
+   "const": "1.0.0"
   },
-  "$defs": {
-    "entry": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "label",
-        "kind",
-        "value",
-        "display",
-        "scope",
-        "status",
-        "source",
-        "used_in"
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "pattern": "^R-[A-Z0-9-]+$"
-        },
-        "label": {
-          "type": "string",
-          "minLength": 1
-        },
-        "kind": {
-          "enum": [
-            "rate",
-            "count",
-            "scalar",
-            "text",
-            "interval"
-          ]
-        },
-        "value": {
-          "type": [
-            "number",
-            "integer",
-            "string",
-            "null"
-          ]
-        },
-        "numerator": {
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "denominator": {
-          "type": [
-            "integer",
-            "null"
-          ]
-        },
-        "rate": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0,
-          "maximum": 1
-        },
-        "ci95": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "additionalProperties": false,
-          "required": [
-            "low",
-            "high"
-          ],
-          "properties": {
-            "low": {
-              "type": "number"
-            },
-            "high": {
-              "type": "number"
-            }
-          }
-        },
-        "display": {
-          "type": "string",
-          "minLength": 1
-        },
-        "display_ci": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "unit": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "scope": {
-          "type": "string",
-          "minLength": 1
-        },
-        "status": {
-          "enum": [
-            "certified",
-            "provisional",
-            "sensitivity"
-          ]
-        },
-        "notes": {
-          "type": "string"
-        },
-        "source": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "files",
-            "json_pointers",
-            "script",
-            "commit",
-            "generated_at"
-          ],
-          "properties": {
-            "files": {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "type": "string"
-              }
-            },
-            "json_pointers": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "script": {
-              "type": "string"
-            },
-            "commit": {
-              "type": "string"
-            },
-            "generated_at": {
-              "type": "string"
-            }
-          }
-        },
-        "used_in": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "kind": {
-                "const": "rate"
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "numerator",
-              "denominator",
-              "rate"
-            ]
-          }
-        }
-      ]
+  "generated_from": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "engine_commit",
+    "evaluation_commit",
+    "environment_lock",
+    "environment_lock_sha256",
+    "generated_at",
+    "generator"
+   ],
+   "properties": {
+    "engine_commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "evaluation_commit": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{40}$"
+    },
+    "environment_lock": {
+     "type": "string"
+    },
+    "environment_lock_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "generated_at": {
+     "type": "string"
+    },
+    "generator": {
+     "type": "string"
     }
+   }
+  },
+  "entries": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/entry"
+   }
+  },
+  "release": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
   }
+ },
+ "$defs": {
+  "entry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "label",
+    "kind",
+    "value",
+    "display",
+    "scope",
+    "status",
+    "source",
+    "used_in"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^R-[A-Z0-9-]+$"
+    },
+    "label": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "rate",
+      "count",
+      "scalar",
+      "text",
+      "interval"
+     ]
+    },
+    "value": {
+     "type": [
+      "number",
+      "integer",
+      "string",
+      "null"
+     ]
+    },
+    "numerator": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "denominator": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "rate": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1
+    },
+    "ci95": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "required": [
+      "low",
+      "high"
+     ],
+     "properties": {
+      "low": {
+       "type": "number"
+      },
+      "high": {
+       "type": "number"
+      }
+     }
+    },
+    "display": {
+     "type": "string",
+     "minLength": 1
+    },
+    "display_ci": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "scope": {
+     "type": "string",
+     "minLength": 1
+    },
+    "status": {
+     "enum": [
+      "certified",
+      "provisional",
+      "sensitivity"
+     ]
+    },
+    "notes": {
+     "type": "string"
+    },
+    "source": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "files",
+      "json_pointers",
+      "script",
+      "commit",
+      "generated_at"
+     ],
+     "properties": {
+      "files": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string"
+       }
+      },
+      "json_pointers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "script": {
+       "type": "string"
+      },
+      "commit": {
+       "type": "string"
+      },
+      "generated_at": {
+       "type": "string"
+      }
+     }
+    },
+    "used_in": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "derivation": {
+     "type": "string",
+     "description": "How the value is derived when its numerator is not stored verbatim in the source files, or why it cannot be regenerated from the public release."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "kind": {
+        "const": "rate"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "numerator",
+       "denominator",
+       "rate"
+      ]
+     }
+    }
+   ]
+  }
+ }
 }

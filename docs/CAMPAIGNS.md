@@ -2,7 +2,7 @@
 
 **Status:** public release  
 **Scope:** every evaluated sample, its role and its budget. The same table is
-the guard against mixing a single-bank stress test with a population estimate.
+the guard against mixing a two-source battery stress test with a population estimate.
 
 ## 1. Why this table exists
 
@@ -19,7 +19,7 @@ summary is in `paper/evidence/`.
 | internal held-out | `batterydev-all` | 80 | 1 | 1 024 | leave-family-out front | S5, S6 |
 | external unlabeled | 7 unseen sources | 636 | 1 | 1 024 | coverage only | S4, S5 |
 | synthetic truth | `frozen500` | 512 | 1 | 1 024 | exact generating circuit | S4, DRT ablation |
-| critical stability | `lg3500-cathode-eis` (72) + `zenodo-21700-eis` (28) | 100 | 20 | 1 024 | single-bank stress test | Fig. 2, Table 4 |
+| critical stability | `lg3500-cathode-eis` (72) + `zenodo-21700-eis` (28) | 100 | 20 | 1 024 | two-source battery stress test | Fig. 2, Table 4 |
 | hard-case stability | `batterydev500` | 100 | 11 | 1 024 | stratified hard cases; quadrants | Fig. 3, S10 |
 | design stability | 15 banks | 300 | 11 | 1 024 | population estimate | Table 4, S10 |
 | replication stability | 15 banks | 150 | 11 | 1 024 | fresh replication | Table 4, S10 |
@@ -27,7 +27,7 @@ summary is in `paper/evidence/`.
 | optimizer pilot | 15 banks | 50 | 1 | 128 | start-generator pilot | Table 5 |
 | prediction envelope | 15 banks | 300 | 1 | 1 024 | 6 split schemes, 1 800 runs | Fig. 4, Table 6 |
 | frequency holdout | 10 banks | 24 | 1 | 1 024 | 9 split schemes, 216 runs | S11 |
-| identifiability states | confirmation set | 150 | 1 | 128 | 5 models, 5 702 parameters | Fig. 5, Table 8 |
+| identifiability states | first confirmation set | 150 | 1 | 128 | 5 models, 5 956 parameters | Fig. 5, Table 8 |
 | DRT ablation | `frozen500` | 304 | 1 | 128 | candidate source | Fig. 7, Table 9 |
 | first confirmation | 14 banks | 150 | 1 | 1 024 | governance; NO-GO | Fig. 8, Table 7 |
 | diagnostic replay | first confirmation | 150 | 1 | 1 024 | governance; not promotional | Fig. 8, Table 7 |

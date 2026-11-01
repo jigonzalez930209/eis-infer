@@ -1,8 +1,8 @@
 # Highlights
 
-- A library-constrained EIS decision returns a topology, a qualified answer or an abstention.
-- Certified reference comparisons replace an uncertified dominance headline.
-- Corrected set B answered 96.0 % (144/150); the sealed final test answered 96.0 % (96/100).
-- The three report layers stay separate: measurement quality, train sufficiency and held-out prediction.
-- Seed dependence is reported: 35/100 selected top-1 and 14/100 raw Top-5 stability at 1 024 starts (22/100 under the production parsimony policy).
-- The engine, schemas, registry, tables, figures and reproduction capsule are frozen and auditable.
+- Reports a Top-5 model set with a reason code instead of a single equivalent circuit.
+- The selected Top-1 circuit is stable across 20 seeds on 35/100 spectra; the raw Top-5 on 14/100.
+- Held-out-frequency disagreement among the Top-5 is reported as a spread, never as a calibrated interval.
+- Parameters are classified per topology: 2 599 of 5 956 are topology-dependent across the Top-5.
+- A sealed final test answered 96.0 % (96/100) of spectra after a corrected workflow; failed runs are kept.
+- Engine, schemas, result registry, tables and reproduction capsule are open and auditable.

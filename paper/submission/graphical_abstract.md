@@ -3,18 +3,28 @@
 A three-panel figure.
 
 **Left — the input.** A measured Nyquist and Bode spectrum on a neutral
-background. The caption says: *what the measurement contains*.
+background. The caption says: *one spectrum, several circuits that fit it*.
 
-**Centre — the decision.** A vertical stack of three states: `StableSelection`,
-`AmbiguousSelection`, `DataInvalid` (abstention). Below them, a small candidate
-table with the top three circuits and an AICc bar. A side branch labelled
-*reference fitted outside the ranking* points to a separate comparison box. The
-caption says: *what the engine returns and what it refuses to return*.
+**Centre — three separate uncertainty axes.** A Top-5 candidate table with the
+AICc order, and three labelled strips beneath it:
 
-**Right — the evidence.** A two-column bar chart: *historical rule* 95.0 %
-(76/80) and *certified positive relation* 20.0 % (16/80), with an
-`inconclusive 62/80` block in grey. Under it, the sentence: *a better fit is
-not a certified comparison*.
+- *Topological* — seed stability of the selected circuit: Top-1 stable on
+  35/100 spectra and raw Top-5 stable on 14/100 over 20 seeds.
+- *Predictive* — the raw Top-5 disagreement on held-out frequencies, drawn as a
+  band around the measured spectrum (a spread, not a calibrated interval).
+- *Parametric* — per-parameter states over the Top-5 (within-model stable 2 267,
+  topology-dependent 2 599, bound-limited 295, not identifiable 795).
 
-The visual message is the trade between coverage and evidence, not a
-leaderboard. No other software logo appears.
+A side branch labelled *reference fitted outside the ranking* points to a
+separate comparison box. The caption says: *what the report separates, and why
+a single circuit hides it*.
+
+**Right — the decision contract.** The states observed on the closed sets
+(`TopologyDependent`, `PredictionUnstable`, `ParametersNotIdentifiable`,
+`LibraryInsufficient`, `TrainSubsetInsufficient`, `PredictivelyEquivalent`) with a
+reason code on every answered spectrum, and the two promotion results:
+corrected set B 96.0 % (144/150) and sealed final test 96.0 % (96/100). Under it,
+the sentence: *reproducible is not unique*.
+
+The visual message is that topology, prediction and parameters are different
+questions, not a leaderboard. No other software logo appears.

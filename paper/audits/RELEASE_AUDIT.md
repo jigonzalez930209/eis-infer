@@ -32,7 +32,7 @@
 - [x] parameters are topology-conditioned;
 - [x] raw AICc Top-5 and production parsimony Top-5 are reported separately;
 - [x] the 300 × 11 design is the population stability estimate; the 100 × 20
-  campaign is a single-bank stress test;
+  campaign is a two-source battery stress test;
 - [x] coverage is not presented as stable selection.
 
 ## Numeric consistency

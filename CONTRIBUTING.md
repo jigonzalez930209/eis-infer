@@ -1,6 +1,6 @@
 # Contributing
 
-This is the public paper release. Changes should preserve the frozen results
+This is the paper release repository (private during review). Changes should preserve the frozen results
 and the reproducibility record.
 
 ## Rules

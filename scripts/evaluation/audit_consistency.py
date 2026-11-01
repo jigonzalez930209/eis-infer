@@ -532,7 +532,6 @@ def render_numbers(registry: dict) -> str:
                 "R-AUTOEIS-SAME-ORACLE",
                 "R-AUTOEIS-NATIVE-TOP1",
                 "R-AUTOEIS-NATIVE-CLASS",
-                "R-HARMONIZED-TOP1",
                 "R-IMP-RSS-OURS",
                 "R-IMP-RSS-EXT",
             ],
