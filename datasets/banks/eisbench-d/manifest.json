@@ -1,0 +1,82 @@
+{
+  "families": [
+    {
+      "expression": "R0-p(R1,CPE1)-W1",
+      "name": "randles_w"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Wo1",
+      "name": "randles_wo"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Ws1",
+      "name": "randles_ws"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-G1",
+      "name": "randles_g"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Wog1",
+      "name": "randles_wog"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Wsg1",
+      "name": "randles_wsg"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Gf1",
+      "name": "randles_gf"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Gs1",
+      "name": "randles_gs"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-Wsph1",
+      "name": "randles_wsph"
+    },
+    {
+      "expression": "R0-Ws1",
+      "name": "ws_series"
+    },
+    {
+      "expression": "R0-Wsg1",
+      "name": "wsg_series"
+    },
+    {
+      "expression": "R0-Wog1",
+      "name": "tline_blocking"
+    },
+    {
+      "expression": "L0-R0-p(R1,CPE1)-Wo1",
+      "name": "inductive_wo"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+      "name": "zarc2_wo"
+    },
+    {
+      "expression": "R0-p(R1,CPE1)",
+      "name": "zarc"
+    },
+    {
+      "expression": "R0-p(R1,C1)",
+      "name": "debye"
+    }
+  ],
+  "generator": "eis-pipeline examples/diffusion_bench.rs",
+  "grid": {
+    "high_hz": 100000.0,
+    "low_hz": 0.01,
+    "points": 57
+  },
+  "name": "eisbench-d",
+  "noise": 0.01,
+  "per_family": 24,
+  "seed": 90210,
+  "spectra": 384,
+  "spectra_sha256": "46ec4c0ad7796b1fc0fcfc5df5fd3274f9a5cf157a8e0f73b89ad63da6677f54",
+  "truth_sha256": "0d49a95f4cac2d7b6a76dc1aeb598dd2645c564c8bd3299d4adbd6a4003db5c9",
+  "version": 1
+}
