@@ -1,6 +1,9 @@
 [workspace]
 members=["crates/eis-core","crates/eis-fit","crates/eis-ml","crates/eis-pipeline","crates/eis-wasm"]
 resolver="2"
+# The Python extension links against libpython and is built by maturin, so it
+# lives in its own workspace and does not take part in `cargo test --workspace`.
+exclude=["crates/eis-py"]
 
 # Release builds are the training/inference path on the target workstation:
 # thin LTO plus a single codegen unit maximizes runtime throughput of the

@@ -16,3 +16,12 @@ reproduction/manifest.json
 .env
 .env.*
 !.env.example
+
+# Graphify local knowledge graph (regenerable; not part of the release)
+graphify-out/
+
+# Python build artefacts (maturin develop writes the extension next to the package)
+python/eis_infer/*.so
+python/eis_infer/*.pyd
+python/*.egg-info/
+.venv/

@@ -2,7 +2,7 @@
 PYTHON ?= python3
 FIGPY ?= $(PYTHON)
 
-.PHONY: smoke verify tables figures paper complete check checksums
+.PHONY: smoke verify tables figures paper complete check checksums python-test python-develop
 
 smoke:
 	$(PYTHON) scripts/paper/capsule.py
@@ -28,3 +28,10 @@ checksums:
 
 verify:
 	./scripts/verify.sh
+
+python-test:
+	PYTHONPATH=python $(PYTHON) -m unittest discover -s python/tests -q
+
+# Build the native extension into the active virtualenv (needs maturin).
+python-develop:
+	cd python && maturin develop --release

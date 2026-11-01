@@ -1,0 +1,24 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "eis-infer"
+version = "0.2.0"
+description = "Python interface to the EIS-Infer multimodel equivalent-circuit engine"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+authors = [{ name = "José Iván González" }]
+dependencies = []
+classifiers = [
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[tool.maturin]
+manifest-path = "../crates/eis-py/Cargo.toml"
+module-name = "eis_infer._eis_infer"
+python-source = "."
+features = ["extension-module"]

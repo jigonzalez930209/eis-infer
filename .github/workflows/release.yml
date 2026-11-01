@@ -1,0 +1,74 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux-x86_64
+            binary: eis
+          - os: macos-latest
+            name: macos-arm64
+            binary: eis
+          - os: windows-latest
+            name: windows-x86_64
+            binary: eis.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup show
+      - name: Build
+        run: cargo build --release --locked -p eis-pipeline --bin eis
+      - name: Package
+        shell: bash
+        run: |
+          mkdir dist
+          cp target/release/${{ matrix.binary }} dist/
+          cp README.md LICENSE-MIT LICENSE-APACHE dist/
+          tar -czf eis-${{ github.ref_name }}-${{ matrix.name }}.tar.gz -C dist .
+          sha256sum eis-${{ github.ref_name }}-${{ matrix.name }}.tar.gz > eis-${{ github.ref_name }}-${{ matrix.name }}.tar.gz.sha256 || shasum -a 256 eis-${{ github.ref_name }}-${{ matrix.name }}.tar.gz > eis-${{ github.ref_name }}-${{ matrix.name }}.tar.gz.sha256
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python wheel (abi3, one wheel per platform)
+        shell: bash
+        run: |
+          python -m pip install maturin
+          cd python && maturin build --release --out ../wheels
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eis-${{ matrix.name }}
+          path: |
+            eis-*.tar.gz*
+            wheels/*.whl
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python source distribution
+        run: |
+          python -m pip install maturin
+          cd python && maturin sdist --out ../assets
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" assets/* --title "$GITHUB_REF_NAME" --generate-notes

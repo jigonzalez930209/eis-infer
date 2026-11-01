@@ -1,0 +1,32 @@
+[package]
+name = "eis-py"
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Native Python extension of the EIS-Infer engine (module eis_infer._eis_infer)"
+
+# Own workspace root: this crate links libpython and is built with maturin
+# (`maturin develop -m crates/eis-py/Cargo.toml`), not with `cargo test --workspace`.
+[workspace]
+
+[lib]
+name = "_eis_infer"
+crate-type = ["cdylib"]
+
+[features]
+# Enabled by maturin (see pyproject.toml); leave it off for `cargo check`.
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+anyhow = "1"
+eis-core = { path = "../eis-core" }
+eis-fit = { path = "../eis-fit" }
+eis-pipeline = { path = "../eis-pipeline" }
+pyo3 = { version = "0.30", features = ["abi3-py39"] }
+serde_json = "1"
+
+# Same release profile as the workspace that builds the `eis` binary, so the
+# native module and the CLI run the same optimised numerics.
+[profile.release]
+lto = "thin"
+codegen-units = 1
