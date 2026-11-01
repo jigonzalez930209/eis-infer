@@ -257,9 +257,7 @@ pub(super) fn optimize(
                 for row in &mut normal {
                     row[index] = 0.0;
                 }
-                for value in &mut normal[index] {
-                    *value = 0.0;
-                }
+                normal[index].fill(0.0);
                 normal[index][index] = 1.0;
                 gradient[index] = 0.0;
             }
@@ -356,9 +354,7 @@ pub(super) fn optimize(
                     for row in &mut projected_normal {
                         row[index] = 0.0;
                     }
-                    for value in &mut projected_normal[index] {
-                        *value = 0.0;
-                    }
+                    projected_normal[index].fill(0.0);
                     projected_normal[index][index] = 1.0;
                     projected_gradient[index] = 0.0;
                 }
