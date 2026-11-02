@@ -76,10 +76,13 @@ cargo run --release -p eis-pipeline --bin eis -- bench \
   --out runs/bench/eisbench-d.json --extended-diffusion
 ```
 
-Top-1 on `frozen500` rises from 411/512 to 450/512, and on the
-diffusion-complete `eisbench-d` from 117/384 to 326/384 with the extended
-elements, at 1.19× the run time. On 172 real spectra the label agreement and
-the seed stability are slightly below v0.2. The changes, the evidence and the
+Top-1 on `frozen500` rises from 411/512 to 445/512, and on the
+diffusion-complete `eisbench-d` from 117/384 to 324/384 with the extended
+elements, at 1.30× the run time. A nesting-consistent fitting pass (no model
+may fit worse than a model it contains) cuts the inverted nested fits on 172
+real spectra from 24 % to 1.8 % and makes the decision more seed-stable than
+v0.2 (129 against 120 stable spectra over three seeds); agreement with the
+published labels stays slightly below v0.2. The changes, the evidence and the
 regressions are in `docs/DIFFUSION_ENGINE.md`.
 
 ## The paper

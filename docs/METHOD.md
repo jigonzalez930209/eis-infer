@@ -35,8 +35,10 @@ ingest and normalise
   -> deterministic frequency split
   -> train-sufficiency report
   -> DRT (auxiliary)
-  -> candidate generation
+  -> candidate generation (library)
   -> CNLS fitting and certification
+  -> nesting-consistent continuation and repair
+  -> neighbourhood search (evidence-gated)
   -> AICc ranking (raw order and production policy)
   -> raw Top-5, production Top-5 and confidence set
   -> held-out prediction envelope
@@ -65,6 +67,10 @@ with a reason code and remains in the denominator.
 | probabilistic intervals | disabled |
 | universal abstention | disabled |
 | DRT | auxiliary candidate generation |
+| distributed elements | W, Wo, Ws, G (default); Wog, Wsg, Gf, Gs, Wsph opt-in |
+| nesting-consistent fitting | on: no model fits worse than a model it contains |
+| neighbourhood search | on: 3 best + best diffusion model; ΔAICc ≥ 2 over parent and library |
+| neighbour / continuation starts | 256 random + warm / warm only |
 | identifiability | topology-conditioned |
 | decision states | 11 |
 
@@ -212,6 +218,14 @@ Each candidate is fitted with LM. The fit records convergence, certification,
 parameter intervals, Jacobian rank and relative covariance. The raw AICc ranking is the reference. The production policy applies the frozen
 parsimony window and is reported separately from the raw order. `LibraryInsufficient` is an absolute-fit and
 certification gate evaluated before information criteria.
+
+The library pass is followed by the nesting-consistent continuation: a model
+`B` that contains `A` (one edit away) must satisfy `RSS_B ≤ RSS_A`; every model
+is refitted from the embedding of its best submodel, one nesting level at a
+time, by local refinement only, and surviving inversions are reported as
+warnings. The evidence-gated neighbourhood search then fits one-edit variants of
+the best models; a neighbour is kept only if it beats its parent and the best
+library model by ΔAICc ≥ 2 (`docs/DIFFUSION_ENGINE.md`).
 
 ## 11. Determinism
 

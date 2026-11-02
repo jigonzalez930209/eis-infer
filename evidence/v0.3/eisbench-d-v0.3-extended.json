@@ -1,6 +1,6 @@
 {
   "bank": "datasets/banks/eisbench-d",
-  "runs": "runs/bench/eisbench-d-v11-ext",
+  "runs": "runs/bench/eisbench-d-v17-ext",
   "summary": {
     "spectra": 384,
     "overall": {
@@ -9,27 +9,27 @@
         "n": 384
       },
       "in_pool": {
-        "hits": 351,
+        "hits": 350,
         "n": 384
       },
       "in_window": {
-        "hits": 337,
+        "hits": 336,
         "n": 384
       },
       "top1": {
-        "hits": 326,
+        "hits": 324,
         "n": 384
       },
       "top1_identifiable": {
-        "hits": 326,
+        "hits": 324,
         "n": 384
       },
       "top5": {
-        "hits": 325,
+        "hits": 326,
         "n": 384
       },
       "top5_identifiable": {
-        "hits": 325,
+        "hits": 326,
         "n": 384
       }
     },
@@ -44,7 +44,7 @@
           "n": 24
         },
         "in_window": {
-          "hits": 23,
+          "hits": 24,
           "n": 24
         },
         "top1": {
@@ -266,11 +266,11 @@
           "n": 24
         },
         "top5": {
-          "hits": 21,
+          "hits": 23,
           "n": 24
         },
         "top5_identifiable": {
-          "hits": 21,
+          "hits": 23,
           "n": 24
         }
       },
@@ -464,15 +464,15 @@
           "n": 24
         },
         "in_window": {
-          "hits": 24,
+          "hits": 23,
           "n": 24
         },
         "top1": {
-          "hits": 24,
+          "hits": 23,
           "n": 24
         },
         "top1_identifiable": {
-          "hits": 24,
+          "hits": 23,
           "n": 24
         },
         "top5": {
@@ -490,34 +490,34 @@
           "n": 24
         },
         "in_pool": {
-          "hits": 8,
+          "hits": 7,
           "n": 24
         },
         "in_window": {
-          "hits": 8,
+          "hits": 7,
           "n": 24
         },
         "top1": {
-          "hits": 8,
+          "hits": 7,
           "n": 24
         },
         "top1_identifiable": {
-          "hits": 8,
+          "hits": 7,
           "n": 24
         },
         "top5": {
-          "hits": 8,
+          "hits": 7,
           "n": 24
         },
         "top5_identifiable": {
-          "hits": 8,
+          "hits": 7,
           "n": 24
         }
       }
     },
-    "seconds_total": 873.8566999999999,
-    "seconds_median": 2.2844,
-    "candidates_mean": 34.822916666666664
+    "seconds_total": 953.5769999999999,
+    "seconds_median": 2.4722,
+    "candidates_mean": 34.833333333333336
   },
   "rows": [
     {
@@ -535,7 +535,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.7166
+      "seconds": 1.872
     },
     {
       "id": "debye-01",
@@ -552,7 +552,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.698
+      "seconds": 1.8541
     },
     {
       "id": "debye-02",
@@ -569,14 +569,14 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 1.9274
+      "seconds": 2.2099
     },
     {
       "id": "debye-03",
       "family": "debye",
       "truth": "R0-p(R1,C1)",
-      "selected": "R0-p(R1,C1)-Wsg1",
-      "status": "valid",
+      "selected": "R0-p(R1,CPE1)-Wsg1",
+      "status": "qualified",
       "labelled": true,
       "answered": true,
       "top1": false,
@@ -584,9 +584,9 @@
       "top5": false,
       "top5_identifiable": false,
       "in_pool": true,
-      "in_window": false,
-      "candidates": 32,
-      "seconds": 2.7998
+      "in_window": true,
+      "candidates": 31,
+      "seconds": 2.4219
     },
     {
       "id": "debye-04",
@@ -603,7 +603,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.7767
+      "seconds": 1.8946
     },
     {
       "id": "debye-05",
@@ -620,7 +620,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.6703
+      "seconds": 1.7656
     },
     {
       "id": "debye-06",
@@ -637,7 +637,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.7254
+      "seconds": 2.0936
     },
     {
       "id": "debye-07",
@@ -654,7 +654,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.05
+      "seconds": 2.2529
     },
     {
       "id": "debye-08",
@@ -671,7 +671,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9517
+      "seconds": 1.9791
     },
     {
       "id": "debye-09",
@@ -688,7 +688,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9242
+      "seconds": 1.8818
     },
     {
       "id": "debye-10",
@@ -705,7 +705,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.79
+      "seconds": 2.0201
     },
     {
       "id": "debye-11",
@@ -722,7 +722,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8885
+      "seconds": 2.4712
     },
     {
       "id": "debye-12",
@@ -739,7 +739,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8628
+      "seconds": 1.7881
     },
     {
       "id": "debye-13",
@@ -756,7 +756,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.5505
+      "seconds": 1.7507
     },
     {
       "id": "debye-14",
@@ -773,7 +773,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1707
+      "seconds": 2.3112
     },
     {
       "id": "debye-15",
@@ -790,7 +790,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 1.5932
+      "seconds": 1.9104
     },
     {
       "id": "debye-16",
@@ -807,7 +807,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8375
+      "seconds": 1.7798
     },
     {
       "id": "debye-17",
@@ -824,7 +824,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8094
+      "seconds": 1.814
     },
     {
       "id": "debye-18",
@@ -841,7 +841,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.7224
+      "seconds": 2.0479
     },
     {
       "id": "debye-19",
@@ -858,7 +858,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.636
+      "seconds": 1.6839
     },
     {
       "id": "debye-20",
@@ -875,7 +875,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.7463
+      "seconds": 1.9194
     },
     {
       "id": "debye-21",
@@ -892,7 +892,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.5779
+      "seconds": 1.7609
     },
     {
       "id": "debye-22",
@@ -909,7 +909,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8896
+      "seconds": 2.1971
     },
     {
       "id": "debye-23",
@@ -926,7 +926,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.7939
+      "seconds": 1.932
     },
     {
       "id": "inductive_wo-00",
@@ -942,8 +942,8 @@
       "top5_identifiable": true,
       "in_pool": true,
       "in_window": true,
-      "candidates": 43,
-      "seconds": 2.3926
+      "candidates": 42,
+      "seconds": 2.5456
     },
     {
       "id": "inductive_wo-01",
@@ -960,7 +960,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 41,
-      "seconds": 2.3339
+      "seconds": 2.3532
     },
     {
       "id": "inductive_wo-02",
@@ -977,7 +977,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 2.0081
+      "seconds": 2.1824
     },
     {
       "id": "inductive_wo-03",
@@ -994,7 +994,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 40,
-      "seconds": 1.8702
+      "seconds": 2.0586
     },
     {
       "id": "inductive_wo-04",
@@ -1011,14 +1011,14 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 43,
-      "seconds": 2.037
+      "seconds": 2.4428
     },
     {
       "id": "inductive_wo-05",
       "family": "inductive_wo",
       "truth": "L0-R0-p(R1,CPE1)-Wo1",
-      "selected": "L1-p(CPE1,CPE2-R0)-R1-W1",
-      "status": "qualified",
+      "selected": "L1-p(C1,CPE2-R0)-R1",
+      "status": "valid",
       "labelled": true,
       "answered": true,
       "top1": false,
@@ -1028,7 +1028,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 44,
-      "seconds": 2.3691
+      "seconds": 2.4828
     },
     {
       "id": "inductive_wo-06",
@@ -1045,7 +1045,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 2.0675
+      "seconds": 2.1448
     },
     {
       "id": "inductive_wo-07",
@@ -1062,7 +1062,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 48,
-      "seconds": 2.5835
+      "seconds": 2.846
     },
     {
       "id": "inductive_wo-08",
@@ -1079,7 +1079,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 43,
-      "seconds": 2.107
+      "seconds": 2.3895
     },
     {
       "id": "inductive_wo-09",
@@ -1096,7 +1096,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 41,
-      "seconds": 2.0323
+      "seconds": 2.0579
     },
     {
       "id": "inductive_wo-10",
@@ -1113,7 +1113,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 44,
-      "seconds": 2.1769
+      "seconds": 2.4956
     },
     {
       "id": "inductive_wo-11",
@@ -1130,7 +1130,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 42,
-      "seconds": 2.3791
+      "seconds": 2.4082
     },
     {
       "id": "inductive_wo-12",
@@ -1147,13 +1147,13 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 40,
-      "seconds": 1.8358
+      "seconds": 2.0121
     },
     {
       "id": "inductive_wo-13",
       "family": "inductive_wo",
       "truth": "L0-R0-p(R1,CPE1)-Wo1",
-      "selected": "L1-R0-Wo1",
+      "selected": "L1-R0-Wog1",
       "status": "valid",
       "labelled": true,
       "answered": true,
@@ -1164,7 +1164,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 42,
-      "seconds": 2.8432
+      "seconds": 2.8702
     },
     {
       "id": "inductive_wo-14",
@@ -1181,7 +1181,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 42,
-      "seconds": 1.9921
+      "seconds": 2.063
     },
     {
       "id": "inductive_wo-15",
@@ -1198,7 +1198,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 45,
-      "seconds": 2.335
+      "seconds": 2.5353
     },
     {
       "id": "inductive_wo-16",
@@ -1215,7 +1215,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 47,
-      "seconds": 2.244
+      "seconds": 2.3737
     },
     {
       "id": "inductive_wo-17",
@@ -1232,7 +1232,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 41,
-      "seconds": 1.9585
+      "seconds": 2.2577
     },
     {
       "id": "inductive_wo-18",
@@ -1249,7 +1249,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 45,
-      "seconds": 1.981
+      "seconds": 2.2186
     },
     {
       "id": "inductive_wo-19",
@@ -1266,7 +1266,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 40,
-      "seconds": 2.3037
+      "seconds": 2.4201
     },
     {
       "id": "inductive_wo-20",
@@ -1283,7 +1283,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 41,
-      "seconds": 2.0137
+      "seconds": 2.1969
     },
     {
       "id": "inductive_wo-21",
@@ -1300,7 +1300,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 41,
-      "seconds": 2.4057
+      "seconds": 2.9312
     },
     {
       "id": "inductive_wo-22",
@@ -1317,7 +1317,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 41,
-      "seconds": 2.5599
+      "seconds": 3.3406
     },
     {
       "id": "inductive_wo-23",
@@ -1334,7 +1334,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 45,
-      "seconds": 1.7809
+      "seconds": 2.3692
     },
     {
       "id": "randles_g-00",
@@ -1351,7 +1351,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1643
+      "seconds": 2.5523
     },
     {
       "id": "randles_g-01",
@@ -1368,7 +1368,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.831
+      "seconds": 2.9864
     },
     {
       "id": "randles_g-02",
@@ -1385,7 +1385,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.8039
+      "seconds": 2.5785
     },
     {
       "id": "randles_g-03",
@@ -1402,7 +1402,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5527
+      "seconds": 2.7696
     },
     {
       "id": "randles_g-04",
@@ -1419,7 +1419,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0774
+      "seconds": 2.1249
     },
     {
       "id": "randles_g-05",
@@ -1436,7 +1436,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.6882
+      "seconds": 2.5566
     },
     {
       "id": "randles_g-06",
@@ -1453,7 +1453,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.6983
+      "seconds": 2.4718
     },
     {
       "id": "randles_g-07",
@@ -1470,7 +1470,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3108
+      "seconds": 2.4634
     },
     {
       "id": "randles_g-08",
@@ -1487,7 +1487,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.6226
+      "seconds": 3.352
     },
     {
       "id": "randles_g-09",
@@ -1504,7 +1504,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4771
+      "seconds": 2.7142
     },
     {
       "id": "randles_g-10",
@@ -1521,7 +1521,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.651
+      "seconds": 2.684
     },
     {
       "id": "randles_g-11",
@@ -1538,7 +1538,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.139
+      "seconds": 2.239
     },
     {
       "id": "randles_g-12",
@@ -1555,7 +1555,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1699
+      "seconds": 2.4131
     },
     {
       "id": "randles_g-13",
@@ -1572,7 +1572,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.9434
+      "seconds": 2.625
     },
     {
       "id": "randles_g-14",
@@ -1589,7 +1589,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.4447
+      "seconds": 2.5378
     },
     {
       "id": "randles_g-15",
@@ -1606,7 +1606,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1772
+      "seconds": 2.7187
     },
     {
       "id": "randles_g-16",
@@ -1623,7 +1623,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1129
+      "seconds": 2.0382
     },
     {
       "id": "randles_g-17",
@@ -1640,7 +1640,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.297
+      "seconds": 2.6839
     },
     {
       "id": "randles_g-18",
@@ -1657,7 +1657,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5979
+      "seconds": 2.7534
     },
     {
       "id": "randles_g-19",
@@ -1674,7 +1674,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9782
+      "seconds": 2.1443
     },
     {
       "id": "randles_g-20",
@@ -1691,7 +1691,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.4391
+      "seconds": 2.6824
     },
     {
       "id": "randles_g-21",
@@ -1708,7 +1708,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5154
+      "seconds": 2.6482
     },
     {
       "id": "randles_g-22",
@@ -1725,7 +1725,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.8963
+      "seconds": 2.933
     },
     {
       "id": "randles_g-23",
@@ -1742,7 +1742,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5086
+      "seconds": 3.2685
     },
     {
       "id": "randles_gf-00",
@@ -1759,7 +1759,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7111
+      "seconds": 3.067
     },
     {
       "id": "randles_gf-01",
@@ -1776,7 +1776,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.2417
+      "seconds": 2.6944
     },
     {
       "id": "randles_gf-02",
@@ -1793,7 +1793,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3461
+      "seconds": 2.5946
     },
     {
       "id": "randles_gf-03",
@@ -1810,7 +1810,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5033
+      "seconds": 2.7694
     },
     {
       "id": "randles_gf-04",
@@ -1827,7 +1827,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.8556
+      "seconds": 3.078
     },
     {
       "id": "randles_gf-05",
@@ -1844,7 +1844,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.057
+      "seconds": 2.2477
     },
     {
       "id": "randles_gf-06",
@@ -1861,7 +1861,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2099
+      "seconds": 2.4524
     },
     {
       "id": "randles_gf-07",
@@ -1878,7 +1878,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5938
+      "seconds": 2.6652
     },
     {
       "id": "randles_gf-08",
@@ -1895,7 +1895,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.4562
+      "seconds": 2.2807
     },
     {
       "id": "randles_gf-09",
@@ -1912,7 +1912,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.7675
+      "seconds": 2.6496
     },
     {
       "id": "randles_gf-10",
@@ -1929,7 +1929,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 32,
-      "seconds": 2.2201
+      "seconds": 2.5183
     },
     {
       "id": "randles_gf-11",
@@ -1946,7 +1946,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8202
+      "seconds": 2.1858
     },
     {
       "id": "randles_gf-12",
@@ -1963,7 +1963,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9356
+      "seconds": 2.1715
     },
     {
       "id": "randles_gf-13",
@@ -1980,7 +1980,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.521
+      "seconds": 2.6692
     },
     {
       "id": "randles_gf-14",
@@ -1997,7 +1997,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.2487
+      "seconds": 2.7409
     },
     {
       "id": "randles_gf-15",
@@ -2014,7 +2014,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3989
+      "seconds": 2.6126
     },
     {
       "id": "randles_gf-16",
@@ -2031,7 +2031,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 32,
-      "seconds": 2.2659
+      "seconds": 2.5773
     },
     {
       "id": "randles_gf-17",
@@ -2048,7 +2048,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.098
+      "seconds": 2.147
     },
     {
       "id": "randles_gf-18",
@@ -2065,7 +2065,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3295
+      "seconds": 2.5916
     },
     {
       "id": "randles_gf-19",
@@ -2082,7 +2082,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7509
+      "seconds": 2.6743
     },
     {
       "id": "randles_gf-20",
@@ -2099,7 +2099,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.6794
+      "seconds": 2.551
     },
     {
       "id": "randles_gf-21",
@@ -2116,7 +2116,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2223
+      "seconds": 2.0911
     },
     {
       "id": "randles_gf-22",
@@ -2133,7 +2133,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2764
+      "seconds": 2.2929
     },
     {
       "id": "randles_gf-23",
@@ -2150,7 +2150,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7276
+      "seconds": 3.0349
     },
     {
       "id": "randles_gs-00",
@@ -2167,7 +2167,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7407
+      "seconds": 2.5057
     },
     {
       "id": "randles_gs-01",
@@ -2184,7 +2184,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3296
+      "seconds": 2.4819
     },
     {
       "id": "randles_gs-02",
@@ -2201,7 +2201,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9023
+      "seconds": 2.2468
     },
     {
       "id": "randles_gs-03",
@@ -2218,7 +2218,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5759
+      "seconds": 3.0884
     },
     {
       "id": "randles_gs-04",
@@ -2235,7 +2235,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4126
+      "seconds": 2.2393
     },
     {
       "id": "randles_gs-05",
@@ -2252,7 +2252,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1159
+      "seconds": 2.3292
     },
     {
       "id": "randles_gs-06",
@@ -2269,14 +2269,14 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5829
+      "seconds": 2.6792
     },
     {
       "id": "randles_gs-07",
       "family": "randles_gs",
       "truth": "R0-p(R1,CPE1)-Gs1",
       "selected": "R0-p(R1,CPE1)-Gs1",
-      "status": "qualified",
+      "status": "valid",
       "labelled": true,
       "answered": true,
       "top1": true,
@@ -2285,8 +2285,8 @@
       "top5_identifiable": true,
       "in_pool": true,
       "in_window": true,
-      "candidates": 32,
-      "seconds": 2.0058
+      "candidates": 31,
+      "seconds": 1.9179
     },
     {
       "id": "randles_gs-08",
@@ -2303,7 +2303,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.7588
+      "seconds": 2.8895
     },
     {
       "id": "randles_gs-09",
@@ -2320,7 +2320,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.1961
+      "seconds": 2.7318
     },
     {
       "id": "randles_gs-10",
@@ -2337,7 +2337,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7647
+      "seconds": 2.776
     },
     {
       "id": "randles_gs-11",
@@ -2354,7 +2354,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.6734
+      "seconds": 2.6514
     },
     {
       "id": "randles_gs-12",
@@ -2371,7 +2371,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.0949
+      "seconds": 2.5405
     },
     {
       "id": "randles_gs-13",
@@ -2388,7 +2388,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1365
+      "seconds": 2.3372
     },
     {
       "id": "randles_gs-14",
@@ -2405,7 +2405,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8407
+      "seconds": 2.0589
     },
     {
       "id": "randles_gs-15",
@@ -2422,7 +2422,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3578
+      "seconds": 2.5454
     },
     {
       "id": "randles_gs-16",
@@ -2439,7 +2439,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.3408
+      "seconds": 2.6178
     },
     {
       "id": "randles_gs-17",
@@ -2456,7 +2456,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8158
+      "seconds": 1.9639
     },
     {
       "id": "randles_gs-18",
@@ -2473,7 +2473,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5509
+      "seconds": 2.9234
     },
     {
       "id": "randles_gs-19",
@@ -2490,7 +2490,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0582
+      "seconds": 2.1441
     },
     {
       "id": "randles_gs-20",
@@ -2507,7 +2507,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0837
+      "seconds": 2.0932
     },
     {
       "id": "randles_gs-21",
@@ -2524,7 +2524,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3927
+      "seconds": 2.5012
     },
     {
       "id": "randles_gs-22",
@@ -2541,7 +2541,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.793
+      "seconds": 2.6883
     },
     {
       "id": "randles_gs-23",
@@ -2558,7 +2558,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.366
+      "seconds": 2.5225
     },
     {
       "id": "randles_w-00",
@@ -2575,7 +2575,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.18
+      "seconds": 2.1945
     },
     {
       "id": "randles_w-01",
@@ -2592,7 +2592,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0863
+      "seconds": 2.4197
     },
     {
       "id": "randles_w-02",
@@ -2609,7 +2609,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1526
+      "seconds": 2.2675
     },
     {
       "id": "randles_w-03",
@@ -2626,7 +2626,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.6745
+      "seconds": 2.5063
     },
     {
       "id": "randles_w-04",
@@ -2643,7 +2643,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0106
+      "seconds": 2.4229
     },
     {
       "id": "randles_w-05",
@@ -2660,7 +2660,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2144
+      "seconds": 2.6701
     },
     {
       "id": "randles_w-06",
@@ -2677,7 +2677,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.7322
+      "seconds": 3.0052
     },
     {
       "id": "randles_w-07",
@@ -2694,7 +2694,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.7728
+      "seconds": 2.5316
     },
     {
       "id": "randles_w-08",
@@ -2711,7 +2711,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.3167
+      "seconds": 2.4588
     },
     {
       "id": "randles_w-09",
@@ -2728,7 +2728,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2087
+      "seconds": 2.8202
     },
     {
       "id": "randles_w-10",
@@ -2745,7 +2745,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5748
+      "seconds": 2.6704
     },
     {
       "id": "randles_w-11",
@@ -2762,7 +2762,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3034
+      "seconds": 2.5008
     },
     {
       "id": "randles_w-12",
@@ -2779,7 +2779,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5431
+      "seconds": 2.8606
     },
     {
       "id": "randles_w-13",
@@ -2796,7 +2796,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2074
+      "seconds": 2.2934
     },
     {
       "id": "randles_w-14",
@@ -2813,7 +2813,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.8584
+      "seconds": 2.2567
     },
     {
       "id": "randles_w-15",
@@ -2830,7 +2830,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3817
+      "seconds": 2.9125
     },
     {
       "id": "randles_w-16",
@@ -2847,7 +2847,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.3057
+      "seconds": 2.4347
     },
     {
       "id": "randles_w-17",
@@ -2864,7 +2864,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.4287
+      "seconds": 2.7397
     },
     {
       "id": "randles_w-18",
@@ -2881,7 +2881,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.6738
+      "seconds": 3.1818
     },
     {
       "id": "randles_w-19",
@@ -2898,7 +2898,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5094
+      "seconds": 2.889
     },
     {
       "id": "randles_w-20",
@@ -2915,7 +2915,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3432
+      "seconds": 2.7383
     },
     {
       "id": "randles_w-21",
@@ -2932,14 +2932,14 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3732
+      "seconds": 2.5935
     },
     {
       "id": "randles_w-22",
       "family": "randles_w",
       "truth": "R0-p(R1,CPE1)-W1",
       "selected": "R0-p(R1,CPE1)-W1",
-      "status": "qualified",
+      "status": "valid",
       "labelled": true,
       "answered": true,
       "top1": true,
@@ -2949,7 +2949,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1969
+      "seconds": 2.6978
     },
     {
       "id": "randles_w-23",
@@ -2966,7 +2966,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.9007
+      "seconds": 2.1056
     },
     {
       "id": "randles_wo-00",
@@ -2983,7 +2983,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.4329
+      "seconds": 2.6421
     },
     {
       "id": "randles_wo-01",
@@ -3000,7 +3000,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.8059
+      "seconds": 1.8952
     },
     {
       "id": "randles_wo-02",
@@ -3017,7 +3017,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7764
+      "seconds": 1.9973
     },
     {
       "id": "randles_wo-03",
@@ -3034,7 +3034,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 2.3525
+      "seconds": 2.4043
     },
     {
       "id": "randles_wo-04",
@@ -3051,7 +3051,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5187
+      "seconds": 2.332
     },
     {
       "id": "randles_wo-05",
@@ -3068,7 +3068,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.4827
+      "seconds": 2.6568
     },
     {
       "id": "randles_wo-06",
@@ -3085,7 +3085,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.6375
+      "seconds": 2.6125
     },
     {
       "id": "randles_wo-07",
@@ -3102,7 +3102,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.8697
+      "seconds": 2.9782
     },
     {
       "id": "randles_wo-08",
@@ -3119,7 +3119,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7273
+      "seconds": 2.023
     },
     {
       "id": "randles_wo-09",
@@ -3136,7 +3136,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.1845
+      "seconds": 2.5615
     },
     {
       "id": "randles_wo-10",
@@ -3153,7 +3153,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.6034
+      "seconds": 2.6342
     },
     {
       "id": "randles_wo-11",
@@ -3170,7 +3170,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3828
+      "seconds": 2.6434
     },
     {
       "id": "randles_wo-12",
@@ -3187,7 +3187,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.8178
+      "seconds": 2.5669
     },
     {
       "id": "randles_wo-13",
@@ -3204,7 +3204,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.283
+      "seconds": 2.4416
     },
     {
       "id": "randles_wo-14",
@@ -3221,7 +3221,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.481
+      "seconds": 2.3798
     },
     {
       "id": "randles_wo-15",
@@ -3238,7 +3238,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5166
+      "seconds": 2.9073
     },
     {
       "id": "randles_wo-16",
@@ -3255,7 +3255,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.9439
+      "seconds": 2.1752
     },
     {
       "id": "randles_wo-17",
@@ -3272,7 +3272,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0535
+      "seconds": 2.435
     },
     {
       "id": "randles_wo-18",
@@ -3289,7 +3289,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1483
+      "seconds": 2.2406
     },
     {
       "id": "randles_wo-19",
@@ -3306,7 +3306,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.8239
+      "seconds": 1.7604
     },
     {
       "id": "randles_wo-20",
@@ -3323,7 +3323,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.7158
+      "seconds": 2.5343
     },
     {
       "id": "randles_wo-21",
@@ -3340,7 +3340,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0536
+      "seconds": 2.3983
     },
     {
       "id": "randles_wo-22",
@@ -3357,7 +3357,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.4321
+      "seconds": 2.6162
     },
     {
       "id": "randles_wo-23",
@@ -3374,7 +3374,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7462
+      "seconds": 1.942
     },
     {
       "id": "randles_wog-00",
@@ -3390,8 +3390,8 @@
       "top5_identifiable": true,
       "in_pool": true,
       "in_window": false,
-      "candidates": 39,
-      "seconds": 2.1291
+      "candidates": 40,
+      "seconds": 2.3146
     },
     {
       "id": "randles_wog-01",
@@ -3408,7 +3408,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.7553
+      "seconds": 2.4924
     },
     {
       "id": "randles_wog-02",
@@ -3425,7 +3425,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.746
+      "seconds": 2.1327
     },
     {
       "id": "randles_wog-03",
@@ -3442,7 +3442,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5649
+      "seconds": 2.7093
     },
     {
       "id": "randles_wog-04",
@@ -3459,7 +3459,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5314
+      "seconds": 2.6826
     },
     {
       "id": "randles_wog-05",
@@ -3476,7 +3476,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.4667
+      "seconds": 3.356
     },
     {
       "id": "randles_wog-06",
@@ -3493,7 +3493,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5312
+      "seconds": 2.4834
     },
     {
       "id": "randles_wog-07",
@@ -3510,7 +3510,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 39,
-      "seconds": 1.8854
+      "seconds": 2.2319
     },
     {
       "id": "randles_wog-08",
@@ -3527,7 +3527,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1239
+      "seconds": 2.4126
     },
     {
       "id": "randles_wog-09",
@@ -3544,7 +3544,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2954
+      "seconds": 2.2049
     },
     {
       "id": "randles_wog-10",
@@ -3561,7 +3561,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1526
+      "seconds": 2.1789
     },
     {
       "id": "randles_wog-11",
@@ -3578,7 +3578,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.6235
+      "seconds": 2.4151
     },
     {
       "id": "randles_wog-12",
@@ -3595,7 +3595,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7161
+      "seconds": 1.919
     },
     {
       "id": "randles_wog-13",
@@ -3612,7 +3612,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.643
+      "seconds": 2.8688
     },
     {
       "id": "randles_wog-14",
@@ -3629,7 +3629,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3034
+      "seconds": 2.3966
     },
     {
       "id": "randles_wog-15",
@@ -3646,7 +3646,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 39,
-      "seconds": 2.056
+      "seconds": 2.4195
     },
     {
       "id": "randles_wog-16",
@@ -3663,7 +3663,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.155
+      "seconds": 2.5428
     },
     {
       "id": "randles_wog-17",
@@ -3680,7 +3680,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1961
+      "seconds": 2.51
     },
     {
       "id": "randles_wog-18",
@@ -3697,7 +3697,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 39,
-      "seconds": 1.988
+      "seconds": 2.0251
     },
     {
       "id": "randles_wog-19",
@@ -3714,7 +3714,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.4535
+      "seconds": 2.5691
     },
     {
       "id": "randles_wog-20",
@@ -3731,24 +3731,24 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.9578
+      "seconds": 3.2071
     },
     {
       "id": "randles_wog-21",
       "family": "randles_wog",
       "truth": "R0-p(R1,CPE1)-Wog1",
-      "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+      "selected": "p(R1,CPE1)-p(R2,CPE2)-CPE3",
       "status": "qualified",
       "labelled": true,
       "answered": true,
       "top1": false,
       "top1_identifiable": false,
-      "top5": false,
-      "top5_identifiable": false,
+      "top5": true,
+      "top5_identifiable": true,
       "in_pool": true,
-      "in_window": true,
-      "candidates": 38,
-      "seconds": 1.951
+      "in_window": false,
+      "candidates": 39,
+      "seconds": 2.1722
     },
     {
       "id": "randles_wog-22",
@@ -3765,7 +3765,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2089
+      "seconds": 2.8326
     },
     {
       "id": "randles_wog-23",
@@ -3777,12 +3777,12 @@
       "answered": true,
       "top1": false,
       "top1_identifiable": false,
-      "top5": false,
-      "top5_identifiable": false,
+      "top5": true,
+      "top5_identifiable": true,
       "in_pool": true,
-      "in_window": false,
+      "in_window": true,
       "candidates": 38,
-      "seconds": 1.9487
+      "seconds": 2.1252
     },
     {
       "id": "randles_ws-00",
@@ -3799,7 +3799,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5739
+      "seconds": 2.5591
     },
     {
       "id": "randles_ws-01",
@@ -3816,7 +3816,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5267
+      "seconds": 2.7151
     },
     {
       "id": "randles_ws-02",
@@ -3833,7 +3833,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4502
+      "seconds": 2.7619
     },
     {
       "id": "randles_ws-03",
@@ -3850,7 +3850,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7423
+      "seconds": 2.7649
     },
     {
       "id": "randles_ws-04",
@@ -3867,7 +3867,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4599
+      "seconds": 2.3941
     },
     {
       "id": "randles_ws-05",
@@ -3884,7 +3884,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5656
+      "seconds": 3.0923
     },
     {
       "id": "randles_ws-06",
@@ -3901,7 +3901,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.6777
+      "seconds": 3.3711
     },
     {
       "id": "randles_ws-07",
@@ -3918,7 +3918,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0559
+      "seconds": 1.9449
     },
     {
       "id": "randles_ws-08",
@@ -3935,7 +3935,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0277
+      "seconds": 2.3966
     },
     {
       "id": "randles_ws-09",
@@ -3952,7 +3952,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1661
+      "seconds": 2.3045
     },
     {
       "id": "randles_ws-10",
@@ -3969,7 +3969,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2406
+      "seconds": 2.3218
     },
     {
       "id": "randles_ws-11",
@@ -3986,7 +3986,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.121
+      "seconds": 2.4954
     },
     {
       "id": "randles_ws-12",
@@ -4003,7 +4003,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0991
+      "seconds": 2.347
     },
     {
       "id": "randles_ws-13",
@@ -4020,7 +4020,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5226
+      "seconds": 2.8313
     },
     {
       "id": "randles_ws-14",
@@ -4037,7 +4037,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5191
+      "seconds": 2.8563
     },
     {
       "id": "randles_ws-15",
@@ -4054,7 +4054,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5584
+      "seconds": 2.9094
     },
     {
       "id": "randles_ws-16",
@@ -4071,7 +4071,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1361
+      "seconds": 2.2039
     },
     {
       "id": "randles_ws-17",
@@ -4088,7 +4088,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9561
+      "seconds": 2.0088
     },
     {
       "id": "randles_ws-18",
@@ -4105,7 +4105,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.4477
+      "seconds": 2.6611
     },
     {
       "id": "randles_ws-19",
@@ -4122,7 +4122,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.9346
+      "seconds": 3.1966
     },
     {
       "id": "randles_ws-20",
@@ -4139,7 +4139,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.9137
+      "seconds": 3.0696
     },
     {
       "id": "randles_ws-21",
@@ -4156,7 +4156,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7353
+      "seconds": 2.94
     },
     {
       "id": "randles_ws-22",
@@ -4173,7 +4173,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.9041
+      "seconds": 3.2123
     },
     {
       "id": "randles_ws-23",
@@ -4190,7 +4190,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7384
+      "seconds": 3.5734
     },
     {
       "id": "randles_wsg-00",
@@ -4207,7 +4207,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5477
+      "seconds": 2.8699
     },
     {
       "id": "randles_wsg-01",
@@ -4224,7 +4224,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.4919
+      "seconds": 3.0874
     },
     {
       "id": "randles_wsg-02",
@@ -4241,7 +4241,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1055
+      "seconds": 2.4502
     },
     {
       "id": "randles_wsg-03",
@@ -4258,7 +4258,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5085
+      "seconds": 3.0508
     },
     {
       "id": "randles_wsg-04",
@@ -4275,7 +4275,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1004
+      "seconds": 2.2808
     },
     {
       "id": "randles_wsg-05",
@@ -4292,7 +4292,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2604
+      "seconds": 2.7258
     },
     {
       "id": "randles_wsg-06",
@@ -4309,7 +4309,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2458
+      "seconds": 2.4868
     },
     {
       "id": "randles_wsg-07",
@@ -4326,7 +4326,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.6096
+      "seconds": 2.6937
     },
     {
       "id": "randles_wsg-08",
@@ -4343,7 +4343,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4704
+      "seconds": 2.6873
     },
     {
       "id": "randles_wsg-09",
@@ -4360,7 +4360,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3355
+      "seconds": 2.4044
     },
     {
       "id": "randles_wsg-10",
@@ -4377,7 +4377,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3301
+      "seconds": 2.4028
     },
     {
       "id": "randles_wsg-11",
@@ -4394,7 +4394,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2599
+      "seconds": 2.5326
     },
     {
       "id": "randles_wsg-12",
@@ -4411,7 +4411,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1508
+      "seconds": 2.4057
     },
     {
       "id": "randles_wsg-13",
@@ -4428,7 +4428,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.7815
+      "seconds": 2.7077
     },
     {
       "id": "randles_wsg-14",
@@ -4445,7 +4445,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0916
+      "seconds": 2.3073
     },
     {
       "id": "randles_wsg-15",
@@ -4462,7 +4462,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2997
+      "seconds": 2.6622
     },
     {
       "id": "randles_wsg-16",
@@ -4479,7 +4479,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.685
+      "seconds": 2.7543
     },
     {
       "id": "randles_wsg-17",
@@ -4496,7 +4496,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3934
+      "seconds": 2.683
     },
     {
       "id": "randles_wsg-18",
@@ -4513,7 +4513,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.4954
+      "seconds": 3.1556
     },
     {
       "id": "randles_wsg-19",
@@ -4530,7 +4530,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1186
+      "seconds": 2.4405
     },
     {
       "id": "randles_wsg-20",
@@ -4547,7 +4547,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2771
+      "seconds": 2.5306
     },
     {
       "id": "randles_wsg-21",
@@ -4564,7 +4564,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2696
+      "seconds": 2.5971
     },
     {
       "id": "randles_wsg-22",
@@ -4581,7 +4581,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4399
+      "seconds": 2.4322
     },
     {
       "id": "randles_wsg-23",
@@ -4598,7 +4598,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3978
+      "seconds": 2.6633
     },
     {
       "id": "randles_wsph-00",
@@ -4615,7 +4615,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.3709
+      "seconds": 1.6502
     },
     {
       "id": "randles_wsph-01",
@@ -4632,7 +4632,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.4871
+      "seconds": 2.5205
     },
     {
       "id": "randles_wsph-02",
@@ -4649,7 +4649,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0868
+      "seconds": 2.0208
     },
     {
       "id": "randles_wsph-03",
@@ -4666,7 +4666,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.8295
+      "seconds": 1.918
     },
     {
       "id": "randles_wsph-04",
@@ -4683,7 +4683,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 1.7429
+      "seconds": 2.0045
     },
     {
       "id": "randles_wsph-05",
@@ -4700,7 +4700,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.3752
+      "seconds": 1.5716
     },
     {
       "id": "randles_wsph-06",
@@ -4717,7 +4717,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.904
+      "seconds": 1.9691
     },
     {
       "id": "randles_wsph-07",
@@ -4734,7 +4734,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 1.9436
+      "seconds": 1.9797
     },
     {
       "id": "randles_wsph-08",
@@ -4751,7 +4751,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.8076
+      "seconds": 2.0374
     },
     {
       "id": "randles_wsph-09",
@@ -4768,7 +4768,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1461
+      "seconds": 2.3562
     },
     {
       "id": "randles_wsph-10",
@@ -4785,7 +4785,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0977
+      "seconds": 2.2136
     },
     {
       "id": "randles_wsph-11",
@@ -4802,7 +4802,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.6774
+      "seconds": 1.8812
     },
     {
       "id": "randles_wsph-12",
@@ -4819,7 +4819,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7717
+      "seconds": 1.7683
     },
     {
       "id": "randles_wsph-13",
@@ -4836,7 +4836,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1229
+      "seconds": 2.1218
     },
     {
       "id": "randles_wsph-14",
@@ -4853,7 +4853,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7275
+      "seconds": 1.9718
     },
     {
       "id": "randles_wsph-15",
@@ -4870,7 +4870,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5261
+      "seconds": 2.7136
     },
     {
       "id": "randles_wsph-16",
@@ -4887,7 +4887,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.8828
+      "seconds": 1.9371
     },
     {
       "id": "randles_wsph-17",
@@ -4904,7 +4904,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2051
+      "seconds": 2.3971
     },
     {
       "id": "randles_wsph-18",
@@ -4921,7 +4921,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.6417
+      "seconds": 1.8539
     },
     {
       "id": "randles_wsph-19",
@@ -4938,7 +4938,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.5662
+      "seconds": 1.8114
     },
     {
       "id": "randles_wsph-20",
@@ -4955,7 +4955,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1479
+      "seconds": 2.426
     },
     {
       "id": "randles_wsph-21",
@@ -4972,7 +4972,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.1009
+      "seconds": 2.1235
     },
     {
       "id": "randles_wsph-22",
@@ -4989,7 +4989,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 41,
-      "seconds": 1.9117
+      "seconds": 2.0927
     },
     {
       "id": "randles_wsph-23",
@@ -5006,7 +5006,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.9581
+      "seconds": 2.0471
     },
     {
       "id": "tline_blocking-00",
@@ -5023,7 +5023,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3898
+      "seconds": 2.4932
     },
     {
       "id": "tline_blocking-01",
@@ -5040,7 +5040,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.326
+      "seconds": 2.5293
     },
     {
       "id": "tline_blocking-02",
@@ -5057,7 +5057,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.0957
+      "seconds": 2.362
     },
     {
       "id": "tline_blocking-03",
@@ -5074,7 +5074,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 39,
-      "seconds": 1.7294
+      "seconds": 2.0095
     },
     {
       "id": "tline_blocking-04",
@@ -5091,7 +5091,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7315
+      "seconds": 2.1699
     },
     {
       "id": "tline_blocking-05",
@@ -5108,7 +5108,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.7384
+      "seconds": 2.8847
     },
     {
       "id": "tline_blocking-06",
@@ -5125,7 +5125,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.6316
+      "seconds": 2.2437
     },
     {
       "id": "tline_blocking-07",
@@ -5142,7 +5142,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 38,
-      "seconds": 1.9691
+      "seconds": 2.201
     },
     {
       "id": "tline_blocking-08",
@@ -5159,7 +5159,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.7141
+      "seconds": 2.9679
     },
     {
       "id": "tline_blocking-09",
@@ -5176,7 +5176,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7354
+      "seconds": 2.1172
     },
     {
       "id": "tline_blocking-10",
@@ -5193,7 +5193,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.7934
+      "seconds": 2.1923
     },
     {
       "id": "tline_blocking-11",
@@ -5210,7 +5210,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 2.1975
+      "seconds": 2.4377
     },
     {
       "id": "tline_blocking-12",
@@ -5227,7 +5227,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.3786
+      "seconds": 2.9465
     },
     {
       "id": "tline_blocking-13",
@@ -5244,7 +5244,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 39,
-      "seconds": 1.6206
+      "seconds": 1.9102
     },
     {
       "id": "tline_blocking-14",
@@ -5261,7 +5261,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.2361
+      "seconds": 2.8641
     },
     {
       "id": "tline_blocking-15",
@@ -5278,7 +5278,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.9956
+      "seconds": 2.2886
     },
     {
       "id": "tline_blocking-16",
@@ -5295,13 +5295,13 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.6026
+      "seconds": 3.0315
     },
     {
       "id": "tline_blocking-17",
       "family": "tline_blocking",
       "truth": "R0-Wog1",
-      "selected": "R0-CPE1-p(R2,C2)-p(R3,CPE3)",
+      "selected": "R0-p(R1,CPE1)-p(R2,C1)-CPE3",
       "status": "valid",
       "labelled": true,
       "answered": true,
@@ -5311,8 +5311,8 @@
       "top5_identifiable": false,
       "in_pool": true,
       "in_window": false,
-      "candidates": 39,
-      "seconds": 1.8873
+      "candidates": 41,
+      "seconds": 2.2347
     },
     {
       "id": "tline_blocking-18",
@@ -5329,7 +5329,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.5105
+      "seconds": 1.8821
     },
     {
       "id": "tline_blocking-19",
@@ -5346,7 +5346,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 1.6736
+      "seconds": 2.0996
     },
     {
       "id": "tline_blocking-20",
@@ -5363,7 +5363,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 38,
-      "seconds": 1.7654
+      "seconds": 2.1898
     },
     {
       "id": "tline_blocking-21",
@@ -5380,13 +5380,13 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.7377
+      "seconds": 2.6491
     },
     {
       "id": "tline_blocking-22",
       "family": "tline_blocking",
       "truth": "R0-Wog1",
-      "selected": "R0-p(R1,CPE1)-CPE2",
+      "selected": "R0-p(R1,CPE1)-Wsg1",
       "status": "valid",
       "labelled": true,
       "answered": true,
@@ -5396,8 +5396,8 @@
       "top5_identifiable": false,
       "in_pool": true,
       "in_window": false,
-      "candidates": 39,
-      "seconds": 1.754
+      "candidates": 38,
+      "seconds": 1.9498
     },
     {
       "id": "tline_blocking-23",
@@ -5414,7 +5414,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.5718
+      "seconds": 3.1334
     },
     {
       "id": "ws_series-00",
@@ -5431,7 +5431,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.293
+      "seconds": 2.5309
     },
     {
       "id": "ws_series-01",
@@ -5448,7 +5448,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 3.026
+      "seconds": 3.4702
     },
     {
       "id": "ws_series-02",
@@ -5465,7 +5465,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1025
+      "seconds": 2.0044
     },
     {
       "id": "ws_series-03",
@@ -5482,7 +5482,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 38,
-      "seconds": 2.56
+      "seconds": 2.979
     },
     {
       "id": "ws_series-04",
@@ -5499,7 +5499,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.8691
+      "seconds": 2.957
     },
     {
       "id": "ws_series-05",
@@ -5516,7 +5516,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0969
+      "seconds": 2.4711
     },
     {
       "id": "ws_series-06",
@@ -5533,7 +5533,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8337
+      "seconds": 2.0399
     },
     {
       "id": "ws_series-07",
@@ -5550,14 +5550,14 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2622
+      "seconds": 2.1038
     },
     {
       "id": "ws_series-08",
       "family": "ws_series",
       "truth": "R0-Ws1",
       "selected": "R0-Ws1",
-      "status": "valid",
+      "status": "qualified",
       "labelled": true,
       "answered": true,
       "top1": true,
@@ -5567,7 +5567,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8567
+      "seconds": 2.3757
     },
     {
       "id": "ws_series-09",
@@ -5584,7 +5584,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.6647
+      "seconds": 1.8076
     },
     {
       "id": "ws_series-10",
@@ -5601,7 +5601,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.9018
+      "seconds": 3.0662
     },
     {
       "id": "ws_series-11",
@@ -5618,7 +5618,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2963
+      "seconds": 2.4171
     },
     {
       "id": "ws_series-12",
@@ -5635,7 +5635,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.6428
+      "seconds": 2.5846
     },
     {
       "id": "ws_series-13",
@@ -5652,7 +5652,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3035
+      "seconds": 2.5477
     },
     {
       "id": "ws_series-14",
@@ -5669,7 +5669,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1487
+      "seconds": 2.1273
     },
     {
       "id": "ws_series-15",
@@ -5686,7 +5686,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9801
+      "seconds": 2.2492
     },
     {
       "id": "ws_series-16",
@@ -5703,7 +5703,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8879
+      "seconds": 2.2093
     },
     {
       "id": "ws_series-17",
@@ -5720,7 +5720,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 34,
-      "seconds": 2.7243
+      "seconds": 3.1384
     },
     {
       "id": "ws_series-18",
@@ -5737,7 +5737,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4352
+      "seconds": 2.2208
     },
     {
       "id": "ws_series-19",
@@ -5754,7 +5754,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.9264
+      "seconds": 3.2246
     },
     {
       "id": "ws_series-20",
@@ -5771,7 +5771,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.6435
+      "seconds": 2.5626
     },
     {
       "id": "ws_series-21",
@@ -5788,7 +5788,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.7404
+      "seconds": 2.8054
     },
     {
       "id": "ws_series-22",
@@ -5805,7 +5805,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9984
+      "seconds": 2.309
     },
     {
       "id": "ws_series-23",
@@ -5822,7 +5822,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4525
+      "seconds": 3.0621
     },
     {
       "id": "wsg_series-00",
@@ -5839,7 +5839,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5319
+      "seconds": 3.1935
     },
     {
       "id": "wsg_series-01",
@@ -5856,7 +5856,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8757
+      "seconds": 2.191
     },
     {
       "id": "wsg_series-02",
@@ -5873,7 +5873,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0058
+      "seconds": 2.0988
     },
     {
       "id": "wsg_series-03",
@@ -5890,7 +5890,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3718
+      "seconds": 2.6866
     },
     {
       "id": "wsg_series-04",
@@ -5907,7 +5907,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5519
+      "seconds": 2.6915
     },
     {
       "id": "wsg_series-05",
@@ -5924,7 +5924,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.6991
+      "seconds": 3.4411
     },
     {
       "id": "wsg_series-06",
@@ -5941,7 +5941,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2057
+      "seconds": 2.476
     },
     {
       "id": "wsg_series-07",
@@ -5958,7 +5958,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.8873
+      "seconds": 2.1571
     },
     {
       "id": "wsg_series-08",
@@ -5975,7 +5975,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3522
+      "seconds": 2.4104
     },
     {
       "id": "wsg_series-09",
@@ -5992,7 +5992,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4451
+      "seconds": 2.5703
     },
     {
       "id": "wsg_series-10",
@@ -6009,7 +6009,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5932
+      "seconds": 3.2785
     },
     {
       "id": "wsg_series-11",
@@ -6026,7 +6026,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.4451
+      "seconds": 2.832
     },
     {
       "id": "wsg_series-12",
@@ -6043,7 +6043,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.6078
+      "seconds": 3.0603
     },
     {
       "id": "wsg_series-13",
@@ -6060,7 +6060,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0103
+      "seconds": 2.0418
     },
     {
       "id": "wsg_series-14",
@@ -6077,7 +6077,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1255
+      "seconds": 2.3767
     },
     {
       "id": "wsg_series-15",
@@ -6094,7 +6094,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.5188
+      "seconds": 2.4468
     },
     {
       "id": "wsg_series-16",
@@ -6111,7 +6111,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5407
+      "seconds": 3.2128
     },
     {
       "id": "wsg_series-17",
@@ -6128,7 +6128,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.7923
+      "seconds": 3.1699
     },
     {
       "id": "wsg_series-18",
@@ -6145,7 +6145,7 @@
       "in_pool": true,
       "in_window": false,
       "candidates": 31,
-      "seconds": 2.4113
+      "seconds": 2.6833
     },
     {
       "id": "wsg_series-19",
@@ -6162,7 +6162,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.86
+      "seconds": 1.8755
     },
     {
       "id": "wsg_series-20",
@@ -6179,7 +6179,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.9968
+      "seconds": 3.2646
     },
     {
       "id": "wsg_series-21",
@@ -6196,7 +6196,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.8985
+      "seconds": 3.209
     },
     {
       "id": "wsg_series-22",
@@ -6213,7 +6213,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2853
+      "seconds": 2.52
     },
     {
       "id": "wsg_series-23",
@@ -6230,7 +6230,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1101
+      "seconds": 2.3397
     },
     {
       "id": "zarc-00",
@@ -6247,7 +6247,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.6317
+      "seconds": 2.6473
     },
     {
       "id": "zarc-01",
@@ -6264,7 +6264,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1112
+      "seconds": 2.4187
     },
     {
       "id": "zarc-02",
@@ -6281,7 +6281,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9586
+      "seconds": 2.1926
     },
     {
       "id": "zarc-03",
@@ -6298,7 +6298,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2844
+      "seconds": 2.4435
     },
     {
       "id": "zarc-04",
@@ -6315,7 +6315,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.5093
+      "seconds": 2.9149
     },
     {
       "id": "zarc-05",
@@ -6332,7 +6332,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9372
+      "seconds": 2.1612
     },
     {
       "id": "zarc-06",
@@ -6349,7 +6349,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3967
+      "seconds": 2.7678
     },
     {
       "id": "zarc-07",
@@ -6366,24 +6366,24 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.345
+      "seconds": 2.6544
     },
     {
       "id": "zarc-08",
       "family": "zarc",
       "truth": "R0-p(R1,CPE1)",
-      "selected": "R0-p(R1,CPE1)",
+      "selected": "R0-p(R1,CPE1)-Wsg1",
       "status": "valid",
       "labelled": true,
       "answered": true,
-      "top1": true,
-      "top1_identifiable": true,
+      "top1": false,
+      "top1_identifiable": false,
       "top5": true,
       "top5_identifiable": true,
       "in_pool": true,
-      "in_window": true,
+      "in_window": false,
       "candidates": 31,
-      "seconds": 2.2991
+      "seconds": 2.7801
     },
     {
       "id": "zarc-09",
@@ -6400,7 +6400,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.009
+      "seconds": 2.3906
     },
     {
       "id": "zarc-10",
@@ -6417,7 +6417,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1715
+      "seconds": 2.6761
     },
     {
       "id": "zarc-11",
@@ -6434,7 +6434,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.872
+      "seconds": 2.0525
     },
     {
       "id": "zarc-12",
@@ -6451,7 +6451,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.1724
+      "seconds": 2.4722
     },
     {
       "id": "zarc-13",
@@ -6468,7 +6468,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9226
+      "seconds": 2.032
     },
     {
       "id": "zarc-14",
@@ -6485,7 +6485,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0823
+      "seconds": 2.3782
     },
     {
       "id": "zarc-15",
@@ -6502,7 +6502,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.227
+      "seconds": 2.4801
     },
     {
       "id": "zarc-16",
@@ -6519,7 +6519,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.628
+      "seconds": 1.8995
     },
     {
       "id": "zarc-17",
@@ -6536,7 +6536,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2829
+      "seconds": 2.4453
     },
     {
       "id": "zarc-18",
@@ -6553,7 +6553,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.2879
+      "seconds": 2.4904
     },
     {
       "id": "zarc-19",
@@ -6570,7 +6570,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.36
+      "seconds": 2.4167
     },
     {
       "id": "zarc-20",
@@ -6587,7 +6587,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.1276
+      "seconds": 2.3426
     },
     {
       "id": "zarc-21",
@@ -6604,7 +6604,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.3151
+      "seconds": 2.4227
     },
     {
       "id": "zarc-22",
@@ -6621,7 +6621,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 1.9341
+      "seconds": 2.1625
     },
     {
       "id": "zarc-23",
@@ -6638,7 +6638,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 34,
-      "seconds": 2.097
+      "seconds": 2.8402
     },
     {
       "id": "zarc2_wo-00",
@@ -6655,7 +6655,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 40,
-      "seconds": 2.8474
+      "seconds": 3.1048
     },
     {
       "id": "zarc2_wo-01",
@@ -6672,7 +6672,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 39,
-      "seconds": 2.3135
+      "seconds": 2.9645
     },
     {
       "id": "zarc2_wo-02",
@@ -6689,7 +6689,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 38,
-      "seconds": 2.5368
+      "seconds": 2.9832
     },
     {
       "id": "zarc2_wo-03",
@@ -6706,7 +6706,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 43,
-      "seconds": 2.6568
+      "seconds": 2.4401
     },
     {
       "id": "zarc2_wo-04",
@@ -6723,7 +6723,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 39,
-      "seconds": 3.0665
+      "seconds": 2.6865
     },
     {
       "id": "zarc2_wo-05",
@@ -6740,7 +6740,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0075
+      "seconds": 2.2164
     },
     {
       "id": "zarc2_wo-06",
@@ -6757,7 +6757,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 42,
-      "seconds": 2.5121
+      "seconds": 2.8529
     },
     {
       "id": "zarc2_wo-07",
@@ -6774,7 +6774,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 39,
-      "seconds": 2.4399
+      "seconds": 2.8795
     },
     {
       "id": "zarc2_wo-08",
@@ -6791,24 +6791,24 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 39,
-      "seconds": 2.1664
+      "seconds": 2.405
     },
     {
       "id": "zarc2_wo-09",
       "family": "zarc2_wo",
       "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
-      "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
-      "status": "valid",
+      "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-C1-G1",
+      "status": "qualified",
       "labelled": true,
       "answered": true,
-      "top1": true,
-      "top1_identifiable": true,
-      "top5": true,
-      "top5_identifiable": true,
-      "in_pool": true,
-      "in_window": true,
-      "candidates": 43,
-      "seconds": 2.702
+      "top1": false,
+      "top1_identifiable": false,
+      "top5": false,
+      "top5_identifiable": false,
+      "in_pool": false,
+      "in_window": false,
+      "candidates": 44,
+      "seconds": 2.5873
     },
     {
       "id": "zarc2_wo-10",
@@ -6825,7 +6825,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 39,
-      "seconds": 2.6173
+      "seconds": 2.9822
     },
     {
       "id": "zarc2_wo-11",
@@ -6842,7 +6842,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 42,
-      "seconds": 3.4362
+      "seconds": 3.7215
     },
     {
       "id": "zarc2_wo-12",
@@ -6859,7 +6859,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 40,
-      "seconds": 2.4326
+      "seconds": 2.7671
     },
     {
       "id": "zarc2_wo-13",
@@ -6876,7 +6876,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 37,
-      "seconds": 2.5962
+      "seconds": 2.7668
     },
     {
       "id": "zarc2_wo-14",
@@ -6893,7 +6893,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 41,
-      "seconds": 2.346
+      "seconds": 2.6331
     },
     {
       "id": "zarc2_wo-15",
@@ -6910,7 +6910,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 36,
-      "seconds": 2.7071
+      "seconds": 3.103
     },
     {
       "id": "zarc2_wo-16",
@@ -6926,8 +6926,8 @@
       "top5_identifiable": false,
       "in_pool": false,
       "in_window": false,
-      "candidates": 40,
-      "seconds": 3.0534
+      "candidates": 42,
+      "seconds": 2.7485
     },
     {
       "id": "zarc2_wo-17",
@@ -6944,7 +6944,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 31,
-      "seconds": 2.0334
+      "seconds": 2.2029
     },
     {
       "id": "zarc2_wo-18",
@@ -6961,7 +6961,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 35,
-      "seconds": 2.5964
+      "seconds": 2.5164
     },
     {
       "id": "zarc2_wo-19",
@@ -6978,7 +6978,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 39,
-      "seconds": 2.5262
+      "seconds": 3.0068
     },
     {
       "id": "zarc2_wo-20",
@@ -6995,7 +6995,7 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 40,
-      "seconds": 2.1417
+      "seconds": 2.6793
     },
     {
       "id": "zarc2_wo-21",
@@ -7012,30 +7012,13 @@
       "in_pool": false,
       "in_window": false,
       "candidates": 43,
-      "seconds": 2.6808
+      "seconds": 2.8415
     },
     {
       "id": "zarc2_wo-22",
       "family": "zarc2_wo",
       "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
-      "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)-C1",
-      "status": "valid",
-      "labelled": true,
-      "answered": true,
-      "top1": false,
-      "top1_identifiable": false,
-      "top5": false,
-      "top5_identifiable": false,
-      "in_pool": false,
-      "in_window": false,
-      "candidates": 40,
-      "seconds": 2.5557
-    },
-    {
-      "id": "zarc2_wo-23",
-      "family": "zarc2_wo",
-      "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
-      "selected": "R0-p(R1,CPE1)-C2-p(R3,CPE3)",
+      "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3-Ws1",
       "status": "qualified",
       "labelled": true,
       "answered": true,
@@ -7045,8 +7028,25 @@
       "top5_identifiable": false,
       "in_pool": false,
       "in_window": false,
-      "candidates": 42,
-      "seconds": 3.5325
+      "candidates": 40,
+      "seconds": 2.1364
+    },
+    {
+      "id": "zarc2_wo-23",
+      "family": "zarc2_wo",
+      "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+      "selected": "L0-R0-p(R1,Wo1)-p(R2,CPE2)-p(R3,CPE3)",
+      "status": "qualified",
+      "labelled": true,
+      "answered": true,
+      "top1": false,
+      "top1_identifiable": false,
+      "top5": false,
+      "top5_identifiable": false,
+      "in_pool": false,
+      "in_window": false,
+      "candidates": 43,
+      "seconds": 2.7294
     }
   ]
 }

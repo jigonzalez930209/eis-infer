@@ -1,6 +1,6 @@
 {
   "bank": "runs/bench/bank147",
-  "runs": "runs/bench/harmonized147-v11",
+  "runs": "runs/bench/harmonized147-v17",
   "summary": {
     "spectra": 147,
     "overall": {
@@ -13,15 +13,15 @@
         "n": 147
       },
       "in_window": {
-        "hits": 146,
+        "hits": 147,
         "n": 147
       },
       "top1": {
-        "hits": 134,
+        "hits": 136,
         "n": 147
       },
       "top1_identifiable": {
-        "hits": 134,
+        "hits": 136,
         "n": 147
       },
       "top5": {
@@ -134,15 +134,15 @@
           "n": 21
         },
         "in_window": {
-          "hits": 20,
+          "hits": 21,
           "n": 21
         },
         "top1": {
-          "hits": 18,
+          "hits": 20,
           "n": 21
         },
         "top1_identifiable": {
-          "hits": 18,
+          "hits": 20,
           "n": 21
         },
         "top5": {
@@ -245,8 +245,8 @@
         }
       }
     },
-    "seconds_total": 138.83170000000007,
-    "seconds_median": 0.9629,
+    "seconds_total": 144.9494,
+    "seconds_median": 0.9928,
     "candidates_mean": 7.0
   },
   "rows": [
@@ -265,7 +265,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4376
+      "seconds": 0.4984
     },
     {
       "id": "blocking_c-01",
@@ -282,7 +282,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4745
+      "seconds": 0.5438
     },
     {
       "id": "blocking_c-02",
@@ -299,7 +299,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4649
+      "seconds": 0.5648
     },
     {
       "id": "blocking_c-03",
@@ -316,7 +316,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5102
+      "seconds": 0.5524
     },
     {
       "id": "blocking_c-04",
@@ -333,7 +333,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.505
+      "seconds": 0.5593
     },
     {
       "id": "blocking_c-05",
@@ -350,7 +350,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4915
+      "seconds": 0.4528
     },
     {
       "id": "blocking_c-06",
@@ -367,7 +367,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4958
+      "seconds": 0.5386
     },
     {
       "id": "blocking_c-07",
@@ -384,7 +384,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4156
+      "seconds": 0.5685
     },
     {
       "id": "blocking_c-08",
@@ -401,7 +401,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5452
+      "seconds": 0.584
     },
     {
       "id": "blocking_c-09",
@@ -418,7 +418,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5364
+      "seconds": 0.4856
     },
     {
       "id": "blocking_c-10",
@@ -435,7 +435,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.563
+      "seconds": 0.603
     },
     {
       "id": "blocking_c-11",
@@ -452,7 +452,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.531
+      "seconds": 0.5185
     },
     {
       "id": "blocking_c-12",
@@ -469,7 +469,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4115
+      "seconds": 0.4652
     },
     {
       "id": "blocking_c-13",
@@ -486,7 +486,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4744
+      "seconds": 0.5193
     },
     {
       "id": "blocking_c-14",
@@ -503,7 +503,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5506
+      "seconds": 0.5447
     },
     {
       "id": "blocking_c-15",
@@ -520,7 +520,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5938
+      "seconds": 0.55
     },
     {
       "id": "blocking_c-16",
@@ -537,7 +537,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5846
+      "seconds": 0.5395
     },
     {
       "id": "blocking_c-17",
@@ -554,7 +554,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5174
+      "seconds": 0.4664
     },
     {
       "id": "blocking_c-18",
@@ -571,7 +571,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4784
+      "seconds": 0.5206
     },
     {
       "id": "blocking_c-19",
@@ -588,7 +588,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4663
+      "seconds": 0.5524
     },
     {
       "id": "blocking_c-20",
@@ -605,7 +605,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5065
+      "seconds": 0.5522
     },
     {
       "id": "blocking_cpe-00",
@@ -622,7 +622,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1379
+      "seconds": 1.275
     },
     {
       "id": "blocking_cpe-01",
@@ -639,7 +639,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9229
+      "seconds": 1.0216
     },
     {
       "id": "blocking_cpe-02",
@@ -656,7 +656,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1146
+      "seconds": 1.068
     },
     {
       "id": "blocking_cpe-03",
@@ -673,7 +673,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.052
+      "seconds": 1.0947
     },
     {
       "id": "blocking_cpe-04",
@@ -690,7 +690,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0763
+      "seconds": 1.111
     },
     {
       "id": "blocking_cpe-05",
@@ -707,7 +707,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9515
+      "seconds": 0.9795
     },
     {
       "id": "blocking_cpe-06",
@@ -724,7 +724,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.6198
+      "seconds": 0.731
     },
     {
       "id": "blocking_cpe-07",
@@ -741,7 +741,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.779
+      "seconds": 0.9076
     },
     {
       "id": "blocking_cpe-08",
@@ -758,7 +758,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9237
+      "seconds": 1.0271
     },
     {
       "id": "blocking_cpe-09",
@@ -775,7 +775,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0887
+      "seconds": 1.1115
     },
     {
       "id": "blocking_cpe-10",
@@ -792,7 +792,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.041
+      "seconds": 0.9768
     },
     {
       "id": "blocking_cpe-11",
@@ -809,7 +809,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1906
+      "seconds": 1.3092
     },
     {
       "id": "blocking_cpe-12",
@@ -826,7 +826,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9867
+      "seconds": 1.0304
     },
     {
       "id": "blocking_cpe-13",
@@ -843,7 +843,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2698
+      "seconds": 1.3251
     },
     {
       "id": "blocking_cpe-14",
@@ -860,7 +860,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2112
+      "seconds": 1.1926
     },
     {
       "id": "blocking_cpe-15",
@@ -877,7 +877,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2079
+      "seconds": 1.251
     },
     {
       "id": "blocking_cpe-16",
@@ -894,7 +894,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.071
+      "seconds": 1.1123
     },
     {
       "id": "blocking_cpe-17",
@@ -911,7 +911,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.7274
+      "seconds": 0.7324
     },
     {
       "id": "blocking_cpe-18",
@@ -928,7 +928,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9757
+      "seconds": 0.9715
     },
     {
       "id": "blocking_cpe-19",
@@ -945,7 +945,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0633
+      "seconds": 1.1452
     },
     {
       "id": "blocking_cpe-20",
@@ -962,7 +962,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8841
+      "seconds": 0.9865
     },
     {
       "id": "debye-00",
@@ -979,7 +979,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.919
+      "seconds": 1.0697
     },
     {
       "id": "debye-01",
@@ -996,7 +996,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0409
+      "seconds": 1.0139
     },
     {
       "id": "debye-02",
@@ -1013,7 +1013,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0909
+      "seconds": 1.2004
     },
     {
       "id": "debye-03",
@@ -1030,7 +1030,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.624
+      "seconds": 0.7348
     },
     {
       "id": "debye-04",
@@ -1047,7 +1047,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1665
+      "seconds": 1.099
     },
     {
       "id": "debye-05",
@@ -1064,7 +1064,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8465
+      "seconds": 0.8951
     },
     {
       "id": "debye-06",
@@ -1081,7 +1081,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9074
+      "seconds": 0.8671
     },
     {
       "id": "debye-07",
@@ -1098,7 +1098,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1023
+      "seconds": 1.181
     },
     {
       "id": "debye-08",
@@ -1115,7 +1115,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1854
+      "seconds": 1.2374
     },
     {
       "id": "debye-09",
@@ -1132,7 +1132,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9298
+      "seconds": 1.0665
     },
     {
       "id": "debye-10",
@@ -1149,7 +1149,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8768
+      "seconds": 0.894
     },
     {
       "id": "debye-11",
@@ -1166,7 +1166,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0529
+      "seconds": 1.0701
     },
     {
       "id": "debye-12",
@@ -1183,7 +1183,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9418
+      "seconds": 0.9752
     },
     {
       "id": "debye-13",
@@ -1200,7 +1200,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.766
+      "seconds": 0.8561
     },
     {
       "id": "debye-14",
@@ -1217,7 +1217,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.7808
+      "seconds": 0.8861
     },
     {
       "id": "debye-15",
@@ -1234,7 +1234,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1084
+      "seconds": 1.1528
     },
     {
       "id": "debye-16",
@@ -1251,7 +1251,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2061
+      "seconds": 1.2359
     },
     {
       "id": "debye-17",
@@ -1268,7 +1268,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.838
+      "seconds": 0.986
     },
     {
       "id": "debye-18",
@@ -1285,7 +1285,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1082
+      "seconds": 1.1765
     },
     {
       "id": "debye-19",
@@ -1302,7 +1302,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8257
+      "seconds": 0.8908
     },
     {
       "id": "debye-20",
@@ -1319,7 +1319,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4517
+      "seconds": 0.5071
     },
     {
       "id": "debye2-00",
@@ -1336,7 +1336,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.7875
+      "seconds": 0.7401
     },
     {
       "id": "debye2-01",
@@ -1353,7 +1353,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.5869
+      "seconds": 0.6344
     },
     {
       "id": "debye2-02",
@@ -1370,7 +1370,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1791
+      "seconds": 1.0816
     },
     {
       "id": "debye2-03",
@@ -1387,24 +1387,24 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8675
+      "seconds": 0.8823
     },
     {
       "id": "debye2-04",
       "family": "debye2",
       "truth": "R0-p(R1,C1)-p(R2,C2)",
-      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
-      "status": "qualified",
+      "selected": "R0-p(R1,C1)-p(R2,C2)",
+      "status": "valid",
       "labelled": true,
       "answered": true,
-      "top1": false,
-      "top1_identifiable": false,
+      "top1": true,
+      "top1_identifiable": true,
       "top5": true,
       "top5_identifiable": true,
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.6953
+      "seconds": 0.744
     },
     {
       "id": "debye2-05",
@@ -1421,7 +1421,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.618
+      "seconds": 0.6861
     },
     {
       "id": "debye2-06",
@@ -1438,7 +1438,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0532
+      "seconds": 1.1274
     },
     {
       "id": "debye2-07",
@@ -1455,7 +1455,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8003
+      "seconds": 0.8254
     },
     {
       "id": "debye2-08",
@@ -1472,7 +1472,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8633
+      "seconds": 0.9886
     },
     {
       "id": "debye2-09",
@@ -1489,7 +1489,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9648
+      "seconds": 0.896
     },
     {
       "id": "debye2-10",
@@ -1506,7 +1506,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0522
+      "seconds": 0.9849
     },
     {
       "id": "debye2-11",
@@ -1523,24 +1523,24 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0721
+      "seconds": 0.9227
     },
     {
       "id": "debye2-12",
       "family": "debye2",
       "truth": "R0-p(R1,C1)-p(R2,C2)",
-      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
-      "status": "qualified",
+      "selected": "R0-p(R1,C1)-p(R2,C2)",
+      "status": "valid",
       "labelled": true,
       "answered": true,
-      "top1": false,
-      "top1_identifiable": false,
+      "top1": true,
+      "top1_identifiable": true,
       "top5": true,
       "top5_identifiable": true,
       "in_pool": true,
-      "in_window": false,
+      "in_window": true,
       "candidates": 7,
-      "seconds": 0.9547
+      "seconds": 0.9478
     },
     {
       "id": "debye2-13",
@@ -1557,7 +1557,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.716
+      "seconds": 0.7102
     },
     {
       "id": "debye2-14",
@@ -1574,7 +1574,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1085
+      "seconds": 1.1417
     },
     {
       "id": "debye2-15",
@@ -1591,7 +1591,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8703
+      "seconds": 0.8424
     },
     {
       "id": "debye2-16",
@@ -1608,7 +1608,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.7601
+      "seconds": 0.9329
     },
     {
       "id": "debye2-17",
@@ -1625,7 +1625,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.6854
+      "seconds": 0.7265
     },
     {
       "id": "debye2-18",
@@ -1642,7 +1642,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8636
+      "seconds": 0.8751
     },
     {
       "id": "debye2-19",
@@ -1659,7 +1659,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8288
+      "seconds": 0.7495
     },
     {
       "id": "debye2-20",
@@ -1676,7 +1676,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8756
+      "seconds": 0.9669
     },
     {
       "id": "mixed-00",
@@ -1693,7 +1693,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8801
+      "seconds": 0.8967
     },
     {
       "id": "mixed-01",
@@ -1710,7 +1710,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.7513
+      "seconds": 0.7135
     },
     {
       "id": "mixed-02",
@@ -1727,7 +1727,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9879
+      "seconds": 1.0151
     },
     {
       "id": "mixed-03",
@@ -1744,7 +1744,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9629
+      "seconds": 1.0318
     },
     {
       "id": "mixed-04",
@@ -1761,7 +1761,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9958
+      "seconds": 0.9482
     },
     {
       "id": "mixed-05",
@@ -1778,7 +1778,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.4893
+      "seconds": 0.6309
     },
     {
       "id": "mixed-06",
@@ -1795,7 +1795,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.84
+      "seconds": 1.079
     },
     {
       "id": "mixed-07",
@@ -1812,7 +1812,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8849
+      "seconds": 1.0455
     },
     {
       "id": "mixed-08",
@@ -1829,7 +1829,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0629
+      "seconds": 1.2314
     },
     {
       "id": "mixed-09",
@@ -1846,7 +1846,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0586
+      "seconds": 0.983
     },
     {
       "id": "mixed-10",
@@ -1863,7 +1863,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0118
+      "seconds": 0.9928
     },
     {
       "id": "mixed-11",
@@ -1880,7 +1880,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1187
+      "seconds": 1.0617
     },
     {
       "id": "mixed-12",
@@ -1897,7 +1897,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8863
+      "seconds": 0.9719
     },
     {
       "id": "mixed-13",
@@ -1914,7 +1914,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2208
+      "seconds": 1.1929
     },
     {
       "id": "mixed-14",
@@ -1931,7 +1931,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8707
+      "seconds": 0.8412
     },
     {
       "id": "mixed-15",
@@ -1948,7 +1948,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0741
+      "seconds": 1.1496
     },
     {
       "id": "mixed-16",
@@ -1965,7 +1965,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.033
+      "seconds": 1.1214
     },
     {
       "id": "mixed-17",
@@ -1982,7 +1982,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9977
+      "seconds": 0.9635
     },
     {
       "id": "mixed-18",
@@ -1999,7 +1999,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8963
+      "seconds": 0.8097
     },
     {
       "id": "mixed-19",
@@ -2016,7 +2016,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1685
+      "seconds": 1.2134
     },
     {
       "id": "mixed-20",
@@ -2033,7 +2033,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.797
+      "seconds": 0.968
     },
     {
       "id": "zarc-00",
@@ -2050,7 +2050,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2564
+      "seconds": 1.3701
     },
     {
       "id": "zarc-01",
@@ -2067,7 +2067,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.4442
+      "seconds": 1.4836
     },
     {
       "id": "zarc-02",
@@ -2084,7 +2084,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3346
+      "seconds": 1.414
     },
     {
       "id": "zarc-03",
@@ -2101,7 +2101,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3149
+      "seconds": 1.3526
     },
     {
       "id": "zarc-04",
@@ -2118,7 +2118,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.904
+      "seconds": 0.934
     },
     {
       "id": "zarc-05",
@@ -2135,7 +2135,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3197
+      "seconds": 1.3882
     },
     {
       "id": "zarc-06",
@@ -2152,7 +2152,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.4803
+      "seconds": 1.3635
     },
     {
       "id": "zarc-07",
@@ -2169,7 +2169,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1161
+      "seconds": 1.2371
     },
     {
       "id": "zarc-08",
@@ -2186,7 +2186,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2819
+      "seconds": 1.3489
     },
     {
       "id": "zarc-09",
@@ -2203,7 +2203,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2973
+      "seconds": 1.3081
     },
     {
       "id": "zarc-10",
@@ -2220,7 +2220,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3736
+      "seconds": 1.4644
     },
     {
       "id": "zarc-11",
@@ -2237,7 +2237,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2395
+      "seconds": 1.3024
     },
     {
       "id": "zarc-12",
@@ -2254,7 +2254,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8888
+      "seconds": 1.0096
     },
     {
       "id": "zarc-13",
@@ -2271,7 +2271,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3697
+      "seconds": 1.3469
     },
     {
       "id": "zarc-14",
@@ -2288,7 +2288,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.6769
+      "seconds": 0.7074
     },
     {
       "id": "zarc-15",
@@ -2305,7 +2305,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3734
+      "seconds": 1.4231
     },
     {
       "id": "zarc-16",
@@ -2322,7 +2322,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2124
+      "seconds": 1.3751
     },
     {
       "id": "zarc-17",
@@ -2339,7 +2339,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.9062
+      "seconds": 1.1027
     },
     {
       "id": "zarc-18",
@@ -2356,7 +2356,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.4753
+      "seconds": 1.3635
     },
     {
       "id": "zarc-19",
@@ -2373,7 +2373,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1943
+      "seconds": 1.3684
     },
     {
       "id": "zarc-20",
@@ -2390,7 +2390,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0521
+      "seconds": 1.0738
     },
     {
       "id": "zarc2-00",
@@ -2407,7 +2407,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3272
+      "seconds": 1.4143
     },
     {
       "id": "zarc2-01",
@@ -2424,7 +2424,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2468
+      "seconds": 1.3825
     },
     {
       "id": "zarc2-02",
@@ -2441,7 +2441,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1099
+      "seconds": 1.1039
     },
     {
       "id": "zarc2-03",
@@ -2458,7 +2458,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.7711
+      "seconds": 0.7095
     },
     {
       "id": "zarc2-04",
@@ -2475,7 +2475,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2293
+      "seconds": 1.2842
     },
     {
       "id": "zarc2-05",
@@ -2492,7 +2492,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8738
+      "seconds": 0.816
     },
     {
       "id": "zarc2-06",
@@ -2509,7 +2509,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3187
+      "seconds": 1.3223
     },
     {
       "id": "zarc2-07",
@@ -2526,7 +2526,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2138
+      "seconds": 1.1833
     },
     {
       "id": "zarc2-08",
@@ -2543,7 +2543,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0883
+      "seconds": 1.1573
     },
     {
       "id": "zarc2-09",
@@ -2560,7 +2560,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1299
+      "seconds": 1.1162
     },
     {
       "id": "zarc2-10",
@@ -2577,7 +2577,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3543
+      "seconds": 1.3566
     },
     {
       "id": "zarc2-11",
@@ -2594,7 +2594,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1586
+      "seconds": 1.3224
     },
     {
       "id": "zarc2-12",
@@ -2611,7 +2611,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8279
+      "seconds": 0.9499
     },
     {
       "id": "zarc2-13",
@@ -2628,7 +2628,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.8319
+      "seconds": 0.8633
     },
     {
       "id": "zarc2-14",
@@ -2645,7 +2645,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 0.873
+      "seconds": 0.8523
     },
     {
       "id": "zarc2-15",
@@ -2662,7 +2662,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0328
+      "seconds": 1.1438
     },
     {
       "id": "zarc2-16",
@@ -2679,7 +2679,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2595
+      "seconds": 1.2572
     },
     {
       "id": "zarc2-17",
@@ -2696,7 +2696,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.1634
+      "seconds": 1.2714
     },
     {
       "id": "zarc2-18",
@@ -2713,7 +2713,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.3551
+      "seconds": 1.4142
     },
     {
       "id": "zarc2-19",
@@ -2730,7 +2730,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.2923
+      "seconds": 1.421
     },
     {
       "id": "zarc2-20",
@@ -2747,7 +2747,7 @@
       "in_pool": true,
       "in_window": true,
       "candidates": 7,
-      "seconds": 1.0523
+      "seconds": 1.0672
     }
   ]
 }
