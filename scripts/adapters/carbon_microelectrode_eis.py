@@ -12,7 +12,7 @@ other full spectrum is published.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters carbon-microelectrode-eis
+    .venv/autoeis/bin/python -m scripts.adapters carbon-microelectrode-eis
 """
 
 from __future__ import annotations

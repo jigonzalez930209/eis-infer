@@ -1,6 +1,7 @@
 # Public paper release targets.
 PYTHON ?= python3
-FIGPY ?= $(PYTHON)
+# Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
+FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 
 .PHONY: smoke verify tables figures paper complete check checksums python-test python-develop
 

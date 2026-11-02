@@ -19,7 +19,7 @@ vs ~3e-2 on a linear grid, consistent with the log reading.
 
 Runs under a scipy-capable interpreter (the system python has no scipy):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters nasa-pcoe
+    .venv/autoeis/bin/python -m scripts.adapters nasa-pcoe
 """
 
 from __future__ import annotations

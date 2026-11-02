@@ -641,7 +641,7 @@ def write_makefile() -> None:
     """Write the top-level reproduction Makefile."""
     text = """# JES submission reproducibility targets.
 PYTHON ?= python3
-FIGPY ?= $(HOME)/.cache/eis-autoeis-venv/bin/python
+FIGPY ?= $(CURDIR)/.venv/autoeis/bin/python
 
 .PHONY: smoke verify tables figures full final
 

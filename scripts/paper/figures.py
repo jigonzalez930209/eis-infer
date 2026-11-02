@@ -133,39 +133,70 @@ def fig01_architecture() -> None:
 
 
 
+def thousands(value: int) -> str:
+    """Integer with a space as the thousands separator, as in the manuscript."""
+    return f"{value:,}".replace(",", " ")
+
+
 def fig02_stability() -> None:
-    """Multiseed stability, disagreement and transition causes."""
+    """Multiseed stability over 100 spectra and 20 seeds, with the cause of each change."""
     data = load(DEV / "stability_100x20_full" / "summary.json")["detail"]
     causal = load(DEV / "stability_causal" / "summary.json")["taxonomy"]["causes"]
+    n = len(data)
     top1 = sum(1 for row in data if row["top1_stable"])
     raw_top5 = sum(1 for row in data if row["raw_top5_stable"])
     production_top5 = sum(1 for row in data if row["production_top5_stable"])
-    fig, axes = plt.subplots(2, 2, figsize=(7.4, 5.2))
-    axes[0, 0].bar(
-        ["Top-1\nselected", "raw\nTop-5", "production\nTop-5"],
-        [pct(top1 / len(data)), pct(raw_top5 / len(data)), pct(production_top5 / len(data))],
-        color=[BLUE, ORANGE, GREEN],
-    )
-    axes[0, 0].set_ylabel("stable in all 20 seeds (%)")
-    axes[0, 0].set_ylim(0, 60)
-    axes[0, 0].set_title("A", loc="left", weight="bold")
-    axes[0, 1].hist([row["mean_jaccard_raw"] for row in data], bins=20, color=BLUE, edgecolor="white")
-    axes[0, 1].set_xlabel("mean raw Top-5 Jaccard")
-    axes[0, 1].set_ylabel("spectra")
-    axes[0, 1].set_title("B", loc="left", weight="bold")
-    axes[1, 0].hist([row["entropy"] for row in data], bins=20, color=ORANGE, edgecolor="white")
-    axes[1, 0].set_xlabel("seed entropy (nats)")
-    axes[1, 0].set_ylabel("spectra")
-    axes[1, 0].set_title("C", loc="left", weight="bold")
-    names = ["stable", "AICc order", "candidate set"]
+    pairs = causal["stable"] + causal["aicc_order_change"] + causal["candidate_set_change"]
+    fig, axes = plt.subplots(2, 2, figsize=(7.6, 6.0))
+
+    # A: how many spectra keep the same answer in every seed.
+    ax = axes[0, 0]
+    counts = [top1, raw_top5, production_top5]
+    bars = ax.bar(["Top-1\n(selected model)", "raw Top-5\n(five models)", "production\nTop-5"],
+                  [pct(c / n) for c in counts], color=[BLUE, ORANGE, GREEN])
+    ax.set_ylim(0, 60)
+    ax.set_ylabel(f"spectra, same in all 20 seeds (%, n = {n})")
+    for bar, c in zip(bars, counts):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.5, f"{c}/{n}", ha="center", fontsize=6)
+    ax.set_title("A  Same answer in every seed?", loc="left", weight="bold", fontsize=8)
+
+    # B: how much the five-model set changes between seeds.
+    ax = axes[0, 1]
+    ax.hist([row["mean_jaccard_raw"] for row in data], bins=20, color=BLUE, edgecolor="white")
+    ax.axvline(0.80, color=ORANGE, linestyle="--", linewidth=1)
+    ax.text(0.80, ax.get_ylim()[1] * 0.95, " stability gate 0.80", color=ORANGE, fontsize=6, va="top")
+    ax.set_xlabel("mean Jaccard overlap of the Top-5 sets (1 = identical)")
+    ax.set_ylabel("spectra")
+    ax.set_title("B  How much the Top-5 set changes", loc="left", weight="bold", fontsize=8)
+
+    # C: how concentrated the top-1 choice is across seeds.
+    ax = axes[1, 0]
+    ax.hist([row["entropy"] for row in data], bins=20, color=ORANGE, edgecolor="white")
+    ax.set_xlabel("seed entropy (nats; 0 = same top-1 in every seed)")
+    ax.set_ylabel("spectra")
+    ax.set_title("C  How spread the top-1 choice is", loc="left", weight="bold", fontsize=8)
+
+    # D: why the seed pairs differ.
+    ax = axes[1, 1]
+    names = ["unchanged", "same models,\nreordered (AICc)", "different\ncandidates"]
     values = [causal["stable"], causal["aicc_order_change"], causal["candidate_set_change"]]
-    axes[1, 1].bar(names, values, color=[GREEN, ORANGE, PURPLE])
-    axes[1, 1].set_ylabel("seed pairs (of 19 000)")
-    axes[1, 1].set_title("D", loc="left", weight="bold")
+    bars = ax.bar(names, [100.0 * v / pairs for v in values], color=[GREEN, ORANGE, PURPLE])
+    ax.set_ylim(0, 110)
+    ax.set_ylabel(f"seed pairs (%, n = {thousands(pairs)})")
+    for bar, v in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, thousands(v), ha="center", fontsize=6)
+    ax.set_title("D  Why two seeds disagree", loc="left", weight="bold", fontsize=8)
+
     for ax in axes.flat:
-        ax.tick_params(labelsize=7)
-    fig.suptitle("100 spectra x 20 seeds at 1 024 starts", fontsize=9)
-    fig.tight_layout()
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.tick_params(labelsize=6.5)
+    fig.suptitle("Multiseed stability: 100 battery spectra, 20 seeds, 1 024 starts per seed", fontsize=9)
+    fig.text(0.5, 0.005,
+             "A seed is a different random start of the optimiser. Top-5 = the five best-ranked models. "
+             "Each seed pair is one comparison of two seeds on one spectrum.",
+             ha="center", fontsize=6, color=GREY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
     save(fig, "fig02_stability")
 
 
@@ -173,7 +204,7 @@ def fig02_stability() -> None:
 
 
 def fig04_top5() -> None:
-    """Predictive disagreement versus held-out error across split schemes."""
+    """Predictive disagreement versus held-out error across the six split schemes."""
     import csv
 
     path = DEV / "split_envelope_design" / "results.csv"
@@ -190,40 +221,47 @@ def fig04_top5() -> None:
             if spread > 0 and rmse > 0:
                 rows.append((row["scheme"], spread, rmse))
     schemes = ["interleaved", "block", "random-log-frequency", "leave-one-decade-out", "high-tail", "low-tail"]
-    colors = [BLUE, GREEN, ORANGE, PURPLE, GREY, "#7f7f7f"]
-    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.4))
+    labels = {
+        "interleaved": "interleaved",
+        "block": "block",
+        "random-log-frequency": "random log-freq.",
+        "leave-one-decade-out": "leave one decade out",
+        "high-tail": "high-frequency tail",
+        "low-tail": "low-frequency tail",
+    }
+    colors = [BLUE, GREEN, ORANGE, PURPLE, INK, GREY]
+    counts = {scheme: sum(1 for name, _, _ in rows if name == scheme) for scheme in schemes}
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 4.0), gridspec_kw={"width_ratios": [1.15, 1]})
     for scheme, color in zip(schemes, colors):
         subset = [(spread, rmse) for name, spread, rmse in rows if name == scheme]
         if not subset:
             continue
-        axes[0].scatter(
-            [item[0] for item in subset],
-            [item[1] for item in subset],
-            s=6,
-            alpha=0.45,
-            color=color,
-            label=scheme,
-        )
+        axes[0].scatter([item[0] for item in subset], [item[1] for item in subset],
+                        s=7, alpha=0.5, color=color, label=f"{labels[scheme]} ({counts[scheme]})")
     axes[0].set_xscale("log")
     axes[0].set_yscale("log")
-    axes[0].set_xlabel("maximum relative raw Top-5 spread")
-    axes[0].set_ylabel("held-out relative RMSE")
-    axes[0].set_title("A", loc="left", weight="bold")
-    axes[0].legend(frameon=False, fontsize=6, markerscale=2)
-    axes[1].boxplot(
-        [[spread for name, spread, _ in rows if name == scheme] for scheme in schemes],
-        tick_labels=schemes,
-        showfliers=False,
-        patch_artist=True,
-        boxprops=dict(facecolor=BLUE, alpha=0.25),
-        medianprops=dict(color=ORANGE),
-    )
+    axes[0].set_xlabel("spread of the five models on held-out points (max, relative)")
+    axes[0].set_ylabel("error on held-out points (relative RMSE)")
+    axes[0].set_title("A  Each point is one train/test split", loc="left", weight="bold", fontsize=8)
+    axes[0].legend(frameon=False, fontsize=5.5, markerscale=1.8, loc="lower right", title="split scheme (n)", title_fontsize=6)
+    data = [[spread for name, spread, _ in rows if name == scheme] for scheme in schemes]
+    axes[1].boxplot(data, tick_labels=[f"{labels[s]}\n(n = {counts[s]})" for s in schemes],
+                    showfliers=False, patch_artist=True,
+                    boxprops=dict(facecolor=BLUE, alpha=0.25), medianprops=dict(color=ORANGE))
     axes[1].set_yscale("log")
-    axes[1].set_ylabel("maximum relative spread")
-    axes[1].set_title("B", loc="left", weight="bold")
-    axes[1].tick_params(axis="x", labelrotation=35, labelsize=6)
-    fig.suptitle("Disagreement and held-out error are related, not interchangeable", fontsize=9)
-    fig.tight_layout()
+    axes[1].set_ylabel("spread of the five models (max, relative)")
+    axes[1].set_title("B  Spread by split scheme", loc="left", weight="bold", fontsize=8)
+    axes[1].tick_params(axis="x", labelrotation=40, labelsize=5.5)
+    for ax in axes:
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.tick_params(labelsize=6.5)
+    fig.suptitle(f"Predictive spread versus held-out error: {len(rows)} splits with a valid envelope (of 1 800 = 300 design spectra x 6 schemes)", fontsize=9)
+    fig.text(0.5, 0.01,
+             "Spread is a descriptive disagreement of the five models, not a confidence interval. "
+             "In B the boxes show median and quartiles; outliers are not drawn.",
+             ha="center", fontsize=6, color=GREY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig04_top5")
 
 
@@ -231,30 +269,45 @@ def fig04_top5() -> None:
 def fig08_confirmation() -> None:
     """Coverage and RMSE across the confirmation sequence."""
     sets = (
-        ("first", DEV / "first-confirmation" / "summary.json"),
-        ("replay", DEV / "diagnostic-replay" / "summary.json"),
-        ("set A", DEV / "corrected-confirmation-1" / "summary.json"),
-        ("set B", DEV / "corrected-confirmation-2" / "summary.json"),
-        ("final", DEV / "sealed-final-test" / "summary.json"),
+        ("first\nconfirmation", DEV / "first-confirmation" / "summary.json", ORANGE, "NO-GO"),
+        ("diagnostic\nreplay", DEV / "diagnostic-replay" / "summary.json", GREY, "not promotional"),
+        ("set A", DEV / "corrected-confirmation-1" / "summary.json", ORANGE, "NO-GO"),
+        ("set B", DEV / "corrected-confirmation-2" / "summary.json", GREEN, "GO"),
+        ("sealed\nfinal test", DEV / "sealed-final-test" / "summary.json", GREEN, "GO"),
     )
-    labels = [name for name, _ in sets]
-    coverage = [pct(load(path)["coverage"]) for _, path in sets]
-    colors = [ORANGE, GREY, ORANGE, GREEN, GREEN]
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.2))
-    axes[0].bar(labels, coverage, color=colors)
+    labels = [name for name, _, _, _ in sets]
+    values = [load(path) for _, path, _, _ in sets]
+    coverage = [pct(v["coverage"]) for v in values]
+    colors = [color for _, _, color, _ in sets]
+    verdicts = [verdict for _, _, _, verdict in sets]
+    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.9), gridspec_kw={"width_ratios": [1.25, 1]})
+    bars = axes[0].bar(labels, coverage, color=colors)
+    for bar, value, verdict in zip(bars, coverage, verdicts):
+        axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %\n{verdict}", ha="center", fontsize=5.5)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
-    axes[0].set_ylabel("coverage (%)")
-    axes[0].set_ylim(0, 108)
-    axes[0].set_title("A  confirmation sequence", loc="left", weight="bold", fontsize=8)
-    axes[0].tick_params(axis="x", labelrotation=20, labelsize=7)
-    run2 = load(DEV / "corrected-confirmation-2" / "summary.json")
-    final = load(DEV / "sealed-final-test" / "summary.json")
-    axes[1].bar(["set B", "final"], [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3], color=[GREEN, GREEN])
+    axes[0].set_ylabel("spectra answered (%)")
+    axes[0].set_ylim(0, 118)
+    axes[0].set_title("A  Coverage across the sequence", loc="left", weight="bold", fontsize=8)
+    axes[0].tick_params(axis="x", labelsize=5.5)
+    run2, final = values[3], values[4]
+    pb = axes[1].bar(["set B", "sealed final test"], [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3], color=[GREEN, GREEN])
+    for bar, value in zip(pb, [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3]):
+        axes[1].text(bar.get_x() + bar.get_width() / 2, value + 0.15, f"{value:.2f}e-3", ha="center", fontsize=6)
     axes[1].axhline(8.9, color=INK, lw=0.8, ls="--")
-    axes[1].text(1.45, 9.1, "limit 8.9e-3", ha="right", fontsize=7)
-    axes[1].set_ylabel("median train-only RMSE (x1e-3)")
-    axes[1].set_title("B  prediction", loc="left", weight="bold", fontsize=8)
-    fig.tight_layout()
+    axes[1].text(1.45, 9.1, "limit 8.9e-3 (source: xxxx)", ha="right", fontsize=5.5)
+    axes[1].set_ylim(0, 10)
+    axes[1].set_ylabel("median relative RMSE on training data (x 1e-3)")
+    axes[1].set_title("B  Prediction error (promotion sets)", loc="left", weight="bold", fontsize=8)
+    axes[1].tick_params(labelsize=6)
+    for ax in axes:
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+    fig.suptitle("Confirmation history: failed runs stay visible; only GO sets are promotion evidence", fontsize=9)
+    fig.text(0.5, 0.01,
+             "Orange = NO-GO, green = GO, grey = replay of an already-opened set (not pooled). "
+             "Dashed line in A: 90 % coverage (source: xxxx). Coverage counts answered spectra, not stable selections.",
+             ha="center", fontsize=6, color=GREY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig08_confirmation")
 
 
@@ -272,26 +325,42 @@ def fig07_identifiability() -> None:
         )
         if name in states["by_state"]
     ]
+    total = states["parameters"]
     counts = [states["by_state"][name] for name in names]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
-    axes[0].barh(names, counts, color=[GREEN, GREY, ORANGE, BLUE][: len(names)])
-    axes[0].set_xlabel(f"parameters (of {states['parameters']:,})")
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6), gridspec_kw={"width_ratios": [1.1, 1]})
+    bars = axes[0].barh(names, counts, color=[GREEN, GREY, ORANGE, BLUE][: len(names)])
+    for bar, count in zip(bars, counts):
+        axes[0].text(bar.get_width() + 25, bar.get_y() + bar.get_height() / 2,
+                     f"{count:,} ({100.0 * count / total:.0f} %)".replace(",", " "), va="center", fontsize=6)
+    axes[0].set_xlim(0, max(counts) * 1.35)
+    axes[0].set_xlabel(f"parameters (n = {total:,})".replace(",", " "))
     axes[0].invert_yaxis()
+    axes[0].set_title("A  Parameter states of the Top-5 models", loc="left", weight="bold", fontsize=8)
     ranks = list(uncertainty["by_rank"])
     bootstrap = [pct(uncertainty["by_rank"][rank]["bootstrap_success_rate"]) for rank in ranks]
     profiles = [pct(uncertainty["by_rank"][rank]["profile_finite_rate"]) for rank in ranks]
     width = 0.38
     xs = range(len(ranks))
-    axes[1].bar([x - width / 2 for x in xs], bootstrap, width, color=BLUE, label="bootstrap")
-    axes[1].bar([x + width / 2 for x in xs], profiles, width, color=ORANGE, label="profile")
+    axes[1].bar([x - width / 2 for x in xs], bootstrap, width, color=BLUE, label="bootstrap resamples that converge")
+    axes[1].bar([x + width / 2 for x in xs], profiles, width, color=ORANGE, label="profile likelihood finite")
     axes[1].set_xticks(list(xs))
-    axes[1].set_xticklabels([f"rank {rank}" for rank in ranks])
-    axes[1].set_ylabel("success rate (%)")
-    axes[1].set_ylim(0, 105)
-    axes[1].legend(frameon=False, fontsize=7)
-    for ax, label in zip(axes, "AB"):
-        ax.set_title(label, loc="left", weight="bold")
-    fig.tight_layout()
+    axes[1].set_xticklabels([f"{i + 1}" for i in range(len(ranks))])
+    axes[1].set_xlabel("rank in the AICc order (1 = best model)")
+    axes[1].set_ylabel("success (%)")
+    axes[1].set_ylim(0, 118)
+    axes[1].legend(frameon=False, fontsize=5.5, loc="upper center", ncol=1)
+    axes[1].set_title("B  Did the uncertainty checks succeed?", loc="left", weight="bold", fontsize=8)
+    for ax in axes:
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.tick_params(labelsize=6.5)
+    fig.suptitle("Parameter identifiability depends on the topology", fontsize=9)
+    fig.text(0.5, 0.01,
+             "A parameter is within-model stable when its interval is well defined in its own model; "
+             "topology-dependent when the same positional parameter has non-overlapping intervals "
+             "across Top-5 models.",
+             ha="center", fontsize=5.5, color=GREY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     save(fig, "fig05_identifiability")
 
 
@@ -299,79 +368,153 @@ def fig08_drt() -> None:
     """DRT candidate-source ablation."""
     data = load(DEV / "drt_ablation_frozen500_300" / "summary.json")["by_arm"]
     arms = list(data)
-    top1 = [data[arm]["top1_truth"] for arm in arms]
-    top5 = [data[arm]["top5_recall"] for arm in arms]
+    display = {"default": "with DRT", "no-drt": "without DRT"}
+    names = [display.get(arm, arm) for arm in arms]
+    n = data[arms[0]]["runs"]
+    top1 = [100.0 * data[arm]["top1_truth"] / n for arm in arms]
+    top5 = [100.0 * data[arm]["top5_recall"] / n for arm in arms]
     duration = [data[arm]["median_duration_ms"] for arm in arms]
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8))
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6))
     width = 0.38
     xs = range(len(arms))
-    axes[0].bar([x - width / 2 for x in xs], top1, width, color=BLUE, label="Top-1 truth")
-    axes[0].bar([x + width / 2 for x in xs], top5, width, color=ORANGE, label="Top-5 truth")
+    b1 = axes[0].bar([x - width / 2 for x in xs], top1, width, color=BLUE, label="correct circuit is the top model")
+    b5 = axes[0].bar([x + width / 2 for x in xs], top5, width, color=ORANGE, label="correct circuit is in the Top-5")
+    for bars, values in ((b1, top1), (b5, top5)):
+        for bar, value in zip(bars, values):
+            axes[0].text(bar.get_x() + bar.get_width() / 2, value + 1.5, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].set_xticks(list(xs))
-    axes[0].set_xticklabels(arms)
-    axes[0].set_ylabel("spectra (of 304)")
-    axes[0].legend(frameon=False, fontsize=7)
-    axes[1].bar(arms, duration, color=GREY)
-    axes[1].set_ylabel("median duration (ms)")
-    for ax, label in zip(axes, "AB"):
-        ax.set_title(label, loc="left", weight="bold")
-    fig.tight_layout()
+    axes[0].set_xticklabels(names)
+    axes[0].set_ylim(0, 100)
+    axes[0].set_ylabel(f"synthetic spectra recovered (%, n = {n})")
+    axes[0].legend(frameon=False, fontsize=5.5, loc="upper right")
+    axes[0].set_title("A  Recovery of the generating circuit", loc="left", weight="bold", fontsize=8)
+    axes[1].bar(names, duration, color=GREY)
+    for i, value in enumerate(duration):
+        axes[1].text(i, value + 4, f"{value:.0f} ms", ha="center", fontsize=6)
+    axes[1].set_ylim(0, max(duration) * 1.2)
+    axes[1].set_ylabel("median run time per spectrum (ms)")
+    axes[1].set_title("B  Cost", loc="left", weight="bold", fontsize=8)
+    for ax in axes:
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.tick_params(labelsize=6.5)
+    fig.suptitle("Candidate source ablation on 304 synthetic spectra (frozen500, 128 starts)", fontsize=9)
+    fig.text(0.5, 0.01,
+             "DRT adds candidates; it is not a mechanism test. Both arms use the same pipeline; only the candidate source differs.",
+             ha="center", fontsize=6, color=GREY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig07_drt")
 
 
+def impedancepy_same_topology() -> dict:
+    """impedance.py same-topology control: successes counted from the per-spectrum CSV."""
+    import csv
+    import math
+
+    path = EXT / "external_controls" / "impedancepy_same_topology" / "results.csv"
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    values = [float(row["impedance_rss_relative"]) for row in rows]
+    ok = [value for value in values if math.isfinite(value)]
+    ok.sort()
+    return {
+        "attempted": len(rows),
+        "successful": len(ok),
+        "median_relative_rss": ok[len(ok) // 2] if ok else None,
+    }
+
+
 def fig06_external() -> None:
-    """External comparison by track: equations, fitting, ranking and workflow."""
+    """External controls: four panels, each a rate with its denominator."""
     equation = load(EXT / "equation_equivalence" / "summary.json")
     pyimpspec = load(EXT / "pyimpspec_same_topology" / "summary.json")
+    impedance = impedancepy_same_topology()
+    autoeis_same = load(EXT / "external_controls" / "autoeis_same_topology" / "summary.json")
     harmonized = load(EXT / "harmonized_150" / "summary.json")
     native = load(EXT / "autoeis_native_147" / "summary.json")
-    fig, axes = plt.subplots(2, 2, figsize=(8.0, 5.4))
+    engine = load(ROOT / "paper" / "evidence" / "autoeis_native_147" / "engine_summary.json")
+    fig, axes = plt.subplots(2, 2, figsize=(8.4, 6.0))
+
+    # A: equation equivalence, every element far below the 1e-6 tolerance.
+    ax = axes[0, 0]
     elements = list(equation["by_element"])
     errors = [max(equation["by_element"][name]["max_relative_complex"], 1e-17) for name in elements]
-    axes[0, 0].bar(elements, errors, color=BLUE)
-    axes[0, 0].set_yscale("log")
-    axes[0, 0].set_ylabel("max relative complex error")
-    axes[0, 0].set_title("A  equation equivalence", loc="left", weight="bold", fontsize=8)
-    axes[0, 0].tick_params(labelsize=6)
-    labels = ["equation 160/160", "pyimpspec 480/480"]
-    values = [equation["successful"], pyimpspec["successful"]]
-    axes[0, 1].bar(labels, values, color=[GREEN, BLUE])
-    axes[0, 1].set_ylabel("successful fits")
-    axes[0, 1].set_ylim(0, 520)
-    axes[0, 1].text(1, pyimpspec["successful"] + 10, f"median RMSE {pyimpspec['median_relative_rmse']:.2e}", ha="center", fontsize=6)
-    axes[0, 1].set_title("B  same-topology fitting", loc="left", weight="bold", fontsize=8)
-    axes[0, 1].tick_params(labelsize=6)
-    labels = ["engine truth", "AutoEIS truth", "top-1 agreement"]
+    ax.bar(elements, errors, color=BLUE)
+    ax.set_yscale("log")
+    ax.axhline(equation["tolerance"], color=ORANGE, linestyle="--", linewidth=1)
+    ax.text(len(elements) - 0.5, equation["tolerance"] * 1.6, "tolerance 1e-6", color=ORANGE, ha="right", fontsize=6)
+    ax.set_ylim(1e-18, 1e-5)
+    ax.set_ylabel("max relative complex error (log)")
+    ax.set_title("A  Element equations vs pyimpspec", loc="left", weight="bold", fontsize=8)
+    ax.text(0.0, -0.22, f"{equation['successful']}/{equation['attempted']} vectors agree; every bar is below the dashed tolerance",
+            transform=ax.transAxes, fontsize=6, color=GREY)
+
+    # B: same-topology fitting, success rate per tool (all fit).
+    ax = axes[0, 1]
+    rows = [("pyimpspec", pyimpspec["successful"], pyimpspec["attempted"])]
+    if impedance is not None:
+        rows.append(("impedance.py", impedance["successful"], impedance["attempted"]))
+    rows.append(("AutoEIS", autoeis_same["successful"], autoeis_same["attempted"]))
+    names = [name for name, _, _ in rows]
+    rates = [100.0 * ok / n for _, ok, n in rows]
+    bars = ax.bar(names, rates, color=[BLUE, GREEN, ORANGE][: len(rows)])
+    ax.set_ylim(0, 115)
+    ax.set_ylabel("spectra fitted (%)")
+    for bar, (_, ok, n) in zip(bars, rows):
+        ax.text(bar.get_x() + bar.get_width() / 2, 103, f"{ok}/{n}", ha="center", fontsize=6)
+    ax.set_title("B  Same circuit, same data: fitting", loc="left", weight="bold", fontsize=8)
+    ax.text(0.0, -0.22, f"median relative RMSE: pyimpspec {pyimpspec['median_relative_rmse']:.1e}, AutoEIS {autoeis_same['median_auto_relative_rmse']:.1e}",
+            transform=ax.transAxes, fontsize=6, color=GREY)
+
+    # C: harmonized ranking, same seven candidates, same RMSE rule.
+    ax = axes[1, 0]
+    n = harmonized["spectra"]
+    labels = ["EIS-Infer\ntruth", "AutoEIS\ntruth", "tools agree\non top-1"]
     values = [harmonized["engine_truth"], harmonized["autoeis_truth"], harmonized["top1_agreement"]]
-    axes[1, 0].bar(labels, values, color=[BLUE, ORANGE, GREY])
-    axes[1, 0].set_ylabel(f"spectra (of {harmonized['spectra']})")
-    axes[1, 0].set_title("C  harmonized ranking", loc="left", weight="bold", fontsize=8)
-    axes[1, 0].tick_params(labelsize=6)
-    engine = load(ROOT / "paper" / "evidence" / "autoeis_native_147" / "engine_summary.json")
-    labels = ["engine answered", "AutoEIS answered", "engine truth", "AutoEIS truth"]
+    pcts = [100.0 * v / n for v in values]
+    bars = ax.bar(labels, pcts, color=[BLUE, ORANGE, GREY])
+    ax.set_ylim(0, 115)
+    ax.set_ylabel(f"spectra (%, n = {n})")
+    for bar, v in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{v}/{n}", ha="center", fontsize=6)
+    ax.set_title("C  Harmonized ranking (minimum-RMSE rule)", loc="left", weight="bold", fontsize=8)
+    ax.text(0.0, -0.22, "same 7 candidates for both tools; the rule ignores parameter count",
+            transform=ax.transAxes, fontsize=6, color=GREY)
+
+    # D: native workflow, each tool with its own candidates and rule.
+    ax = axes[1, 1]
+    n = native["attempted"]
+    labels = ["EIS-Infer\nanswered", "AutoEIS\nanswered", "EIS-Infer\ntruth", "AutoEIS\ntruth"]
     values = [engine["answered"], native["successful"], engine["canonical_matches"], native["canonical_matches"]]
-    axes[1, 1].bar(labels, values, color=[BLUE, GREY, BLUE, ORANGE])
-    axes[1, 1].set_ylabel(f"spectra (of {native['attempted']})")
-    axes[1, 1].set_title("D  native workflow", loc="left", weight="bold", fontsize=8)
-    axes[1, 1].tick_params(labelsize=6)
+    pcts = [100.0 * v / n for v in values]
+    bars = ax.bar(labels, pcts, color=[BLUE, GREY, BLUE, ORANGE])
+    ax.set_ylim(0, 115)
+    ax.set_ylabel(f"spectra (%, n = {n})")
+    for bar, v in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{v}/{n}", ha="center", fontsize=6)
+    ax.set_title("D  Native workflow (each tool's own rule)", loc="left", weight="bold", fontsize=8)
+    ax.text(0.0, -0.22, "truth = top model matches the generating circuit (canonical)",
+            transform=ax.transAxes, fontsize=6, color=GREY)
+
     for ax in axes.flat:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-    fig.suptitle("External controls: fitting can agree while ranking differs", fontsize=9)
+        ax.tick_params(labelsize=6)
+    fig.suptitle("External controls: fitting agrees across tools; the choice of circuit does not", fontsize=9)
     fig.tight_layout()
     save(fig, "fig06_external")
 
 
 
 def fig10_quadrant() -> None:
-    """Topology and parameter stability quadrants."""
+    """Topology and parameter stability quadrants for the 100 battery spectra."""
     data = load(ROOT / "paper" / "evidence" / "robustness" / "seeds" / "quadrants.json")["overall"]
-    fig, ax = plt.subplots(figsize=(5.4, 4.2))
+    total = sum(data.values())
+    fig, ax = plt.subplots(figsize=(6.0, 5.0))
     cells = (
-        ("stable topology\nstable parameters", data["stable/stable"], GREEN, 0, 1),
-        ("stable topology\nunstable parameters", data["stable/unstable"], BLUE, 1, 1),
-        ("unstable topology\nstable parameters", data["unstable/stable"], ORANGE, 0, 0),
-        ("unstable topology\nunstable parameters", data["unstable/unstable"], PURPLE, 1, 0),
+        ("same model in every seed\nparameters stable within it", data["stable/stable"], GREEN, 0, 1),
+        ("same model in every seed\nparameters unstable", data["stable/unstable"], BLUE, 1, 1),
+        ("models change between seeds\nparameters stable within each", data["unstable/stable"], ORANGE, 0, 0),
+        ("models change between seeds\nparameters unstable", data["unstable/unstable"], PURPLE, 1, 0),
     )
     for label, count, color, x, y in cells:
         ax.add_patch(
@@ -380,15 +523,24 @@ def fig10_quadrant() -> None:
                 facecolor=color, alpha=0.14, edgecolor=color, lw=1.2,
             )
         )
-        ax.text(x + 0.5, y + 0.58, str(count), ha="center", fontsize=20, weight="bold")
-        ax.text(x + 0.5, y + 0.3, label, ha="center", fontsize=7)
+        ax.text(x + 0.5, y + 0.6, f"{count}", ha="center", fontsize=20, weight="bold")
+        ax.text(x + 0.5, y + 0.36, f"{100.0 * count / total:.0f} % of spectra", ha="center", fontsize=7)
+        ax.text(x + 0.5, y + 0.18, label, ha="center", fontsize=6.5, color=GREY)
     ax.set_xlim(0, 2)
     ax.set_ylim(0, 2)
     ax.set_xticks([0.5, 1.5])
-    ax.set_xticklabels(["parameters stable", "parameters unstable"])
+    ax.set_xticklabels(["topology stable", "topology unstable"])
     ax.set_yticks([0.5, 1.5])
-    ax.set_yticklabels(["unstable\ntopology", "stable\ntopology"])
-    ax.set_title("Topology and parameter stability quadrants\nbatterydev500, 11 seeds")
+    ax.set_yticklabels(["parameters\nunstable", "parameters\nstable"])
+    ax.tick_params(length=0, labelsize=7)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_title(f"Topology versus parameter stability (n = {total} spectra, 11 seeds)", fontsize=8)
+    fig.text(0.5, 0.01,
+             "Topology stable = the same Top-5 set in every seed. Parameters stable = the parameter "
+             "states of the primary model do not change between seeds.",
+             ha="center", fontsize=6, color=GREY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig03_quadrant")
 
 

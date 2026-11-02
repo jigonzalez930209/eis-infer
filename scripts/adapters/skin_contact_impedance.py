@@ -12,7 +12,7 @@ inductance — recorded as measured.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters skin-contact-impedance
+    .venv/autoeis/bin/python -m scripts.adapters skin-contact-impedance
 """
 
 from __future__ import annotations

@@ -9,7 +9,7 @@ comparison.
 
 Run with the AutoEIS environment:
 
-    ~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/autoeis_audit.py
+    .venv/autoeis/bin/python scripts/evaluation/autoeis_audit.py
 """
 
 from __future__ import annotations

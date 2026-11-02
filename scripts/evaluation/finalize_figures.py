@@ -4,7 +4,7 @@
 The figures read the finalization JSON/CSV artifacts; no number is typed by
 hand. The script uses the matplotlib environment documented in the README:
 
-    ~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/finalize_figures.py
+    .venv/autoeis/bin/python scripts/evaluation/finalize_figures.py
 """
 
 from __future__ import annotations

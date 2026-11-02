@@ -28,17 +28,76 @@ v0.2, so every v0.3 run on them is a replay (`--replay`), and 22 of their
 spectra (plus their `frozen500` members) were seen while v0.3 was developed;
 results are reported on the full sets and without those spectra.
 
-## State when the first session stopped (2026-11-02)
+## State (updated 2026-11-02, second session)
+
+Machine A (12 threads, 71 GB free): the archive was found at
+`~/Downloads/eis-infer-rs-v0.2` (30 GB, not 120 GB: it holds no `benchmarks/*/results`
+trees and no `paper-evaluation/reevaluation/outcomes.csv`; `setup_mirror.py`
+now takes that file from `paper/evidence/reevaluation/`). The binary was built
+with the `eval` profile and the mirror lives at `~/eis-mirror-v03`
+(outside the repository). Throughput measured there: ~75 engine runs/min with
+`--workers 4`.
 
 | campaign | state |
 |---|---|
-| critical stability 100 × 20 | **done** — `evidence/v0.3/campaigns/stability_100x20_full/` (Top-1 stable 46/100 vs 35/100 in v0.2; Top-5 set stable 17/100; mean Top-5 Jaccard 0.757 vs 0.834) |
-| design 300 × 11 (`representative300`) | partial: ~5 200 report files in the first mirror, no `results.jsonl`; rerun with `--resume` |
-| everything else in queues 1–4 | not started |
+| critical stability 100 x 20 | **done** (first session), `evidence/v0.3/campaigns/stability_100x20_full/` |
+| replays: `v3_confirmation`, `v3_1_confirmation` (+ r2), `v3_1_final_test` | **quick queue, running** |
+| design 300 x 11 (`representative300`) | **quick queue**, ~900 of 3 300 runs done in the mirror, resumes |
+| replication 150 x 11 (`replication150`) | **quick queue**, queued |
+| hard-case seeds 100 x 11 + quadrants, frequency holdout | **quick queue**, queued |
+| DRT ablation (frozen500, 304 x 2 arms, 128 starts) | **pending, big machine** |
+| Top-5 uncertainty 150 -> identifiability states | **pending, big machine** |
+| prediction envelope (300 x 6 schemes, 1024 starts) | **pending, big machine** |
+| predictive_v2 design / replication, seed budget | **pending, big machine** |
+| bank pipelines (2 969 development, 80 held-out, 636 external) | **pending, big machine** |
+| full-corpus quick pass (142 691 spectra) | **pending, big machine** |
+| queue 5: reevaluation, parsimony, large-campaign report, internal baselines, robustness, stability causal, equal compute | **pending**, needs the `_v03` pipeline trees from the bank pipelines |
+| paper integration (evidence, registry, tables, figures, checksums) | **pending**, last step |
+
+### Two queues
+
+* `run_queues_quick.sh` — about 2 h on 12 threads: the replays, design 300 x 11,
+  replication 150 x 11, hard-case seeds, quadrants, frequency holdout.
+* `run_queues.sh` — everything. Run it on the big machine; every step resumes
+  and finished outputs are skipped, so it only does what the quick queue left.
+  Steps it repeats inside the quick subset resume from stored reports.
+
+### Running under guards (use this on the laptop)
+
+The 2026-11-02 session froze the machine during a queue. Run every queue through
+the guard, which keeps the same commands and `--workers` (so the same results)
+but lets the queue use 80 % of the RAM and 80 % of the hardware threads, and
+stops it if memory runs out or the CPU package reaches 95 °C:
+
+    nohup scripts/campaigns_v03/guarded_queue.sh scripts/campaigns_v03/run_queues_quick.sh ~/eis-mirror-v03 ~/Downloads/eis-infer-rs-v0.2 > /dev/null 2>&1 &
+
+The heartbeat (temperature, memory, pressure, load, once a minute) is in
+`~/eis-mirror-v03/logs/guard.log`. Tune with `EIS_GUARD_CPU_PCT` (default 80 % of the threads, 960 on this laptop),
+`EIS_GUARD_TEMP_MAX` (95), `EIS_GUARD_FLOOR_MB` (2048); see the header of
+`guarded_queue.sh`. A stopped queue exits with code 3 and writes the reason to
+`logs/queues.log`; it resumes with the same command.
+
+Do not stop a queue with a broad `pkill -f`: kill by PID or with a bracketed
+pattern (`pkill -f "[r]un_queues"`), otherwise the shell running the command
+is killed too. Stop the queue, the `mem-guard.sh` wrapper and the `eis`
+processes.
+
+### Keeping the results in this repository
+
+The mirror holds thousands of per-run reports and is not versioned. After a
+queue, bring the small result files into the repo:
+
+    scripts/campaigns_v03/collect_results.sh ~/eis-mirror-v03
+
+This copies the top-level summaries / tables / jsonl of each campaign folder to
+`evidence/v0.3/campaigns/<campaign>/` (the per-run `runs/` trees stay in the
+mirror). The mirror itself can be rebuilt from the archive, the binary and
+`setup_mirror.py`, so only these summaries need to travel to the other PC (or
+the other PC writes its own and collects them the same way).
 
 ## Resuming on another machine
 
-1. Have the v0.2 archive (`eis-infer-rs-v0.2`, ~120 GB with `benchmarks/`
+1. Have the v0.2 archive (`eis-infer-rs-v0.2`; 30 GB as extracted here, ~120 GB with all `benchmarks/`
    and `paper-evaluation/`) and ~15 GB free for the mirror outputs.
 2. Build the eval binary of this repository:
    `cargo build --locked --profile eval --no-default-features -p eis-pipeline --bin eis`.

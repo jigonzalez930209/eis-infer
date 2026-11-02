@@ -12,7 +12,7 @@ negates it. Id and label are `<file>-rep<k>-<block>`; empty blocks
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters cavallaro-pathogens
+    .venv/autoeis/bin/python -m scripts.adapters cavallaro-pathogens
 """
 
 from __future__ import annotations

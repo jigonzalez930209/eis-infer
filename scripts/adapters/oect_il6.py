@@ -11,7 +11,7 @@ the same zip are not EIS.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters oect-il6
+    .venv/autoeis/bin/python -m scripts.adapters oect-il6
 """
 
 from __future__ import annotations

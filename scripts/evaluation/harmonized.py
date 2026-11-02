@@ -9,7 +9,7 @@ candidate set the same way, not whether one selector is better.
 
 Run with the AutoEIS environment:
 
-    ~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/harmonized.py
+    .venv/autoeis/bin/python scripts/evaluation/harmonized.py
 
 The default budget is 30 warmup + 30 samples and the default output tag is
 `harmonized` (the Track 2 reference). `--warmup`, `--samples`, `--tag` and

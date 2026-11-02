@@ -11,7 +11,7 @@ negates it into `Z'' < 0`.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters textrode-mxene
+    .venv/autoeis/bin/python -m scripts.adapters textrode-mxene
 """
 
 from __future__ import annotations

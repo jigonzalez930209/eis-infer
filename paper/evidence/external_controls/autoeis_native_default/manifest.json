@@ -16,7 +16,7 @@
   "optim": "Optim.jl 1.7.0",
   "julia": "1.10.12",
   "python": "3.11.16",
-  "environment": "~/.cache/eis-autoeis-venv",
+  "environment": ".venv/autoeis",
   "command": "scripts/evaluation/autoeis_native.py --ids zarc-00 --iters 1 --generations 30 --population 100 --head 8 --tolerance 0.01 --warmup 100 --samples 100 --out paper-evaluation/external_tools/autoeis_native_default",
   "budget_label": "one iteration, AutoEIS default per-iteration hyperparameters",
   "auto_eis_defaults": {

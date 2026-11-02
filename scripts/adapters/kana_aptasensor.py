@@ -12,7 +12,7 @@ e.g. -2526 Ω at 100 Hz), so the bank keeps it as `Z''`.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters kana-aptasensor
+    .venv/autoeis/bin/python -m scripts.adapters kana-aptasensor
 """
 
 from __future__ import annotations

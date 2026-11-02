@@ -16,7 +16,7 @@
   "optim": "Optim.jl 1.7.0",
   "julia": "1.10.12",
   "python": "3.11.16",
-  "environment": "~/.cache/eis-autoeis-venv",
+  "environment": ".venv/autoeis",
   "command": "scripts/evaluation/autoeis_native.py --iters 3 --generations 5 --population 30 --head 8 --tolerance 0.05 --warmup 100 --samples 100",
   "budget_label": "reduced budget (not AutoEIS defaults)",
   "auto_eis_defaults": {

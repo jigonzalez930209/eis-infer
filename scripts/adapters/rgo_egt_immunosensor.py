@@ -11,7 +11,7 @@ are transistor transfer curves, not EIS.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters rgo-egt-immunosensor
+    .venv/autoeis/bin/python -m scripts.adapters rgo-egt-immunosensor
 """
 
 from __future__ import annotations

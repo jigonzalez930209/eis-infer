@@ -11,7 +11,7 @@ signed Z'' as measured — checked against the stored phase column:
 not extracted (no `.rar` tooling on the workstations) and the Nyquist
 jpg is a figure. Runs on the Autoeis venv (h5py):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters liion-100kcycles
+    .venv/autoeis/bin/python -m scripts.adapters liion-100kcycles
 """
 
 from __future__ import annotations

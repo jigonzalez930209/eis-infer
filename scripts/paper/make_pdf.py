@@ -78,10 +78,27 @@ def table(lines: list[str]) -> str:
     if not rows:
         return ""
     columns = max(len(row) for row in rows)
-    alignment = "l" + "r" * (columns - 1)
-    output = [r"\begin{center}\small", rf"\begin{{longtable}}{{{alignment}}}", r"\toprule"]
-    for index, row in enumerate(rows):
+    for row in rows:
         row += [""] * (columns - len(row))
+    # Column widths follow the square root of the longest cell, so wide text
+    # columns wrap and the table stays inside the text block (no overflow).
+    lengths = [
+        max(min(len(re.sub(r"[*`{}\\]", "", row[column])), 60) for row in rows)
+        for column in range(columns)
+    ]
+    weights = [max(length, 4) ** 0.5 for length in lengths]
+    total = sum(weights)
+    spec = "".join(
+        rf">{{\raggedright\arraybackslash}}p{{{0.9 * weight / total:.3f}\linewidth}}"
+        for weight in weights
+    )
+    size = r"\footnotesize" if columns >= 4 or max(lengths) > 30 else r"\small"
+    output = [
+        r"\begin{center}" + size + r"\setlength{\tabcolsep}{3pt}",
+        rf"\begin{{longtable}}{{{spec}}}",
+        r"\toprule",
+    ]
+    for index, row in enumerate(rows):
         output.append(" & ".join(inline(cell) for cell in row) + r" \\")
         if index == 0:
             output.append(r"\midrule")
@@ -199,14 +216,22 @@ def convert(markdown: str) -> tuple[str, str, str]:
 
 
 FIGURE_LIST = (
-    ("fig01_framework", "Pipeline and data scopes: measurement, train-only modelling and test-only evaluation."),
-    ("fig02_stability", "Multiseed stability: selected Top-1, raw and production Top-5, raw Jaccard, entropy and transition causes."),
-    ("fig03_quadrant", "Topology and parameter stability quadrants over 100 batterydev500 spectra with 11 seeds."),
-    ("fig04_top5", "Predictive disagreement versus held-out error across split schemes."),
-    ("fig05_identifiability", "Topology-conditioned parameter states and per-rank uncertainty success."),
-    ("fig06_external", "External comparison by track: equations, fitting, ranking and native workflow."),
-    ("fig07_drt", "DRT candidate-source ablation."),
-    ("fig08_confirmation", "Corrected confirmation and sealed final test, with the failed runs in an inset."),
+    ("fig01_framework", "The three data scopes of the pipeline. Measurement quality (green) is judged on the full spectrum before any split. Modelling (blue) uses only the training subset of a deterministic 20 \% split. Evaluation (pink) uses only the held-out points. The decision state (orange) is the report's verdict for the spectrum."),
+    ("fig02_stability", "Multiseed stability of 100 battery spectra over 20 seeds, 1 024 starts per seed. A, the share of spectra whose Top-1, raw Top-5 and production Top-5 are identical in all 20 seeds. B, the Jaccard overlap of the raw Top-5 sets, averaged over seed pairs; the dashed line is the 0.80 stability gate. C, the entropy of the Top-1 choice across seeds (0 = the same model in every seed). D, the 19 000 seed pairs, classified by what changed."),
+    ("fig03_quadrant", "Topology and parameter stability of 100 batterydev500 spectra over 11 seeds. Each spectrum is placed on two questions: is its Top-5 set the same across seeds (topology), and are the parameters of its primary model stable (parameters)? Numbers are spectra."),
+    ("fig04_top5", "Predictive spread versus held-out error for 1 727 valid splits (300 design spectra in six splitting schemes). A, each point is one split: the spread (x) is the largest disagreement among the five models on held-out frequencies, and the error (y) is the relative RMSE on those frequencies. B, the spread for each scheme; boxes show the median and quartiles."),
+    ("fig05_identifiability", "Parameter states for 5 956 parameters of 750 models (150 spectra, five Top-5 circuits each). A, each parameter receives one state. B, success rates of bootstrap resampling and of the profile likelihood, by rank in the AICc order (1 = best model)."),
+    ("fig06_external", "External controls. A, equation check: the maximum relative complex error for each element, against the $10^{-6}$ tolerance (dashed line). B, same-topology fitting: all three tools fit every spectrum. C, harmonised ranking of 147 synthetic spectra, with the same minimum-RMSE rule for both tools. D, native workflows: each tool uses its own candidates and rule. Truth means the top model matches the generating circuit."),
+    ("fig07_drt", "Candidate-source ablation on 304 synthetic spectra. A, the share of spectra whose generating circuit is the top model, or is in the Top-5, with and without DRT candidates. B, median run time per spectrum. DRT adds candidates; it is not a test of mechanism."),
+    ("fig08_confirmation", "The confirmation sequence. A, coverage (answered spectra) for each set: orange = NO-GO, grey = diagnostic replay (not promotional), green = GO. B, median relative RMSE of the two promotion sets; the dashed line is the RMSE limit (source: xxxx). Failed runs are shown, not removed."),
+)
+
+
+CASE_FIGURE = (
+    "fig_case_nyquist_bode",
+    "One real spectrum (xxxx) read through the report. A, Nyquist and B, Bode plots of the measured "
+    "points with the fits of three Top-5 circuits (xxxx, xxxx, xxxx). C, extrapolation outside the "
+    "measured band. D, parameter states of the primary model (xxxx).",
 )
 
 
@@ -289,11 +314,28 @@ def main() -> int:
             continue
         block = (
             "\\begin{figure}[htbp]\n\\centering\n"
-            f"\\includegraphics[width=\\linewidth]{{{path}}}\n"
+            f"\\includegraphics[width=\\linewidth,height=0.8\\textheight,keepaspectratio]{{{path}}}\n"
             f"\\caption{{{caption}}}\n"
             "\\end{figure}"
         )
         body = body.replace(f"[[FIG{index:02d}]]", block)
+    # The real-spectrum case study is numbered in the text (Figure 2) but is not
+    # part of FIGURE_LIST. Until its image exists, a placeholder keeps the
+    # numbering and the caption in place.
+    case_name, case_caption = CASE_FIGURE
+    case_path = FIGURES / f"{case_name}.png"
+    if case_path.exists():
+        case_block = (
+            "\\begin{figure}[htbp]\n\\centering\n"
+            f"\\includegraphics[width=\\linewidth,height=0.8\\textheight,keepaspectratio]{{{case_path}}}\n"
+        )
+    else:
+        case_block = (
+            "\\begin{figure}[htbp]\n\\centering\n"
+            "\\fbox{\\parbox[c][0.4\\textheight][c]{0.85\\linewidth}{\\centering\\itshape "
+            "Figure pending: the report of the real spectrum is not yet generated (xxxx).}}\n"
+        )
+    body = body.replace("[[FIGCASE]]", case_block + f"\\caption{{{case_caption}}}\n\\end{{figure}}")
     center = [r"{\Large\bfseries %s}" % escape(title)]
     if author:
         center.append(r"{\large %s}" % escape(author))
@@ -308,6 +350,12 @@ def main() -> int:
 \newunicodechar{×}{\ensuremath{\times}}
 \newunicodechar{→}{\ensuremath{\rightarrow}}
 \newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{⊃}{\ensuremath{\supset}}
+\newunicodechar{⇒}{\ensuremath{\Rightarrow}}
+\newunicodechar{−}{-}
 \newunicodechar{á}{\'a}
 \newunicodechar{é}{\'e}
 \newunicodechar{ö}{\"o}"""
@@ -318,6 +366,7 @@ __FONT_PREAMBLE__
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}

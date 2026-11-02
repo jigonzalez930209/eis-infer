@@ -12,7 +12,7 @@ model (`f`, `omega`, `z`, `z_real`, `z_imag`, `z_modulus`, `z_phase`):
 Runs under a scipy-capable interpreter (two of the four sources are
 `.mat`):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters impedance-mixed
+    .venv/autoeis/bin/python -m scripts.adapters impedance-mixed
 """
 
 from __future__ import annotations

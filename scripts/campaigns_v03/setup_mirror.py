@@ -108,7 +108,10 @@ def main() -> int:
     for rel in INPUTS:
         (mirror / rel).parent.mkdir(parents=True, exist_ok=True)
         if not (mirror / rel).exists():
-            shutil.copy2(archive / rel, mirror / rel)
+            src = archive / rel
+            if not src.exists():  # e.g. outcomes.csv ships only in paper/evidence
+                src = Path(__file__).resolve().parents[2] / 'paper' / 'evidence' / Path(rel).relative_to('paper-evaluation')
+            shutil.copy2(src, mirror / rel)
     (mirror / 'logs').mkdir(exist_ok=True)
     print(f'mirror ready at {mirror} ({linked} links)')
     return 0

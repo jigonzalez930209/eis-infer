@@ -9,7 +9,7 @@ is capacitive positive and the bank negates it.
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters thermo-electrochemical-cell
+    .venv/autoeis/bin/python -m scripts.adapters thermo-electrochemical-cell
 """
 
 from __future__ import annotations

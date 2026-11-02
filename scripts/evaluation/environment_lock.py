@@ -234,7 +234,8 @@ def _read_text(path: Path) -> str | None:
 
 
 def _venv_python() -> str | None:
-    path = Path.home() / ".cache" / "eis-autoeis-venv" / "bin" / "python"
+    # The AutoEIS environment lives in the repository (.venv/autoeis, gitignored).
+    path = Path(__file__).resolve().parents[2] / ".venv" / "autoeis" / "bin" / "python"
     if not path.exists():
         return None
     return subprocess.run(

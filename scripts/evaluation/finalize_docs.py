@@ -777,8 +777,8 @@ reported with every number, and failures are retained.
 
 ## Versions and reproduction
 
-The environment is `~/.cache/eis-autoeis-venv` (AutoEIS) and
-`~/.cache/eis-eislibs-venv` (`impedance.py`). Commands are in
+The environment is `.venv/autoeis` (AutoEIS) and
+`.venv/eislibs` (`impedance.py`). Commands are in
 `external_tools/AUTOEIS_ENV.md` and `external_tools/README.md`. The final
 tables are `external-tools/final_autoeis_summary.csv` and
 `external-tools/final_impedancepy_summary.csv`.

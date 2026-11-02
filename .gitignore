@@ -25,3 +25,7 @@ python/eis_infer/*.so
 python/eis_infer/*.pyd
 python/*.egg-info/
 .venv/
+
+# External v0.2 archive for the campaign harness (about 9.4 GB; regenerable, see docs/PENDING_TASKS.md R4)
+data/archive/
+# Repository-local Python environments are already ignored above (.venv/)

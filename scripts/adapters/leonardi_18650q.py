@@ -12,7 +12,7 @@ to 80 % capacity). XLSX layout (openpyxl; run under the Autoeis venv):
   plus fit statistics and degradation modes `LAM%, LLI, CL` — emitted as
   the `params.csv` companion.
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters leonardi-18650q
+    .venv/autoeis/bin/python -m scripts.adapters leonardi-18650q
 """
 
 from __future__ import annotations

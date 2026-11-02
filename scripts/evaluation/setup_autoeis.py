@@ -8,11 +8,11 @@ compatibility is inconsistent. This script pins the registry release
 EquivalentCircuits.jl 0.3.1 and Optim 1.7.0, which the AutoEIS step-by-step
 workflow can drive.
 
-It edits only the AutoEIS environment under ``~/.cache/eis-autoeis-venv``;
+It edits only the AutoEIS environment under ``.venv/autoeis``;
 the repository is untouched. Run once before ``autoeis_native.py``:
 
-    ~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/setup_autoeis.py
-    ~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/setup_autoeis.py --check
+    .venv/autoeis/bin/python scripts/evaluation/setup_autoeis.py
+    .venv/autoeis/bin/python scripts/evaluation/setup_autoeis.py --check
 """
 
 from __future__ import annotations

@@ -405,6 +405,12 @@ secondary because the labelled denominators are 10 and 6 spectra.
 | `OptimizationUnresolved` | 0 | 0 | 0 | 0 | 0 |
 
 The table sums to the full sample in each column (150, 150, 150, 150 and 100).
+`StableSelection` is the last branch of the per-spectrum decision. Every
+spectrum of the closed sets is assigned an earlier state, and the confirmation
+runs use one seed, so the zero is a consequence of the decision order and not
+evidence that no spectrum is stable (main text, Results: confirmation and final
+test). The cross-seed consensus rule is separate and was not evaluated on these
+sets.
 Coverage is an answered-spectrum count; it is not a count of stable selections.
 A spectrum is unanswered when its training subset is structurally insufficient
 or its graduated decision is `Rejected`: in corrected set B the six unanswered

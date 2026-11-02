@@ -10,7 +10,7 @@ in the multiEIS runs); the `.par` is the VersaStudio setup file (no
 data). Z'' is the signed imaginary part as measured. Runs on the Autoeis
 venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters cobalt-corrosion
+    .venv/autoeis/bin/python -m scripts.adapters cobalt-corrosion
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M5 — generate the manuscript figures from the normalised evaluation data.
 
-The script uses matplotlib from the figure environment (`~/.cache/eis-autoeis-venv`).
+The script uses matplotlib from the figure environment (`.venv/autoeis`).
 Every figure reads a JSON produced by the evaluation layer; none is drawn
 from a hand-edited number.
 """

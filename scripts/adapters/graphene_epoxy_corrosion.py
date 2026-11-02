@@ -11,7 +11,7 @@ capacitive positive and the bank negates it. Id and label are
 
 Runs under the Autoeis venv (openpyxl):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters graphene-epoxy-corrosion
+    .venv/autoeis/bin/python -m scripts.adapters graphene-epoxy-corrosion
 """
 
 from __future__ import annotations

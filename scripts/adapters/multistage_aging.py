@@ -10,7 +10,7 @@ condition — `Cell02_95SOH_15degC_05SOC_9505.xls` = cell 2 at 95 % SOH,
 
 Runs under the Autoeis venv (xlrd was added there for `.xls`):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters multistage-aging
+    .venv/autoeis/bin/python -m scripts.adapters multistage-aging
 """
 
 from __future__ import annotations

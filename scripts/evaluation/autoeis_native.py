@@ -14,7 +14,7 @@ to avoid the ``@suppress`` macro, which terminates the embedded interpreter
 in this environment. The circuit evolution itself is the package's own.
 
 Run:
-    ~/.cache/eis-autoeis-venv/bin/python scripts/evaluation/autoeis_native.py
+    .venv/autoeis/bin/python scripts/evaluation/autoeis_native.py
 """
 
 from __future__ import annotations

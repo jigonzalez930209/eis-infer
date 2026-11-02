@@ -16,7 +16,7 @@ range group transcribed from `Data detail.txt`.
 
 Runs under the Autoeis venv (scipy):
 
-    ~/.cache/eis-autoeis-venv/bin/python -m scripts.adapters single-dispersion
+    .venv/autoeis/bin/python -m scripts.adapters single-dispersion
 """
 
 from __future__ import annotations
