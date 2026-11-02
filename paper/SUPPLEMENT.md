@@ -431,6 +431,24 @@ capacitive convention is $Z'' < 0$.
 | finite Warburg, short (Ws) | $Z_{Ws} = R\tanh(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$ |
 | Gerischer (G) | $Z_G = R/\sqrt{1 + j\omega\tau}$ |
 
+The extended distributed elements are opt-in (`extended_diffusion`); with
+$x = (j\omega\tau)^{\phi}$:
+
+| element | impedance | special cases |
+| --- | --- | --- |
+| anomalous finite Warburg, reflective (Wog) | $Z = R\coth(x)/x$ | $\phi = 1/2$ is Wo; the blocking transmission line with a CPE interface of exponent $2\phi$ |
+| anomalous finite Warburg, transmissive (Wsg) | $Z = R\tanh(x)/x$ | $\phi = 1/2$ is Ws |
+| fractal Gerischer (Gf) | $Z = R/(1 + j\omega\tau)^{\alpha}$, $\alpha \le 0.95$ | $\alpha = 1/2$ is G; $\alpha = 1$ would be a parallel RC |
+| finite-length Gerischer (Gs) | $Z = R/\left(s\tanh(\phi s)\right)$, $s = \sqrt{1 + j\omega\tau}$ | $\phi \to \infty$ is G |
+| bounded spherical diffusion (Wsph) | $Z = R\tanh(y)/(y - \tanh y)$, $y = \sqrt{j\omega\tau}$ | low frequency: $C = \tau/(3R)$ in series with $R/5$ |
+
+Every distributed element tends to $R/x$ far above its corner (a Warburg for
+$\phi = 1/2$, a CPE of exponent $\phi$ otherwise); the transmissive ones tend
+to a resistance and the reflective ones to a capacitance below it. The analytic
+gradients are checked against central differences
+(`crates/eis-core/tests/derivative.rs`) and the identities above are tests
+(`crates/eis-core/tests/diffusion.rs`).
+
 Series and parallel composition: $Z_{series} = \sum_i Z_i$ and
 $Z_{parallel}^{-1} = \sum_i Z_i^{-1}$.
 

@@ -174,11 +174,17 @@ Z(\omega) = Z'(\omega) + j Z''(\omega), \qquad \omega = 2\pi f .
 \tag{1}
 $$
 
-A circuit is a series/parallel expression over R, C, L, CPE, W, Wo, Ws and G.
-Capacitive arcs have `Z'' < 0`. Parameters follow the depth-first order of the
-circuit AST; the canonical signature removes spelling and series-resistance
-aliases. The library is a declared prior: the engine does not search all possible
-circuits.
+A circuit is a series/parallel expression over R, C, L, CPE and the classical
+distributed elements W, Wo, Ws and G (Supporting Information, S18). Capacitive
+arcs have `Z'' < 0`. Parameters follow the depth-first order of the circuit AST;
+the canonical signature removes spelling and series-resistance aliases. The
+library is a declared prior: the engine does not search all possible circuits.
+Five generalised distributed elements — the anomalous finite Warburg elements
+with a reflective or transmissive boundary (which include the blocking
+transmission line with a CPE interface), the fractal and the finite-length
+Gerischer elements and bounded spherical diffusion (S18) — are implemented with
+analytic gradients but are **opt-in**: the default engine never proposes them,
+and every result in this paper uses the classical set unless stated otherwise.
 
 ### Measurement QC and train sufficiency
 
@@ -204,9 +210,11 @@ is `TrainSubsetInsufficient`, never `DataInvalid`, and every split report record
 
 ### Candidate generation and DRT
 
-Candidates come from the DRT source, the heuristic families, the structural
-enumeration and an optional ML proposal/veto that never removes physics
-evidence. DRT is auxiliary candidate generation, not physical-mechanism
+Candidates come from the DRT source, the heuristic families, the literature
+shapes, the structural enumeration and an optional ML proposal/veto that never
+removes physics evidence. The literature shapes always include the Randles
+circuit with a semi-infinite Warburg element and with a Gerischer element, in
+reserved budget slots. DRT is auxiliary candidate generation, not physical-mechanism
 evidence. The distribution of relaxation times is written as
 
 $$
@@ -219,6 +227,20 @@ TR-NNLS with an L-curve selector is the production solver [@saccoccio2014;
 @wan2015; @ciucci2019]. TR-RBF is an audit/sensitivity solver; BHT, Loewner and
 m(RQ)fit are audit implementations. GCV, modified GCV and LOO-CV were rejected
 as production selectors on the current grid. Peaks are not interpreted as mechanisms without independent evidence.
+
+After the library is fitted, a **neighbourhood search** fits the circuits one
+edit away from the three best distinct models and from the best model carrying
+a diffusion element: an element replaced by its in-band limit or by a physically
+related element (`W`, `Wo`, `Ws` and `G` among themselves, `C` ↔ `CPE`), the
+removal of an element, a branch or a whole arc, and the addition of a series
+inductance or a Warburg tail. Every neighbour is warm-started from its parent's
+optimum. A reduction is proposed only when, with the replaced element matched to
+the parent inside the band, it reproduces the parent within twice the parent's
+relative RMSE at every frequency. A neighbour must beat its parent by Akaike
+evidence (ΔAICc ≥ 2), one that adds a diffusion element by more than the
+parsimony window, and at the end of the search a neighbour is kept only if it
+also beats the best library model by ΔAICc ≥ 2: the search changes the answer
+only when it finds evidence beyond the library, never inside its tie.
 
 ### CNLS fitting and certification
 
@@ -257,6 +279,31 @@ selected relative RMSE is inside the acceptance band and the selected AICc is at
 least eight units better than the reference. The engine's own
 `dominates_reference` flag does not use convergence; the certified dominance
 reported here adds it. An abstention is `unknown`, not `failed`.
+
+### Nesting-consistent fitting
+
+A circuit B contains a circuit A when one edit — removing an element or a whole
+arc and merging the series resistances left behind — turns B into A. At the
+global optimum B then fits at least as well as A, and the weighted RSS (4) of
+two fits of the same points is directly comparable, so
+
+$$
+B \supset A \;\Rightarrow\; RSS_B \le RSS_A
+$$
+
+is a testable invariant; a violation proves that the multistart missed B's
+optimum. After the library pass every model is refitted, one nesting level at a
+time, from the **embedding** of its best submodel — A's optimum on the shared
+elements and the removed element at its null — and from three branches of it
+(the removed element at three magnitudes of its range), by local refinement
+only, without random starts; inverted models are repaired the same way until no
+fit improves, and a new fit is kept only if its RSS is lower. Because the
+data-derived parameter ranges depend on the circuit's structure, the embedding
+widens B's ranges to contain A's optimum and searches the removed element's null
+beyond its range; the library's own ranges and random starts are unchanged. Two
+fits equal within 10⁻⁶ relative (plus 10⁻¹⁶ per point) count as equal, and
+every surviving inversion is reported as a warning, so the invariant is
+auditable.
 
 ### Reference certification and the certified positive relation
 
@@ -299,6 +346,12 @@ $$
 \Delta_i = AIC_{c,i} - \min_j AIC_{c,j}.
 \tag{8}
 $$
+
+The production parsimony window promotes, within ΔAICc 8 of the best model,
+the candidate with fewer parameters, but never across an evidenced diffusion
+drop: a simpler model with fewer diffusion elements is promoted only when it
+reproduces the complex fitted model within twice the complex model's relative
+RMSE at every frequency, i.e. when the data cannot tell the two apart.
 
 The raw Top-5 is the AICc order after certification and canonical
 deduplication, before the parsimony/decision policy. The policy Top-5 moves the

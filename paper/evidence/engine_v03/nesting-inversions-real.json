@@ -1,0 +1,51 @@
+{
+ "definition": "nested library pairs (submodel, supermodel) fitted in the same report where the supermodel relative RMSE exceeds the submodel by more than 0.1 %; real bank, seeds 42, 1, 2",
+ "pairs": [
+  [
+   "R0-p(R1,CPE1)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)"
+  ],
+  [
+   "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+  ],
+  [
+   "L0-R0-p(R1,CPE1)",
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+  ],
+  [
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+  ],
+  [
+   "R0-p(R1,CPE1)",
+   "R0-p(R1,CPE1)-W1"
+  ],
+  [
+   "R0-p(R1,CPE1)",
+   "L0-R0-p(R1,CPE1)"
+  ],
+  [
+   "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+  ],
+  [
+   "R0-p(R1,C1)",
+   "R0-p(R1,CPE1)"
+  ],
+  [
+   "R0-p(R1,CPE1)-p(R2,C2)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)"
+  ]
+ ],
+ "counts": {
+  "v0.2": {
+   "inverted": 963,
+   "pairs": 3974
+  },
+  "v0.3": {
+   "inverted": 78,
+   "pairs": 4380
+  }
+ }
+}
