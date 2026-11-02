@@ -132,6 +132,7 @@ fn run_config_yaml(config: &AnalysisConfig) -> String {
     let _ = writeln!(yaml, "artifacts: {:?}", config.artifacts);
     let _ = writeln!(yaml, "structural_search: {}", config.structural_search);
     let _ = writeln!(yaml, "neighbour_search: {}", config.neighbour_search);
+    let _ = writeln!(yaml, "nesting_repair: {}", config.nesting_repair);
     let _ = writeln!(yaml, "max_elements: {}", config.max_elements);
     let _ = writeln!(
         yaml,

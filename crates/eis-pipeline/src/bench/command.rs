@@ -87,6 +87,9 @@ pub struct BenchArgs {
     /// Enable the extended distributed elements (Wog, Wsg, Gf, Gs, Wsph).
     #[arg(long, default_value_t = false)]
     pub extended_diffusion: bool,
+    /// Disable the nesting repair.
+    #[arg(long, default_value_t = false)]
+    pub no_nesting_repair: bool,
     /// Root seed of the multistart (default: the production seed).
     #[arg(long)]
     pub seed: Option<u64>,
@@ -118,6 +121,7 @@ pub fn command(args: &BenchArgs) -> anyhow::Result<()> {
         config.neighbour_search = !args.no_neighbours;
         config.candidates = args.candidates.clone().unwrap_or_default();
         config.extended_diffusion = args.extended_diffusion;
+        config.nesting_repair = !args.no_nesting_repair;
         if let Some(seed) = args.seed {
             config.fitting.seed = seed;
         }

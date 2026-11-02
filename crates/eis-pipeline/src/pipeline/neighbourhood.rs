@@ -1,4 +1,4 @@
-//! Candidate fitting and the neighbourhood search around the best models.
+//! The neighbourhood search around the best fitted models.
 //!
 //! The library pass fits every generated candidate; the neighbourhood pass
 //! then ranks them, takes the best distinct models and fits their one-edit
@@ -35,17 +35,14 @@
 
 use crate::candidates::neighbours::{neighbours, MoveOptions, Neighbour};
 use crate::candidates::{data_ranges, Candidate};
-use crate::config::AnalysisConfig;
-use eis_core::{commutative_signature, Circuit, ParameterOrder, Spectrum};
-use eis_fit::drt::DrtReport;
-use eis_fit::fitting::{fit_circuit_with_diagnostics, FitConfig, FitDiagnostics, FitResult};
-use eis_fit::rng_policy::SeedPolicy;
+use eis_core::{commutative_signature, Circuit, ParameterOrder};
+use eis_fit::fitting::FitResult;
 use eis_fit::stats::diffusion::{noise_level, EVIDENCE_LEVEL};
 use eis_fit::stats::{rank_candidates, statistics, PARSIMONY_DELTA_AICC};
-use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 
-use super::helpers::{initial_guesses, successful_pairs};
+use super::fit_pool::{fit_batch, Budget, FitContext, FitPool};
+use super::helpers::successful_pairs;
 
 /// Distinct best-ranked models whose neighbourhood is explored. The leader
 /// contributes every move; the others only their reductions. The best model
@@ -59,28 +56,6 @@ const BUDGET: usize = 16;
 /// Rounds of the search; a round after the first runs only when a
 /// neighbour took the lead.
 const ROUNDS: usize = 2;
-/// Multistarts of a neighbour fit. The warm start carries the parent's
-/// optimum, so the random starts are only a guard against a poor
-/// conversion; the library pass keeps the production budget.
-const NEIGHBOUR_STARTS: usize = 256;
-
-/// The fitted candidate pool, index-aligned: `fits[i]` is `None` when the
-/// fit of `candidates[i]` failed.
-#[derive(Default)]
-pub(super) struct FitPool {
-    pub candidates: Vec<Candidate>,
-    pub fits: Vec<Option<FitResult>>,
-    pub diagnostics: Vec<Option<FitDiagnostics>>,
-    pub warnings: Vec<String>,
-}
-
-/// What every fit of one analysis shares.
-pub(super) struct FitContext<'a> {
-    pub spectrum: &'a Spectrum,
-    pub drt: &'a DrtReport,
-    pub spectrum_id: &'a str,
-    pub config: &'a AnalysisConfig,
-}
 
 /// The condition a fitted neighbour must meet to join the pool.
 #[derive(Clone, Copy, Debug)]
@@ -131,34 +106,6 @@ impl Round {
 }
 
 impl FitPool {
-    /// Fits `candidates` in parallel and appends them to the pool. `warm`
-    /// is index-aligned with `candidates`: an extra initial guess for each.
-    pub fn fit_and_extend(
-        &mut self,
-        context: &FitContext<'_>,
-        candidates: Vec<Candidate>,
-        warm: Vec<Option<ParameterOrder<f64>>>,
-    ) {
-        let results = fit_batch(context, &candidates, &warm);
-        for (candidate, result) in candidates.into_iter().zip(results) {
-            match result {
-                Ok((fit, diagnostics)) => {
-                    self.fits.push(Some(fit));
-                    self.diagnostics.push(Some(diagnostics));
-                }
-                Err(error) => {
-                    self.warnings.push(format!(
-                        "candidate '{}' could not be fitted: {error:#}",
-                        candidate.name
-                    ));
-                    self.fits.push(None);
-                    self.diagnostics.push(None);
-                }
-            }
-            self.candidates.push(candidate);
-        }
-    }
-
     /// Runs the neighbourhood search and keeps the neighbours with Akaike
     /// evidence over the library.
     pub fn explore_neighbourhood(&mut self, context: &FitContext<'_>) {
@@ -209,34 +156,22 @@ impl FitPool {
             if round.len() == 0 {
                 return;
             }
-            let (indices, repair_warm): (Vec<_>, Vec<_>) = round.repairs.into_iter().unzip();
-            let refits = indices
-                .iter()
-                .map(|&index| self.candidates[index].clone())
-                .collect::<Vec<_>>();
-            let warm = repair_warm.into_iter().map(Some).collect::<Vec<_>>();
-            for (index, result) in indices.into_iter().zip(fit_batch(context, &refits, &warm)) {
-                let Ok((fit, diagnostics)) = result else {
-                    continue;
-                };
-                let better = self.fits[index]
-                    .as_ref()
-                    .is_none_or(|current| fit.rss < current.rss);
-                if better {
-                    self.fits[index] = Some(fit);
-                    self.diagnostics[index] = Some(diagnostics);
-                }
-            }
+            let repairs = round
+                .repairs
+                .into_iter()
+                .map(|(index, start)| (index, vec![start]))
+                .collect();
+            self.refit_keep_better(context, repairs, Budget::Warm);
             let window = context.config.decision.parsimony_delta_aicc;
             let mut candidates = Vec::with_capacity(round.new.len());
             let mut warm = Vec::with_capacity(round.new.len());
             let mut admissions = Vec::with_capacity(round.new.len());
             for (candidate, start, admission) in round.new {
                 candidates.push(candidate);
-                warm.push(Some(start));
+                warm.push(vec![start]);
                 admissions.push(admission);
             }
-            let results = fit_batch(context, &candidates, &warm);
+            let results = fit_batch(context, &candidates, &warm, Budget::Warm);
             for ((candidate, result), admission) in
                 candidates.into_iter().zip(results).zip(admissions)
             {
@@ -404,56 +339,6 @@ fn candidate(
         ranges,
         sources: vec!["neighbour".to_string()],
     })
-}
-
-/// Fits `candidates` in parallel with the shared protocol. `warm` is
-/// index-aligned with `candidates`: an extra initial guess for each. A
-/// warm-started fit runs [`NEIGHBOUR_STARTS`] multistarts; the library pass
-/// (no warm start) keeps the configured budget.
-fn fit_batch(
-    context: &FitContext<'_>,
-    candidates: &[Candidate],
-    warm: &[Option<ParameterOrder<f64>>],
-) -> Vec<anyhow::Result<(FitResult, FitDiagnostics)>> {
-    let config = context.config;
-    candidates
-        .par_iter()
-        .zip(warm.par_iter())
-        .map(|(candidate, warm)| {
-            let guess = candidate
-                .ranges
-                .iter()
-                .map(|(lo, hi)| (lo * hi).sqrt())
-                .collect::<Vec<_>>();
-            let mut guesses = initial_guesses(
-                ParameterOrder::from_values(guess),
-                &config.fitting.initial_guesses,
-            );
-            guesses.extend(warm.iter().cloned());
-            let fitting = FitConfig {
-                initial_guesses: guesses,
-                multistarts: if warm.is_some() {
-                    config.fitting.multistarts.min(NEIGHBOUR_STARTS)
-                } else {
-                    config.fitting.multistarts
-                },
-                spectrum_id: context.spectrum_id.to_string(),
-                candidate_id: candidate.circuit.code.clone(),
-                seed_policy: if config.derived_seeds {
-                    SeedPolicy::PerStart
-                } else {
-                    SeedPolicy::RootStream
-                },
-                ..config.fitting.clone()
-            };
-            fit_circuit_with_diagnostics(
-                context.spectrum,
-                &candidate.circuit,
-                &candidate.ranges,
-                &fitting,
-            )
-        })
-        .collect()
 }
 
 /// The neighbour's warm start inside its boxes: the parent's values where

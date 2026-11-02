@@ -128,9 +128,16 @@ pub fn analyze(
             spectrum_id: &imported.provenance.file_name,
             config,
         };
-        let warm = vec![None; generated.len()];
+        let warm = vec![Vec::new(); generated.len()];
         // Candidates are independent: they are fitted in parallel.
         pool.fit_and_extend(&context, generated, warm);
+        if config.nesting_repair {
+            let surviving = pool.repair_nesting(&context);
+            pool.warnings
+                .extend(surviving.into_iter().map(|(outer, inner)| {
+                    format!("nesting inversion: '{outer}' fits worse than its submodel '{inner}'")
+                }));
+        }
         if config.neighbour_search && config.candidates.is_empty() {
             pool.explore_neighbourhood(&context);
         }
@@ -429,20 +436,24 @@ pub fn analyze(
 ///
 mod design;
 mod evidence;
+mod fit_pool;
 mod helpers;
 mod hypotheses;
 mod neighbourhood;
+mod nesting_repair;
 mod reference;
 mod split;
 mod top5_uncertainty;
 
 use evidence::{apply_evidence, reject_ml_disagreement};
+use fit_pool::{FitContext, FitPool};
 use helpers::{propose, selected_candidate_index, successful_pairs};
-use neighbourhood::{FitContext, FitPool};
 
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod tests_neighbourhood;
+#[cfg(test)]
+mod tests_nesting;
 #[cfg(test)]
 mod tests_ranges;

@@ -326,6 +326,10 @@ pub(crate) enum Cmd {
         /// Enable the extended distributed elements (Wog, Wsg, Gf, Gs, Wsph).
         #[arg(long, default_value_t = false)]
         extended_diffusion: bool,
+        /// Disable the nesting repair (no model may fit worse than a model it
+        /// contains).
+        #[arg(long, default_value_t = false)]
+        no_nesting_repair: bool,
         /// Maximum number of elements in structurally generated circuits.
         #[arg(long)]
         max_elements: Option<usize>,

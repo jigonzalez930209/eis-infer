@@ -120,3 +120,26 @@ fn invalid_input_is_rejected() {
     };
     assert!(in_band_form(&circuit, &[1.0, 2.0], empty).is_none());
 }
+
+#[test]
+fn elements_are_matched_across_spellings() {
+    use eis_core::edit::match_elements;
+    let a: Circuit = "R0-p(R1,CPE1)-p(R2,C2)-W1".parse().expect("parses");
+    let b: Circuit = "W9-p(C4,R7)-R5-p(CPE3,R8)".parse().expect("parses");
+    let mut pairs = match_elements(&a.root, &b.root).expect("equal topologies");
+    pairs.sort();
+    assert_eq!(
+        pairs,
+        [
+            ("C2", "C4"),
+            ("CPE1", "CPE3"),
+            ("R0", "R5"),
+            ("R1", "R8"),
+            ("R2", "R7"),
+            ("W1", "W9"),
+        ]
+        .map(|(x, y)| (x.to_string(), y.to_string()))
+    );
+    let other: Circuit = "R0-p(R1,CPE1)-W1".parse().expect("parses");
+    assert!(match_elements(&a.root, &other.root).is_none());
+}

@@ -1,6 +1,7 @@
 //! The admission rule of the neighbourhood search.
 
-use super::neighbourhood::{Admission, FitPool};
+use super::fit_pool::FitPool;
+use super::neighbourhood::Admission;
 use crate::candidates::Candidate;
 use eis_core::Circuit;
 use eis_fit::fitting::{FitResult, ParameterEstimate, ResidualPoint};

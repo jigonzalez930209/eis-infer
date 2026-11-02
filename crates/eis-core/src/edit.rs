@@ -180,3 +180,41 @@ pub fn rebuild(root: Node, named: &NamedValues) -> Option<(Circuit, Vec<f64>)> {
         .collect::<Option<Vec<_>>>()?;
     Some((circuit, values))
 }
+
+/// Pairs the elements of two commutatively equal trees
+/// ([`crate::commutative_signature`]): `(name in a, name in b)` for every
+/// leaf. Children of a series or parallel node are matched by signature;
+/// identical sibling subtrees (two equal arcs) are paired in order, which is
+/// as valid as any other pairing because they are interchangeable. `None`
+/// when the trees are not commutatively equal.
+pub fn match_elements(a: &Node, b: &Node) -> Option<Vec<(String, String)>> {
+    use crate::commutative_signature;
+    match (a, b) {
+        (Node::Element(x), Node::Element(y)) => {
+            (x.kind == y.kind).then(|| vec![(x.name.clone(), y.name.clone())])
+        }
+        (Node::Series(xs), Node::Series(ys)) | (Node::Parallel(xs), Node::Parallel(ys))
+            if std::mem::discriminant(a) == std::mem::discriminant(b) && xs.len() == ys.len() =>
+        {
+            let mut left = xs
+                .iter()
+                .map(|node| (commutative_signature(node), node))
+                .collect::<Vec<_>>();
+            let mut right = ys
+                .iter()
+                .map(|node| (commutative_signature(node), node))
+                .collect::<Vec<_>>();
+            left.sort_by(|p, q| p.0.cmp(&q.0));
+            right.sort_by(|p, q| p.0.cmp(&q.0));
+            let mut pairs = Vec::new();
+            for ((sa, na), (sb, nb)) in left.iter().zip(&right) {
+                if sa != sb {
+                    return None;
+                }
+                pairs.extend(match_elements(na, nb)?);
+            }
+            Some(pairs)
+        }
+        _ => None,
+    }
+}

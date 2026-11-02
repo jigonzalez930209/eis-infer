@@ -2,6 +2,7 @@
 
 mod fixed;
 pub mod neighbours;
+pub mod nesting;
 mod structural;
 
 use eis_core::{Circuit, DataScale, Spectrum};

@@ -86,6 +86,10 @@ pub struct AnalysisConfig {
     /// library pass (`crate::candidates::neighbours`).
     #[serde(default = "default_true")]
     pub neighbour_search: bool,
+    /// Refit every library model that fits worse than a model it contains,
+    /// from the embedding of the submodel's fit (`pipeline::nesting_repair`).
+    #[serde(default = "default_true")]
+    pub nesting_repair: bool,
     /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`): their library tier, their neighbourhood moves, and their use
     /// in the explicit candidate set and the reference circuit. Off by
@@ -169,6 +173,7 @@ impl AnalysisConfig {
             neighbour_search: true,
             candidates: Vec::new(),
             extended_diffusion: false,
+            nesting_repair: true,
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,

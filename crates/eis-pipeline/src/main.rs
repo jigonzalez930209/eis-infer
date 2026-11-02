@@ -54,6 +54,7 @@ fn main() -> anyhow::Result<()> {
             no_neighbours,
             candidates,
             extended_diffusion,
+            no_nesting_repair,
             max_elements,
             top_k,
             max_candidates,
@@ -170,6 +171,7 @@ fn main() -> anyhow::Result<()> {
             config.neighbour_search = !no_neighbours;
             config.candidates = candidates.unwrap_or_default();
             config.extended_diffusion = extended_diffusion;
+            config.nesting_repair = !no_nesting_repair;
             if let Some(value) = max_elements {
                 config.max_elements = value;
             }
