@@ -1,0 +1,36 @@
+{
+  "campaign": "stability-100x20-full",
+  "source_summary": "paper-evaluation/development/stability_100x20/summary.json",
+  "spectra": 100,
+  "missing_spectra": [],
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "starts": 1024,
+  "mode": "quick",
+  "runs": 2000,
+  "status": {
+    "ok": 2000
+  },
+  "workers": 4,
+  "binary": "target/eval/eis"
+}
