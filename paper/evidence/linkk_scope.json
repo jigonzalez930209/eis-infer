@@ -1,0 +1,81 @@
+{
+  "sets": {
+    "first-confirmation": {
+      "spectra": 150,
+      "full_spectrum_lin_kk": {
+        "pass": 138,
+        "conditional_pass": 12
+      },
+      "stored_data_invalid": 0,
+      "full_spectrum_invalid": 0
+    },
+    "confirmation-set-a": {
+      "spectra": 150,
+      "full_spectrum_lin_kk": {
+        "pass": 134,
+        "conditional_pass": 16
+      },
+      "stored_data_invalid": 0,
+      "full_spectrum_invalid": 0
+    },
+    "confirmation-set-b": {
+      "spectra": 150,
+      "full_spectrum_lin_kk": {
+        "pass": 133,
+        "conditional_pass": 17
+      },
+      "stored_data_invalid": 0,
+      "full_spectrum_invalid": 0
+    },
+    "sealed-final-test": {
+      "spectra": 100,
+      "full_spectrum_lin_kk": {
+        "pass": 88,
+        "conditional_pass": 12
+      },
+      "stored_data_invalid": 0,
+      "full_spectrum_invalid": 0
+    },
+    "prospective-test": {
+      "spectra": 100,
+      "full_spectrum_lin_kk": {
+        "pass": 60,
+        "fail": 18,
+        "conditional_pass": 22
+      },
+      "stored_data_invalid": 14,
+      "full_spectrum_invalid": 18
+    }
+  },
+  "differences": [
+    {
+      "set": "prospective-test",
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "0-5-wt-grep-24h",
+      "stored_state": "parameters_not_identifiable",
+      "full_spectrum_lin_kk": "fail"
+    },
+    {
+      "set": "prospective-test",
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mx-w-mx-eco-sapndex-black-0-1mm-1",
+      "stored_state": "library_insufficient",
+      "full_spectrum_lin_kk": "fail"
+    },
+    {
+      "set": "prospective-test",
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mxene-ecoflex-5pct-2-01",
+      "stored_state": "library_insufficient",
+      "full_spectrum_lin_kk": "fail"
+    },
+    {
+      "set": "prospective-test",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_25C01-0192",
+      "stored_state": "library_insufficient",
+      "full_spectrum_lin_kk": "fail"
+    }
+  ],
+  "notes": "eis diagnose runs quality control and Lin-KK on the full ingested spectrum; the stored state uses Lin-KK on the modelling subset of the split."
+}
