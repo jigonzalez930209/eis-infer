@@ -119,6 +119,10 @@ exact/canonical rates are conservative lower bounds on topological agreement.
 
 ## S6. Certified-reference breakdown (BatteryDEV held-out)
 
+The reference circuit is fitted with the same protocol but outside the ranking, so it audits the answer without changing it. A reference is certified when its fit converged, carries a finite ΔAICc and relative RMSE, and has a positive parameter count. A dominance claim is certified only when both sides are certified, the selected relative RMSE is inside the acceptance band, and the selected AICc is at least eight units better than the reference.
+
+The **certified positive relation (CPR)** is the number of answered spectra whose reference is the selection (identical, canonically equivalent, indistinguishable, or certified-dominated by the selection), divided by the answered spectra that have a reference. The historical rule, which omits the certification filter, is reported only as a sensitivity analysis. An abstention never enters the numerator. In this paper the CPR is a secondary reference diagnostic; the main evidence is stability, prediction and identifiability. On development material the CPR is {{R-DEV-CPR}}; on the held-out front it is {{R-HELD-CPR}}, with {{R-HELD-INCONCLUSIVE}} comparisons inconclusive because the reference fit is not certified, and the historical rule would report {{R-HELD-HISTORICAL}}. The held-out result therefore says that most reference fits cannot support a dominance claim, not that the framework fails to fit.
+
 | quantity | count |
 | --- | ---: |
 | total | 80 |
@@ -207,6 +211,15 @@ Bootstrap instability: sensitivity 80.0 % (4/5), specificity 51.6 %
 two and five cases. The local warning flags half of the parameters; it is a screen,
 not a profile-likelihood test. The diagnostic states of the main text are therefore screening states, not
 a classifier calibrated against a ground truth of identifiability.
+
+A check against known parameters: in the identifiability campaign, 11 synthetic
+`frozen500` spectra have the generating circuit in their Top-5 with the same spelling. Of
+their parameters, 28 of 29 `within_model_stable` parameters lie within 10 % of the generating
+value (median relative error 0.17 %), and 12 of 17 `topology_dependent` parameters
+(median 0.7 %, 90th percentile 28 %); no bound-limited or non-identifiable parameter
+falls in this subset (`paper/evidence/identifiability_truth.json`,
+`scripts/paper/identifiability_truth.py`). The check is consistent with the screen but too
+small to validate it.
 
 The 150-spectrum per-model campaign in the main text is a separate screening
 campaign at 128 starts, 20 bootstrap samples and 11 profile points (final table 8, `paper/tables/final/table08_identifiability.md`);
@@ -350,6 +363,17 @@ spectra answered {{R-NATIVE-147-ENGINE}} (EIS-Infer) vs {{R-NATIVE-147-AUTOEIS}}
 {{R-NATIVE-147-ENGINE-TRUTH}} vs {{R-NATIVE-147-AUTOEIS-TRUTH}}; the 14-spectrum equal-CPU subset answered {{R-EQUALCPU-14-ENGINE}} vs {{R-EQUALCPU-14-AUTOEIS}} at
 60 CPU-s per process. AutoEIS reached the CPU cap on all 14 spectra on the evaluation machine; because the cap is in CPU
 seconds, this count depends on the speed of the machine.
+
+**Table S5. Native workflow and equal-CPU subset.** Each tool uses its own candidates, rule and
+budget, so these rows test operational compatibility, not performance. AutoEIS cannot express
+the W, Wo, Ws and Gerischer families; those families are unsupported by it, not failed. The
+equal-CPU count depends on the speed of the machine, because the cap is in CPU seconds, and the
+full-sample equal-CPU extension was not run.
+
+| track | tool | sample | result |
+| --- | --- | ---: | --- |
+| native workflow | AutoEIS 0.0.44 | 147 | answered {{R-NATIVE-147-ENGINE}} vs {{R-NATIVE-147-AUTOEIS}}; truth {{R-NATIVE-147-ENGINE-TRUTH}} vs {{R-NATIVE-147-AUTOEIS-TRUTH}} |
+| equal-CPU subset | AutoEIS 0.0.44 | 14 | answered {{R-EQUALCPU-14-ENGINE}} vs {{R-EQUALCPU-14-AUTOEIS}} at 60 CPU-s |
 
 `perform_full_analysis` is not implemented in 0.0.44; the step-by-step path
 is used and the budget reduction is declared.
@@ -558,6 +582,28 @@ answered-spectrum count. A spectrum is unanswered when its training subset is
 structurally insufficient or its status is `Rejected`: in set B the six unanswered
 spectra are the five `TrainSubsetInsufficient` and one rejected `LibraryInsufficient`,
 in set C the four `TrainSubsetInsufficient`.
+
+### How often the validity cascade reaches `Resolved`
+
+`scripts/campaigns_v03/state_analysis.py` re-runs the validity cascade offline on every stored
+single-seed report and reproduces the engine's state in 7471 of 7471 runs
+(`paper/evidence/state_analysis.json`). The table gives the runs that reach `Resolved` with the
+engine's cascade and with three variants: the topology-dependence check restricted to the AICc
+support set (ΔAICc ≤ 8), that check removed, and both it and the primary-identifiability check
+removed. The re-evaluation row covers sets A, B and C, whose runs use a frequency split.
+
+| dataset | runs | engine | support set | no topology check | no topology or identifiability check |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| held-out | 80 | 24 | 57 | 64 | 80 |
+| measured development | 2254 | 183 | 740 | 1417 | 2239 |
+| external | 629 | 20 | 281 | 455 | 626 |
+| synthetic development | 708 | 28 | 129 | 514 | 676 |
+| design 300 x 11 | 3300 | 154 | 998 | 2019 | 3280 |
+| re-evaluation sets | 400 | 1 | 1 | 1 | 2 |
+| prospective test | 100 | 0 | 0 | 1 | 1 |
+
+On the design sample, 169 of 300 spectra receive the same validity state in all
+11 seeds.
 
 ### Consensus axis on the critical 100 × 20 sample
 

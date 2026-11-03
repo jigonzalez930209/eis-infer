@@ -471,18 +471,16 @@ def impedancepy_same_topology() -> dict:
 
 
 def fig06_external() -> None:
-    """External controls: four panels, each a rate with its denominator."""
+    """External controls: three panels, each a rate with its denominator."""
     equation = load(EXT / "equation_equivalence" / "summary.json")
     pyimpspec = load(EXT / "pyimpspec_same_topology" / "summary.json")
     impedance = impedancepy_same_topology()
     autoeis_same = load(EXT / "external_controls" / "autoeis_same_topology" / "summary.json")
     harmonized = load(EXT / "harmonized_150" / "summary.json")
-    native = load(EXT / "autoeis_native_147" / "summary.json")
-    engine = load(ROOT / "paper" / "evidence" / "autoeis_native_147" / "engine_summary.json")
-    fig, axes = plt.subplots(2, 2, figsize=(8.4, 6.0))
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.6))
 
     # A: equation equivalence, every element far below the 1e-6 tolerance.
-    ax = axes[0, 0]
+    ax = axes[0]
     elements = list(equation["by_element"])
     errors = [max(equation["by_element"][name]["max_relative_complex"], 1e-17) for name in elements]
     ax.bar(elements, errors, color=BLUE)
@@ -496,7 +494,7 @@ def fig06_external() -> None:
             transform=ax.transAxes, fontsize=6, color=GREY)
 
     # B: same-topology fitting, success rate per tool (all fit).
-    ax = axes[0, 1]
+    ax = axes[1]
     rows = [("pyimpspec", pyimpspec["successful"], pyimpspec["attempted"])]
     if impedance is not None:
         rows.append(("impedance.py", impedance["successful"], impedance["attempted"]))
@@ -513,7 +511,7 @@ def fig06_external() -> None:
             transform=ax.transAxes, fontsize=6, color=GREY)
 
     # C: harmonized ranking, same seven candidates, same RMSE rule.
-    ax = axes[1, 0]
+    ax = axes[2]
     n = harmonized["spectra"]
     aicc = load(EXT / "harmonized_150" / "aicc_rescore.json")["exact"]["aicc_shared"]
     labels = ["EIS-Infer\ntruth\n(min-RMSE)", "AutoEIS\ntruth\n(min-RMSE)", "EIS-Infer\ntruth\n(AICc)", "tools agree\non top-1"]
@@ -529,26 +527,11 @@ def fig06_external() -> None:
     ax.text(0.0, -0.3, "same 7 candidates and the same stored fits; only the ranking rule changes",
             transform=ax.transAxes, fontsize=6, color=GREY)
 
-    # D: native workflow, each tool with its own candidates and rule.
-    ax = axes[1, 1]
-    n = native["attempted"]
-    labels = ["EIS-Infer\nanswered", "AutoEIS\nanswered", "EIS-Infer\ntruth", "AutoEIS\ntruth"]
-    values = [engine["answered"], native["successful"], engine["canonical_matches"], native["canonical_matches"]]
-    pcts = [100.0 * v / n for v in values]
-    bars = ax.bar(labels, pcts, color=[BLUE, GREY, BLUE, ORANGE])
-    ax.set_ylim(0, 115)
-    ax.set_ylabel(f"spectra (%, n = {n})")
-    for bar, v in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{v}/{n}", ha="center", fontsize=6)
-    ax.set_title("D  Native workflow (each tool's own rule)", loc="left", weight="bold", fontsize=8)
-    ax.text(0.0, -0.22, "truth = top model matches the generating circuit (canonical)",
-            transform=ax.transAxes, fontsize=6, color=GREY)
-
     for ax in axes.flat:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.tick_params(labelsize=6)
-    fig.suptitle("External controls: fitting agrees across tools; the choice of circuit does not", fontsize=9)
+    fig.suptitle("External controls: fitting agrees across tools; the choice of circuit depends on the rule", fontsize=9)
     fig.tight_layout()
     save(fig, "fig06_external")
 
