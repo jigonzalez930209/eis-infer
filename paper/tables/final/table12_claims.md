@@ -2,17 +2,17 @@
 
 | claim | evidence ID | value | scope | status |
 | --- | --- | --- | --- | --- |
-| Corrected set B confirmation coverage | `R-CORR2-COVERAGE` | 96.0 % (144/150) | corrected-confirmation-2 | certified |
-| Corrected set B median train-only relative RMSE | `R-CORR2-RMSE` | 5.29e-3 | corrected-confirmation-2 | certified |
-| Corrected set B Top-5 truth | `R-CORR2-TOP5` | 90.0 % (9/10) | corrected-confirmation-2 | certified |
+| Confirmation set B confirmation coverage | `R-CORR2-COVERAGE` | 96.0 % (144/150) | confirmation-set-b | certified |
+| Confirmation set B median train-only relative RMSE | `R-CORR2-RMSE` | 5.10e-3 | confirmation-set-b | certified |
+| Confirmation set B Top-5 truth | `R-CORR2-TOP5` | 90.0 % (9/10) | confirmation-set-b | certified |
 | Sealed final test coverage | `R-FINAL-COVERAGE` | 96.0 % (96/100) | sealed-final-test | certified |
 | Sealed final test median train-only relative RMSE | `R-FINAL-RMSE` | 6.14e-3 | sealed-final-test | certified |
 | Sealed final test Top-5 truth | `R-FINAL-TOP5` | 100.0 % (6/6) | sealed-final-test | certified |
-| First confirmation coverage | `R-FIRST-COVERAGE` | 86.7 % (130/150) | first-confirmation | certified |
-| First confirmation Top-5 truth on the labelled subset | `R-FIRST-TOP5` | 100.0 % (20/20) | first-confirmation | certified |
-| Seed-stable canonical topology | `R-SEED-CANONICAL` | 32.0 % (32/100) | seed_stability | certified |
-| Seed-stable canonical top-1 | `R-SEED-TOP1` | 25.0 % (25/100) | seed_stability | certified |
-| Development certified positive relation | `R-DEV-CPR` | 77.3 % (2 264/2 928) | development | certified |
-| Held-out certified positive relation | `R-HELD-CPR` | 20.0 % (16/80) | internal_held_out | certified |
+| First confirmation coverage | `R-FIRST-COVERAGE` | 97.3 % (146/150) | first-confirmation | certified |
+| First confirmation Top-5 truth on the labelled subset | `R-FIRST-TOP5` | 95.0 % (19/20) | first-confirmation | certified |
+| Seed-stable canonical topology | `R-SEED-CANONICAL` | 49.0 % (49/100) | seed_stability | certified |
+| Seed-stable canonical top-1 | `R-SEED-TOP1` | 39.0 % (39/100) | seed_stability | certified |
+| Development certified positive relation | `R-DEV-CPR` | 84.5 % (2 474/2 928) | development | certified |
+| Held-out certified positive relation | `R-HELD-CPR` | 32.5 % (26/80) | internal_held_out | certified |
 
 Every value resolves to `paper/results_registry.json`.

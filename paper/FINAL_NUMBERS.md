@@ -12,156 +12,151 @@ the primary evidence.
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-DEV-COVERAGE | Development coverage | 98.6 % (2 928/2 969); 95 % CI 98.1–99.0 |
-| R-DEV-HISTORICAL | Development historical functional rule (all reports) | 96.7 % (2 872/2 969); 95 % CI 96.0–97.3 |
-| R-DEV-CPR | Development certified positive relation | 77.3 % (2 264/2 928); 95 % CI 75.8–78.8 |
-| R-DEV-INCONCLUSIVE | Development inconclusive comparisons | 20.0 % (585/2 928) |
+| R-DEV-COVERAGE | Development coverage | 98.9 % (2 928/2 962); 95 % CI 98.4–99.2 |
+| R-DEV-HISTORICAL | Development historical functional rule (all reports) | 98.0 % (2 904/2 962); 95 % CI 97.5–98.5 |
+| R-DEV-CPR | Development certified positive relation | 84.5 % (2 474/2 928); 95 % CI 83.1–85.8 |
+| R-DEV-INCONCLUSIVE | Development inconclusive comparisons | 14.2 % (417/2 928); 95 % CI 13.0–15.6 |
 | R-HELD-COVERAGE | Held-out coverage | 100.0 % (80/80); 95 % CI 95.4–100.0 |
-| R-HELD-HISTORICAL | Held-out historical functional rule | 95.0 % (76/80); 95 % CI 87.8–98.0 |
-| R-HELD-CPR | Held-out certified positive relation | 20.0 % (16/80); 95 % CI 12.7–30.0 |
-| R-HELD-INCONCLUSIVE | Held-out inconclusive comparisons | 77.5 % (62/80) |
-| R-EXT-COVERAGE | External unlabeled coverage | 98.4 % (626/636); 95 % CI 97.1–99.1 |
+| R-HELD-HISTORICAL | Held-out historical functional rule | 98.8 % (79/80); 95 % CI 93.3–99.8 |
+| R-HELD-CPR | Held-out certified positive relation | 32.5 % (26/80); 95 % CI 23.2–43.4 |
+| R-HELD-INCONCLUSIVE | Held-out inconclusive comparisons | 66.2 % (53/80); 95 % CI 55.4–75.7 |
+| R-EXT-COVERAGE | External unlabeled coverage | 99.5 % (626/629); 95 % CI 98.6–99.8 |
 
 ## Identifiability
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-DEV-NONID | Development non-identifiable answered spectra | 50.5 % (1 479/2 928); 95 % CI 48.7–52.3 |
-| R-HELD-NONID | Held-out non-identifiable answered spectra | 38.8 % (31/80); 95 % CI 28.8–49.7 |
-| R-EXT-NONID | External unlabeled non-identifiable answered spectra | 30.7 % (192/626); 95 % CI 27.2–34.4 |
-| R-POOLED-NONID | Pooled non-identifiable answered spectra | 46.8 % (1 702/3 634); 95 % CI 45.2–48.5 |
+| R-DEV-NONID | Development non-identifiable answered spectra | 27.0 % (792/2 928); 95 % CI 25.5–28.7 |
+| R-HELD-NONID | Held-out non-identifiable answered spectra | 23.8 % (19/80); 95 % CI 15.8–34.1 |
+| R-EXT-NONID | External unlabeled non-identifiable answered spectra | 29.9 % (187/626); 95 % CI 26.4–33.6 |
+| R-POOLED-NONID | Pooled non-identifiable answered spectra | 27.5 % (998/3 634); 95 % CI 26.0–28.9 |
 
 ## Seed stability (100 spectra × 11 seeds = 1 100 runs)
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-SEED-TOP1 | Seed-stable canonical top-1 | 25.0 % (25/100) |
-| R-SEED-CANONICAL | Seed-stable canonical topology | 32.0 % (32/100) |
-| R-SEED-CLASS | Seed-stable class | 34.0 % (34/100) |
-| R-SEED42-BEST | Spectra where seed 42 is the best seed | 10.0 % (10/100) |
-| R-ALIAS-ONLY | Alias-only stability transitions | 7 |
-| R-ALIAS-SELECTED | Selected-circuit alias reductions | 20 |
-| R-ALIAS-CANDIDATES | Candidate-pool aliases | 104 |
-| R-QUADRANT-SS | Stable topology and stable parameters | 22 |
-| R-QUADRANT-SU | Stable topology and unstable parameters | 3 |
-| R-QUADRANT-US | Unstable topology and stable parameters | 64 |
-| R-QUADRANT-UU | Unstable topology and unstable parameters | 11 |
+| R-SEED-TOP1 | Seed-stable canonical top-1 | 39.0 % (39/100); 95 % CI 30.0–48.8 |
+| R-SEED-CANONICAL | Seed-stable canonical topology | 49.0 % (49/100); 95 % CI 39.4–58.7 |
+| R-SEED-CLASS | Seed-stable class | 50.0 % (50/100); 95 % CI 40.4–59.6 |
+| R-SEED42-BEST | Spectra where seed 42 is the best seed | 13.0 % (13/100); 95 % CI 7.8–21.0 |
+| R-ALIAS-ONLY | Alias-only stability transitions | 10 |
+| R-ALIAS-SELECTED | Selected-circuit alias reductions | 18 |
+| R-ALIAS-CANDIDATES | Candidate-pool aliases | 127 |
+| R-QUADRANT-SS | Stable topology and stable parameters | 39 |
+| R-QUADRANT-SU | Stable topology and unstable parameters | 0 |
+| R-QUADRANT-US | Unstable topology and stable parameters | 57 |
+| R-QUADRANT-UU | Unstable topology and unstable parameters | 4 |
 
 ## Critical 100 × 20 battery stress test
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-STAB-20-TOP1 | Production Top-1 stable in all 20 seeds | 35/100 (35.0 %) |
-| R-STAB-20-RAW-TOP5 | Raw AICc Top-5 stable in all 20 seeds | 14/100 (14.0 %) |
-| R-STAB-20-PROD-TOP5 | Production Top-5 stable in all 20 seeds | 22/100 (22.0 %) |
-| R-STAB-20-JACCARD-RAW | Median raw Top-5 Jaccard | 0.846 |
-| R-STAB-20-JACCARD-PROD | Median production Top-5 Jaccard | 0.907 |
-| R-STAB-20-ENTROPY | Median seed entropy (nats) | 0.325 |
-| R-STAB-20-MODAL | Median modal frequency | 0.90 |
+| R-STAB-20-TOP1 | Critical 100x20 production Top-1 stable | 46/100 |
+| R-STAB-20-RAW-TOP5 | Critical 100x20 raw Top-5 stable | 17/100 |
+| R-STAB-20-PROD-TOP5 | Critical 100x20 production Top-5 stable | 17/100 |
+| R-STAB-20-JACCARD-RAW | Critical 100x20 median raw Top-5 Jaccard | 0.776 |
+| R-STAB-20-JACCARD-PROD | Critical 100x20 median production Top-5 Jaccard | 0.765 |
+| R-STAB-20-ENTROPY | Critical 100x20 median seed entropy | 0.199 |
+| R-STAB-20-MODAL | Critical 100x20 median modal frequency | 0.95 |
 
 ## Design and replication stability (11 seeds)
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-DESIGN-300-CANONICAL | 300 × 11 design canonical Top-1 stable | 53.0 % (159/300) |
-| R-DESIGN-300-TOP5 | 300 × 11 design raw Top-5 stable | 13.3 % (40/300) |
-| R-DESIGN-300-JACCARD | 300 × 11 design median Top-5 Jaccard | 0.667 |
-| R-REPLICATION-150-CANONICAL | 150 × 11 replication canonical Top-1 stable | 54.0 % (81/150) |
-| R-REPLICATION-150-TOP5 | 150 × 11 replication raw Top-5 stable | 16.7 % (25/150) |
-| R-REPLICATION-150-JACCARD | 150 × 11 replication median Top-5 Jaccard | 0.667 |
+| R-DESIGN-300-CANONICAL | 300x11 design canonical Top-1 stable | 53.0 % (159/300); 95 % CI 47.4–58.6 |
+| R-DESIGN-300-TOP5 | 300x11 design raw Top-5 stable | 24.7 % (74/300); 95 % CI 20.1–29.8 |
+| R-DESIGN-300-JACCARD | 300x11 design median Top-5 Jaccard | 0.667 |
+| R-REPLICATION-150-CANONICAL | 150x11 replication canonical Top-1 stable | 48.0 % (72/150); 95 % CI 40.2–55.9 |
+| R-REPLICATION-150-TOP5 | 150x11 replication raw Top-5 stable | 20.0 % (30/150); 95 % CI 14.4–27.1 |
+| R-REPLICATION-150-JACCARD | 150x11 replication median Top-5 Jaccard | 0.667 |
 
-## Full corpus descriptive pass (2026-10-31)
+## Full corpus descriptive pass
 
 Descriptive `quick` pass over all 142,691 spectra. Not used by the
 confirmation or final-test primary evidence.
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-CORPUS-SPECTRA | Spectra | 142 691 |
-| R-CORPUS-ANSWERED | Answered | 132 144 |
-| R-CORPUS-ABSTAINED | Abstained | 7.39 % (10 547/142 691) |
-| R-CORPUS-VALID | Valid | 65 234 |
-| R-CORPUS-QUALIFIED | Qualified | 66 910 |
-| R-CORPUS-REJECTED | Rejected | 10 547 |
-| R-CORPUS-REAL-ABSTAINED | Real spectra abstained | 16.89 % (9 825/58 179) |
-| R-CORPUS-SYNTHETIC-ABSTAINED | Synthetic spectra abstained | 0.85 % (722/84 512) |
-| R-CORPUS-KK-FAIL | Lin-KK failures | 5.33 % (7 606/142 691) |
-| R-CORPUS-ERRORS | Errors | 0 |
+| R-CORPUS-SPECTRA | Full-corpus descriptive pass: spectra | 142 691 |
+| R-CORPUS-ANSWERED | Full-corpus descriptive pass: answered | 132 686 |
+| R-CORPUS-ABSTAINED | Full-corpus descriptive pass: abstained | 7.01 % (10 005/142 691); 95 % CI 6.9–7.1 |
+| R-CORPUS-VALID | Full-corpus descriptive pass: Valid | 80 135 |
+| R-CORPUS-QUALIFIED | Full-corpus descriptive pass: Qualified | 52 551 |
+| R-CORPUS-REJECTED | Full-corpus descriptive pass: Rejected | 10 005 |
+| R-CORPUS-REAL-ABSTAINED | Full-corpus descriptive pass: real abstained | 16.55 % (9 630/58 179); 95 % CI 16.3–16.9 |
+| R-CORPUS-SYNTHETIC-ABSTAINED | Full-corpus descriptive pass: synthetic abstained | 0.44 % (375/84 512); 95 % CI 0.4–0.5 |
+| R-CORPUS-KK-FAIL | Full-corpus descriptive pass: Lin-KK failures | 5.33 % (7 606/142 691); 95 % CI 5.2–5.4 |
+| R-CORPUS-ERRORS | Full-corpus descriptive pass: errors | 0 |
 
-The 2026-10-25 snapshot answered 131,056 and abstained on 11,635 (8.15 %).
-The difference is the quick candidate set; the primary full-mode evidence uses
-the 24-candidate set and is unchanged. Lin-KK is identical.
 
 ## Identifiability (raw AICc Top-5)
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-IDENT-SPECTRA | Spectra | 150 |
-| R-IDENT-MODELS | Models | 750 |
-| R-IDENT-PARAMS | Parameters | 5 956 |
-| R-IDENT-STABLE | Within-model stable | 2 267 |
-| R-IDENT-TOPOLOGY | Topology-dependent | 2 599 |
-| R-IDENT-BOUND | Bound-limited | 295 |
-| R-IDENT-NONID | Not identifiable | 795 |
-| R-IDENT-BOOTSTRAP | Bootstrap success | 70.7 % (10 602/15 000) |
-| R-IDENT-PROFILES | Finite profile likelihoods | 97.1 % (5 782/5 956) |
-| R-IDENT-TOPO-SPECTRA | Spectra with at least one topology-dependent parameter | 146/150 |
+| R-IDENT-SPECTRA | Spectra in the per-model campaign | 150 |
+| R-IDENT-MODELS | Models in the per-model campaign | 750 |
+| R-IDENT-PARAMS | Parameters in the per-model campaign | 6 096 |
+| R-IDENT-STABLE | Within-model stable parameters | 2 906 |
+| R-IDENT-TOPOLOGY | Topology-dependent parameters | 2 113 |
+| R-IDENT-BOUND | Bound-limited parameters | 300 |
+| R-IDENT-NONID | Not-identifiable parameters | 777 |
+| R-IDENT-BOOTSTRAP | Bootstrap success | 65.4 % (9 805/15 000); 95 % CI 64.6–66.1 |
+| R-IDENT-PROFILES | Finite profile likelihoods | 97.9 % (5 968/6 096); 95 % CI 97.5–98.2 |
+| R-IDENT-TOPO-SPECTRA | Spectra with at least one topology-dependent parameter | 140/150 |
 
 ## Predictive validation (24 spectra × 9 schemes = 216 runs)
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-FH-INTERLEAVED-COVERAGE | Frequency holdout interleaved coverage | 100.0 % (24/24) |
-| R-FH-INTERLEAVED-RMSE | Frequency holdout interleaved median relative RMSE | 4.51e-3 |
-| R-FH-BLOCK-COVERAGE | Frequency holdout block coverage | 79.2 % (19/24) |
+| R-FH-INTERLEAVED-COVERAGE | Frequency holdout interleaved coverage | 100.0 % (24/24); 95 % CI 86.2–100.0 |
+| R-FH-INTERLEAVED-RMSE | Frequency holdout interleaved median relative RMSE | 4.61e-3 |
+| R-FH-BLOCK-COVERAGE | Frequency holdout block coverage | 79.2 % (19/24); 95 % CI 59.5–90.8 |
 | R-FH-BLOCK-RMSE | Frequency holdout block median relative RMSE | 1.24e-3 |
-| R-FH-HIGH-TAIL-COVERAGE | Frequency holdout high_tail coverage | 100.0 % (24/24) |
-| R-FH-HIGH-TAIL-RMSE | Frequency holdout high_tail median relative RMSE | 3.67e-2 |
-| R-FH-LOW-TAIL-COVERAGE | Frequency holdout low_tail coverage | 100.0 % (24/24) |
-| R-FH-LOW-TAIL-RMSE | Frequency holdout low_tail median relative RMSE | 2.40e-2 |
-| R-FH-RANDOM-1-COVERAGE | Frequency holdout random-1 coverage | 95.8 % (23/24) |
-| R-FH-RANDOM-5-COVERAGE | Frequency holdout random-5 coverage | 91.7 % (22/24) |
-| R-FH-PROD-EVALUATED | Held-frequency production evaluated | 198/216 |
-| R-FH-AICC-EVALUATED | Held-frequency AICc-winner evaluated | 216/216 |
-| R-FH-PROD-RMSE | Held-frequency production median relative RMSE | 3.08e-3 |
-| R-FH-AICC-RMSE | Held-frequency AICc-winner median relative RMSE | 4.12e-3 |
+| R-FH-HIGH-TAIL-COVERAGE | Frequency holdout high_tail coverage | 100.0 % (24/24); 95 % CI 86.2–100.0 |
+| R-FH-HIGH-TAIL-RMSE | Frequency holdout high_tail median relative RMSE | 3.44e-2 |
+| R-FH-LOW-TAIL-COVERAGE | Frequency holdout low_tail coverage | 100.0 % (24/24); 95 % CI 86.2–100.0 |
+| R-FH-LOW-TAIL-RMSE | Frequency holdout low_tail median relative RMSE | 2.28e-2 |
+| R-FH-RANDOM-1-COVERAGE | Frequency holdout random-1 coverage | 95.8 % (23/24); 95 % CI 79.8–99.3 |
+| R-FH-RANDOM-5-COVERAGE | Frequency holdout random-5 coverage | 91.7 % (22/24); 95 % CI 74.2–97.7 |
+| R-FH-PROD-EVALUATED | Frequency holdout production evaluated | 198/216 |
+| R-FH-AICC-EVALUATED | Frequency holdout AICc-winner evaluated | 216/216 |
+| R-FH-PROD-RMSE | Held-frequency production median relative RMSE | 2.36e-3 |
+| R-FH-AICC-RMSE | Held-frequency AICc-winner median relative RMSE | 3.41e-3 |
 
 ## Evaluation history
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-FIRST-COVERAGE | First confirmation coverage | 86.7 % (130/150) |
-| R-FIRST-RMSE | First confirmation median train-only relative RMSE | 2.49e-3 |
-| R-FIRST-TOP5 | First confirmation Top-5 truth on the labelled subset | 100.0 % (20/20) |
-| R-REPLAY-COVERAGE | Diagnostic replay coverage | 100.0 % (150/150) |
-| R-REPLAY-RMSE | Diagnostic replay median train-only relative RMSE | 4.31e-3 |
-| R-CORR1-COVERAGE | Corrected set A coverage | 54.7 % (82/150) |
-| R-CORR1-RMSE | Corrected set A median train-only relative RMSE | 7.52e-3 |
-| R-CORR1-TRAIN | Corrected set A train-subset-insufficient spectra | 45.3 % (68/150) |
-| R-CORR2-COVERAGE | Corrected set B coverage | 96.0 % (144/150) |
-| R-CORR2-RMSE | Corrected set B median train-only relative RMSE | 5.29e-3 |
-| R-CORR2-TOP1 | Corrected set B Top-1 truth | 50.0 % (5/10) |
-| R-CORR2-TOP5 | Corrected set B Top-5 truth | 90.0 % (9/10) |
-| R-CORR2-MRR | Corrected set B mean reciprocal rank | 0.642 |
-| R-CORR2-TRAIN | Corrected set B train-subset-insufficient spectra | 3.3 % (5/150) |
-| R-FINAL-COVERAGE | Sealed final test coverage | 96.0 % (96/100) |
+| R-FIRST-COVERAGE | First confirmation coverage | 97.3 % (146/150); 95 % CI 93.3–99.0 |
+| R-FIRST-RMSE | First confirmation median train-only relative RMSE | 4.70e-3 |
+| R-FIRST-TOP5 | First confirmation Top-5 truth on the labelled subset | 95.0 % (19/20); 95 % CI 76.4–99.1 |
+| R-CORR1-COVERAGE | Confirmation set A confirmation coverage | 96.7 % (145/150); 95 % CI 92.4–98.6 |
+| R-CORR1-RMSE | Confirmation set A median train-only relative RMSE | 4.88e-3 |
+| R-CORR1-TRAIN | Confirmation set A train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
+| R-CORR2-COVERAGE | Confirmation set B confirmation coverage | 96.0 % (144/150); 95 % CI 91.5–98.2 |
+| R-CORR2-RMSE | Confirmation set B median train-only relative RMSE | 5.10e-3 |
+| R-CORR2-TOP1 | Confirmation set B Top-1 truth | 50.0 % (5/10); 95 % CI 23.7–76.3 |
+| R-CORR2-TOP5 | Confirmation set B Top-5 truth | 90.0 % (9/10); 95 % CI 59.6–98.2 |
+| R-CORR2-MRR | Confirmation set B mean reciprocal rank | 0.667 |
+| R-CORR2-TRAIN | Confirmation set B train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
+| R-FINAL-COVERAGE | Sealed final test coverage | 96.0 % (96/100); 95 % CI 90.2–98.4 |
 | R-FINAL-RMSE | Sealed final test median train-only relative RMSE | 6.14e-3 |
-| R-FINAL-TOP5 | Sealed final test Top-5 truth | 100.0 % (6/6) |
-| R-FINAL-TRAIN | Sealed final test train-subset-insufficient spectra | 4.0 % (4/100) |
+| R-FINAL-TOP5 | Sealed final test Top-5 truth | 100.0 % (6/6); 95 % CI 61.0–100.0 |
+| R-FINAL-TRAIN | Sealed final test train-subset-insufficient spectra | 4.0 % (4/100); 95 % CI 1.6–9.8 |
 
 ## Certification and ablations
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-CERT-HELDOUT-SEL-ONLY | Held-out certified selection with uncertified reference | 61.3 % (49/80) |
-| R-B7-DEV-CPR | B7 no-abstention development CPR | 77.1 % (2 290/2 969); 95 % CI 75.6–78.6 |
-| R-PARSIMONY-CHANGES | Development selections changed without diffusion protection | 12.9 % (377/2 928) |
-| R-PARSIMONY-CANONICAL-ON | Development canonical agreement with diffusion protection | 58.4 % (764/1 308) |
-| R-PARSIMONY-CANONICAL-OFF | Development canonical agreement without diffusion protection | 59.6 % (780/1 308) |
-| R-PARSIMONY-CLASS-ON | Development class agreement with diffusion protection | 60.5 % (791/1 308) |
-| R-PARSIMONY-CLASS-OFF | Development class agreement without diffusion protection | 61.9 % (810/1 308) |
-| R-PARSIMONY-DIFFUSION-ON | Development diffusion-containing selection with protection | 35.3 % (1 035/2 928) |
-| R-PARSIMONY-DIFFUSION-OFF | Development diffusion-containing selection without protection | 39.1 % (1 144/2 928) |
+| R-CERT-HELDOUT-SEL-ONLY | Held-out certified selection with uncertified reference | 46.2 % (37/80); 95 % CI 35.7–57.1 |
+| R-B7-DEV-CPR | B7 no-abstention development CPR | 84.0 % (2 487/2 962); 95 % CI 82.6–85.2 |
+| R-PARSIMONY-CHANGES | Development selections changed without diffusion protection | 0.1 % (3/2 928); 95 % CI 0.0–0.3 |
+| R-PARSIMONY-CANONICAL-ON | Development canonical agreement with diffusion protection | 58.8 % (770/1 309); 95 % CI 56.1–61.5 |
+| R-PARSIMONY-CANONICAL-OFF | Development canonical agreement without diffusion protection | 60.8 % (796/1 309); 95 % CI 58.1–63.4 |
+| R-PARSIMONY-CLASS-ON | Development class agreement with diffusion protection | 62.0 % (812/1 309); 95 % CI 59.4–64.6 |
+| R-PARSIMONY-CLASS-OFF | Development class agreement without diffusion protection | 63.9 % (837/1 309); 95 % CI 61.3–66.5 |
+| R-PARSIMONY-DIFFUSION-ON | Development diffusion-containing selection with protection | 40.0 % (1 171/2 928); 95 % CI 38.2–41.8 |
+| R-PARSIMONY-DIFFUSION-OFF | Development diffusion-containing selection without protection | 42.0 % (1 229/2 928); 95 % CI 40.2–43.8 |
 
 ## External controls
 
@@ -172,21 +167,21 @@ the 24-candidate set and is unchanged. Lin-KK is identical.
 | R-AUTOEIS-NATIVE-TOP1 | AutoEIS native canonical top-1 | 16.7 % (1/6) |
 | R-AUTOEIS-NATIVE-CLASS | AutoEIS native class top-1 | 33.3 % (2/6) |
 | R-IMP-RSS-OURS | impedance.py control: workspace median relative RSS | 3.111e-5 |
-| R-EQ-SUCCESS | pyimpspec equation-equivalence vectors | 100.0 % (160/160) |
-| R-EQ-MAX | maximum relative complex error against pyimpspec | 1.53e-15 |
+| R-EQ-SUCCESS | Equation-equivalence successful vectors | 100.0 % (160/160) |
+| R-EQ-MAX | Maximum relative complex error against pyimpspec | 1.53e-15 |
 | R-PYIMPSPEC-COVERAGE | pyimpspec same-topology coverage | 100.0 % (480/480) |
 | R-PYIMPSPEC-RMSE | pyimpspec same-topology median relative RMSE | 5.69e-3 |
 | R-PYIMPSPEC-RSS | pyimpspec same-topology median relative RSS | 3.23e-5 |
 | R-PYIMPSPEC-PARAM | pyimpspec same-topology median parameter recovery | 5.92e-4 |
-| R-HARMONIZED-147-TOP1 | harmonized 147 top-1 agreement | 46.9 % (69/147) |
-| R-HARMONIZED-147-ENGINE | harmonized 147 workspace truth | 33.3 % (49/147) |
-| R-HARMONIZED-147-AUTOEIS | harmonized 147 AutoEIS truth | 39.5 % (58/147) |
-| R-NATIVE-147-ENGINE | native 147 workspace answered | 100.0 % (147/147) |
-| R-NATIVE-147-AUTOEIS | native 147 AutoEIS answered | 74.1 % (109/147) |
-| R-NATIVE-147-ENGINE-TRUTH | native 147 workspace canonical truth | 82.3 % (121/147) |
-| R-NATIVE-147-AUTOEIS-TRUTH | native 147 AutoEIS canonical truth | 7.5 % (11/147) |
-| R-EQUALCPU-14-ENGINE | equal-CPU 14 workspace answered | 100.0 % (14/14) |
-| R-EQUALCPU-14-AUTOEIS | equal-CPU 14 AutoEIS answered | 14.3 % (2/14) |
+| R-HARMONIZED-147-TOP1 | Harmonized 147 top-1 agreement | 46.9 % (69/147); 95 % CI 39.1–55.0 |
+| R-HARMONIZED-147-ENGINE | Harmonized 147 workspace truth | 33.3 % (49/147); 95 % CI 26.2–41.3 |
+| R-HARMONIZED-147-AUTOEIS | Harmonized 147 AutoEIS truth | 39.5 % (58/147); 95 % CI 31.9–47.5 |
+| R-NATIVE-147-ENGINE | Native 147 workspace answered | 100.0 % (147/147); 95 % CI 97.5–100.0 |
+| R-NATIVE-147-AUTOEIS | Native 147 AutoEIS answered | 74.1 % (109/147) |
+| R-NATIVE-147-ENGINE-TRUTH | Native 147 workspace canonical truth | 85.7 % (126/147); 95 % CI 79.1–90.5 |
+| R-NATIVE-147-AUTOEIS-TRUTH | Native 147 AutoEIS canonical truth | 7.5 % (11/147) |
+| R-EQUALCPU-14-ENGINE | Equal-CPU 14 workspace answered | 100.0 % (14/14); 95 % CI 78.5–100.0 |
+| R-EQUALCPU-14-AUTOEIS | Equal-CPU 14 AutoEIS answered | 0.0 % (0/14); 95 % CI 0.0–21.5 |
 
 ## Certification 2 × 2 (answered spectra)
 

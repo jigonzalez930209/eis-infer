@@ -9,7 +9,6 @@ in automated equivalent-circuit analysis of electrochemical impedance spectra.
 | item | value |
 | --- | --- |
 | toolchain | `rust-toolchain.toml` |
-| crate version | `0.2.0` |
 | Cargo lock | `Cargo.lock` |
 | scientific build | `scripts/build-eval.sh` |
 | method | `docs/METHOD.md` |
@@ -70,22 +69,25 @@ Per spectrum: `decision_status`, `answered`, `candidate_exists`,
 
 | bank | n | answered | Qualified | Rejected | coverage | non-identifiable |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `batterydev500` | 504 | 498 | 193 | 6 | 98.8 % | 36.5 % |
-| `corrosion-bayesian-sets` | 300 | 298 | 287 | 2 | 99.3 % | 50.3 % |
-| `frozen500` | 512 | 512 | 112 | 0 | 100 % | 10.9 % |
-| `galeotti-lipo` | 549 | 549 | 341 | 0 | 100 % | 52.8 % |
-| `leonardi-18650q` | 500 | 500 | 327 | 0 | 100 % | 55.2 % |
-| `nrel-capacity-eis` | 402 | 399 | 378 | 3 | 99.3 % | 93.7 % |
-| `single-dispersion` | 202 | 172 | 152 | 30 | 85.1 % | 87.8 % |
-| `batterydev-all` | 80 | 80 | 32 | 0 | 100 % | 38.8 % |
-| external (7 banks) | 636 | 626 | 207 | 10 | 98.4 % | 30.7 % |
+| `batterydev500` | 504 | 499 | 167 | 5 | 99.0 % | 30.3 % |
+| `corrosion-bayesian-sets` | 299 | 298 | 287 | 1 | 99.7 % | 50.7 % |
+| `frozen500` | 512 | 512 | 102 | 0 | 100 % | 3.1 % |
+| `galeotti-lipo` | 549 | 549 | 225 | 0 | 100 % | 29.7 % |
+| `leonardi-18650q` | 500 | 500 | 183 | 0 | 100 % | 17.8 % |
+| `nrel-capacity-eis` | 402 | 398 | 179 | 4 | 99.0 % | 36.7 % |
+| `single-dispersion` | 196 | 172 | 78 | 24 | 87.8 % | 44.2 % |
+| `batterydev-all` | 80 | 80 | 24 | 0 | 100 % | 23.8 % |
+| external (7 banks) | 629 | 626 | 208 | 3 | 99.5 % | 29.9 % |
+
+Fourteen bank spectra without a stored run configuration (one `corrosion-bayesian-sets`, six
+`single-dispersion` and seven external) are not analysed and are outside every count.
 
 ## S5. Hierarchical agreement
 
 | split | answered | exact label | canonical label | class | response-equivalent | certified dominance | inconclusive |
 | --- | ---: | --- | --- | --- | --- | --- | ---: |
-| development | 2 928 | 52.6 % (688/1 308) | 58.4 % (764/1 308) | 60.5 % (791/1 308) | 49.2 % (1 440/2 928) | 28.1 % (824/2 928) | 585 |
-| internal held-out | 80 | 0.0 % (0/80) | 16.2 % (13/80) | 20.0 % (16/80) | 16.2 % (13/80) | 3.8 % (3/80) | 62 |
+| development | 2 928 | 53.9 % (706/1 309) | 60.7 % (794/1 309) | 63.9 % (836/1 309) | 50.6 % (1 482/2 928) | 33.9 % (992/2 928) | 417 |
+| internal held-out | 80 | 0.0 % (0/80) | 30.0 % (24/80) | 43.8 % (35/80) | 30.0 % (24/80) | 2.5 % (2/80) | 53 |
 | external unlabeled | 626 | NA | NA | NA | NA | NA | 0 |
 
 The held-out labels are partly degenerate: 68 % of the three-arc
@@ -100,15 +102,15 @@ exact/canonical rates are conservative lower bounds on topological agreement.
 | total | 80 |
 | certified references | 12 |
 | uncertified references | 68 |
-| response-equivalent among certified | 7 |
-| certified dominance among certified | 3 |
-| uncertified selected fit among certified | 2 |
-| response-equivalent among uncertified | 6 |
-| neither among uncertified | 2 |
-| inconclusive among uncertified | 60 |
-| historical rule | 76/80 (95.0 %) |
-| certified positive relation | 16/80 (20.0 %) |
-| inconclusive comparisons | 62/80 (77.5 %) |
+| response-equivalent among certified | 5 |
+| certified dominance among certified | 2 |
+| uncertified selected fit among certified | 4 |
+| neither among certified | 1 |
+| response-equivalent among uncertified | 19 |
+| inconclusive among uncertified | 49 |
+| historical rule | 79/80 (98.8 %) |
+| certified positive relation | 26/80 (32.5 %) |
+| inconclusive comparisons | 53/80 (66.2 %) |
 
 The CPR counts identity, canonical equivalence, indistinguishability or
 certified dominance; only the dominance clause requires both fits to be
@@ -120,13 +122,13 @@ diagnostic under the multimodel scope of this paper. Both are reported together.
 
 | split | both certified | selection only | reference only | neither |
 | --- | ---: | ---: | ---: | ---: |
-| development | 2 096 | 293 | 318 | 221 |
-| held-out | 9 | 49 | 3 | 19 |
+| development | 2 278 | 344 | 127 | 179 |
+| held-out | 4 | 37 | 8 | 31 |
 
 The development cells sum to 2 928 answered; the held-out cells to 80. The
-41 development abstentions are `unknown`, not `failed`, and are outside the
+34 development abstentions are `unknown`, not `failed`, and are outside the
 table. The dominant held-out cell is certified selection with an uncertified
-reference (49/80).
+reference (37/80).
 
 ## S7. Threshold curves
 
@@ -134,50 +136,54 @@ Every cell in these two curves uses the fixed denominator of the split:
 development 2 928 answered spectra with a reference; held-out 80. The curves
 are recomputations from the stored reports, not refits. The frozen grid is
 `paper/evidence/reevaluation/thresholds/thresholds.json`. The RMSE-floor
-curve recomputes the historical functional rate (stored values: held-out
-78/80, development 2 849/2 928) with the noise allowance of the dominance
-clause set to zero, so its plateau equals the stored functional rate and its
-0.1 row (held-out 78/80, 97.5 %; development 2 847/2 928, 97.2 %) is a
-sensitivity value. The main text and S6 report the stored historical clause
-rate (held-out 76/80, 95.0 %; development 2 872/2 969, 96.7 %, over all
-reports). The two are different stored quantities with different denominators,
-not different data, and neither is the certified positive relation.
+curve recomputes the historical functional rate with the noise allowance of the
+dominance clause set to zero, so its 0.1 row (held-out 79/80, 98.8 %;
+development 2 887/2 928, 98.6 %) is a sensitivity value. The main text and S6
+report the stored historical clause rate (held-out 79/80, 98.8 %; development
+2 904/2 962, 98.0 %, over all reports). The two are different stored quantities
+with different denominators, not different data, and neither is the certified
+positive relation.
 
 | RMSE floor | development historical | development certified | held-out historical | held-out certified |
 | ---: | --- | --- | --- | --- |
-| 0.005 | 80.2 % | 67.3 % | 96.2 % | 20.0 % |
-| 0.01 | 88.4 % | 73.0 % | 96.2 % | 20.0 % |
-| 0.02 | 89.8 % | 73.6 % | 96.2 % | 20.0 % |
-| 0.03 | 93.3 % | 76.1 % | 97.5 % | 20.0 % |
-| 0.05 | 95.7 % | 76.9 % | 97.5 % | 20.0 % |
-| 0.075 | 96.3 % | 77.2 % | 97.5 % | 20.0 % |
-| 0.1 | 97.2 % | 77.3 % | 97.5 % | 20.0 % |
-| 0.15 | 97.3 % | 77.3 % | 97.5 % | 20.0 % |
-| 0.2 | 97.3 % | 77.3 % | 97.5 % | 20.0 % |
+| 0.005 | 81.6 % | 72.8 % | 98.8 % | 32.5 % |
+| 0.01 | 89.2 % | 79.2 % | 98.8 % | 32.5 % |
+| 0.02 | 90.6 % | 79.9 % | 98.8 % | 32.5 % |
+| 0.03 | 94.4 % | 82.7 % | 98.8 % | 32.5 % |
+| 0.05 | 96.6 % | 83.8 % | 98.8 % | 32.5 % |
+| 0.075 | 97.5 % | 84.3 % | 98.8 % | 32.5 % |
+| 0.1 | 98.6 % | 84.5 % | 98.8 % | 32.5 % |
+| 0.15 | 98.7 % | 84.5 % | 98.8 % | 32.5 % |
+| 0.2 | 98.7 % | 84.5 % | 98.8 % | 32.5 % |
+
+The window curve re-ranks the stored candidates with the AICc window and the strict rule that never
+promotes a candidate with fewer diffusion elements than the AICc leader. Production uses the
+reproduction test of Section 2.6 instead, so the window-8 row is not identical to production.
 
 | AICc window | development same top-1 | canonical | class | held-out same top-1 |
 | ---: | --- | --- | --- | --- |
-| 0 | 87.8 % | 49.3 % | 52.8 % | 97.5 % |
-| 2 | 91.8 % | 54.4 % | 57.0 % | 97.5 % |
-| 4 | 94.7 % | 56.3 % | 58.7 % | 98.8 % |
-| 6 | 97.4 % | 57.3 % | 59.4 % | 98.8 % |
-| 8 | 100 % | 58.4 % | 60.5 % | 100 % |
-| 10 | 98.1 % | 58.9 % | 60.7 % | 100 % |
-| 16 | 91.4 % | 59.0 % | 60.8 % | 100 % |
+| 0 | 80.3 % | 49.1 % | 54.4 % | 92.5 % |
+| 2 | 83.8 % | 53.9 % | 57.8 % | 95.0 % |
+| 4 | 86.6 % | 56.5 % | 60.0 % | 96.2 % |
+| 6 | 89.0 % | 57.7 % | 61.2 % | 97.5 % |
+| 8 | 90.8 % | 58.8 % | 62.0 % | 100 % |
+| 10 | 89.5 % | 59.7 % | 62.9 % | 100 % |
+| 16 | 84.7 % | 60.3 % | 63.3 % | 96.2 % |
 
 ## S8. Identifiability pilot
 
-100 spectra, 50 bootstrap samples, 21 profile points.
+100 spectra, 50 bootstrap samples, 21 profile points (`paper/evidence/identifiability_pilot/summary.json`).
 
 | criterion | local warns / criterion positive | local silent / positive | local warns / negative | local silent / negative |
 | --- | ---: | ---: | ---: | ---: |
-| profile flatness | 3 | 6 | 45 | 46 |
-| bootstrap instability | 13 | 1 | 35 | 51 |
+| profile flatness | 1 | 1 | 49 | 49 |
+| bootstrap instability | 4 | 1 | 46 | 49 |
 
-Profile flatness: sensitivity 33.3 % (3/9), specificity 50.5 % (46/91).
-Bootstrap instability: sensitivity 92.9 % (13/14), specificity 59.3 %
-(51/86). The warning is a sensitive screen for bootstrap instability, not a
-profile-likelihood test.
+Profile flatness: sensitivity 50.0 % (1/2), specificity 50.0 % (49/98).
+Bootstrap instability: sensitivity 80.0 % (4/5), specificity 51.6 %
+(49/95). Few parameters are flagged by either criterion, so the sensitivities rest on
+two and five cases. The local warning flags half of the parameters; it is a screen,
+not a profile-likelihood test.
 
 The 150-spectrum per-model campaign in the main text is a separate screening
 campaign at 128 starts, 20 bootstrap samples and 11 profile points (final table 8, `paper/tables/final/table08_identifiability.md`);
@@ -188,93 +194,90 @@ are not pooled.
 
 | baseline | split | coverage | canonical | CPR |
 | --- | --- | --- | --- | --- |
-| B0 fixed model | development | 100 % | 10.0 % (132/1 316) | - |
-| B6 pure AICc | development | 98.6 % | 49.3 % (649/1 316) | - |
-| B7 no abstention | development | 100 % | 58.4 % (768/1 316) | 77.1 % |
-| B8 production | development | 98.6 % | 58.4 % (764/1 308) | 77.3 % |
-| B1 one start/no structural | development screen | 100 % | 36.4 % (4/11) | 50.0 % |
-| B2 1 024 starts/no structural | development screen | 100 % | 54.5 % (6/11) | 70.0 % |
-| B5 full pipeline | development screen | 100 % | 54.5 % (6/11) | 65.0 % |
-| B1/B2/B5 | development, 140 spectra | 99.3/100/100 % | 41.7/51.7/51.7 % | 35.0/74.3/74.3 % |
-| B1/B2/B5 | held-out full | 92.5/100/100 % | 3.8/7.5/16.2 % | 3.8/12.5/20.0 % |
+| B0 fixed model | development | 100 % | 10.0 % (132/1 315) | - |
+| B6 pure AICc | development | 98.9 % | 49.2 % (647/1 315) | - |
+| B7 no abstention | development | 100 % | 60.7 % (798/1 315) | 84.0 % |
+| B8 production | development | 98.9 % | 60.7 % (794/1 309) | 84.5 % |
+| B1 one start/no structural | development screen | 100 % | 45.5 % (5/11) | 65.0 % |
+| B2 1 024 starts/no structural | development screen | 100 % | 63.6 % (7/11) | 75.0 % |
+| B5 full pipeline | development screen | 100 % | 63.6 % (7/11) | 80.0 % |
+| B1/B2/B5 | development, 140 spectra | 100/100/100 % | 45.0/48.3/48.3 % | 45.0/82.9/82.9 % |
+| B1/B2/B5 | held-out full | 97.5/100/100 % | 6.2/22.5/30.0 % | 6.2/25.0/32.5 % |
 
-B0, B6 and B7 are scored over the 1 316 label-eligible development spectra,
-which are the 1 308 answered ones plus 8 labelled spectra on which production
+B0, B6 and B7 are scored over the 1 315 label-eligible development spectra,
+which are the 1 309 answered ones plus 6 labelled spectra on which production
 abstains (`paper/evidence/reevaluation/outcomes.csv`); B8 is scored over the
-1 308 answered. The development-screen rows use 20 spectra per split; the held-out rows use the
-full 80-spectrum front. The exact numerators and
-denominators are in `paper/evidence/internal_baselines/refit/summary.json`
-and `refit_holdout/summary.json`.
+1 309 answered. The development-screen rows use 20 spectra per split; the held-out rows use the
+full 80-spectrum front. The exact numerators and denominators are in
+`paper/evidence/internal_baselines/refit/summary.json`,
+`refit_development_confirmation/summary.json` and `refit_holdout/summary.json`.
 
 ## S10. Robustness
 
 | experiment | sample | result |
 | --- | --- | --- |
-| multistart 16→1 024 | 20 spectra | best objective reached on 26, 37, 37, 50, 60, 80, 100 % |
-| seed 42 + 1–10 | 100 `batterydev500` spectra | same top-1 on 25/100; same class on 34/100; seed 42 best on 10/100; quadrants 22/3/64/11 stable/stable, stable/unstable, unstable/stable, unstable/unstable |
+| multistart 16→1 024 | 20 spectra | within 1 % of the best objective on 40, 40, 50, 70, 80, 75, 70 %; same top-1 as 1 024 starts on 13, 13, 13, 13, 13, 18, 20 of 20 |
+| seed 42 + 1–10 | 100 `batterydev500` spectra | same top-1 on {{R-SEED-TOP1}}; same structural class on {{R-SEED-CLASS}}; seed 42 best on {{R-SEED42-BEST}}; quadrants {{R-QUADRANT-SS}}/{{R-QUADRANT-SU}}/{{R-QUADRANT-US}}/{{R-QUADRANT-UU}} stable/stable, stable/unstable, unstable/stable, unstable/unstable |
 | Jacobian | 5 circuits, 3 scales, 4 steps | median 1.6e-9, p95 1.6e-7, max 4.9e-4 on meaningful entries |
-| weighting modulus vs unit | 30 spectra | same top-1 19/30; CPR 8/20 → 5/20 |
+| weighting modulus vs unit | 30 spectra | same top-1 13/30; CPR 10/20 → 9/20 |
 
 The multistart, weighting and Jacobian summaries are in
 `paper/evidence/robustness/`; the seed quadrants are in
-`paper/evidence/robustness/seeds/quadrants.json`.
+`paper/evidence/robustness/seeds/quadrants.json`. The best objective is the best
+over all budgets, so the 1 024-start run does not always reach it. The top-1
+changes with the weighting in 17 of 30 spectra: the ranking is sensitive to the
+weighting, which is one more reason to report the model set.
 
-Stability has three views: exact selected circuit 25/100, canonical topology
-32/100 and class 34/100 on the 100-spectrum `batterydev500` panel. The class
-view uses the engine class token with the additive series resistance and
-inductance removed (`class_key`), so a canonically equal pair is always in the
-same class and the three counts are nested. Compared as emitted, the token gave
-29/100, which was below the canonical count because of that series resistance;
-the count was recomputed from the per-run rows in
-`paper/evidence/robustness/seeds/results.jsonl`
-(`scripts/reproduce/class_agreement.py`). In the DRT ablation the stored
-`selected_class` column held the circuit expression, so the published class
-agreement (210/304) equalled the exact agreement; the structural class gives
-231/304 against 221/304 canonical and 210/304 exact. Seven
-transitions are alias-only and 68 are genuinely topology-unstable. The selected
-pools contain 20 alias reductions; the separate candidate-pool audit counts
-104 aliases. Seed 42 is the best objective on 10/100, with median rank 6 and
-median relative regret 0.342. Median topology entropy is 0.655 and median modal
-margin is 0.455.
+Stability has three views: exact selected circuit {{R-SEED-TOP1}}, canonical topology
+{{R-SEED-CANONICAL}} and structural class {{R-SEED-CLASS}} on the 100-spectrum
+`batterydev500` panel. The structural class is order-invariant, so a canonically
+equal pair is always in the same class and the three counts are nested
+(`scripts/reproduce/class_agreement.py`, from the per-run rows in
+`paper/evidence/robustness/seeds/results.jsonl`). In the DRT ablation the two arms
+agree on the selected circuit for 259/304 spectra, on the canonical topology for
+275/304 and on the structural class for 288/304. Ten transitions are alias-only and
+51 are genuinely topology-unstable. The selected pools contain 18 alias reductions;
+the separate candidate-pool audit counts 127 aliases. Seed 42 is the best objective on
+{{R-SEED42-BEST}}, with median rank 6 and median relative regret 8.3e-7. Median topology
+entropy is 0.474 and median modal margin is 0.682.
 
 Two further samples separate the population estimate from the stress test.
-The 300-spectrum, 11-seed, 15-bank design gives 53.0 % canonical Top-1
-stability, 13.3 % raw Top-5 stability and median Jaccard 0.667; the 150-spectrum
-replication gives 54.0 %, 16.7 % and 0.667. The 100-spectrum × 20-seed battery
-campaign gives {{R-STAB-20-TOP1}} production Top-1 stability, {{R-STAB-20-RAW-TOP5}} raw Top-5 stability,
-{{R-STAB-20-PROD-TOP5}} production Top-5 stability, median raw Jaccard 0.846 and median
-production Jaccard 0.907. The three samples are not pooled: the design sample
-is the population estimate, the 100 × 20 campaign is a two-source battery stress test,
-and the `batterydev500` panel is deliberately enriched in hard cases.
+The 300-spectrum, 11-seed, 15-bank design gives {{R-DESIGN-300-CANONICAL}} canonical Top-1
+stability, {{R-DESIGN-300-TOP5}} raw Top-5 stability and median Jaccard {{R-DESIGN-300-JACCARD}};
+the 150-spectrum replication gives {{R-REPLICATION-150-CANONICAL}}, {{R-REPLICATION-150-TOP5}}
+and {{R-REPLICATION-150-JACCARD}}. The 100-spectrum × 20-seed battery campaign gives
+{{R-STAB-20-TOP1}} production Top-1 stability, {{R-STAB-20-RAW-TOP5}} raw Top-5 stability,
+{{R-STAB-20-PROD-TOP5}} production Top-5 stability, median raw Jaccard {{R-STAB-20-JACCARD-RAW}}
+and median production Jaccard {{R-STAB-20-JACCARD-PROD}}. The three samples are not pooled:
+the design sample is the population estimate, the 100 × 20 campaign is a two-source battery
+stress test, and the `batterydev500` panel is deliberately enriched in hard cases.
 
-The parsimony window is 8. Disabling the diffusion protection changes
-377/2928 development selections. On the 1 308 label-eligible answered
-development spectra (canonical and class agreement need a published label),
-canonical agreement rises from {{R-PARSIMONY-CANONICAL-ON}} to
-{{R-PARSIMONY-CANONICAL-OFF}} and class agreement from
-{{R-PARSIMONY-CLASS-ON}} to {{R-PARSIMONY-CLASS-OFF}}; on all 2 928 answered
-spectra the diffusion-containing selection rate rises from
-{{R-PARSIMONY-DIFFUSION-ON}} to {{R-PARSIMONY-DIFFUSION-OFF}}. Held-out window-8 selections are unchanged. The protection is
-a declared policy trade, not an optimum.
+The parsimony window is 8. On the development spectra, production differs from an
+unprotected window-8 rule in {{R-PARSIMONY-CHANGES}} selections. The strict rule that never
+promotes across a diffusion drop would lower agreement: on the 1 309 label-eligible answered
+development spectra (canonical and class agreement need a published label), canonical
+agreement is {{R-PARSIMONY-CANONICAL-ON}} with the strict rule and {{R-PARSIMONY-CANONICAL-OFF}}
+without it, and class agreement {{R-PARSIMONY-CLASS-ON}} and {{R-PARSIMONY-CLASS-OFF}}; on all
+2 928 answered spectra the diffusion-containing selection rate is {{R-PARSIMONY-DIFFUSION-ON}}
+and {{R-PARSIMONY-DIFFUSION-OFF}}. The window is a declared policy trade, not an optimum.
 
 ## S11. Frequency holdout
 
 | scheme | coverage | median relative RMSE |
 | --- | ---: | ---: |
-| interleaved | 100.0 % (24/24) | 4.51e-3 |
+| interleaved | 100.0 % (24/24) | 4.61e-3 |
 | block | 79.2 % (19/24) | 1.24e-3 |
-| high tail | 100 % (24/24) | 3.67e-2 |
-| low tail | 100 % (24/24) | 2.40e-2 |
-| random 1–5 | 75.0–95.8 % | 1.14e-3–2.95e-3 |
+| high tail | 100 % (24/24) | 3.44e-2 |
+| low tail | 100 % (24/24) | 2.28e-2 |
+| random 1–5 | 75.0–95.8 % | 1.16e-3–2.40e-3 |
 
 Each scheme attempted 24 spectra; the per-spectrum errors are in
 `paper/evidence/frequency_holdout/per_spectrum.csv` and the summary is
-`paper/evidence/frequency_holdout/summary.json`. On the same 216 runs,
-production parsimony and the raw AICc winner disagree on 18 selections;
-production median relative RMSE is 3.08e-3 (198 evaluated) and the AICc
-winner 4.12e-3 (216 evaluated). The two extrapolation tails are unchanged;
-the interpolation splits are the most sensitive to the fit-matching convention.
-The comparison is descriptive, not a leaderboard, and does not change the selector.
+`paper/evidence/frequency_holdout/summary.json`. Production answers 198 of the 216
+runs, with median relative RMSE 2.36e-3; the raw AICc winner is evaluated on all 216,
+with 3.41e-3. On the 198 runs that production answers, the two select the same circuit,
+so the difference comes from the 18 runs on which production abstains. The
+comparison is descriptive, not a leaderboard, and does not change the selector.
 
 ## S12. External tools
 
@@ -296,15 +299,16 @@ generating topology with RMSE 5.49e-3 in 56 s (one iteration).
 (20 per element, 60 frequencies) agree within 1.53e-15 maximum relative
 complex error at a tolerance of 1e-6, and 480/480 same-topology fits succeed
 with median relative RMSE 5.69e-3, median relative RSS 3.23e-5 and median
-parameter recovery 5.92e-4. On the 147 harmonized spectra the top-1 agreement is 69/147, the
-generating truth is recovered on 49/147 (EIS-Infer) vs 58/147 (AutoEIS), and
-the median selected relative RMSE is 5.46e-3 vs 5.77e-3. The shared set holds
+parameter recovery 5.92e-4. On the 147 harmonized spectra the top-1 agreement is {{R-HARMONIZED-147-TOP1}}, the
+generating truth is recovered on {{R-HARMONIZED-147-ENGINE}} (EIS-Infer) vs {{R-HARMONIZED-147-AUTOEIS}} (AutoEIS), and
+the median selected relative RMSE is 5.45e-3 vs 5.76e-3. The shared set holds
 only seven simple topologies (blocking, one-arc and two-arc) drawn from the same families
 that the EIS-Infer library contains, so this track tests ranking among given
 candidates and not circuit discovery. The native workflow at 147 supported-family
-spectra answered 147/147 (EIS-Infer) vs 109/147 (AutoEIS), with canonical truth
-121/147 vs 11/147; the 14-spectrum equal-CPU subset answered 14/14 vs 2/14 at
-60 CPU-s per process.
+spectra answered {{R-NATIVE-147-ENGINE}} (EIS-Infer) vs {{R-NATIVE-147-AUTOEIS}} (AutoEIS), with canonical truth
+{{R-NATIVE-147-ENGINE-TRUTH}} vs {{R-NATIVE-147-AUTOEIS-TRUTH}}; the 14-spectrum equal-CPU subset answered {{R-EQUALCPU-14-ENGINE}} vs {{R-EQUALCPU-14-AUTOEIS}} at
+60 CPU-s per process. AutoEIS reached the CPU cap on all 14 spectra on the evaluation machine; because the cap is in CPU
+seconds, this count depends on the speed of the machine.
 
 `perform_full_analysis` is not implemented in 0.0.44; the step-by-step path
 is used and the budget reduction is declared.
@@ -354,10 +358,10 @@ and `G`. Commutative children are sorted before comparison and numeric
 instance labels are dropped. The canonical signature groups equivalent
 spellings; it is not a claim of physical equivalence.
 
-The seed campaign shows 25/100 exact stability, 32/100 canonical stability
-and 34/100 class stability (see S10). Seven transitions disappear under
-canonicalisation and 68 remain genuine topology changes. The candidate-pool
-audit counts 104 aliases across 100 spectra; the selected pools contain 20.
+The seed campaign shows {{R-SEED-TOP1}} exact stability, {{R-SEED-CANONICAL}} canonical
+stability and {{R-SEED-CLASS}} structural-class stability (see S10). Ten transitions
+disappear under canonicalisation and 51 remain genuine topology changes. The
+candidate-pool audit counts 127 aliases across 100 spectra; the selected pools contain 18.
 Aliases are reported, not hidden.
 
 ## S16. Diagnostic consensus
@@ -369,57 +373,55 @@ the stability evidence under `paper/evidence/`. None is a production
 policy. The independent stability-confirmation set does not exist; the
 consensus thresholds remain provisional.
 
-## S17. Evaluation history
+## S17. Frozen evaluation sets
 
-Every set is reported with its denominator; corrected set A and the
-diagnostic replay are negative evidence and are never pooled with the promotion
-sets. The first confirmation, corrected set A, corrected set B and the sealed
-final test are pairwise disjoint by construction; the manifests in
-`paper/manifests/` record the exclusions.
+The four sets are pairwise disjoint by construction; the manifests in
+`paper/manifests/` record the exclusions. Every set was opened while the engine was
+developed, and earlier configurations of the engine did not pass the GO gates on the
+first set and on set A. All values below are from the final engine, so they are
+re-evaluations of opened sets, not prospective tests; 22 confirmation spectra were
+inspected while the final engine was tuned. The GO gates are in
+`paper/evidence/confirmation-set-b/gates.json`.
 
-| set | coverage | median train-only relative RMSE | Top-1 / Top-5 truth | structural insufficiencies | verdict |
+| set | coverage | median held-out relative RMSE | Top-1 / Top-5 truth | structural insufficiencies | GO gates |
 | --- | --- | --- | --- | --- | --- |
-| First confirmation (150) | {{R-FIRST-COVERAGE}} | {{R-FIRST-RMSE}} | - / {{R-FIRST-TOP5}} | - | NO-GO |
-| Diagnostic replay (150) | {{R-REPLAY-COVERAGE}} | {{R-REPLAY-RMSE}} | - / - | - | not promotional |
-| Corrected set A (150) | {{R-CORR1-COVERAGE}} | {{R-CORR1-RMSE}} | - / - | {{R-CORR1-TRAIN}} | NO-GO |
-| Corrected set B (150) | {{R-CORR2-COVERAGE}} | {{R-CORR2-RMSE}} | {{R-CORR2-TOP1}} / {{R-CORR2-TOP5}} | {{R-CORR2-TRAIN}} | GO |
-| Sealed final test (100) | {{R-FINAL-COVERAGE}} | {{R-FINAL-RMSE}} | - / {{R-FINAL-TOP5}} | {{R-FINAL-TRAIN}} | GO |
+| First confirmation (150) | {{R-FIRST-COVERAGE}} | {{R-FIRST-RMSE}} | - / {{R-FIRST-TOP5}} | 4 | pass |
+| Set A (150) | {{R-CORR1-COVERAGE}} | {{R-CORR1-RMSE}} | - / - | {{R-CORR1-TRAIN}} | pass |
+| Set B (150) | {{R-CORR2-COVERAGE}} | {{R-CORR2-RMSE}} | {{R-CORR2-TOP1}} / {{R-CORR2-TOP5}} | {{R-CORR2-TRAIN}} | pass |
+| Sealed final test (100) | {{R-FINAL-COVERAGE}} | {{R-FINAL-RMSE}} | - / {{R-FINAL-TOP5}} | {{R-FINAL-TRAIN}} | pass |
 
-MRR of corrected set B: {{R-CORR2-MRR}}. The corrected Top-k endpoints are
-secondary because the labelled denominators are 10 and 6 spectra.
+MRR of set B: {{R-CORR2-MRR}}. The Top-k endpoints are secondary because the
+labelled denominators are 10 and 6 spectra.
 
-### State distribution in the closed sets
+### State distribution in the frozen sets
 
-| state | first confirmation | replays | corrected A | corrected B | final test |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `TopologyDependent` | 65 | 66 | 22 | 49 | 32 |
-| `PredictionUnstable` | 27 | 40 | 32 | 45 | 33 |
-| `ParametersNotIdentifiable` | 30 | 36 | 25 | 44 | 27 |
-| `LibraryInsufficient` | 4 | 4 | 3 | 6 | 3 |
-| `TrainSubsetInsufficient` | 0 | 0 | 68 | 5 | 4 |
-| `PredictivelyEquivalent` | 4 | 4 | 0 | 1 | 1 |
-| `DataInvalid` | 20 | 0 | 0 | 0 | 0 |
-| `StableSelection` | 0 | 0 | 0 | 0 | 0 |
-| `AmbiguousSelection` | 0 | 0 | 0 | 0 | 0 |
-| `NoConsensus` | 0 | 0 | 0 | 0 | 0 |
-| `OptimizationUnresolved` | 0 | 0 | 0 | 0 | 0 |
+| state | first confirmation | set A | set B | final test |
+| --- | ---: | ---: | ---: | ---: |
+| `TopologyDependent` | 62 | 51 | 51 | 42 |
+| `PredictionUnstable` | 49 | 52 | 55 | 34 |
+| `ParametersNotIdentifiable` | 25 | 36 | 31 | 14 |
+| `LibraryInsufficient` | 0 | 0 | 2 | 2 |
+| `TrainSubsetInsufficient` | 4 | 5 | 5 | 4 |
+| `PredictivelyEquivalent` | 10 | 5 | 6 | 4 |
+| `DataInvalid` | 0 | 0 | 0 | 0 |
+| `StableSelection` | 0 | 1 | 0 | 0 |
+| `AmbiguousSelection` | 0 | 0 | 0 | 0 |
+| `NoConsensus` | 0 | 0 | 0 | 0 |
+| `OptimizationUnresolved` | 0 | 0 | 0 | 0 |
 
-The table sums to the full sample in each column (150, 150, 150, 150 and 100).
-`StableSelection` is the last branch of the per-spectrum decision. Every
-spectrum of the closed sets is assigned an earlier state, and the confirmation
-runs use one seed, so the zero is a consequence of the decision order and not
-evidence that no spectrum is stable (main text, Results: confirmation and final
-test). The cross-seed consensus rule is separate and was not evaluated on these
-sets.
+The table sums to the full sample in each column (150, 150, 150 and 100).
+`StableSelection` is the last branch of the per-spectrum decision, and the
+confirmation runs use one seed, so its rarity is a consequence of the decision
+order and not evidence that no spectrum is stable (main text, Results:
+confirmation and final test). The cross-seed consensus rule is separate and was
+not evaluated on these sets.
 Coverage is an answered-spectrum count; it is not a count of stable selections.
 A spectrum is unanswered when its training subset is structurally insufficient
-or its graduated decision is `Rejected`: in corrected set B the six unanswered
-spectra are the five `TrainSubsetInsufficient` and one rejected
-`LibraryInsufficient` (`coating-0026`), and in the final test the four
-`TrainSubsetInsufficient`.
-The state table is a descriptive re-read of the stored confirmation reports; the
-raw-AICc Top-5 is used for the stability and identifiability layers, and the
-state counts are not a second confirmation.
+or its graduated decision is `Rejected`: in set B the six unanswered spectra are
+the five `TrainSubsetInsufficient` and one rejected `LibraryInsufficient`, and in
+the final test the four `TrainSubsetInsufficient`.
+The state table is a descriptive re-read of the stored confirmation reports, and
+the state counts are not a second confirmation.
 
 ## S18. Equations and implementation anchors
 

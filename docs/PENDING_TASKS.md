@@ -12,14 +12,14 @@ not in the repository), **done** (kept for the record).
 
 | # | item | where | status | what it needs | how it is checked |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Identity, Nyquist/Bode and parameter states of the case-study spectrum (Figure 2) | Results 3.2 | open | a script that selects one development spectrum, runs the report and writes its panels | `scripts/paper/case_study.py` (to write); the figure is built by `make figures` |
-| 2 | AICc re-scoring of the harmonised set: 114/147 is a post-hoc reanalysis | Results 3.6 | open | a `--rule aicc` mode in `scripts/evaluation/harmonized.py` that reads the stored reports | the script's output must reproduce 114/147 and 49/147 |
-| 3 | Share of the 114/147 → 121/147 gap due to candidates outside the seven shared circuits, and to the parsimony window | Results 3.6 | open | a decomposition run on the 147 spectra | a table with the two contributions summing to the gap |
-| 4 | Count of spectra that pass every earlier gate and reach `StableSelection` in the 20-seed critical sample | Results 3.9 | open | the per-spectrum decision states of `stability_100x20_full` | count from the stored decisions, or re-run the decision with `from_aggregate` |
-| 5 | Source of the RMSE limit (8.9 × 10⁻³) in Figure 8B | Figure 8 | blocked | the pre-registration file of set B; it is not in the repository | a file under `paper/manifests/` with the value and its date |
+| 1 | Identity, Nyquist/Bode and parameter states of the case-study spectrum (Figure 2) | Results 3.2 | done | `scripts/paper/case_study.py`; `paper/evidence/case_study/case.json`; Figure 2 built (galeotti-lipo LiPO_4-c090-s008) | `scripts/paper/case_study.py` (to write); the figure is built by `make figures` |
+| 2 | AICc re-scoring of the harmonised set: 114/147 is a post-hoc reanalysis | Results 3.6 | done | `scripts/evaluation/harmonized_aicc.py` reproduces 114/147 and 49/147 (`paper/evidence/harmonized_150/aicc_rescore.json`) | the script's output must reproduce 114/147 and 49/147 |
+| 3 | Share of the 114/147 → 121/147 gap due to candidates outside the seven shared circuits, and to the parsimony window | Results 3.6 | done | full-pool AICc 99/147 (outside candidates −15), parsimony window +22 → 121/147 | a table with the two contributions summing to the gap |
+| 4 | Count of spectra that pass every earlier gate and reach `StableSelection` in the 20-seed critical sample | Results 3.9 | done | 0/100 reach the last check (85 PNI, 14 TD, 1 LI); `scripts/evaluation/aggregate_decisions.py`, `paper/evidence/stability_100x20_full/decision_states.json` | count from the stored decisions, or re-run the decision with `from_aggregate` |
+| 5 | Source of the RMSE limit (8.9 × 10⁻³) in Figure 8B | Figure 8 | done | 1.5 × design median 5.93e-3 in the archived `v3_1_confirmation.py` GATES; `paper/evidence/confirmation-set-b/gates.json` | a file under `paper/manifests/` with the value and its date |
 | 6 | Meaning of "rank" in Figure 6B (assumed: position in the AICc order) | Results 3.5 | open | the code of `top5_uncertainty_150` | a line in `paper/evidence/top5_uncertainty_150/README` or a code reference |
-| 7 | Status of the v0.3 campaigns (fraction of queues complete) | Methods 2.14, Limitations | blocked | the mirror and the running queue (`logs/guard.log`, `logs/queues.log`) | the status line in Methods 2.14, updated from the queue logs |
-| 8 | v0.3 results (Table of the separate version) | Methods 2.14 | blocked | the completed v0.3 campaigns | a separate results section; never pooled with v0.2 |
+| 7 | Status of the v0.3 campaigns (fraction of queues complete) | Methods 2.14, Limitations | done | all queues complete (`scripts/campaigns_v03/CAMPAIGN_PLAN.md`) | the status line in Methods 2.14, updated from the queue logs |
+| 8 | v0.3 results (Table of the separate version) | Methods 2.14 | done | Results 3.11 and Table S19; registry `R-V03-*` (`scripts/paper/v03_registry.py`) | a separate results section; never pooled with v0.2 |
 
 ## Decisions
 
@@ -38,7 +38,7 @@ not in the repository), **done** (kept for the record).
 | R3 | The AutoEIS environment is `.venv/autoeis` (it was `~/.cache/eis-autoeis-venv`). `setup_autoeis.py --check` reports EquivalentCircuits 0.3.1 and Optim 1.7.0; verified. | done | same as R2 |
 | R4 | The v0.2 archive (`~/Downloads/eis-infer-rs-v0.2`, 9.4 GB: `benchmarks/` 3.2 GB and `data/` 6.2 GB) is not in the repository. The campaign harness (`scripts/campaigns_v03/setup_mirror.py`) reads it. | blocked | the archive is large and mostly regenerable outputs. The inputs that the paper uses are already in `datasets/` (25 MB). The raw data should come from `scripts/fetch_datasets.py` with the checksums in `datasets/CHECKSUMS.txt`. |
 | R5 | Campaign outputs are not committed (`mirror`, `results/`, `runs/`). Only the summaries in `paper/evidence/` are. | done | — |
-| R6 | `CHECKSUMS.json` and `EIS-INFER-complete.pdf` are out of date. | open | run `make paper`, then `python3 scripts/paper/checksums.py --write`, then rebuild the combined PDF |
+| R6 | `CHECKSUMS.json` and `EIS-INFER-complete.pdf` are out of date. | done | run `make paper`, then `python3 scripts/paper/checksums.py --write`, then rebuild the combined PDF |
 
 ## Notes for the next session
 

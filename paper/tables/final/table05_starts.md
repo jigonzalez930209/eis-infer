@@ -4,10 +4,10 @@
 
 | starts | runs | same Top-1 as 1 024 | median entropy |
 | ---: | ---: | ---: | ---: |
-| 32 | 1000 | 41.3 % | 1.013 |
-| 128 | 1000 | 61.4 % | 0.630 |
-| 512 | 1000 | 86.0 % | 0.360 |
-| 1024 | 1000 | 100.0 % | 0.262 |
+| 32 | 1000 | 57.4 % | 0.509 |
+| 128 | 1000 | 69.0 % | 0.447 |
+| 512 | 1000 | 88.5 % | -0.000 |
+| 1024 | 1000 | 100.0 % | 0.099 |
 
 The last column is the median entropy of the seed vote; the budget
 decision is reported in `paper/MANUSCRIPT.md`.

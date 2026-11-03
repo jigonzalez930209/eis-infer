@@ -9,10 +9,10 @@
 | The corrected confirmation and the sealed final test pass coverage and prediction gates | `R-CORR2-COVERAGE`, `R-FINAL-COVERAGE` | confirmation, final test | supported |
 | The certified positive relation is a secondary reference diagnostic; most held-out references are inconclusive | `R-HELD-CPR`, `R-HELD-INCONCLUSIVE` | certified references | supported |
 | The 300x11 design is the stability population estimate; the 100x20 campaign is a two-source battery stress test | `R-DESIGN-300-CANONICAL`, `R-DESIGN-300-TOP5`, `R-STAB-20-TOP1` | stability | supported |
-| Coverage counts answered spectra, not stable selections | `paper/evidence/corrected-confirmation-2/summary.json`, `paper/SUPPLEMENT.md` S17 | confirmation | supported |
+| Coverage counts answered spectra, not stable selections | `paper/evidence/confirmation-set-b/summary.json`, `paper/SUPPLEMENT.md` S17 | confirmation | supported |
 | The frequency-holdout pilot uses exact-spelling fit matching | `paper/evidence/frequency_holdout/summary.json` | prediction | supported |
-| The first confirmation and corrected set A failed their coverage gates | `R-FIRST-COVERAGE`, `R-CORR1-COVERAGE` | governance history | supported |
-| QC-before-split removes the earlier `data_invalid` failure mode | `paper/tables/final/table07_confirmations.md` | all closed sets | supported |
+| The four frozen sets are re-evaluations of opened sets, not prospective tests | `paper/SUPPLEMENT.md` S17, `paper/evidence/confirmation-set-b/gates.json` | governance | supported |
+| QC before the split leaves no `data_invalid` spectrum in the frozen sets | `paper/tables/final/table07_confirmations.md` | all frozen sets | supported |
 | DRT is auxiliary candidate generation only | `paper/tables/final/table09_drt.md` | DRT ablation | supported |
 | Parameters are topology-conditioned | `paper/tables/final/table08_identifiability.md` | identifiability | supported |
 | No universal superiority over external tools | `paper/tables/final/table10_external.md` | external tracks | forbidden claim |

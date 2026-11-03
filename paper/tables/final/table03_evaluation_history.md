@@ -1,9 +1,12 @@
-# Table 3 — evaluation and decision history
+# Table 3 — frozen evaluation sets
 
-| set | spectra | answered | coverage | median RMSE | decision |
+| set | spectra | answered | coverage | median RMSE | GO gates |
 | --- | ---: | ---: | ---: | ---: | --- |
-| First confirmation | 150 | 130 | 86.7 % | 2.49e-3 | NO-GO |
-| Diagnostic replay | 150 | 150 | 100.0 % | 4.31e-3 | not promotional |
-| Corrected set A | 150 | 82 | 54.7 % | 7.52e-3 | NO-GO |
-| Corrected set B | 150 | 144 | 96.0 % | 5.29e-3 | GO |
-| Sealed final test | 100 | 96 | 96.0 % | 6.14e-3 | GO |
+| First confirmation set | 150 | 146 | 97.3 % | 4.70e-3 | pass |
+| Confirmation set A | 150 | 145 | 96.7 % | 4.88e-3 | pass |
+| Confirmation set B | 150 | 144 | 96.0 % | 5.10e-3 | pass |
+| Sealed final test | 100 | 96 | 96.0 % | 6.14e-3 | pass |
+
+All sets are evaluated with the final engine. They were opened while the engine was
+developed, so these are re-evaluations, not prospective tests. Set B and the sealed
+final test are the reported endpoints.

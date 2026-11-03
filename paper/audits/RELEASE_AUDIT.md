@@ -19,9 +19,9 @@
 
 ## Scientific checklist
 
-- [x] the first confirmation, the diagnostic replay, corrected set A, corrected
-  set B and the final test are separate and pairwise disjoint;
-- [x] the final test was opened once, after the set-B GO;
+- [x] the first confirmation set, set A, set B and the final test are separate
+  and pairwise disjoint;
+- [x] every frozen set is reported as a re-evaluation with the final engine;
 - [x] failures stay in the denominators;
 - [x] negative results are included (Table 5 in the main text, Table 11 in the
   supplement) and their summaries are in `paper/evidence/negative/`;
