@@ -25,7 +25,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 FIGURES = ROOT / "paper" / "figures" / "final"
-TABLES = ROOT / "paper" / "tables" / "final"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import references  # noqa: E402
 import registry_tokens  # noqa: E402
@@ -268,16 +267,18 @@ def convert(markdown: str) -> tuple[str, str, str]:
 
 
 FIGURE_LIST = (
-    ("fig01_framework", "How a spectrum becomes a report. A, the three data scopes of the pipeline: measurement quality (green) is judged on the full spectrum before any split; modelling (blue) uses only the training subset of a deterministic 20 \\% split; evaluation (pink) uses only the held-out points; the decision state (orange) is the report's verdict. B, the decision cascade: the checks run in a fixed order and the first one that holds sets the state (Table 2)."),
+    ("fig01_framework", "How a spectrum becomes a report. A, the three data scopes of the pipeline: measurement quality (green) is judged on the full spectrum before any split; modelling (blue) uses only the training subset of a deterministic 20 \\% split; evaluation (pink) uses only the held-out points; the decision state (orange) is the report's verdict. B, the validity cascade, where the first check that holds sets the state and a spectrum that passes all eight is Resolved, and the consensus axis, evaluated separately across seeds (Table 2)."),
+
 
     ("fig02_stability", "Multiseed stability of 100 battery spectra over 20 seeds, 1 024 starts per seed. A, the share of spectra whose Top-1, raw Top-5 and production Top-5 are identical in all 20 seeds. B, the Jaccard overlap of the raw Top-5 sets, averaged over seed pairs; the dashed line is the 0.80 stability gate. C, the entropy of the Top-1 choice across seeds (0 = the same model in every seed). D, the 19 000 seed pairs, classified by what changed."),
     ("fig03_quadrant", "Topology and parameter stability of 100 batterydev500 spectra over 11 seeds. Each spectrum is placed on two questions: is its selected circuit the same in every seed (topology), and are the parameters of that circuit stable across seeds, with a median coefficient of variation of at most 0.5 (parameters)? Numbers are spectra."),
 
     ("fig04_top5", "Predictive spread versus held-out error for 1 759 valid splits (300 design spectra in six splitting schemes). A, each point is one split: the spread (x) is the largest disagreement among the five models on held-out frequencies, and the error (y) is the relative RMSE on those frequencies. B, the spread for each scheme; boxes show the median and quartiles."),
     ("fig05_identifiability", "Parameter states for 6 096 parameters of 750 models (150 spectra, five Top-5 circuits each). A, each parameter receives one state. B, success rates of bootstrap resampling and of the profile likelihood, by rank in the AICc order (1 = best model)."),
-    ("fig06_external", "External controls. A, equation check: the maximum relative complex error for each element, against the $10^{-6}$ tolerance (dashed line). B, same-topology fitting: all three tools fit every spectrum. C, harmonised ranking of 147 synthetic spectra, with the same minimum-RMSE rule for both tools. D, native workflows: each tool uses its own candidates and rule. Truth means the top model matches the generating circuit."),
+    ("fig06_external", "External controls. A, equation check: the maximum relative complex error for each element, against the $10^{-6}$ tolerance (dashed line). B, same-topology fitting: all three tools fit every spectrum. C, harmonised ranking of 147 synthetic spectra: the same seven candidates and stored fits, ranked by the minimum-RMSE rule for both tools and, for EIS-Infer, by AICc. D, native workflows: each tool uses its own candidates and rule. Truth means the top model matches the generating circuit."),
     ("fig07_drt", "Candidate-source ablation on 304 synthetic spectra. A, the share of spectra whose generating circuit is the top model, or is in the Top-5, with and without DRT candidates. B, median run time per spectrum. DRT adds candidates; it is not a test of mechanism."),
-    ("fig08_confirmation", "Coverage and prediction error of the four frozen sets with the final engine. A, the share of spectra answered; B, the median relative RMSE on held-out points. Green bars are the reported endpoints (set B and the sealed final test); grey bars are the first confirmation set and set A, reported in the Supporting Information. The dashed lines are the GO gates, coverage of at least 90 \\% and a median relative RMSE of at most 8.9e-3, 1.5 times the design median (paper/evidence/confirmation-set-b/gates.json)."),
+    ("fig08_confirmation", "Coverage and prediction error of the four confirmation sets and the prospective sealed test. A, the share of spectra answered; B, the median relative RMSE on held-out points. Grey: the first confirmation set and set A (Supporting Information); green: the reported confirmation endpoints, sets B and C, which are re-evaluations of opened sets; orange: the prospective sealed test, drawn from banks no partition used and opened once. The dashed lines are the GO gates, coverage of at least 90 \\% and a median relative RMSE of at most 8.9e-3, 1.5 times the design median."),
+
 
 )
 
@@ -331,25 +332,12 @@ def figure_appendix() -> str:
     return "\n".join(output)
 
 
-def table_appendix() -> str:
-    directory = TABLES
-    output = [r"\clearpage\section*{Tables}"]
-    for path in sorted(directory.glob("table*.md")):
-        text = path.read_text()
-        title, _, _ = convert(text)
-        body = convert(text)[2]
-        rows = sum(1 for line in text.splitlines() if line.strip().startswith("|"))
-        output.append(rf"\needspace{{{min(rows + 8, 34)}\baselineskip}}\subsection*{{" + inline(title) + "}")
-        output.append(body)
-    return "\n".join(output)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--with-appendices", action="store_true")
-    parser.add_argument("--with-tables", action="store_true")
+    parser.add_argument("--supplement", action="store_true", help="number figures S1, S2, ...")
     parser.add_argument(
         "--tex",
         type=Path,
@@ -404,6 +392,7 @@ def main() -> int:
 \newunicodechar{—}{\textemdash}
 \newunicodechar{–}{\textendash}
 \newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{±}{\ensuremath{\pm}}
 \newunicodechar{→}{\ensuremath{\rightarrow}}
 \newunicodechar{Δ}{\ensuremath{\Delta}}
 \newunicodechar{↔}{\ensuremath{\leftrightarrow}}
@@ -438,10 +427,8 @@ __FONT_PREAMBLE__
 \vspace{1em}
 """).replace("__FONT_PREAMBLE__", font_preamble)
     # Supporting-information figures are numbered S1, S2, ...
-    prefix = "\\renewcommand{\\thefigure}{S\\arabic{figure}}\n" if args.with_tables else ""
+    prefix = "\\renewcommand{\\thefigure}{S\\arabic{figure}}\n" if args.supplement else ""
     document = preamble + prefix + body
-    if args.with_tables:
-        document += "\n" + table_appendix()
     document += "\n\\end{document}\n"
     if args.tex is not None:
         args.tex.parent.mkdir(parents=True, exist_ok=True)

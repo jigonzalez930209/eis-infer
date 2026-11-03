@@ -97,7 +97,7 @@ def fig01_architecture() -> None:
         ("Identifiability, decision state, report", ORANGE, "audit"),
     )
     checks = (
-        ("Does the measurement fail quality control?", "DataInvalid"),
+        ("Does the measurement fail QC or the Lin-KK test?", "DataInvalid"),
         ("Is the training subset too small or too sparse?", "TrainSubsetInsufficient"),
         ("No certified candidate, or best fit above the limit?", "LibraryInsufficient"),
         ("Did too many seed runs fail to resolve?", "OptimizationUnresolved"),
@@ -105,8 +105,6 @@ def fig01_architecture() -> None:
         ("Has the primary model no identifiable parameter?", "ParametersNotIdentifiable"),
         ("Are some Top-5 models identifiable and others not?", "TopologyDependent"),
         ("Do models compete but predict alike in the band?", "PredictivelyEquivalent"),
-        ("Is no model in at least half of the seeds?", "NoConsensus"),
-        ("Is the consensus weak or across several classes?", "AmbiguousSelection"),
     )
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 7.4), gridspec_kw={"width_ratios": [1, 1.25]})
     ax.set_xlim(0, 10)
@@ -130,7 +128,7 @@ def fig01_architecture() -> None:
         ax.text(0.1, y, label, rotation=90, va="center", fontsize=6.5, color=color)
     ax.set_title("A  Pipeline and data scopes", loc="left", weight="bold", fontsize=8)
 
-    rows = len(checks) + 1
+    rows = len(checks) + 4
     bx.set_xlim(0, 10)
     bx.set_ylim(0, rows + 0.4)
     bx.axis("off")
@@ -150,19 +148,33 @@ def fig01_architecture() -> None:
         bx.annotate("", xy=(2.9, y - 0.42), xytext=(2.9, y - 0.06),
                     arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.8))
         bx.text(3.05, y - 0.26, "no", ha="left", va="center", fontsize=5.2, color=GREY)
-    y = 0.25
+    y = rows - len(checks) - 1 + 0.25
     bx.add_patch(FancyBboxPatch((0.1, y), 5.6, box, boxstyle="round,pad=0.04",
                                 linewidth=0.9, edgecolor=GREEN, facecolor="white"))
-    bx.text(2.9, y + box / 2, "11. Otherwise: one model, stable across seeds", ha="center", va="center", fontsize=6.0)
+    bx.text(2.9, y + box / 2, "Passes all eight validity checks", ha="center", va="center", fontsize=6.0)
     bx.annotate("", xy=(6.55, y + box / 2), xytext=(5.78, y + box / 2),
                 arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=0.8))
     bx.add_patch(FancyBboxPatch((6.6, y), 3.3, box, boxstyle="round,pad=0.04",
                                 linewidth=0.9, edgecolor=GREEN, facecolor=GREEN, alpha=0.12))
-    bx.text(8.25, y + box / 2, "StableSelection", ha="center", va="center", fontsize=6.0, family="monospace")
-    bx.set_title("B  Decision cascade: the first true check sets the state", loc="left", weight="bold", fontsize=8)
+    bx.text(8.25, y + box / 2, "Resolved", ha="center", va="center", fontsize=6.0, family="monospace")
+    # Consensus axis: evaluated apart, across seeds.
+    y0 = 0.15
+    bx.add_patch(FancyBboxPatch((0.1, y0), 9.8, 1.75, boxstyle="round,pad=0.04",
+                                linewidth=0.9, edgecolor=BLUE, facecolor="white", linestyle="--"))
+    bx.text(0.3, y0 + 1.5, "Consensus axis (several seeds only, evaluated separately)", ha="left",
+            va="center", fontsize=6.2, color=BLUE, weight="bold")
+    for k, (state, rule) in enumerate((
+        ("StableSelection", "modal circuit, its class and the Top-5 set recur (>= 0.80)"),
+        ("AmbiguousSelection", "a modal circuit, but its class or the Top-5 set changes"),
+        ("NoConsensus", "no circuit in at least half of the seeds"),
+    )):
+        yy = y0 + 1.1 - 0.42 * k
+        bx.text(0.4, yy, state, ha="left", va="center", fontsize=6.0, family="monospace")
+        bx.text(3.6, yy, rule, ha="left", va="center", fontsize=5.8, color=INK)
+    bx.set_title("B  Validity cascade and consensus axis", loc="left", weight="bold", fontsize=8)
     fig.text(0.5, 0.01,
-             "Orange: reasons not to trust a single circuit. Grey: how the candidates relate. "
-             "Green: the only state that asserts one answer.",
+             "Orange: reasons not to trust a single circuit. Grey: competing circuits that predict alike. "
+             "Green: no validity objection. Blue: agreement across seeds, reported apart.",
              ha="center", fontsize=6.2, color=GREY)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     save(fig, "fig01_framework")
@@ -308,7 +320,8 @@ def fig08_confirmation() -> None:
         ("first\nconfirmation", DEV / "first-confirmation" / "summary.json", GREY),
         ("set A", DEV / "confirmation-set-a" / "summary.json", GREY),
         ("set B", DEV / "confirmation-set-b" / "summary.json", GREEN),
-        ("sealed\nfinal test", DEV / "sealed-final-test" / "summary.json", GREEN),
+        ("set C", DEV / "sealed-final-test" / "summary.json", GREEN),
+        ("prospective\nsealed test", DEV / "prospective-test" / "summary.json", ORANGE),
     )
     labels = [name for name, _, _ in sets]
     values = [load(path) for _, path, _ in sets]
@@ -320,7 +333,7 @@ def fig08_confirmation() -> None:
     for bar, value in zip(bars, coverage):
         axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
-    axes[0].text(3.45, 86.0, "gate 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+    axes[0].text(4.45, 86.0, "gate 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     axes[0].set_ylabel("spectra answered (%)")
     axes[0].set_ylim(0, 112)
     axes[0].set_title("A  Coverage", loc="left", weight="bold", fontsize=8)
@@ -329,8 +342,8 @@ def fig08_confirmation() -> None:
     for bar, value in zip(bars, rmse):
         axes[1].text(bar.get_x() + bar.get_width() / 2, value + 0.15, f"{value:.2f}e-3", ha="center", fontsize=6)
     axes[1].axhline(8.9, color=INK, lw=0.8, ls="--")
-    axes[1].text(3.45, 9.1, "gate 8.9e-3 = 1.5 x design median", ha="right", fontsize=5.5)
-    axes[1].set_ylim(0, 10)
+    axes[1].text(-0.45, 9.1, "gate 8.9e-3 = 1.5 x design median", ha="left", fontsize=5.5)
+    axes[1].set_ylim(0, 11)
     axes[1].set_ylabel("median relative RMSE on held-out points (x 1e-3)")
     axes[1].set_title("B  Prediction error", loc="left", weight="bold", fontsize=8)
     axes[1].tick_params(axis="x", labelsize=6)
@@ -338,8 +351,8 @@ def fig08_confirmation() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
     fig.text(0.5, 0.01,
-             "Green: the reported endpoints (set B, sealed final test). Grey: the other two frozen sets "
-             "(Supporting Information). Coverage counts answered spectra, not stable selections.",
+             "Grey: confirmation sets reported in the Supporting Information. Green: reported confirmation endpoints "
+             "(re-evaluations). Orange: the prospective sealed test, opened once. Coverage counts answered spectra.",
              ha="center", fontsize=6, color=GREY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig08_confirmation")
@@ -502,16 +515,18 @@ def fig06_external() -> None:
     # C: harmonized ranking, same seven candidates, same RMSE rule.
     ax = axes[1, 0]
     n = harmonized["spectra"]
-    labels = ["EIS-Infer\ntruth", "AutoEIS\ntruth", "tools agree\non top-1"]
-    values = [harmonized["engine_truth"], harmonized["autoeis_truth"], harmonized["top1_agreement"]]
+    aicc = load(EXT / "harmonized_150" / "aicc_rescore.json")["exact"]["aicc_shared"]
+    labels = ["EIS-Infer\ntruth\n(min-RMSE)", "AutoEIS\ntruth\n(min-RMSE)", "EIS-Infer\ntruth\n(AICc)", "tools agree\non top-1"]
+    values = [harmonized["engine_truth"], harmonized["autoeis_truth"], aicc, harmonized["top1_agreement"]]
     pcts = [100.0 * v / n for v in values]
-    bars = ax.bar(labels, pcts, color=[BLUE, ORANGE, GREY])
+    bars = ax.bar(labels, pcts, color=[BLUE, ORANGE, GREEN, GREY])
+    ax.tick_params(axis="x", labelsize=6)
     ax.set_ylim(0, 115)
     ax.set_ylabel(f"spectra (%, n = {n})")
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{v}/{n}", ha="center", fontsize=6)
-    ax.set_title("C  Harmonized ranking (minimum-RMSE rule)", loc="left", weight="bold", fontsize=8)
-    ax.text(0.0, -0.22, "same 7 candidates for both tools; the rule ignores parameter count",
+    ax.set_title("C  Harmonized ranking: selection rule ablation", loc="left", weight="bold", fontsize=8)
+    ax.text(0.0, -0.3, "same 7 candidates and the same stored fits; only the ranking rule changes",
             transform=ax.transAxes, fontsize=6, color=GREY)
 
     # D: native workflow, each tool with its own candidates and rule.

@@ -16,7 +16,7 @@ figures:
 
 paper:
 	$(PYTHON) scripts/paper/make_pdf.py --input paper/MANUSCRIPT.md --output paper/MANUSCRIPT.pdf
-	$(PYTHON) scripts/paper/make_pdf.py --input paper/SUPPLEMENT.md --output paper/SUPPLEMENT.pdf --with-tables
+	$(PYTHON) scripts/paper/make_pdf.py --input paper/SUPPLEMENT.md --output paper/SUPPLEMENT.pdf --supplement
 
 complete: paper
 	cd paper && tectonic complete.tex && mv -f complete.pdf EIS-INFER-complete.pdf

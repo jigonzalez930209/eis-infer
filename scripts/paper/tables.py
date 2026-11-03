@@ -99,7 +99,8 @@ FROZEN_SETS = (
     ("First confirmation set", DEV / "first-confirmation" / "summary.json"),
     ("Confirmation set A", DEV / "confirmation-set-a" / "summary.json"),
     ("Confirmation set B", DEV / "confirmation-set-b" / "summary.json"),
-    ("Sealed final test", DEV / "sealed-final-test" / "summary.json"),
+    ("Confirmation set C", DEV / "sealed-final-test" / "summary.json"),
+    ("Prospective sealed test", DEV / "prospective-test" / "summary.json"),
 )
 
 
@@ -120,9 +121,9 @@ def table_versions() -> str:
         )
     lines += [
         "",
-        "All sets are evaluated with the final engine. They were opened while the engine was",
-        "developed, so these are re-evaluations, not prospective tests. Set B and the sealed",
-        "final test are the reported endpoints.",
+        "All sets are evaluated with the final engine. The four confirmation sets were opened",
+        "while the engine was developed, so their values are re-evaluations; the prospective",
+        "sealed test was frozen and committed before it was run, and opened once.",
     ]
     return "\n".join(lines)
 
