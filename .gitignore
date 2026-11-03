@@ -29,3 +29,10 @@ python/*.egg-info/
 # External v0.2 archive for the campaign harness (about 9.4 GB; regenerable, see docs/PENDING_TASKS.md R4)
 data/archive/
 # Repository-local Python environments are already ignored above (.venv/)
+
+# Local assistant configuration: never part of the repository
+.claude/
+.claude*
+CLAUDE.md
+CLAUDE.local.md
+**/CLAUDE.md
