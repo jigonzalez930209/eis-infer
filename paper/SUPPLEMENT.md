@@ -34,7 +34,7 @@ in automated equivalent-circuit analysis of electrochemical impedance spectra.
 | universal abstention | disabled |
 | DRT | auxiliary candidate generation |
 | identifiability | topology-conditioned |
-| decision states | 11 (Table 3) |
+| decision states | 9 validity and 3 consensus states (main text, Table 2) |
 
 The evaluation layer is Python; every refit experiment calls the Rust
 binary. The per-spectrum reports are regenerable; the aggregate artefacts

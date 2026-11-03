@@ -63,7 +63,7 @@ Figure 1A shows the three data scopes of the pipeline: the measurement, the trai
 - **Seed:** one run of the optimiser from a different random set of starting points. Two seeds on the same spectrum can disagree.
 - **Top-1 and Top-5:** the best-ranked circuit, and the five best-ranked circuits, after certification and removal of duplicates.
 - **Certified:** a fit that converged to a finite, well-behaved optimum and reproduces the data within the acceptance threshold.
-- **Decision state:** the one-word verdict the report gives for a spectrum (Table 2 defines all eleven).
+- **Decision state:** the one-word verdict the report gives for a spectrum (Table 2 lists them: nine validity states and three consensus states).
 
 [[FIG01]]
 
@@ -295,6 +295,8 @@ Coverage counts answered spectra, not stable selections. In set B the six unansw
 
 Figure 7 shows the coverage and the held-out error of the five sets against their gates.
 
+[[FIG08]]
+
 ### 3.10 Negative decisions
 
 The Supporting Information (S19) lists what was tested and not adopted. Calibrated probabilistic intervals were not adopted, because no level stayed within the ±5-point band on both split schemes. A universal abstention threshold was not adopted, because cross-bank transfer failed. A calibrated topology probability was not adopted, because the 192-spectrum audit gave an expected calibration error of 0.055–0.078, above the 0.05 gate. Adaptive start budgets, alternative optimisers, alternative DRT solvers and a predictive tie-break were tested and not promoted. Universal superiority over external tools is not supported by the evidence. The summaries of each are in the Supporting Information (S19).
@@ -335,7 +337,7 @@ The equation and same-topology controls establish that the fitting implementatio
 
 ### 4.5 Limitations
 
-The framework does not search all possible circuits, and it does not identify a unique physical mechanism. The labelled denominators are small (10 and 6 spectra for the set-B and final-test Top-k endpoints), so Top-1, Top-3 and Top-5 are secondary. No expert panel, dummy-cell study or multi-institutional validation was performed, and no independent third-party reproduction has been done. Calibrated probabilistic intervals, a universal abstention threshold and a calibrated topology probability were not supported. AutoEIS cannot express the W, Wo, Ws and Gerischer families, so those families are unsupported by it, not failed. The full-sample equal-CPU extension was not run. The confirmation sets were opened while the engine was developed, so their values are re-evaluations, and the prospective test on unused banks did not meet its coverage and error gates (Section 3.9): the coverage of sets B and C does not transfer to new measurement domains. The equal-CPU comparison depends on the speed of the machine, because the cap is in CPU seconds. The harmonised ranking rule (minimum RMSE) is a protocol choice that favours larger circuits. Its AICc reanalysis is post hoc and not a registered endpoint.
+The framework does not search all possible circuits, and it does not identify a unique physical mechanism. The labelled denominators are small (10 and 6 spectra for the set-B and set-C Top-k endpoints), so Top-1, Top-3 and Top-5 are secondary. No expert panel, dummy-cell study or multi-institutional validation was performed, and no independent third-party reproduction has been done. Calibrated probabilistic intervals, a universal abstention threshold and a calibrated topology probability were not supported. AutoEIS cannot express the W, Wo, Ws and Gerischer families, so those families are unsupported by it, not failed. The full-sample equal-CPU extension was not run. The confirmation sets were opened while the engine was developed, so their values are re-evaluations, and the prospective test on unused banks did not meet its coverage and error gates (Section 3.9): the coverage of sets B and C does not transfer to new measurement domains. The equal-CPU comparison depends on the speed of the machine, because the cap is in CPU seconds. The harmonised ranking rule (minimum RMSE) is a protocol choice that favours larger circuits. Its AICc reanalysis is post hoc and not a registered endpoint.
 
 ### 4.6 A practical recommendation for EIS reporting
 
