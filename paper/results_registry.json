@@ -1962,7 +1962,7 @@
     },
     {
       "id": "R-FIRST-COVERAGE",
-      "label": "First confirmation coverage",
+      "label": "First re-evaluation set coverage",
       "kind": "rate",
       "value": 0.9733333333333334,
       "numerator": 146,
@@ -1997,7 +1997,7 @@
     },
     {
       "id": "R-FIRST-TOP5",
-      "label": "First confirmation Top-5 truth on the labelled subset",
+      "label": "First re-evaluation set Top-5 truth on the labelled subset",
       "kind": "rate",
       "value": 0.95,
       "numerator": 19,
@@ -2032,7 +2032,7 @@
     },
     {
       "id": "R-CORR1-COVERAGE",
-      "label": "Confirmation set A confirmation coverage",
+      "label": "Re-evaluation set A confirmation coverage",
       "kind": "rate",
       "value": 0.9666666666666667,
       "numerator": 145,
@@ -2067,7 +2067,7 @@
     },
     {
       "id": "R-CORR1-TRAIN",
-      "label": "Confirmation set A train-subset-insufficient spectra",
+      "label": "Re-evaluation set A train-subset-insufficient spectra",
       "kind": "rate",
       "value": 0.03333333333333333,
       "numerator": 5,
@@ -2102,7 +2102,7 @@
     },
     {
       "id": "R-CORR2-COVERAGE",
-      "label": "Confirmation set B confirmation coverage",
+      "label": "Re-evaluation set B confirmation coverage",
       "kind": "rate",
       "value": 0.96,
       "numerator": 144,
@@ -2137,7 +2137,7 @@
     },
     {
       "id": "R-CORR2-TOP1",
-      "label": "Confirmation set B Top-1 truth",
+      "label": "Re-evaluation set B Top-1 truth",
       "kind": "rate",
       "value": 0.5,
       "numerator": 5,
@@ -2172,7 +2172,7 @@
     },
     {
       "id": "R-CORR2-TOP5",
-      "label": "Confirmation set B Top-5 truth",
+      "label": "Re-evaluation set B Top-5 truth",
       "kind": "rate",
       "value": 0.9,
       "numerator": 9,
@@ -2207,7 +2207,7 @@
     },
     {
       "id": "R-CORR2-TRAIN",
-      "label": "Confirmation set B train-subset-insufficient spectra",
+      "label": "Re-evaluation set B train-subset-insufficient spectra",
       "kind": "rate",
       "value": 0.03333333333333333,
       "numerator": 5,
@@ -2242,7 +2242,7 @@
     },
     {
       "id": "R-FINAL-COVERAGE",
-      "label": "Confirmation set C coverage",
+      "label": "Re-evaluation set C coverage",
       "kind": "rate",
       "value": 0.96,
       "numerator": 96,
@@ -2277,7 +2277,7 @@
     },
     {
       "id": "R-FINAL-TOP5",
-      "label": "Confirmation set C Top-5 truth",
+      "label": "Re-evaluation set C Top-5 truth",
       "kind": "rate",
       "value": 1.0,
       "numerator": 6,
@@ -2312,7 +2312,7 @@
     },
     {
       "id": "R-FINAL-TRAIN",
-      "label": "Confirmation set C train-subset-insufficient spectra",
+      "label": "Re-evaluation set C train-subset-insufficient spectra",
       "kind": "rate",
       "value": 0.04,
       "numerator": 4,
@@ -2347,7 +2347,7 @@
     },
     {
       "id": "R-FIRST-RMSE",
-      "label": "First confirmation median held-out relative RMSE (train-only fit)",
+      "label": "First re-evaluation set median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.004695063452945768,
       "numerator": null,
@@ -2378,7 +2378,7 @@
     },
     {
       "id": "R-CORR1-RMSE",
-      "label": "Confirmation set A median held-out relative RMSE (train-only fit)",
+      "label": "Re-evaluation set A median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.004884340497599146,
       "numerator": null,
@@ -2409,7 +2409,7 @@
     },
     {
       "id": "R-CORR2-RMSE",
-      "label": "Confirmation set B median held-out relative RMSE (train-only fit)",
+      "label": "Re-evaluation set B median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.005102895261253329,
       "numerator": null,
@@ -2440,7 +2440,7 @@
     },
     {
       "id": "R-CORR2-MRR",
-      "label": "Confirmation set B mean reciprocal rank",
+      "label": "Re-evaluation set B mean reciprocal rank",
       "kind": "scalar",
       "value": 0.6666666666666666,
       "numerator": null,
@@ -2471,7 +2471,7 @@
     },
     {
       "id": "R-FINAL-RMSE",
-      "label": "Confirmation set C median held-out relative RMSE (train-only fit)",
+      "label": "Re-evaluation set C median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.006142856279506507,
       "numerator": null,

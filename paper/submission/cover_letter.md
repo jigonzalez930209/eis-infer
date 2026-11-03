@@ -2,54 +2,49 @@
 
 Dear Editor,
 
-Please consider the enclosed manuscript, **“Separating topological, predictive
-and parametric uncertainty in automated equivalent-circuit analysis of
-electrochemical impedance spectra”**, for publication in the *Journal of The
+Please consider the enclosed manuscript, **“Topological instability, predictive
+disagreement and parameter identifiability in automated equivalent-circuit
+analysis of impedance spectra”**, for publication in the *Journal of The
 Electrochemical Society*.
 
-Equivalent-circuit analysis of EIS requires a topology before any parameter can
-be interpreted, and that topology is usually chosen by a human. The manuscript
-presents an auditable, library-constrained framework that treats the candidate
-set, the measurement quality, the training-subset sufficiency, the predictive
-disagreement and the topology-conditioned identifiability as separate,
-reportable objects rather than as a single number.
+Equivalent circuits are how most electrochemists turn an impedance spectrum into
+a physical interpretation, and the circuit is usually reported as if it were
+unique. This manuscript asks whether that report is justified. Its subject is
+electrochemical inference from EIS data, not a software release: the software is
+the instrument used to measure how stable, predictive and identifiable a
+circuit-based interpretation really is.
 
-The evaluation reports seed dependence directly. On the 100 × 20 battery stress
-test the selected Top-1 is stable on 46/100 spectra and the raw Top-5 on 17/100
-(17/100 under the production parsimony policy). On the 300 × 11 multi-bank
-design the canonical Top-1 is stable on 53.0 % and the raw Top-5 on 24.7 % of 300
-spectra; the 100-spectrum, 11-seed hard-case panel gives 39/100 exact,
-49/100 canonical and 50/100 structural-class stability. The multimodel report, not a forced top-1, is the honest
-output.
+The answer is that a single circuit is often not an auditable inference. With
+intensive fitting (more than a thousand starts per seed, AICc ranking,
+DRT-derived and neighbouring candidates), the top-ranked circuit was the same in
+every one of 20 seeds for 46 of 100 battery spectra, the five-model set for 17,
+and stable selections often had parameters that the data did not determine. The
+same stored fits recover the generating circuit of 34, 115 or 126 of 147
+synthetic spectra depending only on the ranking rule. We therefore propose that
+automated EIS analysis report the competing circuits, their stability across
+starts, their disagreement on held-out frequencies and the identifiability of
+their parameters, with a reason for every abstention.
 
-The contribution is a decision contract, not a leaderboard. The framework
-returns a preferred topology, a qualified answer or an abstention, with a
-reason code and a reproduction record. The reference fit is outside the ranking,
-so it audits the answer without changing it. The manuscript reports the
-negative results as well: calibrated probabilistic intervals, a universal
-abstention threshold, a calibrated topology probability, alternative optimizers
-and alternative DRT solvers were tested and not adopted.
+We report the limits as results. Two frozen re-evaluation sets were answered at
+96 %, but they were opened during development, and the manuscript says so. We
+therefore added a prospective sealed test, frozen and committed to the public
+repository before it was run: 100 spectra from 23 measurement banks that no part
+of the work used. It answered 70 % of them, below the 90 % gate. We present this
+as a falsification of the transfer of the coverage threshold to new domains, not
+as a success; most failures were classified as Lin-KK-inconsistent data or
+circuits outside the library rather than forced selections. Calibrated
+intervals, a universal abstention threshold and a calibrated topology
+probability were tested and not adopted.
 
-Four frozen confirmation sets were kept out of method development. With the final
-engine, confirmation sets B and C answered 96.0 % (144/150) and 96.0 % (96/100),
-within the pre-registered gates, also without the 23 spectra used for tuning. These
-sets were opened while the engine was developed, so their values are re-evaluations.
-We therefore added a prospective sealed test: 100 spectra from 23 measurement banks
-that no partition used, frozen and committed to the public repository before the
-run. It answered 70 % of the spectra, below the 90 % gate; the framework abstained on
-spectra that fail the Lin-KK test or that no library circuit fits. We report this
-failure in the main text as the limit of the coverage claim.
+The code, the exact evaluated spectra, the results registry and the reproduction
+capsule are in the public repository `https://github.com/jigonzalez930209/eis-infer`,
+and every spectrum is archived in a normalised Zenodo corpus
+(doi:10.5281/zenodo.23835930).
 
-The code, the schemas, the registry, the exact evaluated inputs, the final
-tables and figures, and the reproduction capsule are in the repository
-`https://github.com/jigonzalez930209/eis-infer`, which is public. The per-spectrum campaign reports are
-regenerable from the public banks and are not committed.
-
-The manuscript is not under consideration elsewhere. The claim is limited to
-library-constrained selection and response adequacy inside the measured band.
+The manuscript is not under consideration elsewhere.
 
 Yours sincerely,
 
-José Iván González  
-Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina  
+José Iván González
+Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina
 jigonzalez930209@gmail.com

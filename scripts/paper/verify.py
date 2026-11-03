@@ -92,8 +92,8 @@ def main() -> int:
         if len(abstract_numbers) > 5:
             failures.append(f"abstract has {len(abstract_numbers)} numeric results")
     body_tables = len(_re.findall(r"\*\*Table [1-9]\.", text))
-    if body_tables != 4:
-        failures.append(f"expected 4 body tables, found {body_tables}")
+    if body_tables != 5:
+        failures.append(f"expected 5 body tables, found {body_tables}")
 
     tables = sorted((PAPER / "tables" / "final").glob("table*.md"))
     figures = sorted((PAPER / "figures" / "final").glob("fig*.svg"))

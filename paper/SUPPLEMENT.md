@@ -1,7 +1,7 @@
 # Supporting Information
 
-**Manuscript:** Separating topological, predictive and parametric uncertainty
-in automated equivalent-circuit analysis of electrochemical impedance spectra.
+**Manuscript:** Topological instability, predictive disagreement and parameter
+identifiability in automated equivalent-circuit analysis of impedance spectra.
 
 ## S1. Reproducibility
 
@@ -34,7 +34,7 @@ in automated equivalent-circuit analysis of electrochemical impedance spectra.
 | universal abstention | disabled |
 | DRT | auxiliary candidate generation |
 | identifiability | topology-conditioned |
-| decision states | 9 validity and 3 consensus states (main text, Table 2) |
+| decision states | 9 validity and 3 consensus states (main text, Table 3) |
 
 The evaluation layer is Python; every refit experiment calls the Rust
 binary. The per-spectrum reports are regenerable; the aggregate artefacts
@@ -205,7 +205,8 @@ Profile flatness: sensitivity 50.0 % (1/2), specificity 50.0 % (49/98).
 Bootstrap instability: sensitivity 80.0 % (4/5), specificity 51.6 %
 (49/95). Few parameters are flagged by either criterion, so the sensitivities rest on
 two and five cases. The local warning flags half of the parameters; it is a screen,
-not a profile-likelihood test.
+not a profile-likelihood test. The diagnostic states of the main text are therefore screening states, not
+a classifier calibrated against a ground truth of identifiability.
 
 The 150-spectrum per-model campaign in the main text is a separate screening
 campaign at 128 starts, 20 bootstrap samples and 11 profile points (final table 8, `paper/tables/final/table08_identifiability.md`);
@@ -394,7 +395,8 @@ python3 scripts/reproduce/run_campaign.py --campaign datasets/banks/batterydev50
 | Figure 2, case-study spectrum | `scripts/paper/case_study.py` | `paper/evidence/case_study/` |
 | harmonised AICc ablation | `scripts/evaluation/harmonized_aicc.py` | `paper/evidence/harmonized_150/aicc_rescore.json` |
 | consensus axis and decision states, 100 × 20 | `scripts/evaluation/aggregate_decisions.py` | `paper/evidence/stability_100x20_full/decision_states.json` |
-| confirmation sets with and without tuning spectra | `scripts/paper/tuning_overlap.py` | `paper/evidence/tuning_overlap.json` |
+| re-evaluation sets with and without tuning spectra | `scripts/paper/tuning_overlap.py` | `paper/evidence/tuning_overlap.json` |
+| Lin-KK on the full spectra versus the modelling subsets | `scripts/campaigns_v03/linkk_scope.py` | `paper/evidence/linkk_scope.json` |
 | prospective sealed test | `scripts/campaigns_v03/prospective_test.py` | `paper/manifests/prospective-test-*.json`, `paper/evidence/prospective-test/` |
 | raw and production Top-5 stability, 100 × 20 | `scripts/reproduce/stability_100x20_summary.py` | `paper/evidence/stability_100x20_full/summary.json` |
 | campaign re-runs | `scripts/campaigns_v03/` | `evidence/v0.3/campaigns/` |
@@ -427,10 +429,10 @@ the stability evidence under `paper/evidence/`. None is a production
 policy. The independent stability-confirmation set does not exist; the
 consensus thresholds remain provisional.
 
-## S17. Confirmation sets and the prospective test
+## S17. Re-evaluation sets and the prospective test
 
-The four confirmation sets are pairwise disjoint by construction; the manifests in
-`paper/manifests/` record the exclusions. Every confirmation set was opened while the
+The four re-evaluation sets are pairwise disjoint by construction; the manifests in
+`paper/manifests/` record the exclusions. They were frozen before the final engine existed, but every one was opened while the
 engine was developed, and earlier configurations of the engine did not pass the GO
 gates on the first set and on set A. All values below are from the final engine. The GO
 gates (`paper/evidence/confirmation-set-b/gates.json`) are coverage of at least 90 %,
@@ -439,7 +441,7 @@ median, $5.93 \times 10^{-3}$) and a reason code on at least 99 % of the answers
 
 | set | coverage | median held-out relative RMSE | Top-1 / Top-5 truth | structural insufficiencies | GO gates |
 | --- | --- | --- | --- | --- | --- |
-| First confirmation (150) | {{R-FIRST-COVERAGE}} | {{R-FIRST-RMSE}} | - / {{R-FIRST-TOP5}} | 4 | pass |
+| First re-evaluation set (150) | {{R-FIRST-COVERAGE}} | {{R-FIRST-RMSE}} | - / {{R-FIRST-TOP5}} | 4 | pass |
 | Set A (150) | {{R-CORR1-COVERAGE}} | {{R-CORR1-RMSE}} | - / - | {{R-CORR1-TRAIN}} | pass |
 | Set B (150) | {{R-CORR2-COVERAGE}} | {{R-CORR2-RMSE}} | {{R-CORR2-TOP1}} / {{R-CORR2-TOP5}} | {{R-CORR2-TRAIN}} | pass |
 | Set C (100) | {{R-FINAL-COVERAGE}} | {{R-FINAL-RMSE}} | - / {{R-FINAL-TOP5}} | {{R-FINAL-TRAIN}} | pass |
@@ -451,12 +453,12 @@ labelled denominators are 10 and 6 spectra.
 ### Spectra used for tuning
 
 The final engine was tuned on 172 real spectra (`evidence/v0.3/real_truth.csv`). Of
-these, 23 are members of the confirmation sets. The table gives every set with and
+these, 23 are members of the re-evaluation sets. The table gives every set with and
 without them (`paper/evidence/tuning_overlap.json`, `scripts/paper/tuning_overlap.py`).
 
 | set | tuning spectra | answered | median RMSE | answered without them | median RMSE without them |
 | --- | ---: | --- | ---: | --- | ---: |
-| First confirmation | 1 | 146/150 (97.3 %) | 4.70e-03 | 145/149 (97.3 %) | 4.70e-03 |
+| First re-evaluation set | 1 | 146/150 (97.3 %) | 4.70e-03 | 145/149 (97.3 %) | 4.70e-03 |
 | Set A | 6 | 145/150 (96.7 %) | 4.88e-03 | 139/144 (96.5 %) | 4.35e-03 |
 | Set B | 9 | 144/150 (96.0 %) | 5.10e-03 | 135/141 (95.7 %) | 5.32e-03 |
 | Set C | 7 | 96/100 (96.0 %) | 6.14e-03 | 90/93 (96.8 %) | 6.05e-03 |
@@ -482,7 +484,7 @@ without them (`paper/evidence/tuning_overlap.json`, `scripts/paper/tuning_overla
 
 ### The prospective sealed test
 
-The sample was drawn with seed 20261104 from the 23 measured banks of the corpus that no
+The sample was drawn with the pseudorandom seed 20261104 (an arbitrary integer, not a date) from the 23 measured banks of the corpus that no
 partition used, excluding `batterydev-unlabeled` and `buchicchio-allsoc` (same source as
 used banks), in proportion to the square root of the bank size with at least two spectra
 per bank. The manifest (`paper/manifests/prospective-test-manifest.json`) records every
@@ -524,9 +526,20 @@ unusable), 13 are `LibraryInsufficient` (7 of the 8 NASA spectra, the three
 spectrum) and 3 are `TrainSubsetInsufficient` (the nine-frequency `tissue-bioimpedance`
 sweeps).
 
+### Scope of the Lin-KK test
+
+With a frequency split the engine evaluates Lin-KK on the modelling subset, and a failure
+yields `DataInvalid` together with full-spectrum quality-control failures. Running
+quality control and Lin-KK on the full spectra (`eis diagnose`) instead changes no state in
+the four re-evaluation sets (all 550 spectra pass or pass conditionally). In the prospective
+test the 13 Lin-KK failures also fail on the full spectra, and four more spectra fail only on
+the full spectra: three were already unanswered (`LibraryInsufficient`) and one was answered
+(`graphene-epoxy-corrosion/0-5-wt-grep-24h`, `ParametersNotIdentifiable`), so full-spectrum
+validity would give a coverage of 69 of 100 (`paper/evidence/linkk_scope.json`).
+
 ### Validity states in the frozen sets
 
-| state | first confirmation | set A | set B | set C | prospective |
+| state | first re-evaluation set | set A | set B | set C | prospective |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `DataInvalid` | 0 | 0 | 0 | 0 | 14 |
 | `TrainSubsetInsufficient` | 4 | 5 | 5 | 4 | 3 |

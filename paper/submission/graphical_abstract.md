@@ -5,7 +5,7 @@ A three-panel figure.
 **Left — the input.** A measured Nyquist and Bode spectrum on a neutral
 background. The caption says: *one spectrum, several circuits that fit it*.
 
-**Centre — three separate uncertainty axes.** A Top-5 candidate table with the
+**Centre — three separate axes: topological instability, predictive disagreement, parameter identifiability.** A Top-5 candidate table with the
 AICc order, and three labelled strips beneath it:
 
 - *Topological* — seed stability of the selected circuit: Top-1 stable on
@@ -23,7 +23,7 @@ a single circuit hides it*.
 (`TopologyDependent`, `PredictionUnstable`, `ParametersNotIdentifiable`,
 `LibraryInsufficient`, `TrainSubsetInsufficient`, `PredictivelyEquivalent`) with a
 reason code on every answered spectrum, and the two promotion results:
-confirmation sets B and C 96.0 % (144/150 and 96/100) and the prospective sealed test 70.0 % (70/100). Under it,
+re-evaluation sets B and C 96.0 % (144/150 and 96/100) and the prospective sealed test 70.0 % (70/100). Under it,
 the sentence: *reproducible is not unique*.
 
 The visual message is that topology, prediction and parameters are different

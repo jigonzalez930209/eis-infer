@@ -31,5 +31,5 @@
 | `siox-pdms` | final_test | 2 |
 | `wisconsin-panasonic` | final_test | 2 |
 
-The bank composition of confirmation set B and the sealed final test;
+The bank composition of re-evaluation sets B and C;
 the development banks are listed in Supporting Information S2.

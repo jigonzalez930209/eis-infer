@@ -317,7 +317,7 @@ def fig04_top5() -> None:
 def fig08_confirmation() -> None:
     """Coverage and held-out error of the four frozen sets against their gates."""
     sets = (
-        ("first\nconfirmation", DEV / "first-confirmation" / "summary.json", GREY),
+        ("first\nre-evaluation", DEV / "first-confirmation" / "summary.json", GREY),
         ("set A", DEV / "confirmation-set-a" / "summary.json", GREY),
         ("set B", DEV / "confirmation-set-b" / "summary.json", GREEN),
         ("set C", DEV / "sealed-final-test" / "summary.json", GREEN),
@@ -351,8 +351,8 @@ def fig08_confirmation() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
     fig.text(0.5, 0.01,
-             "Grey: confirmation sets reported in the Supporting Information. Green: reported confirmation endpoints "
-             "(re-evaluations). Orange: the prospective sealed test, opened once. Coverage counts answered spectra.",
+             "Grey: re-evaluation sets reported in the Supporting Information. Green: reported re-evaluation endpoints "
+             "(opened during development). Orange: the prospective sealed test, opened once. Coverage counts answered spectra.",
              ha="center", fontsize=6, color=GREY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig08_confirmation")

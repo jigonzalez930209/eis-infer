@@ -127,22 +127,22 @@ confirmation or final-test primary evidence.
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-FIRST-COVERAGE | First confirmation coverage | 97.3 % (146/150); 95 % CI 93.3–99.0 |
-| R-FIRST-RMSE | First confirmation median held-out relative RMSE (train-only fit) | 4.70e-3 |
-| R-FIRST-TOP5 | First confirmation Top-5 truth on the labelled subset | 95.0 % (19/20); 95 % CI 76.4–99.1 |
-| R-CORR1-COVERAGE | Confirmation set A confirmation coverage | 96.7 % (145/150); 95 % CI 92.4–98.6 |
-| R-CORR1-RMSE | Confirmation set A median held-out relative RMSE (train-only fit) | 4.88e-3 |
-| R-CORR1-TRAIN | Confirmation set A train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
-| R-CORR2-COVERAGE | Confirmation set B confirmation coverage | 96.0 % (144/150); 95 % CI 91.5–98.2 |
-| R-CORR2-RMSE | Confirmation set B median held-out relative RMSE (train-only fit) | 5.10e-3 |
-| R-CORR2-TOP1 | Confirmation set B Top-1 truth | 50.0 % (5/10); 95 % CI 23.7–76.3 |
-| R-CORR2-TOP5 | Confirmation set B Top-5 truth | 90.0 % (9/10); 95 % CI 59.6–98.2 |
-| R-CORR2-MRR | Confirmation set B mean reciprocal rank | 0.667 |
-| R-CORR2-TRAIN | Confirmation set B train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
-| R-FINAL-COVERAGE | Confirmation set C coverage | 96.0 % (96/100); 95 % CI 90.2–98.4 |
-| R-FINAL-RMSE | Confirmation set C median held-out relative RMSE (train-only fit) | 6.14e-3 |
-| R-FINAL-TOP5 | Confirmation set C Top-5 truth | 100.0 % (6/6); 95 % CI 61.0–100.0 |
-| R-FINAL-TRAIN | Confirmation set C train-subset-insufficient spectra | 4.0 % (4/100); 95 % CI 1.6–9.8 |
+| R-FIRST-COVERAGE | First re-evaluation set coverage | 97.3 % (146/150); 95 % CI 93.3–99.0 |
+| R-FIRST-RMSE | First re-evaluation set median held-out relative RMSE (train-only fit) | 4.70e-3 |
+| R-FIRST-TOP5 | First re-evaluation set Top-5 truth on the labelled subset | 95.0 % (19/20); 95 % CI 76.4–99.1 |
+| R-CORR1-COVERAGE | Re-evaluation set A confirmation coverage | 96.7 % (145/150); 95 % CI 92.4–98.6 |
+| R-CORR1-RMSE | Re-evaluation set A median held-out relative RMSE (train-only fit) | 4.88e-3 |
+| R-CORR1-TRAIN | Re-evaluation set A train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
+| R-CORR2-COVERAGE | Re-evaluation set B confirmation coverage | 96.0 % (144/150); 95 % CI 91.5–98.2 |
+| R-CORR2-RMSE | Re-evaluation set B median held-out relative RMSE (train-only fit) | 5.10e-3 |
+| R-CORR2-TOP1 | Re-evaluation set B Top-1 truth | 50.0 % (5/10); 95 % CI 23.7–76.3 |
+| R-CORR2-TOP5 | Re-evaluation set B Top-5 truth | 90.0 % (9/10); 95 % CI 59.6–98.2 |
+| R-CORR2-MRR | Re-evaluation set B mean reciprocal rank | 0.667 |
+| R-CORR2-TRAIN | Re-evaluation set B train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
+| R-FINAL-COVERAGE | Re-evaluation set C coverage | 96.0 % (96/100); 95 % CI 90.2–98.4 |
+| R-FINAL-RMSE | Re-evaluation set C median held-out relative RMSE (train-only fit) | 6.14e-3 |
+| R-FINAL-TOP5 | Re-evaluation set C Top-5 truth | 100.0 % (6/6); 95 % CI 61.0–100.0 |
+| R-FINAL-TRAIN | Re-evaluation set C train-subset-insufficient spectra | 4.0 % (4/100); 95 % CI 1.6–9.8 |
 
 ## Certification and ablations
 

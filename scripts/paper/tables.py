@@ -59,7 +59,7 @@ def table_datasets() -> str:
             "| --- | --- | ---: |",
             *[f"| `{bank}` | {role} | {count} |" for bank, _, role, count in rows],
             "",
-            "The bank composition of confirmation set B and the sealed final test;",
+            "The bank composition of re-evaluation sets B and C;",
             "the development banks are listed in Supporting Information S2.",
         ]
     )
@@ -96,10 +96,10 @@ def table_configuration() -> str:
 
 
 FROZEN_SETS = (
-    ("First confirmation set", DEV / "first-confirmation" / "summary.json"),
-    ("Confirmation set A", DEV / "confirmation-set-a" / "summary.json"),
-    ("Confirmation set B", DEV / "confirmation-set-b" / "summary.json"),
-    ("Confirmation set C", DEV / "sealed-final-test" / "summary.json"),
+    ("First re-evaluation set", DEV / "first-confirmation" / "summary.json"),
+    ("Re-evaluation set A", DEV / "confirmation-set-a" / "summary.json"),
+    ("Re-evaluation set B", DEV / "confirmation-set-b" / "summary.json"),
+    ("Re-evaluation set C", DEV / "sealed-final-test" / "summary.json"),
     ("Prospective sealed test", DEV / "prospective-test" / "summary.json"),
 )
 
@@ -121,7 +121,7 @@ def table_versions() -> str:
         )
     lines += [
         "",
-        "All sets are evaluated with the final engine. The four confirmation sets were opened",
+        "All sets are evaluated with the final engine. The four re-evaluation sets were opened",
         "while the engine was developed, so their values are re-evaluations; the prospective",
         "sealed test was frozen and committed before it was run, and opened once.",
     ]
@@ -223,10 +223,10 @@ def table_prediction() -> str:
 
 
 def table_confirmations() -> str:
-    """Table 7: confirmations and final test."""
+    """Table 7: re-evaluation sets and the prospective test."""
     campaigns = FROZEN_SETS
     lines = [
-        "# Table 7 — confirmations and final test",
+        "# Table 7 — re-evaluation sets and the prospective test",
         "",
         "| set | spectra | answered | coverage | median RMSE | reasons | `data_invalid` | `train_subset_insufficient` | labelled (Top-5) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
