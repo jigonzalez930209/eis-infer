@@ -157,6 +157,12 @@ POINTERS: dict[str, tuple] = {
     "R-HARMONIZED-147-AUTOEIS": ("harmonized_150/summary.json", "/autoeis_truth", "/spectra"),
     "R-NATIVE-147-ENGINE": ("autoeis_native_147/engine_summary.json", "/answered", "/spectra"),
     "R-NATIVE-147-ENGINE-TRUTH": ("autoeis_native_147/engine_summary.json", "/canonical_matches", "/spectra"),
+    "R-PROSP-COVERAGE": ("prospective-test/summary.json", "/answered", "/sample"),
+    "R-PROSP-RMSE": ("prospective-test/summary.json", "/median_test_rmse"),
+    "R-HARMONIZED-147-AICC": ("harmonized_150/aicc_rescore.json", "/exact/aicc_shared", "/spectra"),
+    "R-CONSENSUS-STABLE": ("stability_100x20_full/decision_states.json", "/consensus_axis/stable_selection", "/spectra"),
+    "R-CONSENSUS-AMBIGUOUS": ("stability_100x20_full/decision_states.json", "/consensus_axis/ambiguous_selection", "/spectra"),
+    "R-CONSENSUS-NONE": ("stability_100x20_full/decision_states.json", "/consensus_axis/no_consensus", "/spectra"),
 }
 POINTERS = {key: value for key, value in POINTERS.items() if value is not None}
 
@@ -357,9 +363,24 @@ def compute(entry: dict) -> dict:
     return rewrite(entry, node, None, [spec[0]], [spec[1]])
 
 
+USED_IN = ("paper/MANUSCRIPT.md", "paper/SUPPLEMENT.md", "paper/FINAL_NUMBERS.md")
+
+
+def used_in(identifier: str) -> list[str]:
+    """Paper documents that cite the entry by token or by identifier."""
+    hits = []
+    for relative in USED_IN:
+        text = (ROOT / relative).read_text(encoding="utf-8")
+        if "{{" + identifier in text or f"| {identifier} |" in text:
+            hits.append(relative)
+    return hits
+
+
 def build(payload: dict) -> dict:
     entries = []
     for entry in payload["entries"]:
+        if not entry.get("used_in"):
+            entry = {**entry, "used_in": used_in(entry["id"])}
         if entry["id"].startswith("R-V03-"):
             continue
         if entry["id"] in POINTERS or entry["id"] in DERIVED:

@@ -8,6 +8,20 @@
   "reach_last_check": 0,
   "stable_selection": 0,
   "modal_top1_at_least_0_8": 73,
+  "consensus_axis": {
+    "ambiguous_selection": 44,
+    "stable_selection": 43,
+    "no_consensus": 13
+  },
+  "consensus_rule": "stable_selection: modal Top-1 frequency >= 0.80, modal structural class frequency >= 0.80 and mean Top-5 Jaccard >= 0.80; no_consensus: modal Top-1 frequency < 0.50; otherwise ambiguous_selection",
+  "validity_by_consensus": {
+    "parameters_not_identifiable / ambiguous_selection": 24,
+    "parameters_not_identifiable / no_consensus": 6,
+    "parameters_not_identifiable / stable_selection": 31,
+    "topology_dependent / ambiguous_selection": 20,
+    "topology_dependent / no_consensus": 7,
+    "topology_dependent / stable_selection": 12
+  },
   "unique_classes_in_aggregate": {
     "3": 10,
     "4": 24,

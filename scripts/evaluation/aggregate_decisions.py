@@ -22,6 +22,17 @@ import shutil
 import subprocess
 from pathlib import Path
 
+def consensus(stability: dict) -> str:
+    """Multiseed consensus axis, evaluated apart from the validity cascade."""
+    modal = stability.get("modal_top1_frequency") or 0.0
+    if modal < 0.5:
+        return "no_consensus"
+    if (modal >= 0.8 and (stability.get("modal_class_frequency") or 0.0) >= 0.8
+            and (stability.get("mean_jaccard") or 0.0) >= 0.8):
+        return "stable_selection"
+    return "ambiguous_selection"
+
+
 EARLIER = {"data_invalid", "train_subset_insufficient", "library_insufficient",
            "optimization_unresolved", "prediction_unstable",
            "parameters_not_identifiable", "topology_dependent"}
@@ -50,6 +61,9 @@ def main() -> int:
                     "--output", str(aggregated)], check=True)
     document = json.loads((aggregated / "top5_analysis.json").read_text())
     states = collections.Counter(item["model_set_decision"]["state"] for item in document["decisions"])
+    validity = {item["spectrum_id"]: item["model_set_decision"]["state"] for item in document["decisions"]}
+    axis = {spectrum["spectrum_id"]: consensus(spectrum["stability"]) for spectrum in document["spectra"]}
+    crossed = collections.Counter(f"{validity[key]} / {axis[key]}" for key in axis)
     stability = [spectrum["stability"] for spectrum in document["spectra"]]
     summary = {
         "spectra": len(document["decisions"]),
@@ -58,6 +72,11 @@ def main() -> int:
         "reach_last_check": sum(count for state, count in states.items() if state not in EARLIER),
         "stable_selection": states.get("stable_selection", 0),
         "modal_top1_at_least_0_8": sum(1 for item in stability if (item.get("modal_top1_frequency") or 0) >= 0.8),
+        "consensus_axis": dict(collections.Counter(axis.values()).most_common()),
+        "consensus_rule": ("stable_selection: modal Top-1 frequency >= 0.80, modal structural class "
+                           "frequency >= 0.80 and mean Top-5 Jaccard >= 0.80; no_consensus: modal "
+                           "Top-1 frequency < 0.50; otherwise ambiguous_selection"),
+        "validity_by_consensus": dict(sorted(crossed.items())),
         "unique_classes_in_aggregate": dict(sorted(collections.Counter(item["unique_classes"] for item in stability).items())),
         "notes": ("Offline aggregation of the stored reports with `eis aggregate-top5`; no refit. "
                   "`unique_classes` counts the structural classes of every model in the aggregated "

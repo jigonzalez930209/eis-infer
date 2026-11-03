@@ -1,0 +1,97 @@
+{
+  "tuning_spectra": 172,
+  "sets": {
+    "first_confirmation": {
+      "overlap": 1,
+      "overlap_ids": [
+        "batterydev500/RCPE-RCPE-RCPE-RCPE-000"
+      ],
+      "all": {
+        "spectra": 150,
+        "answered": 146,
+        "coverage": 0.9733333333333334,
+        "median_test_relative_rmse": 0.004695063452945768
+      },
+      "without_overlap": {
+        "spectra": 149,
+        "answered": 145,
+        "coverage": 0.9731543624161074,
+        "median_test_relative_rmse": 0.00469515969767608
+      }
+    },
+    "set_a": {
+      "overlap": 6,
+      "overlap_ids": [
+        "corrosion-bayesian-sets/uniform-0048",
+        "galeotti-lipo/LiPO_2-c140-s038",
+        "nrel-capacity-eis/denso-0250",
+        "realhyfc-pem/25A_6-3A_ampl_101_tst-25a_6-3a_ampl_101tst07",
+        "realhyfc-pem/40A_12-6A_ampl_212A_tst-40a_12-6a_ampl_212tst06",
+        "wisconsin-panasonic/Panasonic 18650PF Data-3541_EIS00009"
+      ],
+      "all": {
+        "spectra": 150,
+        "answered": 145,
+        "coverage": 0.9666666666666667,
+        "median_test_relative_rmse": 0.004884340497599146
+      },
+      "without_overlap": {
+        "spectra": 144,
+        "answered": 139,
+        "coverage": 0.9652777777777778,
+        "median_test_relative_rmse": 0.004353499770482367
+      }
+    },
+    "set_b": {
+      "overlap": 9,
+      "overlap_ids": [
+        "batterydev500/L-R-RCPE-RCPE-035",
+        "batterydev500/L-R-RCPE-RCPE-RCPE-000",
+        "batterydev500/L-R-RCPE-RCPE-RCPE-014",
+        "batterydev500/L-R-RCPE-RCPE-RCPE-042",
+        "batterydev500/RCPE-RCPE-RCPE-RCPE-007",
+        "corrosion-bayesian-sets/passivating-0088",
+        "galeotti-lipo/LiPO_4-c270-s062",
+        "single-dispersion/056",
+        "wisconsin-panasonic/Panasonic 18650PF Data-3576_EIS00002"
+      ],
+      "all": {
+        "spectra": 150,
+        "answered": 144,
+        "coverage": 0.96,
+        "median_test_relative_rmse": 0.005102895261253329
+      },
+      "without_overlap": {
+        "spectra": 141,
+        "answered": 135,
+        "coverage": 0.9574468085106383,
+        "median_test_relative_rmse": 0.005317977571238495
+      }
+    },
+    "set_c": {
+      "overlap": 7,
+      "overlap_ids": [
+        "batterydev500/L-R-RCPE-RCPE-RCPE-021",
+        "batterydev500/RCPE-RCPE-000",
+        "buchicchio/06_3-soc010",
+        "corrosion-bayesian-sets/uniform-0056",
+        "realhyfc-pem/40A_12-6A_ampl_212A_tst-40a_12-6a_ampl_212tst03",
+        "realhyfc-pem/50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst02",
+        "wisconsin-panasonic/Panasonic 18650PF Data-3541_EIS00005"
+      ],
+      "all": {
+        "spectra": 100,
+        "answered": 96,
+        "coverage": 0.96,
+        "median_test_relative_rmse": 0.006142856279506507
+      },
+      "without_overlap": {
+        "spectra": 93,
+        "answered": 90,
+        "coverage": 0.967741935483871,
+        "median_test_relative_rmse": 0.006045256331061232
+      }
+    }
+  },
+  "overlap_total": 23
+}
