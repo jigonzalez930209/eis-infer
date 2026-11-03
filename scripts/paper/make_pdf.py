@@ -151,7 +151,7 @@ def convert(markdown: str) -> tuple[str, str, str]:
             title = stripped[2:].strip()
             index += 1
             continue
-        if stripped.startswith("**") and stripped.endswith("**") and not author:
+        if stripped.startswith("**") and stripped.endswith("**") and not author and not stripped.startswith("**Table"):
             author = stripped[2:-2].strip()
             index += 1
             continue
@@ -268,7 +268,7 @@ def convert(markdown: str) -> tuple[str, str, str]:
 
 
 FIGURE_LIST = (
-    ("fig01_framework", "How a spectrum becomes a report. A, the three data scopes of the pipeline: measurement quality (green) is judged on the full spectrum before any split; modelling (blue) uses only the training subset of a deterministic 20 \\% split; evaluation (pink) uses only the held-out points; the decision state (orange) is the report's verdict. B, the decision cascade: the checks run in a fixed order and the first one that holds sets the state (Table 3)."),
+    ("fig01_framework", "How a spectrum becomes a report. A, the three data scopes of the pipeline: measurement quality (green) is judged on the full spectrum before any split; modelling (blue) uses only the training subset of a deterministic 20 \\% split; evaluation (pink) uses only the held-out points; the decision state (orange) is the report's verdict. B, the decision cascade: the checks run in a fixed order and the first one that holds sets the state (Table 2)."),
 
     ("fig02_stability", "Multiseed stability of 100 battery spectra over 20 seeds, 1 024 starts per seed. A, the share of spectra whose Top-1, raw Top-5 and production Top-5 are identical in all 20 seeds. B, the Jaccard overlap of the raw Top-5 sets, averaged over seed pairs; the dashed line is the 0.80 stability gate. C, the entropy of the Top-1 choice across seeds (0 = the same model in every seed). D, the 19 000 seed pairs, classified by what changed."),
     ("fig03_quadrant", "Topology and parameter stability of 100 batterydev500 spectra over 11 seeds. Each spectrum is placed on two questions: is its selected circuit the same in every seed (topology), and are the parameters of that circuit stable across seeds, with a median coefficient of variation of at most 0.5 (parameters)? Numbers are spectra."),
@@ -371,7 +371,7 @@ def main() -> int:
             continue
         block = (
             "\\begin{figure}[htbp]\n\\centering\n"
-            f"\\includegraphics[width=\\linewidth,height=0.8\\textheight,keepaspectratio]{{{path}}}\n"
+            f"\\includegraphics[width=0.95\\linewidth,height=0.52\\textheight,keepaspectratio]{{{path}}}\n"
             f"\\caption{{{caption}}}\n"
             "\\end{figure}"
         )
@@ -384,7 +384,7 @@ def main() -> int:
     if case_path.exists():
         case_block = (
             "\\begin{figure}[htbp]\n\\centering\n"
-            f"\\includegraphics[width=\\linewidth,height=0.8\\textheight,keepaspectratio]{{{case_path}}}\n"
+            f"\\includegraphics[width=0.95\\linewidth,height=0.55\\textheight,keepaspectratio]{{{case_path}}}\n"
         )
     else:
         case_block = (
@@ -416,8 +416,8 @@ def main() -> int:
 \newunicodechar{é}{\'e}
 \newunicodechar{ö}{\"o}"""
     preamble = (r"""
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
 __FONT_PREAMBLE__
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -437,7 +437,9 @@ __FONT_PREAMBLE__
 \end{center}
 \vspace{1em}
 """).replace("__FONT_PREAMBLE__", font_preamble)
-    document = preamble + body
+    # Supporting-information figures are numbered S1, S2, ...
+    prefix = "\\renewcommand{\\thefigure}{S\\arabic{figure}}\n" if args.with_tables else ""
+    document = preamble + prefix + body
     if args.with_tables:
         document += "\n" + table_appendix()
     document += "\n\\end{document}\n"

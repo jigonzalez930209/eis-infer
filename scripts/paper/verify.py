@@ -85,13 +85,15 @@ def main() -> int:
     if abstract:
         abstract_words = len(_re.findall(r"\S+", abstract.group(1)))
         abstract_numbers = _re.findall(r"\d+(?:\.\d+)?\s*%|\d+/\d+|\{\{R-[A-Z0-9-]+\}\}", abstract.group(1))
-        if abstract_words > 260:
-            failures.append(f"abstract too long: {abstract_words} words")
+        # JES limit: 200 words, counted after the registry tokens are rendered.
+        abstract_words = len(_re.findall(r"\S+", registry_tokens.render(abstract.group(1).split("**Keywords:**")[0], registry_tokens.load())))
+        if abstract_words > 200:
+            failures.append(f"abstract too long: {abstract_words} words (JES limit 200)")
         if len(abstract_numbers) > 5:
             failures.append(f"abstract has {len(abstract_numbers)} numeric results")
-    body_tables = len(_re.findall(r"\*\*Table [1-5]\.", text))
-    if body_tables != 5:
-        failures.append(f"expected 5 body tables, found {body_tables}")
+    body_tables = len(_re.findall(r"\*\*Table [1-9]\.", text))
+    if body_tables != 4:
+        failures.append(f"expected 4 body tables, found {body_tables}")
 
     tables = sorted((PAPER / "tables" / "final").glob("table*.md"))
     figures = sorted((PAPER / "figures" / "final").glob("fig*.svg"))
