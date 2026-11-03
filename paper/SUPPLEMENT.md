@@ -14,6 +14,28 @@ in automated equivalent-circuit analysis of electrochemical impedance spectra.
 | data | `docs/DATA.md` |
 | reproducibility | `docs/REPRODUCIBILITY.md` |
 
+**Table S1. Frozen configuration.**
+
+| item | value |
+| --- | --- |
+| optimiser | Levenberg–Marquardt multistart |
+| initialisation | log-uniform over parameter boxes |
+| scientific starts | 1 024 |
+| screening starts | 32 |
+| root seed | 42, with pure per-start derivation |
+| split | random log-frequency, 20 %, seed 7 |
+| measurement QC scope | full ingested spectrum |
+| modelling scope | training indices only |
+| ranking | AICc; raw Top-5 and production policy reported separately |
+| parsimony window | ΔAICc 8 (production policy; raw AICc reported separately) |
+| Top-5 | canonical unique certified models; raw and production views |
+| confidence set | ΔAICc 8, descriptive, `calibrated = false` |
+| probabilistic intervals | disabled |
+| universal abstention | disabled |
+| DRT | auxiliary candidate generation |
+| identifiability | topology-conditioned |
+| decision states | 11 (Table 3) |
+
 The evaluation layer is Python; every refit experiment calls the Rust
 binary. The per-spectrum reports are regenerable; the aggregate artefacts
 and the tables are tracked.
@@ -158,7 +180,7 @@ positive relation.
 
 The window curve re-ranks the stored candidates with the AICc window and the strict rule that never
 promotes a candidate with fewer diffusion elements than the AICc leader. Production uses the
-reproduction test of Section 2.6 instead, so the window-8 row is not identical to production.
+reproduction test of Section 2.4 instead, so the window-8 row is not identical to production.
 
 | AICc window | development same top-1 | canonical | class | held-out same top-1 |
 | ---: | --- | --- | --- | --- |
@@ -260,6 +282,10 @@ agreement is {{R-PARSIMONY-CANONICAL-ON}} with the strict rule and {{R-PARSIMONY
 without it, and class agreement {{R-PARSIMONY-CLASS-ON}} and {{R-PARSIMONY-CLASS-OFF}}; on all
 2 928 answered spectra the diffusion-containing selection rate is {{R-PARSIMONY-DIFFUSION-ON}}
 and {{R-PARSIMONY-DIFFUSION-OFF}}. The window is a declared policy trade, not an optimum.
+
+[[FIG03]]
+
+[[FIG07]]
 
 ## S11. Frequency holdout
 
@@ -461,7 +487,7 @@ Series and parallel composition: $Z_{series} = \sum_i Z_i$ and
 $Z_{parallel}^{-1} = \sum_i Z_i^{-1}$.
 
 The fit minimises the weighted complex residual sum of squares. With the
-production modulus weighting $w_i = 1/|Z_i^{obs}|$ this is Eqs. (3)-(4) of the
+production modulus weighting $w_i = 1/|Z_i^{obs}|$ this is Eq. (1) of the
 main text,
 
 $$
@@ -524,41 +550,37 @@ $R_p = \int \gamma(\ln\tau)\,d\ln\tau$; TR-NNLS with L-curve regularisation is
 used for candidate generation only. The external Wo/Ws mapping applied in the
 comparator is $Y = \tau/R^2$ and $B = \tau$.
 
-## References
+## S19. Negative decisions
 
-1. E. Barsoukov and J. R. Macdonald (Eds.), *Impedance Spectroscopy: Theory, Experiment, and Applications*, Wiley, Hoboken, 2nd ed., 2005.
-2. S. Wang, J. Zhang, O. Gharbi, V. Vivier, M. Gao, and M. E. Orazem, *Electrochemical impedance spectroscopy*, Nature Reviews Methods Primers, 1, 41, 2021. doi:10.1038/s43586-021-00039-w.
-3. B. A. Boukamp, *A nonlinear least squares fit procedure for analysis of immittance data of electrochemical systems*, Solid State Ionics, 20, 31-44, 1986. doi:10.1016/0167-2738(86)90031-7.
-4. M. D. Murbach, B. Gerwe, N. Dawson-Elli, and L.-k. Tsui, *impedance.py: a Python package for electrochemical impedance analysis*, Journal of Open Source Software, 5, 2349, 2020. doi:10.21105/joss.02349.
-5. V. Yrjänä, *pyimpspec: a Python package for electrochemical impedance spectroscopy*, Zenodo, 2022. doi:10.5281/zenodo.7436137.
-6. R. Zhang, R. Black, D. Sur, P. Karimi, K. Li, B. DeCost, J. R. Scully, and J. Hattrick-Simpers, *AutoEIS: automated Bayesian model selection and analysis for electrochemical impedance spectroscopy*, Journal of The Electrochemical Society, 170, 086502, 2023. doi:10.1149/1945-7111/aceab2.
-7. M. A. Sadeghi, R. Zhang, and J. Hattrick-Simpers, *AutoEIS: automated equivalent circuit modeling from electrochemical impedance spectroscopy data using statistical machine learning*, Journal of Open Source Software, 10, 6256, 2025. doi:10.21105/joss.06256.
-8. E. B. Wilson, *Probable inference, the law of succession, and statistical inference*, Journal of the American Statistical Association, 22, 209-212, 1927. doi:10.1080/01621459.1927.10502953.
-9. J. Schaeffer, P. Gasper, E. Garcia-Tamayo, R. Gasper, M. Adachi, J. P. Gaviria-Cardona, S. Montoya-Bedoya, A. Bhutani, A. Schiek, R. Goodall, R. Findeisen, R. D. Braatz, and S. Engelke, *Machine learning benchmarks for the classification of equivalent circuit models from electrochemical impedance spectra*, Journal of The Electrochemical Society, 170, 060512, 2023. doi:10.1149/1945-7111/acd8fb.
-10. R. Zhang and J. Hattrick-Simpers, *Dataset for assessment of commonly used equivalent circuit models for corrosion analysis and frequency reduction analysis*, Zenodo, 2024. doi:10.5281/zenodo.13351508.
-11. M. Galeotti, L. Cinà, C. Giammanco, A. Di Carlo, F. Santoni, A. De Angelis, A. Moschitta, and P. Carbone, *LiPo batteries dataset: capacity, electrochemical impedance spectra, and fit of equivalent circuit model at various states-of-charge and states-of-health*, Data in Brief, 50, 109561, 2023. doi:10.1016/j.dib.2023.109561. Dataset: doi:10.17632/stcppt2r68.1.
-12. S. G. Leonardi, G. Lucà Trombetta, G. Musicò, D. Aloisio, G. Brunaccini, and F. Sergi, *Lithium-ion cells EIS dataset with fitting and degradation modes*, Mendeley Data, 2026. doi:10.17632/g7ncmhrcrz.2.
-13. P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida, *Predicting battery capacity from impedance at varying temperature and state of charge using machine learning*, Cell Reports Physical Science, 3, 101184, 2022. doi:10.1016/j.xcrp.2022.101184.
-14. A. H. Dell'Osa, N. Y. Bravo, and T. Villanueva Jousset, *Single dispersion EIS measurements: a compilation*, Zenodo, 2025. doi:10.5281/zenodo.15795175.
-15. H. Mustafa, C. Bourelly, M. Vitelli, F. Milano, M. Molinara, and L. Ferrigno, *SoC estimation on Li-ion batteries: a new EIS-based dataset for data-driven applications*, Data in Brief, 57, 110947, 2024. doi:10.1016/j.dib.2024.110947. Dataset: doi:10.17632/cb887gkmxw.2.
-16. E. Buchicchio, A. De Angelis, F. Santoni, P. Carbone, F. Bianconi, and F. Smeraldi, *Dataset on broadband electrochemical impedance spectroscopy of lithium-ion batteries for different values of the state-of-charge*, Data in Brief, 45, 108589, 2022. doi:10.1016/j.dib.2022.108589. Dataset: doi:10.17632/mbv3bx847g.3.
-17. I. Bera and S. Martinez, *Data-driven classification of barrier levels of conservation coatings on bronze from an EIS dataset before and after three years of urban atmospheric exposure*, Mendeley Data, 2026. doi:10.17632/tkdg8wvw4h.1.
-18. E. Fensterle, F. Rabsahl, J. Hunger, F. Wilhelm, J. Scholta, and M. Hölzle, *Spatially resolved current density and electrochemical impedance spectroscopy in PEM fuel cells*, Zenodo, 2026. doi:10.5281/zenodo.19068126.
-19. T. Prüßner, *Atmospheric corrosion protection of LPBF manufactured AlSi10Mg by combining SiOx-CVD and PDMS grafting*, Zenodo, 2026. doi:10.5281/zenodo.18494794.
-20. S. Yang, B. Liu, W. Yang, and H. Tan, *Corrosion and electrolysis mechanisms of elemental cobalt in NaCl solution*, ACS Omega, 11, 16946-16959, 2026. doi:10.1021/acsomega.6c01299.
-21. P. Kollmeyer, *Panasonic 18650PF Li-ion battery data*, Mendeley Data, 2018. doi:10.17632/wykht8y7tg.1.
-22. J. Sun, W. Zhang, Q. Zhao, Q. Gu, and C. Liu, *EIS-GPT: Transformer-based generation of equivalent circuit for electrochemical impedance spectroscopy*, Zenodo, 2026. doi:10.5281/zenodo.19994257.
-23. Y. Kuhn, B. Rana, M. Philipp, C. Schmitt, R. Scipioni, E. Flores, D. Kopljar, S. Clark, A. Latz, and B. Horstmann, *INR18650-LG-3500-MJ1 Cathode EIS Raw Data*, Zenodo, 2025. doi:10.5281/zenodo.15536917.
-24. M. Moertelmaier, M. Kasper, and S. Clark, *EIS data of 54 21700 cells*, Zenodo, 2025. doi:10.5281/zenodo.15422339.
-25. B. A. Boukamp, *A linear Kronig-Kramers transform test for immittance data validation*, Journal of The Electrochemical Society, 142, 1885-1894, 1995. doi:10.1149/1.2044210.
-26. M. Schönleber, D. Klotz, and E. Ivers-Tiffée, *A method for improving the robustness of linear Kramers-Kronig validity tests*, Electrochimica Acta, 131, 20-27, 2014. doi:10.1016/j.electacta.2014.01.034.
-27. M. Saccoccio, T. H. Wan, C. Chen, and F. Ciucci, *Optimal regularization in distribution of relaxation times applied to electrochemical impedance spectroscopy: ridge and lasso regression methods*, Electrochimica Acta, 147, 470-482, 2014. doi:10.1016/j.electacta.2014.09.058.
-28. T. H. Wan, M. Saccoccio, C. Chen, and F. Ciucci, *Influence of the discretization methods on the distribution of relaxation times inversion in electrochemical impedance spectroscopy*, Electrochimica Acta, 184, 483-499, 2015. doi:10.1016/j.electacta.2015.09.002.
-29. F. Ciucci, *Modeling electrochemical impedance spectroscopy*, Current Opinion in Electrochemistry, 13, 132-139, 2019. doi:10.1016/j.coelec.2018.12.005.
-30. D. W. Marquardt, *An algorithm for least-squares estimation of nonlinear parameters*, Journal of the Society for Industrial and Applied Mathematics, 11, 431-441, 1963. doi:10.1137/0111030.
-31. H. Akaike, *A new look at the statistical model identification*, IEEE Transactions on Automatic Control, 19, 716-723, 1974. doi:10.1109/TAC.1974.1100705.
-32. C. M. Hurvich and C.-L. Tsai, *Regression and time series model selection in small samples*, Biometrika, 76, 297-307, 1989. doi:10.1093/biomet/76.2.297.
-33. K. P. Burnham and D. R. Anderson, *Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach*, Springer, New York, 2nd ed., 2002.
-34. A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmüller, and J. Timmer, *Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood*, Bioinformatics, 25, 1923-1929, 2009. doi:10.1093/bioinformatics/btp358.
-35. B. Efron, *Bootstrap methods: another look at the jackknife*, The Annals of Statistics, 7, 1-26, 1979. doi:10.1214/aos/1176344552.
+Calibrated probabilistic intervals were not adopted, because no level stayed within the ±5-point
+band on both split schemes. A universal abstention threshold was not adopted, because cross-bank
+transfer failed. A calibrated topology probability was not adopted, because the 192-spectrum audit
+gave an expected calibration error of 0.055–0.078, above the 0.05 gate. Adaptive start budgets,
+alternative optimisers, alternative DRT solvers and a predictive tie-break were tested and not promoted.
 
+**Table S2. Negative decisions.**
+
+| proposal | evidence | decision |
+| --- | --- | --- |
+| calibrated probabilistic intervals | `paper/evidence/negative/calibration/`; ±5-point band | not adopted |
+| universal abstention | `paper/evidence/negative/abstention/`; cross-bank transfer | not adopted |
+| calibrated topology probability | `paper/evidence/negative/topology_calibration/`; ECE 0.055–0.078 > 0.05 | not adopted |
+| adaptive start budget | `paper/evidence/negative/adaptive_budget/`; 93.0 % at 0.98× cost | rejected |
+| alternative optimisers | `paper/evidence/optimizer_pilot/`; six-strategy pilot | not promoted |
+| alternative DRT solvers | `paper/evidence/negative/drt_*/`; 100-spectrum audit | not promoted |
+| predictive tie-break | `paper/evidence/negative/policy/`; policy grid | not promoted |
+| universal superiority | external tracks | forbidden claim |
+
+## S20. Neighbourhood search and nesting-consistent fitting
+
+**Neighbourhood search.** After the library is fitted, a neighbourhood search fits the circuits one edit away from the three best distinct models and from the best model carrying a diffusion element. An edit replaces an element by its in-band limit or by a physically related element (`W`, `Wo`, `Ws` and `G` among themselves, `C` to `CPE`), removes an element, a branch or a whole arc, or adds a series inductance or a Warburg tail. Every neighbour is warm-started from its parent's optimum. A reduction is proposed only when, with the replaced element matched to the parent inside the band, it reproduces the parent within twice the parent's relative RMSE at every frequency. A neighbour must beat its parent by Akaike evidence (ΔAICc ≥ 2), and one that adds a diffusion element must beat it by more than the parsimony window. At the end of the search, a neighbour is kept only if it also beats the best library model by ΔAICc ≥ 2. The search therefore changes the answer only when it finds evidence beyond the library, never inside its tie.
+
+**Nesting-consistent fitting.** A circuit B contains a circuit A when one edit (removing an element or a whole arc and merging the series resistances left behind) turns B into A. At the global optimum B then fits at least as well as A, and the weighted RSS of equation (1) of the main text of two fits of the same points is directly comparable, so
+
+$$
+B \supset A \;\Rightarrow\; RSS_B \le RSS_A
+$$
+
+is a testable invariant. A violation proves that the multistart missed B's optimum. After the library pass, every model is refitted one nesting level at a time, starting from the **embedding** of its best submodel (A's optimum on the shared elements, and the removed element at its null) and from three branches of it (the removed element at three magnitudes of its range). The refit uses local refinement only, without random starts. Inverted models are repaired the same way until no fit improves, and a new fit is kept only if its RSS is lower. Because the data-derived parameter ranges depend on the circuit's structure, the embedding widens B's ranges to contain A's optimum and searches the removed element's null beyond its range. The library's own ranges and random starts are unchanged. Two fits equal within $10^{-6}$ relative (plus $10^{-16}$ per point) count as equal, and every surviving inversion is reported as a warning, so the invariant can be audited.
+
+[[REFERENCES]]

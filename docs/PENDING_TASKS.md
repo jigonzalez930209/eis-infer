@@ -16,7 +16,7 @@ not in the repository), **done** (kept for the record).
 | 2 | AICc re-scoring of the harmonised set: 114/147 is a post-hoc reanalysis | Results 3.6 | done | `scripts/evaluation/harmonized_aicc.py` reproduces 114/147 and 49/147 (`paper/evidence/harmonized_150/aicc_rescore.json`) | the script's output must reproduce 114/147 and 49/147 |
 | 3 | Share of the 114/147 → 121/147 gap due to candidates outside the seven shared circuits, and to the parsimony window | Results 3.6 | done | full-pool AICc 99/147 (outside candidates −15), parsimony window +22 → 121/147 | a table with the two contributions summing to the gap |
 | 4 | Count of spectra that pass every earlier gate and reach `StableSelection` in the 20-seed critical sample | Results 3.9 | done | 0/100 reach the last check (85 PNI, 14 TD, 1 LI); `scripts/evaluation/aggregate_decisions.py`, `paper/evidence/stability_100x20_full/decision_states.json` | count from the stored decisions, or re-run the decision with `from_aggregate` |
-| 5 | Source of the RMSE limit (8.9 × 10⁻³) in Figure 8B | Figure 8 | done | 1.5 × design median 5.93e-3 in the archived `v3_1_confirmation.py` GATES; `paper/evidence/confirmation-set-b/gates.json` | a file under `paper/manifests/` with the value and its date |
+| 5 | Source of the RMSE limit (8.9 × 10⁻³) in Figure 7B | Figure 7 | done | 1.5 × design median 5.93e-3 in the archived `v3_1_confirmation.py` GATES; `paper/evidence/confirmation-set-b/gates.json` | a file under `paper/manifests/` with the value and its date |
 | 6 | Meaning of "rank" in Figure 6B (assumed: position in the AICc order) | Results 3.5 | open | the code of `top5_uncertainty_150` | a line in `paper/evidence/top5_uncertainty_150/README` or a code reference |
 | 7 | Status of the v0.3 campaigns (fraction of queues complete) | Methods 2.14, Limitations | done | all queues complete (`scripts/campaigns_v03/CAMPAIGN_PLAN.md`) | the status line in Methods 2.14, updated from the queue logs |
 | 8 | v0.3 results (Table of the separate version) | Methods 2.14 | done | Results 3.11 and Table S19; registry `R-V03-*` (`scripts/paper/v03_registry.py`) | a separate results section; never pooled with v0.2 |
@@ -27,7 +27,7 @@ not in the repository), **done** (kept for the record).
 | --- | --- | --- | --- |
 | D1 | The harmonised track keeps the minimum-RMSE rule as its registered endpoint (49/147). The AICc result is post hoc. | decided (editorial) | author |
 | D2 | Envelope presence rates come from `paper/evidence/split_envelope_design/results.csv` (1 727 of 1 800 valid). | decided (editorial) | author |
-| D3 | The 90 % coverage line was removed from Figure 8 because it has no source in the repository. | decided (editorial) | author |
+| D3 | The 90 % coverage line was removed from Figure 7 because it has no source in the repository. | decided (editorial) | author |
 
 ## Reproducibility
 

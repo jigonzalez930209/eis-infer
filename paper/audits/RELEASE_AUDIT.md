@@ -23,7 +23,7 @@
   and pairwise disjoint;
 - [x] every frozen set is reported as a re-evaluation with the final engine;
 - [x] failures stay in the denominators;
-- [x] negative results are included (Table 5 in the main text, Table 11 in the
+- [x] negative results are included (Supporting Information S19 and Table S2, Table 11 in the
   supplement) and their summaries are in `paper/evidence/negative/`;
 - [x] the limitations are complete (`docs/LIMITATIONS.md`);
 - [x] no universal-superiority claim;
