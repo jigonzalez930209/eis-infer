@@ -2242,7 +2242,7 @@
     },
     {
       "id": "R-FINAL-COVERAGE",
-      "label": "Sealed final test coverage",
+      "label": "Confirmation set C coverage",
       "kind": "rate",
       "value": 0.96,
       "numerator": 96,
@@ -2277,7 +2277,7 @@
     },
     {
       "id": "R-FINAL-TOP5",
-      "label": "Sealed final test Top-5 truth",
+      "label": "Confirmation set C Top-5 truth",
       "kind": "rate",
       "value": 1.0,
       "numerator": 6,
@@ -2312,7 +2312,7 @@
     },
     {
       "id": "R-FINAL-TRAIN",
-      "label": "Sealed final test train-subset-insufficient spectra",
+      "label": "Confirmation set C train-subset-insufficient spectra",
       "kind": "rate",
       "value": 0.04,
       "numerator": 4,
@@ -2471,7 +2471,7 @@
     },
     {
       "id": "R-FINAL-RMSE",
-      "label": "Sealed final test median held-out relative RMSE (train-only fit)",
+      "label": "Confirmation set C median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.006142856279506507,
       "numerator": null,
@@ -4411,6 +4411,206 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-PROSP-COVERAGE",
+      "label": "Prospective sealed test coverage",
+      "kind": "rate",
+      "value": 0.7,
+      "numerator": 70,
+      "denominator": 100,
+      "rate": 0.7,
+      "ci95": {
+        "low": 0.6041514536665332,
+        "high": 0.7810511470506724
+      },
+      "display": "70.0 % (70/100)",
+      "display_ci": "70.0 % (70/100); 95 % CI 60.4–78.1",
+      "unit": "fraction",
+      "scope": "prospective-test",
+      "status": "certified",
+      "notes": "Frozen and committed before it was run; banks never used by any partition.",
+      "source": {
+        "files": [
+          "paper/evidence/prospective-test/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-PROSP-RMSE",
+      "label": "Prospective sealed test median held-out relative RMSE",
+      "kind": "scalar",
+      "value": 0.009354558717531103,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "9.35e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "prospective-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/prospective-test/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-HARMONIZED-147-AICC",
+      "label": "Harmonised set: EIS-Infer truth under the AICc rule",
+      "kind": "rate",
+      "value": 0.782312925170068,
+      "numerator": 115,
+      "denominator": 147,
+      "rate": 0.782312925170068,
+      "ci95": {
+        "low": 0.7088761679692734,
+        "high": 0.8413704329911591
+      },
+      "display": "78.2 % (115/147)",
+      "display_ci": "78.2 % (115/147); 95 % CI 70.9–84.1",
+      "unit": "fraction",
+      "scope": "external",
+      "status": "certified",
+      "notes": "Same stored fits as the minimum-RMSE row; seven shared candidates ranked by AICc (Eq. 2).",
+      "source": {
+        "files": [
+          "paper/evidence/harmonized_150/aicc_rescore.json"
+        ],
+        "json_pointers": [
+          "/exact/aicc_shared",
+          "/spectra"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CONSENSUS-STABLE",
+      "label": "Critical 100x20 consensus axis: StableSelection",
+      "kind": "count",
+      "value": 43,
+      "numerator": 43,
+      "denominator": 100,
+      "rate": 0.43,
+      "ci95": null,
+      "display": "43/100",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/decision_states.json"
+        ],
+        "json_pointers": [
+          "/consensus_axis/stable_selection",
+          "/spectra"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CONSENSUS-AMBIGUOUS",
+      "label": "Critical 100x20 consensus axis: AmbiguousSelection",
+      "kind": "count",
+      "value": 44,
+      "numerator": 44,
+      "denominator": 100,
+      "rate": 0.44,
+      "ci95": null,
+      "display": "44/100",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/decision_states.json"
+        ],
+        "json_pointers": [
+          "/consensus_axis/ambiguous_selection",
+          "/spectra"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-CONSENSUS-NONE",
+      "label": "Critical 100x20 consensus axis: NoConsensus",
+      "kind": "count",
+      "value": 13,
+      "numerator": 13,
+      "denominator": 100,
+      "rate": 0.13,
+      "ci95": null,
+      "display": "13/100",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "stability",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/stability_100x20_full/decision_states.json"
+        ],
+        "json_pointers": [
+          "/consensus_axis/no_consensus",
+          "/spectra"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
       ]
     }
   ],

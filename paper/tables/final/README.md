@@ -7,13 +7,13 @@
 | --- | --- | ---: |
 | `table01_datasets.md` | `cdbcc82041c127ef…` | 1343 |
 | `table02_configuration.md` | `1971870a416cf976…` | 639 |
-| `table03_evaluation_history.md` | `63671f8c0173f870…` | 599 |
+| `table03_evaluation_history.md` | `eb8032e0b9bdcb90…` | 700 |
 | `table04_stability.md` | `fa652d85ac6c5543…` | 595 |
 | `table05_starts.md` | `0eca879863b2479e…` | 875 |
 | `table06_prediction.md` | `2cb8f4a9e84d6c1b…` | 612 |
-| `table07_confirmations.md` | `61fffa90f54e7c02…` | 600 |
+| `table07_confirmations.md` | `3043db797eb62d9b…` | 680 |
 | `table08_identifiability.md` | `f2e9484ee4502bce…` | 461 |
 | `table09_drt.md` | `006bb13c00f3b024…` | 454 |
 | `table10_external.md` | `193ee557305a6ede…` | 608 |
 | `table11_negative.md` | `5843d9026200a64d…` | 782 |
-| `table12_claims.md` | `fe693fe7cf8cc1ce…` | 1485 |
+| `table12_claims.md` | `5e8afb1f2c9644bb…` | 1488 |

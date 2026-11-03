@@ -23,7 +23,7 @@ a single circuit hides it*.
 (`TopologyDependent`, `PredictionUnstable`, `ParametersNotIdentifiable`,
 `LibraryInsufficient`, `TrainSubsetInsufficient`, `PredictivelyEquivalent`) with a
 reason code on every answered spectrum, and the two promotion results:
-confirmation set B 96.0 % (144/150) and sealed final test 96.0 % (96/100). Under it,
+confirmation sets B and C 96.0 % (144/150 and 96/100) and the prospective sealed test 70.0 % (70/100). Under it,
 the sentence: *reproducible is not unique*.
 
 The visual message is that topology, prediction and parameters are different

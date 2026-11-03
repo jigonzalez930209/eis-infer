@@ -10,11 +10,11 @@
 
 ## Abstract
 
-Equivalent-circuit fitting of impedance spectra is not unique: several circuits can describe the same band, and the winner can change with the optimiser's starting point or the candidate list. We present EIS-Infer, a framework that replaces a single "best" circuit with an auditable multimodel report. For each spectrum it reports the five best-ranked circuits (Top-5), the certification of every fit, the stability of the answer across random starts (seeds), the spread of the candidates' predictions on held-out frequencies and a circuit-dependent identifiability state for every parameter.
+Equivalent-circuit fitting of impedance spectra is not unique: several circuits can describe the same band, and the winner changes with the optimiser's starting point or the candidate list. EIS-Infer replaces a single "best" circuit with an auditable multimodel report: the five best-ranked circuits (Top-5), the certification of every fit, the stability of the answer across random starts (seeds), the spread of the candidates' predictions on held-out frequencies and a circuit-dependent identifiability state for every parameter.
 
-In a stress test of 100 battery spectra fitted with 20 seeds, the top-ranked circuit was the same in every seed for {{R-STAB-20-TOP1}} spectra, but the full five-model set for only {{R-STAB-20-RAW-TOP5}}: exact reproducibility does not imply a unique answer. On a frozen 150-spectrum confirmation set and a sealed 100-spectrum final test, the workflow answered {{R-CORR2-COVERAGE}} and {{R-FINAL-COVERAGE}} spectra, each with a reason code.
+In a stress test of 100 battery spectra with 20 seeds, the top-ranked circuit was the same in every seed for {{R-STAB-20-TOP1}} spectra, but the five-model set for only {{R-STAB-20-RAW-TOP5}}. On two frozen confirmation sets the workflow answered {{R-CORR2-COVERAGE}} and {{R-FINAL-COVERAGE}} spectra, each with a reason code. On a prospective sealed test from 23 banks never used in development, it answered only {{R-PROSP-COVERAGE}}, below its coverage gate, abstaining rather than forcing a circuit on new domains.
 
-Fitting agrees with independent implementations; candidate ranking depends on the method. Calibrated intervals, a universal abstention threshold and superiority over other tools were not supported. The report therefore shows the competing circuits and what each predicts, rather than one circuit presented as a unique mechanism.
+Fitting agrees with independent implementations; candidate ranking depends on the selection rule. The report therefore shows the competing circuits and what each predicts, rather than one circuit presented as a unique mechanism.
 
 **Keywords:** electrochemical impedance spectroscopy; equivalent-circuit modelling; model selection; uncertainty; reproducibility; multimodel reporting.
 
@@ -75,7 +75,7 @@ Figure 1A shows the three data scopes of the pipeline: the measurement, the trai
 
 ### 2.1 Data partitions and governance
 
-The evaluation uses several partitions and never pools them into one headline number (Table 1). Development banks were used to build and check the method. The internal held-out front was never used to select candidates or thresholds. External unlabelled banks have no circuit truth and are used only for coverage. `frozen500` is synthetic and carries the generating circuit. Four evaluation sets were frozen and kept out of method development (Section 2.8). The spectra of the first of them also serve the descriptive identifiability campaign (Section 3.5).
+The evaluation uses several partitions and never pools them into one headline number (Table 1). Development banks were used to build and check the method. The internal held-out front was never used to select candidates or thresholds. External unlabelled banks have no circuit truth and are used only for coverage. `frozen500` is synthetic and carries the generating circuit. Four confirmation sets were frozen and kept out of method development, and a fifth, prospective set was drawn from banks that no partition used (Section 2.8). The spectra of the first of them also serve the descriptive identifiability campaign (Section 3.5).
 
 Binomial proportions are reported with their counts. The registry stores a Wilson 95 % score interval for every rate [@wilson1927].
 
@@ -92,7 +92,8 @@ Binomial proportions are reported with their counts. The registry stores a Wilso
 | first confirmation set | 150 | frozen | identifiability campaign; Supporting Information |
 | confirmation set A | 150 | frozen, disjoint from the first set | Supporting Information |
 | confirmation set B | 150 | frozen, disjoint from set A | coverage and prediction |
-| sealed final test | 100 | frozen, disjoint from the other sets | final coverage and prediction |
+| confirmation set C | 100 | frozen, disjoint from the other sets | coverage and prediction |
+| prospective sealed test | 100 | 23 banks never used; committed before the run | prospective coverage and prediction |
 
 Fourteen bank spectra (seven development, seven external) have no stored run configuration and are not analysed; the development and external counts exclude them.
 
@@ -132,11 +133,11 @@ $$
 
 The **raw Top-5** is the AICc order after certification and removal of duplicates. The production parsimony window promotes, within ΔAICc 8 of the best model, the candidate with fewer parameters, but never across an evidenced diffusion drop: a model with fewer diffusion elements is promoted only when it reproduces the larger model within twice that model's relative RMSE at every frequency. The **production Top-5** applies this window and is reported beside the raw one. The confidence set (certified candidates within ΔAICc 8) is descriptive and assigns no probability.
 
-Two steps refine the pool after the library is fitted (details in S20). A **neighbourhood search** fits the circuits one edit away from the best models (swapping related elements, removing an element or an arc, or adding a series inductance or a Warburg tail) and keeps a neighbour only if it beats both its parent and the best library model by ΔAICc ≥ 2. **Nesting-consistent fitting** enforces that a circuit B containing a circuit A never fits worse, $B \supset A \Rightarrow RSS_B \le RSS_A$: every model is refitted from the embedding of its best submodel, so a violation, which proves a missed optimum, is repaired or reported.
+Two steps refine the pool after the library is fitted (Supporting Information, S20). A **neighbourhood search** fits the circuits one edit away from the best models (swapping related elements, removing an element or an arc, or adding a series inductance or a Warburg tail) and keeps a neighbour only if it beats both its parent and the best library model by ΔAICc ≥ 2. **Nesting-consistent fitting** enforces that a circuit B containing a circuit A never fits worse, $B \supset A \Rightarrow RSS_B \le RSS_A$: every model is refitted from the embedding of its best submodel, so a violation, which proves a missed optimum, is repaired or reported.
 
 ### 2.5 Stability, prediction and identifiability
 
-Stability uses a frozen panel of 11 seeds (20 for the critical audit), each with 1,024 starts and its own random stream, aggregated by canonical topology. Every change of answer between two seeds is classified as an **AICc-order change** (the same candidates, reordered), a **candidate-set change** or an alias. Top-5 agreement is the Jaccard overlap, and the spread of the selection is the entropy of the seed vote (S18). These are descriptive, and seed frequency is never read as a probability.
+Stability uses a frozen panel of 11 seeds (20 for the critical audit), each with 1,024 starts and its own random stream, aggregated by canonical topology. Every change of answer between two seeds is classified as an **AICc-order change** (the same candidates, reordered), a **candidate-set change** or an alias. Top-5 agreement is the Jaccard overlap, and the spread of the selection is the entropy of the seed vote (Supporting Information, S18). These are descriptive, and seed frequency is never read as a probability.
 
 For prediction, a deterministic split holds out 20 % of the frequencies. The pipeline fits and selects on the training indices and evaluates on the held-out ones. For the raw Top-5 set $\mathcal{T}_5$, the disagreement at a held-out frequency is
 
@@ -159,31 +160,36 @@ The **certified positive relation (CPR)** is the number of answered spectra whos
 
 Five tracks separate different questions: equation equivalence (the same element equations evaluated by an independent implementation), same-topology fitting (the same circuit and data), harmonised ranking (the same candidates and starting point, ranked by the minimum relative RMSE), native workflow (each tool's own candidates and rule within declared budgets) and the budget curve of the external tool. Unsupported model families are reported apart from failed runs, and no track is a leaderboard.
 
-### 2.8 Confirmation and final-test protocol
+### 2.8 Confirmation sets and the prospective test
 
-Four sets were frozen and kept out of method development: a first confirmation set (150 spectra), confirmation set A (150), confirmation set B (150, disjoint from set A) and a sealed final test (100, disjoint from the other three). Their GO gates were fixed in the evaluation code: coverage of at least 90 %, a median held-out relative RMSE of at most 1.5 times the design median ($8.9 \times 10^{-3}$), and a reason code on at least 99 % of the answers (`paper/evidence/confirmation-set-b/gates.json`). Every set was opened while the engine was still being developed, and earlier configurations failed the gates on the first set and on set A. All values reported here come from the final engine, so they are re-evaluations of opened sets, not prospective tests; 22 confirmation spectra were also inspected while the final engine was tuned. Set B and the final test are the reported endpoints. The first set and set A are reported in full in the Supporting Information (S17). The frozen configuration is listed in the Supporting Information (S1).
+Four confirmation sets were frozen and kept out of method development: a first set (150 spectra), set A (150), set B (150, disjoint from set A) and set C (100, disjoint from the other three). Their GO gates are fixed in the evaluation code: coverage of at least 90 %, a median held-out relative RMSE of at most 1.5 times the design median ($8.9 \times 10^{-3}$), and a reason code on at least 99 % of the answers. All four were opened while the engine was developed, and earlier configurations failed the gates on the first set and on set A. In addition, 23 of their spectra (1, 6, 9 and 7 in the first set and in sets A, B and C) belong to the 172 real spectra used to tune the final engine. Values from these sets are therefore re-evaluations, not prospective tests, and they are reported with and without those 23 spectra (Supporting Information, S17). Sets B and C are the reported confirmation endpoints.
 
-### 2.9 Decision states
+The prospective sealed test is the only prospective evaluation. Its 100 spectra were drawn with a fixed seed from the 23 measured banks of the public corpus [@gonzalez2026corpus] that no partition of this work used, in proportion to the square root of the bank size and with at least two spectra per bank; banks that share a source with a used bank were excluded. The sample, the SHA-256 of every spectrum and of the engine binary, and the gates were committed to the public repository before the engine was run on them, and the set was opened once with the configuration of the confirmation sets. These banks carry no circuit labels, so only coverage, held-out error and reason codes are evaluated.
 
-Each spectrum receives one decision state. The states are checked in a fixed order, so a spectrum takes the first state whose condition it meets. Figure 1B draws the cascade, and Table 2 gives the order and the meaning of each state.
+### 2.9 Report status and decision states
 
-**Table 2. The eleven decision states, in the order in which they are checked.**
+Every report carries two verdicts. The graduated **status** is operational: `Valid` (a certified, identifiable fit that separates the competing hypotheses), `Qualified` (the fit captures the spectrum but carries explicit warnings, such as a non-identifiable AICc winner or tied hypotheses) or `Rejected` (no convergent, identifiable candidate with an acceptable fit). A spectrum is answered unless its status is `Rejected` or its training subset is structurally insufficient, and coverage counts answered spectra.
 
-| order | state | meaning for the reader |
-| --- | --- | --- |
-| 1 | `DataInvalid` | the measurement itself fails quality control; nothing is fitted |
-| 2 | `TrainSubsetInsufficient` | the training part of the split is too small or too sparse to fit; the spectrum is unanswered |
-| 3 | `LibraryInsufficient` | no candidate is certified, or the best fit is above the absolute limit; the library cannot explain the data |
-| 4 | `OptimizationUnresolved` | too many seed runs failed or did not resolve; the answer is not reliable |
-| 5 | `PredictionUnstable` | the candidates disagree strongly on the held-out frequencies |
-| 6 | `ParametersNotIdentifiable` | the primary model has no identifiable parameter |
-| 7 | `TopologyDependent` | some Top-5 circuits identify their parameters and others do not; the parameter story depends on the circuit |
-| 8 | `PredictivelyEquivalent` | the candidates compete for the top place, but their predictions agree within the measured band |
-| 9 | `NoConsensus` | across seeds, no model appears in at least half of the runs |
-| 10 | `AmbiguousSelection` | a consensus exists, but it is weak or spans several structural classes |
-| 11 | `StableSelection` | a single model is selected consistently across seeds, with its predictions and parameters in agreement |
+The **decision state** says why a single circuit can or cannot be trusted, on two independent axes (Figure 1B, Table 2). The validity axis applies to every run: eight checks run in a fixed order, the first that holds sets the state, and a spectrum that passes all eight is `Resolved`. The consensus axis needs several seeds and is evaluated separately. A spectrum is `StableSelection` when its modal Top-1 circuit appears in at least 80 % of the seeds, the structural class of that circuit in at least 80 % and the mean Top-5 Jaccard overlap is at least 0.80; it is `NoConsensus` when the modal circuit appears in fewer than half of the seeds, and `AmbiguousSelection` otherwise. The engine's own aggregate rule also requires every model of the aggregated Top-5 to share one structural class, which no spectrum meets because competing circuits differ in structure by construction; the consensus axis uses the class of the modal circuit instead.
 
-The first seven states are reasons not to trust a single circuit. The last four describe how the candidates relate to each other. `StableSelection` is the only state that asserts a single answer, and it is only emitted when a spectrum passes every earlier check (Section 3.9).
+**Table 2. Decision states. The validity axis is checked in order; the consensus axis is evaluated separately across seeds.**
+
+| axis | order | state | meaning for the reader |
+| --- | --- | --- | --- |
+| validity | 1 | `DataInvalid` | the measurement fails quality control or the Lin-KK test; nothing is answered |
+| validity | 2 | `TrainSubsetInsufficient` | the training part of the split is too small or too sparse to fit |
+| validity | 3 | `LibraryInsufficient` | no candidate is certified, or the best fit is above the absolute limit |
+| validity | 4 | `OptimizationUnresolved` | too many seed runs failed or did not resolve (several seeds only) |
+| validity | 5 | `PredictionUnstable` | the candidates disagree strongly on the held-out frequencies |
+| validity | 6 | `ParametersNotIdentifiable` | the primary model has no identifiable parameter |
+| validity | 7 | `TopologyDependent` | some Top-5 circuits identify their parameters and others do not |
+| validity | 8 | `PredictivelyEquivalent` | the candidates compete for the top place but predict alike in the band |
+| validity | – | `Resolved` | the spectrum passes all eight checks |
+| consensus | – | `StableSelection` | the same circuit, class and Top-5 set recur across the seeds |
+| consensus | – | `AmbiguousSelection` | a modal circuit exists, but the class or the Top-5 set changes |
+| consensus | – | `NoConsensus` | no circuit appears in at least half of the seeds |
+
+The first seven validity states are reasons not to trust a single circuit. A single-seed run has no consensus state.
 
 ---
 
@@ -206,8 +212,11 @@ Table 3 gives the headline outcomes. The subsections below give the evidence for
 | Seed pairs with a candidate-set change | {{R-CAUSE-CANDIDATE}} |
 | Confirmation set B coverage | {{R-CORR2-COVERAGE}} |
 | Confirmation set B median RMSE | {{R-CORR2-RMSE}} |
-| Sealed final-test coverage | {{R-FINAL-COVERAGE}} |
-| Sealed final-test median RMSE | {{R-FINAL-RMSE}} |
+| Confirmation set C coverage | {{R-FINAL-COVERAGE}} |
+| Confirmation set C median RMSE | {{R-FINAL-RMSE}} |
+| Prospective sealed test coverage | {{R-PROSP-COVERAGE}} |
+| Prospective sealed test median RMSE | {{R-PROSP-RMSE}} |
+| Consensus axis, 100 × 20 (stable / ambiguous / none) | {{R-CONSENSUS-STABLE}} / {{R-CONSENSUS-AMBIGUOUS}} / {{R-CONSENSUS-NONE}} |
 | Identifiability states (stable / topology / bound / non-identifiable) | {{R-IDENT-STABLE}} / {{R-IDENT-TOPOLOGY}} / {{R-IDENT-BOUND}} / {{R-IDENT-NONID}} |
 | DRT Top-5 truth, with / without | {{R-DRT-TOP5-DEFAULT}} / {{R-DRT-TOP5-NODRT}} |
 | DRT Top-1 truth, with / without | {{R-DRT-TOP1-DEFAULT}} / {{R-DRT-TOP1-NODRT}} |
@@ -222,7 +231,7 @@ These controls support the fitting implementation. They do not support any claim
 
 ### 3.2 A real spectrum, read through the report
 
-Figure 2 shows the report for one real spectrum from the development bank `galeotti-lipo`, `LiPO_1-c045-s019` (a lithium-polymer cell; measured band 0.199–4 998 Hz; 45 points). It is the first spectrum, by identifier, of a measured development bank in the identifiability campaign whose primary model has both within-model-stable and topology-dependent parameters and whose Top-3 matches its stored report (`scripts/paper/case_study.py`). Panels A and B show the Nyquist and Bode plots, with the measured points and the fits of the three best circuits, `L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1` and `L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1`. Inside the measured band the three curves overlap within the noise (relative RMSE $8.64 \times 10^{-4}$, $8.64 \times 10^{-4}$ and $1.53 \times 10^{-3}$). The first two are the same response: the second circuit's CPE2 fits with an exponent of 1, where a CPE is a capacitor. Panel C shows the extrapolation one decade beyond each edge of the band. The Warburg variant diverges from the two finite-diffusion circuits below the band, by up to 2.9 % in |Z| (relative to the mean of the three curves) at 0.02 Hz. That divergence is the predictive envelope of equation (3) for this spectrum. Panel D lists the parameters of the primary model with their states from the identifiability campaign. Five are `within_model_stable` (L0, R0, R1, CPE1.n and C1). Two are `topology_dependent` (CPE1.Q and R2): their intervals change with the Top-5 circuit they are read from. Both parameters of the finite Warburg element are `not_identifiable`. The spectrum is reported as `Qualified`, with one warning: the AICc winner has non-identifiable parameters, so its topology is kept and its parameter values are flagged as unreliable.
+Figure 2 shows the report for one real spectrum from the development bank `galeotti-lipo`, `LiPO_1-c045-s019` (a lithium-polymer cell; measured band 0.199–4 998 Hz; 45 points). It is the first spectrum, by identifier, of a measured development bank in the identifiability campaign whose primary model has both within-model-stable and topology-dependent parameters and whose Top-3 matches its stored report (Supporting Information, S14). Panels A and B show the Nyquist and Bode plots, with the measured points and the fits of the three best circuits, `L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1` and `L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1`. Inside the measured band the three curves overlap within the noise (relative RMSE $8.64 \times 10^{-4}$, $8.64 \times 10^{-4}$ and $1.53 \times 10^{-3}$). The first two are the same response: the second circuit's CPE2 fits with an exponent of 1, where a CPE is a capacitor. Panel C shows the extrapolation one decade beyond each edge of the band. The Warburg variant diverges from the two finite-diffusion circuits below the band, by up to 2.9 % in |Z| (relative to the mean of the three curves) at 0.02 Hz. That divergence is the predictive envelope of equation (3) for this spectrum. Panel D lists the parameters of the primary model with their states from the identifiability campaign. Five are `within_model_stable` (L0, R0, R1, CPE1.n and C1). Two are `topology_dependent` (CPE1.Q and R2): their intervals change with the Top-5 circuit they are read from. Both parameters of the finite Warburg element are `not_identifiable`. The spectrum is reported as `Qualified`, with one warning: the AICc winner has non-identifiable parameters, so its topology is kept and its parameter values are flagged as unreliable.
 
 [[FIGCASE]]
 
@@ -260,13 +269,7 @@ A parameter that is stable inside one circuit can change sign or interval when a
 
 Fitting agrees across tools (Section 3.1). Ranking does not, and the comparison must be read with care. Figure 6 and Table 4 give the results in three tracks.
 
-On the **harmonised** candidate set (147 synthetic spectra, seven shared simple circuits), the two tools agree on the top-1 for {{R-HARMONIZED-147-TOP1}} spectra, and EIS-Infer recovers the generating circuit on {{R-HARMONIZED-147-ENGINE}} against {{R-HARMONIZED-147-AUTOEIS}} for AutoEIS. On the **native** workflow, where each tool uses its own candidates and rule, the generating circuit is the top model for {{R-NATIVE-147-ENGINE-TRUTH}} and {{R-NATIVE-147-AUTOEIS-TRUTH}} respectively. The equal-CPU subset is in Table 4.
-
-**Why the two tracks give different truth rates.** The two tracks differ in their ranking rule, not only in candidate generation. The harmonised script ranks the seven shared candidates by their minimum relative RMSE: for EIS-Infer, on the fits stored in the production report; for AutoEIS, on the posterior-mean fits. It applies neither AICc nor the parsimony window. A minimum-RMSE rule never penalises extra parameters, so it selects the two-arc circuit `R0-p(R1,CPE1)-p(R2,CPE2)` for 66 of the 147 spectra. This is the rule behind the harmonised result for EIS-Infer ({{R-HARMONIZED-147-ENGINE}}).
-
-As a post-hoc reanalysis, we re-scored the same stored EIS-Infer fits with the engine's AICc rule (equation 2, without the parsimony window). This gives 115 of 147 spectra correct, against {{R-HARMONIZED-147-ENGINE}} under the registered rule (`scripts/evaluation/harmonized_aicc.py`; `paper/evidence/harmonized_150/aicc_rescore.json`). The native track, which uses the engine's own rule and candidate generation, gives {{R-NATIVE-147-ENGINE-TRUTH}}. The difference from 115 of 147 has two parts of opposite sign. Ranking the full stored candidate pool by AICc, without the parsimony window, gives 100 of 147, so candidates outside the seven shared circuits cost 15 spectra. The parsimony window then recovers 26, which gives the 126 of 147 of the production answer.
-
-The registered protocol keeps the RMSE rule, and its result is the one reported above. The AICc figure is a post-hoc analysis. A change of ranking rule would be a new registered endpoint, not a correction of the old one.
+On the **harmonised** candidate set (147 synthetic spectra, seven shared simple circuits), the two tools agree on the top-1 for {{R-HARMONIZED-147-TOP1}} spectra. The truth rate on this set depends on the selection rule more than on the tool, which the same stored fits show as a controlled ablation of the criterion (Figure 6C, Table 4). Ranked by the minimum relative RMSE, the registered rule of this track, the seven candidates give the generating circuit for {{R-HARMONIZED-147-ENGINE}} spectra, against {{R-HARMONIZED-147-AUTOEIS}} for AutoEIS: an unpenalised error always favours the larger circuit, and the two-arc `R0-p(R1,CPE1)-p(R2,CPE2)` wins on 66 spectra. Ranked by AICc (equation 2), the same fits give {{R-HARMONIZED-147-AICC}}. Opening the full candidate pool lowers this to 100 of 147, because candidates outside the shared seven win near-ties, and the diffusion-protected parsimony window raises it to {{R-NATIVE-147-ENGINE-TRUTH}}, the native-workflow result. On its native workflow AutoEIS recovers {{R-NATIVE-147-AUTOEIS-TRUTH}}. The minimum-RMSE row remains the registered endpoint of the track; the AICc rows are a post-hoc ablation on the same fits (Supporting Information, S12).
 
 [[FIG06]]
 
@@ -280,23 +283,21 @@ The certified positive relation (CPR) is a secondary reference diagnostic. On de
 
 Some `batterydev-all` labels are themselves degenerate. 68 % of the three-arc `RCPE-RCPE-RCPE` spectra and 61 % of the four-arc `RCPE-RCPE-RCPE-RCPE` spectra carry a second time block below 10 % of the largest resistance. The strict exact and canonical rates are therefore conservative lower bounds on topological agreement, not evidence of complete failure.
 
-### 3.9 Confirmation and final test
+### 3.9 Confirmation sets and the prospective test
 
-Confirmation set B answered {{R-CORR2-COVERAGE}} of its spectra, with a median held-out relative RMSE of {{R-CORR2-RMSE}}, {{R-CORR2-TOP5}} Top-5 truth, {{R-CORR2-TOP1}} Top-1 truth and an MRR of {{R-CORR2-MRR}}. {{R-CORR2-TRAIN}} spectra were structurally insufficient. The sealed final test answered {{R-FINAL-COVERAGE}} of its spectra, with a median RMSE of {{R-FINAL-RMSE}}, {{R-FINAL-TOP5}} Top-5 truth and {{R-FINAL-TRAIN}} structural insufficiencies. No spectrum in either set is `data_invalid`.
+Confirmation set B answered {{R-CORR2-COVERAGE}} of its spectra, with a median held-out relative RMSE of {{R-CORR2-RMSE}}, {{R-CORR2-TOP5}} Top-5 truth, {{R-CORR2-TOP1}} Top-1 truth and an MRR of {{R-CORR2-MRR}}; {{R-CORR2-TRAIN}} spectra were structurally insufficient. Set C answered {{R-FINAL-COVERAGE}}, with a median RMSE of {{R-FINAL-RMSE}}, {{R-FINAL-TOP5}} Top-5 truth and {{R-FINAL-TRAIN}} structural insufficiencies. Without the spectra used for tuning, set B answers 135 of 141 (95.7 %, median RMSE $5.32 \times 10^{-3}$) and set C 90 of 93 (96.8 %, $6.05 \times 10^{-3}$), so both still pass their gates. No spectrum in either set is `DataInvalid`.
 
-Coverage counts answered spectra, not stable selections. A spectrum is unanswered when its training subset is structurally insufficient or its graduated decision is `Rejected`. The six unanswered spectra in set B are five `TrainSubsetInsufficient` spectra and one `LibraryInsufficient` spectrum that was rejected. The other `LibraryInsufficient` spectrum was answered, with a non-rejected decision, and carries the `LibraryInsufficient` model-set state. In the final test, the four unanswered spectra are all `TrainSubsetInsufficient`.
+The prospective sealed test answered {{R-PROSP-COVERAGE}} of its spectra, with a median held-out relative RMSE of {{R-PROSP-RMSE}} and a reason code on every answer. It fails the coverage gate and, narrowly, the error gate. Of the 30 abstentions, 14 are `DataInvalid` (13 spectra fail the Lin-KK test), 13 are `LibraryInsufficient` (no library circuit fits within the absolute limit, including 7 of the 8 NASA battery spectra) and 3 are `TrainSubsetInsufficient` (tissue sweeps of nine frequencies). Where it answered, the held-out error was low on battery and neural-electrode banks and high on coatings and sensors. The gates were set on battery, corrosion and synthetic data. On new measurement domains the framework abstains instead of forcing a circuit, as the contract intends, but its coverage does not transfer.
 
-The most frequent states in both sets are `PredictionUnstable`, `TopologyDependent` and `ParametersNotIdentifiable`; the full distributions are in the Supporting Information (S17).
+Coverage counts answered spectra, not stable selections. In set B the six unanswered spectra are five `TrainSubsetInsufficient` spectra and one `LibraryInsufficient` spectrum whose status is `Rejected`; the other `LibraryInsufficient` spectrum was answered as `Qualified`. In set C the four unanswered spectra are all `TrainSubsetInsufficient`. The most frequent validity states in both sets are `PredictionUnstable`, `TopologyDependent` and `ParametersNotIdentifiable`; the full distributions are in the Supporting Information (S17).
 
-**Why `StableSelection` is rare.** `StableSelection` was not emitted in set B or the final test, and once in the 600 spectra of the four sets (one spectrum of set A). This follows from the decision order (Table 2), not from an inability to select a stable circuit. `StableSelection` is the last check. A confirmation spectrum is fitted with one seed, so its modal top-1 frequency is 1 by construction, and it reaches the last check only if it passes every earlier one. The cross-seed consensus is a different rule. It requires a modal frequency of at least 0.80, a Top-5 Jaccard overlap of at least 0.80, certification in at least 90 % of appearances and a prediction spread of at most 0.2 across seeds. It was not evaluated on the closed sets, which used one seed. In the 20-seed critical sample the rule was applied to the aggregate of the 20 seeds of each spectrum (`eis aggregate-top5`; `scripts/evaluation/aggregate_decisions.py`). No spectrum reached the last check: 61 of 100 stopped at `ParametersNotIdentifiable` and 39 at `TopologyDependent`, although 73 had a modal top-1 frequency of at least 0.8. The class check also counts the structural classes of every model in the aggregated Top-5 (3 to 18 per spectrum here), so, as implemented, `StableSelection` requires a Top-5 with a single structural class.
+**Consensus across seeds.** In the 20-seed critical sample the two axes answer different questions. On the validity axis no spectrum is `Resolved`: 61 of 100 stop at `ParametersNotIdentifiable` and 39 at `TopologyDependent`. On the consensus axis {{R-CONSENSUS-STABLE}} spectra are `StableSelection`, {{R-CONSENSUS-AMBIGUOUS}} `AmbiguousSelection` and {{R-CONSENSUS-NONE}} `NoConsensus`; 73 have a modal Top-1 frequency of at least 0.80, but 30 of them change their Top-5 set across seeds. A stable selection is therefore not an identifiable one: 31 of the stable selections have a primary model without identifiable parameters, and 12 are topology-dependent (Supporting Information, S17 and Figure S1).
 
-Figure 7 shows the coverage and the held-out error of the four sets against their gates.
-
-[[FIG08]]
+Figure 7 shows the coverage and the held-out error of the five sets against their gates.
 
 ### 3.10 Negative decisions
 
-The Supporting Information (S19) lists what was tested and not adopted. Calibrated probabilistic intervals were not adopted, because no level stayed within the ±5-point band on both split schemes. A universal abstention threshold was not adopted, because cross-bank transfer failed. A calibrated topology probability was not adopted, because the 192-spectrum audit gave an expected calibration error of 0.055–0.078, above the 0.05 gate. Adaptive start budgets, alternative optimisers, alternative DRT solvers and a predictive tie-break were tested and not promoted. Universal superiority over external tools is not supported by the evidence. The calibration, abstention, risk–coverage, DRT-selector and adaptive-budget summaries are in `paper/evidence/negative/`.
+The Supporting Information (S19) lists what was tested and not adopted. Calibrated probabilistic intervals were not adopted, because no level stayed within the ±5-point band on both split schemes. A universal abstention threshold was not adopted, because cross-bank transfer failed. A calibrated topology probability was not adopted, because the 192-spectrum audit gave an expected calibration error of 0.055–0.078, above the 0.05 gate. Adaptive start budgets, alternative optimisers, alternative DRT solvers and a predictive tie-break were tested and not promoted. Universal superiority over external tools is not supported by the evidence. The summaries of each are in the Supporting Information (S19).
 
 **Table 4. External comparison by track.**
 
@@ -307,6 +308,7 @@ The Supporting Information (S19) lists what was tested and not adopted. Calibrat
 | same-topology fitting | impedance.py 1.7.1 | 48/48 | median relative RSS {{R-IMP-RSS-OURS}} |
 | same-topology fitting | AutoEIS 0.0.44 | 21/21 | median relative RMSE {{R-AUTOEIS-SAME-RMSE}} vs {{R-AUTOEIS-SAME-ORACLE}} |
 | harmonised ranking (minimum-RMSE rule) | AutoEIS 0.0.44 | 147 | top-1 agreement {{R-HARMONIZED-147-TOP1}}; truth {{R-HARMONIZED-147-ENGINE}} vs {{R-HARMONIZED-147-AUTOEIS}} |
+| harmonised ranking (AICc rule, same fits) | EIS-Infer only | 147 | truth {{R-HARMONIZED-147-AICC}} |
 | native workflow | AutoEIS 0.0.44 | 147 | answered {{R-NATIVE-147-ENGINE}} vs {{R-NATIVE-147-AUTOEIS}}; truth {{R-NATIVE-147-ENGINE-TRUTH}} vs {{R-NATIVE-147-AUTOEIS-TRUTH}} |
 | equal-CPU subset | AutoEIS 0.0.44 | 14 | answered {{R-EQUALCPU-14-ENGINE}} vs {{R-EQUALCPU-14-AUTOEIS}} at 60 CPU-s |
 
@@ -333,7 +335,7 @@ The equation and same-topology controls establish that the fitting implementatio
 
 ### 4.5 Limitations
 
-The framework does not search all possible circuits, and it does not identify a unique physical mechanism. The labelled denominators are small (10 and 6 spectra for the set-B and final-test Top-k endpoints), so Top-1, Top-3 and Top-5 are secondary. No expert panel, dummy-cell study or multi-institutional validation was performed, and no independent third-party reproduction has been done. Calibrated probabilistic intervals, a universal abstention threshold and a calibrated topology probability were not supported. AutoEIS cannot express the W, Wo, Ws and Gerischer families, so those families are unsupported by it, not failed. The full-sample equal-CPU extension was not run. The confirmation sets and the final test were opened while the engine was developed, so the reported values are re-evaluations, not prospective tests. The equal-CPU comparison depends on the speed of the machine, because the cap is in CPU seconds. The harmonised ranking rule (minimum RMSE) is a protocol choice that favours larger circuits. Its AICc reanalysis is post hoc and not a registered endpoint.
+The framework does not search all possible circuits, and it does not identify a unique physical mechanism. The labelled denominators are small (10 and 6 spectra for the set-B and final-test Top-k endpoints), so Top-1, Top-3 and Top-5 are secondary. No expert panel, dummy-cell study or multi-institutional validation was performed, and no independent third-party reproduction has been done. Calibrated probabilistic intervals, a universal abstention threshold and a calibrated topology probability were not supported. AutoEIS cannot express the W, Wo, Ws and Gerischer families, so those families are unsupported by it, not failed. The full-sample equal-CPU extension was not run. The confirmation sets were opened while the engine was developed, so their values are re-evaluations, and the prospective test on unused banks did not meet its coverage and error gates (Section 3.9): the coverage of sets B and C does not transfer to new measurement domains. The equal-CPU comparison depends on the speed of the machine, because the cap is in CPU seconds. The harmonised ranking rule (minimum RMSE) is a protocol choice that favours larger circuits. Its AICc reanalysis is post hoc and not a registered endpoint.
 
 ### 4.6 A practical recommendation for EIS reporting
 
@@ -343,7 +345,7 @@ An automated EIS report should include, at minimum: the selected circuit; the To
 
 ## 5. Conclusion
 
-Automated equivalent-circuit analysis should not present a single circuit as if it were a unique physical mechanism. The evidence here shows that topological stability, predictive disagreement and parameter identifiability are separate axes. When the data support several circuits, a multimodel report is the defensible output. The pipeline reaches high coverage on a frozen confirmation set and a sealed final test, and the negative decisions stay visible. The contribution is a contract, not a leaderboard: a declared library, certified fits, a canonical Top-5, a train-only predictive envelope and topology-conditioned parameter diagnostics.
+Automated equivalent-circuit analysis should not present a single circuit as if it were a unique physical mechanism. The evidence here shows that topological stability, predictive disagreement and parameter identifiability are separate axes. When the data support several circuits, a multimodel report is the defensible output. The pipeline reaches high coverage on frozen confirmation sets, abstains on measurement domains it was not built for, and keeps its negative decisions visible. The contribution is a contract, not a leaderboard: a declared library, certified fits, a canonical Top-5, a train-only predictive envelope and topology-conditioned parameter diagnostics.
 
 The limits are part of the result. A universal selector, calibrated probabilistic intervals, a universal abstention rule and a calibrated topology probability were not supported. Future work should test the report on an independent multi-institutional corpus and with an expert panel. Until then, the framework should be read as an auditable uncertainty report, not as a replacement for physical interpretation.
 
@@ -351,18 +353,14 @@ The limits are part of the result. A universal selector, calibrated probabilisti
 
 ## Data and code availability
 
-The engine, schemas, paper scripts, exact evaluated spectra, labels, source manifests, final tables, figures, registry and reproduction capsule are in the repository:
+The engine, schemas, evaluation and paper scripts, exact evaluated spectra, labels, source manifests, final tables, figures, results registry and reproduction capsule are in the public repository `https://github.com/jigonzalez930209/eis-infer`. The smoke capsule runs the engine on three small spectra and verifies the report artefacts. The per-spectrum campaign reports are not committed, because they are large; they are regenerated from the exact inputs in `datasets/` with the released engine, and the Supporting Information (S14) maps every table and figure to the script that produces it.
 
-`https://github.com/jigonzalez930209/eis-infer`
-
-The repository is private during review and becomes public with the library release. Reviewers can request access. The per-spectrum campaign reports are not committed: they are large, and they are regenerated from the exact inputs in `datasets/` with the frozen engine. The smoke capsule runs the engine on three small spectra and verifies the twelve report artefacts and `report.json`. The dataset sources and licences are listed in `datasets/README.md` and in the reference list. The full source catalogue (45 adapters, 48 banks, 142 691 spectra) is described in `docs/DATA.md`. Not every catalogued source enters every campaign.
-
-The complete corpus is published as a single normalised Zenodo dataset [@gonzalez2026corpus] (doi:10.5281/zenodo.23835930): 142 691 engine-ready spectra in 48 banks and seven sectors, with the source reference, adapter and transformation recorded for every bank. The record contains one checksum file, the format guide, the provenance table and the licence notes. The raw source archives are not redistributed. The manuscript's exact evaluated subset remains the `datasets/` tree.
+All spectra are published as a single normalised dataset [@gonzalez2026corpus] (doi:10.5281/zenodo.23835930): 142 691 engine-ready spectra in 48 banks and seven sectors, with the source reference, adapter and transformation recorded for every bank. The raw source archives are not redistributed; the source datasets are cited in the reference list.
 
 ---
 
 ## Supporting information
 
-The Supporting Information contains the detailed confirmation history, per-bank tables, the full identifiability counts, the DRT methods and selectors, the external-tool logs, the optimiser grid, the equations with their code anchors, and the twelve long-form tables. The main text keeps four tables and seven figures. The supplement keeps the audit detail.
+The Supporting Information contains the frozen configuration, per-bank tables, the threshold curves, the internal baselines and robustness tests, the external-tool details, the reproduction map, the confirmation sets with and without the tuning spectra, the prospective test, the equations with their code anchors and the negative decisions.
 
 [[REFERENCES]]

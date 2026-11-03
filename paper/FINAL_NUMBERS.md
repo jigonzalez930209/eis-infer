@@ -139,10 +139,10 @@ confirmation or final-test primary evidence.
 | R-CORR2-TOP5 | Confirmation set B Top-5 truth | 90.0 % (9/10); 95 % CI 59.6–98.2 |
 | R-CORR2-MRR | Confirmation set B mean reciprocal rank | 0.667 |
 | R-CORR2-TRAIN | Confirmation set B train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
-| R-FINAL-COVERAGE | Sealed final test coverage | 96.0 % (96/100); 95 % CI 90.2–98.4 |
-| R-FINAL-RMSE | Sealed final test median held-out relative RMSE (train-only fit) | 6.14e-3 |
-| R-FINAL-TOP5 | Sealed final test Top-5 truth | 100.0 % (6/6); 95 % CI 61.0–100.0 |
-| R-FINAL-TRAIN | Sealed final test train-subset-insufficient spectra | 4.0 % (4/100); 95 % CI 1.6–9.8 |
+| R-FINAL-COVERAGE | Confirmation set C coverage | 96.0 % (96/100); 95 % CI 90.2–98.4 |
+| R-FINAL-RMSE | Confirmation set C median held-out relative RMSE (train-only fit) | 6.14e-3 |
+| R-FINAL-TOP5 | Confirmation set C Top-5 truth | 100.0 % (6/6); 95 % CI 61.0–100.0 |
+| R-FINAL-TRAIN | Confirmation set C train-subset-insufficient spectra | 4.0 % (4/100); 95 % CI 1.6–9.8 |
 
 ## Certification and ablations
 
@@ -207,3 +207,14 @@ The development cells sum to 2 928; the held-out cells sum to 80. The
 The canonical parameter-vector flag is 1 479/2 928 on development and
 1 702/3 634 pooled. A covariance-threshold recomputation at 0.5 defines a
 different estimand and is not used here.
+
+## Prospective test, consensus axis and harmonised ablation
+
+| ID | quantity | value |
+| --- | --- | --- |
+| R-PROSP-COVERAGE | Prospective sealed test coverage | 70.0 % (70/100); 95 % CI 60.4–78.1 |
+| R-PROSP-RMSE | Prospective sealed test median held-out relative RMSE | 9.35e-3 |
+| R-HARMONIZED-147-AICC | Harmonised set: EIS-Infer truth under the AICc rule | 78.2 % (115/147); 95 % CI 70.9–84.1 |
+| R-CONSENSUS-STABLE | Critical 100x20 consensus axis: StableSelection | 43/100 |
+| R-CONSENSUS-AMBIGUOUS | Critical 100x20 consensus axis: AmbiguousSelection | 44/100 |
+| R-CONSENSUS-NONE | Critical 100x20 consensus axis: NoConsensus | 13/100 |

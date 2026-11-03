@@ -6,7 +6,7 @@
 | A deterministic seed panel is the inferential unit; seed frequency is not a probability | `docs/MULTISEED_CONSENSUS_PROTOCOL.md` | multiseed protocol | supported |
 | Top-1 selection is not stable across seeds; the raw Top-5 is also unstable and the production Top-5 is not universal | `R-STAB-20-TOP1`, `R-STAB-20-RAW-TOP5`, `R-STAB-20-PROD-TOP5` | stability | supported |
 | Element equations and same-topology fitting agree with independent implementations | `R-EQ-SUCCESS`, `R-PYIMPSPEC-COVERAGE`, `R-IMP-RSS-OURS` | external controls | supported |
-| The corrected confirmation and the sealed final test pass coverage and prediction gates | `R-CORR2-COVERAGE`, `R-FINAL-COVERAGE` | confirmation, final test | supported |
+| Confirmation sets B and C pass coverage and prediction gates; the prospective sealed test does not | `R-CORR2-COVERAGE`, `R-FINAL-COVERAGE`, `R-PROSP-COVERAGE` | confirmation, final test | supported |
 | The certified positive relation is a secondary reference diagnostic; most held-out references are inconclusive | `R-HELD-CPR`, `R-HELD-INCONCLUSIVE` | certified references | supported |
 | The 300x11 design is the stability population estimate; the 100x20 campaign is a two-source battery stress test | `R-DESIGN-300-CANONICAL`, `R-DESIGN-300-TOP5`, `R-STAB-20-TOP1` | stability | supported |
 | Coverage counts answered spectra, not stable selections | `paper/evidence/confirmation-set-b/summary.json`, `paper/SUPPLEMENT.md` S17 | confirmation | supported |

@@ -5,9 +5,9 @@
 
 | file | sha256 |
 | --- | --- |
-| `fig01_framework.svg` | `33be2ecfcb8d2cd7…` |
-| `fig01_framework.pdf` | `1b0b94ffc5be12bb…` |
-| `fig01_framework.png` | `e5eb4f02bc3b0ee6…` |
+| `fig01_framework.svg` | `57dd120792cbe63c…` |
+| `fig01_framework.pdf` | `dfc545320114559e…` |
+| `fig01_framework.png` | `a0a3d1a7537e5753…` |
 | `fig02_stability.svg` | `a03c0a30b4119cbf…` |
 | `fig02_stability.pdf` | `82a0bc242bc390b6…` |
 | `fig02_stability.png` | `aefc2121bef416a1…` |
@@ -20,12 +20,12 @@
 | `fig05_identifiability.svg` | `6f0455449a3852be…` |
 | `fig05_identifiability.pdf` | `e72bd4a6111c8ca6…` |
 | `fig05_identifiability.png` | `dc5933242ffd9ab5…` |
-| `fig06_external.svg` | `6164b9a4bf881ffe…` |
-| `fig06_external.pdf` | `f6855005a8d25a1e…` |
-| `fig06_external.png` | `d4c177573dfba903…` |
+| `fig06_external.svg` | `3efb9e90ab6af37a…` |
+| `fig06_external.pdf` | `0aa98b03eabd4a57…` |
+| `fig06_external.png` | `bd0b3f28476f5b37…` |
 | `fig07_drt.svg` | `a259717d80ec4532…` |
 | `fig07_drt.pdf` | `3279f8f298567215…` |
 | `fig07_drt.png` | `7f540bda08b64994…` |
-| `fig08_confirmation.svg` | `ebc9783d5acba4ac…` |
-| `fig08_confirmation.pdf` | `0623fb19cfeca661…` |
-| `fig08_confirmation.png` | `c0bfdb5d529ecd43…` |
+| `fig08_confirmation.svg` | `0135be8713559a6a…` |
+| `fig08_confirmation.pdf` | `a9ef9e21c9ceabad…` |
+| `fig08_confirmation.png` | `fc9cbc5847c97aa1…` |

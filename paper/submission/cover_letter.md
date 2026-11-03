@@ -30,17 +30,19 @@ negative results as well: calibrated probabilistic intervals, a universal
 abstention threshold, a calibrated topology probability, alternative optimizers
 and alternative DRT solvers were tested and not adopted.
 
-Four frozen sets were kept out of method development. With the final engine,
-confirmation set B answered 96.0 % (144/150) and the sealed final test 96.0 %
-(96/100), both within the pre-registered gates. The sets were opened while the
-engine was developed, so these values are re-evaluations rather than prospective
-tests; the manuscript states this, and the other two frozen sets and the gates are
-reported in full in the Supporting Information.
+Four frozen confirmation sets were kept out of method development. With the final
+engine, confirmation sets B and C answered 96.0 % (144/150) and 96.0 % (96/100),
+within the pre-registered gates, also without the 23 spectra used for tuning. These
+sets were opened while the engine was developed, so their values are re-evaluations.
+We therefore added a prospective sealed test: 100 spectra from 23 measurement banks
+that no partition used, frozen and committed to the public repository before the
+run. It answered 70 % of the spectra, below the 90 % gate; the framework abstained on
+spectra that fail the Lin-KK test or that no library circuit fits. We report this
+failure in the main text as the limit of the coverage claim.
 
 The code, the schemas, the registry, the exact evaluated inputs, the final
 tables and figures, and the reproduction capsule are in the repository
-`https://github.com/jigonzalez930209/eis-infer` (private during review;
-public with the library release). The per-spectrum campaign reports are
+`https://github.com/jigonzalez930209/eis-infer`, which is public. The per-spectrum campaign reports are
 regenerable from the public banks and are not committed.
 
 The manuscript is not under consideration elsewhere. The claim is limited to
