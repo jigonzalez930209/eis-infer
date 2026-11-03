@@ -1,0 +1,18 @@
+{
+  "spectra": 11,
+  "by_state": {
+    "topology_dependent": {
+      "parameters": 17,
+      "median_relative_error": 0.007192261358033073,
+      "p90_relative_error": 0.2786981148618066,
+      "within_10_percent": 12
+    },
+    "within_model_stable": {
+      "parameters": 29,
+      "median_relative_error": 0.0016979778147036587,
+      "p90_relative_error": 0.005206413855735268,
+      "within_10_percent": 28
+    }
+  },
+  "notes": "Top-5 models whose circuit equals the generating expression; relative error of each estimated parameter against the generating value."
+}
