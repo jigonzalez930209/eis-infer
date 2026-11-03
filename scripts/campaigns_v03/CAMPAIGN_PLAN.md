@@ -52,7 +52,7 @@ with the `eval` profile and the mirror lives at `~/eis-mirror-v03`
 | bank pipelines (2 969 development, 80 held-out, 636 external) | **pending, big machine** |
 | full-corpus quick pass (142 691 spectra) | **pending, big machine** |
 | queue 5: reevaluation, parsimony, large-campaign report, internal baselines, robustness, stability causal, equal compute | **pending**, needs the `_v03` pipeline trees from the bank pipelines |
-| paper integration (evidence, registry, tables, figures, checksums) | **pending**, last step |
+| paper integration (registry, Section 3.11, S19, checksums) | **done 2026-11-03** |
 
 ### Two queues
 
@@ -123,7 +123,13 @@ finished 02:10Z. Every summary is in `evidence/v0.3/campaigns/`.
   Xeon AutoEIS timed out on 14/14 (v0.2 machine: 9 timeouts, 2 answered). Report it
   as a same-machine comparison, not against the v0.2 AutoEIS numbers.
 
-**Pending:** the paper integration.
+**Paper integration (2026-11-03):** `scripts/paper/v03_registry.py --write` adds the
+`R-V03-*` entries to `paper/results_registry.json` (read from `evidence/v0.3/campaigns/`
+by JSON pointer; `--check` verifies them). The manuscript reports v0.3 in Section 3.11
+and the supplement in S19 (Table S19, v0.2 beside v0.3); Sections 3.1-3.10, Tables 1-6
+and the figures stay v0.2. The 100 x 20 comparison uses the harness field of both
+versions (production Top-5: 22 -> 17; the v0.2 raw/production split of the release
+was derived from reports re-built with a later `top5.rs` and is not reproduced here).
 
 Harness fixes found during the run (all in this directory):
 * `setup_mirror.py` patches the mirror's `v3_1_final_test.py` so a replay gates on
