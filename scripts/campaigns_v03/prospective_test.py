@@ -143,7 +143,8 @@ def open_test(workers: int) -> int:
             raise SystemExit(f"points of {item['bank']}/{item['spectrum_id']} changed since the freeze")
         path = inputs / f"{item['bank']}__{hashlib.sha1(item['spectrum_id'].encode()).hexdigest()[:12]}.csv"
         path.write_text("frequency_hz,z_re,z_im\n" + "\n".join(",".join(p) for p in points) + "\n", encoding="utf-8")
-        rows.append({"bank": item["bank"], "spectrum_id": item["spectrum_id"], "domain": None, "source": str(path)})
+        rows.append({"bank": item["bank"], "spectrum_id": item["spectrum_id"], "domain": "prospective",
+                     "split": "prospective", "source": str(path)})
     runner.spectrum_path = lambda row: Path(row["source"])  # the frozen input of each spectrum
     with ThreadPoolExecutor(max_workers=max(workers, 1)) as pool:
         results = list(pool.map(lambda row: protocol.run_one(row, {}, BINARY, work, "prospective-test"), rows))
@@ -164,6 +165,8 @@ def open_test(workers: int) -> int:
         "opened_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "manifest_sha256": summary["manifest_sha256"], "gate_pass": summary.get("gate_pass"),
         "sample": summary.get("sample"),
+        "note": ("The first --open stopped in the harness before any result was written (a missing "
+                 "row field); it was rerun with the same frozen sample and binary."),
     }, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: summary[key] for key in summary if not isinstance(summary[key], (dict, list))}, indent=2))
     return 0

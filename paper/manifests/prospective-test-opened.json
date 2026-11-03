@@ -1,0 +1,9 @@
+{
+  "manifest": "prospective-test",
+  "opened": true,
+  "opened_at": "2026-11-03T19:49:49+00:00",
+  "manifest_sha256": "7f05a7cbade33edac8254d99344e00e7485cdb18725956970c70e16460cdef8a",
+  "gate_pass": false,
+  "sample": 100,
+  "note": "The first --open stopped in the harness before any result was written (a missing row field); it was rerun with the same frozen sample and binary."
+}
