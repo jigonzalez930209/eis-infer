@@ -146,7 +146,7 @@ def fig02_stability() -> None:
     top1 = sum(1 for row in data if row["top1_stable"])
     raw_top5 = sum(1 for row in data if row["raw_top5_stable"])
     production_top5 = sum(1 for row in data if row["production_top5_stable"])
-    pairs = causal["stable"] + causal["aicc_order_change"] + causal["candidate_set_change"]
+    pairs = sum(causal.values())
     fig, axes = plt.subplots(2, 2, figsize=(7.6, 6.0))
 
     # A: how many spectra keep the same answer in every seed.
@@ -164,7 +164,7 @@ def fig02_stability() -> None:
     ax = axes[0, 1]
     ax.hist([row["mean_jaccard_raw"] for row in data], bins=20, color=BLUE, edgecolor="white")
     ax.axvline(0.80, color=ORANGE, linestyle="--", linewidth=1)
-    ax.text(0.80, ax.get_ylim()[1] * 0.95, " stability gate 0.80", color=ORANGE, fontsize=6, va="top")
+    ax.text(0.79, ax.get_ylim()[1] * 0.95, "stability gate 0.80 ", color=ORANGE, fontsize=6, va="top", ha="right")
     ax.set_xlabel("mean Jaccard overlap of the Top-5 sets (1 = identical)")
     ax.set_ylabel("spectra")
     ax.set_title("B  How much the Top-5 set changes", loc="left", weight="bold", fontsize=8)
@@ -178,9 +178,9 @@ def fig02_stability() -> None:
 
     # D: why the seed pairs differ.
     ax = axes[1, 1]
-    names = ["unchanged", "same models,\nreordered (AICc)", "different\ncandidates"]
-    values = [causal["stable"], causal["aicc_order_change"], causal["candidate_set_change"]]
-    bars = ax.bar(names, [100.0 * v / pairs for v in values], color=[GREEN, ORANGE, PURPLE])
+    names = ["unchanged", "same models,\nreordered (AICc)", "different\ncandidates", "alias\nonly"]
+    values = [causal["stable"], causal["aicc_order_change"], causal["candidate_set_change"], causal.get("alias_only", 0)]
+    bars = ax.bar(names, [100.0 * v / pairs for v in values], color=[GREEN, ORANGE, PURPLE, GREY])
     ax.set_ylim(0, 110)
     ax.set_ylabel(f"seed pairs (%, n = {thousands(pairs)})")
     for bar, v in zip(bars, values):
@@ -256,7 +256,7 @@ def fig04_top5() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.tick_params(labelsize=6.5)
-    fig.suptitle(f"Predictive spread versus held-out error: {len(rows)} splits with a valid envelope (of 1 800 = 300 design spectra x 6 schemes)", fontsize=9)
+    fig.suptitle(f"Predictive spread versus held-out error: {thousands(len(rows))} splits with a valid envelope (of 1 800 = 300 design spectra x 6 schemes)", fontsize=9)
     fig.text(0.5, 0.01,
              "Spread is a descriptive disagreement of the five models, not a confidence interval. "
              "In B the boxes show median and quartiles; outliers are not drawn.",
@@ -267,45 +267,43 @@ def fig04_top5() -> None:
 
 
 def fig08_confirmation() -> None:
-    """Coverage and RMSE across the confirmation sequence."""
+    """Coverage and held-out error of the four frozen sets against their gates."""
     sets = (
-        ("first\nconfirmation", DEV / "first-confirmation" / "summary.json", ORANGE, "NO-GO"),
-        ("diagnostic\nreplay", DEV / "diagnostic-replay" / "summary.json", GREY, "not promotional"),
-        ("set A", DEV / "corrected-confirmation-1" / "summary.json", ORANGE, "NO-GO"),
-        ("set B", DEV / "corrected-confirmation-2" / "summary.json", GREEN, "GO"),
-        ("sealed\nfinal test", DEV / "sealed-final-test" / "summary.json", GREEN, "GO"),
+        ("first\nconfirmation", DEV / "first-confirmation" / "summary.json", GREY),
+        ("set A", DEV / "confirmation-set-a" / "summary.json", GREY),
+        ("set B", DEV / "confirmation-set-b" / "summary.json", GREEN),
+        ("sealed\nfinal test", DEV / "sealed-final-test" / "summary.json", GREEN),
     )
-    labels = [name for name, _, _, _ in sets]
-    values = [load(path) for _, path, _, _ in sets]
+    labels = [name for name, _, _ in sets]
+    values = [load(path) for _, path, _ in sets]
+    colors = [color for _, _, color in sets]
     coverage = [pct(v["coverage"]) for v in values]
-    colors = [color for _, _, color, _ in sets]
-    verdicts = [verdict for _, _, _, verdict in sets]
-    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.9), gridspec_kw={"width_ratios": [1.25, 1]})
+    rmse = [v["median_test_rmse"] * 1e3 for v in values]
+    fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.7))
     bars = axes[0].bar(labels, coverage, color=colors)
-    for bar, value, verdict in zip(bars, coverage, verdicts):
-        axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %\n{verdict}", ha="center", fontsize=5.5)
+    for bar, value in zip(bars, coverage):
+        axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
+    axes[0].text(-0.45, 91.5, "gate 90 %", ha="left", fontsize=5.5)
     axes[0].set_ylabel("spectra answered (%)")
-    axes[0].set_ylim(0, 118)
-    axes[0].set_title("A  Coverage across the sequence", loc="left", weight="bold", fontsize=8)
-    axes[0].tick_params(axis="x", labelsize=5.5)
-    run2, final = values[3], values[4]
-    pb = axes[1].bar(["set B", "sealed final test"], [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3], color=[GREEN, GREEN])
-    for bar, value in zip(pb, [run2["median_test_rmse"] * 1e3, final["median_test_rmse"] * 1e3]):
+    axes[0].set_ylim(0, 112)
+    axes[0].set_title("A  Coverage", loc="left", weight="bold", fontsize=8)
+    axes[0].tick_params(axis="x", labelsize=6)
+    bars = axes[1].bar(labels, rmse, color=colors)
+    for bar, value in zip(bars, rmse):
         axes[1].text(bar.get_x() + bar.get_width() / 2, value + 0.15, f"{value:.2f}e-3", ha="center", fontsize=6)
     axes[1].axhline(8.9, color=INK, lw=0.8, ls="--")
-    axes[1].text(1.45, 9.1, "limit 8.9e-3 (source: xxxx)", ha="right", fontsize=5.5)
+    axes[1].text(3.45, 9.1, "gate 8.9e-3 = 1.5 x design median", ha="right", fontsize=5.5)
     axes[1].set_ylim(0, 10)
-    axes[1].set_ylabel("median relative RMSE on training data (x 1e-3)")
-    axes[1].set_title("B  Prediction error (promotion sets)", loc="left", weight="bold", fontsize=8)
-    axes[1].tick_params(labelsize=6)
+    axes[1].set_ylabel("median relative RMSE on held-out points (x 1e-3)")
+    axes[1].set_title("B  Prediction error", loc="left", weight="bold", fontsize=8)
+    axes[1].tick_params(axis="x", labelsize=6)
     for ax in axes:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-    fig.suptitle("Confirmation history: failed runs stay visible; only GO sets are promotion evidence", fontsize=9)
     fig.text(0.5, 0.01,
-             "Orange = NO-GO, green = GO, grey = replay of an already-opened set (not pooled). "
-             "Dashed line in A: 90 % coverage (source: xxxx). Coverage counts answered spectra, not stable selections.",
+             "Green: the reported endpoints (set B, sealed final test). Grey: the other two frozen sets "
+             "(Supporting Information). Coverage counts answered spectra, not stable selections.",
              ha="center", fontsize=6, color=GREY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig08_confirmation")
@@ -507,7 +505,9 @@ def fig06_external() -> None:
 
 def fig10_quadrant() -> None:
     """Topology and parameter stability quadrants for the 100 battery spectra."""
-    data = load(ROOT / "paper" / "evidence" / "robustness" / "seeds" / "quadrants.json")["overall"]
+    stored = load(ROOT / "paper" / "evidence" / "robustness" / "seeds" / "quadrants.json")["overall"]
+    # Empty cells are omitted from the file.
+    data = {key: stored.get(key, 0) for key in ("stable/stable", "stable/unstable", "unstable/stable", "unstable/unstable")}
     total = sum(data.values())
     fig, ax = plt.subplots(figsize=(6.0, 5.0))
     cells = (

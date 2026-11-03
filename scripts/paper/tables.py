@@ -46,7 +46,7 @@ def sci(value: float, digits: int = 2) -> str:
 def table_datasets() -> str:
     """Table 1: banks, domains and evaluative role."""
     rows = []
-    for name in ("corrected-confirmation-2-manifest.json", "sealed-final-test-manifest.json"):
+    for name in ("confirmation-set-b-manifest.json", "sealed-final-test-manifest.json"):
         payload = load(ROOT / "paper" / "manifests" / name)
         role = payload["role"]
         for bank, count in sorted(payload["banks"].items()):
@@ -95,27 +95,35 @@ def table_configuration() -> str:
     )
 
 
+FROZEN_SETS = (
+    ("First confirmation set", DEV / "first-confirmation" / "summary.json"),
+    ("Confirmation set A", DEV / "confirmation-set-a" / "summary.json"),
+    ("Confirmation set B", DEV / "confirmation-set-b" / "summary.json"),
+    ("Sealed final test", DEV / "sealed-final-test" / "summary.json"),
+)
+
+
 def table_versions() -> str:
-    """Table 3: version and decision history."""
-    campaigns = (
-        ("First confirmation", DEV / "first-confirmation" / "summary.json", "NO-GO"),
-        ("Diagnostic replay", DEV / "diagnostic-replay" / "summary.json", "not promotional"),
-        ("Corrected set A", DEV / "corrected-confirmation-1" / "summary.json", "NO-GO"),
-        ("Corrected set B", DEV / "corrected-confirmation-2" / "summary.json", "GO"),
-        ("Sealed final test", DEV / "sealed-final-test" / "summary.json", "GO"),
-    )
+    """Table 3: the frozen evaluation sets."""
     lines = [
-        "# Table 3 — evaluation and decision history",
+        "# Table 3 — frozen evaluation sets",
         "",
-        "| set | spectra | answered | coverage | median RMSE | decision |",
+        "| set | spectra | answered | coverage | median RMSE | GO gates |",
         "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
-    for label, path, verdict in campaigns:
+    for label, path in FROZEN_SETS:
         data = load(path)
+        verdict = "pass" if data.get("gate_pass") else "fail"
         lines.append(
             f"| {label} | {data['sample']} | {data['answered']} | "
             f"{pct(data['coverage'])} | {sci(data['median_test_rmse'])} | {verdict} |"
         )
+    lines += [
+        "",
+        "All sets are evaluated with the final engine. They were opened while the engine was",
+        "developed, so these are re-evaluations, not prospective tests. Set B and the sealed",
+        "final test are the reported endpoints.",
+    ]
     return "\n".join(lines)
 
 
@@ -215,13 +223,7 @@ def table_prediction() -> str:
 
 def table_confirmations() -> str:
     """Table 7: confirmations and final test."""
-    campaigns = (
-        ("First confirmation", DEV / "first-confirmation" / "summary.json"),
-        ("Diagnostic replay", DEV / "diagnostic-replay" / "summary.json"),
-        ("Corrected set A", DEV / "corrected-confirmation-1" / "summary.json"),
-        ("Corrected set B", DEV / "corrected-confirmation-2" / "summary.json"),
-        ("Sealed final test", DEV / "sealed-final-test" / "summary.json"),
-    )
+    campaigns = FROZEN_SETS
     lines = [
         "# Table 7 — confirmations and final test",
         "",
@@ -238,8 +240,7 @@ def table_confirmations() -> str:
         )
     lines += [
         "",
-        "The diagnostic replay is not promotional. Denominators are the",
-        "full set; failures are never dropped.",
+        "Denominators are the full set; failures are never dropped.",
     ]
     return "\n".join(lines)
 
@@ -291,7 +292,7 @@ def table_drt() -> str:
             f"| {name} | {entry['runs']} | {entry['median_candidates']:.0f} | "
             f"{entry['top1_truth']}/{entry['labelled']} | "
             f"{entry['top5_recall']}/{entry['labelled']} | "
-            f"{sci(entry['median_test_rmse'])} | {entry['median_duration_ms']:.0f} |"
+            f"{sci(entry['median_test_rmse']) if entry.get('median_test_rmse') is not None else '—'} | {entry['median_duration_ms']:.0f} |"
         )
     paired = data["paired_best_aicc_no_drt_vs_default"]
     lines += [
