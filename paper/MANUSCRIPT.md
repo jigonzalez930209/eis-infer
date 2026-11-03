@@ -6,8 +6,6 @@
 
 *Corresponding author: jigonzalez930209@gmail.com*
 
-*Manuscript — release candidate*
-
 ---
 
 ## Abstract
@@ -60,7 +58,7 @@ The paper does not claim a leaderboard against other software, a unique physical
 
 ### 1.5 How to read this paper
 
-Figure 1 shows the three data scopes of the pipeline: the measurement, the training subset used for modelling, and the test subset used only for evaluation. Four terms recur throughout:
+Figure 1A shows the three data scopes of the pipeline: the measurement, the training subset used for modelling, and the test subset used only for evaluation. Figure 1B shows how the report reaches its verdict. Four terms recur throughout:
 
 - **Seed:** one run of the optimiser from a different random set of starting points. Two seeds on the same spectrum can disagree.
 - **Top-1 and Top-5:** the best-ranked circuit, and the five best-ranked circuits, after certification and removal of duplicates.
@@ -100,7 +98,7 @@ Fourteen bank spectra (seven development, seven external) have no stored run con
 
 Measurement quality is assessed before the split, on the full spectrum, and is kept separate from the sufficiency of the training subset. A quality rule applied after the split would see the deliberately removed frequencies as acquisition gaps and would reject valid measurements as `data_invalid`.
 
-The datasets are cited in the reference list: BatteryDEV/AutoECM [@schaeffer2023], the corrosion bank [@zhang2024corrosion], frozen500 (this work), Galeotti et al. [@galeotti2023], Leonardi et al. [@leonardi2026], NREL/DENSO [@gasper2022nrel], single-dispersion [@dellosa2025single], Mustafa et al. [@mustafa2024], Buchicchio et al. [@buchicchio2022], bronze conservation [@bera2026bronze], RealHyFC [@fensterle2026realhyfc], SiOx-PDMS [@prussner2026siox], cobalt corrosion [@yang2026cobalt] and Wisconsin/Panasonic [@kollmeyer2018]. The EIS-GPT synthetic corpus is [@eisgpt2026]. The stability stress-test records are [@kuhn2025lg3500; @moertelmaier2025cells21700].
+Every spectrum evaluated in this work, with its source, adapter and transformation, is archived in a normalised public corpus [@gonzalez2026corpus]. The original datasets are cited in the reference list: BatteryDEV/AutoECM [@schaeffer2023], the corrosion bank [@zhang2024corrosion], frozen500 (this work), Galeotti et al. [@galeotti2023], Leonardi et al. [@leonardi2026], NREL/DENSO [@gasper2022nrel], single-dispersion [@dellosa2025single], Mustafa et al. [@mustafa2024], Buchicchio et al. [@buchicchio2022], bronze conservation [@bera2026bronze], RealHyFC [@fensterle2026realhyfc], SiOx-PDMS [@prussner2026siox], cobalt corrosion [@yang2026cobalt] and Wisconsin/Panasonic [@kollmeyer2018]. The EIS-GPT synthetic corpus is [@eisgpt2026]. The stability stress-test records are [@kuhn2025lg3500; @moertelmaier2025cells21700].
 
 ### 2.2 Complex impedance and circuit representation
 
@@ -288,7 +286,7 @@ Four sets were frozen and kept out of method development: a first confirmation s
 
 ### 2.13 Decision states
 
-Each spectrum receives one decision state. The states are checked in a fixed order, so a spectrum takes the first state whose condition it meets. Table 3 gives the order and the meaning of each state.
+Each spectrum receives one decision state. The states are checked in a fixed order, so a spectrum takes the first state whose condition it meets. Figure 1B draws the cascade, and Table 3 gives the order and the meaning of each state.
 
 **Table 3. The eleven decision states, in the order in which they are checked.**
 
@@ -425,7 +423,7 @@ Some `batterydev-all` labels are themselves degenerate. 68 % of the three-arc `R
 
 ### 3.9 Confirmation and final test
 
-Confirmation set B answered {{R-CORR2-COVERAGE}} of its spectra, with a median train-only relative RMSE of {{R-CORR2-RMSE}}, {{R-CORR2-TOP5}} Top-5 truth, {{R-CORR2-TOP1}} Top-1 truth and an MRR of {{R-CORR2-MRR}}. {{R-CORR2-TRAIN}} spectra were structurally insufficient. The sealed final test answered {{R-FINAL-COVERAGE}} of its spectra, with a median RMSE of {{R-FINAL-RMSE}}, {{R-FINAL-TOP5}} Top-5 truth and {{R-FINAL-TRAIN}} structural insufficiencies. No spectrum in either set is `data_invalid`.
+Confirmation set B answered {{R-CORR2-COVERAGE}} of its spectra, with a median held-out relative RMSE of {{R-CORR2-RMSE}}, {{R-CORR2-TOP5}} Top-5 truth, {{R-CORR2-TOP1}} Top-1 truth and an MRR of {{R-CORR2-MRR}}. {{R-CORR2-TRAIN}} spectra were structurally insufficient. The sealed final test answered {{R-FINAL-COVERAGE}} of its spectra, with a median RMSE of {{R-FINAL-RMSE}}, {{R-FINAL-TOP5}} Top-5 truth and {{R-FINAL-TRAIN}} structural insufficiencies. No spectrum in either set is `data_invalid`.
 
 Coverage counts answered spectra, not stable selections. A spectrum is unanswered when its training subset is structurally insufficient or its graduated decision is `Rejected`. The six unanswered spectra in set B are five `TrainSubsetInsufficient` spectra and one `LibraryInsufficient` spectrum that was rejected. The other `LibraryInsufficient` spectrum was answered, with a non-rejected decision, and carries the `LibraryInsufficient` model-set state. In the final test, the four unanswered spectra are all `TrainSubsetInsufficient`.
 
@@ -512,7 +510,7 @@ The engine, schemas, paper scripts, exact evaluated spectra, labels, source mani
 
 The repository is private during review and becomes public with the library release. Reviewers can request access. The per-spectrum campaign reports are not committed: they are large, and they are regenerated from the exact inputs in `datasets/` with the frozen engine. The smoke capsule runs the engine on three small spectra and verifies the twelve report artefacts and `report.json`. The dataset sources and licences are listed in `datasets/README.md` and in the reference list. The full source catalogue (45 adapters, 48 banks, 142 691 spectra) is described in `docs/DATA.md`. Not every catalogued source enters every campaign.
 
-The complete corpus is published as a single normalised Zenodo dataset (10.5281/zenodo.23835930): 142 691 engine-ready spectra in 48 banks and seven sectors, with the source reference, adapter and transformation recorded for every bank. The record contains one checksum file, the format guide, the provenance table and the licence notes. The raw source archives are not redistributed. The manuscript's exact evaluated subset remains the `datasets/` tree.
+The complete corpus is published as a single normalised Zenodo dataset [@gonzalez2026corpus] (doi:10.5281/zenodo.23835930): 142 691 engine-ready spectra in 48 banks and seven sectors, with the source reference, adapter and transformation recorded for every bank. The record contains one checksum file, the format guide, the provenance table and the licence notes. The raw source archives are not redistributed. The manuscript's exact evaluated subset remains the `datasets/` tree.
 
 ---
 

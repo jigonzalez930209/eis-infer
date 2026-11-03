@@ -59,8 +59,8 @@ def table_datasets() -> str:
             "| --- | --- | ---: |",
             *[f"| `{bank}` | {role} | {count} |" for bank, _, role, count in rows],
             "",
-            "Development banks (2 969 labelled spectra) are unchanged from the public",
-            "release. The closed evaluation sets are not listed as available.",
+            "The bank composition of confirmation set B and the sealed final test;",
+            "the development banks are listed in Supporting Information S2.",
         ]
     )
 
@@ -176,7 +176,7 @@ def table_starts() -> str:
         agreement = budget["agreement_with_1024"][name]
         lines.append(
             f"| {name} | {entry['runs']} | {pct(agreement['fraction'])} | "
-            f"{entry['median_entropy']:.3f} |"
+            f"{abs(entry['median_entropy']):.3f} |"
         )
     lines += [
         "",
@@ -334,13 +334,21 @@ def table_external() -> str:
         ]
     )
 
+def adaptive_budget_result() -> str:
+    """Best post-hoc adaptive policy that is cheaper than the fixed budget."""
+    policies = load(DEV / "negative" / "adaptive_budget" / "summary.json")["policies"]
+    cheaper = [policy for policy in policies if policy["cost_ratio_vs_1024"] < 1.0]
+    best = max(cheaper, key=lambda policy: policy["agreement"])
+    return f"{pct(best['agreement'])} at {best['cost_ratio_vs_1024']:.2f}× cost"
+
+
 def table_negative() -> str:
     """Table 11: negative decisions."""
     rows = (
         ("Calibrated probabilistic intervals", "±5-point calibration band", "missed on at least one scheme", "not adopted"),
         ("Universal abstention", "cross-bank transfer", "fails", "not adopted"),
         ("Calibrated topology probability", "192-spectrum audit", "ECE 0.055–0.078 > 0.05", "not adopted"),
-        ("Adaptive start budget", "50 × 20 × 4 budgets", "88.5 % at 0.86× cost", "rejected"),
+        ("Adaptive start budget", "50 × 20 × 4 budgets", adaptive_budget_result(), "rejected"),
         ("Alternative optimizers", "six-strategy pilot", "none dominates", "not promoted"),
         ("Alternative DRT solvers", "100-spectrum audit", "none promoted", "not promoted"),
         ("Predictive tie-break", "policy grid", "no policy dominates", "not promoted"),

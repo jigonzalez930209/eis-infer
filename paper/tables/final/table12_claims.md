@@ -3,10 +3,10 @@
 | claim | evidence ID | value | scope | status |
 | --- | --- | --- | --- | --- |
 | Confirmation set B confirmation coverage | `R-CORR2-COVERAGE` | 96.0 % (144/150) | confirmation-set-b | certified |
-| Confirmation set B median train-only relative RMSE | `R-CORR2-RMSE` | 5.10e-3 | confirmation-set-b | certified |
+| Confirmation set B median held-out relative RMSE (train-only fit) | `R-CORR2-RMSE` | 5.10e-3 | confirmation-set-b | certified |
 | Confirmation set B Top-5 truth | `R-CORR2-TOP5` | 90.0 % (9/10) | confirmation-set-b | certified |
 | Sealed final test coverage | `R-FINAL-COVERAGE` | 96.0 % (96/100) | sealed-final-test | certified |
-| Sealed final test median train-only relative RMSE | `R-FINAL-RMSE` | 6.14e-3 | sealed-final-test | certified |
+| Sealed final test median held-out relative RMSE (train-only fit) | `R-FINAL-RMSE` | 6.14e-3 | sealed-final-test | certified |
 | Sealed final test Top-5 truth | `R-FINAL-TOP5` | 100.0 % (6/6) | sealed-final-test | certified |
 | First confirmation coverage | `R-FIRST-COVERAGE` | 97.3 % (146/150) | first-confirmation | certified |
 | First confirmation Top-5 truth on the labelled subset | `R-FIRST-TOP5` | 95.0 % (19/20) | first-confirmation | certified |

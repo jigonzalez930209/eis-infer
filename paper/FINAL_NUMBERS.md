@@ -128,19 +128,19 @@ confirmation or final-test primary evidence.
 | ID | quantity | value |
 | --- | --- | --- |
 | R-FIRST-COVERAGE | First confirmation coverage | 97.3 % (146/150); 95 % CI 93.3–99.0 |
-| R-FIRST-RMSE | First confirmation median train-only relative RMSE | 4.70e-3 |
+| R-FIRST-RMSE | First confirmation median held-out relative RMSE (train-only fit) | 4.70e-3 |
 | R-FIRST-TOP5 | First confirmation Top-5 truth on the labelled subset | 95.0 % (19/20); 95 % CI 76.4–99.1 |
 | R-CORR1-COVERAGE | Confirmation set A confirmation coverage | 96.7 % (145/150); 95 % CI 92.4–98.6 |
-| R-CORR1-RMSE | Confirmation set A median train-only relative RMSE | 4.88e-3 |
+| R-CORR1-RMSE | Confirmation set A median held-out relative RMSE (train-only fit) | 4.88e-3 |
 | R-CORR1-TRAIN | Confirmation set A train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
 | R-CORR2-COVERAGE | Confirmation set B confirmation coverage | 96.0 % (144/150); 95 % CI 91.5–98.2 |
-| R-CORR2-RMSE | Confirmation set B median train-only relative RMSE | 5.10e-3 |
+| R-CORR2-RMSE | Confirmation set B median held-out relative RMSE (train-only fit) | 5.10e-3 |
 | R-CORR2-TOP1 | Confirmation set B Top-1 truth | 50.0 % (5/10); 95 % CI 23.7–76.3 |
 | R-CORR2-TOP5 | Confirmation set B Top-5 truth | 90.0 % (9/10); 95 % CI 59.6–98.2 |
 | R-CORR2-MRR | Confirmation set B mean reciprocal rank | 0.667 |
 | R-CORR2-TRAIN | Confirmation set B train-subset-insufficient spectra | 3.3 % (5/150); 95 % CI 1.4–7.6 |
 | R-FINAL-COVERAGE | Sealed final test coverage | 96.0 % (96/100); 95 % CI 90.2–98.4 |
-| R-FINAL-RMSE | Sealed final test median train-only relative RMSE | 6.14e-3 |
+| R-FINAL-RMSE | Sealed final test median held-out relative RMSE (train-only fit) | 6.14e-3 |
 | R-FINAL-TOP5 | Sealed final test Top-5 truth | 100.0 % (6/6); 95 % CI 61.0–100.0 |
 | R-FINAL-TRAIN | Sealed final test train-subset-insufficient spectra | 4.0 % (4/100); 95 % CI 1.6–9.8 |
 
@@ -173,9 +173,9 @@ confirmation or final-test primary evidence.
 | R-PYIMPSPEC-RMSE | pyimpspec same-topology median relative RMSE | 5.69e-3 |
 | R-PYIMPSPEC-RSS | pyimpspec same-topology median relative RSS | 3.23e-5 |
 | R-PYIMPSPEC-PARAM | pyimpspec same-topology median parameter recovery | 5.92e-4 |
-| R-HARMONIZED-147-TOP1 | Harmonized 147 top-1 agreement | 46.9 % (69/147); 95 % CI 39.1–55.0 |
-| R-HARMONIZED-147-ENGINE | Harmonized 147 workspace truth | 33.3 % (49/147); 95 % CI 26.2–41.3 |
-| R-HARMONIZED-147-AUTOEIS | Harmonized 147 AutoEIS truth | 39.5 % (58/147); 95 % CI 31.9–47.5 |
+| R-HARMONIZED-147-TOP1 | Harmonized 147 top-1 agreement | 42.2 % (62/147); 95 % CI 34.5–50.3 |
+| R-HARMONIZED-147-ENGINE | Harmonized 147 workspace truth | 23.1 % (34/147); 95 % CI 17.0–30.6 |
+| R-HARMONIZED-147-AUTOEIS | Harmonized 147 AutoEIS truth | 38.1 % (56/147); 95 % CI 30.6–46.2 |
 | R-NATIVE-147-ENGINE | Native 147 workspace answered | 100.0 % (147/147); 95 % CI 97.5–100.0 |
 | R-NATIVE-147-AUTOEIS | Native 147 AutoEIS answered | 74.1 % (109/147) |
 | R-NATIVE-147-ENGINE-TRUTH | Native 147 workspace canonical truth | 85.7 % (126/147); 95 % CI 79.1–90.5 |

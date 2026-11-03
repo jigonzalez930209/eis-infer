@@ -2347,7 +2347,7 @@
     },
     {
       "id": "R-FIRST-RMSE",
-      "label": "First confirmation median train-only relative RMSE",
+      "label": "First confirmation median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.004695063452945768,
       "numerator": null,
@@ -2378,7 +2378,7 @@
     },
     {
       "id": "R-CORR1-RMSE",
-      "label": "Confirmation set A median train-only relative RMSE",
+      "label": "Confirmation set A median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.004884340497599146,
       "numerator": null,
@@ -2409,7 +2409,7 @@
     },
     {
       "id": "R-CORR2-RMSE",
-      "label": "Confirmation set B median train-only relative RMSE",
+      "label": "Confirmation set B median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.005102895261253329,
       "numerator": null,
@@ -2471,7 +2471,7 @@
     },
     {
       "id": "R-FINAL-RMSE",
-      "label": "Sealed final test median train-only relative RMSE",
+      "label": "Sealed final test median held-out relative RMSE (train-only fit)",
       "kind": "scalar",
       "value": 0.006142856279506507,
       "numerator": null,

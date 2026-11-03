@@ -2,7 +2,6 @@
 
 **Manuscript:** Separating topological, predictive and parametric uncertainty
 in automated equivalent-circuit analysis of electrochemical impedance spectra.
-**Release:** paper release (repository private during review).
 
 ## S1. Reproducibility
 
@@ -41,7 +40,8 @@ and the tables are tracked.
 | `cobalt-corrosion` | external unlabeled | 13 | none | 0.001–1.26e5 | coverage only |
 | `wisconsin-panasonic` | external unlabeled | 20 | none | 0.001–6e3 | coverage only |
 
-Full datasheets: `datasets/banks/*/manifest.json`. Dataset records are cited in the main
+Full datasheets: `datasets/banks/*/manifest.json`. All spectra are archived, normalised and
+with their provenance, in the public corpus [@gonzalez2026corpus]. The source dataset records are cited in the main
 text and in the reference list: BatteryDEV/AutoECM [@schaeffer2023], corrosion
 [@zhang2024corrosion], Galeotti [@galeotti2023], Leonardi [@leonardi2026],
 NREL/DENSO [@gasper2022nrel], single-dispersion [@dellosa2025single], Mustafa

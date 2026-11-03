@@ -31,5 +31,5 @@
 | `siox-pdms` | final_test | 2 |
 | `wisconsin-panasonic` | final_test | 2 |
 
-Development banks (2 969 labelled spectra) are unchanged from the public
-release. The closed evaluation sets are not listed as available.
+The bank composition of confirmation set B and the sealed final test;
+the development banks are listed in Supporting Information S2.
