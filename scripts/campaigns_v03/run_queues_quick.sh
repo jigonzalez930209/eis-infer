@@ -22,8 +22,8 @@ run python3 scripts/development/v3_1_final_test.py --open --replay --write --bin
 # design 300 x 11 (resumes), then replication 150 x 11
 run python3 scripts/development/representative_stability.py --sample-file --role design --seeds $SEEDS --tag representative300 --workers 4 --resume
 run python3 scripts/development/representative_stability.py --sample-file --role confirmation --seeds $SEEDS --tag replication150 --workers 4 --resume
-# hard-case seeds and quadrants, frequency holdout (small defaults)
-run python3 scripts/evaluation/seeds.py --binary $B --workers 4
-run python3 scripts/evaluation/stability_quadrants.py
-run python3 scripts/evaluation/frequency_holdout.py --binary $B --workers 4
+# hard-case seeds and quadrants, frequency holdout (v0.2 scope: 100 and 24 spectra)
+run python3 scripts/evaluation/seeds.py --per-category 25 --binary $B --workers 4
+run python3 scripts/evaluation/stability_quadrants.py --write
+run python3 scripts/evaluation/frequency_holdout.py --per-split 8 --binary $B --workers 4
 echo "quick queues finished" >> logs/queues.log

@@ -75,6 +75,48 @@ def main() -> int:
         if 'report_v2' in text:
             path.write_text(text.replace('report_v2.json', 'report.json').replace('"report_v2"', '"report"'),
                             encoding='utf-8')
+    # A replay of the sealed final test gates on the replayed confirmation
+    # (`v3_1_confirmation_r2_replay/`); the v0.2 run it reads otherwise is not in the mirror.
+    final_test = mirror / 'scripts' / 'development' / 'v3_1_final_test.py'
+    text = final_test.read_text(encoding='utf-8')
+    if 'confirmation_go(args.replay)' not in text:
+        text = text.replace(
+            '    summary_confirmation = confirmation_go()\n',
+            '    summary_confirmation = confirmation_go(args.replay)\n', 1)
+        text = text.replace('def confirmation_go() -> dict:', 'def confirmation_go(replay: bool = False) -> dict:', 1)
+        text = text.replace('    if not CONFIRMATION.is_file():',
+                            '    path = DEV_REPLAY_CONFIRMATION if replay else CONFIRMATION\n    if not path.is_file():', 1)
+        text = text.replace('    summary = json.loads(CONFIRMATION.read_text(encoding="utf-8"))\n    if not summary.get("gate_pass"):',
+                            '    summary = json.loads(path.read_text(encoding="utf-8"))\n    if not summary.get("gate_pass"):', 1)
+        text = text.replace('OUT = common.DEV / "v3_1_final_test"\n',
+                            'OUT = common.DEV / "v3_1_final_test"\n'
+                            'DEV_REPLAY_CONFIRMATION = common.DEV / "v3_1_confirmation_r2_replay" / "summary.json"\n', 1)
+        final_test.write_text(text, encoding='utf-8')
+    # The bank re-runs (`rerun_banks.py`) write `<variant>_v03/` trees that the
+    # `pipeline*` glob would otherwise add to the pool (each spectrum twice).
+    # By default the stored reports are the archived v0.2 pipelines, so samples
+    # are drawn as in v0.2; `EIS_PIPELINE_TREES=v03` reads only the v0.3 trees
+    # (queue 5: the analyses of the stored bank reports).
+    reports_py = mirror / 'scripts' / 'evaluation' / 'reports.py'
+    text = reports_py.read_text(encoding='utf-8')
+    glob_line = '        for pipeline in sorted(directory.glob("pipeline*")):\n'
+    first_skip = '            if pipeline.name.endswith("_v03"):\n                continue\n'
+    tree_skip = ('            if pipeline.name.endswith("_v03") != (os.environ.get("EIS_PIPELINE_TREES") == "v03"):\n'
+                 '                continue\n')
+    if glob_line in text and tree_skip not in text:
+        text = text.replace(glob_line + first_skip, glob_line, 1)
+        text = text.replace(glob_line, glob_line + tree_skip, 1)
+        if '\nimport os\n' not in text:
+            text = text.replace('\nimport math\n', '\nimport math\nimport os\n', 1)
+        reports_py.write_text(text, encoding='utf-8')
+    # The mirror is not a git checkout: record the commit as "unknown", as
+    # `provenance._git` does, instead of failing after the runs.
+    equal_compute = mirror / 'scripts' / 'development' / 'external_equal_compute.py'
+    text = equal_compute.read_text(encoding='utf-8')
+    strict = '                check=True,\n            ).stdout.strip(),\n'
+    if strict in text:
+        equal_compute.write_text(text.replace(
+            strict, '                check=False,\n            ).stdout.strip() or "unknown",\n', 1), encoding='utf-8')
     # The engine under every path the harness defaults to.
     (mirror / 'target' / 'eval').mkdir(parents=True, exist_ok=True)
     shutil.copy2(args.binary, mirror / 'target' / 'eval' / 'eis')

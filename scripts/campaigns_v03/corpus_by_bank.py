@@ -37,6 +37,7 @@ def main() -> int:
                         row[key] = value == 'True'
                     elif value == '':
                         row[key] = None
+                row['hints'] = int(row['hints']) if row.get('hints') is not None else None  # summed by summarise
                 rows.append(row)
     summary = corpus.summarise(rows, time.monotonic() - started, OUT, True)
     (OUT / 'corpus_summary.json').write_text(json.dumps(summary, indent=2) + '\n')

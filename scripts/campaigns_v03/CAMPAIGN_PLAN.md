@@ -17,7 +17,7 @@ links to the archive inputs. No output is written in the archive.
 | 2 | frequency holdout; hard-case seeds 100 × 11 → quadrants | evaluation/frequency_holdout.py, seeds.py, stability_quadrants.py | robustness/{frequency_holdout,seeds} |
 | 3 | bank pipelines (development 2 969; held-out 80; external 636) | rerun_banks.py | benchmarks/*/{pipeline,pipeline-holdout}_v03 |
 | 4 | full-corpus quick pass (142 691) | corpus_by_bank.py | corpus_survey_v03 |
-| 5 | reevaluation, parsimony, large-campaign report, internal baselines, robustness (candidates, multistart, weighting), stability causal, equal compute | evaluation/*, development/* | after swapping the `_v03` pipeline trees in |
+| 5 | reevaluation, parsimony, large-campaign report, internal baselines, robustness (candidates, multistart, weighting), stability causal, equal compute | `run_queue5.sh` (evaluation/*, development/*) | refits on the v0.2 samples; stored-report analyses on the `_v03` trees (`EIS_PIPELINE_TREES=v03`) |
 
 Unchanged (engine-independent): the AutoEIS, pyimpspec and impedance.py tool
 sides, the equation-equivalence check and the same-topology controls (a fixed
@@ -94,6 +94,54 @@ This copies the top-level summaries / tables / jsonl of each campaign folder to
 mirror). The mirror itself can be rebuilt from the archive, the binary and
 `setup_mirror.py`, so only these summaries need to travel to the other PC (or
 the other PC writes its own and collects them the same way).
+
+## State (updated 2026-11-03, big machine)
+
+Machine B (Xeon E5-2680 v4, 28 threads, 14 GB RAM): archive `~/github/eis-infer-rs-v0.2`
+(120 GB), mirror `~/github/eis-infer-v03-eval` (the first-session mirror, kept; its binary
+gives byte-identical `ranked`/`decision`/`fits` to the HEAD build). The full `run_queues.sh`
+ran 2026-11-02 19:37Z → 2026-11-03 01:46Z under `guarded_queue.sh`; the follow-up reruns
+finished 02:10Z. Every summary is in `evidence/v0.3/campaigns/`.
+
+**Done:** queues 0–4 (all campaigns in the table at the top, incl. 3 671 bank re-runs into
+`pipeline*_v03/` and the 142 691-spectrum corpus pass).
+**Done (2026-11-03 09:32–10:06Z):** queue 5, `run_queue5.sh <mirror>` under the guard:
+
+* Refits (multistart, weighting, baselines `refit` / `refit_holdout` /
+  `refit_development_confirmation`, equal compute 14) draw their samples from the
+  archived v0.2 pipelines, so they use the v0.2 spectra (checked: identical
+  (variant, bank, spectrum) sets for the three baseline refits) and are paired.
+* Analyses of the stored bank reports (`run.py all`, thresholds,
+  indistinguishability, certified references, parsimony grid, stored baselines,
+  large-campaign report) read only the `_v03` trees: `setup_mirror.py` patches
+  `discover_banks` to take `pipeline*_v03` when `EIS_PIPELINE_TREES=v03` and to skip
+  them otherwise. This rewrites the mirror's copy of the v0.2 `reevaluation/`.
+* The `_v03` trees hold 3 671 reports, the v0.2 trees 3 685: 14 v0.2 reports (7
+  development, 7 external, all *rejected* in v0.2) have no `run_config.yaml` and were
+  not re-run. Compare rejections on the common denominator.
+* Equal compute: AutoEIS's side depends on the machine (60 s CPU cap); on this
+  Xeon AutoEIS timed out on 14/14 (v0.2 machine: 9 timeouts, 2 answered). Report it
+  as a same-machine comparison, not against the v0.2 AutoEIS numbers.
+
+**Pending:** the paper integration.
+
+Harness fixes found during the run (all in this directory):
+* `setup_mirror.py` patches the mirror's `v3_1_final_test.py` so a replay gates on
+  `v3_1_confirmation_r2_replay/`, and `reports.discover_banks` so samples ignore the
+  `*_v03` trees (otherwise every spectrum enters the pool twice after `rerun_banks.py`).
+* `run_queues*.sh`: `seeds.py --per-category 25`, `frequency_holdout.py --per-split 8`
+  (the v0.2 scope: 100 and 24 spectra; the script defaults give 40 and 30) and
+  `stability_quadrants.py --write`.
+* `corpus_by_bank.py` parses `hints` as an integer before `summarise`.
+* `collect_results.sh` skips `stability_100x20` (a v0.2 input copied into the mirror) and
+  collects `corpus_survey_v03`.
+* `guarded_queue.sh` stops on free disk below `EIS_GUARD_DISK_FLOOR_MB` (4096).
+* `setup_mirror.py` patches `external_equal_compute.py` to record the commit as
+  `unknown` (the mirror is not a git checkout; the v0.3 run stopped there after the
+  runs, and its manifest/README were written from the stored summary).
+* `collect_results.sh` collects `reevaluation/` (only once it comes from the `_v03`
+  trees), `internal_baselines/` and `external_tools/`, and skips the per-spectrum
+  `fit_diagnostics/`.
 
 ## Resuming on another machine
 

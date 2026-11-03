@@ -24,9 +24,9 @@ run python3 scripts/development/drt_ablation.py --source frozen500 --sample-size
 run python3 scripts/development/top5_uncertainty_pilot.py --sample-size 150 --tag top5_uncertainty_150 --workers 4 --write
 run python3 scripts/development/identifiability_states.py --write
 run python3 scripts/development/split_envelope.py --sample-file --role design --tag split_envelope_design --starts 1024 --mode full --schemes interleaved,block,high-tail,low-tail,random-log-frequency,leave-one-decade-out --workers 4 --write
-run python3 scripts/evaluation/frequency_holdout.py --binary $B --workers 4
-run python3 scripts/evaluation/seeds.py --binary $B --workers 4
-run python3 scripts/evaluation/stability_quadrants.py
+run python3 scripts/evaluation/frequency_holdout.py --per-split 8 --binary $B --workers 4
+run python3 scripts/evaluation/seeds.py --per-category 25 --binary $B --workers 4
+run python3 scripts/evaluation/stability_quadrants.py --write
 # 3. bank pipelines (development 2 969, held-out 80, external 636)
 run python3 "$HERE/rerun_banks.py"
 # 4. full-corpus quick pass, bank by bank

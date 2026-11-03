@@ -24,7 +24,9 @@
 # 2. This script stays OUTSIDE the scope and watches, every second:
 #      - MemAvailable below EIS_GUARD_FLOOR_MB,
 #      - memory pressure (PSI "full" avg10) above EIS_GUARD_PSI_MAX,
-#      - package temperature (x86_pkg_temp) at or above EIS_GUARD_TEMP_MAX.
+#      - package temperature (x86_pkg_temp) at or above EIS_GUARD_TEMP_MAX,
+#      - free disk on the log directory's filesystem (the mirror) below
+#        EIS_GUARD_DISK_FLOOR_MB, so a full disk never truncates reports.
 #    On a violation it kills the scope by unit name (every process in it, incl.
 #    the eis binaries), logs why, and exits 3. Nothing else is touched.
 # 3. A heartbeat line every EIS_GUARD_HEARTBEAT_S seconds goes to
@@ -45,6 +47,7 @@
 #   EIS_GUARD_FLOOR_MB      stop when MemAvailable is below     (default 2048)
 #   EIS_GUARD_PSI_MAX       stop when memory PSI full avg10 > N (default 25)
 #   EIS_GUARD_TEMP_MAX      stop at package temp >= N degC      (default 95)
+#   EIS_GUARD_DISK_FLOOR_MB stop when free disk is below        (default 4096)
 #   EIS_GUARD_HEARTBEAT_S   heartbeat period in seconds         (default 60)
 #
 # By default the queue may use 80 % of the RAM and 80 % of the hardware threads
@@ -69,6 +72,7 @@ CPU_PCT=${EIS_GUARD_CPU_PCT:-$(( THREADS * 80 ))}
 FLOOR_MB=${EIS_GUARD_FLOOR_MB:-2048}
 PSI_MAX=${EIS_GUARD_PSI_MAX:-25}
 TEMP_MAX=${EIS_GUARD_TEMP_MAX:-95}
+DISK_FLOOR_MB=${EIS_GUARD_DISK_FLOOR_MB:-4096}
 HEARTBEAT_S=${EIS_GUARD_HEARTBEAT_S:-60}
 
 QUEUE=$1; shift
@@ -105,9 +109,10 @@ pkg_temp_c() {
   done
 }
 available_mb() { awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo; }
+disk_free_mb() { df -Pm "$LOGDIR" | awk 'NR==2{print $4}'; }
 psi_full_avg10() { awk '/^full/{split($2,a,"="); printf "%d", a[2]}' /proc/pressure/memory 2>/dev/null || echo 0; }
 
-log "== start unit=$UNIT queue=$QUEUE_ABS args=$* cap=${MAX_MB}M high=${HIGH_MB}M cpu=${CPU_PCT}% temp<${TEMP_MAX}C floor=${FLOOR_MB}M psi<=${PSI_MAX}"
+log "== start unit=$UNIT queue=$QUEUE_ABS args=$* cap=${MAX_MB}M high=${HIGH_MB}M cpu=${CPU_PCT}% temp<${TEMP_MAX}C floor=${FLOOR_MB}M psi<=${PSI_MAX} disk>=${DISK_FLOOR_MB}M"
 
 # Launch the queue inside the capped scope, in the background so this script can
 # keep watching. The scope is the only thing the kill below has to reach.
@@ -123,10 +128,11 @@ while kill -0 "$launcher" 2>/dev/null; do
   avail=$(available_mb)
   psi=$(psi_full_avg10)
   temp=$(pkg_temp_c)
+  disk=$(disk_free_mb)
   now=$(date +%s)
 
   if (( now - last_beat >= HEARTBEAT_S )); then
-    log "[heartbeat] temp=${temp:-n/a}C mem_avail=${avail}M psi_full10=${psi} load=$(cut -d' ' -f1-3 /proc/loadavg)"
+    log "[heartbeat] temp=${temp:-n/a}C mem_avail=${avail}M psi_full10=${psi} disk_free=${disk}M load=$(cut -d' ' -f1-3 /proc/loadavg)"
     last_beat=$now
   fi
 
@@ -136,6 +142,8 @@ while kill -0 "$launcher" 2>/dev/null; do
     stop_reason="memory PSI full avg10=${psi} above ${PSI_MAX}"
   elif [[ -n "$temp" ]] && (( temp >= TEMP_MAX )); then
     stop_reason="package temperature ${temp}C at or above ${TEMP_MAX}C"
+  elif (( disk < DISK_FLOOR_MB )); then
+    stop_reason="free disk ${disk} MiB below ${DISK_FLOOR_MB} MiB"
   fi
 
   if [[ -n "$stop_reason" ]]; then
