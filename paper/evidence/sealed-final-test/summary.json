@@ -1,5 +1,5 @@
 {
-  "campaign": "sealed-final-test",
+  "campaign": "v3.1-internal-final-test",
   "sample": 100,
   "ok": 100,
   "answered": 96,
@@ -14,16 +14,16 @@
   "data_invalid": 0,
   "train_subset_insufficient": 4,
   "states": {
-    "library_insufficient": 3,
-    "prediction_unstable": 33,
-    "topology_dependent": 32,
-    "parameters_not_identifiable": 27,
-    "train_subset_insufficient": 4,
-    "predictively_equivalent": 1
+    "library_insufficient": 2,
+    "prediction_unstable": 34,
+    "predictively_equivalent": 4,
+    "topology_dependent": 42,
+    "parameters_not_identifiable": 14,
+    "train_subset_insufficient": 4
   },
   "train_states": {
-    "sufficient": 51,
-    "marginal": 45,
+    "sufficient": 54,
+    "marginal": 42,
     "insufficient": 4
   },
   "domains": {
@@ -44,6 +44,6 @@
   },
   "gate_pass": true,
   "top5_secondary": true,
-  "notes": "the corrected framework prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
+  "notes": "V3.1 prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
   "confirmation_go": true
 }

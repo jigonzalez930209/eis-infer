@@ -1,0 +1,25 @@
+{
+  "spectra": 100,
+  "runs": 2000,
+  "states": {
+    "parameters_not_identifiable": 61,
+    "topology_dependent": 39
+  },
+  "reach_last_check": 0,
+  "stable_selection": 0,
+  "modal_top1_at_least_0_8": 73,
+  "unique_classes_in_aggregate": {
+    "3": 10,
+    "4": 24,
+    "5": 29,
+    "6": 10,
+    "7": 8,
+    "8": 7,
+    "9": 4,
+    "10": 1,
+    "11": 5,
+    "13": 1,
+    "18": 1
+  },
+  "notes": "Offline aggregation of the stored reports with `eis aggregate-top5`; no refit. `unique_classes` counts the structural classes of every model in the aggregated Top-5, and StableSelection requires it to be 1."
+}

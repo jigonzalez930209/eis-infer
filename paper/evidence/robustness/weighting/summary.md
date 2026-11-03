@@ -2,22 +2,22 @@
 
 Spectra: 30.
 
-- same top-1: 19/30
-- same class: 19/30
-- median relative RMSE shift (unit − modulus): 0.017672590744242746
-- median AICc shift: -170.5970442192032
-- CPR modulus: 8/20
-- CPR unit: 5/20
+- same top-1: 13/30
+- same class: 15/30
+- median relative RMSE shift (unit − modulus): 0.034647520017522374
+- median AICc shift: -169.84284004288753
+- CPR modulus: 10/20
+- CPR unit: 9/20
 
 ## Decision transition matrix
 
 | rows: modulus → columns: unit | count |
 | --- | ---: |
-| Qualified->Qualified | 9 |
+| Qualified->Qualified | 8 |
 | Qualified->Rejected | 2 |
-| Qualified->Valid | 6 |
-| Valid->Qualified | 4 |
-| Valid->Valid | 9 |
+| Qualified->Valid | 5 |
+| Valid->Qualified | 5 |
+| Valid->Valid | 10 |
 
 The unit weighting is the closest available alternative to a
 component-wise relative weighting; the engine has no per-component

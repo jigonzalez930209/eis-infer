@@ -1,175 +1,27 @@
 {
   "_provenance": {
-    "source_commit": "528d583339812d1646172ca208b7b8e264ea9561",
-    "evaluation_commit": "528d583339812d1646172ca208b7b8e264ea9561",
-    "input_manifest_hash": "5624575fdb219c4b4f1150fa639aeea592f1f2123c665d3f9647c15ea7b9ca9f",
-    "generated_at": "2026-10-26T20:20:28+00:00",
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "ef1ead81ae781a1b44534c283de150b92f7e03a4ac467eecad8671a644999fe0",
+    "generated_at": "2026-11-03T10:01:00+00:00",
     "operation_type": "indistinguishability-recompute",
     "refit": false,
     "rerank": false,
     "evaluation_version": "1.0.0"
   },
-  "historical_max_vs_selected_rms": {
-    "internal_held_out": {
-      "n": 80,
-      "equivalent": 1,
-      "rate": 0.0125
-    },
-    "development": {
-      "n": 2928,
-      "equivalent": 1556,
-      "rate": 0.5314207650273224
-    },
-    "external_unlabeled": {
-      "n": 626,
-      "equivalent": 484,
-      "rate": 0.7731629392971247
-    }
-  },
+  "historical_max_vs_selected_rms": {},
   "noise_normalized": {
-    "1.0": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 20,
-        "rate": 0.25
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 912,
-        "rate": 0.3114754098360656
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 195,
-        "rate": 0.31150159744408945
-      }
-    },
-    "2.0": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 26,
-        "rate": 0.325
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 1121,
-        "rate": 0.3828551912568306
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 485,
-        "rate": 0.7747603833865815
-      }
-    },
-    "3.0": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 27,
-        "rate": 0.3375
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 1306,
-        "rate": 0.44603825136612024
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 501,
-        "rate": 0.8003194888178914
-      }
-    }
+    "1.0": {},
+    "2.0": {},
+    "3.0": {}
   },
   "rms_vs_rms": {
-    "0.01": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 68,
-        "rate": 0.85
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 2547,
-        "rate": 0.8698770491803278
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 568,
-        "rate": 0.9073482428115016
-      }
-    },
-    "0.02": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 71,
-        "rate": 0.8875
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 2701,
-        "rate": 0.9224726775956285
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 596,
-        "rate": 0.952076677316294
-      }
-    },
-    "0.05": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 76,
-        "rate": 0.95
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 2839,
-        "rate": 0.969603825136612
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 619,
-        "rate": 0.9888178913738019
-      }
-    },
-    "0.1": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 76,
-        "rate": 0.95
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 2891,
-        "rate": 0.987363387978142
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 623,
-        "rate": 0.9952076677316294
-      }
-    },
-    "0.15": {
-      "internal_held_out": {
-        "n": 80,
-        "equivalent": 78,
-        "rate": 0.975
-      },
-      "development": {
-        "n": 2928,
-        "equivalent": 2911,
-        "rate": 0.9941939890710383
-      },
-      "external_unlabeled": {
-        "n": 626,
-        "equivalent": 625,
-        "rate": 0.9984025559105432
-      }
-    }
+    "0.01": {},
+    "0.02": {},
+    "0.05": {},
+    "0.1": {},
+    "0.15": {}
   },
-  "median_max_relative": {
-    "internal_held_out": 0.0005535234534661873,
-    "development": 0.002663917670719635,
-    "external_unlabeled": 0.009300518225669237
-  },
+  "median_max_relative": {},
   "note": "The comparison is selected vs next distinct topology from the same stored report. The predictive alternative is the frequency-holdout experiment, not this table."
 }

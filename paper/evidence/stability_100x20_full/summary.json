@@ -1,9 +1,8 @@
 {
-  "campaign": "stability-100x20-full",
-  "mode": "quick (1024 starts), no uncertainty",
+  "campaign": "stability-100x20-quick",
+  "mode": "quick",
   "starts": 1024,
   "bank": "data/real/lg3500-cathode-eis (72) + data/real/zenodo-21700-eis (28)",
-  "note": "Top-1 is the production selected circuit. Raw Top-5 is the AICc order before the parsimony policy; production Top-5 applies the frozen window-8 policy.",
   "aggregate": {
     "spectra": 100,
     "seeds": 20,
@@ -11,44 +10,44 @@
     "incomplete_spectra": 0,
     "evaluated_runs": 2000,
     "rejected_runs": 0,
-    "top1_stable": 35,
-    "top1_stable_fraction": 0.35,
-    "raw_top1_stable": 34,
-    "raw_top1_stable_fraction": 0.34,
-    "raw_top5_stable": 14,
-    "raw_top5_stable_fraction": 0.14,
-    "production_top5_stable": 22,
-    "production_top5_stable_fraction": 0.22,
-    "median_modal_frequency": 0.9,
-    "median_entropy": 0.3250829733914482,
-    "mean_jaccard": 0.8344629908103592,
-    "median_jaccard": 0.8464912280701754,
-    "mean_jaccard_raw": 0.8344629908103592,
-    "median_jaccard_raw": 0.8464912280701754,
-    "mean_jaccard_production": 0.8924661654135339,
-    "median_jaccard_production": 0.9070175438596492,
+    "top1_stable": 46,
+    "top1_stable_fraction": 0.46,
+    "median_modal_frequency": 0.95,
+    "median_entropy": 0.1985152433458726,
     "basin_sweep": {
       "0.001": {
-        "median_basins": 1023.5,
+        "median_basins": 256.0,
         "median_supported": 0.0
       },
       "0.005": {
-        "median_basins": 1023.0,
+        "median_basins": 256.0,
         "median_supported": 0.0
       },
       "0.01": {
-        "median_basins": 1023.0,
+        "median_basins": 256.0,
         "median_supported": 0.0
       },
       "0.05": {
-        "median_basins": 1021.0,
+        "median_basins": 255.75,
         "median_supported": 0.0
       },
       "0.1": {
-        "median_basins": 1006.5,
+        "median_basins": 254.5,
         "median_supported": 0.0
       }
-    }
+    },
+    "raw_top1_stable": 46,
+    "raw_top1_stable_fraction": 0.46,
+    "raw_top5_stable": 17,
+    "raw_top5_stable_fraction": 0.17,
+    "production_top5_stable": 17,
+    "production_top5_stable_fraction": 0.17,
+    "mean_jaccard_raw": 0.7574905806182122,
+    "median_jaccard_raw": 0.775563909774436,
+    "mean_jaccard_production": 0.7468139306599832,
+    "median_jaccard_production": 0.7650375939849623,
+    "mean_jaccard": 0.7574905806182122,
+    "median_jaccard": 0.775563909774436
   },
   "detail": [
     {
@@ -57,37 +56,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.887719298245614,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-Wo-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.8,
+      "entropy": 0.5004024235381879,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1021.0,
+          "median_basins": 1019.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1018.5,
+          "median_basins": 1017.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1018.0,
+          "median_basins": 1016.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1014.5,
+          "median_basins": 1012.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 997.0,
+          "median_basins": 994.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8410526315789474,
+      "mean_jaccard_production": 0.8410526315789474
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0002_SOC-99eis",
@@ -95,37 +94,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
+      "unique_top1": 3,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
       "modal_frequency": 0.9,
-      "entropy": 0.3250829733914482,
-      "mean_jaccard_raw": 0.9059649122807018,
-      "mean_jaccard_production": 1.0,
+      "entropy": 0.39439769144744274,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1019.5,
+          "median_basins": 1018.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1017.5,
+          "median_basins": 1014.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1016.0,
+          "median_basins": 1013.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1011.5,
+          "median_basins": 1007.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 994.5,
+          "median_basins": 986.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8887719298245614,
+      "mean_jaccard_production": 0.7727318295739348
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0003_SOC-98eis",
@@ -133,37 +132,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.6,
-      "entropy": 0.6730116670092565,
-      "mean_jaccard_raw": 0.8042606516290727,
-      "mean_jaccard_production": 0.7468671679197995,
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-Wo-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.55,
+      "entropy": 0.8451132568429528,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 1019.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1022.0,
+          "median_basins": 1018.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.5,
+          "median_basins": 1018.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1020.0,
+          "median_basins": 1015.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1008.5,
+          "median_basins": 1000.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5919799498746867,
+      "mean_jaccard_production": 0.5919799498746867
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0004_SOC-97eis",
@@ -171,37 +170,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.8526315789473684,
-      "mean_jaccard_production": 0.8526315789473684,
+      "unique_top1": 2,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
+      "modal_frequency": 0.9,
+      "entropy": 0.3250829733914482,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1022.0,
+          "median_basins": 1021.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1021.0,
+          "median_basins": 1020.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.0,
+          "median_basins": 1019.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 1017.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1006.0,
+          "median_basins": 1002.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9621052631578948,
+      "mean_jaccard_production": 0.8385964912280701
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0005_SOC-96eis",
@@ -209,37 +208,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
+      "unique_top1": 3,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
+      "modal_frequency": 0.9,
+      "entropy": 0.39439769144744274,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 129.0,
+          "median_supported": 2.5
+        },
+        "0.005": {
+          "median_basins": 129.0,
+          "median_supported": 2.5
+        },
+        "0.01": {
+          "median_basins": 129.0,
+          "median_supported": 2.5
+        },
+        "0.05": {
+          "median_basins": 128.0,
+          "median_supported": 2.0
+        },
+        "0.1": {
+          "median_basins": 125.5,
+          "median_supported": 1.5
+        }
+      },
       "raw_top1_stable": false,
       "raw_top5_stable": false,
       "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.8642105263157894,
-      "mean_jaccard_production": 0.9368421052631579,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1022.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1019.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1014.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 997.5,
-          "median_supported": 0.0
-        }
-      }
+      "mean_jaccard_raw": 0.8782456140350877,
+      "mean_jaccard_production": 0.7255388471177945
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0006_SOC-95eis",
@@ -247,37 +246,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 2,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 0.85,
       "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.887719298245614,
-      "mean_jaccard_production": 0.9666666666666667,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1020.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1020.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1020.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1017.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1001.0,
+          "median_basins": 254.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9105263157894736,
+      "mean_jaccard_production": 0.9105263157894736
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0007_SOC-94eis",
@@ -285,75 +284,75 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.9105263157894736,
-      "mean_jaccard_production": 0.9368421052631579,
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.85,
+      "entropy": 0.5181862130502128,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1023.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1012.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9045112781954887,
+      "mean_jaccard_production": 0.8739348370927318
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0008_SOC-93eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.7,
-      "entropy": 0.6108643020548935,
-      "mean_jaccard_raw": 0.8526315789473684,
-      "mean_jaccard_production": 1.0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 253.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 253.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 253.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1023.0,
+          "median_basins": 252.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1016.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0009_SOC-92eis",
@@ -361,37 +360,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.6,
-      "entropy": 0.6730116670092565,
-      "mean_jaccard_raw": 0.8122807017543859,
-      "mean_jaccard_production": 0.9105263157894736,
+      "unique_top1": 5,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.4,
+      "entropy": 1.458174899361326,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1017.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5522556390977443,
+      "mean_jaccard_production": 0.5522556390977443
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0010_SOC-91eis",
@@ -399,37 +398,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 1.0,
+      "unique_top1": 4,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.5,
+      "entropy": 1.1421200429883351,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1016.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7355263157894737,
+      "mean_jaccard_production": 0.7355263157894737
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0011_SOC-90eis",
@@ -437,37 +436,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.837593984962406,
-      "mean_jaccard_production": 0.8228070175438597,
+      "unique_top1": 5,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.45,
+      "entropy": 1.3308239368722867,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1015.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6520885547201336,
+      "mean_jaccard_production": 0.6520885547201336
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0012_SOC-85eis",
@@ -475,15 +474,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": true,
       "unique_top1": 1,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1023.0,
@@ -505,7 +499,12 @@
           "median_basins": 1014.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0013_SOC-80eis",
@@ -513,15 +512,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.8315789473684211,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -543,7 +537,12 @@
           "median_basins": 1016.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8315789473684211,
+      "mean_jaccard_production": 0.8315789473684211
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0014_SOC-75eis",
@@ -551,15 +550,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
       "unique_top1": 1,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.868421052631579,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -581,7 +575,12 @@
           "median_basins": 1015.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.868421052631579,
+      "mean_jaccard_production": 0.868421052631579
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0015_SOC-70eis",
@@ -589,15 +588,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": true,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -619,7 +613,12 @@
           "median_basins": 1016.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0016_SOC-65eis",
@@ -627,37 +626,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.8403508771929824,
-      "mean_jaccard_production": 0.8403508771929824,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 1022.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 1022.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 1022.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1023.5,
+          "median_basins": 1022.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1016.0,
+          "median_basins": 1013.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8403508771929824,
+      "mean_jaccard_production": 0.8403508771929824
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0017_SOC-60eis",
@@ -665,37 +664,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": true,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1022.5,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1022.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1022.5,
-          "median_supported": 0.0
-        },
-        "0.05": {
           "median_basins": 1022.0,
           "median_supported": 0.0
         },
+        "0.005": {
+          "median_basins": 1020.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1020.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1014.5,
+          "median_supported": 0.0
+        },
         "0.1": {
-          "median_basins": 1013.5,
+          "median_basins": 992.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0018_SOC-55eis",
@@ -703,15 +702,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
       "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 0.95,
       "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -733,7 +727,12 @@
           "median_basins": 1016.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9666666666666667,
+      "mean_jaccard_production": 0.9666666666666667
     },
     {
       "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0019_SOC-50eis",
@@ -741,478 +740,17 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 0.9666666666666667,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.5,
+          "median_basins": 1021.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1022.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1016.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0020_SOC-45eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 0.9666666666666667,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1015.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0021_SOC-40eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": true,
-      "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1022.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1014.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0022_SOC-35eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": true,
-      "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1023.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1016.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0023_SOC-30eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1022.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1014.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0024_SOC-25eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.9,
-      "entropy": 0.3250829733914482,
-      "mean_jaccard_raw": 0.8543859649122807,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0025_SOC-20eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.9,
-      "entropy": 0.3250829733914482,
-      "mean_jaccard_raw": 0.9368421052631579,
-      "mean_jaccard_production": 0.9666666666666667,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1017.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0026_SOC-15eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.9,
-      "entropy": 0.3250829733914482,
-      "mean_jaccard_raw": 0.9045112781954887,
-      "mean_jaccard_production": 0.8526315789473684,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1022.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1010.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0027_SOC-10eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.868421052631579,
-      "mean_jaccard_production": 0.7807017543859649,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0028_SOC-09eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.5623351446188083,
-      "mean_jaccard_raw": 0.868421052631579,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0029_SOC-08eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.7305880613711224,
-      "mean_jaccard_raw": 0.8142857142857143,
-      "mean_jaccard_production": 0.9368421052631579,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0030_SOC-07eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.7305880613711224,
-      "mean_jaccard_raw": 0.8824561403508772,
-      "mean_jaccard_production": 0.9070175438596492,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1022.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1021.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1020.5,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1018.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1003.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0031_SOC-06eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 3,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.9,
-      "entropy": 0.39439769144744274,
-      "mean_jaccard_raw": 0.9350877192982456,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1020.5,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1018.5,
+          "median_basins": 1020.0,
           "median_supported": 0.0
         },
         "0.01": {
@@ -1220,41 +758,79 @@
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1009.5,
+          "median_basins": 1010.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 980.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9666666666666667,
+      "mean_jaccard_production": 0.9666666666666667
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0020_SOC-45eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1022.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1021.5,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1021.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1016.0,
           "median_supported": 0.0
         },
         "0.1": {
           "median_basins": 989.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9666666666666667,
+      "mean_jaccard_production": 0.9666666666666667
     },
     {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0032_SOC-05eis",
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0021_SOC-40eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.7,
-      "entropy": 0.8018185525433373,
-      "mean_jaccard_raw": 0.8543859649122807,
-      "mean_jaccard_production": 0.8228070175438597,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.5,
+          "median_basins": 1023.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1022.5,
+          "median_basins": 1023.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1022.5,
+          "median_basins": 1023.0,
           "median_supported": 0.0
         },
         "0.05": {
@@ -1262,33 +838,33 @@
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1007.0,
+          "median_basins": 1014.5,
           "median_supported": 0.0
         }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0033_SOC-04eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
+      },
       "raw_top1_stable": true,
       "raw_top5_stable": true,
       "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0022_SOC-35eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
       "unique_top1": 1,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 1023.5,
           "median_supported": 0.0
         },
         "0.01": {
@@ -1296,600 +872,30 @@
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 1023.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1008.0,
+          "median_basins": 1016.5,
           "median_supported": 0.0
         }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0034_SOC-03eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
+      },
       "raw_top1_stable": true,
       "raw_top5_stable": true,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
+      "production_top5_stable": true,
       "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.9105263157894736,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1020.5,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1018.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1017.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1011.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 994.0,
-          "median_supported": 0.0
-        }
-      }
+      "mean_jaccard_production": 1.0
     },
     {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0035_SOC-02eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 4,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.65,
-      "entropy": 0.9819416009240195,
-      "mean_jaccard_raw": 0.868421052631579,
-      "mean_jaccard_production": 0.6318295739348371,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1019.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1018.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 993.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0036_SOC-01eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.8807017543859649,
-      "mean_jaccard_production": 0.7987468671679198,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1022.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1021.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1021.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1004.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0001_SOC00eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 3,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.7,
-      "entropy": 0.7460326647147849,
-      "mean_jaccard_raw": 0.8552631578947368,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1021.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1021.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1020.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1016.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 981.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0002_SOC01eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R)",
-      "modal_frequency": 0.6,
-      "entropy": 0.6730116670092565,
-      "mean_jaccard_raw": 0.8528947368421053,
-      "mean_jaccard_production": 0.8786967418546365,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1020.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1011.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0003_SOC02eis",
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0023_SOC-30eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.9463157894736842,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1019.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 985.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0004_SOC03eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.9,
-      "entropy": 0.3250829733914482,
-      "mean_jaccard_raw": 0.9070175438596492,
-      "mean_jaccard_production": 0.9368421052631579,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1019.5,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1019.5,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1019.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1016.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 989.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0005_SOC04eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "Wo-p(CPE,R)",
-      "modal_frequency": 0.5,
-      "entropy": 0.8556886672556694,
-      "mean_jaccard_raw": 0.780952380952381,
-      "mean_jaccard_production": 0.9666666666666667,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1021.5,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1021.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1020.5,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1019.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 999.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0006_SOC05eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.8263157894736842,
-      "mean_jaccard_production": 0.9070175438596492,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1020.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1018.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 986.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0007_SOC06eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.8,
-      "entropy": 0.5004024235381879,
-      "mean_jaccard_raw": 0.887719298245614,
-      "mean_jaccard_production": 0.9368421052631579,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1010.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0008_SOC07eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.7,
-      "entropy": 0.6108643020548935,
-      "mean_jaccard_raw": 0.7664160401002506,
-      "mean_jaccard_production": 0.9666666666666667,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1015.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0009_SOC08eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.75,
-      "entropy": 0.5623351446188083,
-      "mean_jaccard_raw": 0.868421052631579,
-      "mean_jaccard_production": 0.887719298245614,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1022.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1002.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0010_SOC09eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.55,
-      "entropy": 0.6881388137135884,
-      "mean_jaccard_raw": 0.8263157894736842,
-      "mean_jaccard_production": 0.9368421052631579,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1012.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0011_SOC10eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.8,
-      "entropy": 0.5004024235381879,
-      "mean_jaccard_raw": 0.8824561403508772,
-      "mean_jaccard_production": 1.0,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1013.5,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0012_SOC15eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.9105263157894736,
-      "mean_jaccard_production": 0.9105263157894736,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1024.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1023.5,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        }
-      }
-    },
-    {
-      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0013_SOC20eis",
-      "runs": 20,
-      "evaluated": 20,
-      "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.8403508771929824,
-      "mean_jaccard_production": 0.8526315789473684,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1023.0,
@@ -1911,7 +917,1000 @@
           "median_basins": 1014.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9666666666666667,
+      "mean_jaccard_production": 0.9666666666666667
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0024_SOC-25eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.9,
+      "entropy": 0.3250829733914482,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 1017.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8756892230576441,
+      "mean_jaccard_production": 0.8756892230576441
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0025_SOC-20eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.9,
+      "entropy": 0.3250829733914482,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 1017.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9368421052631579,
+      "mean_jaccard_production": 0.9368421052631579
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0026_SOC-15eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.9,
+      "entropy": 0.3250829733914482,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1022.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 1010.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8432330827067669,
+      "mean_jaccard_production": 0.8432330827067669
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0027_SOC-10eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.85,
+      "entropy": 0.5181862130502128,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 252.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 252.5,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 252.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 252.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 250.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7829573934837093,
+      "mean_jaccard_production": 0.7829573934837093
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0028_SOC-09eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.8,
+      "entropy": 0.6128694524619495,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 255.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 254.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6458020050125313,
+      "mean_jaccard_production": 0.6458020050125313
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0029_SOC-08eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 4,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.6,
+      "entropy": 0.9672604429127744,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 254.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 252.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7486215538847117,
+      "mean_jaccard_production": 0.7611528822055138
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0030_SOC-07eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.5,
+      "entropy": 0.9985793315873921,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 253.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 253.5,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 253.5,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 253.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 250.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.650125313283208,
+      "mean_jaccard_production": 0.650125313283208
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0031_SOC-06eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 7,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
+      "modal_frequency": 0.5,
+      "entropy": 1.5410184476447626,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 254.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7589598997493734,
+      "mean_jaccard_production": 0.5891604010025062
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0032_SOC-05eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 6,
+      "modal_top1": "s(CPE-L-R-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.45,
+      "entropy": 1.4398298923439508,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5490392648287384,
+      "mean_jaccard_production": 0.5490392648287384
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0033_SOC-04eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(CPE-R)))))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.005": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.01": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.05": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.1": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0034_SOC-03eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.9,
+      "entropy": 0.39439769144744274,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1018.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1016.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1013.5,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1008.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 988.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9052631578947369,
+      "mean_jaccard_production": 0.9027568922305764
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0035_SOC-02eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 5,
+      "modal_top1": "s(L-R-Wo-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.7,
+      "entropy": 1.0097627067113208,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1017.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1015.5,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1015.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1013.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 992.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6591478696741855,
+      "mean_jaccard_production": 0.6591478696741855
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08e_nmc_discharge_25t_000_0036_SOC-01eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-Wo-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.005": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.01": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.05": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        },
+        "0.1": {
+          "median_basins": 5.0,
+          "median_supported": 5.0
+        }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7137844611528822,
+      "mean_jaccard_production": 0.7137844611528822
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0001_SOC00eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 6,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.35,
+      "entropy": 1.5827205566756732,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.48386800334168756,
+      "mean_jaccard_production": 0.44571846282372596
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0002_SOC01eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 7,
+      "modal_top1": "s(L-R-Wo-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.25,
+      "entropy": 1.7921149126805132,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.3017627401837928,
+      "mean_jaccard_production": 0.2760797827903091
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0003_SOC02eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(G-R-p(CPE,R))",
+      "modal_frequency": 0.7,
+      "entropy": 0.6108643020548935,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 254.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8091228070175439,
+      "mean_jaccard_production": 0.613032581453634
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0004_SOC03eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 4,
+      "modal_top1": "s(L-R-p(CPE,s(R-p(CPE,s(C-R)))))",
+      "modal_frequency": 0.65,
+      "entropy": 0.926155713095467,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 251.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 251.5,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 251.5,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 250.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 247.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.4464076858813701,
+      "mean_jaccard_production": 0.4244360902255639
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0005_SOC04eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 6,
+      "modal_top1": "s(L-R-p(CPE,s(R-p(CPE,s(C-R)))))",
+      "modal_frequency": 0.4,
+      "entropy": 1.4616359728134236,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 252.5,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 252.5,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 252.5,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 252.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 248.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.3310380116959064,
+      "mean_jaccard_production": 0.3269632414369256
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0006_SOC05eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 4,
+      "modal_top1": "s(L-R-p(CPE,s(R-p(CPE,s(C-R)))))",
+      "modal_frequency": 0.7,
+      "entropy": 0.9142855814670989,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 251.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 251.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 251.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 250.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 245.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.4515455304928989,
+      "mean_jaccard_production": 0.4515455304928989
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0007_SOC06eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 5,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.55,
+      "entropy": 1.2052156773503675,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.722639933166249,
+      "mean_jaccard_production": 0.7104845446950709
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0008_SOC07eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 6,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.45,
+      "entropy": 1.5387680910402701,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 256.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 255.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 253.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.4867376775271512,
+      "mean_jaccard_production": 0.4867376775271512
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0009_SOC08eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 255.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 254.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 252.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0010_SOC09eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 253.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 252.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 252.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 251.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 249.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0011_SOC10eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 253.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 253.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 253.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 251.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 248.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8586466165413533,
+      "mean_jaccard_production": 0.8586466165413533
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0012_SOC15eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.85,
+      "entropy": 0.42270908780599087,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1024.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1023.0,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 1015.0,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9105263157894736,
+      "mean_jaccard_production": 0.9105263157894736
+    },
+    {
+      "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0013_SOC20eis",
+      "runs": 20,
+      "evaluated": 20,
+      "rejected": 0,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 1023.0,
+          "median_supported": 0.0
+        },
+        "0.005": {
+          "median_basins": 1023.0,
+          "median_supported": 0.0
+        },
+        "0.01": {
+          "median_basins": 1023.0,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1022.5,
+          "median_supported": 0.0
+        },
+        "0.1": {
+          "median_basins": 1014.5,
+          "median_supported": 0.0
+        }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8403508771929824,
+      "mean_jaccard_production": 0.8403508771929824
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0014_SOC25eis",
@@ -1919,15 +1918,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.9105263157894736,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1023.5,
@@ -1949,7 +1943,12 @@
           "median_basins": 1015.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0015_SOC30eis",
@@ -1957,37 +1956,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.9070175438596492,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1022.0,
+          "median_basins": 13.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1022.0,
+          "median_basins": 13.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.5,
+          "median_basins": 13.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.5,
+          "median_basins": 13.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1013.0,
-          "median_supported": 0.0
+          "median_basins": 12.0,
+          "median_supported": 1.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0016_SOC35eis",
@@ -1995,15 +1994,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": true,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 1.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1023.0,
@@ -2025,7 +2019,12 @@
           "median_basins": 1010.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0017_SOC40eis",
@@ -2033,15 +2032,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 0.95,
       "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.8300751879699247,
-      "mean_jaccard_production": 0.7864661654135339,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -2063,7 +2057,12 @@
           "median_basins": 1018.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7922305764411027,
+      "mean_jaccard_production": 0.7922305764411027
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0018_SOC45eis",
@@ -2071,15 +2070,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 0.8824561403508772,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -2101,7 +2095,12 @@
           "median_basins": 1016.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0019_SOC50eis",
@@ -2109,15 +2108,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.868421052631579,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1023.5,
@@ -2139,23 +2133,23 @@
           "median_basins": 1017.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0020_SOC55eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 0.9368421052631579,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -2170,14 +2164,19 @@
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1024.0,
+          "median_basins": 1023.0,
           "median_supported": 0.0
         },
         "0.1": {
           "median_basins": 1019.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0021_SOC60eis",
@@ -2185,15 +2184,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.9368421052631579,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1023.0,
@@ -2215,7 +2209,12 @@
           "median_basins": 1012.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0022_SOC65eis",
@@ -2223,37 +2222,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "unique_top1": 3,
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.9105263157894736,
-      "mean_jaccard_production": 0.9666666666666667,
+      "entropy": 0.5181862130502128,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 1023.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 1023.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 1023.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1023.5,
+          "median_basins": 1023.0,
           "median_supported": 0.0
         },
         "0.1": {
           "median_basins": 1014.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7921679197994987,
+      "mean_jaccard_production": 0.7921679197994987
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0023_SOC70eis",
@@ -2261,15 +2260,10 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": true,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 1.0,
-      "mean_jaccard_production": 0.8578947368421053,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -2291,23 +2285,23 @@
           "median_basins": 1016.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": true,
+      "production_top5_stable": true,
+      "mean_jaccard_raw": 1.0,
+      "mean_jaccard_production": 1.0
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0024_SOC75eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
+      "top1_stable": false,
       "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+      "modal_top1": "s(L-R-p(CPE,R)-p(CPE,R)-p(CPE,R))",
       "modal_frequency": 0.95,
       "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.9666666666666667,
-      "mean_jaccard_production": 0.868421052631579,
       "basin_sweep": {
         "0.001": {
           "median_basins": 1024.0,
@@ -2329,7 +2323,12 @@
           "median_basins": 1015.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.9666666666666667,
+      "mean_jaccard_production": 0.9666666666666667
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0025_SOC80eis",
@@ -2337,37 +2336,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.7832080200501252,
-      "mean_jaccard_production": 1.0,
+      "unique_top1": 4,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.55,
+      "entropy": 1.1097385521061456,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1017.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1016.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1016.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1015.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 989.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6379072681704261,
+      "mean_jaccard_production": 0.6379072681704261
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0026_SOC85eis",
@@ -2375,37 +2374,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-Wo-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.6874357505033553,
-      "mean_jaccard_raw": 0.7352756892230576,
-      "mean_jaccard_production": 0.868421052631579,
+      "unique_top1": 4,
+      "modal_top1": "s(L-R-Wo-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.55,
+      "entropy": 1.122372129066931,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 1022.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1021.5,
-          "median_supported": 0.0
-        },
-        "0.05": {
           "median_basins": 1020.0,
           "median_supported": 0.0
         },
+        "0.01": {
+          "median_basins": 1019.5,
+          "median_supported": 0.0
+        },
+        "0.05": {
+          "median_basins": 1018.0,
+          "median_supported": 0.0
+        },
         "0.1": {
-          "median_basins": 1009.5,
+          "median_basins": 1001.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6089390142021721,
+      "mean_jaccard_production": 0.631328320802005
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0027_SOC90eis",
@@ -2413,37 +2412,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": true,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.65,
-      "entropy": 0.6474466390346325,
-      "mean_jaccard_raw": 0.7573684210526316,
-      "mean_jaccard_production": 1.0,
+      "unique_top1": 8,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.3,
+      "entropy": 1.8775242811493909,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1021.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1021.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 255.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 992.5,
+          "median_basins": 252.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.4951127819548872,
+      "mean_jaccard_production": 0.3999498746867168
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0028_SOC91eis",
@@ -2451,37 +2450,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 4,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.55,
-      "entropy": 1.165524439934698,
-      "mean_jaccard_raw": 0.6490350877192983,
-      "mean_jaccard_production": 0.9666666666666667,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(C-R)))))",
+      "modal_frequency": 0.4,
+      "entropy": 1.2056282324887189,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1022.5,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1022.5,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1022.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1016.0,
+          "median_basins": 254.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.40637009189640766,
+      "mean_jaccard_production": 0.3620718462823726
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0029_SOC92eis",
@@ -2489,37 +2488,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.55,
-      "entropy": 0.8451132568429528,
-      "mean_jaccard_raw": 0.7533834586466165,
-      "mean_jaccard_production": 0.9350877192982456,
+      "unique_top1": 5,
+      "modal_top1": "s(R-p(CPE,s(R-p(CPE,s(C-R)))))",
+      "modal_frequency": 0.45,
+      "entropy": 1.2565979435273382,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1022.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1021.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 255.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 995.0,
+          "median_basins": 252.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.637468671679198,
+      "mean_jaccard_production": 0.5653299916457811
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0030_SOC93eis",
@@ -2527,37 +2526,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "p(C,R)-p(C,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.7305880613711224,
-      "mean_jaccard_raw": 0.7466165413533834,
-      "mean_jaccard_production": 0.9070175438596492,
+      "unique_top1": 5,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.6,
+      "entropy": 1.1024288055726656,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1023.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1009.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.43496240601503755,
+      "mean_jaccard_production": 0.43496240601503755
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0031_SOC94eis",
@@ -2565,37 +2564,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(CPE,R-p(CPE,CPE-R))",
-      "modal_frequency": 0.6,
-      "entropy": 0.6730116670092565,
-      "mean_jaccard_raw": 0.7340852130325815,
-      "mean_jaccard_production": 0.9105263157894736,
+      "unique_top1": 7,
+      "modal_top1": "s(L-p(C,R)-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.45,
+      "entropy": 1.591092905416725,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1020.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1020.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1020.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1018.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 984.5,
+          "median_basins": 255.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.27919799498746867,
+      "mean_jaccard_production": 0.2738095238095238
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0032_SOC95eis",
@@ -2603,37 +2602,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.6874357505033553,
-      "mean_jaccard_raw": 0.8105263157894737,
-      "mean_jaccard_production": 0.8245614035087719,
+      "unique_top1": 1,
+      "modal_top1": "s(CPE-L-R-Ws-p(R,W))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1021.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1019.5,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1019.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1016.5,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1000.5,
+          "median_basins": 241.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8105263157894737,
+      "mean_jaccard_production": 0.8105263157894737
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0033_SOC96eis",
@@ -2641,37 +2640,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.55,
-      "entropy": 0.6881388137135884,
-      "mean_jaccard_raw": 0.8122807017543859,
-      "mean_jaccard_production": 0.9666666666666667,
+      "unique_top1": 6,
+      "modal_top1": "s(L-p(C,R)-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.45,
+      "entropy": 1.3259126615833328,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1023.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1011.5,
+          "median_basins": 255.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.33563074352548034,
+      "mean_jaccard_production": 0.33498329156223894
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0034_SOC97eis",
@@ -2679,227 +2678,227 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "p(C,R)-p(C,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.7,
-      "entropy": 0.6108643020548935,
-      "mean_jaccard_raw": 0.7947368421052632,
-      "mean_jaccard_production": 0.9666666666666667,
+      "unique_top1": 6,
+      "modal_top1": "s(L-W-p(C,R)-p(C,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.45,
+      "entropy": 1.5217781873607306,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1022.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1004.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.42658730158730157,
+      "mean_jaccard_production": 0.43489974937343356
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0035_SOC98eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.9105263157894736,
-      "mean_jaccard_production": 0.887719298245614,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.85,
+      "entropy": 0.42270908780599087,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1022.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1022.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1022.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1016.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7724310776942356,
+      "mean_jaccard_production": 0.7724310776942356
     },
     {
       "spectrum": "lg3500-cathode-eis__08i_nmc_charge_25t_000_0036_SOC99eis",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.7395989974937343,
-      "mean_jaccard_production": 0.9368421052631579,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(CPE,R)-p(CPE,R)-p(CPE,R))",
+      "modal_frequency": 0.75,
+      "entropy": 0.5623351446188083,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1022.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1022.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.5,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 1018.0,
+          "median_basins": 256.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6682957393483709,
+      "mean_jaccard_production": 0.6682957393483709
     },
     {
       "spectrum": "zenodo-21700-eis__ID01",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 4,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.65,
-      "entropy": 0.9989315046035592,
-      "mean_jaccard_raw": 0.5910609857978278,
-      "mean_jaccard_production": 0.7456140350877193,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 245.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 986.0,
+          "median_basins": 237.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6419799498746867,
+      "mean_jaccard_production": 0.6419799498746867
     },
     {
       "spectrum": "zenodo-21700-eis__ID02",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.9,
-      "entropy": 0.39439769144744274,
-      "mean_jaccard_raw": 0.6272556390977443,
-      "mean_jaccard_production": 0.7508771929824561,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1020.5,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 986.5,
+          "median_basins": 240.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6410401002506265,
+      "mean_jaccard_production": 0.6410401002506265
     },
     {
       "spectrum": "zenodo-21700-eis__ID03",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.65,
-      "entropy": 0.6474466390346325,
-      "mean_jaccard_raw": 0.5992481203007518,
-      "mean_jaccard_production": 0.7719298245614035,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.5,
+          "median_basins": 251.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 250.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 982.5,
+          "median_basins": 237.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5672932330827067,
+      "mean_jaccard_production": 0.5672932330827067
     },
     {
       "spectrum": "zenodo-21700-eis__ID04",
@@ -2907,113 +2906,113 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.699812030075188,
-      "mean_jaccard_production": 0.8052631578947368,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 251.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1020.0,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 985.5,
+          "median_basins": 240.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.718796992481203,
+      "mean_jaccard_production": 0.718796992481203
     },
     {
       "spectrum": "zenodo-21700-eis__ID05",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.9,
-      "entropy": 0.39439769144744274,
-      "mean_jaccard_raw": 0.6645363408521303,
-      "mean_jaccard_production": 0.756140350877193,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 250.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 250.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.5,
+          "median_basins": 250.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 986.0,
+          "median_basins": 240.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6574561403508772,
+      "mean_jaccard_production": 0.6574561403508772
     },
     {
       "spectrum": "zenodo-21700-eis__ID06",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.7222431077694236,
-      "mean_jaccard_production": 0.7666666666666666,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 251.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 984.5,
+          "median_basins": 235.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8022556390977443,
+      "mean_jaccard_production": 0.8022556390977443
     },
     {
       "spectrum": "zenodo-21700-eis__ID07",
@@ -3021,37 +3020,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.6874357505033553,
-      "mean_jaccard_raw": 0.6801378446115288,
-      "mean_jaccard_production": 0.763157894736842,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 251.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.5,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 988.0,
+          "median_basins": 240.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6778195488721804,
+      "mean_jaccard_production": 0.6778195488721804
     },
     {
       "spectrum": "zenodo-21700-eis__ID08",
@@ -3059,37 +3058,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.95,
-      "entropy": 0.1985152433458726,
-      "mean_jaccard_raw": 0.6641604010025063,
-      "mean_jaccard_production": 0.7701754385964912,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 250.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 987.0,
+          "median_basins": 235.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6454887218045112,
+      "mean_jaccard_production": 0.6454887218045112
     },
     {
       "spectrum": "zenodo-21700-eis__ID09",
@@ -3097,113 +3096,113 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.67562656641604,
-      "mean_jaccard_production": 0.7491228070175439,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.5,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 246.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 244.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 980.5,
+          "median_basins": 233.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6072681704260652,
+      "mean_jaccard_production": 0.6072681704260652
     },
     {
       "spectrum": "zenodo-21700-eis__ID10",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.9,
-      "entropy": 0.39439769144744274,
-      "mean_jaccard_raw": 0.6852130325814536,
-      "mean_jaccard_production": 0.7736842105263158,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.5,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.5,
+          "median_basins": 245.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 981.5,
+          "median_basins": 234.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6472431077694235,
+      "mean_jaccard_production": 0.6472431077694235
     },
     {
       "spectrum": "zenodo-21700-eis__ID11",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.5181862130502128,
-      "mean_jaccard_raw": 0.6342105263157894,
-      "mean_jaccard_production": 0.7771929824561403,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.0,
+          "median_basins": 245.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 980.0,
+          "median_basins": 235.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5901002506265663,
+      "mean_jaccard_production": 0.5901002506265663
     },
     {
       "spectrum": "zenodo-21700-eis__ID12",
@@ -3211,37 +3210,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 4,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.8260651866153443,
-      "mean_jaccard_raw": 0.881453634085213,
-      "mean_jaccard_production": 0.7842105263157895,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1019.5,
+          "median_basins": 245.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 980.5,
+          "median_basins": 235.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6850250626566415,
+      "mean_jaccard_production": 0.6850250626566415
     },
     {
       "spectrum": "zenodo-21700-eis__ID13",
@@ -3249,37 +3248,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.7305880613711224,
-      "mean_jaccard_raw": 0.775438596491228,
-      "mean_jaccard_production": 0.8333333333333333,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1018.5,
+          "median_basins": 245.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 979.0,
+          "median_basins": 234.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7296992481203007,
+      "mean_jaccard_production": 0.7296992481203007
     },
     {
       "spectrum": "zenodo-21700-eis__ID14",
@@ -3287,37 +3286,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.8087719298245614,
-      "mean_jaccard_production": 0.9666666666666667,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1015.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1014.5,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1013.5,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1006.5,
+          "median_basins": 235.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 958.5,
+          "median_basins": 223.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8087719298245614,
+      "mean_jaccard_production": 0.8087719298245614
     },
     {
       "spectrum": "zenodo-21700-eis__ID15",
@@ -3325,37 +3324,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.7416040100250626,
-      "mean_jaccard_production": 0.9070175438596492,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1015.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1014.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1013.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1005.5,
+          "median_basins": 235.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 959.0,
+          "median_basins": 222.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7786967418546366,
+      "mean_jaccard_production": 0.7786967418546366
     },
     {
       "spectrum": "zenodo-21700-eis__ID16",
@@ -3363,75 +3362,75 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
+      "basin_sweep": {
+        "0.001": {
+          "median_basins": 196.0,
+          "median_supported": 1.0
+        },
+        "0.005": {
+          "median_basins": 195.5,
+          "median_supported": 1.0
+        },
+        "0.01": {
+          "median_basins": 195.5,
+          "median_supported": 1.0
+        },
+        "0.05": {
+          "median_basins": 186.0,
+          "median_supported": 1.0
+        },
+        "0.1": {
+          "median_basins": 168.0,
+          "median_supported": 1.0
+        }
+      },
       "raw_top1_stable": true,
       "raw_top5_stable": false,
       "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.7676691729323308,
-      "mean_jaccard_production": 0.8807017543859649,
-      "basin_sweep": {
-        "0.001": {
-          "median_basins": 1016.0,
-          "median_supported": 0.0
-        },
-        "0.005": {
-          "median_basins": 1015.0,
-          "median_supported": 0.0
-        },
-        "0.01": {
-          "median_basins": 1014.0,
-          "median_supported": 0.0
-        },
-        "0.05": {
-          "median_basins": 1007.0,
-          "median_supported": 0.0
-        },
-        "0.1": {
-          "median_basins": 959.5,
-          "median_supported": 0.0
-        }
-      }
+      "mean_jaccard_raw": 0.8122807017543859,
+      "mean_jaccard_production": 0.8122807017543859
     },
     {
       "spectrum": "zenodo-21700-eis__ID17",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "mean_jaccard_raw": 0.7962406015037594,
-      "mean_jaccard_production": 0.8824561403508772,
+      "top1_stable": false,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(C,R)-p(C,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1017.0,
-          "median_supported": 0.0
+          "median_basins": 218.0,
+          "median_supported": 0.5
         },
         "0.005": {
-          "median_basins": 1016.5,
-          "median_supported": 0.0
+          "median_basins": 218.0,
+          "median_supported": 0.5
         },
         "0.01": {
-          "median_basins": 1016.0,
-          "median_supported": 0.0
+          "median_basins": 217.0,
+          "median_supported": 0.5
         },
         "0.05": {
-          "median_basins": 1008.5,
-          "median_supported": 0.0
+          "median_basins": 212.0,
+          "median_supported": 0.5
         },
         "0.1": {
-          "median_basins": 962.0,
-          "median_supported": 0.0
+          "median_basins": 190.0,
+          "median_supported": 1.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7962406015037594,
+      "mean_jaccard_production": 0.7962406015037594
     },
     {
       "spectrum": "zenodo-21700-eis__ID18",
@@ -3439,37 +3438,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.7453634085213032,
-      "mean_jaccard_production": 0.8807017543859649,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1015.5,
+          "median_basins": 238.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1013.5,
+          "median_basins": 238.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1013.0,
+          "median_basins": 238.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1005.0,
+          "median_basins": 234.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 957.0,
+          "median_basins": 224.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.768671679197995,
+      "mean_jaccard_production": 0.768671679197995
     },
     {
       "spectrum": "zenodo-21700-eis__ID19",
@@ -3477,37 +3476,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.7681704260651628,
-      "mean_jaccard_production": 0.9070175438596492,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1016.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1015.5,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1015.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1007.0,
+          "median_basins": 235.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 957.0,
+          "median_basins": 224.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7804511278195488,
+      "mean_jaccard_production": 0.7804511278195488
     },
     {
       "spectrum": "zenodo-21700-eis__ID20",
@@ -3515,37 +3514,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.7268170426065163,
-      "mean_jaccard_production": 0.8368421052631578,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1016.5,
+          "median_basins": 219.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1016.0,
+          "median_basins": 218.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1015.5,
+          "median_basins": 217.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1008.0,
+          "median_basins": 212.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 960.0,
-          "median_supported": 0.0
+          "median_basins": 189.0,
+          "median_supported": 1.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.8192982456140351,
+      "mean_jaccard_production": 0.8192982456140351
     },
     {
       "spectrum": "zenodo-21700-eis__ID21",
@@ -3553,75 +3552,75 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.7421052631578947,
-      "mean_jaccard_production": 0.9105263157894736,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1021.5,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1021.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1020.5,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1016.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 972.5,
+          "median_basins": 239.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7614035087719297,
+      "mean_jaccard_production": 0.7614035087719297
     },
     {
       "spectrum": "zenodo-21700-eis__ID22",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.5181862130502128,
-      "mean_jaccard_raw": 0.719172932330827,
-      "mean_jaccard_production": 0.7528822055137845,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1024.0,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 987.0,
+          "median_basins": 238.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7347117794486215,
+      "mean_jaccard_production": 0.7347117794486215
     },
     {
       "spectrum": "zenodo-21700-eis__ID23",
@@ -3629,37 +3628,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": true,
-      "raw_top1_stable": true,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
       "unique_top1": 1,
-      "modal_top1": "C-L-R-Wo-p(C,R)-p(C,R)",
+      "modal_top1": "s(C-L-R-W-p(C,R)-p(C,R))",
       "modal_frequency": 1.0,
       "entropy": -0.0,
-      "mean_jaccard_raw": 0.6852130325814536,
-      "mean_jaccard_production": 0.7721804511278195,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1021.5,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1021.5,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1021.0,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1015.5,
+          "median_basins": 247.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 974.5,
+          "median_basins": 237.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5842105263157894,
+      "mean_jaccard_production": 0.5842105263157894
     },
     {
       "spectrum": "zenodo-21700-eis__ID24",
@@ -3667,37 +3666,37 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 4,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.65,
-      "entropy": 0.9819416009240195,
-      "mean_jaccard_raw": 0.6026315789473684,
-      "mean_jaccard_production": 0.7421052631578947,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.5,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 988.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6980576441102757,
+      "mean_jaccard_production": 0.6980576441102757
     },
     {
       "spectrum": "zenodo-21700-eis__ID25",
@@ -3705,151 +3704,152 @@
       "evaluated": 20,
       "rejected": 0,
       "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 4,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.75,
-      "entropy": 0.799902779427117,
-      "mean_jaccard_raw": 0.7041353383458646,
-      "mean_jaccard_production": 0.7526315789473684,
+      "unique_top1": 2,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1020.0,
+          "median_basins": 246.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 982.0,
+          "median_basins": 237.5,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": false,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6927318295739348,
+      "mean_jaccard_production": 0.6927318295739348
     },
     {
       "spectrum": "zenodo-21700-eis__ID26",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
-      "mean_jaccard_raw": 0.7103383458646616,
-      "mean_jaccard_production": 0.7491228070175439,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 248.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1020.5,
+          "median_basins": 245.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 983.5,
+          "median_basins": 237.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.7596491228070175,
+      "mean_jaccard_production": 0.7596491228070175
     },
     {
       "spectrum": "zenodo-21700-eis__ID27",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 2,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.6,
-      "entropy": 0.6730116670092565,
-      "mean_jaccard_raw": 0.5944862155388471,
-      "mean_jaccard_production": 0.763157894736842,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1023.5,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1023.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.0,
+          "median_basins": 249.0,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1020.0,
+          "median_basins": 247.5,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 983.0,
+          "median_basins": 239.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.5825814536340852,
+      "mean_jaccard_production": 0.5825814536340852
     },
     {
       "spectrum": "zenodo-21700-eis__ID28",
       "runs": 20,
       "evaluated": 20,
       "rejected": 0,
-      "top1_stable": false,
-      "raw_top1_stable": false,
-      "raw_top5_stable": false,
-      "production_top5_stable": false,
-      "unique_top1": 3,
-      "modal_top1": "L-R-W-p(CPE,R)-p(CPE,R)",
-      "modal_frequency": 0.85,
-      "entropy": 0.5181862130502128,
-      "mean_jaccard_raw": 0.6455513784461152,
-      "mean_jaccard_production": 0.7807017543859649,
+      "top1_stable": true,
+      "unique_top1": 1,
+      "modal_top1": "s(L-R-W-p(C,R)-p(CPE,R))",
+      "modal_frequency": 1.0,
+      "entropy": -0.0,
       "basin_sweep": {
         "0.001": {
-          "median_basins": 1024.0,
+          "median_basins": 250.0,
           "median_supported": 0.0
         },
         "0.005": {
-          "median_basins": 1024.0,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.01": {
-          "median_basins": 1023.5,
+          "median_basins": 249.5,
           "median_supported": 0.0
         },
         "0.05": {
-          "median_basins": 1021.0,
+          "median_basins": 248.0,
           "median_supported": 0.0
         },
         "0.1": {
-          "median_basins": 986.0,
+          "median_basins": 239.0,
           "median_supported": 0.0
         }
-      }
+      },
+      "raw_top1_stable": true,
+      "raw_top5_stable": false,
+      "production_top5_stable": false,
+      "mean_jaccard_raw": 0.6591478696741855,
+      "mean_jaccard_production": 0.6591478696741855
     }
-  ]
+  ],
+  "note": "Top-1 is the production selected circuit. Raw Top-5 is the AICc order before the parsimony policy; production Top-5 applies the frozen window-8 policy. Sets are compared by canonical topology."
 }

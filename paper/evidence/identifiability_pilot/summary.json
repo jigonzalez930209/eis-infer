@@ -1,0 +1,26 @@
+{
+  "requested": 100,
+  "successful": 100,
+  "confusion": {
+    "local_warns_profile_flat": 1,
+    "local_silent_profile_flat": 1,
+    "local_warns_profile_bounded": 49,
+    "local_silent_profile_bounded": 49
+  },
+  "sensitivity": 0.5,
+  "specificity": 0.5,
+  "bootstrap_confusion": {
+    "local_warns_bootstrap_unstable": 4,
+    "local_silent_bootstrap_unstable": 1,
+    "local_warns_bootstrap_stable": 46,
+    "local_silent_bootstrap_stable": 49
+  },
+  "bootstrap_sensitivity": 0.8,
+  "bootstrap_specificity": 0.5157894736842106,
+  "by_category": {
+    "identifiable": 25,
+    "non_identifiable": 25,
+    "bound": 25,
+    "degenerate": 25
+  }
+}

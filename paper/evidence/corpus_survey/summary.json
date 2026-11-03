@@ -1,0 +1,48 @@
+{
+  "campaign": "full-corpus-quick",
+  "mode": "quick",
+  "spectra": 142691,
+  "answered": 132686,
+  "abstained": 10005,
+  "abstention_percent": 7.01,
+  "valid": 80135,
+  "qualified": 52551,
+  "rejected": 10005,
+  "errors": 0,
+  "failures": 0,
+  "kk_fail": 7606,
+  "kk_fail_percent": 5.33,
+  "groups": {
+    "all": {
+      "spectra": 142691,
+      "answered": 132686,
+      "abstained": 10005,
+      "abstention_percent": 7.01,
+      "valid": 80135,
+      "qualified": 52551,
+      "rejected": 10005,
+      "kk_fail": 7606
+    },
+    "real": {
+      "spectra": 58179,
+      "answered": 48549,
+      "abstained": 9630,
+      "abstention_percent": 16.55,
+      "valid": 31716,
+      "qualified": 16833,
+      "rejected": 9630,
+      "kk_fail": 7593
+    },
+    "synthetic": {
+      "spectra": 84512,
+      "answered": 84137,
+      "abstained": 375,
+      "abstention_percent": 0.44,
+      "valid": 48419,
+      "qualified": 35718,
+      "rejected": 375,
+      "kk_fail": 13
+    }
+  },
+  "notes": "Descriptive corpus-wide quick pass, not used by the confirmation or final-test primary evidence."
+}

@@ -1,5 +1,5 @@
 {
-  "campaign": "top5-per-model-uncertainty-raw-aicc",
+  "campaign": "top5-per-model-uncertainty",
   "sample": 150,
   "spectra_ok": 150,
   "bootstrap_samples": 20,
@@ -7,41 +7,44 @@
   "starts": 128,
   "models": 750,
   "with_report": 750,
-  "bootstrap_success": 10602,
+  "bootstrap_success": 9805,
   "bootstrap_requested": 15000,
-  "profiles": 5956,
-  "profiles_finite": 5782,
+  "profiles": 6096,
+  "profiles_finite": 5968,
   "by_rank": {
     "1": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.8233333333333334,
-      "profile_finite_rate": 0.9715415019762846
+      "bootstrap_success_rate": 0.7993333333333333,
+      "profile_finite_rate": 0.982995951417004
     },
     "2": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.718,
-      "profile_finite_rate": 0.9865659109991604
+      "bootstrap_success_rate": 0.6693333333333333,
+      "profile_finite_rate": 0.9913112164296999
     },
     "3": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.6886666666666666,
-      "profile_finite_rate": 0.9774247491638796
+      "bootstrap_success_rate": 0.622,
+      "profile_finite_rate": 0.9601593625498008
     },
     "4": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.6456666666666667,
-      "profile_finite_rate": 0.9494097807757167
+      "bootstrap_success_rate": 0.6096666666666667,
+      "profile_finite_rate": 0.9840201850294366
     },
     "5": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.6583333333333333,
-      "profile_finite_rate": 0.9686940966010733
+      "bootstrap_success_rate": 0.568,
+      "profile_finite_rate": 0.9765421372719374
     }
   },
-  "note": "Raw AICc Top-5 after certification and canonical deduplication; 128 starts, 20 bootstrap samples, 11 profile points."
+  "status": {
+    "ok": 150
+  },
+  "notes": "150 design spectra, 128 starts, quick candidate set, per-model bootstrap/profile."
 }

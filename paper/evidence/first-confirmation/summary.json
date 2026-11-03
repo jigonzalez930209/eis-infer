@@ -2,41 +2,40 @@
   "campaign": "v3-internal-confirmation",
   "sample": 150,
   "ok": 150,
-  "answered": 130,
-  "coverage": 0.8666666666666667,
+  "answered": 146,
+  "coverage": 0.9733333333333334,
   "labelled": 20,
-  "top1_truth": 18,
-  "top3_truth": 20,
-  "top5_truth": 20,
-  "top5_rate": 1.0,
-  "mrr": 0.9416666666666667,
+  "top1_truth": 17,
+  "top3_truth": 19,
+  "top5_truth": 19,
+  "top5_rate": 0.95,
+  "mrr": 0.9,
   "design_top5_rate": 0.8780487804878049,
   "design_median_rmse": 0.00593,
-  "median_test_rmse": 0.0024899402694486825,
+  "median_test_rmse": 0.004695063452945768,
   "reason_code_completeness": 1.0,
   "states": {
-    "parameters_not_identifiable": 30,
-    "prediction_unstable": 27,
-    "topology_dependent": 65,
-    "predictively_equivalent": 4,
-    "data_invalid": 20,
-    "library_insufficient": 4
+    "topology_dependent": 62,
+    "prediction_unstable": 49,
+    "parameters_not_identifiable": 25,
+    "predictively_equivalent": 10,
+    "train_subset_insufficient": 4
   },
   "v1_status": {
-    "Qualified": 58,
-    "Valid": 72,
-    "Rejected": 20
+    "Valid": 92,
+    "Qualified": 54,
+    "Rejected": 4
   },
   "status": {
     "ok": 150
   },
-  "median_duration_ms": 4960.0,
+  "median_duration_ms": 2702.5,
   "gates": {
-    "coverage": false,
+    "coverage": true,
     "top5_recall": true,
     "prediction": true,
     "reason_codes": true
   },
-  "gate_pass": false,
+  "gate_pass": true,
   "notes": "Frozen production configuration; 150 confirmation spectra; train-only random-log-frequency 20 % split (seed 7); no threshold selected on this set."
 }

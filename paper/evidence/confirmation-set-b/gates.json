@@ -1,0 +1,18 @@
+{
+  "gates": {
+    "coverage_min": 0.9,
+    "median_test_relative_rmse_max": 0.008895,
+    "design_median_test_relative_rmse": 0.00593,
+    "reason_code_rate_min": 0.99
+  },
+  "definition": "median_rmse gate = 1.5 x DESIGN_MEDIAN_RMSE; v3_1_final_test.py imports the same summary from v3_1_confirmation.py, so set B and the sealed final test share the gates",
+  "source": {
+    "file": "scripts/development/v3_1_confirmation.py of the v0.2 evaluation archive (eis-infer-rs-v0.2)",
+    "lines": {
+      "43": "DESIGN_MEDIAN_RMSE = 5.93e-3",
+      "45": "GATES = {\"coverage\": 0.90, \"median_rmse\": 1.5 * DESIGN_MEDIAN_RMSE, \"reason_codes\": 0.99}"
+    },
+    "sha256": "6ab9601b6d2078298d085fe52fd2db4a81839f195f364ec9b06f9b38ab2f4703"
+  },
+  "note": "Recorded from the archived confirmation script (line text and file hash above)."
+}

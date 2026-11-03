@@ -1,47 +1,47 @@
 {
-  "campaign": "top5-identifiability-states-raw-aicc",
+  "campaign": "top5-identifiability-states",
   "spectra": 150,
   "models": 750,
-  "parameters": 5956,
+  "parameters": 6096,
   "by_state": {
-    "topology_dependent": 2599,
-    "not_identifiable": 795,
-    "within_model_stable": 2267,
-    "bound_limited": 295
+    "topology_dependent": 2113,
+    "bound_limited": 300,
+    "within_model_stable": 2906,
+    "not_identifiable": 777
   },
   "by_rank": {
     "1": {
-      "topology_dependent": 578,
-      "not_identifiable": 115,
-      "within_model_stable": 528,
-      "bound_limited": 44
+      "topology_dependent": 459,
+      "bound_limited": 19,
+      "within_model_stable": 676,
+      "not_identifiable": 81
     },
     "2": {
-      "topology_dependent": 566,
-      "within_model_stable": 463,
-      "not_identifiable": 115,
-      "bound_limited": 47
+      "not_identifiable": 133,
+      "bound_limited": 71,
+      "topology_dependent": 464,
+      "within_model_stable": 598
     },
     "3": {
-      "topology_dependent": 540,
-      "within_model_stable": 431,
-      "not_identifiable": 151,
-      "bound_limited": 74
+      "topology_dependent": 432,
+      "within_model_stable": 576,
+      "bound_limited": 60,
+      "not_identifiable": 187
     },
     "4": {
-      "bound_limited": 73,
-      "topology_dependent": 470,
-      "within_model_stable": 423,
-      "not_identifiable": 220
+      "topology_dependent": 391,
+      "within_model_stable": 544,
+      "not_identifiable": 185,
+      "bound_limited": 69
     },
     "5": {
-      "not_identifiable": 194,
-      "topology_dependent": 445,
-      "within_model_stable": 422,
-      "bound_limited": 57
+      "topology_dependent": 367,
+      "within_model_stable": 512,
+      "not_identifiable": 191,
+      "bound_limited": 81
     }
   },
-  "topology_dependent_spectra": 146,
+  "topology_dependent_spectra": 140,
   "seed_sensitivity": "not_measured_per_parameter",
-  "notes": "Every parameter of every raw-AICc Top-5 model receives a state. Topology-dependent uses disjoint profile intervals for the same parameter name across models. Seed sensitivity is not measured per parameter in this 150-spectrum confirmation campaign. The campaign uses the raw AICc order after certification and canonical deduplication, before the parsimony policy."
+  "notes": "Every parameter of every raw Top-5 model receives a state. Topology-dependent uses disjoint profile intervals for the same parameter name across models. Seed sensitivity is not measured per parameter in this 150-spectrum confirmation campaign."
 }

@@ -1,9 +1,9 @@
 {
   "_provenance": {
-    "source_commit": "528d583339812d1646172ca208b7b8e264ea9561",
-    "evaluation_commit": "528d583339812d1646172ca208b7b8e264ea9561",
-    "input_manifest_hash": "5624575fdb219c4b4f1150fa639aeea592f1f2123c665d3f9647c15ea7b9ca9f",
-    "generated_at": "2026-10-26T20:34:06+00:00",
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "d9043accc8ec3dc93d763849db1ee0116a64132f6ab073696097fc8948bcb63f",
+    "generated_at": "2026-11-03T09:32:50+00:00",
     "operation_type": "multistart-budget-refit",
     "refit": true,
     "rerank": false,
@@ -22,74 +22,74 @@
     ],
     "summary": {
       "16": {
-        "spectra": 19,
-        "reaches_within_1pct_of_best": 5,
-        "probability": 0.2631578947368421,
-        "median_objective": 8.424813222652085e-06,
-        "median_gap": 1.785885996566482,
-        "same_top1_as_1024": 6,
-        "top1_denominator": 19,
-        "median_runtime_ms": 90
+        "spectra": 20,
+        "reaches_within_1pct_of_best": 8,
+        "probability": 0.4,
+        "median_objective": 7.601222555406747e-08,
+        "median_gap": 0.09065147224956724,
+        "same_top1_as_1024": 13,
+        "top1_denominator": 20,
+        "median_runtime_ms": 372.5
       },
       "32": {
-        "spectra": 19,
-        "reaches_within_1pct_of_best": 7,
-        "probability": 0.3684210526315789,
-        "median_objective": 5.808829295319823e-06,
-        "median_gap": 0.5139925492818769,
-        "same_top1_as_1024": 8,
-        "top1_denominator": 19,
-        "median_runtime_ms": 143
+        "spectra": 20,
+        "reaches_within_1pct_of_best": 8,
+        "probability": 0.4,
+        "median_objective": 6.639095028739908e-08,
+        "median_gap": 0.09065147224956724,
+        "same_top1_as_1024": 13,
+        "top1_denominator": 20,
+        "median_runtime_ms": 294.0
       },
       "64": {
-        "spectra": 19,
-        "reaches_within_1pct_of_best": 7,
-        "probability": 0.3684210526315789,
-        "median_objective": 5.3285108193161596e-06,
-        "median_gap": 0.28182292137418985,
-        "same_top1_as_1024": 10,
-        "top1_denominator": 19,
-        "median_runtime_ms": 213
-      },
-      "128": {
         "spectra": 20,
         "reaches_within_1pct_of_best": 10,
         "probability": 0.5,
-        "median_objective": 2.4751018759077453e-06,
-        "median_gap": 0.08785241411069332,
-        "same_top1_as_1024": 14,
+        "median_objective": 6.147684572255817e-08,
+        "median_gap": 0.009488733003462993,
+        "same_top1_as_1024": 13,
         "top1_denominator": 20,
-        "median_runtime_ms": 339.0
+        "median_runtime_ms": 363.5
+      },
+      "128": {
+        "spectra": 20,
+        "reaches_within_1pct_of_best": 14,
+        "probability": 0.7,
+        "median_objective": 3.083156645534969e-08,
+        "median_gap": 5.8555109958189864e-08,
+        "same_top1_as_1024": 13,
+        "top1_denominator": 20,
+        "median_runtime_ms": 564.5
       },
       "256": {
         "spectra": 20,
-        "reaches_within_1pct_of_best": 12,
-        "probability": 0.6,
-        "median_objective": 1.827535989397745e-06,
-        "median_gap": 8.710815474946074e-05,
-        "same_top1_as_1024": 15,
+        "reaches_within_1pct_of_best": 16,
+        "probability": 0.8,
+        "median_objective": 3.45006046969275e-08,
+        "median_gap": 0.0,
+        "same_top1_as_1024": 13,
         "top1_denominator": 20,
-        "median_runtime_ms": 521.0
+        "median_runtime_ms": 765.0
       },
       "512": {
         "spectra": 20,
-        "reaches_within_1pct_of_best": 16,
-        "probability": 0.8,
-        "median_objective": 1.536114755716001e-06,
-        "median_gap": 5.103488835928773e-10,
+        "reaches_within_1pct_of_best": 15,
+        "probability": 0.75,
+        "median_objective": 5.155672744426625e-08,
+        "median_gap": 1.0831952023433045e-09,
         "same_top1_as_1024": 18,
         "top1_denominator": 20,
-        "median_runtime_ms": 910.0
+        "median_runtime_ms": 1167.5
       },
       "1024": {
         "spectra": 20,
-        "reaches_within_1pct_of_best": 20,
-        "probability": 1.0,
-        "median_objective": 8.451802094714338e-07,
-        "median_gap": 0.0,
+        "reaches_within_1pct_of_best": 14,
+        "probability": 0.7,
+        "median_objective": 5.155672744426625e-08,
+        "median_gap": 8.221413668049721e-09,
         "same_top1_as_1024": 20,
         "top1_denominator": 20,
-        "median_runtime_ms": 1601.5
+        "median_runtime_ms": 1780.5
       }
     }
   }

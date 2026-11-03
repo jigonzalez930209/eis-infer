@@ -5,14 +5,14 @@
 > canonicalizer, not a new circuit AST.
 
 **Spectra:** 100  
-**Raw canonical aliases:** 104  
-**Spectra where canonicalization raises Jaccard:** 28
+**Raw canonical aliases:** 127  
+**Spectra where canonicalization raises Jaccard:** 33
 
 | metric | median |
 | --- | ---: |
-| raw candidate union | 26.0 |
-| canonical candidate union | 24.5 |
-| raw Jaccard | 1.000 |
+| raw candidate union | 29.0 |
+| canonical candidate union | 28.0 |
+| raw Jaccard | 0.966 |
 | canonical Jaccard | 1.000 |
 
 A non-zero alias count is expected: the generator can emit equivalent

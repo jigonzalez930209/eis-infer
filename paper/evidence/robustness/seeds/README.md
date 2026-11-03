@@ -11,19 +11,20 @@
 
 | cause | spectra |
 | --- | ---: |
-| same_class_topology_shift | 4 |
-| same_topology_parameter_shift | 10 |
-| stable | 25 |
-| topology_change | 61 |
+| candidate_pool_change | 31 |
+| same_class_topology_shift | 1 |
+| same_topology_parameter_shift | 4 |
+| stable | 39 |
+| topology_change | 25 |
 
 ## Consensus comparison
 
 | selector | exact vs seed 42 | class vs seed 42 | median relative RMSE | median complexity |
 | --- | --- | --- | ---: | ---: |
-| modal | 72/100 | 74/100 | 1.204e-06 | 5.0 |
-| best_objective | 56/100 | 61/100 | 4.544e-07 | 5.0 |
-| median_aicc | 50/100 | 57/100 | 4.831e-07 | 5.0 |
-| frequency_prediction | 71/100 | 73/100 | 1.204e-06 | 5.0 |
+| modal | 75/100 | 77/100 | 3.813e-08 | 6.0 |
+| best_objective | 71/100 | 72/100 | 1.043e-08 | 6.0 |
+| median_aicc | 69/100 | 71/100 | 1.043e-08 | 6.0 |
+| frequency_prediction | 75/100 | 77/100 | 3.813e-08 | 6.0 |
 
 ## Reading
 

@@ -1,17 +1,17 @@
 {
   "spectra": 30,
-  "top1_same": 19,
-  "class_same": 19,
+  "top1_same": 13,
+  "class_same": 15,
   "transition_matrix": {
-    "Qualified->Qualified": 9,
+    "Qualified->Qualified": 8,
     "Qualified->Rejected": 2,
-    "Qualified->Valid": 6,
-    "Valid->Qualified": 4,
-    "Valid->Valid": 9
+    "Qualified->Valid": 5,
+    "Valid->Qualified": 5,
+    "Valid->Valid": 10
   },
-  "median_relative_rmse_shift": 0.017672590744242746,
-  "median_aicc_shift": -170.5970442192032,
-  "modulus_cpr": 8,
-  "unit_cpr": 5,
+  "median_relative_rmse_shift": 0.034647520017522374,
+  "median_aicc_shift": -169.84284004288753,
+  "modulus_cpr": 10,
+  "unit_cpr": 9,
   "reference_spectra": 20
 }

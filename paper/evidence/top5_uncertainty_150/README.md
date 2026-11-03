@@ -1,14 +1,15 @@
-# Per-model profile/bootstrap — raw AICc Top-5
+# Top-5 per-model profile/bootstrap
 
-**Campaign:** `top5-per-model-uncertainty-raw-aicc`. **Spectra:** 150.
-**Models:** 750. **Parameters:** 5 956. **Starts:** 128. **Bootstrap:** 20
-samples per parameter. **Profile points:** 11.
+**Campaign:** top5-per-model-uncertainty  
+**Spectra:** 150; **models:** 750; **bootstrap:** 15000 requested; **profiles:** 6096 points.
 
-| quantity | value |
-| --- | ---: |
-| bootstrap success | 10 602/15 000 (70.7 %) |
-| finite profiles | 5 782/5 956 (97.1 %) |
+| rank | models | with report | bootstrap success | profile finite |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 150 | 150 | 79.9 % | 98.3 % |
+| 2 | 150 | 150 | 66.9 % | 99.1 % |
+| 3 | 150 | 150 | 62.2 % | 96.0 % |
+| 4 | 150 | 150 | 61.0 % | 98.4 % |
+| 5 | 150 | 150 | 56.8 % | 97.7 % |
 
-The campaign runs on the raw AICc Top-5 after certification and canonical
-deduplication, before the parsimony policy. Seed sensitivity is not measured per
-parameter in this 150-spectrum confirmation campaign.
+The per-model block is available behind `--top5-uncertainty` and is
+not enabled by default. The production selector remains the AICc path.

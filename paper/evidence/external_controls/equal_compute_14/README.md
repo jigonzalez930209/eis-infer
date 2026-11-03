@@ -8,10 +8,10 @@ equal-sampler comparison.
 
 | metric | workspace | AutoEIS |
 | --- | ---: | ---: |
-| answered | 14/14 | 2/14 |
-| canonical truth | 10/14 | 0/14 |
-| median CPU seconds | 11.49 | 60.09 |
-| CPU timeouts | 0 | 9 |
+| answered | 14/14 | 0/14 |
+| canonical truth | 12/14 | 0/14 |
+| median CPU seconds | 12.97 | 60.22 |
+| CPU timeouts | 0 | 14 |
 
 Top-1 circuit agreement: 0/14.
 

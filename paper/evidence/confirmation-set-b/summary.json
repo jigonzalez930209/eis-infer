@@ -1,29 +1,29 @@
 {
-  "campaign": "corrected-confirmation",
+  "campaign": "v3.1-prospective-confirmation",
   "sample": 150,
   "ok": 150,
   "answered": 144,
   "coverage": 0.96,
   "labelled": 10,
   "top1_truth": 5,
-  "top3_truth": 8,
+  "top3_truth": 9,
   "top5_truth": 9,
-  "mrr": 0.6416666666666666,
-  "median_test_rmse": 0.005293666624685521,
+  "mrr": 0.6666666666666666,
+  "median_test_rmse": 0.005102895261253329,
   "reason_code_completeness": 1.0,
   "data_invalid": 0,
   "train_subset_insufficient": 5,
   "states": {
-    "library_insufficient": 6,
-    "prediction_unstable": 45,
-    "parameters_not_identifiable": 44,
-    "topology_dependent": 49,
-    "predictively_equivalent": 1,
+    "library_insufficient": 2,
+    "prediction_unstable": 55,
+    "parameters_not_identifiable": 31,
+    "predictively_equivalent": 6,
+    "topology_dependent": 51,
     "train_subset_insufficient": 5
   },
   "train_states": {
-    "sufficient": 81,
-    "marginal": 64,
+    "sufficient": 91,
+    "marginal": 54,
     "insufficient": 5
   },
   "domains": {
@@ -44,6 +44,6 @@
   },
   "gate_pass": true,
   "top5_secondary": true,
-  "notes": "the corrected framework prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
-  "opened_set": true
+  "notes": "V3.1 prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
+  "opened_set": false
 }

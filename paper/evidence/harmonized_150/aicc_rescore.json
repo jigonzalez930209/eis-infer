@@ -1,0 +1,27 @@
+{
+  "spectra": 147,
+  "stored_engine_best_reproduced": 147,
+  "exact": {
+    "rmse_shared": 34,
+    "aicc_shared": 115,
+    "aicc_full": 100,
+    "production": 126
+  },
+  "canonical": {
+    "rmse_shared": 34,
+    "aicc_shared": 115,
+    "aicc_full": 100,
+    "production": 126
+  },
+  "gap_exact": {
+    "candidates_outside_shared": -15,
+    "parsimony_window": 26,
+    "total": 11
+  },
+  "gap_canonical": {
+    "candidates_outside_shared": -15,
+    "parsimony_window": 26,
+    "total": 11
+  },
+  "notes": "Post-hoc re-scoring of the stored v0.2 production reports; no refit. The registered harmonised endpoint stays the minimum-RMSE rule."
+}
