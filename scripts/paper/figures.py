@@ -83,7 +83,7 @@ def save(fig, name: str) -> None:
 
 
 def fig01_architecture() -> None:
-    """Pipeline and data scopes (vertical, one box per stage)."""
+    """A, pipeline and data scopes; B, the decision cascade (Table 3)."""
     steps = (
         ("Ingest and normalise", GREEN, "full measurement"),
         ("Measurement QC (score, gaps, outliers)", GREEN, "full measurement"),
@@ -96,39 +96,75 @@ def fig01_architecture() -> None:
         ("Prediction on held-out points", PURPLE, "test only"),
         ("Identifiability, decision state, report", ORANGE, "audit"),
     )
-    fig, ax = plt.subplots(figsize=(5.2, 7.4))
+    checks = (
+        ("Does the measurement fail quality control?", "DataInvalid"),
+        ("Is the training subset too small or too sparse?", "TrainSubsetInsufficient"),
+        ("No certified candidate, or best fit above the limit?", "LibraryInsufficient"),
+        ("Did too many seed runs fail to resolve?", "OptimizationUnresolved"),
+        ("Do the Top-5 predictions spread beyond the limit?", "PredictionUnstable"),
+        ("Has the primary model no identifiable parameter?", "ParametersNotIdentifiable"),
+        ("Are some Top-5 models identifiable and others not?", "TopologyDependent"),
+        ("Do models compete but predict alike in the band?", "PredictivelyEquivalent"),
+        ("Is no model in at least half of the seeds?", "NoConsensus"),
+        ("Is the consensus weak or across several classes?", "AmbiguousSelection"),
+    )
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 7.4), gridspec_kw={"width_ratios": [1, 1.25]})
     ax.set_xlim(0, 10)
     ax.set_ylim(0, len(steps) + 0.6)
     ax.axis("off")
     height = 0.56
     for index, (text, color, scope) in enumerate(steps):
         y = len(steps) - index - 1 + 0.2
-        ax.add_patch(
-            FancyBboxPatch(
-                (1.6, y),
-                6.8,
-                height,
-                boxstyle="round,pad=0.05",
-                linewidth=1.0,
-                edgecolor=color,
-                facecolor="white",
-            )
-        )
+        ax.add_patch(FancyBboxPatch((1.6, y), 6.8, height, boxstyle="round,pad=0.05",
+                                    linewidth=1.0, edgecolor=color, facecolor="white"))
         ax.text(5.0, y + height / 2, text, ha="center", va="center", fontsize=7.4)
         ax.text(8.55, y + height / 2, scope, ha="left", va="center", fontsize=6.2, color=color)
         if index < len(steps) - 1:
-            ax.annotate(
-                "",
-                xy=(5.0, y - 0.14),
-                xytext=(5.0, y),
-                arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.8),
-            )
+            ax.annotate("", xy=(5.0, y - 0.14), xytext=(5.0, y),
+                        arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.8))
     for label, color, y in (
         ("measurement QC", GREEN, 9.0),
         ("train-only modelling", BLUE, 4.7),
         ("test-only evaluation", PURPLE, 1.48),
     ):
         ax.text(0.1, y, label, rotation=90, va="center", fontsize=6.5, color=color)
+    ax.set_title("A  Pipeline and data scopes", loc="left", weight="bold", fontsize=8)
+
+    rows = len(checks) + 1
+    bx.set_xlim(0, 10)
+    bx.set_ylim(0, rows + 0.4)
+    bx.axis("off")
+    box = 0.5
+    for index, (question, state) in enumerate(checks):
+        y = rows - index - 1 + 0.25
+        color = ORANGE if index < 7 else GREY
+        bx.add_patch(FancyBboxPatch((0.1, y), 5.6, box, boxstyle="round,pad=0.04",
+                                    linewidth=0.9, edgecolor=GREY, facecolor="white"))
+        bx.text(2.9, y + box / 2, f"{index + 1}. {question}", ha="center", va="center", fontsize=6.0)
+        bx.annotate("", xy=(6.55, y + box / 2), xytext=(5.78, y + box / 2),
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8))
+        bx.text(6.17, y + box / 2 + 0.12, "yes", ha="center", va="bottom", fontsize=5.2, color=color)
+        bx.add_patch(FancyBboxPatch((6.6, y), 3.3, box, boxstyle="round,pad=0.04",
+                                    linewidth=0.9, edgecolor=color, facecolor=color, alpha=0.12))
+        bx.text(8.25, y + box / 2, state, ha="center", va="center", fontsize=6.0, family="monospace")
+        bx.annotate("", xy=(2.9, y - 0.42), xytext=(2.9, y - 0.06),
+                    arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.8))
+        bx.text(3.05, y - 0.26, "no", ha="left", va="center", fontsize=5.2, color=GREY)
+    y = 0.25
+    bx.add_patch(FancyBboxPatch((0.1, y), 5.6, box, boxstyle="round,pad=0.04",
+                                linewidth=0.9, edgecolor=GREEN, facecolor="white"))
+    bx.text(2.9, y + box / 2, "11. Otherwise: one model, stable across seeds", ha="center", va="center", fontsize=6.0)
+    bx.annotate("", xy=(6.55, y + box / 2), xytext=(5.78, y + box / 2),
+                arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=0.8))
+    bx.add_patch(FancyBboxPatch((6.6, y), 3.3, box, boxstyle="round,pad=0.04",
+                                linewidth=0.9, edgecolor=GREEN, facecolor=GREEN, alpha=0.12))
+    bx.text(8.25, y + box / 2, "StableSelection", ha="center", va="center", fontsize=6.0, family="monospace")
+    bx.set_title("B  Decision cascade: the first true check sets the state", loc="left", weight="bold", fontsize=8)
+    fig.text(0.5, 0.01,
+             "Orange: reasons not to trust a single circuit. Grey: how the candidates relate. "
+             "Green: the only state that asserts one answer.",
+             ha="center", fontsize=6.2, color=GREY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
     save(fig, "fig01_framework")
 
 
@@ -284,7 +320,7 @@ def fig08_confirmation() -> None:
     for bar, value in zip(bars, coverage):
         axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
-    axes[0].text(-0.45, 91.5, "gate 90 %", ha="left", fontsize=5.5)
+    axes[0].text(3.45, 86.0, "gate 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     axes[0].set_ylabel("spectra answered (%)")
     axes[0].set_ylim(0, 112)
     axes[0].set_title("A  Coverage", loc="left", weight="bold", fontsize=8)
@@ -512,8 +548,8 @@ def fig10_quadrant() -> None:
     fig, ax = plt.subplots(figsize=(6.0, 5.0))
     cells = (
         ("same model in every seed\nparameters stable within it", data["stable/stable"], GREEN, 0, 1),
-        ("same model in every seed\nparameters unstable", data["stable/unstable"], BLUE, 1, 1),
-        ("models change between seeds\nparameters stable within each", data["unstable/stable"], ORANGE, 0, 0),
+        ("same model in every seed\nparameters unstable", data["stable/unstable"], BLUE, 0, 0),
+        ("models change between seeds\nparameters stable within each", data["unstable/stable"], ORANGE, 1, 1),
         ("models change between seeds\nparameters unstable", data["unstable/unstable"], PURPLE, 1, 0),
     )
     for label, count, color, x, y in cells:
@@ -537,8 +573,8 @@ def fig10_quadrant() -> None:
         spine.set_visible(False)
     ax.set_title(f"Topology versus parameter stability (n = {total} spectra, 11 seeds)", fontsize=8)
     fig.text(0.5, 0.01,
-             "Topology stable = the same Top-5 set in every seed. Parameters stable = the parameter "
-             "states of the primary model do not change between seeds.",
+             "Topology stable = the same selected circuit in every seed. Parameters stable = the median "
+             "coefficient of variation of the selected circuit's parameters across seeds is at most 0.5.",
              ha="center", fontsize=6, color=GREY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig03_quadrant")
