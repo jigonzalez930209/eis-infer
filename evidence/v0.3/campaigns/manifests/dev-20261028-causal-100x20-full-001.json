@@ -1,0 +1,39 @@
+{
+  "run_id": "dev-20261028-causal-100x20-full-001",
+  "experiment_family": "stability-causal-taxonomy",
+  "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+  "evaluation_commit": "unknown",
+  "engine_tag": "jes-eval-freeze-2026-10-26",
+  "binary_sha256": "5746e14631179bb42ad2fd90623ce1c7f49b6628bcd5504649a9a9894e5e30f2",
+  "result_schema_version": "jes-development-v2",
+  "dataset_manifest_sha256": "439f25891675a1388931a276e2097bad8ef643e801872e405f79b68e33bd8379",
+  "split_id": "full-budget-100x20",
+  "root_seed": 42,
+  "start_budget": 1024,
+  "thread_count": 4,
+  "candidate_policy": "production",
+  "weighting_policy": "modulus",
+  "ranking_policy": "aicc",
+  "parsimony_policy": "window-8-diffusion",
+  "external_tool": null,
+  "external_version": null,
+  "refit": false,
+  "rerank": false,
+  "reevaluate": false,
+  "generated_at": "2026-11-03T09:58:40+00:00",
+  "status": "ok",
+  "notes": "Reads the stored 100 \u00d7 20 full-budget seed runs; no refit.",
+  "summary": {
+    "pairs": 19000,
+    "assigned": 19000,
+    "unclassified": 0,
+    "coverage": 1.0,
+    "causes": {
+      "candidate_set_change": 4352,
+      "stable": 14491,
+      "aicc_order_change": 103,
+      "alias_only": 54
+    },
+    "spectra": 100
+  }
+}

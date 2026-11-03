@@ -1,0 +1,3576 @@
+{
+  "_provenance": {
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "f70c165270787ddf56d0148e6049a63a485244fa41a1a78cb329a0edb208fb11",
+    "generated_at": "2026-11-03T09:59:05+00:00",
+    "operation_type": "read-stored-reports",
+    "refit": false,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "Outcome schema of roadmap C1; decisions are not changed."
+  },
+  "banks": {
+    "batterydev-all": {
+      "counts": {
+        "total": 80,
+        "answered": 80,
+        "qualified": 24,
+        "rejected": 0,
+        "candidate_exists": 80,
+        "no_candidate": 0,
+        "selection_certified": 41,
+        "non_identifiable_answered": 19,
+        "parsimony_moved_answered": 6,
+        "label_eligible": 80,
+        "label_eligible_answered": 80,
+        "exact_match": 0,
+        "canonical_match": 24,
+        "class_match": 35,
+        "reference_available": 80,
+        "reference_available_answered": 80,
+        "reference_certified": 12,
+        "reference_certified_answered": 12,
+        "response_equivalent": 24,
+        "identity": 0,
+        "dominance_claim": 77,
+        "positive_certified": 26,
+        "historical_functional": 79,
+        "historical_clause_answered": 79,
+        "historical_clause_total": 79,
+        "certified_dominance": 2,
+        "uncertified_comparison": 49,
+        "inconclusive_reference": 49,
+        "inconclusive_selected": 4,
+        "neither": 1,
+        "no_reference_answered": 0,
+        "stalled_answered": 18,
+        "iteration_cap_answered": 21,
+        "bound_active_answered": 12,
+        "warnings_answered": 80,
+        "outcome_classes": {
+          "inconclusive_reference_uncertified": 49,
+          "response_equivalent": 24,
+          "certified_dominance": 2,
+          "inconclusive_selected_uncertified": 4,
+          "neither": 1
+        },
+        "termination_reasons": {
+          "converged": 41,
+          "stalled": 18,
+          "iteration_cap": 21
+        }
+      },
+      "coverage": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1.0,
+        "ci95_low": 0.9541818704644728,
+        "ci95_high": 0.9999999999999999
+      },
+      "qualified_rate": {
+        "numerator": 24,
+        "denominator": 80,
+        "rate": 0.3,
+        "ci95_low": 0.2106457126008134,
+        "ci95_high": 0.40768153921339734
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0458181295355271
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 24,
+        "denominator": 80,
+        "rate": 0.3,
+        "ci95_low": 0.2106457126008134,
+        "ci95_high": 0.40768153921339734
+      },
+      "conditional_class_agreement": {
+        "numerator": 35,
+        "denominator": 80,
+        "rate": 0.4375,
+        "ci95_low": 0.33413860916143806,
+        "ci95_high": 0.5465886570305026
+      },
+      "conditional_response_equivalence": {
+        "numerator": 24,
+        "denominator": 80,
+        "rate": 0.3,
+        "ci95_low": 0.2106457126008134,
+        "ci95_high": 0.40768153921339734
+      },
+      "positive_certified_response": {
+        "numerator": 26,
+        "denominator": 80,
+        "rate": 0.325,
+        "ci95_low": 0.2324416184435817,
+        "ci95_high": 0.4335947268938527
+      },
+      "historical_functional_rate": {
+        "numerator": 79,
+        "denominator": 80,
+        "rate": 0.9875,
+        "ci95_low": 0.9325372992233133,
+        "ci95_high": 0.9977900244795476
+      },
+      "historical_clause_rate": {
+        "numerator": 79,
+        "denominator": 80,
+        "rate": 0.9875,
+        "ci95_low": 0.9325372992233133,
+        "ci95_high": 0.9977900244795476
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 79,
+        "denominator": 80,
+        "rate": 0.9875,
+        "ci95_low": 0.9325372992233133,
+        "ci95_high": 0.9977900244795476
+      },
+      "certified_reference_dominance": {
+        "numerator": 2,
+        "denominator": 80,
+        "rate": 0.025,
+        "ci95_low": 0.006882893202970648,
+        "ci95_high": 0.0866443298557801
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 2,
+        "denominator": 12,
+        "rate": 0.16666666666666666,
+        "ci95_low": 0.04696514218385378,
+        "ci95_high": 0.4480308622529734
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 49,
+        "denominator": 80,
+        "rate": 0.6125,
+        "ci95_low": 0.5029365721075572,
+        "ci95_high": 0.7117543487469493
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 19,
+        "denominator": 80,
+        "rate": 0.2375,
+        "ci95_low": 0.15764672866774618,
+        "ci95_high": 0.34140778933840543
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 6,
+        "denominator": 80,
+        "rate": 0.075,
+        "ci95_low": 0.03482524929300514,
+        "ci95_high": 0.15412016081219287
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 41,
+        "denominator": 80,
+        "rate": 0.5125,
+        "ci95_low": 0.40493334216542254,
+        "ci95_high": 0.6189212045961893
+      },
+      "stalled_rate_answered": {
+        "numerator": 18,
+        "denominator": 80,
+        "rate": 0.225,
+        "ci95_low": 0.14733207340846635,
+        "ci95_high": 0.3278678978360735
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 21,
+        "denominator": 80,
+        "rate": 0.2625,
+        "ci95_low": 0.1785740148850936,
+        "ci95_high": 0.36818959664428175
+      },
+      "bound_active_rate_answered": {
+        "numerator": 12,
+        "denominator": 80,
+        "rate": 0.15,
+        "ci95_low": 0.08794040506163547,
+        "ci95_high": 0.24413228561323347
+      }
+    },
+    "batterydev500": {
+      "counts": {
+        "total": 504,
+        "answered": 499,
+        "qualified": 167,
+        "rejected": 5,
+        "candidate_exists": 504,
+        "no_candidate": 0,
+        "selection_certified": 279,
+        "non_identifiable_answered": 151,
+        "parsimony_moved_answered": 23,
+        "label_eligible": 499,
+        "label_eligible_answered": 499,
+        "exact_match": 119,
+        "canonical_match": 195,
+        "class_match": 217,
+        "reference_available": 504,
+        "reference_available_answered": 499,
+        "reference_certified": 246,
+        "reference_certified_answered": 242,
+        "response_equivalent": 220,
+        "identity": 119,
+        "dominance_claim": 319,
+        "positive_certified": 274,
+        "historical_functional": 487,
+        "historical_clause_answered": 482,
+        "historical_clause_total": 487,
+        "certified_dominance": 54,
+        "uncertified_comparison": 180,
+        "inconclusive_reference": 159,
+        "inconclusive_selected": 54,
+        "neither": 12,
+        "no_reference_answered": 0,
+        "stalled_answered": 95,
+        "iteration_cap_answered": 125,
+        "bound_active_answered": 107,
+        "warnings_answered": 499,
+        "outcome_classes": {
+          "inconclusive_reference_uncertified": 159,
+          "identity": 119,
+          "response_equivalent": 101,
+          "inconclusive_selected_uncertified": 54,
+          "certified_dominance": 54,
+          "neither": 12
+        },
+        "termination_reasons": {
+          "stalled": 95,
+          "converged": 279,
+          "iteration_cap": 125
+        }
+      },
+      "coverage": {
+        "numerator": 499,
+        "denominator": 504,
+        "rate": 0.9900793650793651,
+        "ci95_low": 0.9769892651151568,
+        "ci95_high": 0.9957552625710298
+      },
+      "qualified_rate": {
+        "numerator": 167,
+        "denominator": 499,
+        "rate": 0.3346693386773547,
+        "ci95_low": 0.294669189578172,
+        "ci95_high": 0.37719557593465625
+      },
+      "exact_label_agreement": {
+        "numerator": 119,
+        "denominator": 499,
+        "rate": 0.23847695390781562,
+        "ci95_low": 0.20317380255295053,
+        "ci95_high": 0.2777759174400687
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 195,
+        "denominator": 499,
+        "rate": 0.3907815631262525,
+        "ci95_low": 0.3489610102230169,
+        "ci95_high": 0.43427086517636654
+      },
+      "conditional_class_agreement": {
+        "numerator": 217,
+        "denominator": 499,
+        "rate": 0.4348697394789579,
+        "ci95_low": 0.39203467121561897,
+        "ci95_high": 0.47869993338034367
+      },
+      "conditional_response_equivalence": {
+        "numerator": 220,
+        "denominator": 499,
+        "rate": 0.4408817635270541,
+        "ci95_low": 0.3979354722350187,
+        "ci95_high": 0.484731322705932
+      },
+      "positive_certified_response": {
+        "numerator": 274,
+        "denominator": 499,
+        "rate": 0.5490981963927856,
+        "ci95_low": 0.505230577928573,
+        "ci95_high": 0.5922156432221629
+      },
+      "historical_functional_rate": {
+        "numerator": 487,
+        "denominator": 499,
+        "rate": 0.9759519038076152,
+        "ci95_low": 0.9584407731553747,
+        "ci95_high": 0.9861909624895139
+      },
+      "historical_clause_rate": {
+        "numerator": 482,
+        "denominator": 499,
+        "rate": 0.9659318637274549,
+        "ci95_low": 0.9461222409312395,
+        "ci95_high": 0.9786225108053355
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 487,
+        "denominator": 504,
+        "rate": 0.9662698412698413,
+        "ci95_low": 0.946650040186524,
+        "ci95_high": 0.9788356440493214
+      },
+      "certified_reference_dominance": {
+        "numerator": 54,
+        "denominator": 499,
+        "rate": 0.10821643286573146,
+        "ci95_low": 0.08389255890645862,
+        "ci95_high": 0.13852637027848586
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 54,
+        "denominator": 242,
+        "rate": 0.2231404958677686,
+        "ci95_low": 0.17524191025807956,
+        "ci95_high": 0.2796913599771347
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 180,
+        "denominator": 499,
+        "rate": 0.36072144288577157,
+        "ci95_low": 0.31979959688461274,
+        "ci95_high": 0.40377132678983046
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 151,
+        "denominator": 499,
+        "rate": 0.3026052104208417,
+        "ci95_low": 0.2639326306343175,
+        "ci95_high": 0.3442937863719078
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 23,
+        "denominator": 499,
+        "rate": 0.04609218436873747,
+        "ci95_low": 0.03090731344781032,
+        "ci95_high": 0.06821231550559079
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 279,
+        "denominator": 499,
+        "rate": 0.5591182364729459,
+        "ci95_low": 0.515268677294068,
+        "ci95_high": 0.6020645277649812
+      },
+      "stalled_rate_answered": {
+        "numerator": 95,
+        "denominator": 499,
+        "rate": 0.1903807615230461,
+        "ci95_low": 0.15834963522682033,
+        "ci95_high": 0.22714256200629435
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 125,
+        "denominator": 499,
+        "rate": 0.250501002004008,
+        "ci95_low": 0.214486717883579,
+        "ci95_high": 0.2903273827994162
+      },
+      "bound_active_rate_answered": {
+        "numerator": 107,
+        "denominator": 499,
+        "rate": 0.21442885771543085,
+        "ci95_low": 0.18067126608820136,
+        "ci95_high": 0.25254969252486553
+      }
+    },
+    "bronze-conservation": {
+      "counts": {
+        "total": 38,
+        "answered": 38,
+        "qualified": 24,
+        "rejected": 0,
+        "candidate_exists": 38,
+        "no_candidate": 0,
+        "selection_certified": 28,
+        "non_identifiable_answered": 21,
+        "parsimony_moved_answered": 11,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 38,
+        "stalled_answered": 10,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 8,
+        "warnings_answered": 38,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "stalled": 10,
+          "converged": 28
+        }
+      },
+      "coverage": {
+        "numerator": 38,
+        "denominator": 38,
+        "rate": 1.0,
+        "ci95_low": 0.908190131774416,
+        "ci95_high": 0.9999999999999999
+      },
+      "qualified_rate": {
+        "numerator": 24,
+        "denominator": 38,
+        "rate": 0.631578947368421,
+        "ci95_low": 0.47283959557009003,
+        "ci95_high": 0.7661578075284404
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 38,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.09180986822558396
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 21,
+        "denominator": 38,
+        "rate": 0.5526315789473685,
+        "ci95_low": 0.3970629712199248,
+        "ci95_high": 0.6985359900194876
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 11,
+        "denominator": 38,
+        "rate": 0.2894736842105263,
+        "ci95_low": 0.17003277828483065,
+        "ci95_high": 0.44757137675752057
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 28,
+        "denominator": 38,
+        "rate": 0.7368421052631579,
+        "ci95_low": 0.5799115381253364,
+        "ci95_high": 0.8502837874520186
+      },
+      "stalled_rate_answered": {
+        "numerator": 10,
+        "denominator": 38,
+        "rate": 0.2631578947368421,
+        "ci95_low": 0.14971621254798143,
+        "ci95_high": 0.42008846187466364
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 38,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.09180986822558396
+      },
+      "bound_active_rate_answered": {
+        "numerator": 8,
+        "denominator": 38,
+        "rate": 0.21052631578947367,
+        "ci95_low": 0.11074791842995879,
+        "ci95_high": 0.363457794753274
+      }
+    },
+    "buchicchio": {
+      "counts": {
+        "total": 80,
+        "answered": 80,
+        "qualified": 33,
+        "rejected": 0,
+        "candidate_exists": 80,
+        "no_candidate": 0,
+        "selection_certified": 80,
+        "non_identifiable_answered": 19,
+        "parsimony_moved_answered": 28,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 80,
+        "stalled_answered": 0,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 0,
+        "warnings_answered": 80,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "converged": 80
+        }
+      },
+      "coverage": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1.0,
+        "ci95_low": 0.9541818704644728,
+        "ci95_high": 0.9999999999999999
+      },
+      "qualified_rate": {
+        "numerator": 33,
+        "denominator": 80,
+        "rate": 0.4125,
+        "ci95_low": 0.3110585761276188,
+        "ci95_high": 0.5219595965410984
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0458181295355271
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 19,
+        "denominator": 80,
+        "rate": 0.2375,
+        "ci95_low": 0.15764672866774618,
+        "ci95_high": 0.34140778933840543
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 28,
+        "denominator": 80,
+        "rate": 0.35,
+        "ci95_low": 0.25454550534873466,
+        "ci95_high": 0.45919993351192334
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1.0,
+        "ci95_low": 0.9541818704644728,
+        "ci95_high": 0.9999999999999999
+      },
+      "stalled_rate_answered": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0458181295355271
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0458181295355271
+      },
+      "bound_active_rate_answered": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0458181295355271
+      }
+    },
+    "cobalt-corrosion": {
+      "counts": {
+        "total": 8,
+        "answered": 8,
+        "qualified": 4,
+        "rejected": 0,
+        "candidate_exists": 8,
+        "no_candidate": 0,
+        "selection_certified": 7,
+        "non_identifiable_answered": 3,
+        "parsimony_moved_answered": 0,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 8,
+        "stalled_answered": 1,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 1,
+        "warnings_answered": 8,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "converged": 7,
+          "stalled": 1
+        }
+      },
+      "coverage": {
+        "numerator": 8,
+        "denominator": 8,
+        "rate": 1.0,
+        "ci95_low": 0.6755924351161198,
+        "ci95_high": 1.0
+      },
+      "qualified_rate": {
+        "numerator": 4,
+        "denominator": 8,
+        "rate": 0.5,
+        "ci95_low": 0.21521606221387757,
+        "ci95_high": 0.7847839377861224
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.32440756488388023
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 3,
+        "denominator": 8,
+        "rate": 0.375,
+        "ci95_low": 0.13684428582359742,
+        "ci95_high": 0.6942576053973727
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.32440756488388023
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 7,
+        "denominator": 8,
+        "rate": 0.875,
+        "ci95_low": 0.5291118177871464,
+        "ci95_high": 0.9775825085499433
+      },
+      "stalled_rate_answered": {
+        "numerator": 1,
+        "denominator": 8,
+        "rate": 0.125,
+        "ci95_low": 0.02241749145005667,
+        "ci95_high": 0.4708881822128535
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 8,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.32440756488388023
+      },
+      "bound_active_rate_answered": {
+        "numerator": 1,
+        "denominator": 8,
+        "rate": 0.125,
+        "ci95_low": 0.02241749145005667,
+        "ci95_high": 0.4708881822128535
+      }
+    },
+    "corrosion-bayesian-sets": {
+      "counts": {
+        "total": 299,
+        "answered": 298,
+        "qualified": 287,
+        "rejected": 1,
+        "candidate_exists": 299,
+        "no_candidate": 0,
+        "selection_certified": 269,
+        "non_identifiable_answered": 151,
+        "parsimony_moved_answered": 108,
+        "label_eligible": 298,
+        "label_eligible_answered": 298,
+        "exact_match": 154,
+        "canonical_match": 154,
+        "class_match": 159,
+        "reference_available": 299,
+        "reference_available_answered": 298,
+        "reference_certified": 260,
+        "reference_certified_answered": 259,
+        "response_equivalent": 237,
+        "identity": 154,
+        "dominance_claim": 70,
+        "positive_certified": 258,
+        "historical_functional": 286,
+        "historical_clause_answered": 286,
+        "historical_clause_total": 287,
+        "certified_dominance": 21,
+        "uncertified_comparison": 35,
+        "inconclusive_reference": 16,
+        "inconclusive_selected": 12,
+        "neither": 12,
+        "no_reference_answered": 0,
+        "stalled_answered": 24,
+        "iteration_cap_answered": 5,
+        "bound_active_answered": 33,
+        "warnings_answered": 298,
+        "outcome_classes": {
+          "response_equivalent": 83,
+          "inconclusive_selected_uncertified": 12,
+          "inconclusive_reference_uncertified": 16,
+          "neither": 12,
+          "certified_dominance": 21,
+          "identity": 154
+        },
+        "termination_reasons": {
+          "converged": 269,
+          "stalled": 24,
+          "iteration_cap": 5
+        }
+      },
+      "coverage": {
+        "numerator": 298,
+        "denominator": 299,
+        "rate": 0.9966555183946488,
+        "ci95_low": 0.9813017926534328,
+        "ci95_high": 0.9994093727086627
+      },
+      "qualified_rate": {
+        "numerator": 287,
+        "denominator": 298,
+        "rate": 0.9630872483221476,
+        "ci95_low": 0.9351216663016918,
+        "ci95_high": 0.9792656450979492
+      },
+      "exact_label_agreement": {
+        "numerator": 154,
+        "denominator": 298,
+        "rate": 0.5167785234899329,
+        "ci95_low": 0.46018991633596507,
+        "ci95_high": 0.5729400587147466
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 154,
+        "denominator": 298,
+        "rate": 0.5167785234899329,
+        "ci95_low": 0.46018991633596507,
+        "ci95_high": 0.5729400587147466
+      },
+      "conditional_class_agreement": {
+        "numerator": 159,
+        "denominator": 298,
+        "rate": 0.5335570469798657,
+        "ci95_low": 0.4768490991705285,
+        "ci95_high": 0.5894108509308947
+      },
+      "conditional_response_equivalence": {
+        "numerator": 237,
+        "denominator": 298,
+        "rate": 0.7953020134228188,
+        "ci95_low": 0.7458710706250218,
+        "ci95_high": 0.837216490267503
+      },
+      "positive_certified_response": {
+        "numerator": 258,
+        "denominator": 298,
+        "rate": 0.8657718120805369,
+        "ci95_low": 0.8223784116299213,
+        "ci95_high": 0.8998550444755922
+      },
+      "historical_functional_rate": {
+        "numerator": 286,
+        "denominator": 298,
+        "rate": 0.959731543624161,
+        "ci95_low": 0.9309441775912461,
+        "ci95_high": 0.9768171387982525
+      },
+      "historical_clause_rate": {
+        "numerator": 286,
+        "denominator": 298,
+        "rate": 0.959731543624161,
+        "ci95_low": 0.9309441775912461,
+        "ci95_high": 0.9768171387982525
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 287,
+        "denominator": 299,
+        "rate": 0.959866220735786,
+        "ci95_low": 0.9311707234156454,
+        "ci95_high": 0.9768951704381468
+      },
+      "certified_reference_dominance": {
+        "numerator": 21,
+        "denominator": 298,
+        "rate": 0.07046979865771812,
+        "ci95_low": 0.04655038756871206,
+        "ci95_high": 0.10532225113307005
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 21,
+        "denominator": 259,
+        "rate": 0.08108108108108109,
+        "ci95_low": 0.05364154923569582,
+        "ci95_high": 0.12076571142391869
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 35,
+        "denominator": 298,
+        "rate": 0.1174496644295302,
+        "ci95_low": 0.08567272369501394,
+        "ci95_high": 0.15896384514876075
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 151,
+        "denominator": 298,
+        "rate": 0.5067114093959731,
+        "ci95_low": 0.4502245773249103,
+        "ci95_high": 0.5630274126953743
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 108,
+        "denominator": 298,
+        "rate": 0.3624161073825503,
+        "ci95_low": 0.30990990774827293,
+        "ci95_high": 0.4184242968358916
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 269,
+        "denominator": 298,
+        "rate": 0.9026845637583892,
+        "ci95_low": 0.8637329831697405,
+        "ci95_high": 0.9313864180473388
+      },
+      "stalled_rate_answered": {
+        "numerator": 24,
+        "denominator": 298,
+        "rate": 0.08053691275167785,
+        "ci95_low": 0.05471567445162086,
+        "ci95_high": 0.11703494928058823
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 5,
+        "denominator": 298,
+        "rate": 0.016778523489932886,
+        "ci95_low": 0.0071875325284972355,
+        "ci95_high": 0.03866918601100765
+      },
+      "bound_active_rate_answered": {
+        "numerator": 33,
+        "denominator": 298,
+        "rate": 0.11073825503355705,
+        "ci95_low": 0.07994578941326431,
+        "ci95_high": 0.15143878941022576
+      }
+    },
+    "frozen500": {
+      "counts": {
+        "total": 512,
+        "answered": 512,
+        "qualified": 102,
+        "rejected": 0,
+        "candidate_exists": 512,
+        "no_candidate": 0,
+        "selection_certified": 510,
+        "non_identifiable_answered": 16,
+        "parsimony_moved_answered": 130,
+        "label_eligible": 512,
+        "label_eligible_answered": 512,
+        "exact_match": 433,
+        "canonical_match": 445,
+        "class_match": 460,
+        "reference_available": 512,
+        "reference_available_answered": 512,
+        "reference_certified": 506,
+        "reference_certified_answered": 506,
+        "response_equivalent": 505,
+        "identity": 433,
+        "dominance_claim": 7,
+        "positive_certified": 507,
+        "historical_functional": 507,
+        "historical_clause_answered": 507,
+        "historical_clause_total": 507,
+        "certified_dominance": 2,
+        "uncertified_comparison": 6,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 5,
+        "no_reference_answered": 0,
+        "stalled_answered": 2,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 5,
+        "warnings_answered": 512,
+        "outcome_classes": {
+          "identity": 433,
+          "response_equivalent": 72,
+          "certified_dominance": 2,
+          "neither": 5
+        },
+        "termination_reasons": {
+          "converged": 510,
+          "stalled": 2
+        }
+      },
+      "coverage": {
+        "numerator": 512,
+        "denominator": 512,
+        "rate": 1.0,
+        "ci95_low": 0.9925530242771171,
+        "ci95_high": 0.9999999999999999
+      },
+      "qualified_rate": {
+        "numerator": 102,
+        "denominator": 512,
+        "rate": 0.19921875,
+        "ci95_low": 0.16691827849863472,
+        "ci95_high": 0.23599904283466194
+      },
+      "exact_label_agreement": {
+        "numerator": 433,
+        "denominator": 512,
+        "rate": 0.845703125,
+        "ci95_low": 0.8118496353612644,
+        "ci95_high": 0.8744077290803361
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 445,
+        "denominator": 512,
+        "rate": 0.869140625,
+        "ci95_low": 0.8371591247862454,
+        "ci95_high": 0.8956241626683451
+      },
+      "conditional_class_agreement": {
+        "numerator": 460,
+        "denominator": 512,
+        "rate": 0.8984375,
+        "ci95_low": 0.8692344473259713,
+        "ci95_high": 0.9217062438948566
+      },
+      "conditional_response_equivalence": {
+        "numerator": 505,
+        "denominator": 512,
+        "rate": 0.986328125,
+        "ci95_low": 0.9720509995117902,
+        "ci95_high": 0.9933619030077497
+      },
+      "positive_certified_response": {
+        "numerator": 507,
+        "denominator": 512,
+        "rate": 0.990234375,
+        "ci95_low": 0.977345524728445,
+        "ci95_high": 0.9958216982932597
+      },
+      "historical_functional_rate": {
+        "numerator": 507,
+        "denominator": 512,
+        "rate": 0.990234375,
+        "ci95_low": 0.977345524728445,
+        "ci95_high": 0.9958216982932597
+      },
+      "historical_clause_rate": {
+        "numerator": 507,
+        "denominator": 512,
+        "rate": 0.990234375,
+        "ci95_low": 0.977345524728445,
+        "ci95_high": 0.9958216982932597
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 507,
+        "denominator": 512,
+        "rate": 0.990234375,
+        "ci95_low": 0.977345524728445,
+        "ci95_high": 0.9958216982932597
+      },
+      "certified_reference_dominance": {
+        "numerator": 2,
+        "denominator": 512,
+        "rate": 0.00390625,
+        "ci95_low": 0.0010718890803936704,
+        "ci95_high": 0.014129407144654047
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 2,
+        "denominator": 506,
+        "rate": 0.003952569169960474,
+        "ci95_low": 0.001084607089821726,
+        "ci95_high": 0.01429558352635938
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 6,
+        "denominator": 512,
+        "rate": 0.01171875,
+        "ci95_low": 0.00538157169683981,
+        "ci95_high": 0.025328365532537866
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 16,
+        "denominator": 512,
+        "rate": 0.03125,
+        "ci95_low": 0.019325484326306944,
+        "ci95_high": 0.05015605541389563
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 130,
+        "denominator": 512,
+        "rate": 0.25390625,
+        "ci95_low": 0.21813441226903243,
+        "ci95_high": 0.29334339609457394
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 510,
+        "denominator": 512,
+        "rate": 0.99609375,
+        "ci95_low": 0.985870592855346,
+        "ci95_high": 0.9989281109196064
+      },
+      "stalled_rate_answered": {
+        "numerator": 2,
+        "denominator": 512,
+        "rate": 0.00390625,
+        "ci95_low": 0.0010718890803936704,
+        "ci95_high": 0.014129407144654047
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 512,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.007446975722882739
+      },
+      "bound_active_rate_answered": {
+        "numerator": 5,
+        "denominator": 512,
+        "rate": 0.009765625,
+        "ci95_low": 0.004178301706740295,
+        "ci95_high": 0.02265447527155489
+      }
+    },
+    "galeotti-lipo": {
+      "counts": {
+        "total": 549,
+        "answered": 549,
+        "qualified": 225,
+        "rejected": 0,
+        "candidate_exists": 549,
+        "no_candidate": 0,
+        "selection_certified": 528,
+        "non_identifiable_answered": 163,
+        "parsimony_moved_answered": 62,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 549,
+        "reference_available_answered": 549,
+        "reference_certified": 548,
+        "reference_certified_answered": 548,
+        "response_equivalent": 78,
+        "identity": 71,
+        "dominance_claim": 472,
+        "positive_certified": 526,
+        "historical_functional": 548,
+        "historical_clause_answered": 548,
+        "historical_clause_total": 548,
+        "certified_dominance": 448,
+        "uncertified_comparison": 1,
+        "inconclusive_reference": 1,
+        "inconclusive_selected": 21,
+        "neither": 1,
+        "no_reference_answered": 0,
+        "stalled_answered": 7,
+        "iteration_cap_answered": 14,
+        "bound_active_answered": 32,
+        "warnings_answered": 549,
+        "outcome_classes": {
+          "certified_dominance": 448,
+          "inconclusive_selected_uncertified": 21,
+          "identity": 71,
+          "response_equivalent": 7,
+          "neither": 1,
+          "inconclusive_reference_uncertified": 1
+        },
+        "termination_reasons": {
+          "converged": 528,
+          "iteration_cap": 14,
+          "stalled": 7
+        }
+      },
+      "coverage": {
+        "numerator": 549,
+        "denominator": 549,
+        "rate": 1.0,
+        "ci95_low": 0.9930514277476791,
+        "ci95_high": 1.0
+      },
+      "qualified_rate": {
+        "numerator": 225,
+        "denominator": 549,
+        "rate": 0.4098360655737705,
+        "ci95_low": 0.36946200403447926,
+        "ci95_high": 0.45146314833889023
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 78,
+        "denominator": 549,
+        "rate": 0.14207650273224043,
+        "ci95_low": 0.11535478946662862,
+        "ci95_high": 0.17377233056098915
+      },
+      "positive_certified_response": {
+        "numerator": 526,
+        "denominator": 549,
+        "rate": 0.9581056466302368,
+        "ci95_low": 0.9379212052490402,
+        "ci95_high": 0.9719237276418207
+      },
+      "historical_functional_rate": {
+        "numerator": 548,
+        "denominator": 549,
+        "rate": 0.9981785063752276,
+        "ci95_low": 0.989755364805572,
+        "ci95_high": 0.9996783892526803
+      },
+      "historical_clause_rate": {
+        "numerator": 548,
+        "denominator": 549,
+        "rate": 0.9981785063752276,
+        "ci95_low": 0.989755364805572,
+        "ci95_high": 0.9996783892526803
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 548,
+        "denominator": 549,
+        "rate": 0.9981785063752276,
+        "ci95_low": 0.989755364805572,
+        "ci95_high": 0.9996783892526803
+      },
+      "certified_reference_dominance": {
+        "numerator": 448,
+        "denominator": 549,
+        "rate": 0.8160291438979964,
+        "ci95_low": 0.7814606634122361,
+        "ci95_high": 0.8462057217033281
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 448,
+        "denominator": 548,
+        "rate": 0.8175182481751825,
+        "ci95_low": 0.7830067614511166,
+        "ci95_high": 0.8476091417898052
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 1,
+        "denominator": 549,
+        "rate": 0.0018214936247723133,
+        "ci95_low": 0.00032161074731980755,
+        "ci95_high": 0.010244635194428052
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 163,
+        "denominator": 549,
+        "rate": 0.29690346083788705,
+        "ci95_low": 0.2602027709936519,
+        "ci95_high": 0.3364266126352508
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 62,
+        "denominator": 549,
+        "rate": 0.11293260473588343,
+        "ci95_low": 0.08910173285146451,
+        "ci95_high": 0.14214260814532315
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 528,
+        "denominator": 549,
+        "rate": 0.9617486338797814,
+        "ci95_low": 0.9422330897681936,
+        "ci95_high": 0.9748471905015208
+      },
+      "stalled_rate_answered": {
+        "numerator": 7,
+        "denominator": 549,
+        "rate": 0.012750455373406194,
+        "ci95_low": 0.006189753226990469,
+        "ci95_high": 0.026082534851318687
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 14,
+        "denominator": 549,
+        "rate": 0.025500910746812388,
+        "ci95_low": 0.015250046409713733,
+        "ci95_high": 0.0423459574945836
+      },
+      "bound_active_rate_answered": {
+        "numerator": 32,
+        "denominator": 549,
+        "rate": 0.058287795992714025,
+        "ci95_low": 0.041587648649697856,
+        "ci95_high": 0.08112648166428334
+      }
+    },
+    "leonardi-18650q": {
+      "counts": {
+        "total": 500,
+        "answered": 500,
+        "qualified": 183,
+        "rejected": 0,
+        "candidate_exists": 500,
+        "no_candidate": 0,
+        "selection_certified": 500,
+        "non_identifiable_answered": 89,
+        "parsimony_moved_answered": 122,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 500,
+        "reference_available_answered": 500,
+        "reference_certified": 449,
+        "reference_certified_answered": 449,
+        "response_equivalent": 244,
+        "identity": 192,
+        "dominance_claim": 286,
+        "positive_certified": 453,
+        "historical_functional": 498,
+        "historical_clause_answered": 498,
+        "historical_clause_total": 498,
+        "certified_dominance": 209,
+        "uncertified_comparison": 51,
+        "inconclusive_reference": 45,
+        "inconclusive_selected": 0,
+        "neither": 2,
+        "no_reference_answered": 0,
+        "stalled_answered": 0,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 13,
+        "warnings_answered": 500,
+        "outcome_classes": {
+          "certified_dominance": 209,
+          "inconclusive_reference_uncertified": 45,
+          "response_equivalent": 52,
+          "identity": 192,
+          "neither": 2
+        },
+        "termination_reasons": {
+          "converged": 500
+        }
+      },
+      "coverage": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci95_low": 0.9923756595384479,
+        "ci95_high": 1.0
+      },
+      "qualified_rate": {
+        "numerator": 183,
+        "denominator": 500,
+        "rate": 0.366,
+        "ci95_low": 0.32494760488221347,
+        "ci95_high": 0.40909571836148256
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 244,
+        "denominator": 500,
+        "rate": 0.488,
+        "ci95_low": 0.4444452370209479,
+        "ci95_high": 0.5317377471501294
+      },
+      "positive_certified_response": {
+        "numerator": 453,
+        "denominator": 500,
+        "rate": 0.906,
+        "ci95_low": 0.8772354441374409,
+        "ci95_high": 0.9285735914077787
+      },
+      "historical_functional_rate": {
+        "numerator": 498,
+        "denominator": 500,
+        "rate": 0.996,
+        "ci95_low": 0.9855342847848231,
+        "ci95_high": 0.9989023694773173
+      },
+      "historical_clause_rate": {
+        "numerator": 498,
+        "denominator": 500,
+        "rate": 0.996,
+        "ci95_low": 0.9855342847848231,
+        "ci95_high": 0.9989023694773173
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 498,
+        "denominator": 500,
+        "rate": 0.996,
+        "ci95_low": 0.9855342847848231,
+        "ci95_high": 0.9989023694773173
+      },
+      "certified_reference_dominance": {
+        "numerator": 209,
+        "denominator": 500,
+        "rate": 0.418,
+        "ci95_low": 0.3755530480719333,
+        "ci95_high": 0.4616973437637613
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 209,
+        "denominator": 449,
+        "rate": 0.46547884187082406,
+        "ci95_low": 0.4198290136058252,
+        "ci95_high": 0.511714356825117
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 51,
+        "denominator": 500,
+        "rate": 0.102,
+        "ci95_low": 0.07843435210316954,
+        "ci95_high": 0.13163462290422606
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 89,
+        "denominator": 500,
+        "rate": 0.178,
+        "ci95_low": 0.14696488670733526,
+        "ci95_high": 0.21394518854990435
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 122,
+        "denominator": 500,
+        "rate": 0.244,
+        "ci95_low": 0.208398855460222,
+        "ci95_high": 0.2835048068560928
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 500,
+        "denominator": 500,
+        "rate": 1.0,
+        "ci95_low": 0.9923756595384479,
+        "ci95_high": 1.0
+      },
+      "stalled_rate_answered": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci95_low": 4.336808689942018e-19,
+        "ci95_high": 0.007624340461552241
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 500,
+        "rate": 0.0,
+        "ci95_low": 4.336808689942018e-19,
+        "ci95_high": 0.007624340461552241
+      },
+      "bound_active_rate_answered": {
+        "numerator": 13,
+        "denominator": 500,
+        "rate": 0.026,
+        "ci95_low": 0.015256383923327248,
+        "ci95_high": 0.04397149083422428
+      }
+    },
+    "mustafa-lfp": {
+      "counts": {
+        "total": 440,
+        "answered": 440,
+        "qualified": 117,
+        "rejected": 0,
+        "candidate_exists": 440,
+        "no_candidate": 0,
+        "selection_certified": 397,
+        "non_identifiable_answered": 115,
+        "parsimony_moved_answered": 11,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 440,
+        "stalled_answered": 36,
+        "iteration_cap_answered": 7,
+        "bound_active_answered": 69,
+        "warnings_answered": 440,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "converged": 397,
+          "stalled": 36,
+          "iteration_cap": 7
+        }
+      },
+      "coverage": {
+        "numerator": 440,
+        "denominator": 440,
+        "rate": 1.0,
+        "ci95_low": 0.99134497522854,
+        "ci95_high": 1.0
+      },
+      "qualified_rate": {
+        "numerator": 117,
+        "denominator": 440,
+        "rate": 0.26590909090909093,
+        "ci95_low": 0.2267820457124844,
+        "ci95_high": 0.3090882613396084
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 440,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.008655024771460167
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 115,
+        "denominator": 440,
+        "rate": 0.26136363636363635,
+        "ci95_low": 0.22250054538925707,
+        "ci95_high": 0.3043575346153035
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 11,
+        "denominator": 440,
+        "rate": 0.025,
+        "ci95_low": 0.01401585027307931,
+        "ci95_high": 0.04420642325980785
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 397,
+        "denominator": 440,
+        "rate": 0.9022727272727272,
+        "ci95_low": 0.8709469592655793,
+        "ci95_high": 0.9266351344410185
+      },
+      "stalled_rate_answered": {
+        "numerator": 36,
+        "denominator": 440,
+        "rate": 0.08181818181818182,
+        "ci95_low": 0.05968295111974154,
+        "ci95_high": 0.11119216050729788
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 7,
+        "denominator": 440,
+        "rate": 0.015909090909090907,
+        "ci95_low": 0.007727265610225775,
+        "ci95_high": 0.03247055382759702
+      },
+      "bound_active_rate_answered": {
+        "numerator": 69,
+        "denominator": 440,
+        "rate": 0.15681818181818183,
+        "ci95_low": 0.12582898626539263,
+        "ci95_high": 0.19374787164592783
+      }
+    },
+    "nrel-capacity-eis": {
+      "counts": {
+        "total": 402,
+        "answered": 398,
+        "qualified": 179,
+        "rejected": 4,
+        "candidate_exists": 402,
+        "no_candidate": 0,
+        "selection_certified": 396,
+        "non_identifiable_answered": 146,
+        "parsimony_moved_answered": 111,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 402,
+        "reference_available_answered": 398,
+        "reference_certified": 245,
+        "reference_certified_answered": 242,
+        "response_equivalent": 198,
+        "identity": 0,
+        "dominance_claim": 225,
+        "positive_certified": 317,
+        "historical_functional": 393,
+        "historical_clause_answered": 393,
+        "historical_clause_total": 396,
+        "certified_dominance": 119,
+        "uncertified_comparison": 155,
+        "inconclusive_reference": 76,
+        "inconclusive_selected": 0,
+        "neither": 5,
+        "no_reference_answered": 0,
+        "stalled_answered": 2,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 60,
+        "warnings_answered": 398,
+        "outcome_classes": {
+          "certified_dominance": 119,
+          "response_equivalent": 198,
+          "inconclusive_reference_uncertified": 76,
+          "neither": 5
+        },
+        "termination_reasons": {
+          "converged": 396,
+          "stalled": 2
+        }
+      },
+      "coverage": {
+        "numerator": 398,
+        "denominator": 402,
+        "rate": 0.9900497512437811,
+        "ci95_low": 0.9746985216586993,
+        "ci95_high": 0.9961239299087098
+      },
+      "qualified_rate": {
+        "numerator": 179,
+        "denominator": 398,
+        "rate": 0.44974874371859297,
+        "ci95_low": 0.40158757798827555,
+        "ci95_high": 0.4988706770723394
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 198,
+        "denominator": 398,
+        "rate": 0.49748743718592964,
+        "ci95_low": 0.4486253674505672,
+        "ci95_high": 0.5463975453024635
+      },
+      "positive_certified_response": {
+        "numerator": 317,
+        "denominator": 398,
+        "rate": 0.7964824120603015,
+        "ci95_low": 0.7541812887359074,
+        "ci95_high": 0.8331150064064652
+      },
+      "historical_functional_rate": {
+        "numerator": 393,
+        "denominator": 398,
+        "rate": 0.9874371859296482,
+        "ci95_low": 0.9709326232360247,
+        "ci95_high": 0.9946223026760119
+      },
+      "historical_clause_rate": {
+        "numerator": 393,
+        "denominator": 398,
+        "rate": 0.9874371859296482,
+        "ci95_low": 0.9709326232360247,
+        "ci95_high": 0.9946223026760119
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 396,
+        "denominator": 402,
+        "rate": 0.9850746268656716,
+        "ci95_low": 0.9678243000605542,
+        "ci95_high": 0.9931420860087086
+      },
+      "certified_reference_dominance": {
+        "numerator": 119,
+        "denominator": 398,
+        "rate": 0.2989949748743719,
+        "ci95_low": 0.25611289954786415,
+        "ci95_high": 0.3457201206945952
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 119,
+        "denominator": 242,
+        "rate": 0.49173553719008267,
+        "ci95_low": 0.42937156733589016,
+        "ci95_high": 0.5543577840144147
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 155,
+        "denominator": 398,
+        "rate": 0.38944723618090454,
+        "ci95_low": 0.3428156195350886,
+        "ci95_high": 0.4381925415982641
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 146,
+        "denominator": 398,
+        "rate": 0.36683417085427134,
+        "ci95_low": 0.32096901172795383,
+        "ci95_high": 0.4152453641826754
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 111,
+        "denominator": 398,
+        "rate": 0.27889447236180903,
+        "ci95_low": 0.23711022413846417,
+        "ci95_high": 0.324906098128241
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 396,
+        "denominator": 398,
+        "rate": 0.9949748743718593,
+        "ci95_low": 0.9818653417770983,
+        "ci95_high": 0.998620845875846
+      },
+      "stalled_rate_answered": {
+        "numerator": 2,
+        "denominator": 398,
+        "rate": 0.005025125628140704,
+        "ci95_low": 0.0013791541241539636,
+        "ci95_high": 0.01813465822290171
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 398,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.009559637853117154
+      },
+      "bound_active_rate_answered": {
+        "numerator": 60,
+        "denominator": 398,
+        "rate": 0.1507537688442211,
+        "ci95_low": 0.118949312891093,
+        "ci95_high": 0.18923555978017975
+      }
+    },
+    "realhyfc-pem": {
+      "counts": {
+        "total": 30,
+        "answered": 27,
+        "qualified": 16,
+        "rejected": 3,
+        "candidate_exists": 30,
+        "no_candidate": 0,
+        "selection_certified": 26,
+        "non_identifiable_answered": 16,
+        "parsimony_moved_answered": 3,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 27,
+        "stalled_answered": 1,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 4,
+        "warnings_answered": 27,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "converged": 26,
+          "stalled": 1
+        }
+      },
+      "coverage": {
+        "numerator": 27,
+        "denominator": 30,
+        "rate": 0.9,
+        "ci95_low": 0.7437891742081593,
+        "ci95_high": 0.9654001112526658
+      },
+      "qualified_rate": {
+        "numerator": 16,
+        "denominator": 27,
+        "rate": 0.5925925925925926,
+        "ci95_low": 0.4072670096806468,
+        "ci95_high": 0.7548524292560443
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 30,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.11351339317396876
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 16,
+        "denominator": 27,
+        "rate": 0.5925925925925926,
+        "ci95_low": 0.4072670096806468,
+        "ci95_high": 0.7548524292560443
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 3,
+        "denominator": 27,
+        "rate": 0.1111111111111111,
+        "ci95_low": 0.038520348283098374,
+        "ci95_high": 0.2805780081827982
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 26,
+        "denominator": 27,
+        "rate": 0.9629629629629629,
+        "ci95_low": 0.8171653406642414,
+        "ci95_high": 0.9934318540192149
+      },
+      "stalled_rate_answered": {
+        "numerator": 1,
+        "denominator": 27,
+        "rate": 0.037037037037037035,
+        "ci95_low": 0.006568145980785103,
+        "ci95_high": 0.18283465933575843
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 27,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.12455502974186705
+      },
+      "bound_active_rate_answered": {
+        "numerator": 4,
+        "denominator": 27,
+        "rate": 0.14814814814814814,
+        "ci95_low": 0.05915927776244326,
+        "ci95_high": 0.3247868542781298
+      }
+    },
+    "single-dispersion": {
+      "counts": {
+        "total": 196,
+        "answered": 172,
+        "qualified": 78,
+        "rejected": 24,
+        "candidate_exists": 196,
+        "no_candidate": 0,
+        "selection_certified": 140,
+        "non_identifiable_answered": 76,
+        "parsimony_moved_answered": 22,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 196,
+        "reference_available_answered": 172,
+        "reference_certified": 178,
+        "reference_certified_answered": 159,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 172,
+        "positive_certified": 139,
+        "historical_functional": 172,
+        "historical_clause_answered": 172,
+        "historical_clause_total": 181,
+        "certified_dominance": 139,
+        "uncertified_comparison": 13,
+        "inconclusive_reference": 13,
+        "inconclusive_selected": 20,
+        "neither": 0,
+        "no_reference_answered": 0,
+        "stalled_answered": 21,
+        "iteration_cap_answered": 12,
+        "bound_active_answered": 32,
+        "warnings_answered": 172,
+        "outcome_classes": {
+          "certified_dominance": 139,
+          "inconclusive_selected_uncertified": 20,
+          "inconclusive_reference_uncertified": 13
+        },
+        "termination_reasons": {
+          "converged": 140,
+          "stalled": 21,
+          "iteration_cap": 11
+        }
+      },
+      "coverage": {
+        "numerator": 172,
+        "denominator": 196,
+        "rate": 0.8775510204081632,
+        "ci95_low": 0.8242692724242672,
+        "ci95_high": 0.9163177953112202
+      },
+      "qualified_rate": {
+        "numerator": 78,
+        "denominator": 172,
+        "rate": 0.45348837209302323,
+        "ci95_low": 0.38091568622803146,
+        "ci95_high": 0.5280932579236705
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 172,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0218461496307948
+      },
+      "positive_certified_response": {
+        "numerator": 139,
+        "denominator": 172,
+        "rate": 0.8081395348837209,
+        "ci95_low": 0.742819807420266,
+        "ci95_high": 0.8599959375747094
+      },
+      "historical_functional_rate": {
+        "numerator": 172,
+        "denominator": 172,
+        "rate": 1.0,
+        "ci95_low": 0.9781538503692052,
+        "ci95_high": 1.0
+      },
+      "historical_clause_rate": {
+        "numerator": 172,
+        "denominator": 172,
+        "rate": 1.0,
+        "ci95_low": 0.9781538503692052,
+        "ci95_high": 1.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 181,
+        "denominator": 196,
+        "rate": 0.923469387755102,
+        "ci95_low": 0.8775828549232166,
+        "ci95_high": 0.9530756129422623
+      },
+      "certified_reference_dominance": {
+        "numerator": 139,
+        "denominator": 172,
+        "rate": 0.8081395348837209,
+        "ci95_low": 0.742819807420266,
+        "ci95_high": 0.8599959375747094
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 139,
+        "denominator": 159,
+        "rate": 0.8742138364779874,
+        "ci95_low": 0.813694675345402,
+        "ci95_high": 0.9170774564065725
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 13,
+        "denominator": 172,
+        "rate": 0.0755813953488372,
+        "ci95_low": 0.04469943282297831,
+        "ci95_high": 0.125007182561301
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 76,
+        "denominator": 172,
+        "rate": 0.4418604651162791,
+        "ci95_low": 0.3697186963059759,
+        "ci95_high": 0.5165424838836515
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 22,
+        "denominator": 172,
+        "rate": 0.12790697674418605,
+        "ci95_low": 0.08600633448937976,
+        "ci95_high": 0.18606521872423498
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 140,
+        "denominator": 172,
+        "rate": 0.813953488372093,
+        "ci95_low": 0.7491700871321985,
+        "ci95_high": 0.8650195398438141
+      },
+      "stalled_rate_answered": {
+        "numerator": 21,
+        "denominator": 172,
+        "rate": 0.12209302325581395,
+        "ci95_low": 0.08125946043473074,
+        "ci95_high": 0.17943821079784672
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 12,
+        "denominator": 172,
+        "rate": 0.06976744186046512,
+        "ci95_low": 0.04035717039846793,
+        "ci95_high": 0.11797556300477413
+      },
+      "bound_active_rate_answered": {
+        "numerator": 32,
+        "denominator": 172,
+        "rate": 0.18604651162790697,
+        "ci95_low": 0.13498046015618598,
+        "ci95_high": 0.2508299128678015
+      }
+    },
+    "siox-pdms": {
+      "counts": {
+        "total": 13,
+        "answered": 13,
+        "qualified": 7,
+        "rejected": 0,
+        "candidate_exists": 13,
+        "no_candidate": 0,
+        "selection_certified": 12,
+        "non_identifiable_answered": 7,
+        "parsimony_moved_answered": 2,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 13,
+        "stalled_answered": 0,
+        "iteration_cap_answered": 1,
+        "bound_active_answered": 1,
+        "warnings_answered": 13,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "converged": 12,
+          "iteration_cap": 1
+        }
+      },
+      "coverage": {
+        "numerator": 13,
+        "denominator": 13,
+        "rate": 1.0,
+        "ci95_low": 0.7719046276458016,
+        "ci95_high": 0.9999999999999999
+      },
+      "qualified_rate": {
+        "numerator": 7,
+        "denominator": 13,
+        "rate": 0.5384615384615384,
+        "ci95_low": 0.29143795714506004,
+        "ci95_high": 0.7679393219046169
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 13,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.22809537235419838
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 7,
+        "denominator": 13,
+        "rate": 0.5384615384615384,
+        "ci95_low": 0.29143795714506004,
+        "ci95_high": 0.7679393219046169
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 2,
+        "denominator": 13,
+        "rate": 0.15384615384615385,
+        "ci95_low": 0.043258178358081184,
+        "ci95_high": 0.4223463101948254
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 12,
+        "denominator": 13,
+        "rate": 0.9230769230769231,
+        "ci95_low": 0.6668604907890041,
+        "ci95_high": 0.9862895787574435
+      },
+      "stalled_rate_answered": {
+        "numerator": 0,
+        "denominator": 13,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.22809537235419838
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 1,
+        "denominator": 13,
+        "rate": 0.07692307692307693,
+        "ci95_low": 0.013710421242556586,
+        "ci95_high": 0.3331395092109959
+      },
+      "bound_active_rate_answered": {
+        "numerator": 1,
+        "denominator": 13,
+        "rate": 0.07692307692307693,
+        "ci95_low": 0.013710421242556586,
+        "ci95_high": 0.3331395092109959
+      }
+    },
+    "wisconsin-panasonic": {
+      "counts": {
+        "total": 20,
+        "answered": 20,
+        "qualified": 7,
+        "rejected": 0,
+        "candidate_exists": 20,
+        "no_candidate": 0,
+        "selection_certified": 20,
+        "non_identifiable_answered": 6,
+        "parsimony_moved_answered": 1,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 20,
+        "stalled_answered": 0,
+        "iteration_cap_answered": 0,
+        "bound_active_answered": 3,
+        "warnings_answered": 20,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "converged": 20
+        }
+      },
+      "coverage": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0,
+        "ci95_low": 0.8388748419471806,
+        "ci95_high": 1.0
+      },
+      "qualified_rate": {
+        "numerator": 7,
+        "denominator": 20,
+        "rate": 0.35,
+        "ci95_low": 0.18119182410108206,
+        "ci95_high": 0.5671457233147638
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.16112515805281938
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 6,
+        "denominator": 20,
+        "rate": 0.3,
+        "ci95_low": 0.1454772448676043,
+        "ci95_high": 0.5189728183535235
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 1,
+        "denominator": 20,
+        "rate": 0.05,
+        "ci95_low": 0.008881448800795402,
+        "ci95_high": 0.23613119344674205
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0,
+        "ci95_low": 0.8388748419471806,
+        "ci95_high": 1.0
+      },
+      "stalled_rate_answered": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.16112515805281938
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 0,
+        "denominator": 20,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.16112515805281938
+      },
+      "bound_active_rate_answered": {
+        "numerator": 3,
+        "denominator": 20,
+        "rate": 0.15,
+        "ci95_low": 0.052368745896216595,
+        "ci95_high": 0.36041886474075696
+      }
+    }
+  },
+  "splits": {
+    "development": {
+      "counts": {
+        "total": 2962,
+        "answered": 2928,
+        "qualified": 1221,
+        "rejected": 34,
+        "candidate_exists": 2962,
+        "no_candidate": 0,
+        "selection_certified": 2622,
+        "non_identifiable_answered": 792,
+        "parsimony_moved_answered": 578,
+        "label_eligible": 1309,
+        "label_eligible_answered": 1309,
+        "exact_match": 706,
+        "canonical_match": 794,
+        "class_match": 836,
+        "reference_available": 2962,
+        "reference_available_answered": 2928,
+        "reference_certified": 2432,
+        "reference_certified_answered": 2405,
+        "response_equivalent": 1482,
+        "identity": 969,
+        "dominance_claim": 1551,
+        "positive_certified": 2474,
+        "historical_functional": 2891,
+        "historical_clause_answered": 2886,
+        "historical_clause_total": 2904,
+        "certified_dominance": 992,
+        "uncertified_comparison": 441,
+        "inconclusive_reference": 310,
+        "inconclusive_selected": 107,
+        "neither": 37,
+        "no_reference_answered": 0,
+        "stalled_answered": 151,
+        "iteration_cap_answered": 156,
+        "bound_active_answered": 282,
+        "warnings_answered": 2928,
+        "outcome_classes": {
+          "inconclusive_reference_uncertified": 310,
+          "identity": 969,
+          "response_equivalent": 513,
+          "inconclusive_selected_uncertified": 107,
+          "certified_dominance": 992,
+          "neither": 37
+        },
+        "termination_reasons": {
+          "stalled": 151,
+          "converged": 2622,
+          "iteration_cap": 155
+        }
+      },
+      "coverage": {
+        "numerator": 2928,
+        "denominator": 2962,
+        "rate": 0.9885212694125591,
+        "ci95_low": 0.9840029888313818,
+        "ci95_high": 0.9917740512369501
+      },
+      "qualified_rate": {
+        "numerator": 1221,
+        "denominator": 2928,
+        "rate": 0.41700819672131145,
+        "ci95_low": 0.3992689423129072,
+        "ci95_high": 0.4349649319172877
+      },
+      "exact_label_agreement": {
+        "numerator": 706,
+        "denominator": 1309,
+        "rate": 0.5393430099312452,
+        "ci95_low": 0.5122649483350582,
+        "ci95_high": 0.5661908311560339
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 794,
+        "denominator": 1309,
+        "rate": 0.6065699006875478,
+        "ci95_low": 0.579831159106291,
+        "ci95_high": 0.6326849814569584
+      },
+      "conditional_class_agreement": {
+        "numerator": 836,
+        "denominator": 1309,
+        "rate": 0.6386554621848739,
+        "ci95_low": 0.6122607851058814,
+        "ci95_high": 0.664238709605443
+      },
+      "conditional_response_equivalence": {
+        "numerator": 1482,
+        "denominator": 2928,
+        "rate": 0.5061475409836066,
+        "ci95_low": 0.4880421326659152,
+        "ci95_high": 0.5242368396133298
+      },
+      "positive_certified_response": {
+        "numerator": 2474,
+        "denominator": 2928,
+        "rate": 0.8449453551912568,
+        "ci95_low": 0.8313836875126256,
+        "ci95_high": 0.8576030903783337
+      },
+      "historical_functional_rate": {
+        "numerator": 2891,
+        "denominator": 2928,
+        "rate": 0.987363387978142,
+        "ci95_low": 0.9826314421661385,
+        "ci95_high": 0.9908181935273258
+      },
+      "historical_clause_rate": {
+        "numerator": 2886,
+        "denominator": 2928,
+        "rate": 0.985655737704918,
+        "ci95_low": 0.9806685476378894,
+        "ci95_high": 0.9893702624224514
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 2904,
+        "denominator": 2962,
+        "rate": 0.9804186360567184,
+        "ci95_low": 0.9747711433240532,
+        "ci95_high": 0.9848216196457021
+      },
+      "certified_reference_dominance": {
+        "numerator": 992,
+        "denominator": 2928,
+        "rate": 0.33879781420765026,
+        "ci95_low": 0.32187544317968153,
+        "ci95_high": 0.3561426170534543
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 992,
+        "denominator": 2405,
+        "rate": 0.4124740124740125,
+        "ci95_low": 0.3929543512038522,
+        "ci95_high": 0.4322728348949329
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 441,
+        "denominator": 2928,
+        "rate": 0.15061475409836064,
+        "ci95_low": 0.1381176014525738,
+        "ci95_high": 0.1640274740103455
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 792,
+        "denominator": 2928,
+        "rate": 0.27049180327868855,
+        "ci95_low": 0.25471030006207845,
+        "ci95_high": 0.286874734846115
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 578,
+        "denominator": 2928,
+        "rate": 0.19740437158469945,
+        "ci95_low": 0.1833873640505802,
+        "ci95_high": 0.21221433375992466
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 2622,
+        "denominator": 2928,
+        "rate": 0.8954918032786885,
+        "ci95_low": 0.8838880176225598,
+        "ci95_high": 0.906059199008857
+      },
+      "stalled_rate_answered": {
+        "numerator": 151,
+        "denominator": 2928,
+        "rate": 0.05157103825136612,
+        "ci95_low": 0.044131658659919595,
+        "ci95_high": 0.060185530081833166
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 156,
+        "denominator": 2928,
+        "rate": 0.05327868852459016,
+        "ci95_low": 0.04571342852123971,
+        "ci95_high": 0.062014585853636596
+      },
+      "bound_active_rate_answered": {
+        "numerator": 282,
+        "denominator": 2928,
+        "rate": 0.09631147540983606,
+        "ci95_low": 0.08614842548016054,
+        "ci95_high": 0.10753239484942954
+      }
+    },
+    "external_unlabeled": {
+      "counts": {
+        "total": 629,
+        "answered": 626,
+        "qualified": 208,
+        "rejected": 3,
+        "candidate_exists": 629,
+        "no_candidate": 0,
+        "selection_certified": 570,
+        "non_identifiable_answered": 187,
+        "parsimony_moved_answered": 56,
+        "label_eligible": 0,
+        "label_eligible_answered": 0,
+        "exact_match": 0,
+        "canonical_match": 0,
+        "class_match": 0,
+        "reference_available": 0,
+        "reference_available_answered": 0,
+        "reference_certified": 0,
+        "reference_certified_answered": 0,
+        "response_equivalent": 0,
+        "identity": 0,
+        "dominance_claim": 0,
+        "positive_certified": 0,
+        "historical_functional": 0,
+        "historical_clause_answered": 0,
+        "historical_clause_total": 0,
+        "certified_dominance": 0,
+        "uncertified_comparison": 0,
+        "inconclusive_reference": 0,
+        "inconclusive_selected": 0,
+        "neither": 0,
+        "no_reference_answered": 626,
+        "stalled_answered": 48,
+        "iteration_cap_answered": 8,
+        "bound_active_answered": 86,
+        "warnings_answered": 626,
+        "outcome_classes": {},
+        "termination_reasons": {
+          "stalled": 48,
+          "converged": 570,
+          "iteration_cap": 8
+        }
+      },
+      "coverage": {
+        "numerator": 626,
+        "denominator": 629,
+        "rate": 0.9952305246422893,
+        "ci95_low": 0.9860721265994709,
+        "ci95_high": 0.9983766501304329
+      },
+      "qualified_rate": {
+        "numerator": 208,
+        "denominator": 626,
+        "rate": 0.33226837060702874,
+        "ci95_low": 0.2964915499646454,
+        "ci95_high": 0.3700912113651646
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_class_agreement": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "conditional_response_equivalence": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "positive_certified_response": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_functional_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 0,
+        "denominator": 629,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.006070175661140658
+      },
+      "certified_reference_dominance": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 187,
+        "denominator": 626,
+        "rate": 0.2987220447284345,
+        "ci95_low": 0.2641839201485535,
+        "ci95_high": 0.33571539344721846
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 56,
+        "denominator": 626,
+        "rate": 0.08945686900958466,
+        "ci95_low": 0.06953165441513998,
+        "ci95_high": 0.11438996141115695
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 570,
+        "denominator": 626,
+        "rate": 0.9105431309904153,
+        "ci95_low": 0.885610038588843,
+        "ci95_high": 0.9304683455848599
+      },
+      "stalled_rate_answered": {
+        "numerator": 48,
+        "denominator": 626,
+        "rate": 0.07667731629392971,
+        "ci95_low": 0.05831955195398529,
+        "ci95_high": 0.10019884568791622
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 8,
+        "denominator": 626,
+        "rate": 0.012779552715654952,
+        "ci95_low": 0.006489514779145875,
+        "ci95_high": 0.025012791940778503
+      },
+      "bound_active_rate_answered": {
+        "numerator": 86,
+        "denominator": 626,
+        "rate": 0.13738019169329074,
+        "ci95_low": 0.1126163843201557,
+        "ci95_high": 0.16656729969762407
+      }
+    },
+    "internal_held_out": {
+      "counts": {
+        "total": 80,
+        "answered": 80,
+        "qualified": 24,
+        "rejected": 0,
+        "candidate_exists": 80,
+        "no_candidate": 0,
+        "selection_certified": 41,
+        "non_identifiable_answered": 19,
+        "parsimony_moved_answered": 6,
+        "label_eligible": 80,
+        "label_eligible_answered": 80,
+        "exact_match": 0,
+        "canonical_match": 24,
+        "class_match": 35,
+        "reference_available": 80,
+        "reference_available_answered": 80,
+        "reference_certified": 12,
+        "reference_certified_answered": 12,
+        "response_equivalent": 24,
+        "identity": 0,
+        "dominance_claim": 77,
+        "positive_certified": 26,
+        "historical_functional": 79,
+        "historical_clause_answered": 79,
+        "historical_clause_total": 79,
+        "certified_dominance": 2,
+        "uncertified_comparison": 49,
+        "inconclusive_reference": 49,
+        "inconclusive_selected": 4,
+        "neither": 1,
+        "no_reference_answered": 0,
+        "stalled_answered": 18,
+        "iteration_cap_answered": 21,
+        "bound_active_answered": 12,
+        "warnings_answered": 80,
+        "outcome_classes": {
+          "inconclusive_reference_uncertified": 49,
+          "response_equivalent": 24,
+          "certified_dominance": 2,
+          "inconclusive_selected_uncertified": 4,
+          "neither": 1
+        },
+        "termination_reasons": {
+          "converged": 41,
+          "stalled": 18,
+          "iteration_cap": 21
+        }
+      },
+      "coverage": {
+        "numerator": 80,
+        "denominator": 80,
+        "rate": 1.0,
+        "ci95_low": 0.9541818704644728,
+        "ci95_high": 0.9999999999999999
+      },
+      "qualified_rate": {
+        "numerator": 24,
+        "denominator": 80,
+        "rate": 0.3,
+        "ci95_low": 0.2106457126008134,
+        "ci95_high": 0.40768153921339734
+      },
+      "exact_label_agreement": {
+        "numerator": 0,
+        "denominator": 80,
+        "rate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0458181295355271
+      },
+      "conditional_canonical_agreement": {
+        "numerator": 24,
+        "denominator": 80,
+        "rate": 0.3,
+        "ci95_low": 0.2106457126008134,
+        "ci95_high": 0.40768153921339734
+      },
+      "conditional_class_agreement": {
+        "numerator": 35,
+        "denominator": 80,
+        "rate": 0.4375,
+        "ci95_low": 0.33413860916143806,
+        "ci95_high": 0.5465886570305026
+      },
+      "conditional_response_equivalence": {
+        "numerator": 24,
+        "denominator": 80,
+        "rate": 0.3,
+        "ci95_low": 0.2106457126008134,
+        "ci95_high": 0.40768153921339734
+      },
+      "positive_certified_response": {
+        "numerator": 26,
+        "denominator": 80,
+        "rate": 0.325,
+        "ci95_low": 0.2324416184435817,
+        "ci95_high": 0.4335947268938527
+      },
+      "historical_functional_rate": {
+        "numerator": 79,
+        "denominator": 80,
+        "rate": 0.9875,
+        "ci95_low": 0.9325372992233133,
+        "ci95_high": 0.9977900244795476
+      },
+      "historical_clause_rate": {
+        "numerator": 79,
+        "denominator": 80,
+        "rate": 0.9875,
+        "ci95_low": 0.9325372992233133,
+        "ci95_high": 0.9977900244795476
+      },
+      "historical_clause_rate_all_reports": {
+        "numerator": 79,
+        "denominator": 80,
+        "rate": 0.9875,
+        "ci95_low": 0.9325372992233133,
+        "ci95_high": 0.9977900244795476
+      },
+      "certified_reference_dominance": {
+        "numerator": 2,
+        "denominator": 80,
+        "rate": 0.025,
+        "ci95_low": 0.006882893202970648,
+        "ci95_high": 0.0866443298557801
+      },
+      "certified_dominance_among_certified": {
+        "numerator": 2,
+        "denominator": 12,
+        "rate": 0.16666666666666666,
+        "ci95_low": 0.04696514218385378,
+        "ci95_high": 0.4480308622529734
+      },
+      "unresolved_comparison_rate": {
+        "numerator": 49,
+        "denominator": 80,
+        "rate": 0.6125,
+        "ci95_low": 0.5029365721075572,
+        "ci95_high": 0.7117543487469493
+      },
+      "non_identifiable_rate_answered": {
+        "numerator": 19,
+        "denominator": 80,
+        "rate": 0.2375,
+        "ci95_low": 0.15764672866774618,
+        "ci95_high": 0.34140778933840543
+      },
+      "parsimony_moved_rate_answered": {
+        "numerator": 6,
+        "denominator": 80,
+        "rate": 0.075,
+        "ci95_low": 0.03482524929300514,
+        "ci95_high": 0.15412016081219287
+      },
+      "selection_certified_rate_answered": {
+        "numerator": 41,
+        "denominator": 80,
+        "rate": 0.5125,
+        "ci95_low": 0.40493334216542254,
+        "ci95_high": 0.6189212045961893
+      },
+      "stalled_rate_answered": {
+        "numerator": 18,
+        "denominator": 80,
+        "rate": 0.225,
+        "ci95_low": 0.14733207340846635,
+        "ci95_high": 0.3278678978360735
+      },
+      "iteration_cap_rate_answered": {
+        "numerator": 21,
+        "denominator": 80,
+        "rate": 0.2625,
+        "ci95_low": 0.1785740148850936,
+        "ci95_high": 0.36818959664428175
+      },
+      "bound_active_rate_answered": {
+        "numerator": 12,
+        "denominator": 80,
+        "rate": 0.15,
+        "ci95_low": 0.08794040506163547,
+        "ci95_high": 0.24413228561323347
+      }
+    }
+  },
+  "pooled": {
+    "counts": {
+      "total": 3671,
+      "answered": 3634,
+      "qualified": 1453,
+      "rejected": 37,
+      "candidate_exists": 3671,
+      "no_candidate": 0,
+      "selection_certified": 3233,
+      "non_identifiable_answered": 998,
+      "parsimony_moved_answered": 640,
+      "label_eligible": 1389,
+      "label_eligible_answered": 1389,
+      "exact_match": 706,
+      "canonical_match": 818,
+      "class_match": 871,
+      "reference_available": 3042,
+      "reference_available_answered": 3008,
+      "reference_certified": 2444,
+      "reference_certified_answered": 2417,
+      "response_equivalent": 1506,
+      "identity": 969,
+      "dominance_claim": 1628,
+      "positive_certified": 2500,
+      "historical_functional": 2970,
+      "historical_clause_answered": 2965,
+      "historical_clause_total": 2983,
+      "certified_dominance": 994,
+      "uncertified_comparison": 490,
+      "inconclusive_reference": 359,
+      "inconclusive_selected": 111,
+      "neither": 38,
+      "no_reference_answered": 626,
+      "stalled_answered": 217,
+      "iteration_cap_answered": 185,
+      "bound_active_answered": 380,
+      "warnings_answered": 3634,
+      "outcome_classes": {
+        "inconclusive_reference_uncertified": 359,
+        "identity": 969,
+        "response_equivalent": 537,
+        "inconclusive_selected_uncertified": 111,
+        "certified_dominance": 994,
+        "neither": 38
+      },
+      "termination_reasons": {
+        "stalled": 217,
+        "converged": 3233,
+        "iteration_cap": 184
+      }
+    },
+    "coverage": {
+      "numerator": 3634,
+      "denominator": 3671,
+      "rate": 0.989921002451648,
+      "ci95_low": 0.9861389955542864,
+      "ci95_high": 0.9926787412942376
+    },
+    "qualified_rate": {
+      "numerator": 1453,
+      "denominator": 3634,
+      "rate": 0.39983489268024214,
+      "ci95_low": 0.38402182081664765,
+      "ci95_high": 0.41585950764674245
+    },
+    "exact_label_agreement": {
+      "numerator": 706,
+      "denominator": 1389,
+      "rate": 0.5082793376529877,
+      "ci95_low": 0.48200175431718034,
+      "ci95_high": 0.5345112521376056
+    },
+    "conditional_canonical_agreement": {
+      "numerator": 818,
+      "denominator": 1389,
+      "rate": 0.5889128869690424,
+      "ci95_low": 0.5628266681750826,
+      "ci95_high": 0.6145086620132738
+    },
+    "conditional_class_agreement": {
+      "numerator": 871,
+      "denominator": 1389,
+      "rate": 0.6270698344132469,
+      "ci95_low": 0.6013207446840962,
+      "ci95_high": 0.6521180065567533
+    },
+    "conditional_response_equivalence": {
+      "numerator": 1506,
+      "denominator": 3008,
+      "rate": 0.5006648936170213,
+      "ci95_low": 0.48280732683175503,
+      "ci95_high": 0.5185207643226731
+    },
+    "positive_certified_response": {
+      "numerator": 2500,
+      "denominator": 3008,
+      "rate": 0.8311170212765957,
+      "ci95_low": 0.8173080354975941,
+      "ci95_high": 0.8440813594076675
+    },
+    "historical_functional_rate": {
+      "numerator": 2970,
+      "denominator": 3008,
+      "rate": 0.9873670212765957,
+      "ci95_low": 0.9827086263139149,
+      "ci95_high": 0.9907821898819824
+    },
+    "historical_clause_rate": {
+      "numerator": 2965,
+      "denominator": 3008,
+      "rate": 0.9857047872340425,
+      "ci95_low": 0.9808009056366731,
+      "ci95_high": 0.9893696826731537
+    },
+    "historical_clause_rate_all_reports": {
+      "numerator": 2983,
+      "denominator": 3671,
+      "rate": 0.8125851266684827,
+      "ci95_low": 0.7996368728080475,
+      "ci95_high": 0.8248798650477663
+    },
+    "certified_reference_dominance": {
+      "numerator": 994,
+      "denominator": 3008,
+      "rate": 0.3304521276595745,
+      "ci95_low": 0.3138682296368417,
+      "ci95_high": 0.34746852598395794
+    },
+    "certified_dominance_among_certified": {
+      "numerator": 994,
+      "denominator": 2417,
+      "rate": 0.4112536201903186,
+      "ci95_low": 0.39179268319425853,
+      "ci95_high": 0.43099620765322977
+    },
+    "unresolved_comparison_rate": {
+      "numerator": 490,
+      "denominator": 3008,
+      "rate": 0.16289893617021275,
+      "ci95_low": 0.15013384997356055,
+      "ci95_high": 0.17652393473132338
+    },
+    "non_identifiable_rate_answered": {
+      "numerator": 998,
+      "denominator": 3634,
+      "rate": 0.2746285085305449,
+      "ci95_low": 0.26036082712895675,
+      "ci95_high": 0.28937216191367127
+    },
+    "parsimony_moved_rate_answered": {
+      "numerator": 640,
+      "denominator": 3634,
+      "rate": 0.17611447440836545,
+      "ci95_low": 0.16407357368265066,
+      "ci95_high": 0.1888394032443005
+    },
+    "selection_certified_rate_answered": {
+      "numerator": 3233,
+      "denominator": 3634,
+      "rate": 0.8896532746285085,
+      "ci95_low": 0.8790518941291342,
+      "ci95_high": 0.8994317292110842
+    },
+    "stalled_rate_answered": {
+      "numerator": 217,
+      "denominator": 3634,
+      "rate": 0.05971381397908641,
+      "ci95_low": 0.052464668703047855,
+      "ci95_high": 0.06789281904811774
+    },
+    "iteration_cap_rate_answered": {
+      "numerator": 185,
+      "denominator": 3634,
+      "rate": 0.05090809025866813,
+      "ci95_low": 0.04422370720450407,
+      "ci95_high": 0.058540930301684835
+    },
+    "bound_active_rate_answered": {
+      "numerator": 380,
+      "denominator": 3634,
+      "rate": 0.10456796917996698,
+      "ci95_low": 0.09503321164952622,
+      "ci95_high": 0.11493785703698939
+    }
+  },
+  "banks_meta": {
+    "batterydev-all": {
+      "split": "internal_held_out",
+      "domain": "batteries",
+      "role": "internal-held-out-family",
+      "reports": 80,
+      "truth_rows": 9327,
+      "label_eligible": true
+    },
+    "batterydev500": {
+      "split": "development",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "reports": 504,
+      "truth_rows": 504,
+      "label_eligible": true
+    },
+    "bronze-conservation": {
+      "split": "external_unlabeled",
+      "domain": "conservation",
+      "role": "external-unlabeled",
+      "reports": 38,
+      "truth_rows": 84,
+      "label_eligible": false
+    },
+    "buchicchio": {
+      "split": "external_unlabeled",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "reports": 80,
+      "truth_rows": 240,
+      "label_eligible": false
+    },
+    "cobalt-corrosion": {
+      "split": "external_unlabeled",
+      "domain": "corrosion",
+      "role": "external-unlabeled",
+      "reports": 8,
+      "truth_rows": 13,
+      "label_eligible": false
+    },
+    "corrosion-bayesian-sets": {
+      "split": "development",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "reports": 299,
+      "truth_rows": 3000,
+      "label_eligible": true
+    },
+    "frozen500": {
+      "split": "development",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "reports": 512,
+      "truth_rows": 512,
+      "label_eligible": true
+    },
+    "galeotti-lipo": {
+      "split": "development",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "reports": 549,
+      "truth_rows": 549,
+      "label_eligible": false
+    },
+    "leonardi-18650q": {
+      "split": "development",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "reports": 500,
+      "truth_rows": 500,
+      "label_eligible": false
+    },
+    "mustafa-lfp": {
+      "split": "external_unlabeled",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "reports": 440,
+      "truth_rows": 440,
+      "label_eligible": false
+    },
+    "nrel-capacity-eis": {
+      "split": "development",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "reports": 402,
+      "truth_rows": 402,
+      "label_eligible": false
+    },
+    "realhyfc-pem": {
+      "split": "external_unlabeled",
+      "domain": "fuel-cells",
+      "role": "external-unlabeled",
+      "reports": 30,
+      "truth_rows": 30,
+      "label_eligible": false
+    },
+    "single-dispersion": {
+      "split": "development",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "reports": 196,
+      "truth_rows": 1457,
+      "label_eligible": false
+    },
+    "siox-pdms": {
+      "split": "external_unlabeled",
+      "domain": "sensors",
+      "role": "external-unlabeled",
+      "reports": 13,
+      "truth_rows": 13,
+      "label_eligible": false
+    },
+    "wisconsin-panasonic": {
+      "split": "external_unlabeled",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "reports": 20,
+      "truth_rows": 58,
+      "label_eligible": false
+    }
+  }
+}

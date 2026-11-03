@@ -1,0 +1,49 @@
+{
+  "campaign": "v3.1-prospective-confirmation",
+  "sample": 150,
+  "ok": 150,
+  "answered": 145,
+  "coverage": 0.9666666666666667,
+  "labelled": 9,
+  "top1_truth": 9,
+  "top3_truth": 9,
+  "top5_truth": 9,
+  "mrr": 1.0,
+  "median_test_rmse": 0.004884340497599146,
+  "reason_code_completeness": 1.0,
+  "data_invalid": 0,
+  "train_subset_insufficient": 5,
+  "states": {
+    "stable_selection": 1,
+    "topology_dependent": 51,
+    "prediction_unstable": 52,
+    "parameters_not_identifiable": 36,
+    "predictively_equivalent": 5,
+    "train_subset_insufficient": 5
+  },
+  "train_states": {
+    "sufficient": 83,
+    "marginal": 62,
+    "insufficient": 5
+  },
+  "domains": {
+    "batteries": 109,
+    "conservation": 3,
+    "corrosion": 15,
+    "synthetic": 18,
+    "fuel-cells": 3,
+    "sensors": 2
+  },
+  "status": {
+    "ok": 150
+  },
+  "gates": {
+    "coverage": true,
+    "prediction": true,
+    "reason_codes": true
+  },
+  "gate_pass": true,
+  "top5_secondary": true,
+  "notes": "V3.1 prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
+  "opened_set": false
+}

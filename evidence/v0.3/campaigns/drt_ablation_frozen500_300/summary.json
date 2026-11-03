@@ -1,0 +1,64 @@
+{
+  "campaign": "drt-candidate-source-ablation",
+  "sample": 304,
+  "source": "frozen500",
+  "starts": 128,
+  "prediction": false,
+  "arms": [
+    "default",
+    "no-drt"
+  ],
+  "runs": 608,
+  "successful": 608,
+  "status": {
+    "ok": 608
+  },
+  "by_arm": {
+    "default": {
+      "runs": 304,
+      "median_candidates": 17.0,
+      "median_best_aicc": -900.2298926125677,
+      "median_relative_rmse": 0.005513391380571654,
+      "median_duration_ms": 375.0,
+      "abstentions": 0,
+      "labelled": 304,
+      "top1_truth": 223,
+      "top5_recall": 229,
+      "median_test_rmse": null
+    },
+    "no-drt": {
+      "runs": 304,
+      "median_candidates": 14.0,
+      "median_best_aicc": -899.589217791533,
+      "median_relative_rmse": 0.005514134463337026,
+      "median_duration_ms": 348.0,
+      "abstentions": 0,
+      "labelled": 304,
+      "top1_truth": 197,
+      "top5_recall": 202,
+      "median_test_rmse": null
+    }
+  },
+  "paired_best_aicc_no_drt_vs_default": {
+    "better_aicc": 7,
+    "worse": 38,
+    "tie": 259,
+    "top5_cases": 304,
+    "top5_default": 229,
+    "top5_no_drt": 202,
+    "test_rmse_cases": 0,
+    "test_rmse_default_better": 0,
+    "test_rmse_no_drt_better": 0,
+    "test_rmse_tie": 0
+  },
+  "agreement": {
+    "same_selected": 249,
+    "same_canonical": 275,
+    "same_class": 259,
+    "runs": 304,
+    "same_selected_fraction": 0.819078947368421,
+    "same_canonical_fraction": 0.9046052631578947,
+    "same_class_fraction": 0.8519736842105263
+  },
+  "notes": "128 starts, quick candidate set, 304 frozen500 spectra; DRT source and structural search disabled in the no-drt arm."
+}

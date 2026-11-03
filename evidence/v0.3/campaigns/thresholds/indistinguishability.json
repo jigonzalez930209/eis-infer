@@ -1,0 +1,27 @@
+{
+  "_provenance": {
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "ef1ead81ae781a1b44534c283de150b92f7e03a4ac467eecad8671a644999fe0",
+    "generated_at": "2026-11-03T10:01:00+00:00",
+    "operation_type": "indistinguishability-recompute",
+    "refit": false,
+    "rerank": false,
+    "evaluation_version": "1.0.0"
+  },
+  "historical_max_vs_selected_rms": {},
+  "noise_normalized": {
+    "1.0": {},
+    "2.0": {},
+    "3.0": {}
+  },
+  "rms_vs_rms": {
+    "0.01": {},
+    "0.02": {},
+    "0.05": {},
+    "0.1": {},
+    "0.15": {}
+  },
+  "median_max_relative": {},
+  "note": "The comparison is selected vs next distinct topology from the same stored report. The predictive alternative is the frequency-holdout experiment, not this table."
+}

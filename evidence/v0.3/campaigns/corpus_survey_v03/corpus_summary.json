@@ -1,0 +1,673 @@
+{
+  "date": "2026-11-03T01:46:34Z",
+  "seconds": 6024.0,
+  "spectra": 142691,
+  "answered": 132686,
+  "abstained": 10005,
+  "errors": 0,
+  "abstention_percent": 7.01,
+  "trace": true,
+  "banks": {
+    "ammonia-gas-sensor": {
+      "n": 80,
+      "answered": 21,
+      "abstained": 59,
+      "errors": 0,
+      "hints": 1120,
+      "top_hints": {
+        "DECISION_ABSTAIN": 59,
+        "COVERAGE_LOW_FREQUENCY": 7,
+        "QC_DRIFT": 14
+      }
+    },
+    "batterydev-all": {
+      "n": 9327,
+      "answered": 9250,
+      "abstained": 77,
+      "errors": 0,
+      "hints": 79347,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 5393,
+        "QC_OUTLIERS": 628,
+        "QC_ABRUPT_CHANGE": 9,
+        "QC_DRIFT": 1960,
+        "FIT_CORRELATED": 210,
+        "DESIGN_NEXT_MEASUREMENT": 211,
+        "DECISION_QUALIFIED": 613,
+        "EXPERIMENT_REFERENCE": 15,
+        "DRT_RESIDUAL": 83,
+        "RANKING_WEAK": 87,
+        "DECISION_ABSTAIN": 77,
+        "DRT_INDUCTIVE": 1,
+        "DRT_UNSTABLE_PEAKS": 6,
+        "DRT_NO_PEAKS": 5,
+        "FIT_COVARIANCE_MISSING": 3,
+        "DRT_MANY_PEAKS": 25,
+        "FIT_POOR": 1
+      }
+    },
+    "batterydev-unlabeled": {
+      "n": 18568,
+      "answered": 18416,
+      "abstained": 152,
+      "errors": 0,
+      "hints": 163039,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 14051,
+        "QC_DRIFT": 3940,
+        "DESIGN_NEXT_MEASUREMENT": 424,
+        "DECISION_ABSTAIN": 152,
+        "FIT_POOR": 1
+      }
+    },
+    "batterydev500": {
+      "n": 504,
+      "answered": 497,
+      "abstained": 7,
+      "errors": 0,
+      "hints": 4292,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 299,
+        "QC_DRIFT": 95,
+        "QC_OUTLIERS": 28,
+        "DESIGN_NEXT_MEASUREMENT": 9,
+        "DECISION_QUALIFIED": 40,
+        "FIT_CORRELATED": 14,
+        "DRT_RESIDUAL": 5,
+        "DECISION_ABSTAIN": 7,
+        "QC_ABRUPT_CHANGE": 1,
+        "RANKING_WEAK": 3,
+        "DRT_MANY_PEAKS": 1,
+        "EXPERIMENT_REFERENCE": 1,
+        "FIT_COVARIANCE_MISSING": 1
+      }
+    },
+    "bronze-conservation": {
+      "n": 84,
+      "answered": 79,
+      "abstained": 5,
+      "errors": 0,
+      "hints": 811,
+      "top_hints": {
+        "DECISION_QUALIFIED": 43,
+        "QC_OUTLIERS": 21,
+        "DECISION_ABSTAIN": 5,
+        "QC_DRIFT": 10,
+        "DESIGN_NEXT_MEASUREMENT": 3,
+        "DRT_RESIDUAL": 1,
+        "FIT_CORRELATED": 1
+      }
+    },
+    "buchicchio-allsoc": {
+      "n": 130,
+      "answered": 130,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 1351,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 103,
+        "DESIGN_NEXT_MEASUREMENT": 11,
+        "QC_DRIFT": 16
+      }
+    },
+    "buchicchio": {
+      "n": 240,
+      "answered": 240,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 2347,
+      "top_hints": {
+        "QC_DRIFT": 43,
+        "COVERAGE_LOW_FREQUENCY": 183,
+        "DESIGN_NEXT_MEASUREMENT": 14
+      }
+    },
+    "candida-aptasensor": {
+      "n": 945,
+      "answered": 944,
+      "abstained": 1,
+      "errors": 0,
+      "hints": 8135,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 134,
+        "QC_DRIFT": 794,
+        "DESIGN_NEXT_MEASUREMENT": 16,
+        "DECISION_ABSTAIN": 1
+      }
+    },
+    "carbon-microelectrode-eis": {
+      "n": 1,
+      "answered": 1,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 6,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 1
+      }
+    },
+    "cavallaro-pathogens": {
+      "n": 84,
+      "answered": 46,
+      "abstained": 38,
+      "errors": 0,
+      "hints": 1080,
+      "top_hints": {
+        "DECISION_QUALIFIED": 46,
+        "DECISION_ABSTAIN": 38
+      }
+    },
+    "cobalt-corrosion": {
+      "n": 13,
+      "answered": 7,
+      "abstained": 6,
+      "errors": 0,
+      "hints": 135,
+      "top_hints": {
+        "QC_DRIFT": 2,
+        "DECISION_ABSTAIN": 6,
+        "DRT_MANY_PEAKS": 1,
+        "QC_OUTLIERS": 2,
+        "DRT_UNSTABLE_PEAKS": 2
+      }
+    },
+    "copper-inhibitors": {
+      "n": 4,
+      "answered": 4,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 29,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 4
+      }
+    },
+    "corrosion-bayesian-sets": {
+      "n": 3000,
+      "answered": 2982,
+      "abstained": 18,
+      "errors": 0,
+      "hints": 44712,
+      "top_hints": {
+        "FIT_POOR": 337,
+        "QC_DRIFT": 854,
+        "DESIGN_NEXT_MEASUREMENT": 40,
+        "DECISION_ABSTAIN": 18,
+        "DECISION_QUALIFIED": 1702,
+        "EXPERIMENT_AMPLITUDE": 11,
+        "EXPERIMENT_REPLICATE": 38
+      }
+    },
+    "corrosion-bayesian": {
+      "n": 3,
+      "answered": 0,
+      "abstained": 3,
+      "errors": 0,
+      "hints": 39,
+      "top_hints": {
+        "DECISION_ABSTAIN": 3
+      }
+    },
+    "eis-gpt": {
+      "n": 81000,
+      "answered": 80644,
+      "abstained": 356,
+      "errors": 0,
+      "hints": 695668,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 68323,
+        "QC_DRIFT": 10901,
+        "DESIGN_NEXT_MEASUREMENT": 1420,
+        "DECISION_ABSTAIN": 356
+      }
+    },
+    "flexum-soec": {
+      "n": 108,
+      "answered": 107,
+      "abstained": 1,
+      "errors": 0,
+      "hints": 1124,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 77,
+        "QC_DRIFT": 23,
+        "DESIGN_NEXT_MEASUREMENT": 7,
+        "DECISION_ABSTAIN": 1
+      }
+    },
+    "frozen500": {
+      "n": 512,
+      "answered": 511,
+      "abstained": 1,
+      "errors": 0,
+      "hints": 3043,
+      "top_hints": {
+        "DRT_RESIDUAL": 115,
+        "RANKING_WEAK": 30,
+        "DECISION_QUALIFIED": 51,
+        "QC_DRIFT": 118,
+        "DRT_NO_PEAKS": 10,
+        "DRT_UNSTABLE_PEAKS": 53,
+        "DESIGN_NEXT_MEASUREMENT": 31,
+        "DRT_MANY_PEAKS": 31,
+        "QC_OUTLIERS": 5,
+        "EXPERIMENT_REFERENCE": 24,
+        "DECISION_ABSTAIN": 1,
+        "FIT_CORRELATED": 32,
+        "DRT_INDUCTIVE": 11
+      }
+    },
+    "galeotti-lipo": {
+      "n": 549,
+      "answered": 549,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 5463,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 167,
+        "QC_DRIFT": 364,
+        "DESIGN_NEXT_MEASUREMENT": 18
+      }
+    },
+    "gas-evolution-eis": {
+      "n": 4,
+      "answered": 4,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 42,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 3,
+        "QC_DRIFT": 1
+      }
+    },
+    "graphene-epoxy-corrosion": {
+      "n": 18,
+      "answered": 12,
+      "abstained": 6,
+      "errors": 0,
+      "hints": 174,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 7,
+        "DECISION_ABSTAIN": 6,
+        "DECISION_QUALIFIED": 4,
+        "RANKING_WEAK": 1
+      }
+    },
+    "impedance-mixed": {
+      "n": 3,
+      "answered": 3,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 17,
+      "top_hints": {
+        "FIT_CORRELATED": 1,
+        "DRT_UNSTABLE_PEAKS": 1,
+        "QC_DRIFT": 1
+      }
+    },
+    "jaric-mmp2": {
+      "n": 84,
+      "answered": 84,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 806,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 68,
+        "DESIGN_NEXT_MEASUREMENT": 7,
+        "QC_DRIFT": 9
+      }
+    },
+    "kana-aptasensor": {
+      "n": 3,
+      "answered": 3,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 48,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 3
+      }
+    },
+    "leonardi-18650q": {
+      "n": 500,
+      "answered": 500,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 4481,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 332,
+        "QC_DRIFT": 131,
+        "DESIGN_NEXT_MEASUREMENT": 37
+      }
+    },
+    "lg3500-cathode-eis": {
+      "n": 72,
+      "answered": 72,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 773,
+      "top_hints": {
+        "DECISION_QUALIFIED": 34,
+        "QC_OUTLIERS": 17,
+        "QC_DRIFT": 16,
+        "FIT_CORRELATED": 2,
+        "DESIGN_NEXT_MEASUREMENT": 2,
+        "EXPERIMENT_REPLICATE": 1
+      }
+    },
+    "liion-100kcycles": {
+      "n": 1197,
+      "answered": 1133,
+      "abstained": 64,
+      "errors": 0,
+      "hints": 11700,
+      "top_hints": {
+        "QC_DRIFT": 691,
+        "DESIGN_NEXT_MEASUREMENT": 43,
+        "DRT_RESIDUAL": 17,
+        "DECISION_QUALIFIED": 70,
+        "DECISION_ABSTAIN": 64,
+        "EXPERIMENT_REPLICATE": 48,
+        "QC_OUTLIERS": 108,
+        "RANKING_WEAK": 2,
+        "FIT_CORRELATED": 153,
+        "DRT_INDUCTIVE": 1
+      }
+    },
+    "microneedle-eis": {
+      "n": 1,
+      "answered": 1,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 8,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 1
+      }
+    },
+    "multistage-aging": {
+      "n": 360,
+      "answered": 360,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 3199,
+      "top_hints": {
+        "DECISION_QUALIFIED": 126,
+        "QC_OUTLIERS": 138,
+        "QC_DRIFT": 69,
+        "DESIGN_NEXT_MEASUREMENT": 26,
+        "RANKING_WEAK": 1
+      }
+    },
+    "mustafa-lfp": {
+      "n": 440,
+      "answered": 440,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 3700,
+      "top_hints": {
+        "QC_OUTLIERS": 6,
+        "DECISION_QUALIFIED": 147,
+        "COVERAGE_HIGH_FREQUENCY": 276,
+        "QC_DRIFT": 1,
+        "DESIGN_NEXT_MEASUREMENT": 7,
+        "RANKING_WEAK": 3
+      }
+    },
+    "nasa-pcoe": {
+      "n": 1956,
+      "answered": 5,
+      "abstained": 1951,
+      "errors": 0,
+      "hints": 35102,
+      "top_hints": {
+        "DECISION_ABSTAIN": 1951,
+        "FIT_POOR": 5
+      }
+    },
+    "neural-electrode-eis": {
+      "n": 1133,
+      "answered": 1126,
+      "abstained": 7,
+      "errors": 0,
+      "hints": 11800,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 1021,
+        "DESIGN_NEXT_MEASUREMENT": 56,
+        "QC_DRIFT": 47,
+        "DECISION_ABSTAIN": 7,
+        "FIT_POOR": 2
+      }
+    },
+    "nrel-capacity-eis": {
+      "n": 402,
+      "answered": 399,
+      "abstained": 3,
+      "errors": 0,
+      "hints": 3957,
+      "top_hints": {
+        "QC_DRIFT": 163,
+        "DECISION_QUALIFIED": 134,
+        "FIT_CORRELATED": 9,
+        "QC_OUTLIERS": 62,
+        "RANKING_WEAK": 2,
+        "DRT_UNSTABLE_PEAKS": 16,
+        "DECISION_ABSTAIN": 3,
+        "DESIGN_NEXT_MEASUREMENT": 11,
+        "DRT_INDUCTIVE": 1,
+        "DRT_NO_PEAKS": 1
+      }
+    },
+    "oect-il6": {
+      "n": 2,
+      "answered": 2,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 18,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 2
+      }
+    },
+    "organ-on-chip": {
+      "n": 90,
+      "answered": 90,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 717,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 17,
+        "QC_DRIFT": 72,
+        "DESIGN_NEXT_MEASUREMENT": 1
+      }
+    },
+    "porous-microelectrode-eis": {
+      "n": 9,
+      "answered": 6,
+      "abstained": 3,
+      "errors": 0,
+      "hints": 95,
+      "top_hints": {
+        "DECISION_ABSTAIN": 3,
+        "COVERAGE_LOW_FREQUENCY": 5,
+        "QC_DRIFT": 1
+      }
+    },
+    "realhyfc-pem": {
+      "n": 30,
+      "answered": 27,
+      "abstained": 3,
+      "errors": 0,
+      "hints": 319,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 27,
+        "DECISION_ABSTAIN": 3
+      }
+    },
+    "rgo-egt-immunosensor": {
+      "n": 3,
+      "answered": 3,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 25,
+      "top_hints": {
+        "QC_DRIFT": 1,
+        "COVERAGE_LOW_FREQUENCY": 2
+      }
+    },
+    "single-dispersion": {
+      "n": 1457,
+      "answered": 1377,
+      "abstained": 80,
+      "errors": 0,
+      "hints": 12000,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 1185,
+        "QC_DRIFT": 172,
+        "DESIGN_NEXT_MEASUREMENT": 14,
+        "DECISION_ABSTAIN": 80,
+        "FIT_POOR": 6
+      }
+    },
+    "siox-pdms": {
+      "n": 13,
+      "answered": 13,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 106,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 13
+      }
+    },
+    "skin-contact-impedance": {
+      "n": 16,
+      "answered": 0,
+      "abstained": 16,
+      "errors": 0,
+      "hints": 267,
+      "top_hints": {
+        "DECISION_ABSTAIN": 16
+      }
+    },
+    "textrode-mxene": {
+      "n": 7,
+      "answered": 4,
+      "abstained": 3,
+      "errors": 0,
+      "hints": 93,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 4,
+        "DECISION_ABSTAIN": 3
+      }
+    },
+    "thermo-electrochemical-cell": {
+      "n": 1,
+      "answered": 1,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 10,
+      "top_hints": {
+        "DECISION_QUALIFIED": 1
+      }
+    },
+    "tissue-bioimpedance": {
+      "n": 21,
+      "answered": 18,
+      "abstained": 3,
+      "errors": 0,
+      "hints": 316,
+      "top_hints": {
+        "DECISION_ABSTAIN": 3,
+        "COVERAGE_LOW_FREQUENCY": 17,
+        "DESIGN_NEXT_MEASUREMENT": 1
+      }
+    },
+    "tullii-p3ht": {
+      "n": 2,
+      "answered": 2,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 16,
+      "top_hints": {
+        "DECISION_QUALIFIED": 1,
+        "QC_OUTLIERS": 1
+      }
+    },
+    "wisconsin-panasonic": {
+      "n": 58,
+      "answered": 57,
+      "abstained": 1,
+      "errors": 0,
+      "hints": 506,
+      "top_hints": {
+        "QC_DRIFT": 24,
+        "QC_OUTLIERS": 18,
+        "DESIGN_NEXT_MEASUREMENT": 2,
+        "COVERAGE_HIGH_FREQUENCY": 6,
+        "DECISION_QUALIFIED": 6,
+        "COVERAGE_LOW_FREQUENCY": 1,
+        "DECISION_ABSTAIN": 1
+      }
+    },
+    "zenodo-21700-eis": {
+      "n": 54,
+      "answered": 54,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 547,
+      "top_hints": {
+        "COVERAGE_LOW_FREQUENCY": 40,
+        "DESIGN_NEXT_MEASUREMENT": 1,
+        "QC_DRIFT": 13
+      }
+    },
+    "zhu-zenodo": {
+      "n": 19597,
+      "answered": 12456,
+      "abstained": 7141,
+      "errors": 0,
+      "hints": 223942,
+      "top_hints": {
+        "DECISION_ABSTAIN": 7141,
+        "QC_DRIFT": 11087,
+        "DESIGN_NEXT_MEASUREMENT": 166,
+        "COVERAGE_LOW_FREQUENCY": 1202,
+        "FIT_POOR": 1
+      }
+    },
+    "zr-alloys-14981665": {
+      "n": 6,
+      "answered": 6,
+      "abstained": 0,
+      "errors": 0,
+      "hints": 37,
+      "top_hints": {
+        "QC_OUTLIERS": 4,
+        "DECISION_QUALIFIED": 2
+      }
+    }
+  },
+  "statuses": {
+    "Rejected": 10005,
+    "Qualified": 52551,
+    "Valid": 80135
+  },
+  "top_hints": {
+    "COVERAGE_LOW_FREQUENCY": 92692,
+    "QC_DRIFT": 31633,
+    "DECISION_ABSTAIN": 10005,
+    "DECISION_QUALIFIED": 3020,
+    "DESIGN_NEXT_MEASUREMENT": 2578,
+    "QC_OUTLIERS": 1038,
+    "FIT_CORRELATED": 422,
+    "FIT_POOR": 353,
+    "COVERAGE_HIGH_FREQUENCY": 282,
+    "DRT_RESIDUAL": 221,
+    "RANKING_WEAK": 129,
+    "EXPERIMENT_REPLICATE": 87,
+    "DRT_UNSTABLE_PEAKS": 78,
+    "DRT_MANY_PEAKS": 58,
+    "EXPERIMENT_REFERENCE": 40,
+    "DRT_NO_PEAKS": 16,
+    "DRT_INDUCTIVE": 14,
+    "EXPERIMENT_AMPLITUDE": 11,
+    "QC_ABRUPT_CHANGE": 10,
+    "FIT_COVARIANCE_MISSING": 4
+  },
+  "output": "paper-evaluation/corpus_survey_v03",
+  "seconds_note": "wall time of the bank-by-bank pass (queue log, last bank done after 100.4 min); the summary was rebuilt separately"
+}

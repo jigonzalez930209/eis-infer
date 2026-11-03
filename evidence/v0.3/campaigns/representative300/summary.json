@@ -1,0 +1,121 @@
+{
+  "summary": {
+    "spectra": 300,
+    "runs": 3300,
+    "raw_stable": 141,
+    "canonical_stable": 159,
+    "class_stable": 159,
+    "seed42_best": 85,
+    "quadrants": {
+      "stable_stable": 141,
+      "stable_unstable": 0,
+      "unstable_stable": 158,
+      "unstable_unstable": 1
+    },
+    "by_bank": {
+      "batterydev-all": {
+        "spectra": 7,
+        "raw_stable": 2,
+        "canonical_stable": 2,
+        "class_stable": 2
+      },
+      "batterydev500": {
+        "spectra": 40,
+        "raw_stable": 19,
+        "canonical_stable": 21,
+        "class_stable": 20
+      },
+      "bronze-conservation": {
+        "spectra": 4,
+        "raw_stable": 0,
+        "canonical_stable": 0,
+        "class_stable": 0
+      },
+      "buchicchio": {
+        "spectra": 7,
+        "raw_stable": 6,
+        "canonical_stable": 6,
+        "class_stable": 6
+      },
+      "cobalt-corrosion": {
+        "spectra": 2,
+        "raw_stable": 2,
+        "canonical_stable": 2,
+        "class_stable": 2
+      },
+      "corrosion-bayesian-sets": {
+        "spectra": 24,
+        "raw_stable": 20,
+        "canonical_stable": 20,
+        "class_stable": 20
+      },
+      "frozen500": {
+        "spectra": 41,
+        "raw_stable": 36,
+        "canonical_stable": 40,
+        "class_stable": 36
+      },
+      "galeotti-lipo": {
+        "spectra": 44,
+        "raw_stable": 7,
+        "canonical_stable": 14,
+        "class_stable": 15
+      },
+      "leonardi-18650q": {
+        "spectra": 40,
+        "raw_stable": 16,
+        "canonical_stable": 18,
+        "class_stable": 19
+      },
+      "mustafa-lfp": {
+        "spectra": 35,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 4
+      },
+      "nrel-capacity-eis": {
+        "spectra": 32,
+        "raw_stable": 22,
+        "canonical_stable": 25,
+        "class_stable": 24
+      },
+      "realhyfc-pem": {
+        "spectra": 3,
+        "raw_stable": 3,
+        "canonical_stable": 3,
+        "class_stable": 3
+      },
+      "single-dispersion": {
+        "spectra": 15,
+        "raw_stable": 4,
+        "canonical_stable": 4,
+        "class_stable": 4
+      },
+      "siox-pdms": {
+        "spectra": 3,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 2
+      },
+      "wisconsin-panasonic": {
+        "spectra": 3,
+        "raw_stable": 2,
+        "canonical_stable": 2,
+        "class_stable": 2
+      }
+    }
+  },
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

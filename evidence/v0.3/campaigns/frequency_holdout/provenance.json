@@ -1,0 +1,112 @@
+{
+  "_provenance": {
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "d9043accc8ec3dc93d763849db1ee0116a64132f6ab073696097fc8948bcb63f",
+    "generated_at": "2026-11-03T01:53:31+00:00",
+    "operation_type": "frequency-holdout-refit",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "24 spectra; 216 runs; schemes A-E"
+  },
+  "summary": {
+    "by_scheme": {
+      "block": {
+        "runs": 24,
+        "successful": 19,
+        "coverage": 0.7916666666666666,
+        "median_relative_rmse": 0.0012446033184063767,
+        "median_median_relative": 0.001161018504087113,
+        "median_p90_relative": 0.001463149215628933,
+        "median_leakage_rmse": 0.0008315786603969521
+      },
+      "high_tail": {
+        "runs": 24,
+        "successful": 24,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.03444902760543914,
+        "median_median_relative": 0.019330329245924045,
+        "median_p90_relative": 0.05145993635033542,
+        "median_leakage_rmse": 0.000722281365551244
+      },
+      "interleaved": {
+        "runs": 24,
+        "successful": 24,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.004606832398320445,
+        "median_median_relative": 0.0008371289874551227,
+        "median_p90_relative": 0.0012498522652992514,
+        "median_leakage_rmse": 0.002017516531112176
+      },
+      "low_tail": {
+        "runs": 24,
+        "successful": 24,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.022842358205245713,
+        "median_median_relative": 0.011690605928377,
+        "median_p90_relative": 0.02130069792223216,
+        "median_leakage_rmse": 0.0028278081578794476
+      },
+      "random-1": {
+        "runs": 24,
+        "successful": 23,
+        "coverage": 0.9583333333333334,
+        "median_relative_rmse": 0.0015201334334747777,
+        "median_median_relative": 0.0011981297169145941,
+        "median_p90_relative": 0.0019016912741554985,
+        "median_leakage_rmse": 0.001239871505896109
+      },
+      "random-2": {
+        "runs": 24,
+        "successful": 21,
+        "coverage": 0.875,
+        "median_relative_rmse": 0.002401890445210074,
+        "median_median_relative": 0.0012403690896753735,
+        "median_p90_relative": 0.0019236202630572275,
+        "median_leakage_rmse": 0.002269684989360779
+      },
+      "random-3": {
+        "runs": 24,
+        "successful": 23,
+        "coverage": 0.9583333333333334,
+        "median_relative_rmse": 0.001430070141273309,
+        "median_median_relative": 0.0010819014181646007,
+        "median_p90_relative": 0.0016547131165444628,
+        "median_leakage_rmse": 0.0013301115191070964
+      },
+      "random-4": {
+        "runs": 24,
+        "successful": 18,
+        "coverage": 0.75,
+        "median_relative_rmse": 0.0011576316449986067,
+        "median_median_relative": 0.0007173799999650623,
+        "median_p90_relative": 0.001569668389078099,
+        "median_leakage_rmse": 0.0008358759212687742
+      },
+      "random-5": {
+        "runs": 24,
+        "successful": 22,
+        "coverage": 0.9166666666666666,
+        "median_relative_rmse": 0.0019101904871597067,
+        "median_median_relative": 0.0010785603405425595,
+        "median_p90_relative": 0.0019419450455132855,
+        "median_leakage_rmse": 0.002354968298651508
+      }
+    },
+    "by_split": {
+      "development": {
+        "runs": 62,
+        "median_relative_rmse": 0.02635784074660767
+      },
+      "external_unlabeled": {
+        "runs": 67,
+        "median_relative_rmse": 0.008611190704322114
+      },
+      "internal_held_out": {
+        "runs": 69,
+        "median_relative_rmse": 3.2619474303894835e-06
+      }
+    }
+  }
+}

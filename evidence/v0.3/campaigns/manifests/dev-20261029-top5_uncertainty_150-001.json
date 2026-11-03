@@ -1,0 +1,76 @@
+{
+  "run_id": "dev-20261029-top5_uncertainty_150-001",
+  "experiment_family": "top5-per-model-uncertainty",
+  "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+  "evaluation_commit": "unknown",
+  "engine_tag": "jes-eval-freeze-2026-10-26",
+  "binary_sha256": "5746e14631179bb42ad2fd90623ce1c7f49b6628bcd5504649a9a9894e5e30f2",
+  "result_schema_version": "jes-development-v2",
+  "dataset_manifest_sha256": "12561a92ad3e24580ddbc65841649be4212befcdbb0ac0dd25bae3efd4034c4e",
+  "split_id": "design-150",
+  "root_seed": 20261027,
+  "start_budget": 128,
+  "thread_count": 4,
+  "candidate_policy": "production",
+  "weighting_policy": "modulus",
+  "ranking_policy": "aicc",
+  "parsimony_policy": "window-8-diffusion",
+  "external_tool": null,
+  "external_version": null,
+  "refit": true,
+  "rerank": false,
+  "reevaluate": false,
+  "generated_at": "2026-11-02T22:32:46+00:00",
+  "status": "ok",
+  "notes": "150 design spectra, 128 starts, quick candidate set, per-model bootstrap/profile.",
+  "summary": {
+    "campaign": "top5-per-model-uncertainty",
+    "sample": 150,
+    "spectra_ok": 150,
+    "bootstrap_samples": 20,
+    "profile_points": 11,
+    "starts": 128,
+    "models": 750,
+    "with_report": 750,
+    "bootstrap_success": 9805,
+    "bootstrap_requested": 15000,
+    "profiles": 6096,
+    "profiles_finite": 5968,
+    "by_rank": {
+      "1": {
+        "models": 150,
+        "with_report": 150,
+        "bootstrap_success_rate": 0.7993333333333333,
+        "profile_finite_rate": 0.982995951417004
+      },
+      "2": {
+        "models": 150,
+        "with_report": 150,
+        "bootstrap_success_rate": 0.6693333333333333,
+        "profile_finite_rate": 0.9913112164296999
+      },
+      "3": {
+        "models": 150,
+        "with_report": 150,
+        "bootstrap_success_rate": 0.622,
+        "profile_finite_rate": 0.9601593625498008
+      },
+      "4": {
+        "models": 150,
+        "with_report": 150,
+        "bootstrap_success_rate": 0.6096666666666667,
+        "profile_finite_rate": 0.9840201850294366
+      },
+      "5": {
+        "models": 150,
+        "with_report": 150,
+        "bootstrap_success_rate": 0.568,
+        "profile_finite_rate": 0.9765421372719374
+      }
+    },
+    "status": {
+      "ok": 150
+    },
+    "notes": "150 design spectra, 128 starts, quick candidate set, per-model bootstrap/profile."
+  }
+}

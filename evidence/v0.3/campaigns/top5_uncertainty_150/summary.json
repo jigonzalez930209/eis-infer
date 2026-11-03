@@ -1,0 +1,50 @@
+{
+  "campaign": "top5-per-model-uncertainty",
+  "sample": 150,
+  "spectra_ok": 150,
+  "bootstrap_samples": 20,
+  "profile_points": 11,
+  "starts": 128,
+  "models": 750,
+  "with_report": 750,
+  "bootstrap_success": 9805,
+  "bootstrap_requested": 15000,
+  "profiles": 6096,
+  "profiles_finite": 5968,
+  "by_rank": {
+    "1": {
+      "models": 150,
+      "with_report": 150,
+      "bootstrap_success_rate": 0.7993333333333333,
+      "profile_finite_rate": 0.982995951417004
+    },
+    "2": {
+      "models": 150,
+      "with_report": 150,
+      "bootstrap_success_rate": 0.6693333333333333,
+      "profile_finite_rate": 0.9913112164296999
+    },
+    "3": {
+      "models": 150,
+      "with_report": 150,
+      "bootstrap_success_rate": 0.622,
+      "profile_finite_rate": 0.9601593625498008
+    },
+    "4": {
+      "models": 150,
+      "with_report": 150,
+      "bootstrap_success_rate": 0.6096666666666667,
+      "profile_finite_rate": 0.9840201850294366
+    },
+    "5": {
+      "models": 150,
+      "with_report": 150,
+      "bootstrap_success_rate": 0.568,
+      "profile_finite_rate": 0.9765421372719374
+    }
+  },
+  "status": {
+    "ok": 150
+  },
+  "notes": "150 design spectra, 128 starts, quick candidate set, per-model bootstrap/profile."
+}

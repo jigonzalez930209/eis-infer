@@ -1,0 +1,814 @@
+{
+  "run_id": "dev-20261028-seed-budget-001",
+  "experiment_family": "seed-budget-convergence",
+  "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+  "evaluation_commit": "unknown",
+  "engine_tag": "jes-eval-freeze-2026-10-26",
+  "binary_sha256": "5746e14631179bb42ad2fd90623ce1c7f49b6628bcd5504649a9a9894e5e30f2",
+  "result_schema_version": "jes-development-v2",
+  "dataset_manifest_sha256": "12561a92ad3e24580ddbc65841649be4212befcdbb0ac0dd25bae3efd4034c4e",
+  "split_id": "design-50",
+  "root_seed": 42,
+  "start_budget": 1024,
+  "thread_count": 4,
+  "candidate_policy": "production",
+  "weighting_policy": "modulus",
+  "ranking_policy": "aicc",
+  "parsimony_policy": "window-8-diffusion",
+  "external_tool": null,
+  "external_version": null,
+  "refit": true,
+  "rerank": false,
+  "reevaluate": false,
+  "generated_at": "2026-11-02T22:23:13+00:00",
+  "status": "ok",
+  "notes": "50 spectra; seeds 42 and 1-19; budgets [32, 128, 512, 1024]; nested root-stream starts; shared budget.",
+  "summary": {
+    "sample": 50,
+    "seeds": 20,
+    "budgets": [
+      32,
+      128,
+      512,
+      1024
+    ],
+    "runs": 4000,
+    "expected_runs": 4000,
+    "by_budget": {
+      "32": {
+        "spectra": 50,
+        "runs": 1000,
+        "canonical_stable": 17,
+        "class_stable": 19,
+        "median_modal_frequency": 0.825,
+        "median_entropy": 0.5092943182942004,
+        "median_unique_canonical": 2.5
+      },
+      "128": {
+        "spectra": 50,
+        "runs": 1000,
+        "canonical_stable": 17,
+        "class_stable": 20,
+        "median_modal_frequency": 0.875,
+        "median_entropy": 0.4474000574928153,
+        "median_unique_canonical": 2.0
+      },
+      "512": {
+        "spectra": 50,
+        "runs": 1000,
+        "canonical_stable": 26,
+        "class_stable": 30,
+        "median_modal_frequency": 1.0,
+        "median_entropy": -0.0,
+        "median_unique_canonical": 1.0
+      },
+      "1024": {
+        "spectra": 50,
+        "runs": 1000,
+        "canonical_stable": 25,
+        "class_stable": 30,
+        "median_modal_frequency": 0.975,
+        "median_entropy": 0.0992576216729363,
+        "median_unique_canonical": 1.5
+      }
+    },
+    "seed_prefix": {
+      "32": [
+        {
+          "seeds": 2,
+          "total_starts": 64,
+          "spectra": 50,
+          "canonical_stable": 37,
+          "stable_fraction": 0.74,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 37
+        },
+        {
+          "seeds": 3,
+          "total_starts": 96,
+          "spectra": 50,
+          "canonical_stable": 32,
+          "stable_fraction": 0.64,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 4,
+          "total_starts": 128,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 5,
+          "total_starts": 160,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 6,
+          "total_starts": 192,
+          "spectra": 50,
+          "canonical_stable": 24,
+          "stable_fraction": 0.48,
+          "median_modal_frequency": 0.8333333333333334,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 7,
+          "total_starts": 224,
+          "spectra": 50,
+          "canonical_stable": 23,
+          "stable_fraction": 0.46,
+          "median_modal_frequency": 0.8571428571428571,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 8,
+          "total_starts": 256,
+          "spectra": 50,
+          "canonical_stable": 21,
+          "stable_fraction": 0.42,
+          "median_modal_frequency": 0.875,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 9,
+          "total_starts": 288,
+          "spectra": 50,
+          "canonical_stable": 21,
+          "stable_fraction": 0.42,
+          "median_modal_frequency": 0.8888888888888888,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 10,
+          "total_starts": 320,
+          "spectra": 50,
+          "canonical_stable": 21,
+          "stable_fraction": 0.42,
+          "median_modal_frequency": 0.9,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 11,
+          "total_starts": 352,
+          "spectra": 50,
+          "canonical_stable": 21,
+          "stable_fraction": 0.42,
+          "median_modal_frequency": 0.8636363636363636,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 12,
+          "total_starts": 384,
+          "spectra": 50,
+          "canonical_stable": 20,
+          "stable_fraction": 0.4,
+          "median_modal_frequency": 0.8333333333333334,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 13,
+          "total_starts": 416,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.8461538461538461,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 14,
+          "total_starts": 448,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.8571428571428571,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 15,
+          "total_starts": 480,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.8666666666666667,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 16,
+          "total_starts": 512,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.875,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 17,
+          "total_starts": 544,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.8823529411764706,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 18,
+          "total_starts": 576,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.8611111111111112,
+          "modal_coverage_0_8": 26
+        },
+        {
+          "seeds": 19,
+          "total_starts": 608,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.8421052631578947,
+          "modal_coverage_0_8": 25
+        },
+        {
+          "seeds": 20,
+          "total_starts": 640,
+          "spectra": 50,
+          "canonical_stable": 17,
+          "stable_fraction": 0.34,
+          "median_modal_frequency": 0.825,
+          "modal_coverage_0_8": 29
+        }
+      ],
+      "128": [
+        {
+          "seeds": 2,
+          "total_starts": 256,
+          "spectra": 50,
+          "canonical_stable": 30,
+          "stable_fraction": 0.6,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 3,
+          "total_starts": 384,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 4,
+          "total_starts": 512,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 27
+        },
+        {
+          "seeds": 5,
+          "total_starts": 640,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 34
+        },
+        {
+          "seeds": 6,
+          "total_starts": 768,
+          "spectra": 50,
+          "canonical_stable": 24,
+          "stable_fraction": 0.48,
+          "median_modal_frequency": 0.8333333333333334,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 7,
+          "total_starts": 896,
+          "spectra": 50,
+          "canonical_stable": 24,
+          "stable_fraction": 0.48,
+          "median_modal_frequency": 0.8571428571428571,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 8,
+          "total_starts": 1024,
+          "spectra": 50,
+          "canonical_stable": 22,
+          "stable_fraction": 0.44,
+          "median_modal_frequency": 0.875,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 9,
+          "total_starts": 1152,
+          "spectra": 50,
+          "canonical_stable": 22,
+          "stable_fraction": 0.44,
+          "median_modal_frequency": 0.8888888888888888,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 10,
+          "total_starts": 1280,
+          "spectra": 50,
+          "canonical_stable": 20,
+          "stable_fraction": 0.4,
+          "median_modal_frequency": 0.9,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 11,
+          "total_starts": 1408,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.9090909090909091,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 12,
+          "total_starts": 1536,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.9166666666666666,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 13,
+          "total_starts": 1664,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.9230769230769231,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 14,
+          "total_starts": 1792,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.9285714285714286,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 15,
+          "total_starts": 1920,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.8666666666666667,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 16,
+          "total_starts": 2048,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.875,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 17,
+          "total_starts": 2176,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.8823529411764706,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 18,
+          "total_starts": 2304,
+          "spectra": 50,
+          "canonical_stable": 19,
+          "stable_fraction": 0.38,
+          "median_modal_frequency": 0.8888888888888888,
+          "modal_coverage_0_8": 28
+        },
+        {
+          "seeds": 19,
+          "total_starts": 2432,
+          "spectra": 50,
+          "canonical_stable": 18,
+          "stable_fraction": 0.36,
+          "median_modal_frequency": 0.868421052631579,
+          "modal_coverage_0_8": 27
+        },
+        {
+          "seeds": 20,
+          "total_starts": 2560,
+          "spectra": 50,
+          "canonical_stable": 17,
+          "stable_fraction": 0.34,
+          "median_modal_frequency": 0.875,
+          "modal_coverage_0_8": 30
+        }
+      ],
+      "512": [
+        {
+          "seeds": 2,
+          "total_starts": 1024,
+          "spectra": 50,
+          "canonical_stable": 39,
+          "stable_fraction": 0.78,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 39
+        },
+        {
+          "seeds": 3,
+          "total_starts": 1536,
+          "spectra": 50,
+          "canonical_stable": 35,
+          "stable_fraction": 0.7,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 4,
+          "total_starts": 2048,
+          "spectra": 50,
+          "canonical_stable": 30,
+          "stable_fraction": 0.6,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 5,
+          "total_starts": 2560,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 37
+        },
+        {
+          "seeds": 6,
+          "total_starts": 3072,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 7,
+          "total_starts": 3584,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 8,
+          "total_starts": 4096,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 9,
+          "total_starts": 4608,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 10,
+          "total_starts": 5120,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 34
+        },
+        {
+          "seeds": 11,
+          "total_starts": 5632,
+          "spectra": 50,
+          "canonical_stable": 28,
+          "stable_fraction": 0.56,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 34
+        },
+        {
+          "seeds": 12,
+          "total_starts": 6144,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 13,
+          "total_starts": 6656,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 14,
+          "total_starts": 7168,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 15,
+          "total_starts": 7680,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 16,
+          "total_starts": 8192,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 17,
+          "total_starts": 8704,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 18,
+          "total_starts": 9216,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 30
+        },
+        {
+          "seeds": 19,
+          "total_starts": 9728,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 29
+        },
+        {
+          "seeds": 20,
+          "total_starts": 10240,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 31
+        }
+      ],
+      "1024": [
+        {
+          "seeds": 2,
+          "total_starts": 2048,
+          "spectra": 50,
+          "canonical_stable": 42,
+          "stable_fraction": 0.84,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 42
+        },
+        {
+          "seeds": 3,
+          "total_starts": 3072,
+          "spectra": 50,
+          "canonical_stable": 35,
+          "stable_fraction": 0.7,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 4,
+          "total_starts": 4096,
+          "spectra": 50,
+          "canonical_stable": 31,
+          "stable_fraction": 0.62,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 5,
+          "total_starts": 5120,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 39
+        },
+        {
+          "seeds": 6,
+          "total_starts": 6144,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 36
+        },
+        {
+          "seeds": 7,
+          "total_starts": 7168,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 34
+        },
+        {
+          "seeds": 8,
+          "total_starts": 8192,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 9,
+          "total_starts": 9216,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 10,
+          "total_starts": 10240,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 11,
+          "total_starts": 11264,
+          "spectra": 50,
+          "canonical_stable": 27,
+          "stable_fraction": 0.54,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 12,
+          "total_starts": 12288,
+          "spectra": 50,
+          "canonical_stable": 26,
+          "stable_fraction": 0.52,
+          "median_modal_frequency": 1.0,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 13,
+          "total_starts": 13312,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.9615384615384616,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 14,
+          "total_starts": 14336,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.9642857142857143,
+          "modal_coverage_0_8": 32
+        },
+        {
+          "seeds": 15,
+          "total_starts": 15360,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.9666666666666667,
+          "modal_coverage_0_8": 35
+        },
+        {
+          "seeds": 16,
+          "total_starts": 16384,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.96875,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 17,
+          "total_starts": 17408,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.9705882352941176,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 18,
+          "total_starts": 18432,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.9722222222222222,
+          "modal_coverage_0_8": 33
+        },
+        {
+          "seeds": 19,
+          "total_starts": 19456,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.9736842105263157,
+          "modal_coverage_0_8": 31
+        },
+        {
+          "seeds": 20,
+          "total_starts": 20480,
+          "spectra": 50,
+          "canonical_stable": 25,
+          "stable_fraction": 0.5,
+          "median_modal_frequency": 0.975,
+          "modal_coverage_0_8": 33
+        }
+      ]
+    },
+    "agreement_with_1024": {
+      "32": {
+        "pairs": 1000,
+        "same_top1_as_1024": 574,
+        "fraction": 0.574
+      },
+      "128": {
+        "pairs": 1000,
+        "same_top1_as_1024": 690,
+        "fraction": 0.69
+      },
+      "512": {
+        "pairs": 1000,
+        "same_top1_as_1024": 885,
+        "fraction": 0.885
+      },
+      "1024": {
+        "pairs": 1000,
+        "same_top1_as_1024": 1000,
+        "fraction": 1.0
+      }
+    },
+    "cost": {
+      "1024": {
+        "runs": 1000,
+        "median_ms": 2551.0,
+        "total_seconds": 2936.746
+      },
+      "128": {
+        "runs": 1000,
+        "median_ms": 825.5,
+        "total_seconds": 977.668
+      },
+      "32": {
+        "runs": 1000,
+        "median_ms": 479.0,
+        "total_seconds": 553.033
+      },
+      "512": {
+        "runs": 1000,
+        "median_ms": 1541.0,
+        "total_seconds": 1822.235
+      }
+    }
+  }
+}

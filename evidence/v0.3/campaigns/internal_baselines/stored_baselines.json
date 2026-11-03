@@ -1,0 +1,270 @@
+{
+  "_provenance": {
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "ef1ead81ae781a1b44534c283de150b92f7e03a4ac467eecad8671a644999fe0",
+    "generated_at": "2026-11-03T10:05:39+00:00",
+    "operation_type": "stored-baselines-and-rerank",
+    "refit": false,
+    "rerank": true,
+    "evaluation_version": "1.0.0"
+  },
+  "B0_fixed_model": {
+    "model": "R0-p(R1,CPE1)",
+    "agreement": {
+      "development": {
+        "total": 1315,
+        "canonical": {
+          "numerator": 132,
+          "denominator": 1315,
+          "rate": 0.10038022813688213,
+          "ci95_low": 0.08528420327086556,
+          "ci95_high": 0.11780424002101997
+        },
+        "class": null
+      },
+      "internal_held_out": {
+        "total": 80,
+        "canonical": {
+          "numerator": 0,
+          "denominator": 80,
+          "rate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0458181295355271
+        },
+        "class": null
+      }
+    },
+    "coverage": 1.0
+  },
+  "B6_pure_aicc": {
+    "agreement": {
+      "development": {
+        "total": 1315,
+        "canonical": {
+          "numerator": 647,
+          "denominator": 1315,
+          "rate": 0.4920152091254753,
+          "ci95_low": 0.4650569366794052,
+          "ci95_high": 0.5190199970114887
+        },
+        "class": {
+          "numerator": 647,
+          "denominator": 1315,
+          "rate": 0.4920152091254753,
+          "ci95_low": 0.4650569366794052,
+          "ci95_high": 0.5190199970114887
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "canonical": {
+          "numerator": 25,
+          "denominator": 80,
+          "rate": 0.3125,
+          "ci95_low": 0.2215040411289482,
+          "ci95_high": 0.4206777574468744
+        },
+        "class": {
+          "numerator": 25,
+          "denominator": 80,
+          "rate": 0.3125,
+          "ci95_low": 0.2215040411289482,
+          "ci95_high": 0.4206777574468744
+        }
+      }
+    },
+    "coverage": {
+      "development": {
+        "total": 2962,
+        "answered": {
+          "numerator": 2928,
+          "denominator": 2962,
+          "rate": 0.9885212694125591,
+          "ci95_low": 0.9840029888313818,
+          "ci95_high": 0.9917740512369501
+        }
+      },
+      "external_unlabeled": {
+        "total": 629,
+        "answered": {
+          "numerator": 626,
+          "denominator": 629,
+          "rate": 0.9952305246422893,
+          "ci95_low": 0.9860721265994709,
+          "ci95_high": 0.9983766501304329
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "answered": {
+          "numerator": 80,
+          "denominator": 80,
+          "rate": 1.0,
+          "ci95_low": 0.9541818704644728,
+          "ci95_high": 0.9999999999999999
+        }
+      }
+    }
+  },
+  "B7_no_abstention": {
+    "agreement": {
+      "development": {
+        "total": 1315,
+        "canonical": {
+          "numerator": 798,
+          "denominator": 1315,
+          "rate": 0.6068441064638783,
+          "ci95_low": 0.5801693987676327,
+          "ci95_high": 0.6328963932732617
+        },
+        "class": {
+          "numerator": 798,
+          "denominator": 1315,
+          "rate": 0.6068441064638783,
+          "ci95_low": 0.5801693987676327,
+          "ci95_high": 0.6328963932732617
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "canonical": {
+          "numerator": 24,
+          "denominator": 80,
+          "rate": 0.3,
+          "ci95_low": 0.2106457126008134,
+          "ci95_high": 0.40768153921339734
+        },
+        "class": {
+          "numerator": 24,
+          "denominator": 80,
+          "rate": 0.3,
+          "ci95_low": 0.2106457126008134,
+          "ci95_high": 0.40768153921339734
+        }
+      }
+    },
+    "coverage": 1.0,
+    "cpr": {
+      "development": {
+        "total": 2962,
+        "positive": {
+          "numerator": 2487,
+          "denominator": 2962,
+          "rate": 0.8396353814989872,
+          "ci95_low": 0.825982074077082,
+          "ci95_high": 0.8524088743049096
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "positive": {
+          "numerator": 26,
+          "denominator": 80,
+          "rate": 0.325,
+          "ci95_low": 0.2324416184435817,
+          "ci95_high": 0.4335947268938527
+        }
+      }
+    }
+  },
+  "B8_production": {
+    "agreement": {
+      "development": {
+        "total": 1309,
+        "canonical": {
+          "numerator": 794,
+          "denominator": 1309,
+          "rate": 0.6065699006875478,
+          "ci95_low": 0.579831159106291,
+          "ci95_high": 0.6326849814569584
+        },
+        "class": {
+          "numerator": 794,
+          "denominator": 1309,
+          "rate": 0.6065699006875478,
+          "ci95_low": 0.579831159106291,
+          "ci95_high": 0.6326849814569584
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "canonical": {
+          "numerator": 24,
+          "denominator": 80,
+          "rate": 0.3,
+          "ci95_low": 0.2106457126008134,
+          "ci95_high": 0.40768153921339734
+        },
+        "class": {
+          "numerator": 24,
+          "denominator": 80,
+          "rate": 0.3,
+          "ci95_low": 0.2106457126008134,
+          "ci95_high": 0.40768153921339734
+        }
+      }
+    },
+    "coverage": {
+      "development": {
+        "total": 2962,
+        "answered": {
+          "numerator": 2928,
+          "denominator": 2962,
+          "rate": 0.9885212694125591,
+          "ci95_low": 0.9840029888313818,
+          "ci95_high": 0.9917740512369501
+        }
+      },
+      "external_unlabeled": {
+        "total": 629,
+        "answered": {
+          "numerator": 626,
+          "denominator": 629,
+          "rate": 0.9952305246422893,
+          "ci95_low": 0.9860721265994709,
+          "ci95_high": 0.9983766501304329
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "answered": {
+          "numerator": 80,
+          "denominator": 80,
+          "rate": 1.0,
+          "ci95_low": 0.9541818704644728,
+          "ci95_high": 0.9999999999999999
+        }
+      }
+    },
+    "cpr": {
+      "development": {
+        "total": 2928,
+        "positive": {
+          "numerator": 2474,
+          "denominator": 2928,
+          "rate": 0.8449453551912568,
+          "ci95_low": 0.8313836875126256,
+          "ci95_high": 0.8576030903783337
+        }
+      },
+      "internal_held_out": {
+        "total": 80,
+        "positive": {
+          "numerator": 26,
+          "denominator": 80,
+          "rate": 0.325,
+          "ci95_low": 0.2324416184435817,
+          "ci95_high": 0.4335947268938527
+        }
+      }
+    }
+  },
+  "blocked": {
+    "B1_single_start": "needs a refit sweep (baseline_runner.py)",
+    "B2_multistart_no_structural": "needs a refit sweep (baseline_runner.py)",
+    "B3_no_drt_candidates": "no engine switch for DRT-only candidates",
+    "B4_no_heuristics": "no engine switch for the heuristic block",
+    "B5_no_structural": "needs a refit sweep (baseline_runner.py)"
+  }
+}

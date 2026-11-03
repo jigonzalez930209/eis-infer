@@ -1,0 +1,218 @@
+{
+  "_provenance": {
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "d9043accc8ec3dc93d763849db1ee0116a64132f6ab073696097fc8948bcb63f",
+    "generated_at": "2026-11-02T21:54:42+00:00",
+    "operation_type": "predictive-v2-refit",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "150 spectra; 1350 runs; strict train-only"
+  },
+  "summary": {
+    "by_scheme": {
+      "block": {
+        "runs": 150,
+        "successful": 134,
+        "coverage": 0.8933333333333333,
+        "median_relative_rmse": 0.00214423477167922,
+        "median_median_relative": 0.00200271088045001,
+        "median_p90_relative": 0.0023146371514431298,
+        "median_leakage_rmse": 0.0013136696906538663
+      },
+      "high_tail": {
+        "runs": 150,
+        "successful": 150,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.02579932164215422,
+        "median_median_relative": 0.015761192516002394,
+        "median_p90_relative": 0.04083145897329367,
+        "median_leakage_rmse": 0.0036005577992374175
+      },
+      "interleaved": {
+        "runs": 150,
+        "successful": 150,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.005558188914508759,
+        "median_median_relative": 0.0017066919758469737,
+        "median_p90_relative": 0.004340262722613413,
+        "median_leakage_rmse": 0.0031457079690252916
+      },
+      "low_tail": {
+        "runs": 150,
+        "successful": 150,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.014816045323393794,
+        "median_median_relative": 0.008766565619448085,
+        "median_p90_relative": 0.017583201387262035,
+        "median_leakage_rmse": 0.0032238755404961957
+      },
+      "random-1": {
+        "runs": 150,
+        "successful": 147,
+        "coverage": 0.98,
+        "median_relative_rmse": 0.0039228552903442845,
+        "median_median_relative": 0.001889222239946967,
+        "median_p90_relative": 0.003457908854114998,
+        "median_leakage_rmse": 0.003259743003119319
+      },
+      "random-2": {
+        "runs": 150,
+        "successful": 143,
+        "coverage": 0.9533333333333334,
+        "median_relative_rmse": 0.0052744528009605425,
+        "median_median_relative": 0.0021004886346285626,
+        "median_p90_relative": 0.004031866744118767,
+        "median_leakage_rmse": 0.0033028843704439965
+      },
+      "random-3": {
+        "runs": 150,
+        "successful": 150,
+        "coverage": 1.0,
+        "median_relative_rmse": 0.0050440622717166685,
+        "median_median_relative": 0.002657710210286935,
+        "median_p90_relative": 0.006469802872718401,
+        "median_leakage_rmse": 0.004625035353368126
+      },
+      "random-4": {
+        "runs": 150,
+        "successful": 138,
+        "coverage": 0.92,
+        "median_relative_rmse": 0.0029133862794111197,
+        "median_median_relative": 0.0014225532681184589,
+        "median_p90_relative": 0.0023491820188123224,
+        "median_leakage_rmse": 0.0014242828838716098
+      },
+      "random-5": {
+        "runs": 150,
+        "successful": 136,
+        "coverage": 0.9066666666666666,
+        "median_relative_rmse": 0.003230978541707257,
+        "median_median_relative": 0.0022251512657117125,
+        "median_p90_relative": 0.0034302948572150337,
+        "median_leakage_rmse": 0.0025871837315278555
+      }
+    },
+    "by_split": {
+      "development": {
+        "runs": 1003,
+        "median_relative_rmse": 0.005726427497560471
+      },
+      "external_unlabeled": {
+        "runs": 261,
+        "median_relative_rmse": 0.006235001501001819
+      },
+      "internal_held_out": {
+        "runs": 34,
+        "median_relative_rmse": 1.0811804870531076e-05
+      }
+    },
+    "by_role": {
+      "confirmation": {
+        "runs": 1298,
+        "median_relative_rmse": 0.005624883788264897
+      }
+    },
+    "by_bank": {
+      "batterydev-all": {
+        "runs": 34,
+        "median_relative_rmse": 1.0811804870531076e-05
+      },
+      "batterydev500": {
+        "runs": 177,
+        "median_relative_rmse": 2.044846947744192e-06
+      },
+      "bronze-conservation": {
+        "runs": 18,
+        "median_relative_rmse": 0.020319449043815108
+      },
+      "buchicchio": {
+        "runs": 36,
+        "median_relative_rmse": 0.0032678174592330324
+      },
+      "cobalt-corrosion": {
+        "runs": 9,
+        "median_relative_rmse": 0.027211721059648333
+      },
+      "corrosion-bayesian-sets": {
+        "runs": 98,
+        "median_relative_rmse": 0.06613319530779418
+      },
+      "frozen500": {
+        "runs": 178,
+        "median_relative_rmse": 0.006082996993167345
+      },
+      "galeotti-lipo": {
+        "runs": 188,
+        "median_relative_rmse": 0.0009716121980275893
+      },
+      "leonardi-18650q": {
+        "runs": 166,
+        "median_relative_rmse": 0.006847341362398842
+      },
+      "mustafa-lfp": {
+        "runs": 162,
+        "median_relative_rmse": 0.003090546500855119
+      },
+      "nrel-capacity-eis": {
+        "runs": 133,
+        "median_relative_rmse": 0.04164719260384041
+      },
+      "realhyfc-pem": {
+        "runs": 18,
+        "median_relative_rmse": 0.013688108106293916
+      },
+      "single-dispersion": {
+        "runs": 63,
+        "median_relative_rmse": 0.0017687753502043347
+      },
+      "siox-pdms": {
+        "runs": 9,
+        "median_relative_rmse": 0.006454936062393914
+      },
+      "wisconsin-panasonic": {
+        "runs": 9,
+        "median_relative_rmse": 0.01777945980832191
+      }
+    },
+    "by_domain": {
+      "batteries": {
+        "runs": 905,
+        "median_relative_rmse": 0.003121187300264722
+      },
+      "conservation": {
+        "runs": 18,
+        "median_relative_rmse": 0.020319449043815108
+      },
+      "corrosion": {
+        "runs": 107,
+        "median_relative_rmse": 0.06568482828314529
+      },
+      "fuel-cells": {
+        "runs": 18,
+        "median_relative_rmse": 0.013688108106293916
+      },
+      "sensors": {
+        "runs": 9,
+        "median_relative_rmse": 0.006454936062393914
+      },
+      "synthetic": {
+        "runs": 241,
+        "median_relative_rmse": 0.005792737854127403
+      }
+    },
+    "missingness": {
+      "runs": 1350,
+      "successful": 1298,
+      "status": {
+        "ok": 1350
+      },
+      "leakage_levels": {
+        "strict": "run (candidate generation, QC, DRT and fitting on train only)",
+        "semi_strict": "not run (requires a full-data candidate set)",
+        "full_diagnostic": "run only as diagnostic, never as prediction"
+      }
+    }
+  }
+}

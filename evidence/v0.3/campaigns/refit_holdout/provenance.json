@@ -1,0 +1,120 @@
+{
+  "_provenance": {
+    "source_commit": "unknown",
+    "evaluation_commit": "unknown",
+    "input_manifest_hash": "d9043accc8ec3dc93d763849db1ee0116a64132f6ab073696097fc8948bcb63f",
+    "generated_at": "2026-11-03T09:40:10+00:00",
+    "operation_type": "baseline-refit-screening",
+    "refit": true,
+    "rerank": false,
+    "evaluation_version": "1.0.0",
+    "notes": "80 spectra x 3 variants"
+  },
+  "summary": {
+    "B1_single_start_no_structural": {
+      "internal_held_out": {
+        "spectra": 80,
+        "coverage": {
+          "numerator": 78,
+          "denominator": 80,
+          "rate": 0.975,
+          "ci95_low": 0.9133556701442198,
+          "ci95_high": 0.9931171067970292
+        },
+        "canonical": {
+          "numerator": 5,
+          "denominator": 80,
+          "rate": 0.0625,
+          "ci95_low": 0.026989375670841982,
+          "ci95_high": 0.13810148767274424
+        },
+        "cpr": {
+          "numerator": 5,
+          "denominator": 80,
+          "rate": 0.0625,
+          "ci95_low": 0.026989375670841982,
+          "ci95_high": 0.13810148767274424
+        },
+        "median_runtime_ms": 261.0,
+        "median_candidates": 22.0,
+        "non_identifiable": {
+          "numerator": 19,
+          "denominator": 78,
+          "rate": 0.24358974358974358,
+          "ci95_low": 0.16185238513667277,
+          "ci95_high": 0.3493977736900935
+        }
+      }
+    },
+    "B2_multistart_no_structural": {
+      "internal_held_out": {
+        "spectra": 80,
+        "coverage": {
+          "numerator": 80,
+          "denominator": 80,
+          "rate": 1.0,
+          "ci95_low": 0.9541818704644728,
+          "ci95_high": 0.9999999999999999
+        },
+        "canonical": {
+          "numerator": 18,
+          "denominator": 80,
+          "rate": 0.225,
+          "ci95_low": 0.14733207340846635,
+          "ci95_high": 0.3278678978360735
+        },
+        "cpr": {
+          "numerator": 20,
+          "denominator": 80,
+          "rate": 0.25,
+          "ci95_low": 0.16806231857542375,
+          "ci95_high": 0.3548467461923397
+        },
+        "median_runtime_ms": 2578.5,
+        "median_candidates": 22.0,
+        "non_identifiable": {
+          "numerator": 19,
+          "denominator": 80,
+          "rate": 0.2375,
+          "ci95_low": 0.15764672866774618,
+          "ci95_high": 0.34140778933840543
+        }
+      }
+    },
+    "B5_full_pipeline": {
+      "internal_held_out": {
+        "spectra": 80,
+        "coverage": {
+          "numerator": 80,
+          "denominator": 80,
+          "rate": 1.0,
+          "ci95_low": 0.9541818704644728,
+          "ci95_high": 0.9999999999999999
+        },
+        "canonical": {
+          "numerator": 24,
+          "denominator": 80,
+          "rate": 0.3,
+          "ci95_low": 0.2106457126008134,
+          "ci95_high": 0.40768153921339734
+        },
+        "cpr": {
+          "numerator": 26,
+          "denominator": 80,
+          "rate": 0.325,
+          "ci95_low": 0.2324416184435817,
+          "ci95_high": 0.4335947268938527
+        },
+        "median_runtime_ms": 3562.0,
+        "median_candidates": 26.0,
+        "non_identifiable": {
+          "numerator": 19,
+          "denominator": 80,
+          "rate": 0.2375,
+          "ci95_low": 0.15764672866774618,
+          "ci95_high": 0.34140778933840543
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1035 @@
+{
+  "spectra": 100,
+  "overall": {
+    "stable/stable": 39,
+    "unstable/stable": 57,
+    "unstable/unstable": 4
+  },
+  "by_category": {
+    "bound": {
+      "unstable/stable": 17,
+      "stable/stable": 8
+    },
+    "degenerate": {
+      "stable/stable": 12,
+      "unstable/stable": 12,
+      "unstable/unstable": 1
+    },
+    "identifiable": {
+      "stable/stable": 12,
+      "unstable/stable": 12,
+      "unstable/unstable": 1
+    },
+    "non_identifiable": {
+      "unstable/stable": 16,
+      "unstable/unstable": 2,
+      "stable/stable": 7
+    }
+  },
+  "criteria": {
+    "topology_stable": "same selected circuit on all seed runs",
+    "parameter_stable": "median coefficient of variation within the majority circuit <= 0.5"
+  },
+  "details": [
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-000",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.017052110225360587,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-016",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.01154931162848165,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-017",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.06345239552435292,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-021",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.7742796986480209,
+      "parameter_stable": false,
+      "quadrant": "unstable/unstable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-032",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.3675776386876289,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-038",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 8.49682697185302e-15,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-044",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 2.183778984588789e-12,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-047",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 5.547036860250445e-08,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-048",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 8.061934956076934e-12,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-054",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 1.2811341510975039e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.2727272727272727
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-055",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 2.3127989501245236e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-000",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 4.3269588169623857e-14,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-001",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.002353439706058968,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-002",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 2.2110443490455773e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.9090909090909091
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-003",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.08035137250249183,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-005",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 2.2075375565634482e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-008",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.37519943648284987,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-015",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.0664407969131129,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-016",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 5.943150519969612e-10,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-018",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 3.687362327816693e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-023",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.004791601586467156,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-024",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 1.6910172814074396e-15,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-028",
+      "category": "identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 1.623042017602237e-11,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-029",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 5.3918302711514086e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.7272727272727273
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-031",
+      "category": "identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 1.8869889903754534e-10,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-009",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.18011922178906573,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.7272727272727273
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-011",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.05373464265260449,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-013",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 4.21085727462477e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-020",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.6371256692540626,
+      "parameter_stable": false,
+      "quadrant": "unstable/unstable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-033",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.0008718566898397838,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-044",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.024686585463137053,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-009",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.0018832413937702967,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-019",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.06452943748039795,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-023",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 2.031592111596313e-15,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-035",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 0.00017196923400347624,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-G-G-008",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.8136099978218098,
+      "parameter_stable": false,
+      "quadrant": "unstable/unstable",
+      "majority_fraction": 0.7272727272727273
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-G-G-015",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.4003507114948143,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-G-G-036",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 2.1642523002333702e-08,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-G-G-040",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 5.224511443368837e-10,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-005",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 5.714529391284728e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.7272727272727273
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-015",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 6.819193165772751e-09,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-022",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 1.2803168542187113e-11,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-029",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.0006094613924484256,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.9090909090909091
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-035",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 2.0216656409585235e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-038",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.008290196115494182,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-043",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 3.880427139444299e-11,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-024",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.47997746529437546,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-024",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 3.1581852446461374e-06,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-039",
+      "category": "non_identifiable",
+      "topology_stable": false,
+      "parameter_cv_median": 0.28164754616537585,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-051",
+      "category": "non_identifiable",
+      "topology_stable": true,
+      "parameter_cv_median": 5.351685977820377e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-007",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.18536167567075648,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-015",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 0.008251976708309275,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-035",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 0.3183592554433867,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-007",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.3293882611015527,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-009",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 4.4997267413484295e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-010",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 3.828250592825891e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-012",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.006726895040255406,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.36363636363636365
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-013",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.06160517847707264,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-019",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 4.292579809957613e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-021",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 0.05030019283580793,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-022",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.007877229669940209,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-027",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.0004604958761575984,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.9090909090909091
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-035",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.10803084503971747,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-038",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 5.6687818431515106e-05,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-043",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 2.7893700524317323e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.9090909090909091
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-048",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 4.495165338531271e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-049",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 0.03154912617066501,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-054",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 1.2975517125855315e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-001",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 4.786805620086629e-07,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-002",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.015333001198728274,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-005",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.11578087114791506,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-007",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 3.3393935590717926e-11,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.2727272727272727
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-011",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.21049916919378142,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.7272727272727273
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-017",
+      "category": "bound",
+      "topology_stable": false,
+      "parameter_cv_median": 0.00012243061063823874,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-022",
+      "category": "bound",
+      "topology_stable": true,
+      "parameter_cv_median": 5.98484616908776e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-001",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 4.279337152562531e-14,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-002",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 1.035515371027684e-15,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-003",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 3.0697796936077165e-14,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-004",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 0.00011079745415311361,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-005",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 7.571444143273158e-12,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-006",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 2.0401316344444502e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-008",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 1.0843090769443447e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-010",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 1.6017581834496995e-13,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-012",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 0.042796252589649524,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-014",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 1.8786094187266673e-13,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-018",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 0.0698842006014303,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-019",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 3.7571281937824105e-10,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.9090909090909091
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-022",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 1.112157247044673e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.5454545454545454
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-023",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 2.6361859393666142e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-024",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 8.265965285093176e-14,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-025",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 8.768520387592996e-15,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-026",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 5.0850571532503645e-15,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.6363636363636364
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-027",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 0.05635352271749954,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.45454545454545453
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-028",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 6.884955371061962e-15,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-029",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 7.670574569592234e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-030",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 3.9782083639306946e-13,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-031",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 0.6193519414642921,
+      "parameter_stable": false,
+      "quadrant": "unstable/unstable",
+      "majority_fraction": 0.8181818181818182
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-033",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 2.9032111759187204e-14,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-034",
+      "category": "degenerate",
+      "topology_stable": true,
+      "parameter_cv_median": 0.0,
+      "parameter_stable": true,
+      "quadrant": "stable/stable",
+      "majority_fraction": 1.0
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-036",
+      "category": "degenerate",
+      "topology_stable": false,
+      "parameter_cv_median": 2.5471672587561284e-12,
+      "parameter_stable": true,
+      "quadrant": "unstable/stable",
+      "majority_fraction": 0.8181818181818182
+    }
+  ]
+}

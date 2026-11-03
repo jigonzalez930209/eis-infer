@@ -1,0 +1,132 @@
+{
+  "run_id": "dev-20261028-replication150-001",
+  "experiment_family": "representative-stability",
+  "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+  "evaluation_commit": "unknown",
+  "engine_tag": "jes-eval-freeze-2026-10-26",
+  "binary_sha256": "5746e14631179bb42ad2fd90623ce1c7f49b6628bcd5504649a9a9894e5e30f2",
+  "result_schema_version": "jes-development-v2",
+  "dataset_manifest_sha256": "3efee3fca5392efe522c4f7896799a35d7b121244b644912f58fb413ca372f9b",
+  "split_id": "frozen-sample-confirmation",
+  "root_seed": 42,
+  "start_budget": 1024,
+  "thread_count": 4,
+  "candidate_policy": "production",
+  "weighting_policy": "modulus",
+  "ranking_policy": "aicc",
+  "parsimony_policy": "window-8-diffusion",
+  "external_tool": null,
+  "external_version": null,
+  "refit": true,
+  "rerank": false,
+  "reevaluate": false,
+  "generated_at": "2026-11-02T21:00:54+00:00",
+  "status": "ok",
+  "notes": "150 spectra; seeds [42, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; 1650 runs; sample frozen; role confirmation; 1650 new runs.",
+  "summary": {
+    "spectra": 150,
+    "runs": 1650,
+    "raw_stable": 66,
+    "canonical_stable": 72,
+    "class_stable": 76,
+    "seed42_best": 38,
+    "quadrants": {
+      "stable_stable": 66,
+      "stable_unstable": 0,
+      "unstable_stable": 84,
+      "unstable_unstable": 0
+    },
+    "by_bank": {
+      "batterydev-all": {
+        "spectra": 4,
+        "raw_stable": 2,
+        "canonical_stable": 2,
+        "class_stable": 2
+      },
+      "batterydev500": {
+        "spectra": 20,
+        "raw_stable": 4,
+        "canonical_stable": 5,
+        "class_stable": 5
+      },
+      "bronze-conservation": {
+        "spectra": 2,
+        "raw_stable": 0,
+        "canonical_stable": 0,
+        "class_stable": 0
+      },
+      "buchicchio": {
+        "spectra": 4,
+        "raw_stable": 3,
+        "canonical_stable": 3,
+        "class_stable": 3
+      },
+      "cobalt-corrosion": {
+        "spectra": 1,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 1
+      },
+      "corrosion-bayesian-sets": {
+        "spectra": 12,
+        "raw_stable": 6,
+        "canonical_stable": 6,
+        "class_stable": 6
+      },
+      "frozen500": {
+        "spectra": 20,
+        "raw_stable": 20,
+        "canonical_stable": 20,
+        "class_stable": 20
+      },
+      "galeotti-lipo": {
+        "spectra": 22,
+        "raw_stable": 3,
+        "canonical_stable": 7,
+        "class_stable": 6
+      },
+      "leonardi-18650q": {
+        "spectra": 20,
+        "raw_stable": 9,
+        "canonical_stable": 10,
+        "class_stable": 9
+      },
+      "mustafa-lfp": {
+        "spectra": 18,
+        "raw_stable": 4,
+        "canonical_stable": 4,
+        "class_stable": 8
+      },
+      "nrel-capacity-eis": {
+        "spectra": 16,
+        "raw_stable": 10,
+        "canonical_stable": 10,
+        "class_stable": 12
+      },
+      "realhyfc-pem": {
+        "spectra": 2,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 1
+      },
+      "single-dispersion": {
+        "spectra": 7,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 1
+      },
+      "siox-pdms": {
+        "spectra": 1,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 1
+      },
+      "wisconsin-panasonic": {
+        "spectra": 1,
+        "raw_stable": 1,
+        "canonical_stable": 1,
+        "class_stable": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "run_id": "dev-20261028-predictive_large_design-001",
+  "experiment_family": "predictive-expanded",
+  "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
+  "evaluation_commit": "unknown",
+  "engine_tag": "jes-eval-freeze-2026-10-26",
+  "binary_sha256": "5746e14631179bb42ad2fd90623ce1c7f49b6628bcd5504649a9a9894e5e30f2",
+  "result_schema_version": "jes-development-v2",
+  "dataset_manifest_sha256": "3efee3fca5392efe522c4f7896799a35d7b121244b644912f58fb413ca372f9b",
+  "split_id": "frozen-sample-design",
+  "root_seed": 20261026,
+  "start_budget": 1024,
+  "thread_count": 4,
+  "candidate_policy": "production",
+  "weighting_policy": "modulus",
+  "ranking_policy": "aicc",
+  "parsimony_policy": "window-8-diffusion",
+  "external_tool": null,
+  "external_version": null,
+  "refit": true,
+  "rerank": false,
+  "reevaluate": false,
+  "generated_at": "2026-11-02T21:36:30+00:00",
+  "status": "ok",
+  "notes": "300 spectra; 9 schemes; strict train-only; role design.",
+  "summary": {
+    "runs": 2700,
+    "successful": 2596,
+    "status": {
+      "ok": 2700
+    },
+    "leakage_levels": {
+      "strict": "run (candidate generation, QC, DRT and fitting on train only)",
+      "semi_strict": "not run (requires a full-data candidate set)",
+      "full_diagnostic": "run only as diagnostic, never as prediction"
+    }
+  }
+}

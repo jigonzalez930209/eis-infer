@@ -1,0 +1,83 @@
+{
+  "budgets": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "summary": {
+    "16": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 8,
+      "probability": 0.4,
+      "median_objective": 7.601222555406747e-08,
+      "median_gap": 0.09065147224956724,
+      "same_top1_as_1024": 13,
+      "top1_denominator": 20,
+      "median_runtime_ms": 372.5
+    },
+    "32": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 8,
+      "probability": 0.4,
+      "median_objective": 6.639095028739908e-08,
+      "median_gap": 0.09065147224956724,
+      "same_top1_as_1024": 13,
+      "top1_denominator": 20,
+      "median_runtime_ms": 294.0
+    },
+    "64": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 10,
+      "probability": 0.5,
+      "median_objective": 6.147684572255817e-08,
+      "median_gap": 0.009488733003462993,
+      "same_top1_as_1024": 13,
+      "top1_denominator": 20,
+      "median_runtime_ms": 363.5
+    },
+    "128": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 14,
+      "probability": 0.7,
+      "median_objective": 3.083156645534969e-08,
+      "median_gap": 5.8555109958189864e-08,
+      "same_top1_as_1024": 13,
+      "top1_denominator": 20,
+      "median_runtime_ms": 564.5
+    },
+    "256": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 16,
+      "probability": 0.8,
+      "median_objective": 3.45006046969275e-08,
+      "median_gap": 0.0,
+      "same_top1_as_1024": 13,
+      "top1_denominator": 20,
+      "median_runtime_ms": 765.0
+    },
+    "512": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 15,
+      "probability": 0.75,
+      "median_objective": 5.155672744426625e-08,
+      "median_gap": 1.0831952023433045e-09,
+      "same_top1_as_1024": 18,
+      "top1_denominator": 20,
+      "median_runtime_ms": 1167.5
+    },
+    "1024": {
+      "spectra": 20,
+      "reaches_within_1pct_of_best": 14,
+      "probability": 0.7,
+      "median_objective": 5.155672744426625e-08,
+      "median_gap": 8.221413668049721e-09,
+      "same_top1_as_1024": 20,
+      "top1_denominator": 20,
+      "median_runtime_ms": 1780.5
+    }
+  }
+}

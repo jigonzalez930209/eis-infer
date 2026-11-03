@@ -1,0 +1,101 @@
+bank,spectrum_id,domain,status,answered,selected_circuit,v1_status,state,reason_codes,calibrated,data_valid,train_state,train_reasons,truth,top1_truth,top3_truth,top5_truth,truth_rank,mrr,test_relative_rmse,reason
+batterydev500,L-R-RCPE-018,batteries,ok,True,"R0-L0-p(R1,CPE1)",Valid,library_insufficient,1,False,True,sufficient,,,,,,,0.0,1.121613276130491e-07,
+batterydev500,L-R-RCPE-048,batteries,ok,True,"L0-R0-p(R1,CPE1)",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,2.5483086048879993e-11,
+batterydev500,L-R-RCPE-RCPE-030,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,4.398102295643061e-10,
+batterydev500,L-R-RCPE-RCPE-RCPE-012,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,1.2480771191749311e-08,
+batterydev500,L-R-RCPE-RCPE-RCPE-021,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,7.431797766060399e-08,qualified decision with 1 warning(s)
+batterydev500,RC-G-G-006,batteries,ok,True,"p(R0,C0)-G1-G2",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,6.853021853513847e-10,
+batterydev500,RC-G-G-034,batteries,ok,True,"p(R0,CPE1)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.0005596268258968004,qualified decision with 1 warning(s)
+batterydev500,RC-RC-RCPE-RCPE-011,batteries,ok,True,"R0-p(R1,CPE1)-p(R2,CPE2)-G1",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.002475211854761938,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-000,batteries,ok,True,"R0-p(R1,CPE1)",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,5.571026459718734e-09,
+batterydev500,RCPE-RCPE-053,batteries,ok,True,"R0-p(R1,CPE1)-p(R2,CPE2)",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,2.3971040749699418e-08,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-RCPE-019,batteries,ok,True,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-CPE4",Qualified,parameters_not_identifiable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,1.0671673533453326e-05,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-RCPE-036,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,7.312952277960447e-10,
+batterydev500,Rs_Ws-003,batteries,ok,True,"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,1.289361868501284e-07,qualified decision with 1 warning(s)
+bronze-conservation,BIH1_time36m_3,conservation,ok,True,"R0-p(C1,R1-p(CPE2,R2-CPE3))",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.030699027912545824,
+bronze-conservation,BIH2_time0m_1,conservation,ok,True,"p(CPE1,CPE2-R0)-R1",Qualified,prediction_unstable,1,False,True,marginal,,,,,,,0.0,0.09566371535511034,qualified decision with 1 warning(s)
+bronze-conservation,B_time0m_1,conservation,ok,True,"R0-p(CPE1,R1-p(CPE2,R2-C1))",Qualified,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.05481697028346971,qualified decision with 1 warning(s)
+buchicchio,05_3-soc040,batteries,ok,False,,Rejected,train_subset_insufficient,1,False,True,insufficient,train_density_insufficient,,,,,,0.0,,train subset insufficient: train_density_insufficient
+buchicchio,06_3-soc010,batteries,ok,False,,Rejected,train_subset_insufficient,1,False,True,insufficient,train_density_insufficient,,,,,,0.0,,train subset insufficient: train_density_insufficient
+buchicchio,06_4-soc030,batteries,ok,False,,Rejected,train_subset_insufficient,1,False,True,insufficient,train_density_insufficient,,,,,,0.0,,train subset insufficient: train_density_insufficient
+buchicchio,06_4-soc040,batteries,ok,False,,Rejected,train_subset_insufficient,1,False,True,insufficient,train_density_insufficient,,,,,,0.0,,train subset insufficient: train_density_insufficient
+cobalt-corrosion,2NaCl-2024-04-23,corrosion,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.07009414368194569,qualified decision with 2 warning(s)
+cobalt-corrosion,multiEIS-1MNaCl-2024-04-28_ovtp-0.5V,corrosion,ok,True,"R0-p(R1,C1)",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.02761113065723504,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,coating-0027,corrosion,ok,True,"R0-p(R1,CPE1)-W1",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.10086987299136811,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,coating-0090,corrosion,ok,True,"R0-p(R1,C1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.04966611912179833,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,passivating-0013,corrosion,ok,True,"p(CPE1,CPE2-R0)-R1",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.10331241594594714,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,passivating-0036,corrosion,ok,True,"p(CPE1,CPE2-R0)-R1",Qualified,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.09435664448304534,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,passivating-0068,corrosion,ok,True,"p(CPE1,CPE2-R0)-R1",Qualified,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.07891976867102753,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,passivating-0078,corrosion,ok,True,"p(CPE1,CPE2-R0)-R1",Qualified,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.08978870668215254,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0018,corrosion,ok,True,"R0-p(R1,CPE1)",Qualified,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.1188430757917499,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0056,corrosion,ok,True,"R0-p(R1,CPE1)",Qualified,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.1005913700216925,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0068,corrosion,ok,True,"R0-p(R1,CPE1)",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.060316887727933824,
+frozen500,blocking_c-25,synthetic,ok,True,R0-C1,Valid,prediction_unstable,1,False,True,marginal,,R0-C1,True,True,True,1,1.0,0.005420149932584317,
+frozen500,mixed-31,synthetic,ok,True,"R0-p(R1,CPE1)-p(R2,C2)",Valid,prediction_unstable,1,False,True,marginal,,"R0-p(R1,CPE1)-p(R2,C2)",True,True,True,1,1.0,0.004384215363382069,
+frozen500,randles_wo-26,synthetic,ok,True,"R0-p(R1,CPE1)-Wo1",Valid,prediction_unstable,1,False,True,marginal,,"R0-p(R1,CPE1)-Wo1",True,True,True,1,1.0,0.007010443881994188,
+frozen500,zarc-22,synthetic,ok,True,"R0-p(R1,CPE1)",Valid,topology_dependent,1,False,True,marginal,,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.006618831785059165,
+frozen500,zarc2-29,synthetic,ok,True,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,topology_dependent,1,False,True,marginal,,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.006587763823366715,
+frozen500,zarc2_w-28,synthetic,ok,True,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,marginal,,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",True,True,True,1,1.0,0.0060438992350123925,
+galeotti-lipo,LiPO_1-c000-s020,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.0009716365302078774,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_1-c135-s100,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Qualified,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0007368563078900977,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_2-c020-s070,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0007720208293701395,
+galeotti-lipo,LiPO_2-c040-s090,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0004435242646014833,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_2-c080-s069,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0004928595420779359,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_2-c100-s007,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.001337840932121557,
+galeotti-lipo,LiPO_3-c000-s059,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0004999379710280816,
+galeotti-lipo,LiPO_3-c135-s-02,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0019627655751590844,
+galeotti-lipo,LiPO_3-c225-s016,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,parameters_not_identifiable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0007736887315758055,
+galeotti-lipo,LiPO_4-c045-s077,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0008152398038243648,
+galeotti-lipo,LiPO_5-c045-s048,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0007410405124975207,
+galeotti-lipo,LiPO_5-c135-s058,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0005844517301461969,
+galeotti-lipo,LiPO_5-c270-s028,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",Qualified,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.001020712978986172,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_5-c495-s100,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Qualified,predictively_equivalent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0011342149049829576,qualified decision with 1 warning(s)
+leonardi-18650q,Cell01-c100-soc025,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.006370067480946121,qualified decision with 1 warning(s)
+leonardi-18650q,Cell01-c250-soc075,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.00815206623572308,
+leonardi-18650q,Cell02-c075-soc075,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.006239099131902943,qualified decision with 1 warning(s)
+leonardi-18650q,Cell03-c050-soc025,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.007361969636067952,
+leonardi-18650q,Cell04-c250-soc025,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)-Ws1",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.007026039769678319,
+leonardi-18650q,Cell05-c125-soc025,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.009342956431782175,
+leonardi-18650q,Cell07-c025-soc000,batteries,ok,True,"L0-R0-p(R1,CPE1)-CPE2-Ws1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.011312062557982304,
+leonardi-18650q,Cell07-c150-soc050,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.007159261517272278,
+leonardi-18650q,Cell07-c200-soc025,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)-Ws1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.008560775883431468,
+leonardi-18650q,Cell07-c300-soc050,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.007318198928414952,
+leonardi-18650q,Cell08-c050-soc075,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.006046613427110071,
+leonardi-18650q,Cell08-c275-soc025,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.007604934738253353,
+leonardi-18650q,Cell08-c325-soc050,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.005684722571104107,
+mustafa-lfp,B01-Hk_IFR14500_SoC_25_08-06-2023_01-42,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0023795805326599882,qualified decision with 1 warning(s)
+mustafa-lfp,B01-Hk_IFR14500_SoC_55_03-07-2023_20-01,batteries,ok,True,"L0-R0-CPE1-p(R2,C1)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.002087988412186535,
+mustafa-lfp,B03-Hk_IFR14500_SoC_50_06-07-2023_00-12,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,C1)-p(R3,CPE3)-W1",Qualified,parameters_not_identifiable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0019140531374545792,qualified decision with 1 warning(s)
+mustafa-lfp,B03-Hk_IFR14500_SoC_60_05-07-2023_22-24,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,C1)-p(R3,CPE3)-W1",Qualified,predictively_equivalent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0019032017541580702,qualified decision with 1 warning(s)
+mustafa-lfp,B05-Hk_IFR14500_SoC_35_02-03-2023_01-04,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.002223892683439386,
+mustafa-lfp,B06-Hk_IFR14500_SoC_100_22-03-2023_10-59,batteries,ok,True,"L0-R0-p(R1,CPE1)-CPE2",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.01743305658859192,
+mustafa-lfp,B07-Hk_IFR14500_SoC_60_29-03-2023_19-11,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0024649414276306375,
+mustafa-lfp,B09-Hk_IFR14500_SoC_15_01-04-2023_03-41,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0021705917768187416,
+mustafa-lfp,B09-Hk_IFR14500_SoC_95_31-03-2023_13-12,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0026772463784736173,
+mustafa-lfp,B10-Hk_IFR14500_SoC_95_18-04-2023_14-58,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0025438954583643096,
+mustafa-lfp,B11-Hk_IFR14500_SoC_40_14-03-2023_21-14,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0021510757745343842,
+mustafa-lfp,B11-Hk_IFR14500_SoC_85_26-04-2023_19-02,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0022400787327802253,
+nrel-capacity-eis,denso-0030,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)-CPE3",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.031586500354341226,
+nrel-capacity-eis,denso-0046,batteries,ok,True,"R0-L0-CPE1-p(R2,C2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.022999178086090043,
+nrel-capacity-eis,denso-0140,batteries,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.02731237992485944,
+nrel-capacity-eis,denso-0162,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.03773421415965895,qualified decision with 1 warning(s)
+nrel-capacity-eis,denso-0213,batteries,ok,True,"R0-L0-CPE1-p(R2,C2)",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.040670226474531064,
+nrel-capacity-eis,denso-0215,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,C2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.021565919742432528,
+nrel-capacity-eis,denso-0230,batteries,ok,True,"L0-R0-p(R1,C1)-CPE2",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.04356614774894039,
+nrel-capacity-eis,denso-0241,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.01679868801220083,
+nrel-capacity-eis,denso-0259,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.018492722907369856,
+nrel-capacity-eis,denso-0280,batteries,ok,True,"R0-L0-CPE1-p(R2,C2)",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.04121096424505792,
+nrel-capacity-eis,denso-0292,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.043518420531778464,qualified decision with 1 warning(s)
+realhyfc-pem,40A_12-6A_ampl_212A_tst-40a_12-6a_ampl_212tst03,fuel-cells,ok,True,"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,C3)",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.020984544284926184,
+realhyfc-pem,40A_12-6A_ampl_212A_tst-40a_12-6a_ampl_212tst05,fuel-cells,ok,True,"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,C3)",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.011837686746502317,
+realhyfc-pem,50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst02,fuel-cells,ok,True,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.0072836308527503175,
+single-dispersion,016,synthetic,ok,True,"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.0021908047536880644,
+single-dispersion,1007,synthetic,ok,True,"L1-R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.0032810767607346155,qualified decision with 1 warning(s)
+single-dispersion,1008,synthetic,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.0028708064686647806,qualified decision with 1 warning(s)
+single-dispersion,1202,synthetic,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.002980147579153054,
+single-dispersion,1290,synthetic,ok,True,"L0-R0-p(R1,C1)",Qualified,library_insufficient,1,False,True,sufficient,,,,,,,0.0,0.102536105152137,qualified decision with non-identifiable parameters
+single-dispersion,1317,synthetic,ok,True,"R0-p(R1,CPE1)-Wo1",Qualified,prediction_unstable,1,False,True,sufficient,,,,,,,0.0,0.021579960187022934,qualified decision with 1 warning(s)
+siox-pdms,12.Stelle_EISPOT_PDMS,sensors,ok,True,"R0-C1-p(R2,C2)-p(R3,CPE3)",Valid,topology_dependent,1,False,True,sufficient,,,,,,,0.0,0.010709886260816433,
+siox-pdms,9.Stelle_EISPOT CVD+PDMS,sensors,ok,True,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",Qualified,parameters_not_identifiable,1,False,True,sufficient,,,,,,,0.0,0.005512915751284316,qualified decision with 1 warning(s)
+wisconsin-panasonic,Panasonic 18650PF Data-3541_EIS00005,batteries,ok,True,"L0-R0-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)-W1",Qualified,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.007537395113738946,qualified decision with 1 warning(s)
+wisconsin-panasonic,Panasonic 18650PF Data-3576_EIS00007,batteries,ok,True,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,prediction_unstable,1,False,True,marginal,train_parameter_ratio_insufficient,,,,,,0.0,0.011855277946202999,
