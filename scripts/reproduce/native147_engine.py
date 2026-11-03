@@ -61,10 +61,13 @@ def analyse(identifier: str, runs: Path) -> None:
 
 
 def main() -> int:
+    global BINARY
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs" / "native147")
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--binary", type=Path, default=BINARY)
     args = parser.parse_args()
+    BINARY = args.binary
     with (BANK / "truth.csv").open(newline="") as handle:
         truth = {row["id"]: row for row in csv.DictReader(handle)}
     ids = select(truth)
