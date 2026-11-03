@@ -1,0 +1,644 @@
+{
+  "manifest": "prospective-test",
+  "status": "frozen_unopened",
+  "frozen_at": "2026-11-03T19:47:15+00:00",
+  "repository_commit": "6035f81d3ec2870b4bb3304b451d90a2ef36e5d8",
+  "engine_binary_sha256": "5746e14631179bb42ad2fd90623ce1c7f49b6628bcd5504649a9a9894e5e30f2",
+  "rule": "every measured corpus bank that no development, held-out, external, stability or confirmation partition used, excluding banks that share a source with a used bank (``batterydev-unlabeled``, ``buchicchio-allsoc``) and banks with fewer than two spectra. These spectra entered only the descriptive full-corpus quick pass, whose results were never inspected per spectrum. Allocation: proportional to the square root of the bank size, at least two per bank (largest-remainder rounding), so no single large bank dominates.",
+  "seed": 20261104,
+  "size": 100,
+  "allocation": {
+    "ammonia-gas-sensor": 3,
+    "candida-aptasensor": 6,
+    "cavallaro-pathogens": 3,
+    "copper-inhibitors": 2,
+    "flexum-soec": 4,
+    "gas-evolution-eis": 2,
+    "graphene-epoxy-corrosion": 3,
+    "jaric-mmp2": 3,
+    "kana-aptasensor": 2,
+    "liion-100kcycles": 7,
+    "multistage-aging": 5,
+    "nasa-pcoe": 8,
+    "neural-electrode-eis": 7,
+    "oect-il6": 2,
+    "organ-on-chip": 3,
+    "porous-microelectrode-eis": 3,
+    "rgo-egt-immunosensor": 2,
+    "skin-contact-impedance": 3,
+    "textrode-mxene": 3,
+    "tissue-bioimpedance": 3,
+    "tullii-p3ht": 2,
+    "zhu-zenodo": 22,
+    "zr-alloys-14981665": 2
+  },
+  "configuration": "full mode, 1 024 starts, seed 42, random-log-frequency 20 % split with split seed 7",
+  "gates": {
+    "coverage_min": 0.9,
+    "median_test_relative_rmse_max": 0.008895,
+    "reason_code_rate_min": 0.99
+  },
+  "labels": "none; the banks carry no circuit truth, so no Top-k endpoint is defined",
+  "spectra": [
+    {
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48-rGO-Fe-MoS2 KBI2 RT N2_1V DC-m23Rs",
+      "points": 201,
+      "sha256": "8b4c1b233e667af07b33f578097dd3685b038d9ecc83a196ea095bf6b6a3f1ed"
+    },
+    {
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48-rGO-Fe-MoS2 KBI2 RT SyntAir_1V DC-m24Rp",
+      "points": 201,
+      "sha256": "2449aa19fc61396f13623987211bb33213933c1d07b94d65b676b07c594220e9"
+    },
+    {
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48b-rGO-Fe-MoS2 KBI2 100C NH3_1V DC_m5",
+      "points": 201,
+      "sha256": "ed664a47046685308e9affe12d49d83d4a3c6ca5f5758e9a38f20fee4a520513"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN40-14",
+      "points": 51,
+      "sha256": "c231b20fe698525768e937773c1c566a21443d4c06e0e61b1cbab04ffa8e1a5b"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN40FB20-13",
+      "points": 51,
+      "sha256": "20ca957a9f4eb8804923de7c20cfbdd4b77bf55dbbc6541fb8127a24a7c0c907"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN49-3",
+      "points": 51,
+      "sha256": "812df7a19c954ae6d00a97f81138eacd686bc4b25b3fef0e0626b43edac8a6fb"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN75FBA-14",
+      "points": 51,
+      "sha256": "2a5b4b66c7cc93a378e9da255bab9ded1434ab7eaf0ac8e875c80a73ddd3d060"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN37FB22",
+      "points": 51,
+      "sha256": "971fff21ca93cf5d77433d1e3c7550b0b941582cb6d513287f8a8dcb90364102"
+    },
+    {
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN50FB22-13",
+      "points": 51,
+      "sha256": "1f29a51533c50cd5acaaad5193cbb6820237b7f987f983a3e9b48d47377171f6"
+    },
+    {
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "listeria-mono-mixture-rep1-dose-6",
+      "points": 61,
+      "sha256": "c6b8eca880ddad4cf53453b023869528c7757cc30ef08b2b97c547bfa6ac937f"
+    },
+    {
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "listeria-mono-mixture-rep2-dose-5",
+      "points": 61,
+      "sha256": "bf6fcd2c02b4ded935fde916ca51ea1c3f506e47cb3f85c5f6defb22bf2377ae"
+    },
+    {
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "listeria-mono-mixture-rep3-dose-6",
+      "points": 61,
+      "sha256": "024ca9c4bc056c9b9237f7f7ceb587a88e5c5dcb3abfa1a28f4971ed0789a70e"
+    },
+    {
+      "bank": "copper-inhibitors",
+      "spectrum_id": "Blank",
+      "points": 60,
+      "sha256": "73d901013a57f018ded01f1398d91d6921e5129cf828d99c1dc76bb542834027"
+    },
+    {
+      "bank": "copper-inhibitors",
+      "spectrum_id": "Blend",
+      "points": 60,
+      "sha256": "532c447b8f6e47d31a1558574888735b8ff4785445d91e28f6027429e9991f20"
+    },
+    {
+      "bank": "flexum-soec",
+      "spectrum_id": "impedan-trol-20.energy.dtu.dk_s1_13_cor_cor",
+      "points": 72,
+      "sha256": "26b610144c385a28fc6ef94246b2ebfbd4c7f4c1e8d7934d4f7589e426abe07e"
+    },
+    {
+      "bank": "flexum-soec",
+      "spectrum_id": "impedan-trol-33.energy.dtu.dk_s1_53_cor_cor",
+      "points": 72,
+      "sha256": "35c4def3e889588d80a3bdb7ba89911a60def254d4538e11afab88968338655d"
+    },
+    {
+      "bank": "flexum-soec",
+      "spectrum_id": "impedan-trol-33.energy.dtu.dk_s1_62_cor_cor",
+      "points": 72,
+      "sha256": "9de9697fc870ec621ef364325b2137a46d0610d929b0e7df93ebf9d728dcf2b3"
+    },
+    {
+      "bank": "flexum-soec",
+      "spectrum_id": "impmultiplex-08.energy.dtu.dk_s1_1034_cor_cor",
+      "points": 72,
+      "sha256": "11e436c089943f8568536a2f96f79a083b52b50bb348da93448806cc24d9126f"
+    },
+    {
+      "bank": "gas-evolution-eis",
+      "spectrum_id": "2026-01-21_BC_SVT_06_PEIS_C01",
+      "points": 39,
+      "sha256": "c2a9058b0c5d2326374a6f637aaf1d93784fe1a24c6c8369ae658ff51716e005"
+    },
+    {
+      "bank": "gas-evolution-eis",
+      "spectrum_id": "SVT_02_PEIS_C04",
+      "points": 39,
+      "sha256": "6256a04986e75d66d579d7fae2a9c95683f4130b00cf3aeaf143b2b094a99663"
+    },
+    {
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "0-25-wt-grep-48h",
+      "points": 44,
+      "sha256": "3d6491e9464716762a7e805534ea4b1a9ecb84ead7e6b0747168f19fafa81b70"
+    },
+    {
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "0-5-wt-grep-24h",
+      "points": 59,
+      "sha256": "bf6a21c788ea066ef7bdbd1a392e4fd13514f36b64fb16d5ee65a0d105572f5e"
+    },
+    {
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "blank-48h",
+      "points": 57,
+      "sha256": "dc3aa3a4ce27be05b65719f831c9113996519bce8ac092c0274fffe7c0105d12"
+    },
+    {
+      "bank": "jaric-mmp2",
+      "spectrum_id": "15_10AUG23_MX-IDA1-Au_rGO-aptMMP2-bios_EIS_FBG-selectivity-Fitting:Sheet1:c11",
+      "points": 45,
+      "sha256": "00a665af3e49824789f3433bd131964b8b45d794ad86604d5c805969b7b1e87d"
+    },
+    {
+      "bank": "jaric-mmp2",
+      "spectrum_id": "5_06MAR24_MMP2-biosensor_MMP2-RS-sensitivity_ELISA-samples:Sheet1:c10",
+      "points": 49,
+      "sha256": "0057ac1aab679cf68ce3574045cdd5aa53aea7d86047dd235c76b45f3750b11a"
+    },
+    {
+      "bank": "jaric-mmp2",
+      "spectrum_id": "5_06MAR24_MMP2-biosensor_MMP2-RS-sensitivity_ELISA-samples:Sheet1:c13",
+      "points": 49,
+      "sha256": "0d644d19a5a45c9f2a54545c298a3da319ab2948a92ed769566664426c5e2a75"
+    },
+    {
+      "bank": "kana-aptasensor",
+      "spectrum_id": "after-aptamer",
+      "points": 1000,
+      "sha256": "f99f8ccc0e488dd6ad4c3ff56f7584c67ef24d0e73ead52f5abf0b5d0662f2ff"
+    },
+    {
+      "bank": "kana-aptasensor",
+      "spectrum_id": "after-blocking",
+      "points": 1000,
+      "sha256": "abf782793562b9b741cbf334000fda53bdc0914ead360f4f3ddf8a94b57b8364"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_79_74_SOC_55",
+      "points": 52,
+      "sha256": "f50855188abbc1bcf0109e40c7e3c401b41559f1190bc5a81bd98908fb070716"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_95_32_SOC_100",
+      "points": 52,
+      "sha256": "568b2fc3c06e011fab840286c73b2e60574dcd9e19076d5429f41c5e14a69940"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_95_32_SOC_50",
+      "points": 52,
+      "sha256": "2100bfb71cfd8b2e1c2afb1e5d61acf73f7e104b0f94838519941fd8ee55a29e"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_95_35_SOC_100",
+      "points": 52,
+      "sha256": "b47b3d336522c1391ade65412afe04175a907b9d8a755329849b76e02acd98fd"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_95_75_SOC_25",
+      "points": 52,
+      "sha256": "1a86bf1143f585ff115fa1843734ec83afac071d0f2421d3bb412be44ac92aa4"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_95_75_SOC_85",
+      "points": 52,
+      "sha256": "1668e68e37b9956d822bdd6e73b9f86acf40e9eef7a026cca36ddb7a43ff2541"
+    },
+    {
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_96_54_SOC_65",
+      "points": 52,
+      "sha256": "f8147e826fd9107ba2de30957a0990338fc37bff544bd2e65c5f6e8352e3ea10"
+    },
+    {
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell13_90SOH_15degC_50SOC_9153",
+      "points": 61,
+      "sha256": "4db048b092f5d6f224c6c668788290233fc4dc47e07639152620d6b550394960"
+    },
+    {
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell14_90SOH_15degC_70SOC_9037",
+      "points": 61,
+      "sha256": "7f7205f22357d001da8f5ecfadcacf79b6b5ce495a8db7a613d9997619d81944"
+    },
+    {
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell18_80SOH_35degC_05SOC_8090",
+      "points": 61,
+      "sha256": "e7d8767d0cd29bfac302268a761ec8448589e0bec5290ac8056169439b43f20f"
+    },
+    {
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell22_85SOH_15degC_70SOC_8100",
+      "points": 61,
+      "sha256": "2b81f126feb3627966efc8e0d6c62890f19042096a514c71867727d1d19750a4"
+    },
+    {
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell23_80SOH_25degC_20SOC_9039",
+      "points": 61,
+      "sha256": "251694bcb4d95b4e98da80584e52159e62af3f60bfffbeda5a03e093113cc04f"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0005-imp074",
+      "points": 48,
+      "sha256": "4b842d3ba28c5100c6813a86056bf32def4c108be990fd156e43058d339c912c"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0006-imp036",
+      "points": 48,
+      "sha256": "66e65fc9a066ed9d0cd4ce55355420e7d0f3b6061cb7efb48f4b43de8136a122"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0006-imp173",
+      "points": 48,
+      "sha256": "ce20d6288e604086931ad4f8f7a85312789930c067d77d3297f822b18c29a021"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0033-imp051",
+      "points": 48,
+      "sha256": "d570291b1a2e6c67dde7c1a62140b02698480b0b50fa2ab4ea5108db7ef45c2d"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0036-imp014",
+      "points": 48,
+      "sha256": "aa4cd5bef56a4fdd6be7b29bd237f50ea68e93c6b1eaccda2df8f8dea8550381"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0040-imp020",
+      "points": 48,
+      "sha256": "86994e20e9478e12ee0a030c90ddf554a2ea8fde1d2eb4d38118a8afd8b1221e"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0054-imp026",
+      "points": 48,
+      "sha256": "c42ec36c4321f00831e3cd060735275f65e4aacf2cae98d6d442ce3164e47c2a"
+    },
+    {
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0056-imp043",
+      "points": 48,
+      "sha256": "b8328a8b67dbf7c1d66b2e596c7b4e0706b8b511ef4cb2737f362b6dfc177505"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Adtech BF BF08R-SP05X-000/PBS/2-Electrode/20C/BF_Depth_C6_V2_PBS_20C_2Elec__0",
+      "points": 45,
+      "sha256": "6e43a4bc717d5bc0f5939a0058d0b8308c48a8865d9513c4c0d5916ceb5e0407"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Heraeus segmented NHP DBS/in vitro/2 electrode/eis_12_15_Hbro_2etrode_tr1_platwire__0_PBS",
+      "points": 39,
+      "sha256": "47f52a59479864053b32be302035cd934b69fa484bfda8eac5233c514052796b"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Heraeus segmented NHP DBS/in vitro/2 electrode/heraeus__wh+bla_tr3_2etrod__0PBS",
+      "points": 39,
+      "sha256": "97efb32dceb7d75d92cc9c1b585de962e6541c40509d20af89f9f86593e47ca5"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Neuropace strip CL-335-10/PBS/3-Electrode/37C/Neuropace_Strip_C2_PBS_37C_3Elec__1",
+      "points": 45,
+      "sha256": "d4e6939ddbaeed1fdd75dcb6d731e8f1c680b218c868d865d52cec844e11168c"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Neuropace strip CL-335-10/PBS/3-Electrode/37C/Neuropace_Strip_C3_PBS_37C_3Elec__1",
+      "points": 45,
+      "sha256": "0cd5af82523b81696b8974cfef9cb0ee3d6dda8530708170d3856aa0874d0165"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "NuMED unsegmented DBS lead/nhp_dbsUnseg_red_tr1__0",
+      "points": 39,
+      "sha256": "913b59d616505e7fff1ca81b7719c44d7dfed66b08f7c1288ccd3d3626750ddf"
+    },
+    {
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "NuMED unsegmented DBS lead/nhp_dbs_2etrode_platfoil_37C_orW_tr2__0",
+      "points": 39,
+      "sha256": "7111e4facf32e9cb463e3b3b56b9a575223c5b7140334e2e312dd7c5bdfb5943"
+    },
+    {
+      "bank": "oect-il6",
+      "spectrum_id": "aptamer-aunp-pedot-pss",
+      "points": 72,
+      "sha256": "93fadd9a1efbc52ab2e5a18397733430e4d451a5a683a36a2b2c272534d29d8e"
+    },
+    {
+      "bank": "oect-il6",
+      "spectrum_id": "aunp-pedot-pss",
+      "points": 72,
+      "sha256": "ec8c8722ba8bbadf62d7e0a3aec17f4e9fc1ee1d5b4cf70e160b06164155016c"
+    },
+    {
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-25-",
+      "points": 36,
+      "sha256": "9263a18628a96d6d8cc04595f496cdb0b25c6c022779fbbfd0b7f06096d0ed2c"
+    },
+    {
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-32-",
+      "points": 36,
+      "sha256": "8d5a1a18d9c905c71b688c10328cd3ab29e2fd37052fce375570a888e806b05e"
+    },
+    {
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-85-",
+      "points": 36,
+      "sha256": "01059291083b66201965a8571c7a58562f17ae55f902b7bfcd9a2669fe92a3a7"
+    },
+    {
+      "bank": "porous-microelectrode-eis",
+      "spectrum_id": "EIS_1 (1)",
+      "points": 148,
+      "sha256": "0637fe699daf20932155f3529d1dd4c63ce196c8b38de315c00fa262844e44b5"
+    },
+    {
+      "bank": "porous-microelectrode-eis",
+      "spectrum_id": "EIS_1 (5)",
+      "points": 111,
+      "sha256": "9dc667ef818b721f75bd1fb2696d79a85b21aadb292770f1a6e00eb9cdb7ccaf"
+    },
+    {
+      "bank": "porous-microelectrode-eis",
+      "spectrum_id": "EIS_1 (9)",
+      "points": 111,
+      "sha256": "9895499a50bba2963104772b662cdd0b93af13e7384f715dfc57d9f0cf093253"
+    },
+    {
+      "bank": "rgo-egt-immunosensor",
+      "spectrum_id": "ifx-eta",
+      "points": 72,
+      "sha256": "a460b1be5bd6e642864e559a6ae3cce71eaa2b541f5453887d6cddb1906dfc58"
+    },
+    {
+      "bank": "rgo-egt-immunosensor",
+      "spectrum_id": "sam",
+      "points": 72,
+      "sha256": "2118cb7a9f8254ba1a24e32bec726d0f63cfa3f1fe5f7c93a5079a17147642c7"
+    },
+    {
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mx-w-mx-eco-sapndex-black-0-1mm-1",
+      "points": 71,
+      "sha256": "015a6112d3a0136c7c609958a765eee18d97169370f2198028b6c466f31504e7"
+    },
+    {
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mxene-ecoflex-5pct-01-2",
+      "points": 71,
+      "sha256": "0b62e5711bc0b2c07110b5749051fe61338cb7f6f279ccb4f16390f0ce0242b6"
+    },
+    {
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mxene-ecoflex-5pct-2-01",
+      "points": 71,
+      "sha256": "9aff69a94b47dd978b5869721ae042022a76faf65eaa8f1ecd031a18c945aa93"
+    },
+    {
+      "bank": "textrode-mxene",
+      "spectrum_id": "Reference sqare Kendall",
+      "points": 71,
+      "sha256": "becb07477359a9ae43dfc6ae141d12956da623ee8f40487644889e48ff87461c"
+    },
+    {
+      "bank": "textrode-mxene",
+      "spectrum_id": "Reference sqare Kendall - EIS surface-1",
+      "points": 71,
+      "sha256": "b686b7dbfd3531a92c24eb99a9dc2f424bb1e366f1a78087adc3c2a1a3ba6638"
+    },
+    {
+      "bank": "textrode-mxene",
+      "spectrum_id": "Reference sqare Kendall -1",
+      "points": 71,
+      "sha256": "6a2ce4ab2c38bd5a44094325bf028ef82071b0a9d3ea46eb2677e6bed22c67d0"
+    },
+    {
+      "bank": "tissue-bioimpedance",
+      "spectrum_id": "pr_202309231534_SP_yellow_bipolar_subcutaneous",
+      "points": 10,
+      "sha256": "279e82b6e9341e8237f9b9c8e1164e5569ff504babc2d9268e9aa9cab4dd9967"
+    },
+    {
+      "bank": "tissue-bioimpedance",
+      "spectrum_id": "pr_202309231535_SP_yellow_bipolar_muscle",
+      "points": 10,
+      "sha256": "d6cea073882b40cd0acd7bf2511ca3b1386c9acadeda47fa59b3eafa3b57a266"
+    },
+    {
+      "bank": "tissue-bioimpedance",
+      "spectrum_id": "pr_202407131624_SP_yellow_bipolar_liver",
+      "points": 10,
+      "sha256": "a13c75da9c7467399f1c49a8c4fbcd529dc57ba008a007ccc04271c8d3fa6db1"
+    },
+    {
+      "bank": "tullii-p3ht",
+      "spectrum_id": "EIS_ITO-P3HT flat",
+      "points": 43,
+      "sha256": "b811f6eec29e86dbcef85020d427725c639359f5f02650b8eb5e7eff2de53930"
+    },
+    {
+      "bank": "tullii-p3ht",
+      "spectrum_id": "EIS_ITO-P3HT pillars",
+      "points": 43,
+      "sha256": "c37c20bf7f42dd2fd26a69b20e0a6a3621672492c470cacd95f992348eda13be"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_25C01-0160",
+      "points": 60,
+      "sha256": "177b9982790bc9e3d3f589757b90137a839bb21cc38dd9a25ab07d9df5713fd3"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_35C02-0215",
+      "points": 60,
+      "sha256": "4ed33d141740a075a6f3ca4b23ac594552af31de85cec237280070fc83621d5a"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_45C02-0121",
+      "points": 60,
+      "sha256": "63ef7704fd99e6cdcb81641fc871d2be7a25cd0da765cfa0abdd159e6535df09"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_25C01-0192",
+      "points": 60,
+      "sha256": "e6d27a0285e70297ae429adf0cd2e98b544e6721455fcb84c4d0b703750321ed"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_25C03-0039",
+      "points": 60,
+      "sha256": "fc03756fffa94cf10f5d22a97424ac56d6f5afcd6b88c9d9b7c0fa3431e11f0f"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_35C01-0264",
+      "points": 60,
+      "sha256": "8edf0e70522f163d25cf1bdcf0c7f61a02d1092be29634306d61cec7fd58fd55"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_45C02-0149",
+      "points": 60,
+      "sha256": "79bc29f6bd10fd75111fa09493f7b7112b589687c252f4595570fbc3d7911123"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_45C02-0169",
+      "points": 60,
+      "sha256": "35dce2ac3b3866be724a6ac0ab1cc21dcd3f6a132eb174a72f33c29fa76a3339"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_35C01-0120",
+      "points": 60,
+      "sha256": "71015eddaeac5979e636d6b733f7d80b84d8e36b80b01ef3d25f7d97b3383299"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_35C01-0182",
+      "points": 60,
+      "sha256": "58f33773cadf355acce09adec86427584dd2dcee8f02c2aff216ff8622de8cbd"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_45C01-0121",
+      "points": 60,
+      "sha256": "6a595b804147e8d9dc0a06def08f0e59c3c202365a645cf3db6af705ca12a30d"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_25C01-0078",
+      "points": 60,
+      "sha256": "7f3b50dede8039a1468dff5a045a4efe126bce1bd5ac1c80249d59dfd232c08a"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_25C05-0304",
+      "points": 60,
+      "sha256": "450b06e030e00bf09987e8f15193e7047ec126937b3264cb5f9b68e16f19bc97"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_35C01-0152",
+      "points": 60,
+      "sha256": "de3069589728eea16e1c07923184f197bafa22995a8d2491281c7c45e2965270"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C03-0139",
+      "points": 60,
+      "sha256": "d71e66194cf3c151680c8137495b16dcaff36e237e54781845c7789de4a11a19"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C04-0036",
+      "points": 60,
+      "sha256": "612f728d7bdf8f14cdd002ae90181d689b857324646424caafc46d05ec8370e5"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C05-0262",
+      "points": 60,
+      "sha256": "4d7694e86e0bf6058baf8c391646464f29eea713d94d9c3983e6cc28711108b0"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_35C02-0242",
+      "points": 60,
+      "sha256": "de3b2f62b5826495f0b63d2dea4ead2120636df4e57ca2d5af964b7353f2c883"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_45C02-0293",
+      "points": 60,
+      "sha256": "de9f565fb7c5d6dc2eeeab20289b4d4cdd289d78c6c2fb50153e5cd4cc8b15e5"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_VIII_25C07-0078",
+      "points": 60,
+      "sha256": "2f3fee702aaea8032911d4a82fc7ff87d85ab7e8bade77f27479420aebfa6144"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_V_25C04-0035",
+      "points": 60,
+      "sha256": "17aa3dfc694addb4a9a7c10ce9738512657203d4bac2ca38dc55c9947a3b10d4"
+    },
+    {
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_V_45C02-0205",
+      "points": 60,
+      "sha256": "520556b439d0a0090a72eaa0b3c46523c0a175d8e40f3d502cdd4e591c0b5b7c"
+    },
+    {
+      "bank": "zr-alloys-14981665",
+      "spectrum_id": "TiMo_2",
+      "points": 74,
+      "sha256": "c40569f0725aa2f55791f136ab89808a2fe465b7e392868afb025647bf48a74e"
+    },
+    {
+      "bank": "zr-alloys-14981665",
+      "spectrum_id": "TiMo_3",
+      "points": 74,
+      "sha256": "8cb353b76daa53ad6ab733585d59a255d485c3c8f12b75bd901ee60a141f7efc"
+    }
+  ]
+}
