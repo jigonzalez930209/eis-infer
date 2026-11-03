@@ -48,6 +48,14 @@ def escape(text: str) -> str:
     return "".join(replacements.get(character, character) for character in text)
 
 
+def breakable(code: str) -> str:
+    """Escaped code with break points after separators, so long identifiers wrap."""
+    for separator in ("/", r"\_", "-", ".", ","):
+        code = code.replace(separator, separator + r"\allowbreak{}")
+    # CamelCase state names (ParametersNotIdentifiable) may break between words.
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", code)
+
+
 def inline(text: str) -> str:
     """Convert inline Markdown to LaTeX, protecting code and math."""
     placeholders = {}
@@ -57,10 +65,15 @@ def inline(text: str) -> str:
         placeholders[key] = value
         return key
 
-    text = re.sub(r"`([^`]+)`", lambda match: hold(r"\texttt{" + escape(match.group(1)) + "}"), text)
+    text = re.sub(r"`([^`]+)`", lambda match: hold(r"\texttt{" + breakable(escape(match.group(1))) + "}"), text)
+    text = re.sub(r"(doi:|https?://)(\S+?)(\.?)(?=\s|$)",
+                  lambda match: hold(match.group(1) + breakable(escape(match.group(2))) + match.group(3)), text)
     text = re.sub(r"\$([^$]+)\$", lambda match: hold("$" + match.group(1) + "$"), text)
     text = re.sub(r"\\\((.*?)\\\)", lambda match: hold(r"\(" + match.group(1) + r"\)"), text)
     text = escape(text)
+    # Keep grouped numbers ("2 928") and percentages ("96.0 %") on one line.
+    text = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "~", text)
+    text = re.sub(r"(?<=\d) (?=\\%)", "~", text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"\\textbf{\1}", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\\emph{\1}", text)
     for key, value in placeholders.items():
@@ -68,7 +81,7 @@ def inline(text: str) -> str:
     return text
 
 
-def table(lines: list[str]) -> str:
+def table(lines: list[str], caption: str = "") -> str:
     rows = []
     for line in lines:
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
@@ -93,17 +106,34 @@ def table(lines: list[str]) -> str:
         for weight in weights
     )
     size = r"\footnotesize" if columns >= 4 or max(lengths) > 30 else r"\small"
+    # Short tables move to the next page whole instead of splitting after the header.
+    keep = min(len(rows) + (6 if caption else 4), 30)
     output = [
+        rf"\needspace{{{keep}\baselineskip}}",
         r"\begin{center}" + size + r"\setlength{\tabcolsep}{3pt}",
         rf"\begin{{longtable}}{{{spec}}}",
-        r"\toprule",
     ]
+    if caption:
+        output.append(r"\caption*{\normalsize " + inline(caption) + r"}\\[-2pt]")
+    output.append(r"\toprule")
     for index, row in enumerate(rows):
         output.append(" & ".join(inline(cell) for cell in row) + r" \\")
         if index == 0:
             output.append(r"\midrule")
     output += [r"\bottomrule", r"\end{longtable}", r"\end{center}"]
     return "\n".join(output)
+
+
+def heading_space(lines: list[str], index: int, base: int) -> int:
+    """Lines to keep free under a heading: enough for the table that follows it."""
+    ahead = index + 1
+    while ahead < len(lines) and not lines[ahead].strip():
+        ahead += 1
+    rows = 0
+    while ahead < len(lines) and lines[ahead].strip().startswith("|"):
+        rows += 1
+        ahead += 1
+    return min(base + rows + 4, 34) if rows else base
 
 
 def convert(markdown: str) -> tuple[str, str, str]:
@@ -139,12 +169,34 @@ def convert(markdown: str) -> tuple[str, str, str]:
             body.append(r"\end{abstract}")
             in_abstract = False
         if stripped.startswith("### "):
-            body.append(r"\subsection{" + inline(stripped[4:].strip()) + "}")
+            body.append(rf"\needspace{{{heading_space(lines, index, 8)}\baselineskip}}\subsection{{" + inline(stripped[4:].strip()) + "}")
             index += 1
             continue
         if stripped.startswith("## "):
-            body.append(r"\section{" + inline(stripped[3:].strip()) + "}")
+            body.append(rf"\needspace{{{heading_space(lines, index, 14)}\baselineskip}}\section{{" + inline(stripped[3:].strip()) + "}")
             index += 1
+            continue
+        caption_match = re.fullmatch(r"\*\*(Table [0-9S]+\..*)\*\*", stripped)
+        if caption_match:
+            ahead = index + 1
+            while ahead < len(lines) and not lines[ahead].strip():
+                ahead += 1
+            if ahead < len(lines) and lines[ahead].strip().startswith("|"):
+                block = []
+                index = ahead
+                while index < len(lines) and lines[index].strip().startswith("|"):
+                    block.append(lines[index])
+                    index += 1
+                body.append(table(block, "**" + caption_match.group(1) + "**"))
+                continue
+        if stripped.startswith("```"):
+            block = []
+            index += 1
+            while index < len(lines) and not lines[index].strip().startswith("```"):
+                block.append(lines[index])
+                index += 1
+            index += 1
+            body.append("{\\footnotesize\n\\begin{verbatim}\n" + "\n".join(block) + "\n\\end{verbatim}\n}")
             continue
         if stripped.startswith("|"):
             block = []
@@ -203,7 +255,7 @@ def convert(markdown: str) -> tuple[str, str, str]:
             following = lines[index].strip()
             if (
                 not following
-                or following.startswith(("#", "|", "- ", "> ", "---", "$$"))
+                or following.startswith(("#", "|", "- ", "> ", "---", "$$", "```"))
                 or re.match(r"^\d+\.\s", following)
             ):
                 break
@@ -216,9 +268,11 @@ def convert(markdown: str) -> tuple[str, str, str]:
 
 
 FIGURE_LIST = (
-    ("fig01_framework", "The three data scopes of the pipeline. Measurement quality (green) is judged on the full spectrum before any split. Modelling (blue) uses only the training subset of a deterministic 20 \\% split. Evaluation (pink) uses only the held-out points. The decision state (orange) is the report's verdict for the spectrum."),
+    ("fig01_framework", "How a spectrum becomes a report. A, the three data scopes of the pipeline: measurement quality (green) is judged on the full spectrum before any split; modelling (blue) uses only the training subset of a deterministic 20 \\% split; evaluation (pink) uses only the held-out points; the decision state (orange) is the report's verdict. B, the decision cascade: the checks run in a fixed order and the first one that holds sets the state (Table 3)."),
+
     ("fig02_stability", "Multiseed stability of 100 battery spectra over 20 seeds, 1 024 starts per seed. A, the share of spectra whose Top-1, raw Top-5 and production Top-5 are identical in all 20 seeds. B, the Jaccard overlap of the raw Top-5 sets, averaged over seed pairs; the dashed line is the 0.80 stability gate. C, the entropy of the Top-1 choice across seeds (0 = the same model in every seed). D, the 19 000 seed pairs, classified by what changed."),
-    ("fig03_quadrant", "Topology and parameter stability of 100 batterydev500 spectra over 11 seeds. Each spectrum is placed on two questions: is its Top-5 set the same across seeds (topology), and are the parameters of its primary model stable (parameters)? Numbers are spectra."),
+    ("fig03_quadrant", "Topology and parameter stability of 100 batterydev500 spectra over 11 seeds. Each spectrum is placed on two questions: is its selected circuit the same in every seed (topology), and are the parameters of that circuit stable across seeds, with a median coefficient of variation of at most 0.5 (parameters)? Numbers are spectra."),
+
     ("fig04_top5", "Predictive spread versus held-out error for 1 759 valid splits (300 design spectra in six splitting schemes). A, each point is one split: the spread (x) is the largest disagreement among the five models on held-out frequencies, and the error (y) is the relative RMSE on those frequencies. B, the spread for each scheme; boxes show the median and quartiles."),
     ("fig05_identifiability", "Parameter states for 6 096 parameters of 750 models (150 spectra, five Top-5 circuits each). A, each parameter receives one state. B, success rates of bootstrap resampling and of the profile likelihood, by rank in the AICc order (1 = best model)."),
     ("fig06_external", "External controls. A, equation check: the maximum relative complex error for each element, against the $10^{-6}$ tolerance (dashed line). B, same-topology fitting: all three tools fit every spectrum. C, harmonised ranking of 147 synthetic spectra, with the same minimum-RMSE rule for both tools. D, native workflows: each tool uses its own candidates and rule. Truth means the top model matches the generating circuit."),
@@ -278,14 +332,14 @@ def figure_appendix() -> str:
 
 
 def table_appendix() -> str:
-    v32 = TABLES
-    directory = v32 if v32.is_dir() else TABLES
+    directory = TABLES
     output = [r"\clearpage\section*{Tables}"]
     for path in sorted(directory.glob("table*.md")):
         text = path.read_text()
         title, _, _ = convert(text)
         body = convert(text)[2]
-        output.append(r"\subsection*{" + inline(title) + "}")
+        rows = sum(1 for line in text.splitlines() if line.strip().startswith("|"))
+        output.append(rf"\needspace{{{min(rows + 8, 34)}\baselineskip}}\subsection*{{" + inline(title) + "}")
         output.append(body)
     return "\n".join(output)
 
@@ -342,7 +396,6 @@ def main() -> int:
     center = [r"{\Large\bfseries %s}" % escape(title)]
     if author:
         center.append(r"{\large %s}" % escape(author))
-    center.append(r"{\small %s}" % escape("Public paper release"))
     engine = "tectonic" if shutil.which("tectonic") else "pdflatex"
     font_preamble = r"""\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -369,6 +422,7 @@ __FONT_PREAMBLE__
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{needspace}
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
