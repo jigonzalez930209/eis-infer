@@ -1,0 +1,296 @@
+{
+  "engines": {
+    "current": "frozen engine of the paper",
+    "all_seven": "all seven changes",
+    "recommended": "changes 1, 2, 4, 5 and 7 (no default noise floor, original neighbour search)"
+  },
+  "current": {
+    "stability_100x20": {
+      "spectra": 100,
+      "same_top1": 46,
+      "same_raw_top5": 17,
+      "same_support_set": 23,
+      "non_modal_runs": {
+        "modal_generated": 131,
+        "modal_not_generated": 188
+      }
+    },
+    "synthetic_banks": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 486,
+        "parameters_not_identifiable": 162,
+        "library_insufficient": 31,
+        "resolved": 28,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 352,
+      "top5_truth": 477
+    },
+    "held_out": {
+      "runs": 80,
+      "states": {
+        "topology_dependent": 40,
+        "resolved": 24,
+        "parameters_not_identifiable": 16
+      },
+      "data_invalid": 0
+    },
+    "external": {
+      "runs": 629,
+      "states": {
+        "topology_dependent": 435,
+        "parameters_not_identifiable": 171,
+        "resolved": 20,
+        "library_insufficient": 3
+      },
+      "data_invalid": 0
+    },
+    "reevaluation_set_b": {
+      "sample": 150,
+      "answered": 144,
+      "coverage": 0.96,
+      "median_test_rmse": 0.005102895261253329,
+      "top5_truth": 9,
+      "labelled": 10,
+      "states": {
+        "library_insufficient": 2,
+        "prediction_unstable": 55,
+        "parameters_not_identifiable": 31,
+        "predictively_equivalent": 6,
+        "topology_dependent": 51,
+        "train_subset_insufficient": 5
+      }
+    },
+    "reevaluation_set_c": {
+      "sample": 100,
+      "answered": 96,
+      "coverage": 0.96,
+      "median_test_rmse": 0.006142856279506507,
+      "top5_truth": 6,
+      "labelled": 6,
+      "states": {
+        "library_insufficient": 2,
+        "prediction_unstable": 34,
+        "predictively_equivalent": 4,
+        "topology_dependent": 42,
+        "parameters_not_identifiable": 14,
+        "train_subset_insufficient": 4
+      }
+    }
+  },
+  "all_seven": {
+    "stability_100x20": {
+      "spectra": 100,
+      "same_top1": 42,
+      "same_raw_top5": 17,
+      "same_support_set": 21,
+      "non_modal_runs": {
+        "modal_generated": 165,
+        "modal_not_generated": 173
+      }
+    },
+    "synthetic_banks": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 310,
+        "parameters_not_identifiable": 270,
+        "resolved": 96,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 314,
+      "top5_truth": 462
+    },
+    "held_out": {
+      "runs": 80,
+      "states": {
+        "resolved": 50,
+        "parameters_not_identifiable": 20,
+        "topology_dependent": 10
+      },
+      "data_invalid": 0
+    },
+    "external": {
+      "runs": 629,
+      "states": {
+        "parameters_not_identifiable": 343,
+        "resolved": 165,
+        "topology_dependent": 110,
+        "library_insufficient": 11
+      },
+      "data_invalid": 0
+    },
+    "reevaluation_set_b": {
+      "sample": 150,
+      "answered": 141,
+      "coverage": 0.94,
+      "median_test_rmse": 0.004564303670644123,
+      "top5_truth": 9,
+      "labelled": 10,
+      "states": {
+        "library_insufficient": 4,
+        "predictively_equivalent": 30,
+        "parameters_not_identifiable": 76,
+        "topology_dependent": 29,
+        "train_subset_insufficient": 5,
+        "prediction_unstable": 6
+      }
+    },
+    "reevaluation_set_c": {
+      "sample": 100,
+      "answered": 91,
+      "coverage": 0.91,
+      "median_test_rmse": 0.005647136847081465,
+      "top5_truth": 6,
+      "labelled": 6,
+      "states": {
+        "library_insufficient": 6,
+        "predictively_equivalent": 18,
+        "prediction_unstable": 3,
+        "parameters_not_identifiable": 48,
+        "train_subset_insufficient": 4,
+        "topology_dependent": 21
+      }
+    }
+  },
+  "recommended": {
+    "stability_100x20": {
+      "spectra": 100,
+      "same_top1": 47,
+      "same_raw_top5": 17,
+      "same_support_set": 23,
+      "non_modal_runs": {
+        "modal_generated": 123,
+        "modal_not_generated": 194
+      }
+    },
+    "synthetic_banks": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 333,
+        "parameters_not_identifiable": 237,
+        "resolved": 106,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 344,
+      "top5_truth": 477
+    },
+    "held_out": {
+      "runs": 80,
+      "states": {
+        "resolved": 50,
+        "parameters_not_identifiable": 19,
+        "topology_dependent": 11
+      },
+      "data_invalid": 0
+    },
+    "external": {
+      "runs": 629,
+      "states": {
+        "parameters_not_identifiable": 350,
+        "resolved": 174,
+        "topology_dependent": 102,
+        "library_insufficient": 3
+      },
+      "data_invalid": 0
+    },
+    "reevaluation_set_b": {
+      "sample": 150,
+      "answered": 145,
+      "coverage": 0.9666666666666667,
+      "median_test_rmse": 0.005241491681634451,
+      "top5_truth": 9,
+      "labelled": 10,
+      "states": {
+        "library_insufficient": 1,
+        "predictively_equivalent": 25,
+        "parameters_not_identifiable": 79,
+        "topology_dependent": 35,
+        "prediction_unstable": 5,
+        "train_subset_insufficient": 5
+      }
+    },
+    "reevaluation_set_c": {
+      "sample": 100,
+      "answered": 96,
+      "coverage": 0.96,
+      "median_test_rmse": 0.006142856279506507,
+      "top5_truth": 6,
+      "labelled": 6,
+      "states": {
+        "library_insufficient": 2,
+        "predictively_equivalent": 17,
+        "prediction_unstable": 4,
+        "parameters_not_identifiable": 45,
+        "train_subset_insufficient": 4,
+        "topology_dependent": 28
+      }
+    }
+  },
+  "synthetic_ablation": {
+    "no_floor": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 333,
+        "parameters_not_identifiable": 239,
+        "resolved": 104,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 342,
+      "top5_truth": 477
+    },
+    "no_templates": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 309,
+        "parameters_not_identifiable": 265,
+        "resolved": 102,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 318,
+      "top5_truth": 463
+    },
+    "old_neighbours": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 314,
+        "parameters_not_identifiable": 264,
+        "resolved": 98,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 316,
+      "top5_truth": 462
+    },
+    "no_profile": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 370,
+        "parameters_not_identifiable": 195,
+        "resolved": 111,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 314,
+      "top5_truth": 462
+    }
+  }
+}
