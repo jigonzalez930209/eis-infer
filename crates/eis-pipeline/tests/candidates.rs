@@ -416,3 +416,28 @@ fn disabling_the_heuristic_source_removes_the_generic_zarc() {
         "a heuristic source survived: {codes:?}"
     );
 }
+
+#[test]
+fn a_low_frequency_inductive_loop_adds_the_adsorption_shape() {
+    // Armstrong-type adsorbed intermediate: the loop sits near 0.02 Hz.
+    let spectrum = synthetic(
+        "R0-p(CPE1,R1-p(R2,L1))",
+        &[10.0, 1e-5, 0.9, 50.0, 100.0, 1e3],
+    );
+    let codes = codes_for(&spectrum);
+    assert!(
+        codes.iter().any(|code| code == "R0-p(CPE1,R1-p(R2,L1))"),
+        "{codes:?}"
+    );
+    // A purely capacitive Randles spectrum does not get it, but always gets
+    // the two-arc finite-diffusion cell circuit.
+    let capacitive = synthetic("R0-p(R1,CPE1)-Wo1", &[5.0, 20.0, 1e-4, 0.9, 30.0, 10.0]);
+    let codes = codes_for(&capacitive);
+    assert!(!codes.iter().any(|code| code.contains("L1")), "{codes:?}");
+    assert!(
+        codes
+            .iter()
+            .any(|code| code == "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"),
+        "{codes:?}"
+    );
+}

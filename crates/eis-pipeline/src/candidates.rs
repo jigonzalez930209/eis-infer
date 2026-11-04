@@ -252,6 +252,32 @@ pub fn generate_candidates(
         "R0-p(R1,CPE1)-p(R2,CPE2)-W1".to_string(),
         "heuristic".to_string(),
     ));
+    // The canonical lithium-ion cell circuit (surface film, charge transfer,
+    // finite-length solid-state diffusion) was proposed only behind the
+    // high-frequency inductance gate; a cell measured without the cable
+    // inductance never saw it.
+    entries.push((
+        "zarc2_wo".to_string(),
+        "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1".to_string(),
+        "literature".to_string(),
+    ));
+    protected.insert("R0-p(R1,CPE1)-p(R2,CPE2)-Wo1".to_string());
+    extra_budget += 1;
+    // A low-frequency inductive loop (an adsorbed intermediate: corrosion,
+    // electrodeposition, fuel-cell oxide coverage) cannot be written with
+    // capacitive elements, and the series inductance of the cable sits at the
+    // other end of the band. The Armstrong-type shape is proposed when the
+    // data show the loop.
+    if low_frequency_inductive(spectrum) {
+        for (name, code) in [
+            ("adsorption_loop", "R0-p(CPE1,R1-p(R2,L1))"),
+            ("adsorption_loop_rl", "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"),
+        ] {
+            protected.insert(code.to_string());
+            extra_budget += 1;
+            entries.push((name.to_string(), code.to_string(), "literature".to_string()));
+        }
+    }
     // The canonical corrosion ECMs of the Bayesian-generated sets
     // (Zenodo 13351508; docs/DATA.md): a CPE in series inside a
     // parallel branch (passivating) and a nested parallel chain
@@ -451,6 +477,28 @@ fn blocking_suspected(spectrum: &Spectrum) -> bool {
     let low_abs = points[0].z().norm();
     let mid_abs = points[points.len() / 2].z().norm();
     low_phase < -60.0 && low_abs > 1.5 * mid_abs
+}
+
+/// A low-frequency inductive loop: a capacitive arc in the band and at least
+/// two of the lowest-frequency fifth of the points with `z_im > 0` (above
+/// 1 % of the largest capacitive `|z_im|`, so noise around zero does not fire
+/// it).
+pub(crate) fn low_frequency_inductive(spectrum: &Spectrum) -> bool {
+    let mut points = spectrum.points.clone();
+    points.sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));
+    if points.len() < 10 {
+        return false;
+    }
+    let capacitive = points.iter().map(|point| -point.z_im).fold(0.0, f64::max);
+    if capacitive <= 0.0 {
+        return false;
+    }
+    let low = points.len().div_ceil(5);
+    points[..low]
+        .iter()
+        .filter(|point| point.z_im > 0.01 * capacitive)
+        .count()
+        >= 2
 }
 
 fn diffusion_suspected(spectrum: &Spectrum) -> bool {
