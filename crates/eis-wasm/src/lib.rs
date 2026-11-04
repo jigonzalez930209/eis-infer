@@ -52,6 +52,33 @@ struct CircuitVerdict {
     /// The circuit uses an extended distributed element (`Wog`, `Wsg`, `Gf`,
     /// `Gs`, `Wsph`); `fit` needs `extended_diffusion: true` for it.
     extended: bool,
+    /// The parameter names in the order `fit` and `simulate` expect them:
+    /// `R1`, `CPE1.Q`, `CPE1.n`, ... (empty when the parse failed).
+    parameter_names: Vec<String>,
+}
+
+/// The parameter names of `circuit`, in the depth-first order of its values:
+/// one entry per free parameter, `<element>` for a one-parameter element and
+/// `<element>.<suffix>` otherwise.
+fn parameter_names(circuit: &Circuit) -> Vec<String> {
+    circuit
+        .elements()
+        .into_iter()
+        .flat_map(|element| {
+            element
+                .kind
+                .parameter_suffixes()
+                .iter()
+                .map(|suffix| {
+                    if suffix.is_empty() {
+                        element.name.clone()
+                    } else {
+                        format!("{}.{suffix}", element.name)
+                    }
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect()
 }
 
 /// Parses a circuit code and reports its parameter count and signature.
@@ -69,6 +96,7 @@ pub fn parse_circuit(code: &str) -> String {
             signature: eis_core::equivalence_signature(&circuit.root),
             code: circuit.root.to_string(),
             extended: circuit.uses_extended_elements(),
+            parameter_names: parameter_names(&circuit),
         },
         Err(error) => CircuitVerdict {
             ok: false,
@@ -77,6 +105,7 @@ pub fn parse_circuit(code: &str) -> String {
             signature: String::new(),
             code: String::new(),
             extended: false,
+            parameter_names: Vec::new(),
         },
     };
     serde_json::to_string(&verdict).unwrap_or_else(|_| "{\"ok\":false}".to_string())
@@ -170,6 +199,94 @@ fn failure(error: String) -> String {
         ranges: Vec::new(),
     })
     .unwrap_or_else(|_| "{\"ok\":false,\"error\":\"serialization failed\"}".to_string())
+}
+
+/// The simulate request: a circuit, its parameter values in the order of
+/// `parameter_names` and the frequencies to evaluate.
+#[derive(Deserialize)]
+struct SimulateRequest {
+    circuit: String,
+    parameters: Vec<f64>,
+    frequencies: Vec<f64>,
+    #[serde(default)]
+    extended_diffusion: bool,
+}
+
+/// The simulate response: the impedance at each requested frequency.
+#[derive(Serialize)]
+struct SimulateResponse {
+    ok: bool,
+    error: Option<String>,
+    parameter_names: Vec<String>,
+    z: Vec<CurvePoint>,
+}
+
+fn simulate_failure(error: String) -> String {
+    serde_json::to_string(&SimulateResponse {
+        ok: false,
+        error: Some(error),
+        parameter_names: Vec::new(),
+        z: Vec::new(),
+    })
+    .unwrap_or_else(|_| "{\"ok\":false,\"error\":\"serialization failed\"}".to_string())
+}
+
+/// Evaluates the impedance of `circuit` with the given parameter values at
+/// each frequency: the forward model, with no measurement and no delay.
+///
+/// Parameters are the values of `parameter_names` in order. Frequencies must
+/// be finite and positive.
+#[wasm_bindgen]
+pub fn simulate(request_json: &str) -> String {
+    let request: SimulateRequest = match serde_json::from_str(request_json) {
+        Ok(request) => request,
+        Err(error) => return simulate_failure(format!("invalid request: {error}")),
+    };
+    let circuit: Circuit = match request.circuit.trim().parse() {
+        Ok(circuit) => circuit,
+        Err(error) => return simulate_failure(format!("invalid circuit: {error}")),
+    };
+    if circuit.uses_extended_elements() && !request.extended_diffusion {
+        return simulate_failure(
+            "the circuit uses an extended diffusion element (Wog, Wsg, Gf, Gs, Wsph); \
+             set `extended_diffusion: true`"
+                .to_string(),
+        );
+    }
+    if request.parameters.len() != circuit.param_count() {
+        return simulate_failure(format!(
+            "the circuit has {} parameters, {} values were given",
+            circuit.param_count(),
+            request.parameters.len()
+        ));
+    }
+    if request.parameters.iter().any(|value| !value.is_finite()) {
+        return simulate_failure("every parameter must be a finite number".to_string());
+    }
+    if request
+        .frequencies
+        .iter()
+        .any(|f| !f.is_finite() || *f <= 0.0)
+    {
+        return simulate_failure("every frequency must be finite and positive".to_string());
+    }
+    let z = circuit
+        .simulate(&request.frequencies, &request.parameters)
+        .into_iter()
+        .zip(&request.frequencies)
+        .map(|(impedance, &frequency_hz)| CurvePoint {
+            frequency_hz,
+            z_re: impedance.re,
+            z_im: impedance.im,
+        })
+        .collect();
+    serde_json::to_string(&SimulateResponse {
+        ok: true,
+        error: None,
+        parameter_names: parameter_names(&circuit),
+        z,
+    })
+    .unwrap_or_else(|_| simulate_failure("serialization failed".to_string()))
 }
 
 /// Fits `circuit` to the measured spectrum and returns the fitted curve.
