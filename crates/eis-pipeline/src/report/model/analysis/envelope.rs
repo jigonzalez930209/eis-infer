@@ -36,6 +36,15 @@ pub struct PredictionPoint {
     pub real_relative_spread: f64,
     /// Spread divided by `max(|median|, 1e-12)`.
     pub imag_relative_spread: f64,
+    /// Complex spread `sqrt(real_spread^2 + imag_spread^2)` divided by the
+    /// modulus of the median prediction, `max(|Z_median|, 1e-12)`.
+    ///
+    /// This is the decision quantity. The per-component ratios are kept as
+    /// descriptive fields only: a component that crosses zero (the imaginary
+    /// part at the resistive limits) makes its own ratio diverge even when the
+    /// models agree to a fraction of a percent of |Z|.
+    #[serde(default)]
+    pub relative_spread: f64,
 }
 
 /// Pointwise envelope of several model predictions on one frequency grid.
@@ -103,6 +112,7 @@ impl Top5PredictionEnvelope {
             let imag_median = median(&mut imag);
             let real_spread = real_max - real_min;
             let imag_spread = imag_max - imag_min;
+            let modulus = real_median.hypot(imag_median).max(1e-12);
             points.push(PredictionPoint {
                 frequency_hz: frequency,
                 real_min,
@@ -115,6 +125,7 @@ impl Top5PredictionEnvelope {
                 imag_spread,
                 real_relative_spread: real_spread / real_median.abs().max(1e-12),
                 imag_relative_spread: imag_spread / imag_median.abs().max(1e-12),
+                relative_spread: real_spread.hypot(imag_spread) / modulus,
             });
         }
         Ok(Self {
@@ -123,11 +134,11 @@ impl Top5PredictionEnvelope {
         })
     }
 
-    /// Maximum relative spread across all points and both components.
+    /// Maximum complex relative spread (`relative_spread`) across all points.
     pub fn max_relative_spread(&self) -> Option<f64> {
         self.points
             .iter()
-            .flat_map(|point| [point.real_relative_spread, point.imag_relative_spread])
+            .map(|point| point.relative_spread)
             .reduce(f64::max)
     }
 

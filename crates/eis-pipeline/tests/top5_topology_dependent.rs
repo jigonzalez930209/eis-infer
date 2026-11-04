@@ -164,3 +164,40 @@ fn policy_only_models_do_not_trigger_topology_dependence() {
     let aggregate = AggregatedTop5::from_evidence("s", "d", &[first, mixed_seed(2, true, true)], 5);
     assert_eq!(state(&aggregate), DecisionState::StableSelection);
 }
+
+fn seed_with_gap(seed: u64, gap: f64) -> SeedEvidence {
+    let first = model("R1-p(R2,C1)", "s(R-p(C,R))", "R-p(R,C)", 1, 1, 100.0);
+    let mut second = model(
+        "R3-p(R4,CPE2)",
+        "s(R-p(CPE,R))",
+        "R-p(R,C)",
+        2,
+        2,
+        100.0 + gap,
+    );
+    second.identifiable = false;
+    evidence(seed, vec![first, second], Vec::new())
+}
+
+#[test]
+fn models_outside_the_aicc_support_window_do_not_trigger_topology_dependence() {
+    let unsupported = AggregatedTop5::from_evidence(
+        "s",
+        "d",
+        &[seed_with_gap(1, 12.0), seed_with_gap(2, 12.0)],
+        5,
+    );
+    assert_eq!(state(&unsupported), DecisionState::StableSelection);
+
+    let supported =
+        AggregatedTop5::from_evidence("s", "d", &[seed_with_gap(1, 4.0), seed_with_gap(2, 4.0)], 5);
+    assert_eq!(state(&supported), DecisionState::TopologyDependent);
+
+    let whole_top5 = DecisionCriteria {
+        topology_support_window: None,
+        ..DecisionCriteria::default()
+    };
+    let decision =
+        ModelSetDecision::from_aggregate(&unsupported, None, None, true, true, whole_top5);
+    assert_eq!(decision.state, DecisionState::TopologyDependent);
+}

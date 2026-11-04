@@ -261,6 +261,33 @@ fn envelope_reports_median_and_spread() {
 }
 
 #[test]
+fn envelope_spread_is_relative_to_the_modulus_not_to_a_vanishing_component() {
+    // Near the resistive limit the imaginary part is ~0.3 % of |Z|: two models
+    // that differ by 0.1 % of |Z| must not look unstable.
+    let point = |imag: f64| PredictionSample {
+        frequency_hz: 1.0,
+        real_ohm: 100.0,
+        imag_ohm: imag,
+    };
+    let envelope = Top5PredictionEnvelope::from_series(&[
+        PredictionSeries {
+            model: "a".to_string(),
+            points: vec![point(-0.3)],
+        },
+        PredictionSeries {
+            model: "b".to_string(),
+            points: vec![point(-0.2)],
+        },
+    ])
+    .unwrap();
+    let only = &envelope.points[0];
+    assert!(only.imag_relative_spread > 0.2);
+    assert!(only.relative_spread < 2e-3);
+    assert_eq!(envelope.max_relative_spread(), Some(only.relative_spread));
+    assert!(envelope.equivalent_within(0.2));
+}
+
+#[test]
 fn envelope_rejects_a_different_frequency_grid() {
     let series = vec![
         PredictionSeries {

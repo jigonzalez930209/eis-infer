@@ -45,6 +45,16 @@ pub struct DecisionCriteria {
     /// Require at least one certified candidate in the aggregate.
     #[serde(default = "default_require_certified_candidate")]
     pub require_certified_candidate: bool,
+    /// AICc window (units above the best median AICc) inside which models
+    /// compete for the topology-dependence check. Models outside it have
+    /// essentially no support and do not make the parameter evidence
+    /// topology-dependent. `None` compares every raw Top-K model.
+    #[serde(default = "default_topology_support_window")]
+    pub topology_support_window: Option<f64>,
+}
+
+fn default_topology_support_window() -> Option<f64> {
+    Some(8.0)
 }
 
 fn default_absolute_fit_limit() -> Option<f64> {
@@ -64,6 +74,7 @@ impl Default for DecisionCriteria {
             max_unresolved_rate: 0.05,
             absolute_fit_limit: default_absolute_fit_limit(),
             require_certified_candidate: default_require_certified_candidate(),
+            topology_support_window: default_topology_support_window(),
         }
     }
 }
@@ -198,11 +209,26 @@ impl ModelSetDecision {
         }
         // A model counts as identifiable when at least one stored seed reports
         // it as locally identifiable. Policy-only entries have no raw fit and
-        // are excluded from the comparison.
+        // are excluded from the comparison, and so are models outside the
+        // AICc support window of the best one.
+        let best_aicc = aggregate
+            .models
+            .iter()
+            .filter(|model| model.seed_count > 0)
+            .filter_map(|model| model.median_aicc)
+            .reduce(f64::min);
         let raw_models = aggregate
             .models
             .iter()
             .filter(|model| model.seed_count > 0)
+            .filter(
+                |model| match (criteria.topology_support_window, best_aicc) {
+                    (Some(window), Some(best)) => {
+                        model.median_aicc.is_none_or(|aicc| aicc - best <= window)
+                    }
+                    _ => true,
+                },
+            )
             .collect::<Vec<_>>();
         let identifiable_models = raw_models
             .iter()
