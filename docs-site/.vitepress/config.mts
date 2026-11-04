@@ -118,6 +118,7 @@ export default defineConfig({
       { text: "Guide", link: "/guide/", activeMatch: "/guide/" },
       { text: "Algorithms", link: "/algorithms/", activeMatch: "/algorithms/" },
       { text: "API", link: "/api/", activeMatch: "/api/" },
+      { text: "Playground", link: "/playground/", activeMatch: "/playground/" },
     ],
     sidebar: {
       "/guide/": guide,
