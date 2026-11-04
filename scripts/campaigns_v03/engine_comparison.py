@@ -135,11 +135,13 @@ def main() -> int:
     truth = truth_table()
     # (label, campaign root, bank-pipeline suffix)
     engines = (("current", DEV, "v03"), ("all_seven", MIRROR / "paper-evaluation" / "next", "next"),
-               ("recommended", MIRROR / "paper-evaluation" / "recommended", "recommended"))
+               ("recommended", MIRROR / "paper-evaluation" / "recommended", "recommended"),
+               ("full_screen", MIRROR / "paper-evaluation" / "full_screen", "full_screen"))
     result: dict = {"engines": {
         "current": "frozen engine of the paper",
         "all_seven": "all seven changes",
         "recommended": "changes 1, 2, 4, 5 and 7 (no default noise floor, original neighbour search)",
+        "full_screen": "recommended plus a separate screening budget (reverted: identical results on every run)",
     }}
     for label, root, suffix in engines:
         result[label] = {

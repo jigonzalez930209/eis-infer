@@ -2,7 +2,8 @@
   "engines": {
     "current": "frozen engine of the paper",
     "all_seven": "all seven changes",
-    "recommended": "changes 1, 2, 4, 5 and 7 (no default noise floor, original neighbour search)"
+    "recommended": "changes 1, 2, 4, 5 and 7 (no default noise floor, original neighbour search)",
+    "full_screen": "recommended plus a separate screening budget (reverted: identical results on every run)"
   },
   "current": {
     "stability_100x20": {
@@ -159,6 +160,83 @@
     }
   },
   "recommended": {
+    "stability_100x20": {
+      "spectra": 100,
+      "same_top1": 47,
+      "same_raw_top5": 17,
+      "same_support_set": 23,
+      "non_modal_runs": {
+        "modal_generated": 123,
+        "modal_not_generated": 194
+      }
+    },
+    "synthetic_banks": {
+      "runs": 708,
+      "states": {
+        "topology_dependent": 333,
+        "parameters_not_identifiable": 237,
+        "resolved": 106,
+        "library_insufficient": 31,
+        "data_invalid": 1
+      },
+      "data_invalid": 1,
+      "labelled": 512,
+      "top1_truth": 344,
+      "top5_truth": 477
+    },
+    "held_out": {
+      "runs": 80,
+      "states": {
+        "resolved": 50,
+        "parameters_not_identifiable": 19,
+        "topology_dependent": 11
+      },
+      "data_invalid": 0
+    },
+    "external": {
+      "runs": 629,
+      "states": {
+        "parameters_not_identifiable": 350,
+        "resolved": 174,
+        "topology_dependent": 102,
+        "library_insufficient": 3
+      },
+      "data_invalid": 0
+    },
+    "reevaluation_set_b": {
+      "sample": 150,
+      "answered": 145,
+      "coverage": 0.9666666666666667,
+      "median_test_rmse": 0.005241491681634451,
+      "top5_truth": 9,
+      "labelled": 10,
+      "states": {
+        "library_insufficient": 1,
+        "predictively_equivalent": 25,
+        "parameters_not_identifiable": 79,
+        "topology_dependent": 35,
+        "prediction_unstable": 5,
+        "train_subset_insufficient": 5
+      }
+    },
+    "reevaluation_set_c": {
+      "sample": 100,
+      "answered": 96,
+      "coverage": 0.96,
+      "median_test_rmse": 0.006142856279506507,
+      "top5_truth": 6,
+      "labelled": 6,
+      "states": {
+        "library_insufficient": 2,
+        "predictively_equivalent": 17,
+        "prediction_unstable": 4,
+        "parameters_not_identifiable": 45,
+        "train_subset_insufficient": 4,
+        "topology_dependent": 28
+      }
+    }
+  },
+  "full_screen": {
     "stability_100x20": {
       "spectra": 100,
       "same_top1": 47,
