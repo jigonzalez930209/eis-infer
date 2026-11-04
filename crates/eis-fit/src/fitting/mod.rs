@@ -201,10 +201,13 @@ pub fn fit_circuit_with_diagnostics(
     let impedances = points.iter().map(|point| point.z()).collect::<Vec<_>>();
     let data_weights = match config.weighting {
         Weighting::Unit => vec![1.0; points.len()],
-        Weighting::Modulus => impedances
-            .iter()
-            .map(|z| 1.0 / z.norm().max(1e-300))
-            .collect(),
+        Weighting::Modulus => {
+            let floor = config.modulus_floor_ohm.unwrap_or(0.0).max(0.0);
+            impedances
+                .iter()
+                .map(|z| 1.0 / z.norm().hypot(floor).max(1e-300))
+                .collect()
+        }
     };
 
     // Explicit guesses first, then the configured deterministic multistarts.

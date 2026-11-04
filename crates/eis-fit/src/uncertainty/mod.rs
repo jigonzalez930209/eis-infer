@@ -36,6 +36,10 @@ pub struct UncertaintyConfig {
     /// Robust loss used by every refit in the uncertainty analyses.
     #[serde(default = "default_robust")]
     pub robust: RobustLoss,
+    /// Additive noise floor of the modulus weighting (see
+    /// `FitConfig::modulus_floor_ohm`), shared with the nominal fit.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modulus_floor_ohm: Option<f64>,
 }
 
 impl Default for UncertaintyConfig {
@@ -47,6 +51,7 @@ impl Default for UncertaintyConfig {
             stability_seeds: 8,
             seed: 42,
             weighting: Weighting::Modulus,
+            modulus_floor_ohm: None,
             robust: RobustLoss::LeastSquares,
         }
     }
@@ -202,5 +207,5 @@ pub fn analyze_uncertainty(
 mod methods;
 mod topology;
 
-pub use methods::{bootstrap, profile_likelihood, sensitivity, stability};
+pub use methods::{bootstrap, profile_identifiability, profile_likelihood, sensitivity, stability};
 pub use topology::{topology_bootstrap, TopologyBootstrapReport, TopologyCandidate};

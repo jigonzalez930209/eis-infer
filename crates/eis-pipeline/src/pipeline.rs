@@ -1,6 +1,6 @@
 //! End-to-end orchestration of the analysis pipeline.
 
-use crate::candidates::{fixed_candidates, generate_candidates, CandidateOptions};
+use crate::candidates::{fixed_candidates, generate_candidates, Candidate, CandidateOptions};
 use crate::config::{AnalysisConfig, AnalysisMode, RunManifest};
 use crate::hints::HintReport;
 use crate::report::{AnalysisReport, InputSummary};
@@ -8,6 +8,7 @@ use crate::trace::Trace;
 use eis_core::ingest::{now_iso8601, sha256_hex, ImportedSpectrum};
 use eis_fit::decision::{decide_with_noise, Comparison, Decision, DecisionStatus};
 use eis_fit::drt::drt;
+use eis_fit::fitting::FitResult;
 use eis_fit::kk::lin_kk;
 use eis_fit::quality::{
     apply_parameter_ratio, assess_imported, assess_train_sufficiency, TrainSufficiencyConfig,
@@ -61,6 +62,89 @@ pub fn analyze_path(
 ///
 /// Fails if a sub-analysis (Lin-KK, DRT, fitting setup) cannot run. Fitting
 /// failures of individual candidates are recorded as warnings, not errors.
+/// AICc window above the best model inside which the identifiability is
+/// decided by the profile likelihood; the same window bounds the
+/// topology-dependence check of the decision state, so the models it compares
+/// carry the same kind of evidence.
+const PROFILE_SUPPORT_WINDOW: f64 = 8.0;
+/// At most this many supported models are profiled.
+const PROFILE_MODELS: usize = 5;
+
+/// Replaces the local identifiability of the supported models (the
+/// non-discarded models within [`PROFILE_SUPPORT_WINDOW`] AICc units of the
+/// best, at most [`PROFILE_MODELS`]) by the profile-likelihood check
+/// ([`eis_fit::uncertainty::profile_identifiability`]). The local relative
+/// standard error is a quadratic approximation that a one-sided or flat
+/// valley defeats. A change of verdict is recorded as a warning.
+fn profile_supported(
+    spectrum: &eis_core::Spectrum,
+    config: &AnalysisConfig,
+    candidates: &[Candidate],
+    fits: &mut [Option<FitResult>],
+    warnings: &mut Vec<String>,
+) {
+    let ranked = rank_candidates(
+        &successful_pairs(candidates, fits),
+        false,
+        config.decision.parsimony_delta_aicc,
+    );
+    let valid = ranked
+        .iter()
+        .filter(|entry| entry.discarded.is_none())
+        .collect::<Vec<_>>();
+    let Some(best) = valid
+        .iter()
+        .map(|entry| entry.statistics.aicc)
+        .reduce(f64::min)
+    else {
+        return;
+    };
+    let supported = valid
+        .iter()
+        .filter(|entry| entry.statistics.aicc <= best + PROFILE_SUPPORT_WINDOW)
+        .take(PROFILE_MODELS)
+        .map(|entry| entry.circuit.clone())
+        .collect::<Vec<_>>();
+    let all = |fit: &FitResult| {
+        fit.parameters
+            .iter()
+            .all(|parameter| parameter.identifiable)
+    };
+    for circuit in supported {
+        let Some(index) = fits
+            .iter()
+            .position(|fit| fit.as_ref().is_some_and(|fit| fit.circuit == circuit))
+        else {
+            continue;
+        };
+        let candidate = &candidates[index];
+        let Some(fit) = fits[index].as_mut() else {
+            continue;
+        };
+        let flags = eis_fit::uncertainty::profile_identifiability(
+            spectrum,
+            &candidate.circuit,
+            &candidate.ranges,
+            fit,
+            &config.fitting,
+        );
+        if flags.len() != fit.parameters.len() {
+            continue;
+        }
+        let local = all(fit);
+        for (parameter, flag) in fit.parameters.iter_mut().zip(&flags) {
+            parameter.identifiable = *flag && !parameter.at_bound;
+        }
+        let profiled = all(fit);
+        if profiled != local {
+            warnings.push(format!(
+                "model '{}': profile likelihood gives identifiable = {profiled} (local estimate: {local})",
+                fit.circuit
+            ));
+        }
+    }
+}
+
 pub fn analyze(
     imported: &ImportedSpectrum,
     config: &AnalysisConfig,
@@ -89,7 +173,14 @@ pub fn analyze(
     let mut train_sufficiency = prepared.as_ref().map(|prepared| {
         assess_train_sufficiency(&imported.spectrum, &prepared.evidence.plan, &train_config)
     });
-    let lin_kk = lin_kk(spectrum, &config.kk)?;
+    // Lin-KK, like quality control, judges the measurement and therefore runs
+    // on the full ingested spectrum, not on the training subset of a split.
+    let lin_kk = lin_kk(&imported.spectrum, &config.kk)?;
+    // The fit keeps the proportional error model. The Lin-KK report carries
+    // an estimate of an additive noise floor, and `FitConfig::modulus_floor_ohm`
+    // can apply one explicitly, but it is not applied by default: on the
+    // labelled synthetic banks (proportional noise) the estimated floor
+    // lowered the top-1 truth from 342 to 314 of 512 spectra.
     let drt_report = drt(spectrum, &config.drt)?;
 
     let (model, model_hash) = match &config.model_path {
@@ -146,11 +237,14 @@ pub fn analyze(
     // failed, so names and fits can never drift apart after a failure.
     let FitPool {
         candidates,
-        fits,
+        mut fits,
         diagnostics: fit_diagnostics,
         mut warnings,
     } = pool;
 
+    if config.profile_primary && config.mode != AnalysisMode::Diagnose {
+        profile_supported(spectrum, config, &candidates, &mut fits, &mut warnings);
+    }
     let candidate_refs = successful_pairs(&candidates, &fits);
     let ranked = rank_candidates(&candidate_refs, false, config.decision.parsimony_delta_aicc);
     // The caller's reference model (a published circuit, a labelled bank's
@@ -288,6 +382,7 @@ pub fn analyze(
             // loss the nominal fit used; the field defaults cover bare configs.
             let mut uncertainty_config = config.uncertainty.clone();
             uncertainty_config.weighting = config.fitting.weighting;
+            uncertainty_config.modulus_floor_ohm = config.fitting.modulus_floor_ohm;
             uncertainty_config.robust = config.fitting.robust;
             match analyze_uncertainty(
                 spectrum,

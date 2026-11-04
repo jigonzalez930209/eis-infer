@@ -19,7 +19,7 @@ mod model;
 mod tests;
 
 use eis_core::{Point, Spectrum};
-use model::{band_residuals, fit, relative_residuals, rms, schoenleber};
+use model::{band_residuals, fit, relative_residuals, rms, runs_z, schoenleber, signed_residuals};
 use serde::{Deserialize, Serialize};
 
 pub use crate::weighting::Weighting;
@@ -146,7 +146,64 @@ pub struct KkReport {
     /// The report used the robust IRLS reweighting.
     #[serde(default)]
     pub robust: bool,
+    /// Runs-test z-score of the signs of the real and imaginary residuals in
+    /// frequency order (the more negative of the two).
+    #[serde(default)]
+    pub residual_runs_z: Option<f64>,
+    /// The residual is above the conditional threshold but its signs are
+    /// consistent with random noise: the spectrum is noisy, not
+    /// Kramers–Kronig inconsistent, and is classified `conditional_pass`.
+    #[serde(default)]
+    pub noise_dominated: bool,
+    /// Additive noise floor (ohm) of the error model
+    /// `sigma^2 = a^2 |Z|^2 + b^2`, estimated from the Lin-KK residuals as
+    /// `b / a` (`None` when the residuals show no additive component).
+    #[serde(default)]
+    pub noise_floor_ohm: Option<f64>,
 }
+
+/// Fits `e_i^2 = a^2 |Z_i|^2 + b^2` to the squared absolute Lin-KK residuals
+/// by ordinary least squares and returns the floor `b / a`.
+///
+/// The floor is capped at the median `|Z|`, so it can never turn the fit into
+/// an unweighted one; `None` when either coefficient is not positive or there
+/// are fewer than 8 points.
+fn noise_floor(moduli: &[f64], relative_residuals: &[f64]) -> Option<f64> {
+    if moduli.len() < 8 {
+        return None;
+    }
+    let x = moduli.iter().map(|m| m * m).collect::<Vec<_>>();
+    let y = moduli
+        .iter()
+        .zip(relative_residuals)
+        .map(|(m, r)| (m * r).powi(2))
+        .collect::<Vec<_>>();
+    let n = x.len() as f64;
+    let mean_x = x.iter().sum::<f64>() / n;
+    let mean_y = y.iter().sum::<f64>() / n;
+    let sxx = x.iter().map(|v| (v - mean_x).powi(2)).sum::<f64>();
+    let sxy = x
+        .iter()
+        .zip(&y)
+        .map(|(a, b)| (a - mean_x) * (b - mean_y))
+        .sum::<f64>();
+    if sxx <= 0.0 {
+        return None;
+    }
+    let slope = sxy / sxx;
+    let intercept = mean_y - slope * mean_x;
+    if !(slope > 0.0 && intercept > 0.0) {
+        return None;
+    }
+    let mut sorted = moduli.to_vec();
+    sorted.sort_by(f64::total_cmp);
+    let median = sorted[sorted.len() / 2];
+    Some((intercept / slope).sqrt().min(median))
+}
+
+/// Runs-test z-score below which the residual signs are taken as structured
+/// (one-sided, about the 2.5 % level).
+const STRUCTURED_RUNS_Z: f64 = -1.96;
 
 /// True when the residual keeps decreasing with the ladder size: the finite
 /// RC approximation limits it, not noise or an inconsistency.
@@ -164,11 +221,12 @@ fn classify_status(
     low: f64,
     high: f64,
     approximation_limited: bool,
+    noise_dominated: bool,
     config: &KkConfig,
 ) -> &'static str {
     if main_rms <= config.pass_rms && low <= config.pass_low_rms && high <= config.conditional_rms {
         "pass"
-    } else if main_rms <= config.conditional_rms || approximation_limited {
+    } else if main_rms <= config.conditional_rms || approximation_limited || noise_dominated {
         "conditional_pass"
     } else {
         "fail"
@@ -270,7 +328,31 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
         (None, None)
     };
 
-    let status = classify_status(main_rms, low, high, approximation_limited, config);
+    // A large residual whose signs alternate like noise is a noisy
+    // measurement, not a Kramers-Kronig inconsistency; drift is never
+    // downgraded.
+    let residual_runs_z = [
+        runs_z(&signed_residuals(&impedances, &fitted, |delta| delta.re)),
+        runs_z(&signed_residuals(&impedances, &fitted, |delta| delta.im)),
+    ]
+    .into_iter()
+    .flatten()
+    .reduce(f64::min);
+    let noise_dominated = main_rms > config.conditional_rms
+        && !suspected_drift
+        && residual_runs_z.is_some_and(|z| z > STRUCTURED_RUNS_Z);
+    if noise_dominated {
+        warnings
+            .push("Residual above the threshold but random in sign (noise-dominated)".to_string());
+    }
+    let status = classify_status(
+        main_rms,
+        low,
+        high,
+        approximation_limited,
+        noise_dominated,
+        config,
+    );
 
     Ok(KkReport {
         status: status.to_string(),
@@ -297,5 +379,11 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
         schoenleber_m,
         schoenleber_mu,
         robust: config.robust,
+        residual_runs_z,
+        noise_dominated,
+        noise_floor_ohm: noise_floor(
+            &impedances.iter().map(|z| z.norm()).collect::<Vec<_>>(),
+            &residuals,
+        ),
     })
 }

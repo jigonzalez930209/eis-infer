@@ -1,7 +1,7 @@
 //! Unit tests that need access to the private Lin-KK model internals.
 
-use super::model::{fit, relative_residuals, rms, tau_grid};
-use super::{classify_status, still_improving_with_terms, KkConfig, Weighting};
+use super::model::{fit, relative_residuals, rms, runs_z, tau_grid};
+use super::{classify_status, noise_floor, still_improving_with_terms, KkConfig, Weighting};
 use num_complex::Complex64;
 
 #[test]
@@ -37,16 +37,22 @@ fn fit_recovers_known_rc_sum() {
 #[test]
 fn approximation_limited_residuals_downgrade_fail_to_conditional() {
     let config = KkConfig::default();
-    assert_eq!(classify_status(0.01, 0.01, 0.01, false, &config), "pass");
     assert_eq!(
-        classify_status(0.03, 0.01, 0.01, false, &config),
+        classify_status(0.01, 0.01, 0.01, false, false, &config),
+        "pass"
+    );
+    assert_eq!(
+        classify_status(0.03, 0.01, 0.01, false, false, &config),
         "conditional_pass"
     );
-    assert_eq!(classify_status(0.08, 0.01, 0.01, false, &config), "fail");
+    assert_eq!(
+        classify_status(0.08, 0.01, 0.01, false, false, &config),
+        "fail"
+    );
     // An approximation-limited residual above the conditional threshold
     // downgrades to `conditional_pass` (docs/DATA.md).
     assert_eq!(
-        classify_status(0.08, 0.01, 0.01, true, &config),
+        classify_status(0.08, 0.01, 0.01, true, false, &config),
         "conditional_pass"
     );
 }
@@ -64,4 +70,47 @@ fn still_improving_with_terms_needs_a_clear_decrease() {
         0.0509
     ));
     assert!(!still_improving_with_terms(&[], 0.08));
+}
+
+#[test]
+fn noise_dominated_residuals_downgrade_fail_to_conditional() {
+    let config = KkConfig::default();
+    assert_eq!(
+        classify_status(0.08, 0.01, 0.01, false, true, &config),
+        "conditional_pass"
+    );
+}
+
+#[test]
+fn runs_test_separates_noise_from_systematic_residuals() {
+    // Alternating signs: random-like (more runs than expected, z > 0).
+    let alternating = (0..20)
+        .map(|index| if index % 2 == 0 { 0.1 } else { -0.1 })
+        .collect::<Vec<_>>();
+    assert!(runs_z(&alternating).unwrap() > 0.0);
+    // One sign change in 20 points: a systematic trend (z << -1.96).
+    let trend = (0..20)
+        .map(|index| if index < 10 { 0.1 } else { -0.1 })
+        .collect::<Vec<_>>();
+    assert!(runs_z(&trend).unwrap() < -3.0);
+    // Too few points or a single sign: undefined.
+    assert!(runs_z(&[0.1, -0.1, 0.1]).is_none());
+    assert!(runs_z(&[0.1; 12]).is_none());
+}
+
+#[test]
+fn noise_floor_recovers_the_additive_component() {
+    // sigma^2 = a^2 |Z|^2 + b^2 with a = 0.01 and b = 0.5 ohm: floor = 50 ohm.
+    let moduli = (0..20)
+        .map(|index| 10f64.powf(1.0 + 0.15 * f64::from(index)))
+        .collect::<Vec<_>>();
+    let relative = moduli
+        .iter()
+        .map(|m| (0.01f64 * 0.01 * m * m + 0.25).sqrt() / m)
+        .collect::<Vec<_>>();
+    let floor = noise_floor(&moduli, &relative).unwrap();
+    assert!((floor - 50.0).abs() < 1e-6, "{floor}");
+    // Purely proportional noise has no floor.
+    let proportional = vec![0.01; moduli.len()];
+    assert!(noise_floor(&moduli, &proportional).is_none());
 }

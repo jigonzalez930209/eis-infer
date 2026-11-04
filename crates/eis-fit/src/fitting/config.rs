@@ -81,6 +81,13 @@ pub struct FitConfig {
     pub start_strategy: StartStrategy,
     /// Residual weighting.
     pub weighting: Weighting,
+    /// Additive noise floor (ohm) for `Weighting::Modulus`: each point weighs
+    /// `1 / sqrt(|Z|^2 + floor^2)`, the error model
+    /// `sigma^2 = a^2 |Z|^2 + b^2` with `floor = b / a`. `None` (or zero)
+    /// keeps the purely proportional model. The pipeline fills it from the
+    /// Lin-KK residuals unless it is set explicitly.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modulus_floor_ohm: Option<f64>,
     /// Robust loss.
     pub robust: RobustLoss,
     /// Extra initial guesses in depth-first [`ParameterOrder`].
@@ -125,6 +132,7 @@ impl Default for FitConfig {
             screening_iterations: default_screening_iterations(),
             refine_starts: default_refine_starts(),
             weighting: Weighting::Modulus,
+            modulus_floor_ohm: None,
             robust: RobustLoss::LeastSquares,
             initial_guesses: Vec::new(),
             start_strategy: StartStrategy::LogUniform,

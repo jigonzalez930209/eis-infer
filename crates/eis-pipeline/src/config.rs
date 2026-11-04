@@ -90,6 +90,11 @@ pub struct AnalysisConfig {
     /// from the embedding of the submodel's fit (`pipeline::nesting_repair`).
     #[serde(default = "default_true")]
     pub nesting_repair: bool,
+    /// Decide the identifiability of the models within 8 AICc units of the
+    /// best by the profile likelihood instead of the local standard error
+    /// (`eis_fit::uncertainty::profile_identifiability`).
+    #[serde(default = "default_true")]
+    pub profile_primary: bool,
     /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`): their library tier, their neighbourhood moves, and their use
     /// in the explicit candidate set and the reference circuit. Off by
@@ -174,6 +179,7 @@ impl AnalysisConfig {
             candidates: Vec::new(),
             extended_diffusion: false,
             nesting_repair: true,
+            profile_primary: true,
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,

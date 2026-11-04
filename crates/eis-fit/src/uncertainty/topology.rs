@@ -135,6 +135,7 @@ pub fn topology_bootstrap(
                             seed: rng.gen(),
                             max_evaluations: 20_000,
                             weighting: config.weighting,
+                            modulus_floor_ohm: config.modulus_floor_ohm,
                             robust: config.robust,
                             ..FitConfig::default()
                         };

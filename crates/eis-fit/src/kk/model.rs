@@ -259,6 +259,45 @@ pub(super) fn relative_residuals(measured: &[Complex64], fitted: &[Complex64]) -
         .collect()
 }
 
+/// One signed component of `(Z - Ẑ) / |Z|` for each point.
+pub(super) fn signed_residuals(
+    measured: &[Complex64],
+    fitted: &[Complex64],
+    component: impl Fn(Complex64) -> f64,
+) -> Vec<f64> {
+    measured
+        .iter()
+        .zip(fitted)
+        .map(|(z, fit)| component(z - fit) / z.norm().max(1e-300))
+        .collect()
+}
+
+/// Wald–Wolfowitz runs statistic of the signs of a residual series in
+/// frequency order, as a z-score (`None` with fewer than 8 non-zero values or a
+/// single sign).
+///
+/// Random noise alternates sign freely (z near 0); a Kramers–Kronig
+/// inconsistency or drift leaves long same-sign stretches (z strongly
+/// negative).
+pub(super) fn runs_z(values: &[f64]) -> Option<f64> {
+    let signs = values
+        .iter()
+        .filter(|value| **value != 0.0)
+        .map(|value| *value > 0.0)
+        .collect::<Vec<_>>();
+    let positive = signs.iter().filter(|sign| **sign).count() as f64;
+    let negative = signs.len() as f64 - positive;
+    if signs.len() < 8 || positive == 0.0 || negative == 0.0 {
+        return None;
+    }
+    let n = positive + negative;
+    let runs = 1.0 + signs.windows(2).filter(|pair| pair[0] != pair[1]).count() as f64;
+    let mean = 2.0 * positive * negative / n + 1.0;
+    let variance =
+        2.0 * positive * negative * (2.0 * positive * negative - n) / (n * n * (n - 1.0));
+    (variance > 0.0).then(|| (runs - mean) / variance.sqrt())
+}
+
 /// Root mean square of a slice (0 for an empty slice).
 pub(super) fn rms(values: &[f64]) -> f64 {
     if values.is_empty() {

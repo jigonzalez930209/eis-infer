@@ -58,6 +58,7 @@ pub fn bootstrap(
                 seed: rng.gen(),
                 max_evaluations: 20_000,
                 weighting: config.weighting,
+                modulus_floor_ohm: config.modulus_floor_ohm,
                 robust: config.robust,
                 ..FitConfig::default()
             };
@@ -174,6 +175,7 @@ pub fn profile_likelihood(
                 seed: config.seed,
                 max_evaluations: 20_000,
                 weighting: config.weighting,
+                modulus_floor_ohm: config.modulus_floor_ohm,
                 robust: config.robust,
                 ..FitConfig::default()
             };
@@ -244,6 +246,7 @@ pub fn sensitivity(
         seed: config.seed,
         max_evaluations: 20_000,
         weighting: config.weighting,
+        modulus_floor_ohm: config.modulus_floor_ohm,
         robust: config.robust,
         ..FitConfig::default()
     };
@@ -318,6 +321,7 @@ pub fn stability(
                 seed: config.seed ^ (run as u64).wrapping_mul(0x517c_c1b7_2722_0a95),
                 multistarts: 4,
                 weighting: config.weighting,
+                modulus_floor_ohm: config.modulus_floor_ohm,
                 robust: config.robust,
                 ..FitConfig::default()
             };
@@ -393,4 +397,74 @@ fn profile_grid(nominal: f64, std_error: Option<f64>, lo: f64, hi: f64, points: 
         .collect::<Vec<_>>();
     values[points / 2] = nominal;
     values
+}
+
+/// Factor of the profile check: a parameter is determined when the profile
+/// likelihood leaves the 95 % region both at half and at twice its value.
+const PROFILE_FACTOR: f64 = 2.0;
+/// Starts of each constrained refit (the warm start plus random starts), so a
+/// rise of the profile is not a local minimum of a single descent.
+const PROFILE_STARTS: usize = 4;
+
+/// Profile-likelihood identifiability of every parameter of one fit.
+///
+/// For each parameter the circuit is refitted with that parameter fixed at
+/// `value / 2` and at `2 * value` (clamped to its box), the others free and
+/// warm-started from the nominal solution. The parameter is identifiable when
+/// both refits exceed the 95 % likelihood-ratio threshold
+/// `RSS + 3.84 * RSS / (2N - k)`: the data then determine it within a factor
+/// of two. A side that the box clamps onto the nominal value, or a refit that
+/// fails, counts as not determined. `base` supplies the weighting, the noise
+/// floor, the robust loss and the seed of the nominal fit.
+///
+/// Unlike the local relative standard error, the check sees the curvature of
+/// the objective beyond the quadratic approximation, so a flat or one-sided
+/// valley is not reported as identifiable.
+pub fn profile_identifiability(
+    spectrum: &Spectrum,
+    circuit: &Circuit,
+    ranges: &[(f64, f64)],
+    nominal: &FitResult,
+    base: &FitConfig,
+) -> Vec<bool> {
+    let params = nominal_values(nominal);
+    let k = params.len();
+    if ranges.len() != k || k != circuit.param_count() || !nominal.rss.is_finite() {
+        return vec![false; k];
+    }
+    let n_scalar = 2 * spectrum.points.len();
+    let sigma2 = nominal.rss / (n_scalar.saturating_sub(k)).max(1) as f64;
+    let threshold = nominal.rss + 3.84 * sigma2;
+    let jobs = (0..k)
+        .flat_map(|index| [(index, 1.0 / PROFILE_FACTOR), (index, PROFILE_FACTOR)])
+        .collect::<Vec<_>>();
+    let rises = jobs
+        .par_iter()
+        .map(|&(index, factor)| {
+            let (lo, hi) = ranges[index];
+            let value = (params[index] * factor).clamp(lo, hi);
+            if (value - params[index]).abs() <= 1e-12 * params[index].abs().max(1e-300) {
+                return false;
+            }
+            let mut fixed = vec![None; k];
+            fixed[index] = Some(value);
+            let config = FitConfig {
+                multistarts: PROFILE_STARTS,
+                initial_guesses: vec![ParameterOrder::from_values(params.clone())],
+                fixed: ParameterOrder::from_values(fixed),
+                seed: base.seed,
+                max_evaluations: 20_000,
+                weighting: base.weighting,
+                modulus_floor_ohm: base.modulus_floor_ohm,
+                robust: base.robust,
+                ..FitConfig::default()
+            };
+            fit_circuit(spectrum, circuit, ranges, &config)
+                .is_ok_and(|fit| fit.rss.is_finite() && fit.rss > threshold)
+        })
+        .collect::<Vec<_>>();
+    rises
+        .chunks(2)
+        .map(|sides| sides.iter().all(|rise| *rise))
+        .collect()
 }
