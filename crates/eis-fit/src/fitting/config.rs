@@ -84,8 +84,8 @@ pub struct FitConfig {
     /// Additive noise floor (ohm) for `Weighting::Modulus`: each point weighs
     /// `1 / sqrt(|Z|^2 + floor^2)`, the error model
     /// `sigma^2 = a^2 |Z|^2 + b^2` with `floor = b / a`. `None` (or zero)
-    /// keeps the purely proportional model. The pipeline fills it from the
-    /// Lin-KK residuals unless it is set explicitly.
+    /// keeps the purely proportional model, the default; the Lin-KK report
+    /// carries an estimate of the floor.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub modulus_floor_ohm: Option<f64>,
     /// Robust loss.

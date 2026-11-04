@@ -270,10 +270,10 @@ pub(crate) enum Cmd {
         #[arg(long)]
         manifest: Option<PathBuf>,
         /// ΔAICc window of the parsimony tie-break: within it, the simplest
-        /// candidate is preferred over the AICc winner. The default (2.0) is
-        /// the Akaike convention; a wider window answers with the most
+        /// candidate is preferred over the AICc winner (never across an
+        /// evidenced diffusion drop). The default (8.0) answers with the most
         /// parsimonious model the measurement cannot separate from the best
-        /// one.
+        /// one; 2.0 is the Akaike convention.
         #[arg(long)]
         parsimony_delta_aicc: Option<f64>,
         /// Widening of the DRT's time-constant grid beyond the measured

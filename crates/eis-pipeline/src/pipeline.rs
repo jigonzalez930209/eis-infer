@@ -56,12 +56,6 @@ pub fn analyze_path(
     analyze(&imported, config)
 }
 
-/// Runs the analysis pipeline on an already imported spectrum.
-///
-/// # Errors
-///
-/// Fails if a sub-analysis (Lin-KK, DRT, fitting setup) cannot run. Fitting
-/// failures of individual candidates are recorded as warnings, not errors.
 /// AICc window above the best model inside which the identifiability is
 /// decided by the profile likelihood; the same window bounds the
 /// topology-dependence check of the decision state, so the models it compares
@@ -145,6 +139,12 @@ fn profile_supported(
     }
 }
 
+/// Runs the analysis pipeline on an already imported spectrum.
+///
+/// # Errors
+///
+/// Fails if a sub-analysis (Lin-KK, DRT, fitting setup) cannot run. Fitting
+/// failures of individual candidates are recorded as warnings, not errors.
 pub fn analyze(
     imported: &ImportedSpectrum,
     config: &AnalysisConfig,
