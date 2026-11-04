@@ -3,7 +3,7 @@ PYTHON ?= python3
 # Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
 FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 
-.PHONY: smoke verify tables figures paper complete check checksums python-test python-develop
+.PHONY: smoke verify tables figures paper complete check checksums python-test python-develop docs docs-dev
 
 smoke:
 	$(PYTHON) scripts/paper/capsule.py
@@ -36,3 +36,11 @@ python-test:
 # Build the native extension into the active virtualenv (needs maturin).
 python-develop:
 	cd python && maturin develop --release
+
+# Documentation site (docs-site/, VitePress): the WebAssembly playground module,
+# the generated references and the static build.
+docs:
+	cd docs-site && npm install --no-audit --no-fund && npm run wasm && npm run build
+
+docs-dev:
+	cd docs-site && npm run dev

@@ -1,0 +1,142 @@
+/* Tailwind without its preflight: the VitePress default theme owns the base
+   styles; Tailwind adds the theme tokens and the utilities only. */
+@layer theme;
+@import "tailwindcss/theme.css" layer(theme);
+/* Unlayered on purpose: the VitePress base styles are unlayered too, and an
+   unlayered rule always beats a layered one, whatever its specificity. */
+@import "tailwindcss/utilities.css";
+
+@source '../../**/*.md';
+@source './**/*.vue';
+
+/* Brand: teal to indigo. */
+:root {
+  --vp-c-brand-1: #0d9488;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #0f766e;
+  --vp-c-brand-soft: rgba(20, 184, 166, 0.14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #14b8a6 20%, #6366f1);
+  --vp-home-hero-image-background-image: linear-gradient(
+    -45deg,
+    #14b8a6 40%,
+    #6366f1 60%
+  );
+  --vp-home-hero-image-filter: blur(56px);
+
+  /* Animation palette (light). */
+  --anim-ink: #1f2937;
+  --anim-muted: #9ca3af;
+  --anim-grid: #e5e7eb;
+  --anim-a: #0d9488;
+  --anim-b: #6366f1;
+  --anim-c: #f59e0b;
+  --anim-d: #e11d48;
+  --anim-bg: #ffffff;
+}
+
+.dark {
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #5eead4;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.16);
+
+  --anim-ink: #e5e7eb;
+  --anim-muted: #6b7280;
+  --anim-grid: #2d3340;
+  --anim-a: #2dd4bf;
+  --anim-b: #818cf8;
+  --anim-c: #fbbf24;
+  --anim-d: #fb7185;
+  --anim-bg: #161618;
+}
+
+/* Animated figures: one shared vocabulary of strokes and fills. */
+.anim-body > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--vp-font-family-base);
+}
+.anim .ink {
+  stroke: var(--anim-ink);
+  fill: none;
+}
+.anim .muted {
+  stroke: var(--anim-muted);
+  fill: none;
+}
+.anim .grid {
+  stroke: var(--anim-grid);
+  fill: none;
+}
+.anim .a {
+  stroke: var(--anim-a);
+  fill: none;
+}
+.anim .b {
+  stroke: var(--anim-b);
+  fill: none;
+}
+.anim .c {
+  stroke: var(--anim-c);
+  fill: none;
+}
+.anim .d {
+  stroke: var(--anim-d);
+  fill: none;
+}
+.anim .fa {
+  fill: var(--anim-a);
+  stroke: none;
+}
+.anim .fb {
+  fill: var(--anim-b);
+  stroke: none;
+}
+.anim .fc {
+  fill: var(--anim-c);
+  stroke: none;
+}
+.anim .fd {
+  fill: var(--anim-d);
+  stroke: none;
+}
+.anim .fink {
+  fill: var(--anim-ink);
+  stroke: none;
+}
+.anim .fmuted {
+  fill: var(--anim-muted);
+  stroke: none;
+}
+.anim .fbg {
+  fill: var(--anim-bg);
+}
+.anim text {
+  fill: var(--anim-ink);
+  font-size: 11px;
+}
+.anim text.small {
+  font-size: 9px;
+  fill: var(--anim-muted);
+}
+.anim text.mono {
+  font-family: var(--vp-font-family-mono);
+}
+
+/* Paused when out of view or when the reader asked for reduced motion. */
+.anim.paused * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim * {
+    animation: none !important;
+  }
+}
+
+.vp-doc .anim-caption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--vp-c-text-2);
+}

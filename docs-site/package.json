@@ -1,0 +1,18 @@
+{
+  "name": "eis-infer-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen-icons.mjs && python3 scripts/gen_cli.py && python3 scripts/gen_rust_api.py",
+    "wasm": "bash scripts/build-wasm.sh",
+    "dev": "vitepress dev",
+    "build": "npm run gen && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.4",
+    "tailwindcss": "4.3.4",
+    "vitepress": "1.6.4",
+    "vue": "3.5.17"
+  }
+}
