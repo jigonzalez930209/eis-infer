@@ -3,11 +3,11 @@
   "top1_same": 13,
   "class_same": 15,
   "transition_matrix": {
-    "Qualified->Qualified": 8,
+    "Qualified->Qualified": 12,
     "Qualified->Rejected": 2,
-    "Qualified->Valid": 5,
-    "Valid->Qualified": 5,
-    "Valid->Valid": 10
+    "Qualified->Valid": 4,
+    "Valid->Qualified": 3,
+    "Valid->Valid": 9
   },
   "median_relative_rmse_shift": 0.034647520017522374,
   "median_aicc_shift": -169.84284004288753,

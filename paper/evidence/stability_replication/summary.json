@@ -3,10 +3,10 @@
   "sample": 150,
   "seeds": 11,
   "runs": 1650,
-  "raw_stable": 66,
-  "canonical_stable": 72,
-  "class_stable": 76,
-  "top5_set_stable": 30,
+  "raw_stable": 64,
+  "canonical_stable": 70,
+  "class_stable": 74,
+  "top5_set_stable": 29,
   "median_jaccard": 0.6666666666666666,
   "by_domain": {
     "batteries": {
@@ -26,11 +26,11 @@
         "wilson_high": 0.5335183086164821
       },
       "top5_set_stable": {
-        "successes": 14,
+        "successes": 13,
         "total": 105,
-        "rate": 0.13333333333333333,
-        "wilson_low": 0.08111317960230989,
-        "wilson_high": 0.21143672778604156
+        "rate": 0.12380952380952381,
+        "wilson_low": 0.07380094170864485,
+        "wilson_high": 0.2003736385988846
       }
     },
     "conservation": {
@@ -60,25 +60,25 @@
     "corrosion": {
       "spectra": 13,
       "canonical_stable": {
-        "successes": 7,
+        "successes": 5,
         "total": 13,
-        "rate": 0.5384615384615384,
-        "wilson_low": 0.2914343243183205,
-        "wilson_high": 0.7679424569851186
+        "rate": 0.38461538461538464,
+        "wilson_low": 0.17709446581236818,
+        "wilson_high": 0.6447751902773146
       },
       "class_stable": {
-        "successes": 7,
+        "successes": 5,
         "total": 13,
-        "rate": 0.5384615384615384,
-        "wilson_low": 0.2914343243183205,
-        "wilson_high": 0.7679424569851186
+        "rate": 0.38461538461538464,
+        "wilson_low": 0.17709446581236818,
+        "wilson_high": 0.6447751902773146
       },
       "top5_set_stable": {
-        "successes": 6,
+        "successes": 4,
         "total": 13,
-        "rate": 0.46153846153846156,
-        "wilson_low": 0.2320575430148814,
-        "wilson_high": 0.7085656756816796
+        "rate": 0.3076923076923077,
+        "wilson_low": 0.12680497161618087,
+        "wilson_high": 0.5763111218666236
       }
     },
     "fuel-cells": {
@@ -146,11 +146,11 @@
         "wilson_high": 0.8939290451059105
       },
       "top5_set_stable": {
-        "successes": 9,
+        "successes": 11,
         "total": 27,
-        "rate": 0.3333333333333333,
-        "wilson_low": 0.1864305444359335,
-        "wilson_high": 0.5217558012789452
+        "rate": 0.4074074074074074,
+        "wilson_low": 0.24514513372857344,
+        "wilson_high": 0.5927361694463591
       }
     }
   },

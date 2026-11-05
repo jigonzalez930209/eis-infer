@@ -1,12 +1,12 @@
 bank,domain,spectrum_id,runs,raw_stable,canonical_stable,class_stable,top5_set_stable,top5_jaccard_median,top1_unique,unique_canonical,unique_classes
 batterydev-all,batteries,RCPE-RCPE-RCPE-035,11,true,true,true,false,0.6666666666666666,1,1,1
-batterydev-all,batteries,RCPE-RCPE-RCPE-RCPE-007,11,false,false,false,false,1.0,3,3,3
+batterydev-all,batteries,RCPE-RCPE-RCPE-RCPE-007,11,false,false,false,false,0.25,6,6,3
 batterydev-all,batteries,RCPE-RCPE-RCPE-RCPE-020,11,true,true,true,false,1.0,1,1,1
 batterydev-all,batteries,RCPE-RCPE-RCPE-RCPE-032,11,false,false,false,false,0.6666666666666666,2,2,2
-batterydev500,batteries,RCPE-RCPE-RCPE-022,11,true,true,true,true,1.0,1,1,1
+batterydev500,batteries,RCPE-RCPE-RCPE-022,11,true,true,true,false,0.6666666666666666,1,1,1
 batterydev500,batteries,RCPE-RCPE-RCPE-024,11,false,false,false,false,1.0,3,3,3
 batterydev500,batteries,RCPE-RCPE-RCPE-025,11,false,true,false,true,1.0,1,1,2
-batterydev500,batteries,RCPE-RCPE-RCPE-032,11,false,false,false,false,1.0,3,3,2
+batterydev500,batteries,RCPE-RCPE-RCPE-032,11,false,false,false,false,0.6666666666666666,3,3,2
 batterydev500,batteries,RCPE-RCPE-RCPE-036,11,true,true,true,true,1.0,1,1,1
 batterydev500,batteries,RCPE-RCPE-RCPE-037,11,true,true,true,true,1.0,1,1,1
 batterydev500,batteries,RCPE-RCPE-RCPE-038,11,false,false,false,false,0.6666666666666666,3,3,3
@@ -29,7 +29,7 @@ buchicchio,batteries,05_3-soc070,11,true,true,true,false,1.0,1,1,1
 buchicchio,batteries,05_4-soc050,11,true,true,true,true,1.0,1,1,1
 buchicchio,batteries,05_4-soc100,11,false,false,false,false,0.6666666666666666,3,3,2
 buchicchio,batteries,06_3-soc060,11,true,true,true,false,1.0,1,1,1
-cobalt-corrosion,corrosion,multiEIS-4MNaCl-2024-05-01_ovtp-0.5V,11,true,true,true,true,1.0,1,1,1
+cobalt-corrosion,corrosion,multiEIS-4MNaCl-2024-05-01_ovtp-0.5V,11,false,false,false,false,0.25,2,2,2
 corrosion-bayesian-sets,corrosion,passivating-0092,11,true,true,true,false,0.6666666666666666,1,1,1
 corrosion-bayesian-sets,corrosion,uniform-0001,11,false,false,false,false,0.25,3,3,3
 corrosion-bayesian-sets,corrosion,uniform-0019,11,false,false,false,false,1.0,2,2,2
@@ -37,7 +37,7 @@ corrosion-bayesian-sets,corrosion,uniform-0020,11,true,true,true,true,1.0,1,1,1
 corrosion-bayesian-sets,corrosion,uniform-0022,11,true,true,true,true,1.0,1,1,1
 corrosion-bayesian-sets,corrosion,uniform-0035,11,false,false,false,false,0.6666666666666666,3,3,3
 corrosion-bayesian-sets,corrosion,uniform-0039,11,false,false,false,false,0.6666666666666666,2,2,2
-corrosion-bayesian-sets,corrosion,uniform-0045,11,true,true,true,true,1.0,1,1,1
+corrosion-bayesian-sets,corrosion,uniform-0045,11,false,false,false,false,1.0,2,2,2
 corrosion-bayesian-sets,corrosion,uniform-0077,11,false,false,false,false,0.42857142857142855,4,4,4
 corrosion-bayesian-sets,corrosion,uniform-0085,11,true,true,true,true,1.0,1,1,1
 corrosion-bayesian-sets,corrosion,uniform-0086,11,false,false,false,false,1.0,2,2,2
@@ -55,11 +55,11 @@ frozen500,synthetic,zarc-19,11,true,true,true,false,1.0,1,1,1
 frozen500,synthetic,zarc-27,11,true,true,true,true,1.0,1,1,1
 frozen500,synthetic,zarc2-01,11,true,true,true,true,1.0,1,1,1
 frozen500,synthetic,zarc2-05,11,true,true,true,false,0.6666666666666666,1,1,1
-frozen500,synthetic,zarc2-15,11,true,true,true,false,1.0,1,1,1
+frozen500,synthetic,zarc2-15,11,true,true,true,true,1.0,1,1,1
 frozen500,synthetic,zarc2-24,11,true,true,true,false,1.0,1,1,1
 frozen500,synthetic,zarc2-27,11,true,true,true,false,0.6666666666666666,1,1,1
 frozen500,synthetic,zarc2_w-03,11,true,true,true,true,1.0,1,1,1
-frozen500,synthetic,zarc2_w-07,11,true,true,true,false,1.0,1,1,1
+frozen500,synthetic,zarc2_w-07,11,true,true,true,true,1.0,1,1,1
 frozen500,synthetic,zarc2_w-09,11,true,true,true,true,1.0,1,1,1
 frozen500,synthetic,zarc2_w-17,11,true,true,true,false,0.6666666666666666,1,1,1
 galeotti-lipo,batteries,LiPO_4-c090-s008,11,false,false,true,false,0.6666666666666666,2,2,1

@@ -2,38 +2,44 @@
   "spectra": 100,
   "runs": 2000,
   "states": {
-    "parameters_not_identifiable": 61,
-    "topology_dependent": 39
+    "parameters_not_identifiable": 88,
+    "topology_dependent": 5,
+    "ambiguous_selection": 4,
+    "no_consensus": 3
   },
-  "reach_last_check": 0,
+  "reach_last_check": 7,
   "stable_selection": 0,
-  "modal_top1_at_least_0_8": 73,
+  "modal_top1_at_least_0_8": 74,
   "consensus_axis": {
-    "ambiguous_selection": 44,
-    "stable_selection": 43,
-    "no_consensus": 13
+    "ambiguous_selection": 46,
+    "stable_selection": 42,
+    "no_consensus": 12
   },
   "consensus_rule": "stable_selection: modal Top-1 frequency >= 0.80, modal structural class frequency >= 0.80 and mean Top-5 Jaccard >= 0.80; no_consensus: modal Top-1 frequency < 0.50; otherwise ambiguous_selection",
   "validity_by_consensus": {
-    "parameters_not_identifiable / ambiguous_selection": 24,
-    "parameters_not_identifiable / no_consensus": 6,
-    "parameters_not_identifiable / stable_selection": 31,
-    "topology_dependent / ambiguous_selection": 20,
-    "topology_dependent / no_consensus": 7,
-    "topology_dependent / stable_selection": 12
+    "ambiguous_selection / ambiguous_selection": 3,
+    "ambiguous_selection / stable_selection": 1,
+    "no_consensus / no_consensus": 3,
+    "parameters_not_identifiable / ambiguous_selection": 41,
+    "parameters_not_identifiable / no_consensus": 8,
+    "parameters_not_identifiable / stable_selection": 39,
+    "topology_dependent / ambiguous_selection": 2,
+    "topology_dependent / no_consensus": 1,
+    "topology_dependent / stable_selection": 2
   },
   "unique_classes_in_aggregate": {
     "3": 10,
-    "4": 24,
-    "5": 29,
-    "6": 10,
-    "7": 8,
-    "8": 7,
-    "9": 4,
-    "10": 1,
-    "11": 5,
-    "13": 1,
-    "18": 1
+    "4": 21,
+    "5": 31,
+    "6": 7,
+    "7": 11,
+    "8": 5,
+    "9": 3,
+    "10": 6,
+    "11": 1,
+    "12": 3,
+    "14": 1,
+    "20": 1
   },
   "notes": "Offline aggregation of the stored reports with `eis aggregate-top5`; no refit. `unique_classes` counts the structural classes of every model in the aggregated Top-5, and StableSelection requires it to be 1."
 }

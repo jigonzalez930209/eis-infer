@@ -57,15 +57,15 @@
       ],
       "all": {
         "spectra": 150,
-        "answered": 144,
-        "coverage": 0.96,
-        "median_test_relative_rmse": 0.005102895261253329
+        "answered": 145,
+        "coverage": 0.9666666666666667,
+        "median_test_relative_rmse": 0.005241491681634451
       },
       "without_overlap": {
         "spectra": 141,
-        "answered": 135,
-        "coverage": 0.9574468085106383,
-        "median_test_relative_rmse": 0.005317977571238495
+        "answered": 136,
+        "coverage": 0.9645390070921985,
+        "median_test_relative_rmse": 0.005381673070213946
       }
     },
     "set_c": {

@@ -2,21 +2,21 @@
   "requested": 100,
   "successful": 100,
   "confusion": {
-    "local_warns_profile_flat": 1,
+    "local_warns_profile_flat": 0,
     "local_silent_profile_flat": 1,
-    "local_warns_profile_bounded": 49,
+    "local_warns_profile_bounded": 50,
     "local_silent_profile_bounded": 49
   },
-  "sensitivity": 0.5,
-  "specificity": 0.5,
+  "sensitivity": 0.0,
+  "specificity": 0.494949494949495,
   "bootstrap_confusion": {
-    "local_warns_bootstrap_unstable": 4,
-    "local_silent_bootstrap_unstable": 1,
-    "local_warns_bootstrap_stable": 46,
-    "local_silent_bootstrap_stable": 49
+    "local_warns_bootstrap_unstable": 3,
+    "local_silent_bootstrap_unstable": 3,
+    "local_warns_bootstrap_stable": 47,
+    "local_silent_bootstrap_stable": 47
   },
-  "bootstrap_sensitivity": 0.8,
-  "bootstrap_specificity": 0.5157894736842106,
+  "bootstrap_sensitivity": 0.5,
+  "bootstrap_specificity": 0.5,
   "by_category": {
     "identifiable": 25,
     "non_identifiable": 25,

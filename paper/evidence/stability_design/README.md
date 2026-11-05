@@ -5,10 +5,10 @@
 
 | metric | value |
 | --- | ---: |
-| raw exact stable | 144/300 (48.0 %) |
-| canonical Top-1 stable | 159/300 (53.0 %) |
-| class stable | 156/300 (52.0 %) |
-| raw Top-5 set stable | 40/300 (13.3 %) |
+| raw exact stable | 140/300 (46.7 %) |
+| canonical Top-1 stable | 158/300 (52.7 %) |
+| class stable | 158/300 (52.7 %) |
+| raw Top-5 set stable | 71/300 (23.7 %) |
 | median Top-5 Jaccard | 0.667 |
 
 The design and replication samples are described in

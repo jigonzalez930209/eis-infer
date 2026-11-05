@@ -10,7 +10,7 @@ equal-sampler comparison.
 | --- | ---: | ---: |
 | answered | 14/14 | 0/14 |
 | canonical truth | 12/14 | 0/14 |
-| median CPU seconds | 12.97 | 60.22 |
+| median CPU seconds | 14.19 | 60.26 |
 | CPU timeouts | 0 | 14 |
 
 Top-1 circuit agreement: 0/14.

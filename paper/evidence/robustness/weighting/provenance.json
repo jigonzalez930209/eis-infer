@@ -2,8 +2,8 @@
   "_provenance": {
     "source_commit": "unknown",
     "evaluation_commit": "unknown",
-    "input_manifest_hash": "d9043accc8ec3dc93d763849db1ee0116a64132f6ab073696097fc8948bcb63f",
-    "generated_at": "2026-11-03T09:33:58+00:00",
+    "input_manifest_hash": "07e8f9780c54063717ec39a830f95adbf2c0f5b59b5f210272b80d00630f310d",
+    "generated_at": "2026-11-04T17:38:31+00:00",
     "operation_type": "weighting-sensitivity-refit",
     "refit": true,
     "rerank": false,
@@ -15,11 +15,11 @@
     "top1_same": 13,
     "class_same": 15,
     "transition_matrix": {
-      "Qualified->Qualified": 8,
+      "Qualified->Qualified": 12,
       "Qualified->Rejected": 2,
-      "Qualified->Valid": 5,
-      "Valid->Qualified": 5,
-      "Valid->Valid": 10
+      "Qualified->Valid": 4,
+      "Valid->Qualified": 3,
+      "Valid->Valid": 9
     },
     "median_relative_rmse_shift": 0.034647520017522374,
     "median_aicc_shift": -169.84284004288753,

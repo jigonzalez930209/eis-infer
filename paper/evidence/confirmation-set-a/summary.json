@@ -15,15 +15,15 @@
   "train_subset_insufficient": 5,
   "states": {
     "stable_selection": 1,
-    "topology_dependent": 51,
-    "prediction_unstable": 52,
-    "parameters_not_identifiable": 36,
-    "predictively_equivalent": 5,
-    "train_subset_insufficient": 5
+    "predictively_equivalent": 25,
+    "parameters_not_identifiable": 85,
+    "topology_dependent": 33,
+    "train_subset_insufficient": 5,
+    "prediction_unstable": 1
   },
   "train_states": {
-    "sufficient": 83,
-    "marginal": 62,
+    "sufficient": 82,
+    "marginal": 63,
     "insufficient": 5
   },
   "domains": {

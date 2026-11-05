@@ -7,40 +7,40 @@
   "starts": 128,
   "models": 750,
   "with_report": 750,
-  "bootstrap_success": 9805,
+  "bootstrap_success": 9669,
   "bootstrap_requested": 15000,
-  "profiles": 6096,
-  "profiles_finite": 5968,
+  "profiles": 6214,
+  "profiles_finite": 6121,
   "by_rank": {
     "1": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.7993333333333333,
-      "profile_finite_rate": 0.982995951417004
+      "bootstrap_success_rate": 0.7956666666666666,
+      "profile_finite_rate": 0.9830508474576272
     },
     "2": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.6693333333333333,
-      "profile_finite_rate": 0.9913112164296999
+      "bootstrap_success_rate": 0.663,
+      "profile_finite_rate": 0.9914596273291926
     },
     "3": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.622,
-      "profile_finite_rate": 0.9601593625498008
+      "bootstrap_success_rate": 0.5996666666666667,
+      "profile_finite_rate": 0.975724353954581
     },
     "4": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.6096666666666667,
-      "profile_finite_rate": 0.9840201850294366
+      "bootstrap_success_rate": 0.6106666666666667,
+      "profile_finite_rate": 0.9950535861500412
     },
     "5": {
       "models": 150,
       "with_report": 150,
-      "bootstrap_success_rate": 0.568,
-      "profile_finite_rate": 0.9765421372719374
+      "bootstrap_success_rate": 0.554,
+      "profile_finite_rate": 0.9799498746867168
     }
   },
   "status": {

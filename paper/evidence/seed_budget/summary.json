@@ -13,8 +13,8 @@
     "32": {
       "spectra": 50,
       "runs": 1000,
-      "canonical_stable": 17,
-      "class_stable": 19,
+      "canonical_stable": 16,
+      "class_stable": 18,
       "median_modal_frequency": 0.825,
       "median_entropy": 0.5092943182942004,
       "median_unique_canonical": 2.5
@@ -22,29 +22,29 @@
     "128": {
       "spectra": 50,
       "runs": 1000,
-      "canonical_stable": 17,
-      "class_stable": 20,
-      "median_modal_frequency": 0.875,
-      "median_entropy": 0.4474000574928153,
+      "canonical_stable": 16,
+      "class_stable": 19,
+      "median_modal_frequency": 0.825,
+      "median_entropy": 0.5402606788345106,
       "median_unique_canonical": 2.0
     },
     "512": {
       "spectra": 50,
       "runs": 1000,
-      "canonical_stable": 26,
-      "class_stable": 30,
-      "median_modal_frequency": 1.0,
-      "median_entropy": -0.0,
-      "median_unique_canonical": 1.0
+      "canonical_stable": 25,
+      "class_stable": 29,
+      "median_modal_frequency": 0.975,
+      "median_entropy": 0.0992576216729363,
+      "median_unique_canonical": 1.5
     },
     "1024": {
       "spectra": 50,
       "runs": 1000,
-      "canonical_stable": 25,
-      "class_stable": 30,
-      "median_modal_frequency": 0.975,
-      "median_entropy": 0.0992576216729363,
-      "median_unique_canonical": 1.5
+      "canonical_stable": 23,
+      "class_stable": 28,
+      "median_modal_frequency": 0.95,
+      "median_entropy": 0.1985152433458726,
+      "median_unique_canonical": 2.0
     }
   },
   "seed_prefix": {
@@ -53,10 +53,10 @@
         "seeds": 2,
         "total_starts": 64,
         "spectra": 50,
-        "canonical_stable": 37,
-        "stable_fraction": 0.74,
+        "canonical_stable": 36,
+        "stable_fraction": 0.72,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 37
+        "modal_coverage_0_8": 36
       },
       {
         "seeds": 3,
@@ -92,7 +92,7 @@
         "canonical_stable": 24,
         "stable_fraction": 0.48,
         "median_modal_frequency": 0.8333333333333334,
-        "modal_coverage_0_8": 31
+        "modal_coverage_0_8": 32
       },
       {
         "seeds": 7,
@@ -197,8 +197,8 @@
         "seeds": 18,
         "total_starts": 576,
         "spectra": 50,
-        "canonical_stable": 18,
-        "stable_fraction": 0.36,
+        "canonical_stable": 17,
+        "stable_fraction": 0.34,
         "median_modal_frequency": 0.8611111111111112,
         "modal_coverage_0_8": 26
       },
@@ -206,8 +206,8 @@
         "seeds": 19,
         "total_starts": 608,
         "spectra": 50,
-        "canonical_stable": 18,
-        "stable_fraction": 0.36,
+        "canonical_stable": 17,
+        "stable_fraction": 0.34,
         "median_modal_frequency": 0.8421052631578947,
         "modal_coverage_0_8": 25
       },
@@ -215,8 +215,8 @@
         "seeds": 20,
         "total_starts": 640,
         "spectra": 50,
-        "canonical_stable": 17,
-        "stable_fraction": 0.34,
+        "canonical_stable": 16,
+        "stable_fraction": 0.32,
         "median_modal_frequency": 0.825,
         "modal_coverage_0_8": 29
       }
@@ -235,19 +235,19 @@
         "seeds": 3,
         "total_starts": 384,
         "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
+        "canonical_stable": 27,
+        "stable_fraction": 0.54,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 28
+        "modal_coverage_0_8": 27
       },
       {
         "seeds": 4,
         "total_starts": 512,
         "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 27
+        "modal_coverage_0_8": 26
       },
       {
         "seeds": 5,
@@ -256,7 +256,7 @@
         "canonical_stable": 26,
         "stable_fraction": 0.52,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 34
+        "modal_coverage_0_8": 33
       },
       {
         "seeds": 6,
@@ -265,7 +265,7 @@
         "canonical_stable": 24,
         "stable_fraction": 0.48,
         "median_modal_frequency": 0.8333333333333334,
-        "modal_coverage_0_8": 32
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 7,
@@ -274,7 +274,7 @@
         "canonical_stable": 24,
         "stable_fraction": 0.48,
         "median_modal_frequency": 0.8571428571428571,
-        "modal_coverage_0_8": 32
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 8,
@@ -283,7 +283,7 @@
         "canonical_stable": 22,
         "stable_fraction": 0.44,
         "median_modal_frequency": 0.875,
-        "modal_coverage_0_8": 31
+        "modal_coverage_0_8": 29
       },
       {
         "seeds": 9,
@@ -292,7 +292,7 @@
         "canonical_stable": 22,
         "stable_fraction": 0.44,
         "median_modal_frequency": 0.8888888888888888,
-        "modal_coverage_0_8": 29
+        "modal_coverage_0_8": 28
       },
       {
         "seeds": 10,
@@ -301,7 +301,7 @@
         "canonical_stable": 20,
         "stable_fraction": 0.4,
         "median_modal_frequency": 0.9,
-        "modal_coverage_0_8": 32
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 11,
@@ -310,7 +310,7 @@
         "canonical_stable": 19,
         "stable_fraction": 0.38,
         "median_modal_frequency": 0.9090909090909091,
-        "modal_coverage_0_8": 31
+        "modal_coverage_0_8": 29
       },
       {
         "seeds": 12,
@@ -318,8 +318,8 @@
         "spectra": 50,
         "canonical_stable": 19,
         "stable_fraction": 0.38,
-        "median_modal_frequency": 0.9166666666666666,
-        "modal_coverage_0_8": 29
+        "median_modal_frequency": 0.875,
+        "modal_coverage_0_8": 28
       },
       {
         "seeds": 13,
@@ -327,8 +327,8 @@
         "spectra": 50,
         "canonical_stable": 19,
         "stable_fraction": 0.38,
-        "median_modal_frequency": 0.9230769230769231,
-        "modal_coverage_0_8": 29
+        "median_modal_frequency": 0.8846153846153846,
+        "modal_coverage_0_8": 28
       },
       {
         "seeds": 14,
@@ -336,8 +336,8 @@
         "spectra": 50,
         "canonical_stable": 19,
         "stable_fraction": 0.38,
-        "median_modal_frequency": 0.9285714285714286,
-        "modal_coverage_0_8": 28
+        "median_modal_frequency": 0.8928571428571428,
+        "modal_coverage_0_8": 27
       },
       {
         "seeds": 15,
@@ -346,7 +346,7 @@
         "canonical_stable": 19,
         "stable_fraction": 0.38,
         "median_modal_frequency": 0.8666666666666667,
-        "modal_coverage_0_8": 32
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 16,
@@ -355,7 +355,7 @@
         "canonical_stable": 19,
         "stable_fraction": 0.38,
         "median_modal_frequency": 0.875,
-        "modal_coverage_0_8": 31
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 17,
@@ -363,8 +363,8 @@
         "spectra": 50,
         "canonical_stable": 19,
         "stable_fraction": 0.38,
-        "median_modal_frequency": 0.8823529411764706,
-        "modal_coverage_0_8": 28
+        "median_modal_frequency": 0.8529411764705882,
+        "modal_coverage_0_8": 27
       },
       {
         "seeds": 18,
@@ -372,8 +372,8 @@
         "spectra": 50,
         "canonical_stable": 19,
         "stable_fraction": 0.38,
-        "median_modal_frequency": 0.8888888888888888,
-        "modal_coverage_0_8": 28
+        "median_modal_frequency": 0.8611111111111112,
+        "modal_coverage_0_8": 27
       },
       {
         "seeds": 19,
@@ -381,17 +381,17 @@
         "spectra": 50,
         "canonical_stable": 18,
         "stable_fraction": 0.36,
-        "median_modal_frequency": 0.868421052631579,
-        "modal_coverage_0_8": 27
+        "median_modal_frequency": 0.8421052631578947,
+        "modal_coverage_0_8": 26
       },
       {
         "seeds": 20,
         "total_starts": 2560,
         "spectra": 50,
-        "canonical_stable": 17,
-        "stable_fraction": 0.34,
-        "median_modal_frequency": 0.875,
-        "modal_coverage_0_8": 30
+        "canonical_stable": 16,
+        "stable_fraction": 0.32,
+        "median_modal_frequency": 0.825,
+        "modal_coverage_0_8": 28
       }
     ],
     "512": [
@@ -399,214 +399,32 @@
         "seeds": 2,
         "total_starts": 1024,
         "spectra": 50,
-        "canonical_stable": 39,
-        "stable_fraction": 0.78,
+        "canonical_stable": 38,
+        "stable_fraction": 0.76,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 39
+        "modal_coverage_0_8": 38
       },
       {
         "seeds": 3,
         "total_starts": 1536,
         "spectra": 50,
-        "canonical_stable": 35,
-        "stable_fraction": 0.7,
+        "canonical_stable": 34,
+        "stable_fraction": 0.68,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 35
+        "modal_coverage_0_8": 34
       },
       {
         "seeds": 4,
         "total_starts": 2048,
         "spectra": 50,
-        "canonical_stable": 30,
-        "stable_fraction": 0.6,
+        "canonical_stable": 28,
+        "stable_fraction": 0.56,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 30
+        "modal_coverage_0_8": 28
       },
       {
         "seeds": 5,
         "total_starts": 2560,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 37
-      },
-      {
-        "seeds": 6,
-        "total_starts": 3072,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 33
-      },
-      {
-        "seeds": 7,
-        "total_starts": 3584,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 32
-      },
-      {
-        "seeds": 8,
-        "total_starts": 4096,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 30
-      },
-      {
-        "seeds": 9,
-        "total_starts": 4608,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 29
-      },
-      {
-        "seeds": 10,
-        "total_starts": 5120,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 34
-      },
-      {
-        "seeds": 11,
-        "total_starts": 5632,
-        "spectra": 50,
-        "canonical_stable": 28,
-        "stable_fraction": 0.56,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 34
-      },
-      {
-        "seeds": 12,
-        "total_starts": 6144,
-        "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 33
-      },
-      {
-        "seeds": 13,
-        "total_starts": 6656,
-        "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 32
-      },
-      {
-        "seeds": 14,
-        "total_starts": 7168,
-        "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 30
-      },
-      {
-        "seeds": 15,
-        "total_starts": 7680,
-        "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 33
-      },
-      {
-        "seeds": 16,
-        "total_starts": 8192,
-        "spectra": 50,
-        "canonical_stable": 26,
-        "stable_fraction": 0.52,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 32
-      },
-      {
-        "seeds": 17,
-        "total_starts": 8704,
-        "spectra": 50,
-        "canonical_stable": 26,
-        "stable_fraction": 0.52,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 31
-      },
-      {
-        "seeds": 18,
-        "total_starts": 9216,
-        "spectra": 50,
-        "canonical_stable": 26,
-        "stable_fraction": 0.52,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 30
-      },
-      {
-        "seeds": 19,
-        "total_starts": 9728,
-        "spectra": 50,
-        "canonical_stable": 26,
-        "stable_fraction": 0.52,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 29
-      },
-      {
-        "seeds": 20,
-        "total_starts": 10240,
-        "spectra": 50,
-        "canonical_stable": 26,
-        "stable_fraction": 0.52,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 31
-      }
-    ],
-    "1024": [
-      {
-        "seeds": 2,
-        "total_starts": 2048,
-        "spectra": 50,
-        "canonical_stable": 42,
-        "stable_fraction": 0.84,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 42
-      },
-      {
-        "seeds": 3,
-        "total_starts": 3072,
-        "spectra": 50,
-        "canonical_stable": 35,
-        "stable_fraction": 0.7,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 35
-      },
-      {
-        "seeds": 4,
-        "total_starts": 4096,
-        "spectra": 50,
-        "canonical_stable": 31,
-        "stable_fraction": 0.62,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 31
-      },
-      {
-        "seeds": 5,
-        "total_starts": 5120,
-        "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 39
-      },
-      {
-        "seeds": 6,
-        "total_starts": 6144,
         "spectra": 50,
         "canonical_stable": 27,
         "stable_fraction": 0.54,
@@ -614,148 +432,330 @@
         "modal_coverage_0_8": 36
       },
       {
-        "seeds": 7,
-        "total_starts": 7168,
+        "seeds": 6,
+        "total_starts": 3072,
         "spectra": 50,
         "canonical_stable": 27,
         "stable_fraction": 0.54,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 34
+        "modal_coverage_0_8": 32
+      },
+      {
+        "seeds": 7,
+        "total_starts": 3584,
+        "spectra": 50,
+        "canonical_stable": 27,
+        "stable_fraction": 0.54,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 31
+      },
+      {
+        "seeds": 8,
+        "total_starts": 4096,
+        "spectra": 50,
+        "canonical_stable": 27,
+        "stable_fraction": 0.54,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 29
+      },
+      {
+        "seeds": 9,
+        "total_starts": 4608,
+        "spectra": 50,
+        "canonical_stable": 27,
+        "stable_fraction": 0.54,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 28
+      },
+      {
+        "seeds": 10,
+        "total_starts": 5120,
+        "spectra": 50,
+        "canonical_stable": 27,
+        "stable_fraction": 0.54,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 32
+      },
+      {
+        "seeds": 11,
+        "total_starts": 5632,
+        "spectra": 50,
+        "canonical_stable": 27,
+        "stable_fraction": 0.54,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 32
+      },
+      {
+        "seeds": 12,
+        "total_starts": 6144,
+        "spectra": 50,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 32
+      },
+      {
+        "seeds": 13,
+        "total_starts": 6656,
+        "spectra": 50,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 31
+      },
+      {
+        "seeds": 14,
+        "total_starts": 7168,
+        "spectra": 50,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 29
+      },
+      {
+        "seeds": 15,
+        "total_starts": 7680,
+        "spectra": 50,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 32
+      },
+      {
+        "seeds": 16,
+        "total_starts": 8192,
+        "spectra": 50,
+        "canonical_stable": 25,
+        "stable_fraction": 0.5,
+        "median_modal_frequency": 0.96875,
+        "modal_coverage_0_8": 31
+      },
+      {
+        "seeds": 17,
+        "total_starts": 8704,
+        "spectra": 50,
+        "canonical_stable": 25,
+        "stable_fraction": 0.5,
+        "median_modal_frequency": 0.9705882352941176,
+        "modal_coverage_0_8": 30
+      },
+      {
+        "seeds": 18,
+        "total_starts": 9216,
+        "spectra": 50,
+        "canonical_stable": 25,
+        "stable_fraction": 0.5,
+        "median_modal_frequency": 0.9722222222222222,
+        "modal_coverage_0_8": 29
+      },
+      {
+        "seeds": 19,
+        "total_starts": 9728,
+        "spectra": 50,
+        "canonical_stable": 25,
+        "stable_fraction": 0.5,
+        "median_modal_frequency": 0.9736842105263157,
+        "modal_coverage_0_8": 28
+      },
+      {
+        "seeds": 20,
+        "total_starts": 10240,
+        "spectra": 50,
+        "canonical_stable": 25,
+        "stable_fraction": 0.5,
+        "median_modal_frequency": 0.975,
+        "modal_coverage_0_8": 30
+      }
+    ],
+    "1024": [
+      {
+        "seeds": 2,
+        "total_starts": 2048,
+        "spectra": 50,
+        "canonical_stable": 43,
+        "stable_fraction": 0.86,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 43
+      },
+      {
+        "seeds": 3,
+        "total_starts": 3072,
+        "spectra": 50,
+        "canonical_stable": 36,
+        "stable_fraction": 0.72,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 36
+      },
+      {
+        "seeds": 4,
+        "total_starts": 4096,
+        "spectra": 50,
+        "canonical_stable": 32,
+        "stable_fraction": 0.64,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 32
+      },
+      {
+        "seeds": 5,
+        "total_starts": 5120,
+        "spectra": 50,
+        "canonical_stable": 28,
+        "stable_fraction": 0.56,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 39
+      },
+      {
+        "seeds": 6,
+        "total_starts": 6144,
+        "spectra": 50,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 36
+      },
+      {
+        "seeds": 7,
+        "total_starts": 7168,
+        "spectra": 50,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
+        "median_modal_frequency": 1.0,
+        "modal_coverage_0_8": 33
       },
       {
         "seeds": 8,
         "total_starts": 8192,
         "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 31
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 9,
         "total_starts": 9216,
         "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 31
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 10,
         "total_starts": 10240,
         "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 35
+        "modal_coverage_0_8": 34
       },
       {
         "seeds": 11,
         "total_starts": 11264,
         "spectra": 50,
-        "canonical_stable": 27,
-        "stable_fraction": 0.54,
+        "canonical_stable": 26,
+        "stable_fraction": 0.52,
         "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 35
+        "modal_coverage_0_8": 34
       },
       {
         "seeds": 12,
         "total_starts": 12288,
         "spectra": 50,
-        "canonical_stable": 26,
-        "stable_fraction": 0.52,
-        "median_modal_frequency": 1.0,
-        "modal_coverage_0_8": 35
+        "canonical_stable": 25,
+        "stable_fraction": 0.5,
+        "median_modal_frequency": 0.9583333333333333,
+        "modal_coverage_0_8": 34
       },
       {
         "seeds": 13,
         "total_starts": 13312,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.9615384615384616,
+        "canonical_stable": 24,
+        "stable_fraction": 0.48,
+        "median_modal_frequency": 0.9230769230769231,
         "modal_coverage_0_8": 33
       },
       {
         "seeds": 14,
         "total_starts": 14336,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.9642857142857143,
+        "canonical_stable": 24,
+        "stable_fraction": 0.48,
+        "median_modal_frequency": 0.9285714285714286,
         "modal_coverage_0_8": 32
       },
       {
         "seeds": 15,
         "total_starts": 15360,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.9666666666666667,
-        "modal_coverage_0_8": 35
+        "canonical_stable": 24,
+        "stable_fraction": 0.48,
+        "median_modal_frequency": 0.9333333333333333,
+        "modal_coverage_0_8": 34
       },
       {
         "seeds": 16,
         "total_starts": 16384,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.96875,
-        "modal_coverage_0_8": 33
+        "canonical_stable": 24,
+        "stable_fraction": 0.48,
+        "median_modal_frequency": 0.9375,
+        "modal_coverage_0_8": 32
       },
       {
         "seeds": 17,
         "total_starts": 17408,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.9705882352941176,
-        "modal_coverage_0_8": 33
+        "canonical_stable": 24,
+        "stable_fraction": 0.48,
+        "median_modal_frequency": 0.9411764705882353,
+        "modal_coverage_0_8": 32
       },
       {
         "seeds": 18,
         "total_starts": 18432,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.9722222222222222,
-        "modal_coverage_0_8": 33
+        "canonical_stable": 24,
+        "stable_fraction": 0.48,
+        "median_modal_frequency": 0.9444444444444444,
+        "modal_coverage_0_8": 32
       },
       {
         "seeds": 19,
         "total_starts": 19456,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.9736842105263157,
-        "modal_coverage_0_8": 31
+        "canonical_stable": 23,
+        "stable_fraction": 0.46,
+        "median_modal_frequency": 0.9473684210526315,
+        "modal_coverage_0_8": 30
       },
       {
         "seeds": 20,
         "total_starts": 20480,
         "spectra": 50,
-        "canonical_stable": 25,
-        "stable_fraction": 0.5,
-        "median_modal_frequency": 0.975,
-        "modal_coverage_0_8": 33
+        "canonical_stable": 23,
+        "stable_fraction": 0.46,
+        "median_modal_frequency": 0.95,
+        "modal_coverage_0_8": 32
       }
     ]
   },
   "agreement_with_1024": {
     "32": {
       "pairs": 1000,
-      "same_top1_as_1024": 574,
-      "fraction": 0.574
+      "same_top1_as_1024": 569,
+      "fraction": 0.569
     },
     "128": {
       "pairs": 1000,
-      "same_top1_as_1024": 690,
-      "fraction": 0.69
+      "same_top1_as_1024": 678,
+      "fraction": 0.678
     },
     "512": {
       "pairs": 1000,
-      "same_top1_as_1024": 885,
-      "fraction": 0.885
+      "same_top1_as_1024": 877,
+      "fraction": 0.877
     },
     "1024": {
       "pairs": 1000,
@@ -766,23 +766,23 @@
   "cost": {
     "1024": {
       "runs": 1000,
-      "median_ms": 2551.0,
-      "total_seconds": 2936.746
+      "median_ms": 2687.5,
+      "total_seconds": 3119.807
     },
     "128": {
       "runs": 1000,
-      "median_ms": 825.5,
-      "total_seconds": 977.668
+      "median_ms": 989.0,
+      "total_seconds": 1136.709
     },
     "32": {
       "runs": 1000,
-      "median_ms": 479.0,
-      "total_seconds": 553.033
+      "median_ms": 543.5,
+      "total_seconds": 629.064
     },
     "512": {
       "runs": 1000,
-      "median_ms": 1541.0,
-      "total_seconds": 1822.235
+      "median_ms": 1664.5,
+      "total_seconds": 1953.746
     }
   },
   "detail": [
@@ -794,8 +794,8 @@
       "canonical_stable": "false",
       "class_stable": "false",
       "unique_canonical": 9,
-      "modal_frequency": 0.3,
-      "entropy": 2.0161537172613797,
+      "modal_frequency": 0.25,
+      "entropy": 2.082007361865277,
       "best_rmse": 3.627120856129504e-08
     },
     {
@@ -877,9 +877,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 5,
-      "modal_frequency": 0.55,
-      "entropy": 1.1393620327464706,
+      "unique_canonical": 6,
+      "modal_frequency": 0.5,
+      "entropy": 1.3727655308924485,
       "best_rmse": 4.366166714989802e-06
     },
     {
@@ -889,9 +889,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 5,
+      "unique_canonical": 6,
       "modal_frequency": 0.6,
-      "entropy": 1.2013670042689852,
+      "entropy": 1.2968441295132072,
       "best_rmse": 0.03534642009082988
     },
     {
@@ -947,12 +947,12 @@
       "bank": "cobalt-corrosion",
       "spectrum_id": "multiEIS-3MNaCl-2024-04-30_ovtp-0.5V",
       "runs": 20,
-      "canonical_stable": "true",
-      "class_stable": "true",
-      "unique_canonical": 1,
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "best_rmse": 0.025598722188225946
+      "canonical_stable": "false",
+      "class_stable": "false",
+      "unique_canonical": 2,
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
+      "best_rmse": 0.017100543467661735
     },
     {
       "budget": 32,
@@ -985,9 +985,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 5,
+      "unique_canonical": 4,
       "modal_frequency": 0.6,
-      "entropy": 1.1024288055726656,
+      "entropy": 0.9672604429127744,
       "best_rmse": 0.060614895478437174
     },
     {
@@ -1130,9 +1130,9 @@
       "canonical_stable": "false",
       "class_stable": "false",
       "unique_canonical": 9,
-      "modal_frequency": 0.4,
-      "entropy": 1.8866967846580784,
-      "best_rmse": 0.007526740056209166
+      "modal_frequency": 0.2,
+      "entropy": 2.042316124449607,
+      "best_rmse": 0.005819890205656612
     },
     {
       "budget": 32,
@@ -1240,7 +1240,7 @@
       "unique_canonical": 4,
       "modal_frequency": 0.5,
       "entropy": 1.0126631103850339,
-      "best_rmse": 0.03329442699719354
+      "best_rmse": 0.033294129139293825
     },
     {
       "budget": 32,
@@ -1250,8 +1250,8 @@
       "canonical_stable": "false",
       "class_stable": "false",
       "unique_canonical": 5,
-      "modal_frequency": 0.6,
-      "entropy": 1.1752045970807579,
+      "modal_frequency": 0.65,
+      "entropy": 1.094408629847781,
       "best_rmse": 0.04346854501394061
     },
     {
@@ -1273,9 +1273,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 5,
+      "unique_canonical": 4,
       "modal_frequency": 0.75,
-      "entropy": 0.8953799046713389,
+      "entropy": 0.8260651866153443,
       "best_rmse": 0.03958152182494162
     },
     {
@@ -1297,9 +1297,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 3,
+      "unique_canonical": 4,
       "modal_frequency": 0.45,
-      "entropy": 0.9489154358953991,
+      "entropy": 1.1058898790247633,
       "best_rmse": 0.01255607110271544
     },
     {
@@ -1393,9 +1393,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 6,
+      "unique_canonical": 8,
       "modal_frequency": 0.4,
-      "entropy": 1.583275505245873,
+      "entropy": 1.7480673485460894,
       "best_rmse": 1.4013966688462129e-08
     },
     {
@@ -1441,9 +1441,9 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 9,
-      "modal_frequency": 0.2,
-      "entropy": 2.0854684353173742,
+      "unique_canonical": 8,
+      "modal_frequency": 0.25,
+      "entropy": 1.9603678294328273,
       "best_rmse": 1.9578192141675842e-08
     },
     {
@@ -1477,10 +1477,10 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 2,
-      "modal_frequency": 0.9,
-      "entropy": 0.3250829733914482,
-      "best_rmse": 5.017563902117226e-06
+      "unique_canonical": 4,
+      "modal_frequency": 0.6,
+      "entropy": 1.1058898790247633,
+      "best_rmse": 3.095624625568916e-06
     },
     {
       "budget": 128,
@@ -1490,8 +1490,8 @@
       "canonical_stable": "false",
       "class_stable": "false",
       "unique_canonical": 5,
-      "modal_frequency": 0.45,
-      "entropy": 1.4432909657960482,
+      "modal_frequency": 0.5,
+      "entropy": 1.3762266043445461,
       "best_rmse": 0.03534642009082996
     },
     {
@@ -1547,12 +1547,12 @@
       "bank": "cobalt-corrosion",
       "spectrum_id": "multiEIS-3MNaCl-2024-04-30_ovtp-0.5V",
       "runs": 20,
-      "canonical_stable": "true",
-      "class_stable": "true",
-      "unique_canonical": 1,
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "best_rmse": 0.025598722188225932
+      "canonical_stable": "false",
+      "class_stable": "false",
+      "unique_canonical": 2,
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
+      "best_rmse": 0.010841529269148045
     },
     {
       "budget": 128,
@@ -1562,8 +1562,8 @@
       "canonical_stable": "false",
       "class_stable": "false",
       "unique_canonical": 2,
-      "modal_frequency": 0.8,
-      "entropy": 0.5004024235381879,
+      "modal_frequency": 0.6,
+      "entropy": 0.6730116670092565,
       "best_rmse": 0.12088646204633541
     },
     {
@@ -2077,10 +2077,10 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 2,
-      "modal_frequency": 0.7,
-      "entropy": 0.6108643020548935,
-      "best_rmse": 5.02560135248889e-06
+      "unique_canonical": 5,
+      "modal_frequency": 0.4,
+      "entropy": 1.4320124921730986,
+      "best_rmse": 3.0956246255895895e-06
     },
     {
       "budget": 512,
@@ -2183,12 +2183,12 @@
       "bank": "corrosion-bayesian-sets",
       "spectrum_id": "coating-0096",
       "runs": 20,
-      "canonical_stable": "true",
-      "class_stable": "true",
-      "unique_canonical": 1,
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "best_rmse": 0.06706473841257443
+      "canonical_stable": "false",
+      "class_stable": "false",
+      "unique_canonical": 2,
+      "modal_frequency": 0.55,
+      "entropy": 0.6881388137135884,
+      "best_rmse": 0.06706473841257445
     },
     {
       "budget": 512,
@@ -2677,10 +2677,10 @@
       "runs": 20,
       "canonical_stable": "false",
       "class_stable": "false",
-      "unique_canonical": 2,
-      "modal_frequency": 0.6,
-      "entropy": 0.6730116670092565,
-      "best_rmse": 4.9553733874395145e-06
+      "unique_canonical": 4,
+      "modal_frequency": 0.45,
+      "entropy": 1.161120818283116,
+      "best_rmse": 3.095624625558499e-06
     },
     {
       "budget": 1024,
@@ -2735,24 +2735,24 @@
       "bank": "cobalt-corrosion",
       "spectrum_id": "multiEIS-2MNaCl-2024-04-29_ovtp-0.5V",
       "runs": 20,
-      "canonical_stable": "true",
-      "class_stable": "true",
-      "unique_canonical": 1,
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "best_rmse": 0.027861083321383644
+      "canonical_stable": "false",
+      "class_stable": "false",
+      "unique_canonical": 3,
+      "modal_frequency": 0.9,
+      "entropy": 0.39439769144744274,
+      "best_rmse": 0.00998525228539961
     },
     {
       "budget": 1024,
       "bank": "cobalt-corrosion",
       "spectrum_id": "multiEIS-3MNaCl-2024-04-30_ovtp-0.5V",
       "runs": 20,
-      "canonical_stable": "true",
-      "class_stable": "true",
-      "unique_canonical": 1,
-      "modal_frequency": 1.0,
-      "entropy": -0.0,
-      "best_rmse": 0.025598722188225908
+      "canonical_stable": "false",
+      "class_stable": "false",
+      "unique_canonical": 2,
+      "modal_frequency": 0.95,
+      "entropy": 0.1985152433458726,
+      "best_rmse": 0.010841529269148045
     },
     {
       "budget": 1024,
@@ -2786,8 +2786,8 @@
       "canonical_stable": "false",
       "class_stable": "false",
       "unique_canonical": 2,
-      "modal_frequency": 0.85,
-      "entropy": 0.42270908780599087,
+      "modal_frequency": 0.55,
+      "entropy": 0.6881388137135884,
       "best_rmse": 0.06706473841257445
     },
     {
