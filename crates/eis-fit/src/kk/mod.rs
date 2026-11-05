@@ -160,6 +160,74 @@ pub struct KkReport {
     /// `b / a` (`None` when the residuals show no additive component).
     #[serde(default)]
     pub noise_floor_ohm: Option<f64>,
+    /// The spectrum carries no measurement noise: the Lin-KK residual is at
+    /// the level of the ladder approximation, not of a noise floor (see
+    /// [`without_measurement_noise`]). Such a spectrum is model-generated
+    /// (a simulation or a published fit), and an information criterion that
+    /// assumes a noise model cannot rank circuits on it.
+    #[serde(default)]
+    pub noise_free: bool,
+    /// Status of the full spectrum when this report describes its
+    /// Kramers–Kronig-consistent band (`None`: the report is the full one).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub full_spectrum_status: Option<String>,
+    /// The edge cut that produced the consistent band.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub band_cut: Option<BandCut>,
+}
+
+/// Points removed from one edge to reach a Kramers–Kronig-consistent band.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct BandCut {
+    /// `low` or `high`.
+    pub edge: String,
+    pub removed_points: usize,
+    /// Frequency of the innermost removed point.
+    pub cut_frequency_hz: f64,
+}
+
+/// Lin-KK residual below which a spectrum is exact to the ladder: no
+/// instrument reaches a relative noise of 1e-5.
+const NOISE_FREE_RMS: f64 = 1e-5;
+/// Largest residual that can still be an approximation residual rather than
+/// noise, when it keeps falling with the ladder size.
+const NOISE_FREE_MAX_RMS: f64 = 6e-4;
+/// A residual that falls below this fraction of the half-ladder residual is
+/// still being reduced by the approximation; a noise floor would plateau
+/// (expected ratio about 0.8 from the degrees of freedom alone).
+const NOISE_FREE_DECAY: f64 = 0.4;
+/// Fewer points give the doubled ladder enough freedom to interpolate noise.
+const NOISE_FREE_MIN_POINTS: usize = 20;
+/// Ranking floor (relative residual) of a spectrum without measurement
+/// noise: the scale at which [`without_measurement_noise`] calls a residual
+/// exact, far above what the optimiser reaches on an exact fit (<= 1e-7) and
+/// far below any instrument noise (>= 1e-4). Fits below it tie on likelihood
+/// and the parameter count decides.
+pub const NOISE_FREE_RANKING_FLOOR: f64 = NOISE_FREE_RMS;
+/// Relative RMSE at which a fit reproduces a spectrum without measurement
+/// noise exactly. An in-library circuit reaches about 1e-15 on such a
+/// spectrum; a library circuit approximating an out-of-library one stays
+/// above 1e-6 (development data, `paper/protocols/test-3/PROTOCOL.md` §4). A
+/// noise-free spectrum that no candidate reproduces exactly was not generated
+/// by a library circuit.
+pub const NOISE_FREE_EXACT_FIT: f64 = 1e-8;
+
+/// True when the spectrum carries no measurement noise.
+///
+/// A noisy spectrum's Lin-KK residual plateaus at the noise level as the
+/// ladder grows; an exact one keeps falling, because only the finite ladder
+/// limits it. On the development data (`paper/protocols/test-3/PROTOCOL.md`
+/// §4; the synthetic validation draw, 12 measured banks and the labelled
+/// synthetic banks) this rule recognised 52 of 52 exact spectra and flagged 2
+/// of 599 noisy or measured ones; thresholds between 0.4 and 0.5 (decay) and
+/// 6e-4 and 1e-3 (residual) gave the same result.
+fn without_measurement_noise(main_rms: f64, half_rms: Option<f64>, points: usize) -> bool {
+    if main_rms < NOISE_FREE_RMS {
+        return true;
+    }
+    points >= NOISE_FREE_MIN_POINTS
+        && main_rms < NOISE_FREE_MAX_RMS
+        && half_rms.is_some_and(|half| main_rms < NOISE_FREE_DECAY * half)
 }
 
 /// Fits `e_i^2 = a^2 |Z_i|^2 + b^2` to the squared absolute Lin-KK residuals
@@ -345,6 +413,13 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
         warnings
             .push("Residual above the threshold but random in sign (noise-dominated)".to_string());
     }
+    let noise_free = without_measurement_noise(main_rms, half_rms, points.len());
+    if noise_free {
+        warnings.push(
+            "No measurement noise: the residual is at the ladder-approximation level (model-generated spectrum?)"
+                .to_string(),
+        );
+    }
     let status = classify_status(
         main_rms,
         low,
@@ -385,5 +460,8 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
             &impedances.iter().map(|z| z.norm()).collect::<Vec<_>>(),
             &residuals,
         ),
+        noise_free,
+        full_spectrum_status: None,
+        band_cut: None,
     })
 }

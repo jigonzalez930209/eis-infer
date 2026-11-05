@@ -1,7 +1,10 @@
 //! Unit tests that need access to the private Lin-KK model internals.
 
 use super::model::{fit, relative_residuals, rms, runs_z, tau_grid};
-use super::{classify_status, noise_floor, still_improving_with_terms, KkConfig, Weighting};
+use super::{
+    classify_status, noise_floor, still_improving_with_terms, without_measurement_noise, KkConfig,
+    Weighting,
+};
 use num_complex::Complex64;
 
 #[test]
@@ -113,4 +116,18 @@ fn noise_floor_recovers_the_additive_component() {
     // Purely proportional noise has no floor.
     let proportional = vec![0.01; moduli.len()];
     assert!(noise_floor(&moduli, &proportional).is_none());
+}
+
+#[test]
+fn exact_and_noisy_residuals_separate_by_level_and_decay() {
+    // Exact to the ladder.
+    assert!(without_measurement_noise(4e-8, Some(5e-8), 40));
+    // Approximation residual still falling five-fold with the ladder (CPE, 29 points).
+    assert!(without_measurement_noise(4.9e-4, Some(2.6e-3), 29));
+    // A noise floor plateaus: a measured LiPo spectrum.
+    assert!(!without_measurement_noise(3.7e-4, Some(4.2e-4), 45));
+    // Too few points: a doubled ladder interpolates noise.
+    assert!(!without_measurement_noise(4.5e-4, Some(1.4e-3), 14));
+    // A falling residual at a measurement level is not exact.
+    assert!(!without_measurement_noise(2e-3, Some(1e-2), 60));
 }

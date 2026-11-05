@@ -16,7 +16,6 @@ use rayon::prelude::*;
 
 use super::helpers::initial_guesses;
 
-
 /// The fitted candidate pool, index-aligned: `fits[i]` is `None` when the
 /// fit of `candidates[i]` failed.
 #[derive(Default)]

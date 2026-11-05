@@ -40,6 +40,7 @@ fn fit(code: &str) -> FitResult {
         condition_estimate: None,
         covariance: None,
         warnings: Vec::new(),
+        ranking_floor_relative: 0.0,
     }
 }
 

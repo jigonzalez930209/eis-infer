@@ -88,6 +88,13 @@ pub struct FitConfig {
     /// carries an estimate of the floor.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub modulus_floor_ohm: Option<f64>,
+    /// Relative residual below which the information criteria stop telling
+    /// fits apart: every criterion uses `rss + 2n * floor^2`. Zero, the
+    /// default, keeps the plain RSS. It is set on a spectrum without
+    /// measurement noise, where the RSS of an exact fit reflects how far the
+    /// optimiser converged, not an error model.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub ranking_floor_relative: f64,
     /// Robust loss.
     pub robust: RobustLoss,
     /// Extra initial guesses in depth-first [`ParameterOrder`].
@@ -133,6 +140,7 @@ impl Default for FitConfig {
             refine_starts: default_refine_starts(),
             weighting: Weighting::Modulus,
             modulus_floor_ohm: None,
+            ranking_floor_relative: 0.0,
             robust: RobustLoss::LeastSquares,
             initial_guesses: Vec::new(),
             start_strategy: StartStrategy::LogUniform,
@@ -143,4 +151,8 @@ impl Default for FitConfig {
             correlation_threshold: 0.95,
         }
     }
+}
+
+fn is_zero(value: &f64) -> bool {
+    *value == 0.0
 }

@@ -41,6 +41,7 @@ fn fit(circuit: &str, values: &[f64], rss: f64) -> FitResult {
         condition_estimate: None,
         covariance: None,
         warnings: Vec::new(),
+        ranking_floor_relative: 0.0,
     }
 }
 

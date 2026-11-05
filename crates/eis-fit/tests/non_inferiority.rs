@@ -61,6 +61,7 @@ fn fit_with_rss(circuit: &str, values: &[f64], relative_rmse: f64, rss: f64) -> 
         condition_estimate: Some(10.0),
         covariance: None,
         warnings: Vec::new(),
+        ranking_floor_relative: 0.0,
     }
 }
 
