@@ -6,7 +6,13 @@
 | A deterministic seed panel is the inferential unit; seed frequency is not a probability | `docs/MULTISEED_CONSENSUS_PROTOCOL.md` | multiseed protocol | supported |
 | Top-1 selection is not stable across seeds; the raw Top-5 is also unstable and the production Top-5 is not universal | `R-STAB-20-TOP1`, `R-STAB-20-RAW-TOP5`, `R-STAB-20-PROD-TOP5` | stability | supported |
 | Element equations and same-topology fitting agree with independent implementations | `R-EQ-SUCCESS`, `R-PYIMPSPEC-COVERAGE`, `R-IMP-RSS-OURS` | external controls | supported |
-| Re-evaluation sets B and C pass coverage and prediction gates; the prospective sealed test does not | `R-CORR2-COVERAGE`, `R-FINAL-COVERAGE`, `R-PROSP-COVERAGE` | confirmation, final test | supported |
+| Re-evaluation sets B and C pass coverage and prediction gates (development estimates: the final configuration was chosen with them in view); the prospective sealed test does not | `R-CORR2-COVERAGE`, `R-FINAL-COVERAGE`, `R-PROSP2-COVERAGE`, `paper/evidence/engine_comparison.json` | confirmation, final test | supported |
+| The seed instability is mainly seed-dependent candidate discovery, measured with one engine; the 100 × 20 campaign ran in quick mode | `R-CAUSE-CANDIDATE`, `R-CAUSE-AICC`, `paper/evidence/stability_100x20_full/README.md` | stability | supported, one engine |
+| BatteryDEV (development and held-out) is noise-free and `corrosion-bayesian-sets` is synthetic | `paper/evidence/reevaluation/outcomes.csv`, `datasets/banks/corrosion-bayesian-sets/manifest.json` | data | disclosed |
+| The held-out front and the decision cascade are development-exposed | `paper/evidence/engine_comparison.json`, commit `02ea22a` | governance | disclosed |
+| The banks of the prospective test informed the Lin-KK rule through the first sample | commits `2423b90`, `c1ca079` | prospective test | disclosed |
+| `LibraryInsufficient` means no acceptable fit within the library, not a circuit shown to be missing | `paper/evidence/prospective-test-2/per_spectrum.csv`, `crates/eis-fit/src/decision/mod.rs` | prospective test | supported |
+| The decision states are correct against spectra of known circuit | none | synthetic banks | not tested |
 | The certified positive relation is a secondary reference diagnostic; most held-out references are inconclusive | `R-HELD-CPR`, `R-HELD-INCONCLUSIVE` | certified references | supported |
 | The 300x11 design is the stability population estimate; the 100x20 campaign is a two-source battery stress test | `R-DESIGN-300-CANONICAL`, `R-DESIGN-300-TOP5`, `R-STAB-20-TOP1` | stability | supported |
 | Coverage counts answered spectra, not stable selections | `paper/evidence/confirmation-set-b/summary.json`, `paper/SUPPLEMENT.md` S17 | confirmation | supported |
