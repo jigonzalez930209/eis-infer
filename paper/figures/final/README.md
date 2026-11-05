@@ -5,9 +5,9 @@
 
 | file | sha256 |
 | --- | --- |
-| `fig01_framework.svg` | `57dd120792cbe63c…` |
-| `fig01_framework.pdf` | `dfc545320114559e…` |
-| `fig01_framework.png` | `a0a3d1a7537e5753…` |
+| `fig01_framework.svg` | `46519423a7a788e4…` |
+| `fig01_framework.pdf` | `ff12ef4acbe557d1…` |
+| `fig01_framework.png` | `dae98c89374510fc…` |
 | `fig02_stability.svg` | `46fc29fb0c9a638e…` |
 | `fig02_stability.pdf` | `1f9186b0851dc388…` |
 | `fig02_stability.png` | `702dd1529474d9a3…` |
