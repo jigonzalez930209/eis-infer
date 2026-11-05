@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Does the scope of the Lin-KK test change any reported validity state?
+"""Does the full-spectrum Lin-KK verdict agree with every reported validity state?
 
-With a frequency split the engine runs Lin-KK on the modelling (training)
-subset, and ``DataInvalid`` combines full-spectrum quality control with that
-test. This script runs ``eis diagnose`` (quality control, Lin-KK and DRT on the
-full ingested spectrum, no split) on every spectrum of the four confirmation
-sets and of the prospective sealed test, and reports where the full-spectrum
-verdict differs from the stored one. Writes
-``paper/evidence/linkk_scope.json``.
+The engine runs quality control and Lin-KK on the full ingested spectrum, also
+with a frequency split. This script runs ``eis diagnose`` (quality control,
+Lin-KK and DRT on the full ingested spectrum, no split) on every spectrum of the
+four re-evaluation sets, of the replay of the first prospective sample and of
+the second prospective test, and reports where the full-spectrum verdict
+differs from the stored state. Writes ``paper/evidence/linkk_scope.json``.
 
 Run in the mirror root of the evaluation harness:
     EIS_MIRROR=<mirror> python3 scripts/campaigns_v03/linkk_scope.py --work <scratch dir>
@@ -31,7 +30,13 @@ MIRROR = Path(os.environ["EIS_MIRROR"])
 BINARY = MIRROR / "target" / "eval" / "eis"
 EVIDENCE = REPO / "paper" / "evidence"
 SETS = ("first-confirmation", "confirmation-set-a", "confirmation-set-b", "sealed-final-test")
-PROSPECTIVE_INPUTS = MIRROR / "paper-evaluation" / "development" / "prospective_test" / "inputs"
+# Prospective samples whose stored states come from the final engine, and the
+# frozen inputs that `prospective_test.py` wrote for each.
+PROSPECTIVE = ("prospective-test-replay", "prospective-test-2")
+
+
+def prospective_inputs(name: str) -> Path:
+    return MIRROR / "paper-evaluation" / "development" / name.replace("-", "_") / "inputs"
 
 
 def diagnose(source: Path, out: Path) -> tuple[str | None, bool | None]:
@@ -57,10 +62,11 @@ def main() -> int:
         with (EVIDENCE / name / "per_spectrum.csv").open(newline="") as handle:
             for row in csv.DictReader(handle):
                 jobs.append((name, row, runner.spectrum_path(pool[(row["bank"], row["spectrum_id"])])))
-    with (EVIDENCE / "prospective-test" / "per_spectrum.csv").open(newline="") as handle:
-        for row in csv.DictReader(handle):
-            digest = hashlib.sha1(row["spectrum_id"].encode()).hexdigest()[:12]
-            jobs.append(("prospective-test", row, PROSPECTIVE_INPUTS / f"{row['bank']}__{digest}.csv"))
+    for name in PROSPECTIVE:
+        with (EVIDENCE / name / "per_spectrum.csv").open(newline="") as handle:
+            for row in csv.DictReader(handle):
+                digest = hashlib.sha1(row["spectrum_id"].encode()).hexdigest()[:12]
+                jobs.append((name, row, prospective_inputs(name) / f"{row['bank']}__{digest}.csv"))
 
     def run(job):
         name, row, source = job
@@ -70,10 +76,10 @@ def main() -> int:
         full_invalid = (usable is False) or status == "fail"
         return name, row, status, usable, stored_invalid, full_invalid
 
-    with ThreadPoolExecutor(8) as executor:
+    with ThreadPoolExecutor(os.cpu_count() or 8) as executor:
         results = list(executor.map(run, jobs))
     summary = {"sets": {}, "differences": []}
-    for name in SETS + ("prospective-test",):
+    for name in SETS + PROSPECTIVE:
         rows = [result for result in results if result[0] == name]
         summary["sets"][name] = {
             "spectra": len(rows),
@@ -86,8 +92,8 @@ def main() -> int:
          "stored_state": row["state"], "full_spectrum_lin_kk": status}
         for name, row, status, _, stored, full in results if stored != full
     ]
-    summary["notes"] = ("eis diagnose runs quality control and Lin-KK on the full ingested spectrum; "
-                        "the stored state uses Lin-KK on the modelling subset of the split.")
+    summary["notes"] = ("eis diagnose runs quality control and Lin-KK on the full ingested spectrum, "
+                        "as the engine does for the stored state.")
     (EVIDENCE / "linkk_scope.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in summary.items() if key != "notes"}, indent=2))
     return 0

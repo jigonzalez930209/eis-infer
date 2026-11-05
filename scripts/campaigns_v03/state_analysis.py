@@ -101,7 +101,8 @@ def datasets() -> dict[str, list[Path]]:
     for label, folder in (("re-evaluation sets", "v3_1_confirmation_r2_replay"),
                           ("re-evaluation sets", "v3_1_final_test_replay"),
                           ("re-evaluation sets", "v3_1_confirmation_replay"),
-                          ("prospective test", "prospective_test")):
+                          ("prospective replay", "prospective_test_replay"),
+                          ("prospective test 2", "prospective_test_2")):
         groups[label] += [path for path in (dev / folder / "runs").rglob("report.json")
                           if "uncertainty" not in path.parts]
     groups["design 300 x 11"] = [path for path in (dev / "representative300" / "runs").rglob("report.json")

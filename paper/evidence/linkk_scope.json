@@ -36,46 +36,27 @@
       "stored_data_invalid": 0,
       "full_spectrum_invalid": 0
     },
-    "prospective-test": {
+    "prospective-test-replay": {
       "spectra": 100,
       "full_spectrum_lin_kk": {
         "pass": 60,
         "fail": 18,
         "conditional_pass": 22
       },
-      "stored_data_invalid": 14,
+      "stored_data_invalid": 18,
       "full_spectrum_invalid": 18
+    },
+    "prospective-test-2": {
+      "spectra": 100,
+      "full_spectrum_lin_kk": {
+        "fail": 16,
+        "pass": 64,
+        "conditional_pass": 20
+      },
+      "stored_data_invalid": 16,
+      "full_spectrum_invalid": 16
     }
   },
-  "differences": [
-    {
-      "set": "prospective-test",
-      "bank": "graphene-epoxy-corrosion",
-      "spectrum_id": "0-5-wt-grep-24h",
-      "stored_state": "parameters_not_identifiable",
-      "full_spectrum_lin_kk": "fail"
-    },
-    {
-      "set": "prospective-test",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mx-w-mx-eco-sapndex-black-0-1mm-1",
-      "stored_state": "library_insufficient",
-      "full_spectrum_lin_kk": "fail"
-    },
-    {
-      "set": "prospective-test",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mxene-ecoflex-5pct-2-01",
-      "stored_state": "library_insufficient",
-      "full_spectrum_lin_kk": "fail"
-    },
-    {
-      "set": "prospective-test",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_25C01-0192",
-      "stored_state": "library_insufficient",
-      "full_spectrum_lin_kk": "fail"
-    }
-  ],
-  "notes": "eis diagnose runs quality control and Lin-KK on the full ingested spectrum; the stored state uses Lin-KK on the modelling subset of the split."
+  "differences": [],
+  "notes": "eis diagnose runs quality control and Lin-KK on the full ingested spectrum, as the engine does for the stored state."
 }
