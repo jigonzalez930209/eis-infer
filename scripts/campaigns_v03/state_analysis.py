@@ -32,7 +32,8 @@ SPREAD_LIMIT = 0.2
 FIT_LIMIT = 0.1
 SUPPORT = 8.0
 ENGINE_RESOLVED = {"stable_selection", "ambiguous_selection", "no_consensus"}
-SYNTHETIC = {"frozen500", "single-dispersion"}
+# `single-dispersion` is measured bioimpedance (Zenodo 15795175), not synthetic.
+SYNTHETIC = {"frozen500"}
 HELD_OUT = {"batterydev-all"}
 EXTERNAL = {"mustafa-lfp", "buchicchio", "bronze-conservation", "realhyfc-pem", "siox-pdms",
             "cobalt-corrosion", "wisconsin-panasonic"}
