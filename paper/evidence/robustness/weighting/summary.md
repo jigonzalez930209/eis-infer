@@ -13,11 +13,11 @@ Spectra: 30.
 
 | rows: modulus → columns: unit | count |
 | --- | ---: |
-| Qualified->Qualified | 8 |
+| Qualified->Qualified | 12 |
 | Qualified->Rejected | 2 |
-| Qualified->Valid | 5 |
-| Valid->Qualified | 5 |
-| Valid->Valid | 10 |
+| Qualified->Valid | 4 |
+| Valid->Qualified | 3 |
+| Valid->Valid | 9 |
 
 The unit weighting is the closest available alternative to a
 component-wise relative weighting; the engine has no per-component

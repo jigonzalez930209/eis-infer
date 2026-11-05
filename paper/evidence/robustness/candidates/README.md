@@ -10,9 +10,9 @@
 
 | metric | median |
 | --- | ---: |
-| raw candidate union | 29.0 |
-| canonical candidate union | 28.0 |
-| raw Jaccard | 0.966 |
+| raw candidate union | 30.0 |
+| canonical candidate union | 29.0 |
+| raw Jaccard | 0.967 |
 | canonical Jaccard | 1.000 |
 
 A non-zero alias count is expected: the generator can emit equivalent

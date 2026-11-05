@@ -2,8 +2,8 @@
   "_provenance": {
     "source_commit": "unknown",
     "evaluation_commit": "unknown",
-    "input_manifest_hash": "a39ed25c098ad1e3d31f455e1c7ba20d8a559f7826e4a592e4c95b7ed83b2ed6",
-    "generated_at": "2026-11-03T14:01:47+00:00",
+    "input_manifest_hash": "84c6263c6bc0863d5d60772300761508a058233220b0735a62b06e971381ec7e",
+    "generated_at": "2026-11-04T18:17:35+00:00",
     "operation_type": "final-stability-summary",
     "refit": false,
     "rerank": false,
@@ -21,7 +21,7 @@
   "median_seed42_rank": 6.0,
   "median_seed42_regret": 8.253612967298532e-07,
   "median_topology_entropy": 0.47413931305783735,
-  "median_modal_margin": 0.6818181818181819,
+  "median_modal_margin": 0.6363636363636364,
   "quadrants": {
     "stable_stable": 39,
     "stable_unstable": 0,

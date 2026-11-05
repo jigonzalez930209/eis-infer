@@ -15,21 +15,21 @@
   "median_test_rmse": 0.004695063452945768,
   "reason_code_completeness": 1.0,
   "states": {
-    "topology_dependent": 62,
-    "prediction_unstable": 49,
-    "parameters_not_identifiable": 25,
-    "predictively_equivalent": 10,
+    "topology_dependent": 41,
+    "predictively_equivalent": 39,
+    "parameters_not_identifiable": 65,
+    "prediction_unstable": 1,
     "train_subset_insufficient": 4
   },
   "v1_status": {
-    "Valid": 92,
-    "Qualified": 54,
+    "Valid": 81,
+    "Qualified": 65,
     "Rejected": 4
   },
   "status": {
     "ok": 150
   },
-  "median_duration_ms": 2702.5,
+  "median_duration_ms": 2822.0,
   "gates": {
     "coverage": true,
     "top5_recall": true,

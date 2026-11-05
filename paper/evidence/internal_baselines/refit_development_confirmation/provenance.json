@@ -2,8 +2,8 @@
   "_provenance": {
     "source_commit": "unknown",
     "evaluation_commit": "unknown",
-    "input_manifest_hash": "d9043accc8ec3dc93d763849db1ee0116a64132f6ab073696097fc8948bcb63f",
-    "generated_at": "2026-11-03T09:45:45+00:00",
+    "input_manifest_hash": "07e8f9780c54063717ec39a830f95adbf2c0f5b59b5f210272b80d00630f310d",
+    "generated_at": "2026-11-04T17:50:56+00:00",
     "operation_type": "baseline-refit-screening",
     "refit": true,
     "rerank": false,
@@ -29,20 +29,20 @@
           "ci95_high": 0.5750806411466566
         },
         "cpr": {
-          "numerator": 63,
+          "numerator": 65,
           "denominator": 140,
-          "rate": 0.45,
-          "ci95_low": 0.37002376321068237,
-          "ci95_high": 0.532646856826259
+          "rate": 0.4642857142857143,
+          "ci95_low": 0.383732478121069,
+          "ci95_high": 0.546746536191032
         },
-        "median_runtime_ms": 370.5,
-        "median_candidates": 23.0,
+        "median_runtime_ms": 470.0,
+        "median_candidates": 24.0,
         "non_identifiable": {
-          "numerator": 58,
+          "numerator": 78,
           "denominator": 140,
-          "rate": 0.4142857142857143,
-          "ci95_low": 0.33604171053291565,
-          "ci95_high": 0.4971079238161267
+          "rate": 0.5571428571428572,
+          "ci95_low": 0.4744276571463636,
+          "ci95_high": 0.6368059199542749
         }
       }
     },
@@ -70,14 +70,14 @@
           "ci95_low": 0.757584242185122,
           "ci95_high": 0.8820088261435495
         },
-        "median_runtime_ms": 2433.5,
-        "median_candidates": 24.0,
+        "median_runtime_ms": 2598.0,
+        "median_candidates": 25.0,
         "non_identifiable": {
-          "numerator": 34,
+          "numerator": 55,
           "denominator": 140,
-          "rate": 0.24285714285714285,
-          "ci95_low": 0.1793125871162926,
-          "ci95_high": 0.320136315930834
+          "rate": 0.39285714285714285,
+          "ci95_low": 0.3158551299789473,
+          "ci95_high": 0.47558191295735547
         }
       }
     },
@@ -105,14 +105,14 @@
           "ci95_low": 0.757584242185122,
           "ci95_high": 0.8820088261435495
         },
-        "median_runtime_ms": 3143.5,
-        "median_candidates": 27.0,
+        "median_runtime_ms": 3178.5,
+        "median_candidates": 28.0,
         "non_identifiable": {
-          "numerator": 40,
+          "numerator": 57,
           "denominator": 140,
-          "rate": 0.2857142857142857,
-          "ci95_low": 0.21738979502274602,
-          "ci95_high": 0.36548429084985956
+          "rate": 0.40714285714285714,
+          "ci95_low": 0.3292957184432436,
+          "ci95_high": 0.48994971876821874
         }
       }
     }

@@ -1,12 +1,12 @@
 {
   "_provenance": {
     "source_commit": "unknown",
-    "generated_at": "2026-11-03T09:59:02+00:00",
+    "generated_at": "2026-11-04T18:03:41+00:00",
     "operation_type": "external-equal-cpu-budget",
     "refit": true,
     "rerank": true,
     "evaluation_version": "1.0.0",
-    "notes": "Strict equal-CPU-budget comparison: both tools receive the same RLIMIT_CPU per spectrum. It is not an equal-wall-clock or equal-sampler claim. Manifest and README written from the stored summary after the run stopped at the git lookup (mirror is not a git checkout)."
+    "notes": "Strict equal-CPU-budget comparison: both tools receive the same RLIMIT_CPU per spectrum. It is not an equal-wall-clock or equal-sampler claim."
   },
   "tool": "workspace + AutoEIS 0.0.44",
   "cpu_seconds_per_spectrum": 60,
@@ -18,8 +18,8 @@
     "workspace_truth": 12,
     "autoeis_truth": 0,
     "top1_agree": 0,
-    "workspace_median_cpu_seconds": 12.970841999999976,
-    "autoeis_median_cpu_seconds": 60.22103100000001,
+    "workspace_median_cpu_seconds": 14.187994000000003,
+    "autoeis_median_cpu_seconds": 60.25501650000001,
     "workspace_cpu_timeouts": 0,
     "autoeis_cpu_timeouts": 14,
     "workspace_status": {
