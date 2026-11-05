@@ -25,7 +25,7 @@ pub use aggregate::{
 };
 pub use calibration::{ConformalCalibration, IntervalMetrics, PredictionInterval};
 pub use confidence::{ConfidenceCriteria, ConfidenceMember, ConfidenceSet};
-pub use decision::{DecisionCriteria, DecisionState, ModelSetDecision};
+pub use decision::{DecisionCriteria, DecisionState, ModelSetDecision, SUPPORT_WINDOW};
 pub use envelope::{PredictionPoint, PredictionSample, PredictionSeries, Top5PredictionEnvelope};
 pub use external::Top5ExternalComparison;
 pub use fallback::reconstruct_top5_from_ranking;

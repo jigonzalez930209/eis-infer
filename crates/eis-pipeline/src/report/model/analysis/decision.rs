@@ -53,8 +53,13 @@ pub struct DecisionCriteria {
     pub topology_support_window: Option<f64>,
 }
 
+/// AICc window of the support set: the certified models within it of the
+/// best compete with the selection (the production parsimony window; a
+/// model more than about 8 units behind has essentially no support).
+pub const SUPPORT_WINDOW: f64 = 8.0;
+
 fn default_topology_support_window() -> Option<f64> {
-    Some(8.0)
+    Some(SUPPORT_WINDOW)
 }
 
 fn default_absolute_fit_limit() -> Option<f64> {
@@ -105,7 +110,7 @@ impl ModelSetDecision {
     pub fn from_aggregate(
         aggregate: &AggregatedTop5,
         confidence: Option<&ConfidenceSet>,
-        prediction: Option<&Top5PredictionEnvelope>,
+        support_prediction: Option<&Top5PredictionEnvelope>,
         data_valid: bool,
         train_sufficient: bool,
         criteria: DecisionCriteria,
@@ -183,21 +188,54 @@ impl ModelSetDecision {
                 confidence_set_size,
             );
         }
-        if let (Some(limit), Some(envelope)) = (criteria.prediction_spread_limit, prediction) {
-            if envelope
-                .max_relative_spread()
-                .is_some_and(|spread| spread > limit)
-            {
-                reasons.push("prediction_spread_above_limit".to_string());
-                return Self::build(
-                    DecisionState::PredictionUnstable,
-                    reasons,
-                    aggregate,
-                    confidence_set_size,
-                );
-            }
-        }
+        // Every competition check below reads the support set: the
+        // certified models within the support window of the best AICc. A
+        // model with essentially no support (a weak fifth model of the
+        // Top-5) neither vetoes the selection nor makes it look ambiguous.
+        let best_aicc = aggregate
+            .models
+            .iter()
+            .filter(|model| model.seed_count > 0)
+            .filter_map(|model| model.median_aicc)
+            .reduce(f64::min);
+        let window = criteria.topology_support_window.unwrap_or(f64::INFINITY);
         let primary = &aggregate.models[0];
+        let support = aggregate
+            .models
+            .iter()
+            .enumerate()
+            .filter(|(index, model)| {
+                *index == 0
+                    || (model.seed_count > 0
+                        && model.certified_count > 0
+                        && match (model.median_aicc, best_aicc) {
+                            (Some(aicc), Some(best)) => aicc - best <= window,
+                            _ => false,
+                        })
+            })
+            .map(|(_, model)| model)
+            .collect::<Vec<_>>();
+        let topologies = support
+            .iter()
+            .map(|model| model.canonical.as_str())
+            .collect::<std::collections::BTreeSet<_>>()
+            .len();
+        let competing = topologies > 1;
+        let spread_above_limit = match (criteria.prediction_spread_limit, support_prediction) {
+            (Some(limit), Some(envelope)) => envelope
+                .max_relative_spread()
+                .is_some_and(|spread| spread > limit),
+            _ => false,
+        };
+        if competing && spread_above_limit {
+            reasons.push("prediction_spread_above_limit".to_string());
+            return Self::build(
+                DecisionState::PredictionUnstable,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
         if primary.identifiable_count == 0 {
             reasons.push("primary_not_identifiable".to_string());
             return Self::build(
@@ -208,34 +246,12 @@ impl ModelSetDecision {
             );
         }
         // A model counts as identifiable when at least one stored seed reports
-        // it as locally identifiable. Policy-only entries have no raw fit and
-        // are excluded from the comparison, and so are models outside the
-        // AICc support window of the best one.
-        let best_aicc = aggregate
-            .models
-            .iter()
-            .filter(|model| model.seed_count > 0)
-            .filter_map(|model| model.median_aicc)
-            .reduce(f64::min);
-        let raw_models = aggregate
-            .models
-            .iter()
-            .filter(|model| model.seed_count > 0)
-            .filter(
-                |model| match (criteria.topology_support_window, best_aicc) {
-                    (Some(window), Some(best)) => {
-                        model.median_aicc.is_none_or(|aicc| aicc - best <= window)
-                    }
-                    _ => true,
-                },
-            )
-            .collect::<Vec<_>>();
-        let identifiable_models = raw_models
+        // it as locally identifiable.
+        let identifiable_models = support
             .iter()
             .filter(|model| model.identifiable_count > 0)
             .count();
-        let unidentifiable_models = raw_models.len().saturating_sub(identifiable_models);
-        if raw_models.len() > 1 && identifiable_models > 0 && unidentifiable_models > 0 {
+        if competing && identifiable_models < support.len() {
             reasons.push("topology_dependent_identifiability".to_string());
             return Self::build(
                 DecisionState::TopologyDependent,
@@ -244,22 +260,24 @@ impl ModelSetDecision {
                 confidence_set_size,
             );
         }
-        let competing =
-            modal < criteria.stable_top1_frequency || aggregate.stability.unique_classes > 1;
+        // Several supported topologies: with held-out evidence their spread
+        // is within the limit here. Without it, one run cannot single one
+        // out; across several seeds the disagreement is the consensus
+        // axis's question, answered below.
         if competing {
-            if let (Some(limit), Some(envelope)) = (criteria.prediction_spread_limit, prediction) {
-                if envelope
-                    .max_relative_spread()
-                    .is_some_and(|spread| spread <= limit)
-                {
-                    reasons.push("prediction_spread_within_limit".to_string());
-                    return Self::build(
-                        DecisionState::PredictivelyEquivalent,
-                        reasons,
-                        aggregate,
-                        confidence_set_size,
-                    );
-                }
+            let reason = match support_prediction {
+                Some(_) => Some("prediction_spread_within_limit"),
+                None if aggregate.seeds <= 1 => Some("competing_topologies_without_holdout"),
+                None => None,
+            };
+            if let Some(reason) = reason {
+                reasons.push(reason.to_string());
+                return Self::build(
+                    DecisionState::PredictivelyEquivalent,
+                    reasons,
+                    aggregate,
+                    confidence_set_size,
+                );
             }
         }
         if modal < criteria.consensus_frequency {

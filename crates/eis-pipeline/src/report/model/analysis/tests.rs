@@ -66,6 +66,7 @@ fn split(rows: Vec<ModelPredictionMetrics>) -> SplitEvidence {
         test_evaluated: true,
         test_relative_rmse: None,
         top5_prediction: None,
+        support_prediction: None,
         prediction: None,
         top5_metrics: rows,
         test_relative_residuals: Vec::new(),

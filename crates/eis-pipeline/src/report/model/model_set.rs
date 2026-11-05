@@ -28,7 +28,7 @@ pub(crate) fn decision_for_spectrum(
     let prediction = report
         .split
         .as_ref()
-        .and_then(|split| split.top5_prediction.as_ref());
+        .and_then(|split| split.support_prediction.as_ref());
     let criteria = DecisionCriteria {
         absolute_fit_limit: Some(absolute_fit_limit),
         ..DecisionCriteria::default()
