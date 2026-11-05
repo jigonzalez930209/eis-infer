@@ -457,7 +457,7 @@ consensus thresholds remain provisional.
 ## S17. Re-evaluation sets and the prospective test
 
 The four re-evaluation sets are pairwise disjoint by construction; the manifests in
-`paper/manifests/` record the exclusions. They were frozen before the final engine existed, but every one was opened while the
+`paper/manifests/` record the exclusions. The opening record of each set pins the SHA-256 of its sealed manifest; for sets A, B and C these are the byte-exact originals in `paper/manifests/sealed-originals/`, whose relabelled copies sample the same spectra (`scripts/paper/seal_check.py`, run by `make check`). They were frozen before the final engine existed, but every one was opened while the
 engine was developed, and earlier configurations of the engine did not pass the GO
 gates on the first set and on set A. All values below are from the final engine. The GO
 gates (`paper/evidence/confirmation-set-b/gates.json`) are coverage of at least 90 %,
