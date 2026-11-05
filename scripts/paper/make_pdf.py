@@ -402,6 +402,9 @@ def main() -> int:
 \newunicodechar{⊃}{\ensuremath{\supset}}
 \newunicodechar{⇒}{\ensuremath{\Rightarrow}}
 \newunicodechar{−}{-}
+\newunicodechar{χ}{\ensuremath{\chi}}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{…}{\ldots}
 \newunicodechar{á}{\'a}
 \newunicodechar{é}{\'e}
 \newunicodechar{ö}{\"o}"""

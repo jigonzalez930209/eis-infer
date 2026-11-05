@@ -19,7 +19,9 @@ paper:
 	$(PYTHON) scripts/paper/make_pdf.py --input paper/SUPPLEMENT.md --output paper/SUPPLEMENT.pdf --supplement
 
 complete: paper
-	cd paper && tectonic complete.tex && mv -f complete.pdf EIS-INFER-complete.pdf
+	cd paper && if command -v tectonic >/dev/null; then tectonic complete.tex; \
+	else pdflatex -interaction=nonstopmode complete.tex >/dev/null && pdflatex -interaction=nonstopmode complete.tex >/dev/null \
+	&& rm -f complete.aux complete.log complete.out; fi && mv -f complete.pdf EIS-INFER-complete.pdf
 
 check:
 	$(PYTHON) scripts/paper/verify.py
