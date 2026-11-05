@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Development harness: seed stability of an engine binary and its causes.
 
-Development data only (`paper/protocols/test-3/PROTOCOL.md` §4): the spectra
-are given by bank and id and must not belong to the sealed test 3; the script
-refuses any spectrum listed in `paper/manifests/test-3-manifest.json`.
+Development data only (`paper/protocols/test-4/PROTOCOL.md` §4): the spectra
+are given by bank and id and must not belong to the sealed test 4; the script
+refuses its sample and every unopened spectrum of its M banks.
 
 For every spectrum it runs the binary once per seed and records the selected
 circuit, the raw Top-5 and every ranked entry. It then classifies each run whose
@@ -40,12 +40,23 @@ from evaluation import reports  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 MIRROR = Path(os.environ["EIS_MIRROR"])
 WORK = Path(os.environ["EIS_DEV_WORK"])
-SEALED = ROOT / "paper" / "manifests" / "test-3-manifest.json"
+SEALED = ROOT / "paper" / "manifests" / "test-4-manifest.json"
+# Test 3 is opened: its spectra are development data. Of the two test-4 M
+# banks, only the spectra that test 3 opened are (`test-4/PROTOCOL.md` §4).
+OPENED_TEST3 = ROOT / "paper" / "manifests" / "test-3-manifest.json"
+SEALED_BANKS = ("soec-graz-stack", "metsupercap-edlc")
 
 
-def sealed_ids() -> set[str]:
-    manifest = json.loads(SEALED.read_text(encoding="utf-8"))
+def manifest_ids(path: Path) -> set[str]:
+    manifest = json.loads(path.read_text(encoding="utf-8"))
     return {f"{item['bank']}__{item['spectrum_id']}" for item in manifest["spectra"]}
+
+
+def forbidden(keys: list[str]) -> list[str]:
+    """The keys that test 4 seals: its sample and every unopened spectrum of its M banks."""
+    sealed, opened = manifest_ids(SEALED), manifest_ids(OPENED_TEST3)
+    return sorted(key for key in keys
+                  if key in sealed or (key.partition("__")[0] in SEALED_BANKS and key not in opened))
 
 
 def write_input(key: str, directory: Path) -> Path:
@@ -66,9 +77,9 @@ def write_input(key: str, directory: Path) -> Path:
 
 def run(args: argparse.Namespace) -> int:
     keys = [line.strip() for line in Path(args.spectra).read_text().splitlines() if line.strip()]
-    forbidden = sorted(set(keys) & sealed_ids())
-    if forbidden:
-        raise SystemExit(f"sealed test-3 spectra in the development list: {forbidden[:5]}")
+    refused = forbidden(keys)
+    if refused:
+        raise SystemExit(f"sealed test-4 spectra in the development list: {refused[:5]}")
     seeds = [int(seed) for seed in args.seeds.split(",")]
     directory = WORK / args.name
     directory.mkdir(parents=True, exist_ok=True)
