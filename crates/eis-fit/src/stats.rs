@@ -169,7 +169,7 @@ pub fn rank_candidates(
                 .parameters
                 .iter()
                 .all(|parameter| parameter.identifiable);
-            let stats = statistics(fit.residuals.len(), fit.parameters.len(), fit.rss);
+            let stats = statistics(fit.residuals.len(), fit.parameters.len(), fit.ranking_rss());
             let better_than_converged =
                 best_converged.is_finite() && fit.relative_rmse < best_converged;
             // A fit that stalled at a stationary point is a candidate optimum,

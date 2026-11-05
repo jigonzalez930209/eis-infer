@@ -43,6 +43,7 @@ fn dummy_fit(
         condition_estimate: Some(10.0),
         covariance: None,
         warnings: Vec::new(),
+        ranking_floor_relative: 0.0,
     }
 }
 

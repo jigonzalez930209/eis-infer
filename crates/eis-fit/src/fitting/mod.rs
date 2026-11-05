@@ -107,6 +107,17 @@ pub struct FitResult {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub covariance: Option<Vec<Vec<f64>>>,
     pub warnings: Vec<String>,
+    /// [`FitConfig::ranking_floor_relative`] of the fit.
+    #[serde(default)]
+    pub ranking_floor_relative: f64,
+}
+
+impl FitResult {
+    /// The RSS the information criteria rank on: the fit's RSS plus the
+    /// ranking floor over its `2n` scalar residuals.
+    pub fn ranking_rss(&self) -> f64 {
+        self.rss + 2.0 * self.residuals.len() as f64 * self.ranking_floor_relative.powi(2)
+    }
 }
 
 /// Fits a circuit to a spectrum with multistart and local refinement.

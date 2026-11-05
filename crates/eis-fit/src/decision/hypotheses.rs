@@ -296,7 +296,7 @@ fn comparison_row(
     let model_statistics = statistics(
         model.fit.residuals.len(),
         model.fit.parameters.len(),
-        model.fit.rss,
+        model.fit.ranking_rss(),
     );
     let delta_aicc = model_statistics.aicc - selection.statistics.aicc;
     let response = response_of_fit(model.fit, frequencies);
