@@ -37,4 +37,7 @@ with their flags; read them as conditional on the circuit.
 The checks are conservative by construction. A spectrum reaches the consensus
 axis only when the data are valid, a certified model fits, the competitors do
 not disagree, and every supported model's parameters are determined. On real
-data the parameter checks stop most spectra; this is reported, not tuned away.
+data the parameter checks stop most spectra. Two rules of the cascade (the
+normalisation of the prediction spread and the scope of the topology check) were
+changed after their effect on the re-evaluation sets was seen; the paper reports
+this (Section 2.8).

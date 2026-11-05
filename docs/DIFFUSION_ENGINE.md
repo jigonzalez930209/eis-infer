@@ -213,7 +213,7 @@ Run time (`evidence/v0.3/timing.txt`): 77.0 s against 59.4 s on 48 `frozen500` s
 
 ### 2.3 Real spectra: fit reliability and seed stability
 
-`evidence/v0.3/real_truth.csv`: 172 real spectra — 108 with a published circuit (72 BatteryDEV cells with the AutoECM label, 8 per circuit; 36 corrosion spectra of the Bayesian sets, 12 per circuit) and 64 without one (8 each from galeotti, leonardi, nrel, mustafa, buchicchio, single-dispersion, wisconsin and realhyfc), each analysed with the seeds 42, 1 and 2. A spectrum is *stable* when the three seeds select the same topology.
+`evidence/v0.3/real_truth.csv`: 172 development spectra — 108 with a published circuit (synthetic or noise-free, see `paper/SUPPLEMENT.md` S2) (72 BatteryDEV cells with the AutoECM label, 8 per circuit; 36 corrosion spectra of the Bayesian sets, 12 per circuit) and 64 without one (8 each from galeotti, leonardi, nrel, mustafa, buchicchio, single-dispersion, wisconsin and realhyfc), each analysed with the seeds 42, 1 and 2. A spectrum is *stable* when the three seeds select the same topology.
 
 | metric | v0.2 | v0.3 |
 |---|---|---|

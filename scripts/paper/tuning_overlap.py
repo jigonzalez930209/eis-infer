@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Frozen-set endpoints with and without the spectra inspected during tuning.
 
-The 172 real spectra used while the final engine was tuned
+The 172 development spectra used while the final engine was tuned
 (``evidence/v0.3/real_truth.csv``) overlap the four frozen sets. This script
 counts the overlap per set and recomputes coverage and the median held-out
 relative RMSE of every set without those spectra, so the reported endpoints

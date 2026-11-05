@@ -17,7 +17,7 @@ summary is in `paper/evidence/`.
 | --- | --- | ---: | ---: | ---: | --- | --- |
 | development | 7 tier-B banks | 2 969 | 1 | 1 024 | fitting, ranking, QC, CPR | Tables 1, 5, S4-S9 |
 | internal held-out | `batterydev-all` | 80 | 1 | 1 024 | leave-family-out front | S5, S6 |
-| external unlabeled | 7 unseen sources | 636 | 1 | 1 024 | coverage only | S4, S5 |
+| external unlabeled | 7 unseen sources | 636 | 1 | 1 024 | coverage; 32 spectra in the tuning set | S4, S5 |
 | synthetic truth | `frozen500` | 512 | 1 | 1 024 | exact generating circuit | S4, DRT ablation |
 | critical stability | `lg3500-cathode-eis` (72) + `zenodo-21700-eis` (28) | 100 | 20 | 1 024 | two-source battery stress test | Fig. 2, Table 4 |
 | hard-case stability | `batterydev500` | 100 | 11 | 1 024 | stratified hard cases; quadrants | Fig. 3, S10 |
