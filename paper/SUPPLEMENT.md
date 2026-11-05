@@ -44,14 +44,14 @@ and the tables are tracked.
 
 | bank | split | n | circuit truth | frequency band (Hz) | role |
 | --- | --- | ---: | --- | --- | --- |
-| `batterydev500` | development | 504 | published label | 0.01–2e6 | development-in-library |
-| `corrosion-bayesian-sets` | development | 300 | published label | 0.001–2.6e4 | development-in-library |
+| `batterydev500` | development | 504 | published label | 0.01–2e6 | development-in-library; model-generated, without measurement noise |
+| `corrosion-bayesian-sets` | development | 300 | published label | 0.001–2.6e4 | development-in-library; synthetic, 2 % noise (published) |
 | `frozen500` | development | 512 | synthetic truth | 0.01–1e6 | synthetic truth |
 | `galeotti-lipo` | development | 549 | literature reference | 0.199–5e3 | development, not a label test |
 | `leonardi-18650q` | development | 500 | literature reference | 0.1–9.95e3 | development, not a label test |
 | `nrel-capacity-eis` | development | 402 | literature reference | 0.005–3.2e4 | development, not a label test |
 | `single-dispersion` | development | 202 | literature reference | 1–6.28e6 | development, not a label test |
-| `batterydev-all` | internal held-out | 80 | published label | 0.01–2e6 | held-out family |
+| `batterydev-all` | internal held-out | 80 | published label | 0.01–2e6 | held-out family; model-generated, without measurement noise |
 | `lg3500-cathode-eis` | stability stress test | 72 | none | 0.01–2e6 | 100 × 20 sample |
 | `zenodo-21700-eis` | stability stress test | 28 used | none | 0.05–1e4 | 100 × 20 sample |
 | `mustafa-lfp` | external unlabeled | 440 | none | 0.01–1e3 | coverage only |
@@ -61,6 +61,14 @@ and the tables are tracked.
 | `siox-pdms` | external unlabeled | 13 | none | 0.1–1e5 | coverage only |
 | `cobalt-corrosion` | external unlabeled | 13 | none | 0.001–1.26e5 | coverage only |
 | `wisconsin-panasonic` | external unlabeled | 20 | none | 0.001–6e3 | coverage only |
+
+Two development banks are not measurements. The source record of `corrosion-bayesian-sets` describes
+spectra generated from three corrosion circuits with 2 % noise. The BatteryDEV banks behave as
+model-generated curves without measurement noise: in `paper/evidence/reevaluation/outcomes.csv` the
+selected circuit fits 311 of 499 answered `batterydev500` spectra and 60 of 80 `batterydev-all` spectra
+with a relative RMSE below $10^{-6}$ (434 and 75 below $10^{-4}$), whereas the lowest median of any
+measured bank is $6.8 \times 10^{-4}$ (`galeotti-lipo`). The development partition is therefore
+1 653 measured spectra, 812 synthetic spectra with noise and 504 noise-free spectra.
 
 Full datasheets: `datasets/banks/*/manifest.json`. All spectra are archived, normalised and
 with their provenance, in the public corpus [@gonzalez2026corpus]. The source dataset records are cited in the main
@@ -113,7 +121,9 @@ the same bank and split, so every stored spectrum is in the counts.
 | internal held-out | 80 | 0.0 % (0/80) | 30.0 % (24/80) | 43.8 % (35/80) | 30.0 % (24/80) | 2.5 % (2/80) | 53 |
 | external unlabeled | 626 | NA | NA | NA | NA | NA | 0 |
 
-The held-out labels are partly degenerate: 68 % of the three-arc
+The internal held-out front is BatteryDEV data without measurement noise (S2): the selected
+circuit fits 60 of its 80 spectra with a relative RMSE below $10^{-6}$. On such spectra the AICc
+differences are set by the convergence of the optimiser, not by an error model. The held-out labels are also partly degenerate: 68 % of the three-arc
 `RCPE-RCPE-RCPE` spectra and 61 % of the four-arc `RCPE-RCPE-RCPE-RCPE` spectra
 carry a second block below 10 % of the largest resistance. The strict
 exact/canonical rates are conservative lower bounds on topological agreement.
@@ -287,7 +297,12 @@ and {{R-REPLICATION-150-JACCARD}}. The 100-spectrum × 20-seed battery campaign 
 {{R-STAB-20-PROD-TOP5}} production Top-5 stability, median raw Jaccard {{R-STAB-20-JACCARD-RAW}}
 and median production Jaccard {{R-STAB-20-JACCARD-PROD}}. The three samples are not pooled:
 the design sample is the population estimate, the 100 × 20 campaign is a two-source battery
-stress test, and the `batterydev500` panel is deliberately enriched in hard cases.
+stress test, and the `batterydev500` panel is deliberately enriched in hard cases. The 100 × 20
+campaign ran in quick mode (`paper/evidence/stability_100x20_full/README.md`): 1 024 starts per
+candidate, a library budget of four base candidates plus the reserved and evidence-gated circuits
+(sixteen in full mode, `crates/eis-pipeline/src/config.rs`), no structural enumeration and no
+uncertainty analysis. The `batterydev500` panel is noise-free data (S2), so its quadrants describe
+the optimiser on exact curves.
 
 The parsimony window is 8. On the development spectra, production differs from an
 unprotected window-8 rule in {{R-PARSIMONY-CHANGES}} selections. The strict rule that never
@@ -354,7 +369,7 @@ generating topology with RMSE 5.49e-3 in 56 s (one iteration).
 (20 per element, 60 frequencies) agree within 1.53e-15 maximum relative
 complex error at a tolerance of 1e-6, and 480/480 same-topology fits succeed
 with median relative RMSE 5.69e-3, median relative RSS 3.23e-5 and median
-parameter recovery 5.92e-4. On the 147 harmonized spectra the top-1 agreement is {{R-HARMONIZED-147-TOP1}}, the
+parameter recovery 5.92e-4. The harmonised and native EIS-Infer rows come from the stored reports of the build that preceded the final one (3 November 2026). Under the registered minimum-RMSE rule AutoEIS recovers the generating circuit more often than EIS-Infer. On the 147 harmonized spectra the top-1 agreement is {{R-HARMONIZED-147-TOP1}}, the
 generating truth is recovered on {{R-HARMONIZED-147-ENGINE}} (EIS-Infer) vs {{R-HARMONIZED-147-AUTOEIS}} (AutoEIS), and
 the median selected relative RMSE is 5.45e-3 vs 5.76e-3. Ranking the same stored EIS-Infer fits by AICc instead of minimum RMSE recovers the truth on {{R-HARMONIZED-147-AICC}} (`paper/evidence/harmonized_150/aicc_rescore.json`); over the full stored pool without the parsimony window it is 100/147, and the production answer is {{R-NATIVE-147-ENGINE-TRUTH}}. The shared set holds
 only seven simple topologies (blocking, one-arc and two-arc) drawn from the same families
@@ -478,7 +493,11 @@ labelled denominators are 10 and 6 spectra.
 
 ### Spectra used for tuning
 
-The final engine was tuned on 172 real spectra (`evidence/v0.3/real_truth.csv`). Of
+The final engine was tuned on 172 development spectra (`evidence/v0.3/real_truth.csv`): 72
+noise-free `batterydev500` spectra, 36 synthetic `corrosion-bayesian-sets` spectra, 32 measured
+spectra of development banks (eight each of `galeotti-lipo`, `leonardi-18650q`,
+`nrel-capacity-eis` and `single-dispersion`) and 32 measured spectra of external unlabelled banks
+(eight each of `mustafa-lfp`, `buchicchio`, `wisconsin-panasonic` and `realhyfc-pem`). Of
 these, 23 are members of the re-evaluation sets. The table gives every set with and
 without them (`paper/evidence/tuning_overlap.json`, `scripts/paper/tuning_overlap.py`).
 
@@ -488,6 +507,20 @@ without them (`paper/evidence/tuning_overlap.json`, `scripts/paper/tuning_overla
 | Set A | 6 | 145/150 (96.7 %) | 4.88e-03 | 139/144 (96.5 %) | 4.35e-03 |
 | Set B | 9 | 145/150 (96.7 %) | 5.24e-03 | 136/141 (96.5 %) | 5.38e-03 |
 | Set C | 7 | 96/100 (96.0 %) | 6.14e-03 | 90/93 (96.8 %) | 6.05e-03 |
+
+Removing these spectra removes the direct tuning exposure only. The final configuration was
+chosen among four engine variants with sets B and C in view (`paper/evidence/engine_comparison.json`):
+
+| variant | set B answered | set C answered | held-out `Resolved` | 100 × 20 Top-1 stable |
+| --- | ---: | ---: | ---: | ---: |
+| frozen engine before the changes | 144/150 | 96/100 | 24/80 | 46/100 |
+| all seven changes | 141/150 | 91/100 | 50/80 | 42/100 |
+| chosen (changes 1, 2, 4, 5 and 7) | 145/150 | 96/100 | 50/80 | 47/100 |
+
+Before this comparison, the prediction spread was normalised by $|Z|$ because the per-component
+ratio produced most of the `PredictionUnstable` states of the re-evaluation runs, and the
+topology-dependence check was restricted to the AICc support set (commit `02ea22a`). Sets B and
+C are therefore development estimates of the configuration that was chosen with them.
 
 ### Bank composition of sets B and C
 
@@ -529,7 +562,9 @@ the first sample is reported for the final engine only as a replay
 The prospective test of the final engine (seed 73421905, an arbitrary integer) draws 100
 spectra from the same pool without the 100 spectra of the first sample; `kana-aptasensor`,
 `oect-il6`, `rgo-egt-immunosensor` and `tullii-p3ht` have fewer than two remaining spectra and
-drop out. Its manifest was committed and pushed before the run (repository commit `76a954c`)
+drop out. Its manifest was committed and pushed before the run (repository commit `76a954c`,
+pushed at 00:06:38 UTC on 5 November 2026 according to the repository's activity log; the opening
+record is stamped 00:11:26 UTC)
 and the set was opened once (`paper/evidence/prospective-test-2/`).
 
 | bank | spectra |
@@ -558,7 +593,18 @@ Of the 28 unanswered spectra, 16 are `DataInvalid` (all fail the Lin-KK test on 
 spectrum: eight `zhu-zenodo`, three `ammonia-gas-sensor`, three `skin-contact-impedance` and
 two `nasa-pcoe` spectra), 9 are `LibraryInsufficient` (7 of the 9 NASA spectra, one
 `cavallaro-pathogens` and one `textrode-mxene` spectrum) and 3 are `TrainSubsetInsufficient`
-(the nine-frequency `tissue-bioimpedance` sweeps).
+(the nine-frequency `tissue-bioimpedance` sweeps). In every `LibraryInsufficient` spectrum no
+library candidate reaches an acceptable fit (`crates/eis-fit/src/decision/mod.rs`); the stored
+reason adds that all candidates are non-identifiable in seven spectra and that the best candidate
+is non-identifiable in one, and gives a relative RMSE of 0.125 in the last. The state does not
+separate a missing circuit from a measurement the library cannot describe.
+
+The pool had been seen before this sample was drawn. The Lin-KK failures of the first sample were
+analysed on the full spectra (`scripts/campaigns_v03/linkk_scope.py`, commit `2423b90`), and the
+engine's Lin-KK was then moved to the full spectrum with a runs test (commit `c1ca079`); that rule
+produces the 16 `DataInvalid` spectra of this test. The `cavallaro-pathogens` bank, part of the
+measured pool, contains model-generated curves: its three answered spectra have held-out errors
+near $10^{-10}$. Without them the median held-out relative RMSE is $6.88 \times 10^{-3}$.
 
 ### Scope of the Lin-KK test
 
