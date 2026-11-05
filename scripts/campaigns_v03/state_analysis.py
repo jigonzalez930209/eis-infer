@@ -7,9 +7,9 @@ from the stored Top-5 (no refit), checks that it reproduces the engine's state,
 and then measures
 
 * the share of runs stopped by each check, per dataset;
-* the `Resolved` rate under three variants of the cascade that a reader could
-  reasonably prefer: the topology-dependence check restricted to the AICc
-  support set (ΔAICc <= 8), that check removed, and, in addition, the
+* the `Resolved` rate under three variants of the engine's cascade: the
+  topology-dependence check over the whole Top-5 instead of the AICc support
+  set (ΔAICc <= 8), that check removed, and, in addition, the
   identifiability check removed;
 * on the 300-spectrum, 11-seed design sample, how often a spectrum gets the
   same validity state in every seed.
@@ -41,10 +41,10 @@ ORDER = ("data_invalid", "train_subset_insufficient", "library_insufficient", "p
 
 
 def max_spread(report: dict) -> float | None:
+    """The engine's spread: |ΔZ| over |Z| of the Top-5 envelope at each point."""
     envelope = (report.get("split") or {}).get("top5_prediction") or {}
-    values = [value for point in envelope.get("points") or []
-              for value in (point.get("real_relative_spread"), point.get("imag_relative_spread"))
-              if value is not None]
+    values = [point["relative_spread"] for point in envelope.get("points") or []
+              if point.get("relative_spread") is not None]
     return max(values) if values else None
 
 
@@ -74,8 +74,8 @@ def cascade(report: dict, variant: str = "engine") -> str:
     if variant != "no_identifiability" and not raw[0].get("identifiable"):
         return "parameters_not_identifiable"
     if variant not in ("no_topology", "no_identifiability"):
-        pool = raw if variant == "engine" else [model for model in raw
-                                                if (model.get("delta_aicc") or 0.0) <= SUPPORT]
+        pool = raw if variant == "full_top5" else [model for model in raw
+                                                   if (model.get("delta_aicc") or 0.0) <= SUPPORT]
         flags = {bool(model.get("identifiable")) for model in pool}
         if len(pool) > 1 and flags == {True, False}:
             return "topology_dependent"
@@ -110,9 +110,10 @@ def datasets() -> dict[str, list[Path]]:
 
 
 def main() -> int:
-    variants = ("engine", "support_set", "no_topology", "no_identifiability")
+    variants = ("engine", "full_top5", "no_topology", "no_identifiability")
     result: dict = {"datasets": {}, "rules": {
-        "support_set": "topology-dependence checked only among Top-5 models within dAICc 8 of the best",
+        "engine": "topology-dependence checked among the Top-5 models within dAICc 8 of the best",
+        "full_top5": "topology-dependence checked among every Top-5 model",
         "no_topology": "topology-dependence check removed",
         "no_identifiability": "topology-dependence and primary-identifiability checks removed",
     }}
