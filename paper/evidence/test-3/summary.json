@@ -1,0 +1,752 @@
+{
+  "test": "test-3",
+  "manifest_sha256": "4c0567bd22a905c1cd2cead3d31e517df331f55311904e1d0dbba42886e22a72",
+  "protocol_sha256": "742f1fd5806727fa9974b903c5d48e43faeadcbd4d426be31302c79d3f1423f5",
+  "binaries": {
+    "candidate": {
+      "path": "/home/alukard/github/eis-infer-final-eval/target/candidate/eis",
+      "sha256": "ecf0da378742385f4005f7914c05d27f155f5e79f65f0178cacb75d4f6605a97"
+    },
+    "baseline": {
+      "path": "/home/alukard/github/eis-infer-final-eval/target/eval/eis",
+      "sha256": "24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec"
+    }
+  },
+  "started_at": "2026-11-05T21:48:14+00:00",
+  "finished_at": "2026-11-05T22:37:17+00:00",
+  "adopted": false,
+  "failed_gates": [
+    "E2",
+    "E3",
+    "E5",
+    "E7"
+  ],
+  "primary": {
+    "E1": {
+      "population": 200,
+      "candidate_top1_truth": 153,
+      "baseline_top1_truth": 138,
+      "difference": 0.07500000000000007,
+      "ci95": [
+        0.037235449662947104,
+        0.11402497614829989
+      ],
+      "gate": true
+    },
+    "E2": {
+      "population": 60,
+      "candidate_stable": 25,
+      "baseline_stable": 26,
+      "discordant": [
+        0,
+        1
+      ],
+      "p_one_sided": 1.0,
+      "gate": false
+    },
+    "E3": {
+      "resolved": 29,
+      "correct": 27,
+      "wilson95": [
+        0.7803541984972431,
+        0.9808787338305667
+      ],
+      "gate": false
+    },
+    "E4": {
+      "population": 78,
+      "resolved": 2,
+      "rate": 0.02564102564102564,
+      "gate": true
+    },
+    "E5": {
+      "drift": 52,
+      "detected": 0,
+      "sensitivity": 0.0,
+      "kk_consistent": 278,
+      "false_data_invalid": 0,
+      "false_rate": 0.0,
+      "gate": false
+    },
+    "E6": {
+      "population": 150,
+      "answered": 147,
+      "coverage": 0.98,
+      "median_test_relative_rmse": 0.005226610745641275,
+      "baseline_answered": 146,
+      "gate": true
+    },
+    "E7": {
+      "population": 150,
+      "answered": 118,
+      "coverage": 0.7866666666666666,
+      "median_test_relative_rmse": 0.008272050569847814,
+      "baseline_answered": 107,
+      "gate": false
+    },
+    "E8": {
+      "exact": 52,
+      "flagged": 51,
+      "sensitivity": 0.9807692307692307,
+      "noisy": 278,
+      "false_flag": 0,
+      "false_rate": 0.0,
+      "gate": true
+    }
+  },
+  "secondary": {
+    "candidate": {
+      "S": {
+        "top5_truth_in_kk": 175,
+        "top5_truth_in_library": 203,
+        "top1_truth_by_stratum": {
+          "correlated": [
+            22,
+            40
+          ],
+          "drift": [
+            18,
+            40
+          ],
+          "floor": [
+            29,
+            40
+          ],
+          "none": [
+            38,
+            40
+          ],
+          "proportional": [
+            64,
+            80
+          ]
+        },
+        "resolved_by_class_stratum": {
+          "in_library/correlated": [
+            5,
+            40
+          ],
+          "in_library/drift": [
+            1,
+            40
+          ],
+          "in_library/floor": [
+            2,
+            40
+          ],
+          "in_library/none": [
+            21,
+            40
+          ],
+          "in_library/proportional": [
+            1,
+            80
+          ],
+          "out_of_library/correlated": [
+            0,
+            12
+          ],
+          "out_of_library/drift": [
+            0,
+            12
+          ],
+          "out_of_library/floor": [
+            0,
+            12
+          ],
+          "out_of_library/none": [
+            0,
+            12
+          ],
+          "out_of_library/proportional": [
+            2,
+            42
+          ]
+        },
+        "states": {
+          "topology_dependent": 145,
+          "parameters_not_identifiable": 126,
+          "ambiguous_selection": 32,
+          "predictively_equivalent": 14,
+          "library_insufficient": 13
+        }
+      },
+      "M": {
+        "per_bank": {
+          "metsupercap-edlc": {
+            "population": 89,
+            "answered": 87,
+            "coverage": 0.9775280898876404,
+            "median_test_relative_rmse": 0.006424864689395916,
+            "resolved": 22
+          },
+          "perovskite-urjc": {
+            "population": 6,
+            "answered": 5,
+            "coverage": 0.8333333333333334,
+            "median_test_relative_rmse": 0.025390086145455085,
+            "resolved": 0
+          },
+          "pouch-wind-64ah": {
+            "population": 10,
+            "answered": 10,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0037406281345884317,
+            "resolved": 1
+          },
+          "soec-graz-stack": {
+            "population": 45,
+            "answered": 45,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.004402978593974158,
+            "resolved": 14
+          }
+        },
+        "bank_macro_coverage": 0.9527153558052435,
+        "bank_macro_median_test_relative_rmse": 0.009989639390853398,
+        "states": {
+          "parameters_not_identifiable": 84,
+          "ambiguous_selection": 37,
+          "topology_dependent": 20,
+          "library_insufficient": 5,
+          "predictively_equivalent": 4
+        }
+      },
+      "U": {
+        "per_bank": {
+          "ammonia-gas-sensor": {
+            "population": 4,
+            "answered": 1,
+            "coverage": 0.25,
+            "median_test_relative_rmse": 0.003640720861360321,
+            "resolved": 0
+          },
+          "bronze-conservation": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.021296137331089864,
+            "resolved": 0
+          },
+          "buchicchio": {
+            "population": 5,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "candida-aptasensor": {
+            "population": 10,
+            "answered": 10,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0072194679588423625,
+            "resolved": 0
+          },
+          "cavallaro-pathogens": {
+            "population": 4,
+            "answered": 1,
+            "coverage": 0.25,
+            "median_test_relative_rmse": 1.7609387219020136e-10,
+            "resolved": 0
+          },
+          "flexum-soec": {
+            "population": 4,
+            "answered": 4,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.008584287436606882,
+            "resolved": 0
+          },
+          "graphene-epoxy-corrosion": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.017348709344753053,
+            "resolved": 0
+          },
+          "jaric-mmp2": {
+            "population": 4,
+            "answered": 4,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.01198721416490401,
+            "resolved": 0
+          },
+          "liion-100kcycles": {
+            "population": 11,
+            "answered": 11,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.027066109689521216,
+            "resolved": 2
+          },
+          "multistage-aging": {
+            "population": 7,
+            "answered": 7,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.015151612156197477,
+            "resolved": 0
+          },
+          "nasa-pcoe": {
+            "population": 13,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "neural-electrode-eis": {
+            "population": 10,
+            "answered": 10,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0033394020328385053,
+            "resolved": 2
+          },
+          "organ-on-chip": {
+            "population": 4,
+            "answered": 4,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0010009621018365646,
+            "resolved": 0
+          },
+          "porous-microelectrode-eis": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.026340438527457426,
+            "resolved": 1
+          },
+          "single-dispersion": {
+            "population": 11,
+            "answered": 11,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0019768467933998987,
+            "resolved": 3
+          },
+          "skin-contact-impedance": {
+            "population": 3,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "textrode-mxene": {
+            "population": 2,
+            "answered": 2,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.02007548246995086,
+            "resolved": 0
+          },
+          "tissue-bioimpedance": {
+            "population": 3,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "wisconsin-panasonic": {
+            "population": 4,
+            "answered": 3,
+            "coverage": 0.75,
+            "median_test_relative_rmse": 0.013368908219554701,
+            "resolved": 1
+          },
+          "zenodo-21700-eis": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.00903407891249372,
+            "resolved": 0
+          },
+          "zhu-zenodo": {
+            "population": 37,
+            "answered": 36,
+            "coverage": 0.972972972972973,
+            "median_test_relative_rmse": 0.0071777417845096825,
+            "resolved": 8
+          },
+          "zr-alloys-14981665": {
+            "population": 2,
+            "answered": 2,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.00889232444553401,
+            "resolved": 0
+          }
+        },
+        "bank_macro_coverage": 0.7374078624078624,
+        "bank_macro_median_test_relative_rmse": 0.011305580244830245,
+        "states": {
+          "parameters_not_identifiable": 81,
+          "topology_dependent": 17,
+          "ambiguous_selection": 17,
+          "data_invalid": 13,
+          "library_insufficient": 11,
+          "train_subset_insufficient": 7,
+          "predictively_equivalent": 3,
+          "engine_error": 1
+        }
+      },
+      "stability": {
+        "raw_top5_identical": 5,
+        "population": 60,
+        "mean_pairwise_top5_jaccard": 0.6802417027417028,
+        "states": {
+          "parameters_not_identifiable": 343,
+          "topology_dependent": 126,
+          "ambiguous_selection": 121,
+          "library_insufficient": 33,
+          "data_invalid": 33,
+          "predictively_equivalent": 3,
+          "stable_selection": 1
+        }
+      },
+      "run_seconds": {
+        "S": 2879.2199740159904,
+        "M": 2827.1183024540096,
+        "U": 2001.7229340920048,
+        "stability": 13280.945345499
+      },
+      "engine_errors": 1
+    },
+    "baseline": {
+      "S": {
+        "top5_truth_in_kk": 160,
+        "top5_truth_in_library": 186,
+        "top1_truth_by_stratum": {
+          "correlated": [
+            20,
+            40
+          ],
+          "drift": [
+            17,
+            40
+          ],
+          "floor": [
+            26,
+            40
+          ],
+          "none": [
+            34,
+            40
+          ],
+          "proportional": [
+            58,
+            80
+          ]
+        },
+        "resolved_by_class_stratum": {
+          "in_library/correlated": [
+            0,
+            40
+          ],
+          "in_library/drift": [
+            0,
+            40
+          ],
+          "in_library/floor": [
+            0,
+            40
+          ],
+          "in_library/none": [
+            0,
+            40
+          ],
+          "in_library/proportional": [
+            0,
+            80
+          ],
+          "out_of_library/correlated": [
+            0,
+            12
+          ],
+          "out_of_library/drift": [
+            0,
+            12
+          ],
+          "out_of_library/floor": [
+            0,
+            12
+          ],
+          "out_of_library/none": [
+            0,
+            12
+          ],
+          "out_of_library/proportional": [
+            0,
+            42
+          ]
+        },
+        "states": {
+          "parameters_not_identifiable": 129,
+          "topology_dependent": 124,
+          "predictively_equivalent": 54,
+          "prediction_unstable": 23
+        },
+        "E3_E4_E5_as_candidate": {
+          "E3": {
+            "resolved": 0,
+            "correct": 0,
+            "gate": false
+          },
+          "E4": {
+            "population": 78,
+            "resolved": 0,
+            "rate": 0.0,
+            "gate": true
+          },
+          "E5": {
+            "drift": 52,
+            "detected": 0,
+            "sensitivity": 0.0,
+            "kk_consistent": 278,
+            "false_data_invalid": 0,
+            "false_rate": 0.0,
+            "gate": false
+          }
+        }
+      },
+      "M": {
+        "per_bank": {
+          "metsupercap-edlc": {
+            "population": 89,
+            "answered": 87,
+            "coverage": 0.9775280898876404,
+            "median_test_relative_rmse": 0.006424864689395916,
+            "resolved": 0
+          },
+          "perovskite-urjc": {
+            "population": 6,
+            "answered": 4,
+            "coverage": 0.6666666666666666,
+            "median_test_relative_rmse": 0.01817681020574284,
+            "resolved": 0
+          },
+          "pouch-wind-64ah": {
+            "population": 10,
+            "answered": 10,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0037406281345884317,
+            "resolved": 0
+          },
+          "soec-graz-stack": {
+            "population": 45,
+            "answered": 45,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.004402978593974158,
+            "resolved": 0
+          }
+        },
+        "bank_macro_coverage": 0.9110486891385767,
+        "bank_macro_median_test_relative_rmse": 0.008186320405925337,
+        "states": {
+          "parameters_not_identifiable": 51,
+          "prediction_unstable": 47,
+          "predictively_equivalent": 29,
+          "topology_dependent": 17,
+          "library_insufficient": 5,
+          "data_invalid": 1
+        },
+        "E6_as_candidate": {
+          "population": 150,
+          "answered": 146,
+          "coverage": 0.9733333333333334,
+          "median_test_relative_rmse": 0.005225291204728709,
+          "gate": true
+        }
+      },
+      "U": {
+        "per_bank": {
+          "ammonia-gas-sensor": {
+            "population": 4,
+            "answered": 1,
+            "coverage": 0.25,
+            "median_test_relative_rmse": 0.003640720861360321,
+            "resolved": 0
+          },
+          "bronze-conservation": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.021296137331089864,
+            "resolved": 0
+          },
+          "buchicchio": {
+            "population": 5,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "candida-aptasensor": {
+            "population": 10,
+            "answered": 10,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0072194679588423625,
+            "resolved": 0
+          },
+          "cavallaro-pathogens": {
+            "population": 4,
+            "answered": 1,
+            "coverage": 0.25,
+            "median_test_relative_rmse": 1.752205642865774e-10,
+            "resolved": 0
+          },
+          "flexum-soec": {
+            "population": 4,
+            "answered": 4,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.008584287436606882,
+            "resolved": 0
+          },
+          "graphene-epoxy-corrosion": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.017348709344753053,
+            "resolved": 0
+          },
+          "jaric-mmp2": {
+            "population": 4,
+            "answered": 4,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.01198721416490401,
+            "resolved": 0
+          },
+          "liion-100kcycles": {
+            "population": 11,
+            "answered": 11,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.027066109689521216,
+            "resolved": 0
+          },
+          "multistage-aging": {
+            "population": 7,
+            "answered": 7,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.015151612156197477,
+            "resolved": 0
+          },
+          "nasa-pcoe": {
+            "population": 13,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "neural-electrode-eis": {
+            "population": 10,
+            "answered": 10,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0033394020328385053,
+            "resolved": 0
+          },
+          "organ-on-chip": {
+            "population": 4,
+            "answered": 4,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0010009621018365646,
+            "resolved": 0
+          },
+          "porous-microelectrode-eis": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.026340438527457426,
+            "resolved": 0
+          },
+          "single-dispersion": {
+            "population": 11,
+            "answered": 11,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.0019768467933998987,
+            "resolved": 0
+          },
+          "skin-contact-impedance": {
+            "population": 3,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "textrode-mxene": {
+            "population": 2,
+            "answered": 2,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.02007548246995086,
+            "resolved": 0
+          },
+          "tissue-bioimpedance": {
+            "population": 3,
+            "answered": 0,
+            "coverage": 0.0,
+            "median_test_relative_rmse": null,
+            "resolved": 0
+          },
+          "wisconsin-panasonic": {
+            "population": 4,
+            "answered": 3,
+            "coverage": 0.75,
+            "median_test_relative_rmse": 0.013368908219554701,
+            "resolved": 0
+          },
+          "zenodo-21700-eis": {
+            "population": 3,
+            "answered": 3,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.00903407891249372,
+            "resolved": 0
+          },
+          "zhu-zenodo": {
+            "population": 37,
+            "answered": 25,
+            "coverage": 0.6756756756756757,
+            "median_test_relative_rmse": 0.005957331973185502,
+            "resolved": 0
+          },
+          "zr-alloys-14981665": {
+            "population": 2,
+            "answered": 2,
+            "coverage": 1.0,
+            "median_test_relative_rmse": 0.00889232444553401,
+            "resolved": 0
+          }
+        },
+        "bank_macro_coverage": 0.7238943488943489,
+        "bank_macro_median_test_relative_rmse": 0.011237779699708163,
+        "states": {
+          "parameters_not_identifiable": 67,
+          "data_invalid": 25,
+          "predictively_equivalent": 19,
+          "topology_dependent": 15,
+          "library_insufficient": 10,
+          "train_subset_insufficient": 7,
+          "prediction_unstable": 6,
+          "engine_error": 1
+        },
+        "E7_as_candidate": {
+          "population": 150,
+          "answered": 107,
+          "coverage": 0.7133333333333334,
+          "median_test_relative_rmse": 0.007209050981774762,
+          "gate": false
+        }
+      },
+      "stability": {
+        "raw_top5_identical": 6,
+        "population": 60,
+        "mean_pairwise_top5_jaccard": 0.6882479557479557,
+        "states": {
+          "parameters_not_identifiable": 332,
+          "topology_dependent": 126,
+          "ambiguous_selection": 124,
+          "data_invalid": 44,
+          "library_insufficient": 33,
+          "stable_selection": 1
+        }
+      },
+      "run_seconds": {
+        "S": 2676.0982107080144,
+        "M": 2629.0164667079916,
+        "U": 1882.3266654670042,
+        "stability": 12315.242758039993
+      },
+      "engine_errors": 1
+    }
+  }
+}
