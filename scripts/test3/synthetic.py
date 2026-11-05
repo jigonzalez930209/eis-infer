@@ -315,8 +315,8 @@ def add_noise(rng: np.random.Generator, z: np.ndarray, stratum: str, config: dic
     return z + scale * (e[0] + 1j * e[1]), meta
 
 
-def generate(draw: str, config: dict) -> list[dict]:
-    rng = np.random.default_rng(config["seeds"][draw])
+def generate(draw: str, config: dict, seed: int) -> list[dict]:
+    rng = np.random.default_rng(seed)
     rows = []
     plan = [(name, "in_library", config["allocation"]["in_library_per_family"]) for name in IN_LIBRARY]
     plan += [(name, "out_of_library", config["allocation"]["out_of_library_per_family"]) for name in OUT_OF_LIBRARY]
@@ -376,11 +376,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--draw", choices=("validation", "sealed"), required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--seed", type=int,
+                        help="another development draw: a validation draw with this seed (never the sealed one)")
     args = parser.parse_args()
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
-    rows = generate(args.draw, config)
+    seed = config["seeds"][args.draw]
+    if args.seed is not None:
+        if args.draw != "validation" or args.seed == config["seeds"]["sealed"]:
+            raise SystemExit("--seed draws development data only: --draw validation and not the sealed seed")
+        seed = args.seed
+    rows = generate(args.draw, config, seed)
     manifest = write(rows, args.out, args.draw)
-    manifest["seed"] = config["seeds"][args.draw]
+    manifest["seed"] = seed
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"{args.draw}: {len(rows)} spectra -> {args.out}")
     return 0
