@@ -80,22 +80,14 @@
         "no_identifiability": 2
       }
     },
-    "prospective replay": {
-      "runs": 100,
-      "engine_states": {
-        "data_invalid": 18,
-        "train_subset_insufficient": 3,
-        "library_insufficient": 10,
-        "prediction_unstable": 5,
-        "parameters_not_identifiable": 44,
-        "topology_dependent": 9,
-        "predictively_equivalent": 11
-      },
+    "prospective test": {
+      "runs": 0,
+      "engine_states": {},
       "resolved": {
         "engine": 0,
         "full_top5": 0,
-        "no_topology": 1,
-        "no_identifiability": 1
+        "no_topology": 0,
+        "no_identifiability": 0
       }
     },
     "prospective test 2": {
@@ -144,7 +136,7 @@
     "seeds": 11
   },
   "reproduces_engine_state": {
-    "yes": 7585,
+    "yes": 7385,
     "no": 0
   }
 }

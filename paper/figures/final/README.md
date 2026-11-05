@@ -26,6 +26,6 @@
 | `fig07_drt.svg` | `41bf749d36e2b8bc…` |
 | `fig07_drt.pdf` | `8be18c21d6bfaf3e…` |
 | `fig07_drt.png` | `504dcc0f22da9880…` |
-| `fig08_confirmation.svg` | `b4450bfe3fd722c0…` |
-| `fig08_confirmation.pdf` | `a1765a73afd63047…` |
-| `fig08_confirmation.png` | `8fafd4414125773e…` |
+| `fig08_confirmation.svg` | `afcfe10bb82f052f…` |
+| `fig08_confirmation.pdf` | `3c250be0c91bc8c9…` |
+| `fig08_confirmation.png` | `a90d8f58d77ea771…` |
