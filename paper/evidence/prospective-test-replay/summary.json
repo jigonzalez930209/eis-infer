@@ -1,0 +1,47 @@
+{
+  "campaign": "prospective-test-replay",
+  "sample": 100,
+  "ok": 100,
+  "answered": 69,
+  "coverage": 0.69,
+  "labelled": 0,
+  "top1_truth": 0,
+  "top3_truth": 0,
+  "top5_truth": 0,
+  "mrr": null,
+  "median_test_rmse": 0.008113023964655321,
+  "reason_code_completeness": 1.0,
+  "data_invalid": 18,
+  "train_subset_insufficient": 3,
+  "states": {
+    "parameters_not_identifiable": 44,
+    "data_invalid": 18,
+    "topology_dependent": 9,
+    "predictively_equivalent": 11,
+    "library_insufficient": 10,
+    "prediction_unstable": 5,
+    "train_subset_insufficient": 3
+  },
+  "train_states": {
+    "sufficient": 81,
+    "marginal": 16,
+    "insufficient": 3
+  },
+  "domains": {
+    "prospective": 100
+  },
+  "status": {
+    "ok": 100
+  },
+  "gates": {
+    "coverage": false,
+    "prediction": true,
+    "reason_codes": true
+  },
+  "gate_pass": false,
+  "top5_secondary": true,
+  "notes": "V3.1 prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
+  "manifest_sha256": "7f05a7cbade33edac8254d99344e00e7485cdb18725956970c70e16460cdef8a",
+  "engine_binary_sha256": "24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec",
+  "note": "Replay of an opened sample with the current binary; not prospective."
+}
