@@ -1,0 +1,2253 @@
+{
+  "manifest": "test-3",
+  "status": "frozen_unopened",
+  "frozen_at": "2026-11-05T15:48:39+00:00",
+  "repository_commit": "0418f17e4c35675862a2af5e58dcde440ae83ff9",
+  "protocol": "paper/protocols/test-3/PROTOCOL.md",
+  "protocol_sha256": "742f1fd5806727fa9974b903c5d48e43faeadcbd4d426be31302c79d3f1423f5",
+  "seed": 902317455,
+  "engines": {
+    "baseline_binary_sha256": "24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec",
+    "candidate_binary_sha256": null,
+    "candidate_binding": "set by scripts/test3/bind.py in a separate commit before the opening"
+  },
+  "synthetic": {
+    "path": "paper/manifests/test-3/synthetic",
+    "spectra": 330,
+    "sha256": {
+      "spectra.csv": "2840c6c24d4af664d7bf0621e16a3a76eb23623c6bd0436b4348bf9326e14ada",
+      "truth.csv": "1cb5726c8097462258772c64b7b6dbd4cc3b711127759b9e102fc151c27bbdd7"
+    },
+    "seed": 640217753
+  },
+  "measured_new": {
+    "banks": [
+      "metsupercap-edlc",
+      "perovskite-urjc",
+      "pouch-wind-64ah",
+      "soec-graz-stack"
+    ],
+    "allocation": {
+      "metsupercap-edlc": 89,
+      "perovskite-urjc": 6,
+      "pouch-wind-64ah": 10,
+      "soec-graz-stack": 45
+    },
+    "size": 150
+  },
+  "measured_unseen": {
+    "banks": [
+      "ammonia-gas-sensor",
+      "bronze-conservation",
+      "buchicchio",
+      "candida-aptasensor",
+      "cavallaro-pathogens",
+      "flexum-soec",
+      "graphene-epoxy-corrosion",
+      "jaric-mmp2",
+      "liion-100kcycles",
+      "multistage-aging",
+      "nasa-pcoe",
+      "neural-electrode-eis",
+      "organ-on-chip",
+      "porous-microelectrode-eis",
+      "single-dispersion",
+      "skin-contact-impedance",
+      "textrode-mxene",
+      "tissue-bioimpedance",
+      "wisconsin-panasonic",
+      "zenodo-21700-eis",
+      "zhu-zenodo",
+      "zr-alloys-14981665"
+    ],
+    "allocation": {
+      "bronze-conservation": 3,
+      "buchicchio": 5,
+      "single-dispersion": 11,
+      "wisconsin-panasonic": 4,
+      "zenodo-21700-eis": 3,
+      "ammonia-gas-sensor": 4,
+      "candida-aptasensor": 10,
+      "cavallaro-pathogens": 4,
+      "flexum-soec": 4,
+      "graphene-epoxy-corrosion": 3,
+      "jaric-mmp2": 4,
+      "liion-100kcycles": 11,
+      "multistage-aging": 7,
+      "nasa-pcoe": 13,
+      "neural-electrode-eis": 10,
+      "organ-on-chip": 4,
+      "porous-microelectrode-eis": 3,
+      "skin-contact-impedance": 3,
+      "textrode-mxene": 2,
+      "tissue-bioimpedance": 3,
+      "zhu-zenodo": 37,
+      "zr-alloys-14981665": 2
+    },
+    "size": 150,
+    "excluded_opened_spectra": 4416
+  },
+  "stability_subset": 60,
+  "spectra": [
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17761348-20250906_2034_INRIM_Brand1_400F_3_EIS_pot_0V27_23C_0k_119",
+      "points": 51,
+      "sha256": "86fe2865fa91de1612b50251dc70e9cc3d42391304cd1222f129fbdfb2ba3475"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17761575-20250724_1735_INRIM_Brand1_60F_1_EIS_pot_0V3_23C_0k_53",
+      "points": 51,
+      "sha256": "b571056ecdf3fae9e83e467948546854b9cd6ca0b086d339ed3a745a28f710b4"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17761575-20250724_1735_INRIM_Brand1_60F_1_EIS_pot_1V5_23C_0k_54",
+      "points": 51,
+      "sha256": "e134f537cd5527435bbc36c7b9bf086a71403698c69798bebfb8138783ed4ff4"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17761703-20250724_1737_INRIM_Brand1_60F_2_EIS_0V3_23C_0k_64",
+      "points": 51,
+      "sha256": "ba04a3ada3466dc0fb0cc68acec45538ebedb88b82e1c6cc41b4453c6c56e204"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17762913-20252009_1421_INRIM_Brand1_25F_3_EIS_pot_0V30_23C_0k_163",
+      "points": 51,
+      "sha256": "0f78fde4d56afd0e4a566d4d100bf4d013bb51621fa023ba1ad4ef7eb94d6a3d"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17762913-20252009_1421_INRIM_Brand1_25F_3_EIS_pot_1V50_23C_0k_164",
+      "points": 51,
+      "sha256": "49eb981cf6ecca20fc4c806d157d97e5c0e71397a58d05fe11c6466383478f31"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17762913-20252009_1421_INRIM_Brand1_25F_3_EIS_pot_1V50b_23C_0k_166",
+      "points": 51,
+      "sha256": "e7391a39548c32d5d86aac4a57f9e4efaa7c3f969fd2219cc9e5ca4256190b25"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17762913-20252009_1421_INRIM_Brand1_25F_3_EIS_pot_2V70_23C_0k_165",
+      "points": 51,
+      "sha256": "27b17ee2e4675be4fbdb192c7da666ec5ed47d81173c2e31f99550a92a151bb2"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17763055-20250210_1128_INRIM_Brand1_10F_1_EIS_pot_1V50_23C_0k_176",
+      "points": 51,
+      "sha256": "b6de1a205294567a390e8f088d0ba250e0a63dbd76cae74356d38603efa6ac9a"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17763055-20250210_1128_INRIM_Brand1_10F_1_EIS_pot_1V50b_23C_0k_178",
+      "points": 51,
+      "sha256": "dc5dfad868175b184373dc0e95eba9fd172cd363ef1fd41e282044103abe696a",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17763259-20250210_1628_INRIM_Brand1_10F_2_EIS_pot_0V30_23C_0k_186",
+      "points": 51,
+      "sha256": "89bdff56bed8e3a56015ccdacfa0facd565dc9953cc2b99aaac6618a917b0dd9"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17763477-20250310_1216_INRIM_Brand1_10F_3_EIS_pot_0V30_23C_0k_197",
+      "points": 51,
+      "sha256": "dc00b978e076e1fe2a322342ca3b2bd262264d91325524cf3287b23ef4f18ac8"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "17763477-20250310_1216_INRIM_Brand1_10F_3_EIS_pot_1V50_23C_0k_198",
+      "points": 51,
+      "sha256": "37d33daa1bdd79ce60105a4a005702c3042287d760c3092380c19879ed4ea9da",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18348131-20250507_1430_INRIM_Brand1_1F_1_EIS_pot_0V27_23C_0k_8",
+      "points": 126,
+      "sha256": "3217b10325ef2f06b3d3cd2eee55bc4b946f2bc6bbace5f497b0692acc4641cc"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18348268-20250424_0449_INRIM_Brand1_1F_2_EIS_pot_0V27_23C_0k_19",
+      "points": 126,
+      "sha256": "8047d11b465694a8074c72145c20949505c8d1d99491d8cab27933fedf2c2d2c"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18348268-20250424_0449_INRIM_Brand1_1F_2_EIS_pot_2V43_23C_0k_21",
+      "points": 126,
+      "sha256": "4774fcf7c073be0a39030abc82af08c450e2e8fee328d753a6e15cfa1d262fe2"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18350649-20250424_0459_INRIM_Brand1_1F_4_EIS_pot_1V35_23C_0k_43",
+      "points": 126,
+      "sha256": "ef3f2bba02ccba52ba1c894dc95545f52b68fc1536b612156d0c920080179b3d"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18350649-20250424_0459_INRIM_Brand1_1F_4_EIS_pot_1V35b_23C_0k_45",
+      "points": 126,
+      "sha256": "80f7c9d804466acbc7e3c8c0c7ff6a89d0fc906be67b8d69aa7774a489beddea"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18350909-20250724_1244_INRIM_Brand1_60F_4_EIS_2V7_23C_0k_88",
+      "points": 51,
+      "sha256": "42f0cf7d6bb18ee0db4d588d5f8d82600a4b8129d30d1ad367de29fd4624bdba"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18351123-20250310_1237_INRIM_Brand1_10F_4_EIS_pot_1V50_23C_0k_209",
+      "points": 51,
+      "sha256": "940c059868288e96abbaba0cb50f40ab2cb0be90f8b32c26900deda37088ff4c"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "18351600-20250909_2019_INRIM_Brand1_400F_4_EIS_pot_1V35_23C_0k_131",
+      "points": 51,
+      "sha256": "49605c0644f805382496fb8baf2ea869ac9c34c578a34af2fceacd4340495e3a"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19250758-20260122_1547_INRIM_Brand1_400F_2_EIS_pot_1V35_min25C_0k_249",
+      "points": 51,
+      "sha256": "b412c87b10e65eee05e9d3b6ef73b9f577224eaedca8dabcda3ab240c4397476"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19251491-20260127_1509_INRIM_Brand1_400F_3_EIS_pot_1V35_min40C_0k_319",
+      "points": 51,
+      "sha256": "e3ab823b352335135855306a6f618ae7be2cdfcae2f6299070ccc74fa3a60b7b"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19252188-20260122_1547_INRIM_Brand1_400F_3_EIS_pot_2V43_min25C_0k_330",
+      "points": 51,
+      "sha256": "bc5bcde2a6fc436ae2daee6e33a8ae183b036f3f5aee8d87a92d904fdda698cf"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19252676-20260127_1509_INRIM_Brand1_60F_3_EIS_pot_1V5_min40C_0k_399",
+      "points": 50,
+      "sha256": "e643b3e9ac0692514d9cf04a69489e54d4740b90ef3f2a4faf8f95d452c9687e"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19252676-20260127_1509_INRIM_Brand1_60F_3_EIS_pot_2V7_min40C_0k_400",
+      "points": 50,
+      "sha256": "783dfc1cb49ba62943d39e7d5bb36e46b49fefb279fab55b923da9608f39f75a"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19253632-20260122_1547_INRIM_Brand1_60F_3_EIS_pot_2V7_min25C_0k_410",
+      "points": 50,
+      "sha256": "4d3ca2c578eeb7b43f912dd9cb33d98cce944805a1c9adf05dcb99713d906622"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255160-20260112_1059_INRIM_Brand1_400F_3_EIS_pot_0V27_23C_0k_358",
+      "points": 51,
+      "sha256": "0ce5378970dc2f61d9df29b7d2b25fbfcccfea794b8ec510182afc6994a3a84b"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255160-20260112_1059_INRIM_Brand1_400F_3_EIS_pot_2V43_23C_0k_360",
+      "points": 51,
+      "sha256": "118025111066ad56c60ffe17eeea0b172c80c6eefb8c5d160e2344cf1edd2def"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255219-20260119_1012_INRIM_Brand1_60F_3_EIS_pot_2V7_5C_0k_430",
+      "points": 51,
+      "sha256": "703c737186b4918f2b37db71ba83d5b84daa31a34ed6db6afc8f3f1bde07836b",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255478-20260114_1209_INRIM_Brand1_60F_3_EIS_pot_0V3_40C_0k_448",
+      "points": 50,
+      "sha256": "176549bc80c7566061876548c99961bde1da3976840b5f71438eae65d1076c2b"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255554-20260114_1209_INRIM_Brand1_400F_3_EIS_pot_2V43_40C_0k_370",
+      "points": 51,
+      "sha256": "a564a6e119a3959a25528191ae29a819f9a69298cb887d6a8efdc150ec812235"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255809-20260116_1409_INRIM_Brand1_60F_3_EIS_pot_1V5_65C_0k_459",
+      "points": 51,
+      "sha256": "50dc8c9ab4520b6ca46de2069ff43bdbec012e70e48308c68701cf68c6956b03",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255809-20260116_1409_INRIM_Brand1_60F_3_EIS_pot_2V7_65C_0k_460",
+      "points": 50,
+      "sha256": "17173137b477839782c91c010401f61196903df69873088e2bd81641b679dc19"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255874-20260122_1648_INRIM_Brand1_400F_2_EIS_pot_0V27_min10C_0k_258",
+      "points": 51,
+      "sha256": "2953eb3e06c19f108769e2320511903aed8f42d6ba0e185d1df82b76eb32c9a6",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19255874-20260122_1648_INRIM_Brand1_400F_2_EIS_pot_1V35_min10C_0k_259",
+      "points": 51,
+      "sha256": "edf5576b7030258ab4d6c41f2700a5fa948890277e8663c9ee4fc69f55311794"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19256329-20260116_1409_INRIM_Brand1_400F_3_EIS_pot_1V35_65C_0k_379",
+      "points": 51,
+      "sha256": "d7f720d37a719c7804c5b148097a2214de89d872416abc73a808637539c0cf30"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19256329-20260116_1409_INRIM_Brand1_400F_3_EIS_pot_1V35b_65C_0k_381",
+      "points": 50,
+      "sha256": "fc3cee5dab9f47ec97b296f3167da6caf6e4119bbc9cc9306d37b0ce1f4f929d"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19256329-20260116_1409_INRIM_Brand1_400F_3_EIS_pot_2V43_65C_0k_380",
+      "points": 51,
+      "sha256": "6b10f83df718c932dc7721ef3bd765f43f2feebd83f7e7fb636b9c32ecd1d3a7",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19257191-20260119_1012_INRIM_Brand1_400F_2_EIS_pot_1V35b_5C_0k_271",
+      "points": 50,
+      "sha256": "1f3d5930c78e97ce1cd925c7c18fbd07dafd4f8dcf91495d6d84836e2d713e99"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19258702-20260114_1209_INRIM_Brand1_400F_2_EIS_pot_1V35_40C_0k_289",
+      "points": 51,
+      "sha256": "5dccd1f4ad945b01ff162aa3a57804c461f3bef725b2d9ba8d543beadc0592ce",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19259145-20260116_1409_INRIM_Brand1_400F_2_EIS_pot_0V27_65C_0k_298",
+      "points": 51,
+      "sha256": "b1d714030459bbb2279ff933df9c894adca727f63225e792bec4d1f9be95fa6a",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19259456-20260127_1007_INRIM_Brand1_400F_2_EIS_pot_0V27_23C_0k_308",
+      "points": 51,
+      "sha256": "880502bd4c94778f7308982adf5603e2b3a28f7aa3bc7aab263f04eefe9b297b"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19259456-20260127_1007_INRIM_Brand1_400F_2_EIS_pot_2V43_23C_0k_310",
+      "points": 51,
+      "sha256": "1cb0994e8ab96c31f7287907f30c37a7084dd0aaf1d006260c71b10e26eaac77"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19330612-20260127_1520_INRIM_Brand1_25F_1_EIS_pot_0V30_min40C_0k_558",
+      "points": 51,
+      "sha256": "479fa575e3441dbfe7483ed2c66bc6f9bbce5b8987bc91085135b6dbb5235220"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19330612-20260127_1520_INRIM_Brand1_25F_1_EIS_pot_1V50_min40C_0k_559",
+      "points": 51,
+      "sha256": "7fa1a9eda295a14b32e2d7c007a7b789d2fd8d500b65becefd0b5ffcbdf305b1"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19332230-20260119_1350_INRIM_Brand1_25F_1_EIS_pot_1V50_5C_0k_589",
+      "points": 51,
+      "sha256": "3eed60780f0cde9baa60b1730fc9f2b7e4e9cd4b737443b1276e93a9779a039c"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19334895-20260113_1415_INRIM_Brand1_25F_1_EIS_pot_1V50b_23C_0k_601",
+      "points": 51,
+      "sha256": "8fe6317996e85e072f21d29d20a6041d5a83c1f5b2b0c1965cc4ce94bcda4c05"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19336565-20260114_1333_INRIM_Brand1_60F_1_EIS_pot_1V50b_40C_0k_531",
+      "points": 50,
+      "sha256": "7dd74e6726e2f2b23a53de0c3b19f3ef8bdd9343aa210bac6ec3bce3d5e0416a"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19336565-20260114_1333_INRIM_Brand1_60F_1_EIS_pot_2V70_40C_0k_530",
+      "points": 50,
+      "sha256": "81a0d13f8333fdaa3e49b44d1e2b36bfd119f4d86e1e49709c102244e81e21be"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19336712-20260127_1620_INRIM_Brand1_60F_1_EIS_pot_0V30_23C_0k_548",
+      "points": 50,
+      "sha256": "e82c41b3bbbaaf015eaebcc25da804641939238ed92900e1fa68e7f93b1ad3e9"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19336876-20260119_1746_INRIM_Brand1_60F_1_EIS_pot_0V30_5C_0k_508",
+      "points": 51,
+      "sha256": "40ff071397745406d9a5cd3321d18edd499555aabd07c5b4e2e617fd54d449d2"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19336876-20260119_1746_INRIM_Brand1_60F_1_EIS_pot_2V70_5C_0k_510",
+      "points": 51,
+      "sha256": "92ed08a1bd54da5c09f47c62ebb7a4069aadfa977526bce39aec751eaed445db"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19352669-20260120_1235_INRIM_Brand1_60F_1_EIS_pot_0V3_min10C_0k_498",
+      "points": 50,
+      "sha256": "ae75a083d21ac6fe0976d61a21ba1ccbc5b8e9610cc7c19f5b82d1375cc0c460"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19353516-20260113_1324_INRIM_Brand1_60F_1_EIS_pot_1V50b_23C_0k_521",
+      "points": 50,
+      "sha256": "82ab36e1b92083ea5054b15e9500a99aadbb8d4c57c737c620bce161e0550cc2",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19367046-20260119_1126_INRIM_Brand1_25F_2_EIS_pot_0V30_5C_0k_668",
+      "points": 51,
+      "sha256": "da8e7566d02a51bd1b0b64594a6ceff1888f4d1c398abdc7dc792cd286d9ec72"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19367417-20260122_1636_INRIM_Brand1_25F_2_EIS_pot_1V50_min10C_0k_659txt",
+      "points": 51,
+      "sha256": "07259f4ff8cfad6a7fac51e357b76be8f195bcf534f1b3d6c29eda2a3b6ee52a"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19367417-20260122_1636_INRIM_Brand1_25F_2_EIS_pot_1V50b_min10C_0k_661",
+      "points": 51,
+      "sha256": "4bd2f18bd20f8b61a70181d4abfbba4988faba9488114006fa9dae3c080467d3",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19367756-20260122_1648_INRIM_Brand1_25F_2_EIS_pot_0V30_min25C_0k_648",
+      "points": 51,
+      "sha256": "8d1f34755bff65a308b727d93166944a6826f06b8562506ffec0705ea62efd7b"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19367756-20260122_1648_INRIM_Brand1_25F_2_EIS_pot_1V50b_min25C_0k_651",
+      "points": 51,
+      "sha256": "bafd981b222152dc6e910bfb803ffb1e54ac5fbd117527cb3068d3a20d448867",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19368686-20260127_1520_INRIM_Brand1_25F_2_EIS_pot_0V3_min40C_0k_638",
+      "points": 51,
+      "sha256": "0d5158fb3495cb3c333c9cfea5ffd41d1e815d7cda1cdfb6aba843b8122c552f",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19368686-20260127_1520_INRIM_Brand1_25F_2_EIS_pot_1V50_min40C_0k_639",
+      "points": 51,
+      "sha256": "ef8a0e0f24dbbab31c3b6f3fc7300b77b30de5f26703250f8aa8bb06e9630eff"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "19369045-20260114_1528_INRIM_Brand1_25F_2_EIS_pot_1V50_40C_0k_689",
+      "points": 51,
+      "sha256": "45f6ef87bade84159814c4d6ce3e377130bed4cfccc7be8c026c1a7827a9b823"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "22661391-20260507_1412_INRIM_Brand1_10F_3_EIS_pot_0V3_65C_0k2_928",
+      "points": 51,
+      "sha256": "76dd2d6b957dfde3ab480d4f8ad136813c69ce76588fc42ed7814434df6e8190"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "22674037-20260508_1030_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_0k6_935",
+      "points": 51,
+      "sha256": "fe08ab57eabd0a44d6652834224bced23b16a29eaa9023d8b45b66cf24333428"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "22704755-20260512_1420_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_1k1_942_preview",
+      "points": 51,
+      "sha256": "5910e1c503b0f6cac2e6322aa53b7a7572838b19f7e36d92e8c4133d6db34bb0"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "22900065-20260521_0830_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_2k4_949",
+      "points": 51,
+      "sha256": "3a9e6e1644af87e5f97d5a541e311af7f761b22f7d2518a3ec9312430d47b0e6"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "22900065-20260521_0830_INRIM_Brand1_10F_3_EIS_pot_1V50_65C_2k4_950",
+      "points": 51,
+      "sha256": "5c36910a267d2b292b2e2de8f6f3fbe8d82b7b3e13c8371780225e3ff9d8ab7b",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "22919645-20260522_1520_INRIM_Brand1_10F_3_EIS_pot_1V50_65C_4k4_964",
+      "points": 51,
+      "sha256": "05403ae7a57fa29edb4481ff67af58068c65bea756473f718641fb4919af7278"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23158512-20260522_2121_INRIM_Brand1_10F_3_EIS_pot_2V70_65C_8k_986",
+      "points": 51,
+      "sha256": "5d6c892f282d85cb210cce118b98294feefb2a2c5c8689b744540cfd368cc085"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23160020-20260523_0810_INRIM_Brand1_10F_3_EIS_pot_1V50_65C_8k4_992",
+      "points": 51,
+      "sha256": "478400602728eee056bfedd0509397635a8a5ae8153f830a9ef8eba357fac4d5"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23160020-20260523_0810_INRIM_Brand1_10F_3_EIS_pot_1V50b_65C_8k4_994",
+      "points": 51,
+      "sha256": "9d5d6d314736bd4760d96b8a1ecb646e62856babc5906e551400139e21d133b9"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23207395-20260911_1619_INRIM_Brand1_1F_2_EIS_pot_1V35_65C_0k2_1027",
+      "points": 126,
+      "sha256": "e81e09c57014d6628440247b586ffa3b68683d2d9cef737c1d42881439a5d308"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23207599-20260911_1619_INRIM_Brand1_1F_2_EIS_pot_1V35b_65C_0k3_1035",
+      "points": 126,
+      "sha256": "584f927495764b7e84b398faff4da6ab337f5261f4be66b3f6433bb24e2f5d92"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23235952-20260915_1012_INRIM_Brand1_1F_2_EIS_pot_1V35_65C_0k5_1048",
+      "points": 126,
+      "sha256": "323eb0ee59ab0a624910248c80cc8fc81bf9fe1850653cd99fb26a67d523659f"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23235952-20260915_1012_INRIM_Brand1_1F_2_EIS_pot_1V35b_65C_0k5_1049",
+      "points": 126,
+      "sha256": "e609f39325ef869c1baabae9b5c550751404ac4b4d398effe55cd404ab431043"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23235952-20260915_1012_INRIM_Brand1_1F_2_EIS_pot_2V43_65C_0k5_1050",
+      "points": 126,
+      "sha256": "1f4ad59a9653f13fedf602e1bb5b2edaf867c911d930e6acc61fee6855a9afa9"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23236242-20260915_1505_INRIM_Brand1_1F_2_EIS_pot_0V27_65C_1k1_1061",
+      "points": 126,
+      "sha256": "d847a1cb9129510b88330c6066b866e31b25f25a5029687ce19117a5e5fe3ce0"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23236242-20260915_1505_INRIM_Brand1_1F_2_EIS_pot_1V35b_65C_1k1_1063",
+      "points": 126,
+      "sha256": "39d62d50640f2381f547ed14eff25b06260ec1f4b9601a05cf6f5b71f34a8fb4",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23367016-20260922_1636_INRIM_Brand1_1F_2_EIS_pot_0V27_65C_5k7_1089",
+      "points": 126,
+      "sha256": "b25d9c3263bfb2b7a283a3bb41b76e6a488424a0ea5f43421736bdf7d27bacd7"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23367332-20260521_1420_INRIM_Brand1_10F_3_EIS_pot_0V30_65C_2k8_1012",
+      "points": 51,
+      "sha256": "0b48271aec313b362066a6d38cd834daae3a794e673f951e2be552d80517e6d4",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23389545-20260923_1442_INRIM_Brand1_1F_2_EIS_pot_1V35b_65C_11k8_1099",
+      "points": 126,
+      "sha256": "ca78f4e21c5ec817016eee6cf4a9b24cfaa6dbc1f0adf28e7d033134a60a8667"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23389659-20260924_1147_INRIM_Brand1_1F_2_EIS_pot_2V43_65C_21k1_1105",
+      "points": 126,
+      "sha256": "6683f1264364a432d150c3456328c89952432bd086bd6b6156d8b25d046b47d4",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23391758-20260928_1537_INRIM_Brand1_25F_3_EIS_pot_0V3_65C_2k6_1131",
+      "points": 51,
+      "sha256": "ad16918708e8e1a9b6934d10caac172eab1849dce1fd038a38418085a59d7b1c"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23391758-20260928_1537_INRIM_Brand1_25F_3_EIS_pot_1V5b_65C_2k6_1134",
+      "points": 51,
+      "sha256": "f4b2fc8fe1e397b30ed28a621ad0f2297bcf88892ec1f3e793c07ff8a979d833",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23396742-20260929_1152_INRIM_Brand1_25F_3_EIS_pot_1V5_65C_7k4_1146",
+      "points": 51,
+      "sha256": "3c0383b4bf46423ea91f1f582a6233447679155ac6a74120e498c319220b22ea"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23396742-20260929_1152_INRIM_Brand1_25F_3_EIS_pot_1V5b_65C_7k4_1148",
+      "points": 51,
+      "sha256": "95768e11d18260384494149c66e81eed59e682c0247e575bd08a09688f3e5656"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23397196-20260929_1416_INRIM_Brand1_25F_3_EIS_pot_2V7_65C_15k2_1161",
+      "points": 51,
+      "sha256": "8ddbfe66e6e48f1085941ac29e5b959f8120dff46aac5b854191a3bdac5145c9"
+    },
+    {
+      "part": "M",
+      "bank": "metsupercap-edlc",
+      "spectrum_id": "23397865-20261005_1136_INRIM_Brand1_25F_3_EIS_pot_1V5b_65C_18k2_1183",
+      "points": 51,
+      "sha256": "95f00bedf7cd1639d0771f1ebe28d7a99f4dc8fd4188f8b805a4c36654413f91"
+    },
+    {
+      "part": "M",
+      "bank": "perovskite-urjc",
+      "spectrum_id": "dark-0mV",
+      "points": 60,
+      "sha256": "cc66fda703b1bbe17e28ea5f52bc516ac02e3290ae6dacb100959e2e9981dc81"
+    },
+    {
+      "part": "M",
+      "bank": "perovskite-urjc",
+      "spectrum_id": "dark-1000mV",
+      "points": 60,
+      "sha256": "a2861c517a4a0d624eabab48bf7368daabd8d11bd120c64604f480a07d953e88"
+    },
+    {
+      "part": "M",
+      "bank": "perovskite-urjc",
+      "spectrum_id": "dark-1200mV",
+      "points": 60,
+      "sha256": "91d1b85fb767436fd9fb8ce69e7b5a67362089b032f901c278d709684c605907"
+    },
+    {
+      "part": "M",
+      "bank": "perovskite-urjc",
+      "spectrum_id": "dark-400mV",
+      "points": 60,
+      "sha256": "0b9fcd8b17207b51d9d7e9645469e885648980454b4ee559768ce09ca0b2a9fa",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "perovskite-urjc",
+      "spectrum_id": "dark-600mV",
+      "points": 60,
+      "sha256": "f5647e76ffe8527790d173f98676b3f5b7d2f1b4b49bfd265bbc145b3fef9152"
+    },
+    {
+      "part": "M",
+      "bank": "perovskite-urjc",
+      "spectrum_id": "dark-800mV",
+      "points": 60,
+      "sha256": "8f04af0902f6799ca924dc28c88e3e7fbc8d8265450c8dbb238b7674af314118"
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "00oC",
+      "points": 41,
+      "sha256": "0a48c285d75ac77880e25c54752a9faed0f0dd352be3f893d6919251b20e0cf3"
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "05oC",
+      "points": 39,
+      "sha256": "a10c7ec614ff3b7ea626caac841c7294f92baa9a904a7ff9b2cf31bdb53e9864",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "10oC",
+      "points": 34,
+      "sha256": "314c33de284975a5c40774187b5f4c3ef8bfc2523007b009b781d64d0175c47e",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "15oC",
+      "points": 34,
+      "sha256": "cadf9d11204b780f8e56159aad97f968de8f9e69e0c174eb4d645a0a4501c0a4"
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "20oC",
+      "points": 34,
+      "sha256": "c81fc22cb7c1dc1d91ea63461d8064cd5f250515ba3fd8742f863807509cc96f"
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "25oC",
+      "points": 39,
+      "sha256": "b39f3673742be81766b562abb7831f514abc554ee2ed6dbca143692e7e584923"
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "25oC_2",
+      "points": 39,
+      "sha256": "e7f9cbecb72ca2a828c3d9d8e6d7bed9c601a6d1ef058ae8de5169350b1dd396",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "30oC",
+      "points": 34,
+      "sha256": "0be6ead4813e86c18fa5c7e4434eb3fa95d6df11092bcf0c93fdf94ee2cef28f",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "35oC",
+      "points": 39,
+      "sha256": "78151c1538dd07bd3db0702bc5a977c7115a19a98a2e8ddf8738c9ea0acb4727"
+    },
+    {
+      "part": "M",
+      "bank": "pouch-wind-64ah",
+      "spectrum_id": "45oC",
+      "points": 41,
+      "sha256": "4024b1866d13bbb93ebbf3813f9d7d8448d2a28504ee95103bd1121e1ccd9822"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-005",
+      "points": 223,
+      "sha256": "68ca081c6e6080773a86b5bf6f44edb772d62a88992f8174637372a3e18738e2"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-009",
+      "points": 219,
+      "sha256": "4c0d7a908a894861d9281ac17bb7aeb7149340306ca26c9d8fa95c33210b0a0a"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-013",
+      "points": 259,
+      "sha256": "a60c896a8da0ed9120a93e48aa361c54b074b02960693d48eab4590e4cab8888"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-015",
+      "points": 259,
+      "sha256": "cccfd95105aadbf2e9969474c6ca8c8dae78c4fc092b5fecc5cb1df6c91f412e"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-016",
+      "points": 228,
+      "sha256": "54f68927a07c5793a8bab43b66915124f9739dfe253669eb5c2cbab383bf449d"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-018",
+      "points": 260,
+      "sha256": "2107618374a1df19cfdcef25c8495fba8c6d318cb468d31c3d6749996f73feaa",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-020",
+      "points": 264,
+      "sha256": "6be4869ea5521be9be9fc6490d77ad7049b09cc24cbebae6a7d322a811d5a565",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-022",
+      "points": 203,
+      "sha256": "2034749a7220cffb07934a0c9717b82b9c500ac6b49c102d667f71360a689b78"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-023",
+      "points": 259,
+      "sha256": "62c59e84fa21fcefcd609e1ac5ba7d30285eaf6448ceff7d967074c3ff0a43cd",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-025",
+      "points": 243,
+      "sha256": "2fe2ba854861cce45138e4b910b0377317077753a3319c6d8dda5c8f16380f58"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-026",
+      "points": 251,
+      "sha256": "ef339c0cbd4dff88b279f477d7df48cc4579782a196a6931d6e2ffdb0479f1e9"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-028",
+      "points": 260,
+      "sha256": "8662ee5b0ea92a700b77f01144404a800df494d7c8b9b7b396294c1011cac252"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-029",
+      "points": 192,
+      "sha256": "25faab266fae4052643f4496daf4f9589df71ad62d297dc49df8d3f461175a59",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-030",
+      "points": 228,
+      "sha256": "68153c85ef0e3c606483598ef303ad95d98513c2954f90c51b7c2f2df0c91c2e"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-034",
+      "points": 259,
+      "sha256": "0cb6c99d4e7c5df338df831374f4ef702a829d84f0057a6f3f431a99df08e809"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-035",
+      "points": 233,
+      "sha256": "f4a0d5d5a97501c8ee9c92d7a081c2e8500a7d4b45957121928f44c5e6ca0987"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-036",
+      "points": 238,
+      "sha256": "d2faebf153d85bf9037428946a18dd4f4cf0d90ba07492c9b2880439d995499a"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-040",
+      "points": 261,
+      "sha256": "0e01811fac1ea36b8ef554e092098a7305e0c3b0bedd1826a60cb2a1d1947ed1"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-044",
+      "points": 228,
+      "sha256": "13040fa4871841d385141feb1c5cf62de394f0b1c2aac1897b008eff5dc54db3"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-045",
+      "points": 261,
+      "sha256": "c06f2cf96196fb7bcbaea68a7a61ccdd788bba5487d3e67d508f9ce9e924cf0a"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-046",
+      "points": 261,
+      "sha256": "5dc7573709bb84065dcad391fa0420785ebf58a78690b7c0cbef13188ee72385"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-047",
+      "points": 251,
+      "sha256": "6ca1c8b2a436640d3d02998f24e31bc3827c44bbeefedaaee446253da416faa4"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-048",
+      "points": 249,
+      "sha256": "05aa132c103958c65266b12e66df96e9e35f07493a1da439d5d63d86d802c251"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-051",
+      "points": 253,
+      "sha256": "bffc86f35b2183cc16f5a8f217d2d5d5a5ac4652412a0dd46fbe87be88917316",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-052",
+      "points": 230,
+      "sha256": "516af6c2c6f22ae40f4d71b309ae546e63fcfd3910012526a608114ba074475a",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-055",
+      "points": 261,
+      "sha256": "262000af0c1ec1c9aa2a5ff81d609960c2f7f48c4f094458fa06b4045b2d2c38"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-057",
+      "points": 237,
+      "sha256": "f233a90a8e65b8afd92b3df483aeed78cb8ef607986c397dfc9d006527ecb962"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-060",
+      "points": 261,
+      "sha256": "3a3326eebf6f53ac5db03865b402df051438ab1125b44497634779285fb556fe"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-061",
+      "points": 261,
+      "sha256": "9a5fb392b48188b337b9dd144a613d1830e331af056f991d3740ac000fa03382"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-062",
+      "points": 255,
+      "sha256": "9c3c32562821b0417d383ee1671198032863b5a96b5cf29c03af81f213c80e45"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-067",
+      "points": 257,
+      "sha256": "dedc2d40d616fc194a0fd17c55752f95beb1fb023db0aa4d2724900020697473"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-070",
+      "points": 199,
+      "sha256": "f87a8de2e1ad05d57165795daab2b2d92403f70d8881a758d54b1fee074a0472"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-074",
+      "points": 266,
+      "sha256": "a829cbfd54a8f6bf6284d73a753b1cc314857e15728e61e4867e5100cf949dbc",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-075",
+      "points": 249,
+      "sha256": "8e60ca6c5d9443509b82eafebc0abc9f558eadf5172a857e4a25dff9a14d7a80"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-077",
+      "points": 265,
+      "sha256": "150d01a07319748759e77e094a127a3bd1b51e7154620798b561cd0acfd54c1a"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-081",
+      "points": 263,
+      "sha256": "902d12da1ce706703a4d8e986873680a648cefa524ff8efe67451d261aaa1831"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-084",
+      "points": 251,
+      "sha256": "33e6d6610dd8d181c85b4a21e1d3ea11732cd19abb7f00ecdc5e61a39e9b1403"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-086",
+      "points": 259,
+      "sha256": "acff5caa2a3b423f9f7e0da5267198ee7c5fa8cda13c29ba32ccbe5cea50a341"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-087",
+      "points": 259,
+      "sha256": "e1f5ed9883b877855f4ad3a45b63311be67df69fbf191ec4da702248be1e449e"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-089",
+      "points": 265,
+      "sha256": "b1d27dd7718d978cc927e529f936a62167cac2da2db2eb46e281a42cf52ccff6"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-092",
+      "points": 241,
+      "sha256": "e0f28d8003f56dc8964a21f7d5eda9f4e048a9f6434bfbaa7dc2a303ec142bb9",
+      "stability": true
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-094",
+      "points": 259,
+      "sha256": "552763b22c03f9496232513a0eeb955ee55beed835cac16844810775e6f02b6a"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-096",
+      "points": 247,
+      "sha256": "b5507399680f997e7a6334e2b943bc3d485ecf52144ae7d9fcf33dbfef303e85"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-098",
+      "points": 243,
+      "sha256": "445511d9498acaae5608161e987a98c8df208cc9facf887828ab9718cc70ded0"
+    },
+    {
+      "part": "M",
+      "bank": "soec-graz-stack",
+      "spectrum_id": "condition-099",
+      "points": 258,
+      "sha256": "a3d19ab9683efad825868e15151e484ea7e1cb1fc685cdb77376da0c65cdf033"
+    },
+    {
+      "part": "U",
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48-rGO-Fe-MoS2 KBI2 RT SyntAir_1V DC-m24Rs",
+      "points": 201,
+      "sha256": "c48de606b31965ff2017a8e49c19c299a54552c3915cab74a96ba07ab40f3a58"
+    },
+    {
+      "part": "U",
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48b-rGO-Fe-MoS2 KBI2 100C SyntAir_1V DC",
+      "points": 201,
+      "sha256": "47fe5b820bbbffdfbaf92894a640a20ceee4ca336bb2d94df09ef651af0128ab",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48b-rGO-Fe-MoS2 KBI2 150C SyntAir_1V DC_m4",
+      "points": 201,
+      "sha256": "e8595a56c49e83954dac669b7191b3110825163901b535f37878ff30cc1e79a8"
+    },
+    {
+      "part": "U",
+      "bank": "ammonia-gas-sensor",
+      "spectrum_id": "EIS AS48b-rGO-Fe-MoS2 KBI2 RT NH3_1V DC",
+      "points": 201,
+      "sha256": "0d072e87efc0075a1625560b02fbff68f174a720d053b1e5e612625498fea426"
+    },
+    {
+      "part": "U",
+      "bank": "bronze-conservation",
+      "spectrum_id": "SIH2_time36m_1",
+      "points": 36,
+      "sha256": "6fc325c6e3c8539799b2cc47aefcd5d23283c4eca62ab36139d33fed7a169893"
+    },
+    {
+      "part": "U",
+      "bank": "bronze-conservation",
+      "spectrum_id": "SM_time0m_1",
+      "points": 36,
+      "sha256": "d7e150f187ce42dc8a40e563fd58e49c6920a2a2b9dc95a24876f0213a8fedfd",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "bronze-conservation",
+      "spectrum_id": "S_time0m_1",
+      "points": 36,
+      "sha256": "94ef5bc268eea411909a1e9e3a302f329f532df5db11289243d294ca4b839680",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "buchicchio",
+      "spectrum_id": "02_6-soc090",
+      "points": 14,
+      "sha256": "f26f8c8a060ab10d44f5c84047a27c52bff2ab7b64df8052b49e1df2c39c766a"
+    },
+    {
+      "part": "U",
+      "bank": "buchicchio",
+      "spectrum_id": "05_7-soc030",
+      "points": 14,
+      "sha256": "5c934f16964dfd821e5705e49b4075c67e261774defe87b4eebf733d226e49c3",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "buchicchio",
+      "spectrum_id": "05_7-soc070",
+      "points": 14,
+      "sha256": "32b5cfbdc4340084fd498ae579eb10f0dafa1e548b89d51b3c2474f6daa850c2",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "buchicchio",
+      "spectrum_id": "06_5-soc060",
+      "points": 14,
+      "sha256": "8a4cb247b7172151d7510461dd541a51e89d6429dd43fcd76ce7280955b548e4"
+    },
+    {
+      "part": "U",
+      "bank": "buchicchio",
+      "spectrum_id": "06_7-soc060",
+      "points": 14,
+      "sha256": "070a67157894e4a4d31a6c1ebcf9d4b2200dce339c396b86ace61611cde2f118"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN45-2",
+      "points": 51,
+      "sha256": "4b24750866fbd806197c8834c33fa45429fce4c40df28fdbd6a4e5a4548303c2"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN45FBA-14",
+      "points": 51,
+      "sha256": "dc6788e5d8ef4f6b25de9d58c47b8d3f1a7b48d91bac15f055126c97400e4424"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN47FBA-10",
+      "points": 51,
+      "sha256": "7c0b472bef82b13b609582d807ef22e57f0f717930d1090888add20822452f9e"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN73-10",
+      "points": 51,
+      "sha256": "4520824e97f79acec4284de896235998909fdb592ead795f8b234f3544735e49"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "2E/EN73FBA-5",
+      "points": 51,
+      "sha256": "6d5c081fdbd8f7e19a359949e4f7179387df03b328f7eb8e26ff2a5a2bf6499a"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN37FBA-7",
+      "points": 51,
+      "sha256": "0e2b87fd3b1c95da966cedf1685d59ec11c9e5b4a9eb2f9cc48d12f5d453db57",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN37FBA-8",
+      "points": 51,
+      "sha256": "eb8092f48eb1b367ca880633647a07ac47857188265b07abaf2976b2b93dc7bd"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN67FB21-5",
+      "points": 51,
+      "sha256": "fc55d4883e518acf19648430d6808f1502e6dd03d1240bdcd5b15f30f8e3f085"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN69FBA",
+      "points": 51,
+      "sha256": "9c063aa77fa9f28ea0818a3eb44a573e0d5d00e090fc3630b1588076e9dbf8cd"
+    },
+    {
+      "part": "U",
+      "bank": "candida-aptasensor",
+      "spectrum_id": "3E/EN81-2",
+      "points": 51,
+      "sha256": "4256758fa8be53d7c0b6c6a22c12443c15cc6a4e7abb2f52230d723f381f2019"
+    },
+    {
+      "part": "U",
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "e-coli-mixture-rep3-dose-2",
+      "points": 61,
+      "sha256": "a55061b259056cea936d48329c6eab9992aa819a3d79cbb4fc27bd5bdaf98a92"
+    },
+    {
+      "part": "U",
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "listeria-mono-a8-rep1-dose-5",
+      "points": 85,
+      "sha256": "e2dccee859c3e06fa73c2229478299ef836c066129273ef8ac7de8aa8d34c42a"
+    },
+    {
+      "part": "U",
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "listeria-mono-mixture-rep1-dose-2",
+      "points": 61,
+      "sha256": "9a7a8d9315c3cdcc29027cf6c1ffc566cf2d35caa3decfc23f27698a92bc98f5"
+    },
+    {
+      "part": "U",
+      "bank": "cavallaro-pathogens",
+      "spectrum_id": "listeria-mono-mixture-rep2-dose-3",
+      "points": 61,
+      "sha256": "bbf5089e68d7141ffd9d74086b7f88bc84c2c495c25d96d03fc42051348e3ef9"
+    },
+    {
+      "part": "U",
+      "bank": "flexum-soec",
+      "spectrum_id": "impedan-trol-33.energy.dtu.dk_s1_29_cor_cor",
+      "points": 72,
+      "sha256": "40c0fc8620add598f9a6418f0e6c32f52aed597d7d9c219cac6bd4b9d2f51eb8",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "flexum-soec",
+      "spectrum_id": "impedan-trol-33.energy.dtu.dk_s1_46_cor_cor",
+      "points": 72,
+      "sha256": "1ae2e9f309128d8f03c6c888e05a36b5285a882fc9464e6121f5f9d1c14f6d64"
+    },
+    {
+      "part": "U",
+      "bank": "flexum-soec",
+      "spectrum_id": "impmultiplex-08.energy.dtu.dk_s1_1044_cor_cor",
+      "points": 72,
+      "sha256": "c8ebd14bc3aae996dd63f05cb42dc3b058da6c934b6b6b57348b4a685f256734"
+    },
+    {
+      "part": "U",
+      "bank": "flexum-soec",
+      "spectrum_id": "impmultiplex-08.energy.dtu.dk_s1_1052_cor_cor",
+      "points": 72,
+      "sha256": "6d783fabe9fea6fe637e1ea140545d2827cd7d356b48ec90ffce385082924a81"
+    },
+    {
+      "part": "U",
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "0-25-wt-grep-72h",
+      "points": 68,
+      "sha256": "18a835c2ab9214ad3af3ea8b59ca28073df961b934a68d8b593cb475451502bf",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "0-25-wt-grep-96h",
+      "points": 64,
+      "sha256": "d11ff654fee64c265a439f923169d65e2bd3d98cc9ce80467656a1548114e1fb"
+    },
+    {
+      "part": "U",
+      "bank": "graphene-epoxy-corrosion",
+      "spectrum_id": "0-5-wt-grep-2h",
+      "points": 58,
+      "sha256": "1dff991e69d5d4b75fda28ca0fe8b3bdc97743e5e8e2305b1b0bc8c69dd72d1d"
+    },
+    {
+      "part": "U",
+      "bank": "jaric-mmp2",
+      "spectrum_id": "15_09AUG23_MX-IDA1-Au_rGO-MMP2-bios_MMP2-sensitivity_EIS_AVG-Fitting:Sheet1:c14",
+      "points": 45,
+      "sha256": "05641fbc0509a1df38ed141f42bdb26df5317d92531f50c5d8c3748c0c4bf5d7"
+    },
+    {
+      "part": "U",
+      "bank": "jaric-mmp2",
+      "spectrum_id": "15_09AUG23_MX-IDA1-Au_rGO-MMP2-bios_MMP2-sensitivity_EIS_AVG-Fitting:Sheet1:c2",
+      "points": 45,
+      "sha256": "afbf0738223b0ea7c36cd18ebf567fc16d01ec266f67e9835391b11ea64d3df8"
+    },
+    {
+      "part": "U",
+      "bank": "jaric-mmp2",
+      "spectrum_id": "15_10AUG23_MX-IDA1-Au_rGO-aptMMP2-bios_EIS_FBG-selectivity-Fitting:Sheet1:c8",
+      "points": 45,
+      "sha256": "0e2ed7b662a7e4c0a5fc764f0484e0f10431523e95b758df67fd110c1f1b088b"
+    },
+    {
+      "part": "U",
+      "bank": "jaric-mmp2",
+      "spectrum_id": "EIS-fit_electrode5_reduction-12-16-20-cycles:Sheet1:c20",
+      "points": 34,
+      "sha256": "35865f088444a848c251a7825e3128527486cf8c6173228fca5f4323103a8336"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Capxx_SOH_84_44_SOC_5",
+      "points": 52,
+      "sha256": "9e5faec3ec549a3158f9d3419f6ccbd5824224b0c9d7ac054cea22ef65cbbac8"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Capxx_SOH_93_01_SOC_100",
+      "points": 52,
+      "sha256": "0ca17401d54a4eb22d8f2c4a436be686bab63e419f22404b2847b1b7bd2a652a"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Eaton_SOH_91_84_SOC_30",
+      "points": 52,
+      "sha256": "ee79ba1143d1bcddb33e6808c374cc94f754ff8a0761d92e56a17ee346548795"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Eaton_SOH_94_69_SOC_40",
+      "points": 52,
+      "sha256": "ec4870f1306c5400274074c68f90017eaa93007638cfc9a1856826dd0ee54936"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Eaton_SOH_96_11_SOC_75",
+      "points": 52,
+      "sha256": "a73817ad197091b19b6313166b1fe61f90c901cb469deaaae8081e7661537955"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_100_00_SOC_30",
+      "points": 52,
+      "sha256": "1c176dce2e6c63347fa5cda87f457f9708c42dacee0681b7d7308677a87bc9e6",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_100_00_SOC_60",
+      "points": 52,
+      "sha256": "9042fa066b5ea1dee3cb1e6332597a2f503e43cc306ba7fd2d41bb35c6022161"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_88_54_SOC_80",
+      "points": 52,
+      "sha256": "3a5578eb5cd9ef4f68a18beea5240eb67a8fd15611090399fd45c9d0891f44e8",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_96_20_SOC_95",
+      "points": 52,
+      "sha256": "54973ea561f2cf983daddaf99ed2e8d220838a8d323f78aa56565ed5bfb80ce0"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_96_54_SOC_60",
+      "points": 52,
+      "sha256": "f68d6621751ea1ab833bb43ec08628f559b433229980d0b5fa3a9773262da50e"
+    },
+    {
+      "part": "U",
+      "bank": "liion-100kcycles",
+      "spectrum_id": "Vinatech_SOH_98_88_SOC_75",
+      "points": 52,
+      "sha256": "91ab4fe17a0ed45837f2765676cc1485f1915b4c2d23c24ef57ead2a7048cd4c",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell20_85SOH_15degC_50SOC_8458",
+      "points": 61,
+      "sha256": "23bf28ad36267c4c3c48ca1d432036a7e2aeed704d684ee823c63e9a8318e7d0"
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell23_80SOH_15degC_05SOC_9039",
+      "points": 61,
+      "sha256": "371cad3a4e23c4a928187d271652211dac25a26c1df832c49b47b6324a214046"
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell25_80SOH_25degC_95SOC_8749",
+      "points": 61,
+      "sha256": "22f73356a23c92c030e15c727302b41df4c7e8b1cd1b23ee30869472f7965631"
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell28_100SOH_15degC_70SOC_10000",
+      "points": 61,
+      "sha256": "a876af81778f07c60814bb122bbe0a5990fa785bd6993bb4c03695362d3f682d"
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell28_100SOH_15degC_95SOC_10000",
+      "points": 61,
+      "sha256": "2d851f48fd6afec8125e6184fe9e71beffe0d17a2429a806b30beb6ab5498b42"
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell28_100SOH_35degC_95SOC_10000",
+      "points": 61,
+      "sha256": "e31c117b0db23b74a89dcba618fee3678df935fec67ee9a1ceb32229b6dabd24"
+    },
+    {
+      "part": "U",
+      "bank": "multistage-aging",
+      "spectrum_id": "Cell29_100SOH_35degC_70SOC_10000",
+      "points": 61,
+      "sha256": "c6b2f013060d1fc661525bc9b6918aac59246efb1c46829c6239b583ccf43921",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0005-imp090",
+      "points": 48,
+      "sha256": "6dbb004501beb6e014eef947b5cf1ae7b096bd246fca583881e7d70e23a3fad6"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0005-imp182",
+      "points": 48,
+      "sha256": "ef699e9eee9df73c2ed4bba2abf2c707d45b625d215bbfeeb81ed8e10c02da0b"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0006-imp098",
+      "points": 48,
+      "sha256": "7e4648fcfea89f8bf602179ca7e90cbf6746ef6829acb963dfd2d77e3d6dd12b"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0006-imp147",
+      "points": 48,
+      "sha256": "987b025a519b001e95c25392c7b9f6d03edf2b0600866526331c5fe47b324261",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0033-imp081",
+      "points": 48,
+      "sha256": "082f60a02b805102341abb73973456acc92ca19c933731042fd4ee96a8c4fdf4"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0036-imp059",
+      "points": 48,
+      "sha256": "b529067a30e00a6f5ca0850331bf889030cfe5c79a2084b6a6d566453d880355"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0041-imp027",
+      "points": 48,
+      "sha256": "fd77490c1a0a6f930eb331587f62b18aa65c9e4554054e470b2e865f255af753",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0042-imp048",
+      "points": 48,
+      "sha256": "044aa6609612646171a4d0d630d8e083cd46bac1d452a346240ae4b7c66754d0"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0043-imp042",
+      "points": 48,
+      "sha256": "ba9b111713c48262414d45f917133f21d647823ac6c4cb44c0011b8dc47722e8"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0049-imp002",
+      "points": 48,
+      "sha256": "abfbca546cfcf96c80e4917c33915dbb588861446ce9aa192cbc09dfa01b9d2f"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0051-imp010",
+      "points": 48,
+      "sha256": "b255105802f55f0bd4cf37eb4659580bb370f65e1c9ac82448c8bb2a5e795f97"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0055-imp006",
+      "points": 48,
+      "sha256": "3511495c290f6e8e8ac0144245eb47bca5bee825095edbc2a85c7d3dfad893bc"
+    },
+    {
+      "part": "U",
+      "bank": "nasa-pcoe",
+      "spectrum_id": "B0056-imp004",
+      "points": 48,
+      "sha256": "f96688331ffa5613b33dd89766c673bec83c4badb3d128a038cd8b82d7598b59"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Adtech BF BF08R-SP05X-000/PBS/3-Electrode/37C/BF_Depth_C5_PBS_37C_3Elec__2",
+      "points": 45,
+      "sha256": "0695baecd747d2c1fa96f92e074318ddc37776d989cf89247f9307cca3cfdd0e"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Adtech Depth RD10R-SP05X-000/PBS/2-Electrode/37C/Adtech_Depth_C7_PBS_37C_2Elec__2",
+      "points": 45,
+      "sha256": "dc1ee84915c0b59a8b231575849c36ed8302fdfce0f0dd9c997ede24769b6b63"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Adtech Depth RD10R-SP05X-000/PBS/2-Electrode/37C/Adtech_Depth_C8_PBS_37C_2Elec__0",
+      "points": 45,
+      "sha256": "0adb30e6d717cd2c705fe3b9e37c05c8b0c69ec43d7108a335b672ef447f8f25",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "CorTec Fetz Spinal Cord ECoG/in vivo/Animal 2/ECoG_animal2_5_19_ch8__1",
+      "points": 39,
+      "sha256": "c14e62683f8380d544f438d55ddc79f28dff1ae5205af601bb11aa2b2c169bef"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Heraeus segmented NHP DBS/in vitro/3 electrode/heraeus_37C_platfoil_3e_gre_pbs_tr2__0",
+      "points": 39,
+      "sha256": "4ebf94fe97286c4727e879fbc67d1ff6f30eb82bd4e0ca50ccbddbed4ad6cbb2",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Heraeus segmented NHP DBS/in vitro/3 electrode/heraeus__white+brown_tr3_3etrod__0_37C_PBS_platwire",
+      "points": 39,
+      "sha256": "54f062282e750243abb4b96a1d6bdd93f8929e2b3ea71e00160719250c76ec15"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Neuropace depth DL-330-3.5/GM/2-Electrode/37C/Neuropace_Short_37C_Platfoil_2Elec_Black_C9_T1__0",
+      "points": 45,
+      "sha256": "8cef29564f91041494b9f80ae905a0b375762fc9e56e93ee3d03c8a320420b1e"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "Neuropace depth DL-330-3.5/PBS/2-Electrode/20C/Neuropace_Depth_C3_PBS_20C_2Elec__1",
+      "points": 45,
+      "sha256": "37ceee8ae3a3a83bed81c29f887e76775d1840cfee4742544f3a22c92a1089fe"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "NuMED unsegmented DBS lead/microDBS_green_37C_artCSF_2etrode_platwiretr2__0",
+      "points": 39,
+      "sha256": "9afb6709f4d70f37ecd0e7025187f4bca0f8b989db2d1822ebed8d6d5dc72a1f"
+    },
+    {
+      "part": "U",
+      "bank": "neural-electrode-eis",
+      "spectrum_id": "NuMED unsegmented DBS lead/microDBS_green_37C_artCSF_2etrode_platwiretr3__0",
+      "points": 39,
+      "sha256": "96106762c1e3a43b6a1b14d14f42d73c07f7acc9cf5c4a7f166b507ee29680aa"
+    },
+    {
+      "part": "U",
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-11-",
+      "points": 36,
+      "sha256": "e2ad3288a97afabeb6cedae05f8b5c0852918746df99b1fb86b9a0071ebfd274"
+    },
+    {
+      "part": "U",
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-29-",
+      "points": 36,
+      "sha256": "d2e8d61923f1e4e1fb13ab4c417f3a59f86d40e03c01e498bc8c2b583209b92c"
+    },
+    {
+      "part": "U",
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-45-",
+      "points": 36,
+      "sha256": "7138c1733b9ac469b937b708a5cf7163b446022e1e74f638f6f1d0c794ca6deb"
+    },
+    {
+      "part": "U",
+      "bank": "organ-on-chip",
+      "spectrum_id": "CRU006-Device1-64-",
+      "points": 36,
+      "sha256": "1917ade538d56d9bb610bcd0da9332941153a281627d3d40dae1d4bebecb1b67"
+    },
+    {
+      "part": "U",
+      "bank": "porous-microelectrode-eis",
+      "spectrum_id": "EIS_1 (3)",
+      "points": 111,
+      "sha256": "721890e25c9dfeb145e70335d61c2b07e6ba8495dc29894bbc958309de37de1e"
+    },
+    {
+      "part": "U",
+      "bank": "porous-microelectrode-eis",
+      "spectrum_id": "EIS_1 (6)",
+      "points": 111,
+      "sha256": "ef9fe565204a1d7403b1c0e65062c6e9afdc9b47f898c0e33fbd29ab17a58684"
+    },
+    {
+      "part": "U",
+      "bank": "porous-microelectrode-eis",
+      "spectrum_id": "EIS_1 (8)",
+      "points": 111,
+      "sha256": "3569abeeba97349c4ca1e1c7a115a9d182359bb55dc0f7cfdf14692939fd1f4f",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "1026",
+      "points": 256,
+      "sha256": "72ed2c73c7df7395f11e8822cfb38536fafd591628a90a9e3e6ecfacf702150b"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "1045",
+      "points": 256,
+      "sha256": "5b45adc37e91bcea7ae5174e33c4d74c84dea4e4222094f8ae65591248c04160",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "122",
+      "points": 256,
+      "sha256": "211080727f30a7a4cb33b449d2f6fd58bf68e8d79614f876acbeabde6653a7bc",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "242",
+      "points": 256,
+      "sha256": "c00722f7fc840c1db0695cd973921dcfaf7a418047cbf1ca9d6f045748aeaa85"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "300",
+      "points": 256,
+      "sha256": "aeaede9e2980049f7de6400409356b652289ad0e1d8131d894beb7d4c87122b7"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "301",
+      "points": 256,
+      "sha256": "f346c2bbb77829d62e268097e435845d31c05571fae26ae9a66b71cf1f2d3817",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "389",
+      "points": 256,
+      "sha256": "82255cbb6cf50b26783dba56cf2aa39581143d442e8edfa3900d272f2eb08f13"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "546",
+      "points": 256,
+      "sha256": "5f0eb715ba7b32749f67f4f87d6e7b83f7f5379ad73d8a2a4caeb1152bfbc977"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "715",
+      "points": 256,
+      "sha256": "715e978cd18197f01b48af4d7b8e5627f7ce689274a3d3533883794862c05d9c"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "728",
+      "points": 256,
+      "sha256": "a5c3bfa0afc8a2d7ae8f8c631f92ca403a51dd693a67c2f0836c182350c027c3"
+    },
+    {
+      "part": "U",
+      "bank": "single-dispersion",
+      "spectrum_id": "867",
+      "points": 256,
+      "sha256": "6abc9ad4fef0e05298e0622a8877036865357a7aa188707480a21b5a959863f1"
+    },
+    {
+      "part": "U",
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mx-7-5pct-10mm-01",
+      "points": 43,
+      "sha256": "372960f621e0ab18f718df056d501871bf4cc79641b3e9348fff5e81e72d184a"
+    },
+    {
+      "part": "U",
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mx-w-mx-eco-sapndex-black-back-1",
+      "points": 71,
+      "sha256": "f514c31d8d8f64d67a80dada77ad90eba89a693b6b17f2fddaf87d233e3e4cb6",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "skin-contact-impedance",
+      "spectrum_id": "mxene-ecoflex-5pct-3-01",
+      "points": 71,
+      "sha256": "4595d3febbea852f9e7c7236408b8a491b2f8111a854638f9852582fd811df5e"
+    },
+    {
+      "part": "U",
+      "bank": "textrode-mxene",
+      "spectrum_id": "0,09-0,3-0,15 Mag -1 - 0,5cm side to side-1",
+      "points": 71,
+      "sha256": "50e270ad99fa05fb4b0ff29b0c6b03bffdb83186794d26688388481d3d3fdb00",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "textrode-mxene",
+      "spectrum_id": "Reference sqare Kendall - EIS 2-side-1",
+      "points": 71,
+      "sha256": "51fe63315cefb8e846bf4e0eaaa59802a8ebdad8d0fe41ad8bad23e6bc937bcf"
+    },
+    {
+      "part": "U",
+      "bank": "tissue-bioimpedance",
+      "spectrum_id": "pr_202309231534_SP_yellow_bipolar_skin",
+      "points": 9,
+      "sha256": "b6c77ee745afd219a0deff8d1e97a23bedba38e3d4213bb916333cfe3eb7c096"
+    },
+    {
+      "part": "U",
+      "bank": "tissue-bioimpedance",
+      "spectrum_id": "pr_202309231538_SP_yellow_bipolar_muscle",
+      "points": 10,
+      "sha256": "b22ad5fb5dbeffd4acca881bf5085d705ba435be9cf9fc237dac1e45abfb15e4"
+    },
+    {
+      "part": "U",
+      "bank": "tissue-bioimpedance",
+      "spectrum_id": "pr_202309231549_SP_yellow_bipolar_stomach",
+      "points": 10,
+      "sha256": "bf2da4b512c79b351ee005dddf2708625740ec72c3a0195307e7bd4dfc36ea13"
+    },
+    {
+      "part": "U",
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3740_EIS00001",
+      "points": 54,
+      "sha256": "cfacaf7098cd800c52e9accdf9236c39957630120b9a278a52c829a3f2991d89",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3740_EIS00004",
+      "points": 54,
+      "sha256": "c987a9d326451252c785f3c1b53996a16726d2ebbf963e77f829e21bda127f0d",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3740_EIS00007",
+      "points": 54,
+      "sha256": "4ebb03f98892e56ecd64574af42caef365b4961468079e30c65b2aaf5d2e0422",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3740_EIS00009",
+      "points": 54,
+      "sha256": "b5693bd2a8b70be0b25fff8720f10630a9519b6587c6deef2bf595c3dc885815"
+    },
+    {
+      "part": "U",
+      "bank": "zenodo-21700-eis",
+      "spectrum_id": "ID32",
+      "points": 44,
+      "sha256": "1656644f4874b6864b5077664fb9da1dfbb36cb55a2957df27b37bcfccd707ad"
+    },
+    {
+      "part": "U",
+      "bank": "zenodo-21700-eis",
+      "spectrum_id": "ID50",
+      "points": 44,
+      "sha256": "22deaad709abe0b77702b323cd717096b2d47116fe4a741566a8e97415b32c43"
+    },
+    {
+      "part": "U",
+      "bank": "zenodo-21700-eis",
+      "spectrum_id": "ID52",
+      "points": 44,
+      "sha256": "a082409e42ed2a1405dc54b9f0e2877ab0aa0966dddcf63fcf4229d770daeabb"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_25C01-0094",
+      "points": 60,
+      "sha256": "116d18fdb2bf73a062d54e63b743efc8e28b7e03aeab6c6bb19385d70c9d651e"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_25C01-0145",
+      "points": 60,
+      "sha256": "690b1c85280aed69b6fb37823e2df73f0d4db610ac372c01c608c9f440adb20e"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_25C03-0142",
+      "points": 60,
+      "sha256": "e3cd07794d8410f648ba0ac540455aadd9dba973ca896b64825179f9900fcbb8"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_25C06-0011",
+      "points": 60,
+      "sha256": "00d1d248be53acfeb7c9c405fbddadd3bda9b86e0b37409de5f91838fbf8a6e1"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_25C08-0080",
+      "points": 60,
+      "sha256": "367284208af9e88e88e5e8da323626b3a908c6d3382f87a2b974703163dab2c8"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_35C01-0074",
+      "points": 60,
+      "sha256": "c0ba1f35b191df7605013a9c2d39e39b452f1ee7cd3030a8d8d79ee7f7cc16d0"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_III_35C02-0118",
+      "points": 60,
+      "sha256": "f4f31c8f779312d65246870139c3820ac62727ba53bab5d45dece7d5d8a3b1cd"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_25C05-0132",
+      "points": 60,
+      "sha256": "2e0a0fd45c1766d2235c439940c6d210c35155b7fe1d4ab1950511ebb158d9ec",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_25C05-0210",
+      "points": 60,
+      "sha256": "448699587c52e6e2056f7805d23b2f47f16c514c36db3f3de101e44cd0f7f906"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_25C07-0042",
+      "points": 60,
+      "sha256": "ba80c4d6f40aced989cabdac222ef2a2330ac3d0722bd2a6e7443bc3fdc50af3"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_45C01-0141",
+      "points": 60,
+      "sha256": "ce228271bc60d7b352a3778468d96c397b99e20b274beafb02e07e1f8f59dce2"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_II_45C02-0259",
+      "points": 60,
+      "sha256": "86358b9679f17015e84287d17d37291a95072aa9ae5987adc311431291eed8fa"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_25C01-0254",
+      "points": 60,
+      "sha256": "cc9d04d259b98288c22e2b8d06d110b5463529a0298c70f8a746a8a8d7d05207"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_25C02-0021",
+      "points": 60,
+      "sha256": "215d1f2f0b2ee0b1da73f2b74ae5c6ee3c7f1897a0ee965b4e484abe99c1f33f"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_25C02-0158",
+      "points": 60,
+      "sha256": "5a8353c7d01c1a83883ee4f7aa2e553988f753b4e1b8844e4120b77f01f894e6"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_25C05-0095",
+      "points": 60,
+      "sha256": "66b96146739be6c5a32a39a1db4cf9b7873564a87adbcd588564c3647cbaaca7"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_25C05-0187",
+      "points": 60,
+      "sha256": "085f990fd32e4f9f4d10bf8b38d2a6d76d61b83aa3066a34dc2d67ddfc842187"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_25C06-0178",
+      "points": 60,
+      "sha256": "b9151f55e012afb1a97c8cfef1379fcf2de7fb4d8c6ad8403a5688a14da9c3a2"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IV_35C01-0190",
+      "points": 60,
+      "sha256": "768727d44eb4736c40f3fd660a532dde791d9ee3ada121b1bf8315db6a3dd3b9"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_25C01-0199",
+      "points": 60,
+      "sha256": "b3d3049ec72e136deac20242c0eae3d5d9acdf761aac0a1627ec997d26949d60"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_25C01-0262",
+      "points": 60,
+      "sha256": "9f1c8a4504fbf236d77efc2d619c3c73befa50098048169905d8b7f11fc77934"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_25C06-0101",
+      "points": 60,
+      "sha256": "654ba0b42fe7c206a6373dc0b88bb441285735804d9dcac46b2e1322fbb82a5d"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_IX_35C02-0187",
+      "points": 60,
+      "sha256": "11f7454877dcfd9889506e803960eec7d87e7a4fec089e41ff8c5cf8784617aa"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C01-0167",
+      "points": 60,
+      "sha256": "bb2e467d8ce2c0d98dec919fd86c4b52a126263f859ec4f4678fc8cadbe961e1"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C01-0302",
+      "points": 60,
+      "sha256": "fc3815c31ccae260c5e073cd8d787b29b6f2d72f8c77223b72919ab42b63d7d7"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C02-0191",
+      "points": 60,
+      "sha256": "df95e94774f4d87fcbf778277862bcf99faf6de223d5a72556875c0e2fd4a0a9"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C05-0003",
+      "points": 60,
+      "sha256": "6e55f15e1b02f4f1603f2b00b7ffe6ec0d0002d3d008f6e21a44e1df830c9267",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C05-0091",
+      "points": 60,
+      "sha256": "9c3072751cc4f7dd1fbc578b445c5944c0f6e1287b31693a9045803acff7cbac"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_25C05-0306",
+      "points": 60,
+      "sha256": "240201a53d082b84393d09c584a5c065d5baa23d519e51bcfd0b7125bd07180c"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_I_35C02-0110",
+      "points": 60,
+      "sha256": "b3b29e8527ae9af6c783bb3840fb19aaae0d647bd19f0954c1b23e4f551fa975"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_VIII_25C07-0100",
+      "points": 60,
+      "sha256": "2d6d0eb12bfd121f0377919379754c0b4b778a274a9fa4ebb283f37794c9f789"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_VII_25C06-0142",
+      "points": 60,
+      "sha256": "931766f06b0b894dba361c34914fe9b20a68eaac9f8182474f2cb459c050b388"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_VII_25C06-0189",
+      "points": 60,
+      "sha256": "95638aaf33ef27a19980de6ff02e195770e1fb86f655bc039148879a7cf0deb5"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_V_25C05-0161",
+      "points": 60,
+      "sha256": "270ca04440f633a9ea4f8f32adbf8c2f4c9704c4f3e0bf4c3a458413c9745ad9"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_V_25C05-0235",
+      "points": 60,
+      "sha256": "98f7aa3ac8627920154d6d4372f9552a714d4845d7b34e20f3bfa76b92587ef9"
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_V_35C01-0240",
+      "points": 60,
+      "sha256": "1b85f85254d6e9c12b318571b5dc2f73061506e62ca4a5d004fc43f76ce14496",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "zhu-zenodo",
+      "spectrum_id": "EIS_state_V_45C02-0165",
+      "points": 60,
+      "sha256": "61265a401e8e909968f8e8037163dbb32784a1683810c63fa664a65610866664"
+    },
+    {
+      "part": "U",
+      "bank": "zr-alloys-14981665",
+      "spectrum_id": "TiMoZr_2",
+      "points": 74,
+      "sha256": "213224e1ee5edb0919fa66910144c1ee511fc666fe09fb9bb5a6e17a1c3aadb7",
+      "stability": true
+    },
+    {
+      "part": "U",
+      "bank": "zr-alloys-14981665",
+      "spectrum_id": "TiMoZr_3",
+      "points": 74,
+      "sha256": "9c4a6d8ec6d275089ded2513ad274245031b76564fe3d140d2044bdbf8e21a80",
+      "stability": true
+    }
+  ]
+}
