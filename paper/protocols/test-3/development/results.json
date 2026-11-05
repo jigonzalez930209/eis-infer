@@ -170,17 +170,77 @@
    }
   }
  },
+ "synthetic_validation_seed_772201944": {
+  "note": "Second validation draw, run once with c5 (no change in between) to check that the cascade rules were not tuned to one draw.",
+  "c5: c4 + classical Randles + exact reproduction + KK band": {
+   "E1": {
+    "population": 200,
+    "candidate_top1_truth": 159,
+    "baseline_top1_truth": 143,
+    "difference": 0.08000000000000007,
+    "ci95": [
+     0.03652777089824944,
+     0.12482892510490728
+    ],
+    "gate": true
+   },
+   "E3": {
+    "resolved": 33,
+    "correct": 31,
+    "wilson95": [
+     0.8039375519135219,
+     0.9832191169128082
+    ],
+    "gate": true
+   },
+   "E4": {
+    "population": 78,
+    "resolved": 2,
+    "rate": 0.02564102564102564,
+    "gate": true
+   },
+   "E5": {
+    "drift": 52,
+    "detected": 0,
+    "sensitivity": 0.0,
+    "kk_consistent": 278,
+    "false_data_invalid": 0,
+    "false_rate": 0.0,
+    "gate": false
+   },
+   "E8": {
+    "exact": 52,
+    "flagged": 51,
+    "sensitivity": 0.9807692307692307,
+    "noisy": 278,
+    "false_flag": 0,
+    "false_rate": 0.0,
+    "gate": true
+   }
+  },
+  "E3 errors": {
+   "s3-val-0128": "truth R0-p(R1,CPE1)-Wo1 (correlated noise) 13.7 AICc behind R0-p(R1,CPE1)-p(R2,CPE2)-C1",
+   "s3-val-0218": "truth ...-Wo1 fitted at dAICc 3.1 but did not converge; selected ...-C1 (Wo indistinguishable from C in a 27-point training band)"
+  }
+ },
  "note": "Development results only (PROTOCOL.md section 4); none of these spectra belong to sealed test 3.",
  "seed_stability_devA20_11_seeds_full_mode": {
   "baseline": "15/20",
   "c5": "15/20",
   "refine-starts 64": "15/20",
   "multistarts 4096": "16/20 (McNemar vs baseline b=2,c=1,p=0.5; ~3.7x CPU)",
-  "neighbour-rounds 4 + neighbour-starts 1024": "16/20 (b=1,c=0,p=0.5; ~1.2x CPU)"
+  "neighbour-rounds 4 + neighbour-starts 1024": "16/20 (b=1,c=0,p=0.5; ~1.2x CPU)",
+  "S1 every move around the runners-up (rejected)": "13/20 (0 gained, 2 lost vs c5)"
  },
  "seed_stability_devA_50_11_seeds_full_mode": {
   "baseline": "33/50",
   "c5": "33/50",
-  "reductions-at-parity (rejected)": "29/50 under the earlier harness canonical (baseline 32/50 there)"
+  "reductions-at-parity (rejected)": "29/50 under the earlier harness canonical (baseline 32/50 there)",
+  "c5 (evaluation machine)": "33/50 (reproduces the laptop)"
+ },
+ "seed_stability_devB_50_11_seeds_full_mode": {
+  "baseline": "25/50",
+  "c5": "25/50 (same 25 spectra; 0 gained, 0 lost)",
+  "note": "Run once, at the end, with the final candidate c5."
  }
 }

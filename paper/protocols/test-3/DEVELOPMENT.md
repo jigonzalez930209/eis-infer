@@ -39,8 +39,36 @@ How the candidate got there:
   noise-free spectra and the Kramers–Kronig band) passes E3.
 
 The validation draw comes from the same generator as the sealed draw.
-Confirming on the second draw (seed 772201944, already generated, not yet
-run) is the next check against having tuned to one draw.
+
+### Second synthetic validation draw (seed 772201944)
+
+Run once with c5, unchanged, as a check against rules tuned to one draw. The
+first draw, re-run on the evaluation machine, reproduced the numbers above
+exactly (the engine is deterministic across machines).
+
+| endpoint | baseline | c5 | gate |
+| --- | --- | --- | --- |
+| E1 Top-1 truth (200) | 143 | 159 (+8.0 pp, 95 % CI +3.7 to +12.5) | pass |
+| E3 precision of `Resolved` | — | 31/33, Wilson lower bound 0.804 | pass |
+| E4 out-of-library `Resolved` (78) | — | 2 | pass |
+| E5 drift → `DataInvalid` (52) | 0 | 0 | **fail** |
+| E8 noise-free recognised / false flags | — | 51/52 / 0 of 278 | pass |
+
+E1, E3, E4 and E8 hold on both draws. E3 has almost no margin. The pooled
+precision (64/67) gives about a 20 % chance that a third draw of the same size
+fails the Wilson gate. Both wrong `Resolved` runs have a truth ending in `Wo1`
+and select the same circuit with a series `C1`, on 29–34 points:
+
+* in `s3-val-0128` (correlated noise) the truth trails by 13.7 AICc;
+* in `s3-val-0218` the truth fits at ΔAICc 3.1 but is discarded as not
+  converged.
+
+A rule that counts non-converged fits inside the support window as
+competitors was evaluated offline and rejected. It blocks 26 of the 33
+`Resolved` runs, almost all of them correct: a stalled supermodel at a
+boundary, such as `R0-p(R1,C1)` over a true `R0-C1`, is everywhere. In that
+band `Wo` is the one-edit supermodel of `C`, and only the generator's prior
+separates them. No engine change was made.
 
 ### Seed stability (dev-A, 11 seeds, full mode)
 
@@ -52,8 +80,12 @@ On dev-A20, the canonical Top-1 is identical in every seed for:
 | `--multistarts 4096` | 16/20 | b = 2, c = 1, p = 0.5 | ~3.7× |
 | `--neighbour-rounds 4 --neighbour-starts 1024` | 16/20 | b = 1, c = 0, p = 0.5 | ~1.2× |
 
-On all of dev-A the baseline and c5 are both stable for 33 of 50. Target 1
-(E2) is **not met yet**.
+On all of dev-A the baseline and c5 are both stable for 33 of 50. On
+dev-B, run once at the end, both are stable for the same 25 of 50 spectra
+(0 gained, 0 lost). Target 1 (E2) is **not met**: c5 goes to the test with
+the baseline's seed stability. Since E5 also fails on both validation draws,
+the author decided (2026-11-05) to stop the revision and open the test with
+c5. The result will be reported whichever way the gates go.
 
 What the diagnosis shows:
 * Most remaining instability is a better circuit two edits away from the modal
@@ -88,6 +120,25 @@ What the diagnosis shows:
   observed was 68 949. The 256-start multistart blocks belong to neighbour
   fits. The 1 024 library starts are screened in full.
 * **More refined starts (`--refine-starts 64`).** No change.
+* **Every move around the runners-up (S1, 2026-11-05).**
+  * Diagnosis on dev-A, where c5 reproduces 33/50 on the evaluation machine.
+    A runner-up of the top 3 explores only its reductions. A diffusion model
+    ranked 4th or lower gets every move.
+  * Example: in `…0018_SOC45eis`, `struct_3cpeg` ranks 2nd in 10 seeds and
+    never tries `+L`. It ranks 6th in one seed and finds `[+L]`, 52 AICc
+    better.
+  * On dev-A20 (11 seeds) the change gave 13/20 against 15/20 (0 gained,
+    2 lost). More moves create more near-tied variants that depend on the
+    seed. Reverted.
+* **Remaining instability by pattern (dev-A, c5).** 17 unstable spectra:
+  * discovery: a much better circuit (ΔAICc 22–311) that one or two seeds
+    reach;
+  * optimisation: the same circuit at ΔAICc 0 in one seed and 33–70 worse in
+    the rest;
+  * genuine ties: CPE → C at ΔAICc 2.2–2.5.
+
+  Behind the first two, the parent's library fit varies by up to 60 AICc
+  across seeds. That variation decides which models are explored.
 
 ## Findings that the paper must reflect
 

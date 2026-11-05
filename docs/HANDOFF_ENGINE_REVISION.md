@@ -124,11 +124,11 @@ Run time on a 12-thread laptop:
 
 ## 5. Next steps, in order
 
-1. **Confirm c5 on a second synthetic draw** (seed 772201944):
-   `synthetic.py --draw validation --seed 772201944`. Then repeat
-   `dev-synthetic`. E1, E3, E4 and E8 must hold there too, or the cascade
-   rules are tuned to one draw.
-2. **Target 1, seed stability (E2), the main open problem.**
+1. ~~**Confirm c5 on a second synthetic draw** (seed 772201944).~~ Done
+   2026-11-05: E1, E3, E4 and E8 hold. E3 has almost no margin (31/33);
+   see `DEVELOPMENT.md`.
+2. ~~**Target 1, seed stability (E2).**~~ Closed without a gain (S1 rejected;
+   dev-B 25/50 for both engines). The notes below stay for later work.
    * Stronger neighbourhood search (`--neighbour-rounds 4 --neighbour-starts
      1024`) and 4 096 starts each gave 16/20, against 15/20, on dev-A20; that
      is not significant.
@@ -146,11 +146,12 @@ Run time on a 12-thread laptop:
      whose 9 `zhu-zenodo` failures are low-frequency only.
    * Check that coverage on the measured development banks does not fall
      (E6/E7 non-inferiority).
-4. **Re-run dev-B** with the final candidate (once, at the end).
-5. **Phase 2 of the seal.** Write `scripts/test3/bind.py` (binds the candidate
-   hash) and `scripts/test3/analyse.py` (calls `runs.py` and `endpoints.py`
-   for S, M, U and the stability subset, with both binaries). Commit and push
-   both, then open on the evaluation machine with the `24fb7709…` baseline.
+4. ~~**Re-run dev-B**~~ Done: 25/50 for both engines.
+5. **Phase 2 of the seal.** `scripts/test3/bind.py` and
+   `scripts/test3/analyse.py` are written and dry-run tested on development
+   data. Bind c5 in its own commit, push it, then open on the evaluation
+   machine:
+   `EIS_MIRROR=… python3 scripts/test3/analyse.py open --candidate <c5> --workers 14`.
 6. **Update the paper** with the test-3 outcome, whichever way the gates go,
    and correct §2.2 (Randles).
 
