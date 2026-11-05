@@ -8,10 +8,10 @@
 | --- | --- |
 | repository | `eis-infer-paper` |
 | branch | `main` |
-| HEAD | `45eb25c5a0d87242b2fcbf3d0a9bb8517a74d94c` |
+| HEAD | `08d44f453de1f365980305bca96531baab755bb0` |
 | scope | `literal` |
-| documents | 173 |
-| total bytes | 608970 |
+| documents | 177 |
+| total bytes | 635303 |
 | generator | `python3 scripts/evaluation/consolidate_docs.py` |
 
 ## Scope
@@ -50,176 +50,180 @@ python3 scripts/evaluation/consolidate_docs.py --check
 - [04. `docs/CAMPAIGNS.md`](#doc-04)
 - [05. `docs/DATA.md`](#doc-05)
 - [06. `docs/DIFFUSION_ENGINE.md`](#doc-06)
-- [07. `docs/INDEX.md`](#doc-07)
-- [08. `docs/LIMITATIONS.md`](#doc-08)
-- [09. `docs/METHOD.md`](#doc-09)
-- [10. `docs/MULTISEED_CONSENSUS_PROTOCOL.md`](#doc-10)
-- [11. `docs/PENDING_TASKS.md`](#doc-11)
-- [12. `docs/REPRODUCIBILITY.md`](#doc-12)
+- [07. `docs/HANDOFF_ENGINE_REVISION.md`](#doc-07)
+- [08. `docs/INDEX.md`](#doc-08)
+- [09. `docs/LIMITATIONS.md`](#doc-09)
+- [10. `docs/METHOD.md`](#doc-10)
+- [11. `docs/MULTISEED_CONSENSUS_PROTOCOL.md`](#doc-11)
+- [12. `docs/PENDING_TASKS.md`](#doc-12)
+- [13. `docs/REPRODUCIBILITY.md`](#doc-13)
 
 ### Other documents
 
-- [13. `CONTRIBUTING.md`](#doc-13)
-- [14. `corpus/DATASET-README.md`](#doc-14)
-- [15. `corpus/DOI.md`](#doc-15)
-- [16. `corpus/FORMAT.md`](#doc-16)
-- [17. `corpus/LICENSE-NOTES.md`](#doc-17)
-- [18. `corpus/PROVENANCE.md`](#doc-18)
-- [19. `corpus/README.md`](#doc-19)
-- [20. `corpus/ZENODO.md`](#doc-20)
-- [21. `corpus/legacy/COMPONENTS.md`](#doc-21)
-- [22. `corpus/legacy/DELETION-REQUEST.md`](#doc-22)
-- [23. `corpus/legacy/DOIS-raw.md`](#doc-23)
-- [24. `corpus/legacy/LICENSE-NOTES-raw.md`](#doc-24)
-- [25. `corpus/legacy/README.md`](#doc-25)
-- [26. `corpus/legacy/REASSEMBLE-raw.md`](#doc-26)
-- [27. `corpus/legacy/zenodo/complete-readme.md`](#doc-27)
-- [28. `datasets/README.md`](#doc-28)
-- [29. `docs-site/README.md`](#doc-29)
-- [30. `docs-site/algorithms/candidates.md`](#doc-30)
-- [31. `docs-site/algorithms/circuit-dsl.md`](#doc-31)
-- [32. `docs-site/algorithms/consensus.md`](#doc-32)
-- [33. `docs-site/algorithms/decision.md`](#doc-33)
-- [34. `docs-site/algorithms/drt.md`](#doc-34)
-- [35. `docs-site/algorithms/identifiability.md`](#doc-35)
-- [36. `docs-site/algorithms/index.md`](#doc-36)
-- [37. `docs-site/algorithms/levenberg-marquardt.md`](#doc-37)
-- [38. `docs-site/algorithms/lin-kk.md`](#doc-38)
-- [39. `docs-site/algorithms/multistart.md`](#doc-39)
-- [40. `docs-site/algorithms/neighbourhood.md`](#doc-40)
-- [41. `docs-site/algorithms/nesting.md`](#doc-41)
-- [42. `docs-site/algorithms/prediction.md`](#doc-42)
-- [43. `docs-site/algorithms/quality.md`](#doc-43)
-- [44. `docs-site/algorithms/ranking.md`](#doc-44)
-- [45. `docs-site/api/cli-reference.md`](#doc-45)
-- [46. `docs-site/api/cli.md`](#doc-46)
-- [47. `docs-site/api/index.md`](#doc-47)
-- [48. `docs-site/api/python.md`](#doc-48)
-- [49. `docs-site/api/report-schema.md`](#doc-49)
-- [50. `docs-site/api/rust/eis-core.md`](#doc-50)
-- [51. `docs-site/api/rust/eis-fit.md`](#doc-51)
-- [52. `docs-site/api/rust/eis-pipeline.md`](#doc-52)
-- [53. `docs-site/api/rust/index.md`](#doc-53)
-- [54. `docs-site/api/wasm.md`](#doc-54)
-- [55. `docs-site/guide/configuration.md`](#doc-55)
-- [56. `docs-site/guide/decision-states.md`](#doc-56)
-- [57. `docs-site/guide/index.md`](#doc-57)
-- [58. `docs-site/guide/input-formats.md`](#doc-58)
-- [59. `docs-site/guide/installation.md`](#doc-59)
-- [60. `docs-site/guide/limitations.md`](#doc-60)
-- [61. `docs-site/guide/multiseed.md`](#doc-61)
-- [62. `docs-site/guide/outputs.md`](#doc-62)
-- [63. `docs-site/guide/quick-start.md`](#doc-63)
-- [64. `docs-site/guide/reproducibility.md`](#doc-64)
-- [65. `docs-site/guide/splits.md`](#doc-65)
-- [66. `docs-site/guide/troubleshooting.md`](#doc-66)
-- [67. `docs-site/index.md`](#doc-67)
-- [68. `docs-site/playground/index.md`](#doc-68)
-- [69. `evidence/v0.3/README.md`](#doc-69)
-- [70. `evidence/v0.3/campaigns/candidates/README.md`](#doc-70)
-- [71. `evidence/v0.3/campaigns/drt_ablation_frozen500_300/README.md`](#doc-71)
-- [72. `evidence/v0.3/campaigns/equal_compute_14/README.md`](#doc-72)
-- [73. `evidence/v0.3/campaigns/frequency_holdout/summary.md`](#doc-73)
-- [74. `evidence/v0.3/campaigns/identifiability_states/README.md`](#doc-74)
-- [75. `evidence/v0.3/campaigns/internal_baselines/stored_baselines.md`](#doc-75)
-- [76. `evidence/v0.3/campaigns/large/README.md`](#doc-76)
-- [77. `evidence/v0.3/campaigns/multistart/summary.md`](#doc-77)
-- [78. `evidence/v0.3/campaigns/parsimony/README.md`](#doc-78)
-- [79. `evidence/v0.3/campaigns/predictive_large_design/summary.md`](#doc-79)
-- [80. `evidence/v0.3/campaigns/predictive_replication150/summary.md`](#doc-80)
-- [81. `evidence/v0.3/campaigns/reevaluation/certified_references.md`](#doc-81)
-- [82. `evidence/v0.3/campaigns/refit/summary.md`](#doc-82)
-- [83. `evidence/v0.3/campaigns/refit_development_confirmation/summary.md`](#doc-83)
-- [84. `evidence/v0.3/campaigns/refit_holdout/summary.md`](#doc-84)
-- [85. `evidence/v0.3/campaigns/seeds/quadrants.md`](#doc-85)
-- [86. `evidence/v0.3/campaigns/seeds/summary.md`](#doc-86)
-- [87. `evidence/v0.3/campaigns/split_envelope_design/README.md`](#doc-87)
-- [88. `evidence/v0.3/campaigns/stability_100x20_full/README.md`](#doc-88)
-- [89. `evidence/v0.3/campaigns/stability_100x20_full_causal/README.md`](#doc-89)
-- [90. `evidence/v0.3/campaigns/thresholds/indistinguishability.md`](#doc-90)
-- [91. `evidence/v0.3/campaigns/thresholds/parsimony.md`](#doc-91)
-- [92. `evidence/v0.3/campaigns/thresholds/rmse_floor.md`](#doc-92)
-- [93. `evidence/v0.3/campaigns/top5_uncertainty_150/README.md`](#doc-93)
-- [94. `evidence/v0.3/campaigns/v3_1_confirmation_r2_replay/README.md`](#doc-94)
-- [95. `evidence/v0.3/campaigns/v3_1_confirmation_replay/README.md`](#doc-95)
-- [96. `evidence/v0.3/campaigns/v3_1_final_test_replay/README.md`](#doc-96)
-- [97. `evidence/v0.3/campaigns/v3_confirmation/README.md`](#doc-97)
-- [98. `evidence/v0.3/campaigns/weighting/summary.md`](#doc-98)
-- [99. `models/README.md`](#doc-99)
-- [100. `paper/FINAL_NUMBERS.md`](#doc-100)
-- [101. `paper/MANUSCRIPT.md`](#doc-101)
-- [102. `paper/SUPPLEMENT.md`](#doc-102)
-- [103. `paper/audits/CLAIM_MATRIX.md`](#doc-103)
-- [104. `paper/audits/DENOMINATORS.md`](#doc-104)
-- [105. `paper/audits/EQUATION_AUDIT.md`](#doc-105)
-- [106. `paper/audits/RELEASE_AUDIT.md`](#doc-106)
-- [107. `paper/evidence/development_large/README.md`](#doc-107)
-- [108. `paper/evidence/external_controls/README.md`](#doc-108)
-- [109. `paper/evidence/external_controls/autoeis_same_topology/comparison.md`](#doc-109)
-- [110. `paper/evidence/external_controls/equal_compute_14/README.md`](#doc-110)
-- [111. `paper/evidence/external_controls/impedancepy_same_topology/comparison.md`](#doc-111)
-- [112. `paper/evidence/identifiability_pilot/summary.md`](#doc-112)
-- [113. `paper/evidence/identifiability_states/README.md`](#doc-113)
-- [114. `paper/evidence/internal_baselines/refit/summary.md`](#doc-114)
-- [115. `paper/evidence/internal_baselines/refit_development_confirmation/summary.md`](#doc-115)
-- [116. `paper/evidence/internal_baselines/refit_holdout/summary.md`](#doc-116)
-- [117. `paper/evidence/negative/README.md`](#doc-117)
-- [118. `paper/evidence/negative/abstention/README.md`](#doc-118)
-- [119. `paper/evidence/negative/adaptive_budget/README.md`](#doc-119)
-- [120. `paper/evidence/negative/calibration/README.md`](#doc-120)
-- [121. `paper/evidence/negative/drt_alternatives/README.md`](#doc-121)
-- [122. `paper/evidence/negative/drt_methods/README.md`](#doc-122)
-- [123. `paper/evidence/negative/drt_selectors/README.md`](#doc-123)
-- [124. `paper/evidence/negative/integrated/README.md`](#doc-124)
-- [125. `paper/evidence/negative/risk_coverage/README.md`](#doc-125)
-- [126. `paper/evidence/negative/topology_bootstrap/README.md`](#doc-126)
-- [127. `paper/evidence/negative/topology_calibration/README.md`](#doc-127)
-- [128. `paper/evidence/parsimony/README.md`](#doc-128)
-- [129. `paper/evidence/reevaluation/README.md`](#doc-129)
-- [130. `paper/evidence/reevaluation/certified_references.md`](#doc-130)
-- [131. `paper/evidence/reevaluation/thresholds/README.md`](#doc-131)
-- [132. `paper/evidence/reevaluation/thresholds/parsimony.md`](#doc-132)
-- [133. `paper/evidence/reevaluation/thresholds/rmse_floor.md`](#doc-133)
-- [134. `paper/evidence/robustness/candidates/README.md`](#doc-134)
-- [135. `paper/evidence/robustness/jacobian/README.md`](#doc-135)
-- [136. `paper/evidence/robustness/multistart/summary.md`](#doc-136)
-- [137. `paper/evidence/robustness/seeds/README.md`](#doc-137)
-- [138. `paper/evidence/robustness/weighting/README.md`](#doc-138)
-- [139. `paper/evidence/robustness/weighting/summary.md`](#doc-139)
-- [140. `paper/evidence/split_envelope_design/README.md`](#doc-140)
-- [141. `paper/evidence/stability_100x20_full/README.md`](#doc-141)
-- [142. `paper/evidence/stability_design/README.md`](#doc-142)
-- [143. `paper/evidence/stability_replication/README.md`](#doc-143)
-- [144. `paper/evidence/top5_uncertainty_150/README.md`](#doc-144)
-- [145. `paper/figures/final/README.md`](#doc-145)
-- [146. `paper/manifests/sealed-originals/README.md`](#doc-146)
-- [147. `paper/submission/author_contributions.md`](#doc-147)
-- [148. `paper/submission/checklist.md`](#doc-148)
-- [149. `paper/submission/code_availability.md`](#doc-149)
-- [150. `paper/submission/conflict_of_interest.md`](#doc-150)
-- [151. `paper/submission/cover_letter.md`](#doc-151)
-- [152. `paper/submission/data_availability.md`](#doc-152)
-- [153. `paper/submission/graphical_abstract.md`](#doc-153)
-- [154. `paper/submission/highlights.md`](#doc-154)
-- [155. `paper/tables/final/README.md`](#doc-155)
-- [156. `paper/tables/final/table01_datasets.md`](#doc-156)
-- [157. `paper/tables/final/table02_configuration.md`](#doc-157)
-- [158. `paper/tables/final/table03_evaluation_history.md`](#doc-158)
-- [159. `paper/tables/final/table04_stability.md`](#doc-159)
-- [160. `paper/tables/final/table05_starts.md`](#doc-160)
-- [161. `paper/tables/final/table06_prediction.md`](#doc-161)
-- [162. `paper/tables/final/table07_confirmations.md`](#doc-162)
-- [163. `paper/tables/final/table08_identifiability.md`](#doc-163)
-- [164. `paper/tables/final/table09_drt.md`](#doc-164)
-- [165. `paper/tables/final/table10_external.md`](#doc-165)
-- [166. `paper/tables/final/table11_negative.md`](#doc-166)
-- [167. `paper/tables/final/table12_claims.md`](#doc-167)
-- [168. `python/README.md`](#doc-168)
-- [169. `reproduction/EXPECTED_OUTPUTS.md`](#doc-169)
-- [170. `reproduction/README.md`](#doc-170)
-- [171. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`](#doc-171)
-- [172. `scripts/corpus/legacy/README.md`](#doc-172)
-- [173. `scripts/evaluation/README.md`](#doc-173)
+- [14. `CONTRIBUTING.md`](#doc-14)
+- [15. `corpus/DATASET-README.md`](#doc-15)
+- [16. `corpus/DOI.md`](#doc-16)
+- [17. `corpus/FORMAT.md`](#doc-17)
+- [18. `corpus/LICENSE-NOTES.md`](#doc-18)
+- [19. `corpus/PROVENANCE.md`](#doc-19)
+- [20. `corpus/README.md`](#doc-20)
+- [21. `corpus/ZENODO.md`](#doc-21)
+- [22. `corpus/legacy/COMPONENTS.md`](#doc-22)
+- [23. `corpus/legacy/DELETION-REQUEST.md`](#doc-23)
+- [24. `corpus/legacy/DOIS-raw.md`](#doc-24)
+- [25. `corpus/legacy/LICENSE-NOTES-raw.md`](#doc-25)
+- [26. `corpus/legacy/README.md`](#doc-26)
+- [27. `corpus/legacy/REASSEMBLE-raw.md`](#doc-27)
+- [28. `corpus/legacy/zenodo/complete-readme.md`](#doc-28)
+- [29. `datasets/README.md`](#doc-29)
+- [30. `docs-site/README.md`](#doc-30)
+- [31. `docs-site/algorithms/candidates.md`](#doc-31)
+- [32. `docs-site/algorithms/circuit-dsl.md`](#doc-32)
+- [33. `docs-site/algorithms/consensus.md`](#doc-33)
+- [34. `docs-site/algorithms/decision.md`](#doc-34)
+- [35. `docs-site/algorithms/drt.md`](#doc-35)
+- [36. `docs-site/algorithms/identifiability.md`](#doc-36)
+- [37. `docs-site/algorithms/index.md`](#doc-37)
+- [38. `docs-site/algorithms/levenberg-marquardt.md`](#doc-38)
+- [39. `docs-site/algorithms/lin-kk.md`](#doc-39)
+- [40. `docs-site/algorithms/multistart.md`](#doc-40)
+- [41. `docs-site/algorithms/neighbourhood.md`](#doc-41)
+- [42. `docs-site/algorithms/nesting.md`](#doc-42)
+- [43. `docs-site/algorithms/prediction.md`](#doc-43)
+- [44. `docs-site/algorithms/quality.md`](#doc-44)
+- [45. `docs-site/algorithms/ranking.md`](#doc-45)
+- [46. `docs-site/api/cli-reference.md`](#doc-46)
+- [47. `docs-site/api/cli.md`](#doc-47)
+- [48. `docs-site/api/index.md`](#doc-48)
+- [49. `docs-site/api/python.md`](#doc-49)
+- [50. `docs-site/api/report-schema.md`](#doc-50)
+- [51. `docs-site/api/rust/eis-core.md`](#doc-51)
+- [52. `docs-site/api/rust/eis-fit.md`](#doc-52)
+- [53. `docs-site/api/rust/eis-pipeline.md`](#doc-53)
+- [54. `docs-site/api/rust/index.md`](#doc-54)
+- [55. `docs-site/api/wasm.md`](#doc-55)
+- [56. `docs-site/guide/configuration.md`](#doc-56)
+- [57. `docs-site/guide/decision-states.md`](#doc-57)
+- [58. `docs-site/guide/index.md`](#doc-58)
+- [59. `docs-site/guide/input-formats.md`](#doc-59)
+- [60. `docs-site/guide/installation.md`](#doc-60)
+- [61. `docs-site/guide/limitations.md`](#doc-61)
+- [62. `docs-site/guide/multiseed.md`](#doc-62)
+- [63. `docs-site/guide/outputs.md`](#doc-63)
+- [64. `docs-site/guide/quick-start.md`](#doc-64)
+- [65. `docs-site/guide/reproducibility.md`](#doc-65)
+- [66. `docs-site/guide/splits.md`](#doc-66)
+- [67. `docs-site/guide/troubleshooting.md`](#doc-67)
+- [68. `docs-site/index.md`](#doc-68)
+- [69. `docs-site/playground/index.md`](#doc-69)
+- [70. `evidence/v0.3/README.md`](#doc-70)
+- [71. `evidence/v0.3/campaigns/candidates/README.md`](#doc-71)
+- [72. `evidence/v0.3/campaigns/drt_ablation_frozen500_300/README.md`](#doc-72)
+- [73. `evidence/v0.3/campaigns/equal_compute_14/README.md`](#doc-73)
+- [74. `evidence/v0.3/campaigns/frequency_holdout/summary.md`](#doc-74)
+- [75. `evidence/v0.3/campaigns/identifiability_states/README.md`](#doc-75)
+- [76. `evidence/v0.3/campaigns/internal_baselines/stored_baselines.md`](#doc-76)
+- [77. `evidence/v0.3/campaigns/large/README.md`](#doc-77)
+- [78. `evidence/v0.3/campaigns/multistart/summary.md`](#doc-78)
+- [79. `evidence/v0.3/campaigns/parsimony/README.md`](#doc-79)
+- [80. `evidence/v0.3/campaigns/predictive_large_design/summary.md`](#doc-80)
+- [81. `evidence/v0.3/campaigns/predictive_replication150/summary.md`](#doc-81)
+- [82. `evidence/v0.3/campaigns/reevaluation/certified_references.md`](#doc-82)
+- [83. `evidence/v0.3/campaigns/refit/summary.md`](#doc-83)
+- [84. `evidence/v0.3/campaigns/refit_development_confirmation/summary.md`](#doc-84)
+- [85. `evidence/v0.3/campaigns/refit_holdout/summary.md`](#doc-85)
+- [86. `evidence/v0.3/campaigns/seeds/quadrants.md`](#doc-86)
+- [87. `evidence/v0.3/campaigns/seeds/summary.md`](#doc-87)
+- [88. `evidence/v0.3/campaigns/split_envelope_design/README.md`](#doc-88)
+- [89. `evidence/v0.3/campaigns/stability_100x20_full/README.md`](#doc-89)
+- [90. `evidence/v0.3/campaigns/stability_100x20_full_causal/README.md`](#doc-90)
+- [91. `evidence/v0.3/campaigns/thresholds/indistinguishability.md`](#doc-91)
+- [92. `evidence/v0.3/campaigns/thresholds/parsimony.md`](#doc-92)
+- [93. `evidence/v0.3/campaigns/thresholds/rmse_floor.md`](#doc-93)
+- [94. `evidence/v0.3/campaigns/top5_uncertainty_150/README.md`](#doc-94)
+- [95. `evidence/v0.3/campaigns/v3_1_confirmation_r2_replay/README.md`](#doc-95)
+- [96. `evidence/v0.3/campaigns/v3_1_confirmation_replay/README.md`](#doc-96)
+- [97. `evidence/v0.3/campaigns/v3_1_final_test_replay/README.md`](#doc-97)
+- [98. `evidence/v0.3/campaigns/v3_confirmation/README.md`](#doc-98)
+- [99. `evidence/v0.3/campaigns/weighting/summary.md`](#doc-99)
+- [100. `models/README.md`](#doc-100)
+- [101. `paper/FINAL_NUMBERS.md`](#doc-101)
+- [102. `paper/MANUSCRIPT.md`](#doc-102)
+- [103. `paper/SUPPLEMENT.md`](#doc-103)
+- [104. `paper/audits/CLAIM_MATRIX.md`](#doc-104)
+- [105. `paper/audits/DENOMINATORS.md`](#doc-105)
+- [106. `paper/audits/EQUATION_AUDIT.md`](#doc-106)
+- [107. `paper/audits/RELEASE_AUDIT.md`](#doc-107)
+- [108. `paper/evidence/development_large/README.md`](#doc-108)
+- [109. `paper/evidence/external_controls/README.md`](#doc-109)
+- [110. `paper/evidence/external_controls/autoeis_same_topology/comparison.md`](#doc-110)
+- [111. `paper/evidence/external_controls/equal_compute_14/README.md`](#doc-111)
+- [112. `paper/evidence/external_controls/impedancepy_same_topology/comparison.md`](#doc-112)
+- [113. `paper/evidence/identifiability_pilot/summary.md`](#doc-113)
+- [114. `paper/evidence/identifiability_states/README.md`](#doc-114)
+- [115. `paper/evidence/internal_baselines/refit/summary.md`](#doc-115)
+- [116. `paper/evidence/internal_baselines/refit_development_confirmation/summary.md`](#doc-116)
+- [117. `paper/evidence/internal_baselines/refit_holdout/summary.md`](#doc-117)
+- [118. `paper/evidence/negative/README.md`](#doc-118)
+- [119. `paper/evidence/negative/abstention/README.md`](#doc-119)
+- [120. `paper/evidence/negative/adaptive_budget/README.md`](#doc-120)
+- [121. `paper/evidence/negative/calibration/README.md`](#doc-121)
+- [122. `paper/evidence/negative/drt_alternatives/README.md`](#doc-122)
+- [123. `paper/evidence/negative/drt_methods/README.md`](#doc-123)
+- [124. `paper/evidence/negative/drt_selectors/README.md`](#doc-124)
+- [125. `paper/evidence/negative/integrated/README.md`](#doc-125)
+- [126. `paper/evidence/negative/risk_coverage/README.md`](#doc-126)
+- [127. `paper/evidence/negative/topology_bootstrap/README.md`](#doc-127)
+- [128. `paper/evidence/negative/topology_calibration/README.md`](#doc-128)
+- [129. `paper/evidence/parsimony/README.md`](#doc-129)
+- [130. `paper/evidence/reevaluation/README.md`](#doc-130)
+- [131. `paper/evidence/reevaluation/certified_references.md`](#doc-131)
+- [132. `paper/evidence/reevaluation/thresholds/README.md`](#doc-132)
+- [133. `paper/evidence/reevaluation/thresholds/parsimony.md`](#doc-133)
+- [134. `paper/evidence/reevaluation/thresholds/rmse_floor.md`](#doc-134)
+- [135. `paper/evidence/robustness/candidates/README.md`](#doc-135)
+- [136. `paper/evidence/robustness/jacobian/README.md`](#doc-136)
+- [137. `paper/evidence/robustness/multistart/summary.md`](#doc-137)
+- [138. `paper/evidence/robustness/seeds/README.md`](#doc-138)
+- [139. `paper/evidence/robustness/weighting/README.md`](#doc-139)
+- [140. `paper/evidence/robustness/weighting/summary.md`](#doc-140)
+- [141. `paper/evidence/split_envelope_design/README.md`](#doc-141)
+- [142. `paper/evidence/stability_100x20_full/README.md`](#doc-142)
+- [143. `paper/evidence/stability_design/README.md`](#doc-143)
+- [144. `paper/evidence/stability_replication/README.md`](#doc-144)
+- [145. `paper/evidence/top5_uncertainty_150/README.md`](#doc-145)
+- [146. `paper/figures/final/README.md`](#doc-146)
+- [147. `paper/manifests/sealed-originals/README.md`](#doc-147)
+- [148. `paper/protocols/test-3/DEVELOPMENT.md`](#doc-148)
+- [149. `paper/protocols/test-3/DEVIATIONS.md`](#doc-149)
+- [150. `paper/protocols/test-3/PROTOCOL.md`](#doc-150)
+- [151. `paper/submission/author_contributions.md`](#doc-151)
+- [152. `paper/submission/checklist.md`](#doc-152)
+- [153. `paper/submission/code_availability.md`](#doc-153)
+- [154. `paper/submission/conflict_of_interest.md`](#doc-154)
+- [155. `paper/submission/cover_letter.md`](#doc-155)
+- [156. `paper/submission/data_availability.md`](#doc-156)
+- [157. `paper/submission/graphical_abstract.md`](#doc-157)
+- [158. `paper/submission/highlights.md`](#doc-158)
+- [159. `paper/tables/final/README.md`](#doc-159)
+- [160. `paper/tables/final/table01_datasets.md`](#doc-160)
+- [161. `paper/tables/final/table02_configuration.md`](#doc-161)
+- [162. `paper/tables/final/table03_evaluation_history.md`](#doc-162)
+- [163. `paper/tables/final/table04_stability.md`](#doc-163)
+- [164. `paper/tables/final/table05_starts.md`](#doc-164)
+- [165. `paper/tables/final/table06_prediction.md`](#doc-165)
+- [166. `paper/tables/final/table07_confirmations.md`](#doc-166)
+- [167. `paper/tables/final/table08_identifiability.md`](#doc-167)
+- [168. `paper/tables/final/table09_drt.md`](#doc-168)
+- [169. `paper/tables/final/table10_external.md`](#doc-169)
+- [170. `paper/tables/final/table11_negative.md`](#doc-170)
+- [171. `paper/tables/final/table12_claims.md`](#doc-171)
+- [172. `python/README.md`](#doc-172)
+- [173. `reproduction/EXPECTED_OUTPUTS.md`](#doc-173)
+- [174. `reproduction/README.md`](#doc-174)
+- [175. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`](#doc-175)
+- [176. `scripts/corpus/legacy/README.md`](#doc-176)
+- [177. `scripts/evaluation/README.md`](#doc-177)
 
 ## Workspace rules and overview
 
@@ -1160,7 +1164,184 @@ Three families lose exact Top-1 hits: `zarc2_w` (19 → 15), `randles_ws` (31 �
 ---
 
 <a id="doc-07"></a>
-### 07. `docs/INDEX.md`
+### 07. `docs/HANDOFF_ENGINE_REVISION.md`
+
+**Path:** `docs/HANDOFF_ENGINE_REVISION.md`  
+**Size:** 7635 bytes · **Lines:** 168 · **SHA-256:** `9290cd01e0b6563863e754b69971787a60a163e6cf06edf51a2c0abc17d49d02`
+
+# Handoff — engine revision and sealed test 3
+
+How to continue the engine revision on another machine. Read first:
+* `paper/protocols/test-3/PROTOCOL.md`: the pre-registered test;
+* `paper/protocols/test-3/DEVIATIONS.md`;
+* `paper/protocols/test-3/DEVELOPMENT.md`: results, decisions and rejected
+  hypotheses.
+
+## 1. Where things stand (2026-11-05)
+
+* **The paper text** is corrected to what the evidence supports (commits
+  `79e483d` to `c327efb`). It still describes the paper engine (binary
+  `24fb7709…`).
+* **Sealed test 3, phase 1** is done. The sample was frozen and pushed before
+  any engine change (`d2ac27e` and `10bb29f`, pushed at 15:54:25 UTC).
+* **Phase 2 is pending.** It binds the candidate binary hash and the analysis
+  script in a separate commit, pushed before the opening.
+* **The engine revision** is in progress on `main`:
+  * c5 = `d6e7487`;
+  * development tooling = `7db3061`;
+  * these docs = the commit that adds this file.
+* **The test baseline** is the frozen paper binary `24fb7709…`, which exists
+  only on the evaluation machine (Xeon). It is not rebuilt.
+
+## 2. Rules that must not be broken
+
+`PROTOCOL.md` §4:
+* **Never run any engine** on the sealed synthetic draw
+  (`paper/manifests/test-3/synthetic/`), on **any** spectrum of the four new
+  banks (`soec-graz-stack`, `pouch-wind-64ah`, `perovskite-urjc`,
+  `metsupercap-edlc`, sampled or not), or on the sampled U spectra listed in
+  `paper/manifests/test-3-manifest.json`.
+* **Do not inspect their contents** beyond format checks.
+* **Use the guarded tools.** `scripts/test3/dev_stability.py` refuses sealed
+  spectra; `scripts/test3/synthetic.py --seed` refuses the sealed seed.
+* **Record departures.** Any departure from the protocol goes to
+  `DEVIATIONS.md` before the opening.
+* **E5 stays as pre-registered** (author's decision). Do not change gates or
+  populations.
+
+## 3. Set up the new machine
+
+```bash
+git clone https://github.com/jigonzalez930209/eis-infer-paper.git
+cd eis-infer-paper
+scripts/setup_envs.sh                     # .venv/paper and .venv/autoeis (uv)
+uv pip install --python .venv/autoeis/bin/python statsmodels openpyxl   # endpoint checks, one adapter
+cargo build --release -p eis-pipeline --bin eis
+cargo test --workspace                    # 488 tests on 2026-11-05
+make check                                # paper gates
+```
+
+The working session used these versions:
+* numpy 2.5.4 and scipy 1.18.1;
+* pyimpspec 5.2.0, statsmodels 0.15.0 and openpyxl 3.1.5;
+* the stable Rust toolchain.
+
+The sealed synthetic draw regenerates byte-exact with them. It never has to
+be regenerated, because the files and their SHA-256 are committed.
+
+### The evaluation mirror
+
+The scripts read the spectra from a mirror. On the original laptop it lives
+at `~/eis-mirror-v03`, 5.1 GB, of which `benchmarks/` is 647 MB and
+`data/real/` holds the raw sources.
+
+Two ways to get it:
+
+1. **Copy it** from the laptop (simplest):
+   `rsync -a ~/eis-mirror-v03/ <new>:~/eis-mirror-v03/`.
+2. **Rebuild it** from the v0.2 archive, following
+   `scripts/campaigns_v03/CAMPAIGN_PLAN.md`
+   (`setup_mirror.py --archive … --mirror …`). Then rebuild the four new banks:
+
+   ```bash
+   ln -s ~/eis-mirror-v03/data data                     # adapters read data/real
+   python3 scripts/test3/fetch_sources.py               # checksummed downloads
+   for b in soec-graz-stack pouch-wind-64ah perovskite-urjc metsupercap-edlc; do
+     .venv/autoeis/bin/python -m scripts.adapters $b --out ~/eis-mirror-v03/benchmarks/$b
+   done
+   ```
+
+   The adapters only parse and check signs; they run no engine. Every
+   sampled spectrum carries the SHA-256 of its points in
+   `test-3-manifest.json`. The opening script (still to be written, step 5)
+   must verify them and refuse any mismatch, as `prospective_test.py` did.
+
+Environment variables used by the development scripts:
+
+```bash
+export EIS_MIRROR=~/eis-mirror-v03
+export EIS_DEV_WORK=~/eis-dev-work        # any scratch directory
+```
+
+### The development baseline
+
+Build the paper engine's sources once, to compare the candidate against:
+
+```bash
+git worktree add /tmp/eis-baseline 10bb29f
+(cd /tmp/eis-baseline && cargo build --release -p eis-pipeline --bin eis)
+cp /tmp/eis-baseline/target/release/eis $EIS_DEV_WORK/eis-baseline
+```
+
+## 4. Reproduce the development results
+
+```bash
+cp target/release/eis $EIS_DEV_WORK/eis-c5
+# synthetic endpoints (validation draw only)
+.venv/autoeis/bin/python -I scripts/test3/synthetic.py --draw validation --out $EIS_DEV_WORK/s3val
+python3 scripts/test3/runs.py dev-synthetic --binary $EIS_DEV_WORK/eis-c5 --name c5 \
+  --draw $EIS_DEV_WORK/s3val --workers 4 --baseline baseline --baseline-binary $EIS_DEV_WORK/eis-baseline
+# seed stability (dev-A, 11 seeds, full mode)
+python3 scripts/test3/dev_stability.py run --binary $EIS_DEV_WORK/eis-c5 --name c5-A \
+  --spectra paper/protocols/test-3/development/devA.txt --seeds 42,1,2,3,4,5,6,7,8,9,10 \
+  --mode full --workers 4
+python3 scripts/test3/dev_stability.py summary --name c5-A --aicc-tolerance 0.5
+```
+
+Run time on a 12-thread laptop:
+* one full-mode run takes about 3 s;
+* a 330-spectrum synthetic pass takes about 10 min;
+* 50 × 11 stability runs take about 15 min.
+
+## 5. Next steps, in order
+
+1. **Confirm c5 on a second synthetic draw** (seed 772201944):
+   `synthetic.py --draw validation --seed 772201944`. Then repeat
+   `dev-synthetic`. E1, E3, E4 and E8 must hold there too, or the cascade
+   rules are tuned to one draw.
+2. **Target 1, seed stability (E2), the main open problem.**
+   * Stronger neighbourhood search (`--neighbour-rounds 4 --neighbour-starts
+     1024`) and 4 096 starts each gave 16/20, against 15/20, on dev-A20; that
+     is not significant.
+   * The remaining cause is a better circuit two edits away that only some
+     seeds reach.
+   * Candidates to try, on dev-A then dev-B:
+     * deterministic multi-round exploration until the leader stops changing;
+     * full-budget fits for second-round neighbours;
+     * seeding the neighbourhood from every support-set model, not only the
+       top 3.
+   * Measure the CPU cost each time.
+3. **Target 4, coverage.**
+   * Check the Kramers–Kronig band on already-opened measured spectra: the
+     replay of the first prospective sample (`paper/evidence/prospective-test-replay/`),
+     whose 9 `zhu-zenodo` failures are low-frequency only.
+   * Check that coverage on the measured development banks does not fall
+     (E6/E7 non-inferiority).
+4. **Re-run dev-B** with the final candidate (once, at the end).
+5. **Phase 2 of the seal.** Write `scripts/test3/bind.py` (binds the candidate
+   hash) and `scripts/test3/analyse.py` (calls `runs.py` and `endpoints.py`
+   for S, M, U and the stability subset, with both binaries). Commit and push
+   both, then open on the evaluation machine with the `24fb7709…` baseline.
+6. **Update the paper** with the test-3 outcome, whichever way the gates go,
+   and correct §2.2 (Randles).
+
+## 6. Pitfalls already met
+
+* MetSuperCap files use a decimal comma in some tables and lab-specific
+  Im(Z) signs (INRIM −Im, WE +Im). The adapter asserts both; do not relax the
+  assertions.
+* The development harness used to compare selected circuits as raw strings
+  outside the Top-5, which counted aliases (`L0-R0-…` versus `R0-L0-…`) as
+  instability. It now uses `reports.canonical`, like E2.
+* `synthetic.py` fails for some seeds (three separated arcs in a ~2-decade
+  band). Pick another development seed; do not change the generator.
+* Before acting on a hypothesis about the engine, verify it in the code.
+  "Screening exhausts the budget" looked right and was false.
+
+---
+
+<a id="doc-08"></a>
+### 08. `docs/INDEX.md`
 
 **Path:** `docs/INDEX.md`  
 **Size:** 7746 bytes · **Lines:** 124 · **SHA-256:** `9cddb3af6839e7f43c6eaabe13c0daa3a5ddf5b900276660489a3e915a136373`
@@ -1292,8 +1473,8 @@ metadata and several text contradictions (see the commit history).
 
 ---
 
-<a id="doc-08"></a>
-### 08. `docs/LIMITATIONS.md`
+<a id="doc-09"></a>
+### 09. `docs/LIMITATIONS.md`
 
 **Path:** `docs/LIMITATIONS.md`  
 **Size:** 7657 bytes · **Lines:** 142 · **SHA-256:** `7eec5824dfcab4baf4e9314710c3c38011a576ff66a1b9ef59dc4a3a2659bd18`
@@ -1443,8 +1624,8 @@ the published evidence record.
 
 ---
 
-<a id="doc-09"></a>
-### 09. `docs/METHOD.md`
+<a id="doc-10"></a>
+### 10. `docs/METHOD.md`
 
 **Path:** `docs/METHOD.md`  
 **Size:** 12267 bytes · **Lines:** 259 · **SHA-256:** `d3d7d35e86db11a0dd11611d3be5d99631a493aa26d2a46b109db07c77e8c4cf`
@@ -1711,8 +1892,8 @@ identifiability. The complete boundary is in `docs/LIMITATIONS.md` and
 
 ---
 
-<a id="doc-10"></a>
-### 10. `docs/MULTISEED_CONSENSUS_PROTOCOL.md`
+<a id="doc-11"></a>
+### 11. `docs/MULTISEED_CONSENSUS_PROTOCOL.md`
 
 **Path:** `docs/MULTISEED_CONSENSUS_PROTOCOL.md`  
 **Size:** 5612 bytes · **Lines:** 146 · **SHA-256:** `f6f0dcf535b9cd8c137537963d17550c1013f9fb1fd0c320d8b0215c4b160807`
@@ -1866,8 +2047,8 @@ top-1.
 
 ---
 
-<a id="doc-11"></a>
-### 11. `docs/PENDING_TASKS.md`
+<a id="doc-12"></a>
+### 12. `docs/PENDING_TASKS.md`
 
 **Path:** `docs/PENDING_TASKS.md`  
 **Size:** 5040 bytes · **Lines:** 47 · **SHA-256:** `163ee0c574d28717659db351b62fa48084a62629bca683393a1376631c18cc8f`
@@ -1922,8 +2103,8 @@ not in the repository), **done** (kept for the record).
 
 ---
 
-<a id="doc-12"></a>
-### 12. `docs/REPRODUCIBILITY.md`
+<a id="doc-13"></a>
+### 13. `docs/REPRODUCIBILITY.md`
 
 **Path:** `docs/REPRODUCIBILITY.md`  
 **Size:** 5033 bytes · **Lines:** 130 · **SHA-256:** `d9f1ac5813865e753c0f55b0046898a0d0953b12f5a04878d23f3a43c71db8cf`
@@ -2063,8 +2244,8 @@ was opened, do not rescore it: open a new version with a new set.
 
 ## Other documents
 
-<a id="doc-13"></a>
-### 13. `CONTRIBUTING.md`
+<a id="doc-14"></a>
+### 14. `CONTRIBUTING.md`
 
 **Path:** `CONTRIBUTING.md`  
 **Size:** 1666 bytes · **Lines:** 48 · **SHA-256:** `63a4e42a0c2446e85ea4a4c486fd7dca2d60530cc28565d3a8beef2499614998`
@@ -2120,8 +2301,8 @@ Every commit must leave the workspace green.
 
 ---
 
-<a id="doc-14"></a>
-### 14. `corpus/DATASET-README.md`
+<a id="doc-15"></a>
+### 15. `corpus/DATASET-README.md`
 
 **Path:** `corpus/DATASET-README.md`  
 **Size:** 1467 bytes · **Lines:** 48 · **SHA-256:** `dd5489529ae7b6223e2ae4c5504eaeafe3e7b9796576e46831c6e5f7b0cf64ed`
@@ -2177,8 +2358,8 @@ Cite the Zenodo record shown on the record page.
 
 ---
 
-<a id="doc-15"></a>
-### 15. `corpus/DOI.md`
+<a id="doc-16"></a>
+### 16. `corpus/DOI.md`
 
 **Path:** `corpus/DOI.md`  
 **Size:** 608 bytes · **Lines:** 22 · **SHA-256:** `3ecbe3f80c4bb74fb36b63e8cb810636daa8f7b4aa9144a9b7fff549213a3eed`
@@ -2208,8 +2389,8 @@ Generated by `scripts/corpus/collect_doi.py` from
 
 ---
 
-<a id="doc-16"></a>
-### 16. `corpus/FORMAT.md`
+<a id="doc-17"></a>
+### 17. `corpus/FORMAT.md`
 
 **Path:** `corpus/FORMAT.md`  
 **Size:** 2054 bytes · **Lines:** 63 · **SHA-256:** `c755a5b490bb9dd4fe62ffc236adc7def8d9455b09f56b8482c31e91028dc355`
@@ -2280,8 +2461,8 @@ python tools/validate_corpus.py
 
 ---
 
-<a id="doc-17"></a>
-### 17. `corpus/LICENSE-NOTES.md`
+<a id="doc-18"></a>
+### 18. `corpus/LICENSE-NOTES.md`
 
 **Path:** `corpus/LICENSE-NOTES.md`  
 **Size:** 11282 bytes · **Lines:** 62 · **SHA-256:** `5d704c45aab2b603b23f59febe9ec60f6771b729c588e5f3ea653c0c8cc7794b`
@@ -2351,8 +2532,8 @@ project and is covered by the repository licence (MIT OR Apache-2.0).
 
 ---
 
-<a id="doc-18"></a>
-### 18. `corpus/PROVENANCE.md`
+<a id="doc-19"></a>
+### 19. `corpus/PROVENANCE.md`
 
 **Path:** `corpus/PROVENANCE.md`  
 **Size:** 13111 bytes · **Lines:** 74 · **SHA-256:** `fa8f24f59bbc0905e062fd8832f5d7056bb575c4556b2f97f1bac628233692ec`
@@ -2434,8 +2615,8 @@ their own SHA-256 values in `manifest.json` and in `CHECKSUMS.txt`.
 
 ---
 
-<a id="doc-19"></a>
-### 19. `corpus/README.md`
+<a id="doc-20"></a>
+### 20. `corpus/README.md`
 
 **Path:** `corpus/README.md`  
 **Size:** 3180 bytes · **Lines:** 83 · **SHA-256:** `8674c47a0dd952c7dcb909b942d50b0d75b87b8f671faa1ef3695d101aef0069`
@@ -2526,8 +2707,8 @@ components and are **not** separate citations; they are recorded under
 
 ---
 
-<a id="doc-20"></a>
-### 20. `corpus/ZENODO.md`
+<a id="doc-21"></a>
+### 21. `corpus/ZENODO.md`
 
 **Path:** `corpus/ZENODO.md`  
 **Size:** 2258 bytes · **Lines:** 71 · **SHA-256:** `34541b68d9a24d6f3762b38210fdc92d21dcf905764e9b27ea8f0d8c0b5825c8`
@@ -2606,8 +2787,8 @@ support request for their removal is drafted in
 
 ---
 
-<a id="doc-21"></a>
-### 21. `corpus/legacy/COMPONENTS.md`
+<a id="doc-22"></a>
+### 22. `corpus/legacy/COMPONENTS.md`
 
 **Path:** `corpus/legacy/COMPONENTS.md`  
 **Size:** 1032 bytes · **Lines:** 16 · **SHA-256:** `775b31164f0025dc5b1f471f5ac4458bfb86a7d7a5be89a81c53e8b7ef696c79`
@@ -2631,8 +2812,8 @@ here only as provenance and as candidates for removal by Zenodo support.
 
 ---
 
-<a id="doc-22"></a>
-### 22. `corpus/legacy/DELETION-REQUEST.md`
+<a id="doc-23"></a>
+### 23. `corpus/legacy/DELETION-REQUEST.md`
 
 **Path:** `corpus/legacy/DELETION-REQUEST.md`  
 **Size:** 1625 bytes · **Lines:** 34 · **SHA-256:** `57a76be5ace439d89d5257b8823573dce6b56c2ddda8df83e4f5f0f3ed2a75f8`
@@ -2674,8 +2855,8 @@ Thank you.
 
 ---
 
-<a id="doc-23"></a>
-### 23. `corpus/legacy/DOIS-raw.md`
+<a id="doc-24"></a>
+### 24. `corpus/legacy/DOIS-raw.md`
 
 **Path:** `corpus/legacy/DOIS-raw.md`  
 **Size:** 1339 bytes · **Lines:** 16 · **SHA-256:** `8ee0eddd6ccb5577a8cb8a97276f2054fad6d708010988a5f97158f7556d2c99`
@@ -2699,8 +2880,8 @@ Generated by `scripts/corpus/collect_dois.py` from `corpus/zenodo/*-deposit.json
 
 ---
 
-<a id="doc-24"></a>
-### 24. `corpus/legacy/LICENSE-NOTES-raw.md`
+<a id="doc-25"></a>
+### 25. `corpus/legacy/LICENSE-NOTES-raw.md`
 
 **Path:** `corpus/legacy/LICENSE-NOTES-raw.md`  
 **Size:** 9003 bytes · **Lines:** 63 · **SHA-256:** `115686ac3d02a600945c62dafe45cc0bb58d0e522a2b081613f08ae5324a7abe`
@@ -2771,8 +2952,8 @@ Each bank manifest records the upstream identifier and file hashes. The table be
 
 ---
 
-<a id="doc-25"></a>
-### 25. `corpus/legacy/README.md`
+<a id="doc-26"></a>
+### 26. `corpus/legacy/README.md`
 
 **Path:** `corpus/legacy/README.md`  
 **Size:** 1215 bytes · **Lines:** 25 · **SHA-256:** `21557747b82c13a7e40f2c63776b1ccfdfeca306f967f19e36eb6c85421c3b86`
@@ -2805,8 +2986,8 @@ notes. It does not redistribute the raw source archives.
 
 ---
 
-<a id="doc-26"></a>
-### 26. `corpus/legacy/REASSEMBLE-raw.md`
+<a id="doc-27"></a>
+### 27. `corpus/legacy/REASSEMBLE-raw.md`
 
 **Path:** `corpus/legacy/REASSEMBLE-raw.md`  
 **Size:** 493 bytes · **Lines:** 14 · **SHA-256:** `d8e31d39d27b7e5c7c789a19baff49cc046628b4700c145f25d753424360e9ef`
@@ -2828,8 +3009,8 @@ in the corresponding `.sha256` file and in `corpus/archives.json`.
 
 ---
 
-<a id="doc-27"></a>
-### 27. `corpus/legacy/zenodo/complete-readme.md`
+<a id="doc-28"></a>
+### 28. `corpus/legacy/zenodo/complete-readme.md`
 
 **Path:** `corpus/legacy/zenodo/complete-readme.md`  
 **Size:** 1654 bytes · **Lines:** 47 · **SHA-256:** `6b0fc7f6be0c88c7777b508f9e23c6f9ac01ba1957d95eea003606b9c8062b09`
@@ -2884,8 +3065,8 @@ review; public with the library release).
 
 ---
 
-<a id="doc-28"></a>
-### 28. `datasets/README.md`
+<a id="doc-29"></a>
+### 29. `datasets/README.md`
 
 **Path:** `datasets/README.md`  
 **Size:** 4525 bytes · **Lines:** 92 · **SHA-256:** `24f47326502d257cb1ee21adc3163fbdd21398df02fdd40e1502cf8ef1aed584`
@@ -2985,8 +3166,8 @@ for the deposit metadata.
 
 ---
 
-<a id="doc-29"></a>
-### 29. `docs-site/README.md`
+<a id="doc-30"></a>
+### 30. `docs-site/README.md`
 
 **Path:** `docs-site/README.md`  
 **Size:** 1415 bytes · **Lines:** 31 · **SHA-256:** `cfbff4d6d99930a9c3ae3e356ea7ba890a1c0ff72395df9b1cb70e9ec3b2f5b1`
@@ -3025,8 +3206,8 @@ Never edit these by hand; `npm run gen` rewrites them:
 
 ---
 
-<a id="doc-30"></a>
-### 30. `docs-site/algorithms/candidates.md`
+<a id="doc-31"></a>
+### 31. `docs-site/algorithms/candidates.md`
 
 **Path:** `docs-site/algorithms/candidates.md`  
 **Size:** 2672 bytes · **Lines:** 50 · **SHA-256:** `3f7e99d69b905ad6c6446fe0967f8812ceef0bd5f5f4ca739b3b524ab4efee43`
@@ -3084,8 +3265,8 @@ decades, CPE exponents to [0.05, 1]) and the fit is polished again.
 
 ---
 
-<a id="doc-31"></a>
-### 31. `docs-site/algorithms/circuit-dsl.md`
+<a id="doc-32"></a>
+### 32. `docs-site/algorithms/circuit-dsl.md`
 
 **Path:** `docs-site/algorithms/circuit-dsl.md`  
 **Size:** 3261 bytes · **Lines:** 73 · **SHA-256:** `cd72e1efcb88ce5ed2a1fb319fc4463216a5ea7cdd260d994608c70f16bb4273`
@@ -3166,8 +3347,8 @@ example `s(R-p(R,C)-D)` for `R0-p(R1,CPE1)-Wo1`.
 
 ---
 
-<a id="doc-32"></a>
-### 32. `docs-site/algorithms/consensus.md`
+<a id="doc-33"></a>
+### 33. `docs-site/algorithms/consensus.md`
 
 **Path:** `docs-site/algorithms/consensus.md`  
 **Size:** 1854 bytes · **Lines:** 44 · **SHA-256:** `c759aeb2a46fed098019747f0d0158cac2f790280aa4d79b589cf07c10918cc5`
@@ -3219,8 +3400,8 @@ set are rare, thanks to the nesting-consistent fitting.
 
 ---
 
-<a id="doc-33"></a>
-### 33. `docs-site/algorithms/decision.md`
+<a id="doc-34"></a>
+### 34. `docs-site/algorithms/decision.md`
 
 **Path:** `docs-site/algorithms/decision.md`  
 **Size:** 1958 bytes · **Lines:** 45 · **SHA-256:** `7ac1537f24cbb62edf26524d62acf93d44264ca2e4d5b27e195c971a1a7759db`
@@ -3273,8 +3454,8 @@ The full table with reason codes and recommended actions is in the guide:
 
 ---
 
-<a id="doc-34"></a>
-### 34. `docs-site/algorithms/drt.md`
+<a id="doc-35"></a>
+### 35. `docs-site/algorithms/drt.md`
 
 **Path:** `docs-site/algorithms/drt.md`  
 **Size:** 1845 bytes · **Lines:** 51 · **SHA-256:** `f0948c51a7e342701a8017c85eb4c93dfe3c5ad5636305a9d81663196855e68c`
@@ -3333,8 +3514,8 @@ adopted.
 
 ---
 
-<a id="doc-35"></a>
-### 35. `docs-site/algorithms/identifiability.md`
+<a id="doc-36"></a>
+### 36. `docs-site/algorithms/identifiability.md`
 
 **Path:** `docs-site/algorithms/identifiability.md`  
 **Size:** 2518 bytes · **Lines:** 60 · **SHA-256:** `61c880c5b4738f8499deb7f1b87012024e9445f194ca0728976153b030fec774`
@@ -3402,8 +3583,8 @@ sensitivity variants (weighting, truncation, robust loss) are reported in
 
 ---
 
-<a id="doc-36"></a>
-### 36. `docs-site/algorithms/index.md`
+<a id="doc-37"></a>
+### 37. `docs-site/algorithms/index.md`
 
 **Path:** `docs-site/algorithms/index.md`  
 **Size:** 2378 bytes · **Lines:** 44 · **SHA-256:** `60e5c8bbd733aa159c8665da3e75676ad1a878bd3823c1b9aab34cef4fd10d2d`
@@ -3455,8 +3636,8 @@ every denominator.
 
 ---
 
-<a id="doc-37"></a>
-### 37. `docs-site/algorithms/levenberg-marquardt.md`
+<a id="doc-38"></a>
+### 38. `docs-site/algorithms/levenberg-marquardt.md`
 
 **Path:** `docs-site/algorithms/levenberg-marquardt.md`  
 **Size:** 1963 bytes · **Lines:** 54 · **SHA-256:** `d12533ff04bb3351468e99eda6871fb5c1041ace7c7eaf024dfecb12434a8923`
@@ -3518,8 +3699,8 @@ the sensitivity analysis; the weights are recomputed at each accepted step.
 
 ---
 
-<a id="doc-38"></a>
-### 38. `docs-site/algorithms/lin-kk.md`
+<a id="doc-39"></a>
+### 39. `docs-site/algorithms/lin-kk.md`
 
 **Path:** `docs-site/algorithms/lin-kk.md`  
 **Size:** 2553 bytes · **Lines:** 65 · **SHA-256:** `0f8d5f083c9bb5f6a2391f58d75880db4b5c296ebdf63ae51f7c2ff565ad2242`
@@ -3592,8 +3773,8 @@ informative; the fit uses it only when `FitConfig::modulus_floor_ohm` is set.
 
 ---
 
-<a id="doc-39"></a>
-### 39. `docs-site/algorithms/multistart.md`
+<a id="doc-40"></a>
+### 40. `docs-site/algorithms/multistart.md`
 
 **Path:** `docs-site/algorithms/multistart.md`  
 **Size:** 2453 bytes · **Lines:** 59 · **SHA-256:** `dcf165516c40e4d992d3475c1ad131ff601a2463d8d162f6c20ec1061c789844`
@@ -3660,8 +3841,8 @@ log-uniform sampling is the production strategy.
 
 ---
 
-<a id="doc-40"></a>
-### 40. `docs-site/algorithms/neighbourhood.md`
+<a id="doc-41"></a>
+### 41. `docs-site/algorithms/neighbourhood.md`
 
 **Path:** `docs-site/algorithms/neighbourhood.md`  
 **Size:** 1900 bytes · **Lines:** 44 · **SHA-256:** `bd8c2cd9cb674ee4356ae170082e1da3dc711b5d993c4f8927d7cb977ecf1ea2`
@@ -3713,8 +3894,8 @@ stability: which equivalent variant the search reaches depends on the seed.
 
 ---
 
-<a id="doc-41"></a>
-### 41. `docs-site/algorithms/nesting.md`
+<a id="doc-42"></a>
+### 42. `docs-site/algorithms/nesting.md`
 
 **Path:** `docs-site/algorithms/nesting.md`  
 **Size:** 1616 bytes · **Lines:** 35 · **SHA-256:** `d7f75f3d10eddd642e0d1aadf26ed6949adcdbea910538ef65731ef838da08dc`
@@ -3757,8 +3938,8 @@ model.
 
 ---
 
-<a id="doc-42"></a>
-### 42. `docs-site/algorithms/prediction.md`
+<a id="doc-43"></a>
+### 43. `docs-site/algorithms/prediction.md`
 
 **Path:** `docs-site/algorithms/prediction.md`  
 **Size:** 1681 bytes · **Lines:** 46 · **SHA-256:** `9d350a5119ba25d691f77673c8a5144b977a9b4fd9289bbd17eb5625d56c4dec`
@@ -3812,8 +3993,8 @@ circuits beyond its edge.
 
 ---
 
-<a id="doc-43"></a>
-### 43. `docs-site/algorithms/quality.md`
+<a id="doc-44"></a>
+### 44. `docs-site/algorithms/quality.md`
 
 **Path:** `docs-site/algorithms/quality.md`  
 **Size:** 1911 bytes · **Lines:** 51 · **SHA-256:** `57118e080f92772804c3b7e8aab2c222ebb40546218d1cd66aa73728c7d6c17f`
@@ -3872,8 +4053,8 @@ States: `sufficient`, `marginal` (warnings, the analysis continues) and
 
 ---
 
-<a id="doc-44"></a>
-### 44. `docs-site/algorithms/ranking.md`
+<a id="doc-45"></a>
+### 45. `docs-site/algorithms/ranking.md`
 
 **Path:** `docs-site/algorithms/ranking.md`  
 **Size:** 2403 bytes · **Lines:** 61 · **SHA-256:** `d9f843b8ed0d8682487402b09e982bd8697999d1295382b5ad1b30fe41bc538f`
@@ -3942,8 +4123,8 @@ is `LibraryInsufficient`: no circuit of the library describes the data.
 
 ---
 
-<a id="doc-45"></a>
-### 45. `docs-site/api/cli-reference.md`
+<a id="doc-46"></a>
+### 46. `docs-site/api/cli-reference.md`
 
 **Path:** `docs-site/api/cli-reference.md`  
 **Size:** 14949 bytes · **Lines:** 203 · **SHA-256:** `114317351aead28d0c8781305735ebba54bbcd3d367317514c215c2e1b1903b8`
@@ -4154,8 +4335,8 @@ eis watch [OPTIONS] --input-dir <INPUT_DIR> --output-dir <OUTPUT_DIR>
 
 ---
 
-<a id="doc-46"></a>
-### 46. `docs-site/api/cli.md`
+<a id="doc-47"></a>
+### 47. `docs-site/api/cli.md`
 
 **Path:** `docs-site/api/cli.md`  
 **Size:** 2317 bytes · **Lines:** 90 · **SHA-256:** `471a18d706d12f410cc7191564d3183b421a535793569e25bf50da5835cf4c08`
@@ -4253,8 +4434,8 @@ options, or a failed verification with `--manifest`.
 
 ---
 
-<a id="doc-47"></a>
-### 47. `docs-site/api/index.md`
+<a id="doc-48"></a>
+### 48. `docs-site/api/index.md`
 
 **Path:** `docs-site/api/index.md`  
 **Size:** 2209 bytes · **Lines:** 48 · **SHA-256:** `3825dbaff7cab624a5fdf33091d09d5757fb718cf5937df32d39cb674a361330`
@@ -4310,8 +4491,8 @@ analysis.
 
 ---
 
-<a id="doc-48"></a>
-### 48. `docs-site/api/python.md`
+<a id="doc-49"></a>
+### 49. `docs-site/api/python.md`
 
 **Path:** `docs-site/api/python.md`  
 **Size:** 5459 bytes · **Lines:** 146 · **SHA-256:** `04bc0a90f151d321563d13655a7296a3707a848336c85844186f3c0376d41c20`
@@ -4465,8 +4646,8 @@ Invalid arguments raise `ValueError`; analysis failures `RuntimeError`.
 
 ---
 
-<a id="doc-49"></a>
-### 49. `docs-site/api/report-schema.md`
+<a id="doc-50"></a>
+### 50. `docs-site/api/report-schema.md`
 
 **Path:** `docs-site/api/report-schema.md`  
 **Size:** 1865 bytes · **Lines:** 35 · **SHA-256:** `22aae1f1c8e4ec994d21f957dda98ad588b5b437c07af22afd25e5505675b9e4`
@@ -4509,8 +4690,8 @@ The field-by-field reading of `report.json` is in
 
 ---
 
-<a id="doc-50"></a>
-### 50. `docs-site/api/rust/eis-core.md`
+<a id="doc-51"></a>
+### 51. `docs-site/api/rust/eis-core.md`
 
 **Path:** `docs-site/api/rust/eis-core.md`  
 **Size:** 14777 bytes · **Lines:** 477 · **SHA-256:** `874161477d81a8fe6b2d4f8eea6a2335a213d6cfdb6c440ef545baa716eeb3ba`
@@ -4995,8 +5176,8 @@ pub const MAX_ELEMENTS: usize = 64;
 
 ---
 
-<a id="doc-51"></a>
-### 51. `docs-site/api/rust/eis-fit.md`
+<a id="doc-52"></a>
+### 52. `docs-site/api/rust/eis-fit.md`
 
 **Path:** `docs-site/api/rust/eis-fit.md`  
 **Size:** 41186 bytes · **Lines:** 1044 · **SHA-256:** `33703381bf17c84e1ba71e6a8baa7f0738889f12fa2795a57d0e8584eb141672`
@@ -6048,8 +6229,8 @@ pub const CRITICAL_SEEDS: [u64; 20] = [
 
 ---
 
-<a id="doc-52"></a>
-### 52. `docs-site/api/rust/eis-pipeline.md`
+<a id="doc-53"></a>
+### 53. `docs-site/api/rust/eis-pipeline.md`
 
 **Path:** `docs-site/api/rust/eis-pipeline.md`  
 **Size:** 31973 bytes · **Lines:** 874 · **SHA-256:** `16f5051a16be066497e645870ecd557f63853d84b2646eb379a8c274a55ede36`
@@ -6931,8 +7112,8 @@ pub const STANDARD_SEEDS: [u64; 11] = [42, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 ---
 
-<a id="doc-53"></a>
-### 53. `docs-site/api/rust/index.md`
+<a id="doc-54"></a>
+### 54. `docs-site/api/rust/index.md`
 
 **Path:** `docs-site/api/rust/index.md`  
 **Size:** 1839 bytes · **Lines:** 51 · **SHA-256:** `6cf69ad3c78d35ab40212ffaa64172d415580cfb00749a2b5389970cb2cd75e8`
@@ -6991,8 +7172,8 @@ println!("{} {}", quality.usable_for_fitting, kk.status);
 
 ---
 
-<a id="doc-54"></a>
-### 54. `docs-site/api/wasm.md`
+<a id="doc-55"></a>
+### 55. `docs-site/api/wasm.md`
 
 **Path:** `docs-site/api/wasm.md`  
 **Size:** 10323 bytes · **Lines:** 278 · **SHA-256:** `ca32e961d2ef4f77bc2df4e36637e66cafa3812d2fca7aef7edb8c106f4aeb00`
@@ -7278,8 +7459,8 @@ crate in `Cargo.lock`.
 
 ---
 
-<a id="doc-55"></a>
-### 55. `docs-site/guide/configuration.md`
+<a id="doc-56"></a>
+### 56. `docs-site/guide/configuration.md`
 
 **Path:** `docs-site/guide/configuration.md`  
 **Size:** 4791 bytes · **Lines:** 77 · **SHA-256:** `34d1cf33c151205d2473bd41f3140e6fdcf42ae305bbf58d6cf0bd7a3c2e1a76`
@@ -7364,8 +7545,8 @@ adopted; the defaults above are the production configuration.
 
 ---
 
-<a id="doc-56"></a>
-### 56. `docs-site/guide/decision-states.md`
+<a id="doc-57"></a>
+### 57. `docs-site/guide/decision-states.md`
 
 **Path:** `docs-site/guide/decision-states.md`  
 **Size:** 4669 bytes · **Lines:** 43 · **SHA-256:** `e92c165c4fadfa8941f13f4c7b48f18fae6e7af41599c7596cc9f23dd41ed512`
@@ -7416,8 +7597,8 @@ this (Section 2.8).
 
 ---
 
-<a id="doc-57"></a>
-### 57. `docs-site/guide/index.md`
+<a id="doc-58"></a>
+### 58. `docs-site/guide/index.md`
 
 **Path:** `docs-site/guide/index.md`  
 **Size:** 2990 bytes · **Lines:** 71 · **SHA-256:** `2299076fe5441249149ae783bc7e4985bc1d8615f0adedb5238b1a511674c249`
@@ -7496,8 +7677,8 @@ See [Limitations](./limitations) for the complete boundary.
 
 ---
 
-<a id="doc-58"></a>
-### 58. `docs-site/guide/input-formats.md`
+<a id="doc-59"></a>
+### 59. `docs-site/guide/input-formats.md`
 
 **Path:** `docs-site/guide/input-formats.md`  
 **Size:** 3324 bytes · **Lines:** 90 · **SHA-256:** `1b71a3307e44e4f1204fbf9d60464e3ef0705a93f3f85704fcc1cd3de9e399a1`
@@ -7595,8 +7776,8 @@ when a split leaves too little) with a reason code; see
 
 ---
 
-<a id="doc-59"></a>
-### 59. `docs-site/guide/installation.md`
+<a id="doc-60"></a>
+### 60. `docs-site/guide/installation.md`
 
 **Path:** `docs-site/guide/installation.md`  
 **Size:** 3118 bytes · **Lines:** 99 · **SHA-256:** `56856b9ac4309da26aaaa9b20030fb00b4446ef45696e9b4cbf1c4f6686c0b84`
@@ -7703,8 +7884,8 @@ A successful run writes `final_report.json` and `final_report.md` to
 
 ---
 
-<a id="doc-60"></a>
-### 60. `docs-site/guide/limitations.md`
+<a id="doc-61"></a>
+### 61. `docs-site/guide/limitations.md`
 
 **Path:** `docs-site/guide/limitations.md`  
 **Size:** 1437 bytes · **Lines:** 29 · **SHA-256:** `24b2c30903968833091b97ee87cd48658d0f144038d90bfd3abfef96840fb01f`
@@ -7741,8 +7922,8 @@ the synthetic top-1 truth in validation.
 
 ---
 
-<a id="doc-61"></a>
-### 61. `docs-site/guide/multiseed.md`
+<a id="doc-62"></a>
+### 62. `docs-site/guide/multiseed.md`
 
 **Path:** `docs-site/guide/multiseed.md`  
 **Size:** 1653 bytes · **Lines:** 50 · **SHA-256:** `0a8c3b4dd1c3bec100b16c5ef1a6a998301c7e71e6f61ced878896bb1194aab7`
@@ -7800,8 +7981,8 @@ refitting.
 
 ---
 
-<a id="doc-62"></a>
-### 62. `docs-site/guide/outputs.md`
+<a id="doc-63"></a>
+### 63. `docs-site/guide/outputs.md`
 
 **Path:** `docs-site/guide/outputs.md`  
 **Size:** 5689 bytes · **Lines:** 84 · **SHA-256:** `c1654910eb01d05816961ffd0f2a8464206d55b59432f5854ad2e213b6986e4f`
@@ -7893,8 +8074,8 @@ that would help most. They are read from the evidence, not from a template.
 
 ---
 
-<a id="doc-63"></a>
-### 63. `docs-site/guide/quick-start.md`
+<a id="doc-64"></a>
+### 64. `docs-site/guide/quick-start.md`
 
 **Path:** `docs-site/guide/quick-start.md`  
 **Size:** 3657 bytes · **Lines:** 108 · **SHA-256:** `709af4d6baa3226ea2ddc07a70004a38202adb07bf4937317ee44ef9d93f05cf`
@@ -8010,8 +8191,8 @@ See the [WebAssembly API](/api/wasm) for the full contract.
 
 ---
 
-<a id="doc-64"></a>
-### 64. `docs-site/guide/reproducibility.md`
+<a id="doc-65"></a>
+### 65. `docs-site/guide/reproducibility.md`
 
 **Path:** `docs-site/guide/reproducibility.md`  
 **Size:** 1273 bytes · **Lines:** 37 · **SHA-256:** `17e6c43291de747d87f8255ab918e39d72323ba783859350230dced42d10cd9c`
@@ -8056,8 +8237,8 @@ between runs by design; everything scientific is identical.
 
 ---
 
-<a id="doc-65"></a>
-### 65. `docs-site/guide/splits.md`
+<a id="doc-66"></a>
+### 66. `docs-site/guide/splits.md`
 
 **Path:** `docs-site/guide/splits.md`  
 **Size:** 1610 bytes · **Lines:** 37 · **SHA-256:** `3f05eada04aa46371d57986e2a28c3b1b7df5fdb62456295fe8ce13526c053d8`
@@ -8102,8 +8283,8 @@ Tails are extrapolations: report them separately from in-band schemes.
 
 ---
 
-<a id="doc-66"></a>
-### 66. `docs-site/guide/troubleshooting.md`
+<a id="doc-67"></a>
+### 67. `docs-site/guide/troubleshooting.md`
 
 **Path:** `docs-site/guide/troubleshooting.md`  
 **Size:** 1675 bytes · **Lines:** 42 · **SHA-256:** `b0e2c61f226985405b629443509332782bf90e638d7c3074b08d04ef3d5f4c21`
@@ -8153,8 +8334,8 @@ The `wasm-bindgen` CLI must have the same version as the crate in
 
 ---
 
-<a id="doc-67"></a>
-### 67. `docs-site/index.md`
+<a id="doc-68"></a>
+### 68. `docs-site/index.md`
 
 **Path:** `docs-site/index.md`  
 **Size:** 2708 bytes · **Lines:** 71 · **SHA-256:** `1ce15042c82e327856179ecf8395c165ac5dd00e73dd44c45e93f0c56b11e9d9`
@@ -8233,8 +8414,8 @@ features:
 
 ---
 
-<a id="doc-68"></a>
-### 68. `docs-site/playground/index.md`
+<a id="doc-69"></a>
+### 69. `docs-site/playground/index.md`
 
 **Path:** `docs-site/playground/index.md`  
 **Size:** 40 bytes · **Lines:** 5 · **SHA-256:** `5e367e63537a7d76d461781efcd6df59fa172827852c9984a62adb49f807da2c`
@@ -8247,8 +8428,8 @@ layout: page
 
 ---
 
-<a id="doc-69"></a>
-### 69. `evidence/v0.3/README.md`
+<a id="doc-70"></a>
+### 70. `evidence/v0.3/README.md`
 
 **Path:** `evidence/v0.3/README.md`  
 **Size:** 1205 bytes · **Lines:** 18 · **SHA-256:** `ea86a086c799fc8ce0b2f0e41a0d63ca7e982f46c730ca3089a0a650c5df74ab`
@@ -8274,8 +8455,8 @@ they are a development sample, not a confirmation.
 
 ---
 
-<a id="doc-70"></a>
-### 70. `evidence/v0.3/campaigns/candidates/README.md`
+<a id="doc-71"></a>
+### 71. `evidence/v0.3/campaigns/candidates/README.md`
 
 **Path:** `evidence/v0.3/campaigns/candidates/README.md`  
 **Size:** 672 bytes · **Lines:** 20 · **SHA-256:** `df34a10bb1f203ff55557912aabd2252718f4152836d1214759fbe4a69550bbc`
@@ -8303,8 +8484,8 @@ Jaccard is the fair overlap of the *models* in the pool.
 
 ---
 
-<a id="doc-71"></a>
-### 71. `evidence/v0.3/campaigns/drt_ablation_frozen500_300/README.md`
+<a id="doc-72"></a>
+### 72. `evidence/v0.3/campaigns/drt_ablation_frozen500_300/README.md`
 
 **Path:** `evidence/v0.3/campaigns/drt_ablation_frozen500_300/README.md`  
 **Size:** 852 bytes · **Lines:** 16 · **SHA-256:** `08e4ff7caa5d099f68e64f3a6c642cd0c5dd3323811c9d8f5c2613afb69b4790`
@@ -8328,8 +8509,8 @@ enumeration; it does not remove DRT from the diagnostic report.
 
 ---
 
-<a id="doc-72"></a>
-### 72. `evidence/v0.3/campaigns/equal_compute_14/README.md`
+<a id="doc-73"></a>
+### 73. `evidence/v0.3/campaigns/equal_compute_14/README.md`
 
 **Path:** `evidence/v0.3/campaigns/equal_compute_14/README.md`  
 **Size:** 588 bytes · **Lines:** 19 · **SHA-256:** `332e34d3bffeb4a1ddf74518867bba90935948b57818825b091f33b472f3af52`
@@ -8356,8 +8537,8 @@ interchangeable. No universal speed or accuracy claim is made.
 
 ---
 
-<a id="doc-73"></a>
-### 73. `evidence/v0.3/campaigns/frequency_holdout/summary.md`
+<a id="doc-74"></a>
+### 74. `evidence/v0.3/campaigns/frequency_holdout/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/frequency_holdout/summary.md`  
 **Size:** 1110 bytes · **Lines:** 19 · **SHA-256:** `34651f9f567a6beb686b2c824fafa54e404fbb0465c427041a51405e4ef64ac9`
@@ -8384,8 +8565,8 @@ test interpolation; `high_tail` and `low_tail` test extrapolation;
 
 ---
 
-<a id="doc-74"></a>
-### 74. `evidence/v0.3/campaigns/identifiability_states/README.md`
+<a id="doc-75"></a>
+### 75. `evidence/v0.3/campaigns/identifiability_states/README.md`
 
 **Path:** `evidence/v0.3/campaigns/identifiability_states/README.md`  
 **Size:** 622 bytes · **Lines:** 20 · **SHA-256:** `55ca419bc6ba06b190eeea135dc3ab484cab489c3509514075bb7ac5a9a470aa`
@@ -8413,8 +8594,8 @@ campaign; it is `not_measured` per parameter here.
 
 ---
 
-<a id="doc-75"></a>
-### 75. `evidence/v0.3/campaigns/internal_baselines/stored_baselines.md`
+<a id="doc-76"></a>
+### 76. `evidence/v0.3/campaigns/internal_baselines/stored_baselines.md`
 
 **Path:** `evidence/v0.3/campaigns/internal_baselines/stored_baselines.md`  
 **Size:** 1338 bytes · **Lines:** 21 · **SHA-256:** `875d31156a323c5b3924ce4f12b4152ea4a6977f5de6121b649fbf7f9af705ff`
@@ -8443,8 +8624,8 @@ have no engine switch and are reported as blocked.
 
 ---
 
-<a id="doc-76"></a>
-### 76. `evidence/v0.3/campaigns/large/README.md`
+<a id="doc-77"></a>
+### 77. `evidence/v0.3/campaigns/large/README.md`
 
 **Path:** `evidence/v0.3/campaigns/large/README.md`  
 **Size:** 6695 bytes · **Lines:** 137 · **SHA-256:** `24f922debdf31cc0147dd50b2c22a78e9f8b7d0deb99bd13cd534ab41d1e21b5`
@@ -8589,8 +8770,8 @@ replication. No V2 policy is promoted by these campaigns.
 
 ---
 
-<a id="doc-77"></a>
-### 77. `evidence/v0.3/campaigns/multistart/summary.md`
+<a id="doc-78"></a>
+### 78. `evidence/v0.3/campaigns/multistart/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/multistart/summary.md`  
 **Size:** 817 bytes · **Lines:** 15 · **SHA-256:** `294d36515e646d2f5e24306f58fa109155865dc58ea861f2d281d6af0088f7e5`
@@ -8613,8 +8794,8 @@ if a lower budget loses top-1 or objective, not merely if it is faster.
 
 ---
 
-<a id="doc-78"></a>
-### 78. `evidence/v0.3/campaigns/parsimony/README.md`
+<a id="doc-79"></a>
+### 79. `evidence/v0.3/campaigns/parsimony/README.md`
 
 **Path:** `evidence/v0.3/campaigns/parsimony/README.md`  
 **Size:** 1303 bytes · **Lines:** 27 · **SHA-256:** `0d1669a07b73e3465264dc5929ff895fe2326570030fdfa82ddbe2ee6bd39ef5`
@@ -8649,8 +8830,8 @@ seeds require separate campaigns.
 
 ---
 
-<a id="doc-79"></a>
-### 79. `evidence/v0.3/campaigns/predictive_large_design/summary.md`
+<a id="doc-80"></a>
+### 80. `evidence/v0.3/campaigns/predictive_large_design/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/predictive_large_design/summary.md`  
 **Size:** 1125 bytes · **Lines:** 19 · **SHA-256:** `6b35db811228168abb905ea0b537cbf2f7e9aa17e2afeab4db9fe84b21bae4fd`
@@ -8677,8 +8858,8 @@ test interpolation; `high_tail` and `low_tail` test extrapolation;
 
 ---
 
-<a id="doc-80"></a>
-### 80. `evidence/v0.3/campaigns/predictive_replication150/summary.md`
+<a id="doc-81"></a>
+### 81. `evidence/v0.3/campaigns/predictive_replication150/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/predictive_replication150/summary.md`  
 **Size:** 1127 bytes · **Lines:** 19 · **SHA-256:** `673dbfce299f5c860436af39abca60aaeb66f015a8d541916877d8615e334e3c`
@@ -8705,8 +8886,8 @@ test interpolation; `high_tail` and `low_tail` test extrapolation;
 
 ---
 
-<a id="doc-81"></a>
-### 81. `evidence/v0.3/campaigns/reevaluation/certified_references.md`
+<a id="doc-82"></a>
+### 82. `evidence/v0.3/campaigns/reevaluation/certified_references.md`
 
 **Path:** `evidence/v0.3/campaigns/reevaluation/certified_references.md`  
 **Size:** 1381 bytes · **Lines:** 19 · **SHA-256:** `86a50b4f9e10a1c91da86e19bbcdb2f4ffc5b2ccb2b0896fcd239a6557aefde5`
@@ -8733,8 +8914,8 @@ certified subset.
 
 ---
 
-<a id="doc-82"></a>
-### 82. `evidence/v0.3/campaigns/refit/summary.md`
+<a id="doc-83"></a>
+### 83. `evidence/v0.3/campaigns/refit/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/refit/summary.md`  
 **Size:** 2307 bytes · **Lines:** 24 · **SHA-256:** `5e36c685653c9c7e52c06d29312ea24656f769f27a1ef48d329474686bef6045`
@@ -8766,8 +8947,8 @@ B5 is the full pipeline.
 
 ---
 
-<a id="doc-83"></a>
-### 83. `evidence/v0.3/campaigns/refit_development_confirmation/summary.md`
+<a id="doc-84"></a>
+### 84. `evidence/v0.3/campaigns/refit_development_confirmation/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/refit_development_confirmation/summary.md`  
 **Size:** 863 bytes · **Lines:** 12 · **SHA-256:** `55d9dd8ec5183754e776765e153f09811b912cdacaf457eb302a4b66bcaf26c6`
@@ -8787,8 +8968,8 @@ B5 is the full pipeline.
 
 ---
 
-<a id="doc-84"></a>
-### 84. `evidence/v0.3/campaigns/refit_holdout/summary.md`
+<a id="doc-85"></a>
+### 85. `evidence/v0.3/campaigns/refit_holdout/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/refit_holdout/summary.md`  
 **Size:** 857 bytes · **Lines:** 12 · **SHA-256:** `679101cf36b9b49a0c2992bf36f64e77b22cf8224818ca344e45edf66f1fc9bc`
@@ -8808,8 +8989,8 @@ B5 is the full pipeline.
 
 ---
 
-<a id="doc-85"></a>
-### 85. `evidence/v0.3/campaigns/seeds/quadrants.md`
+<a id="doc-86"></a>
+### 86. `evidence/v0.3/campaigns/seeds/quadrants.md`
 
 **Path:** `evidence/v0.3/campaigns/seeds/quadrants.md`  
 **Size:** 825 bytes · **Lines:** 24 · **SHA-256:** `0bf66612c55b138d85d1c84f0388ef8812a6fc451733fd4979e84c24819ec8d2`
@@ -8841,8 +9022,8 @@ one stability score.
 
 ---
 
-<a id="doc-86"></a>
-### 86. `evidence/v0.3/campaigns/seeds/summary.md`
+<a id="doc-87"></a>
+### 87. `evidence/v0.3/campaigns/seeds/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/seeds/summary.md`  
 **Size:** 794 bytes · **Lines:** 14 · **SHA-256:** `90758e2189d1b1cae55522575a0308941648ba0aae7be11418710ecb9d094371`
@@ -8864,8 +9045,8 @@ the latter is the confirmation run if the screen shows instability.
 
 ---
 
-<a id="doc-87"></a>
-### 87. `evidence/v0.3/campaigns/split_envelope_design/README.md`
+<a id="doc-88"></a>
+### 88. `evidence/v0.3/campaigns/split_envelope_design/README.md`
 
 **Path:** `evidence/v0.3/campaigns/split_envelope_design/README.md`  
 **Size:** 733 bytes · **Lines:** 14 · **SHA-256:** `ae9fbedbc7f12d8975b0b56ede2886f989cf7930679351f508aafbd2d52c77d2`
@@ -8887,8 +9068,8 @@ The envelope is a model-disagreement band, not a calibrated interval.
 
 ---
 
-<a id="doc-88"></a>
-### 88. `evidence/v0.3/campaigns/stability_100x20_full/README.md`
+<a id="doc-89"></a>
+### 89. `evidence/v0.3/campaigns/stability_100x20_full/README.md`
 
 **Path:** `evidence/v0.3/campaigns/stability_100x20_full/README.md`  
 **Size:** 1259 bytes · **Lines:** 43 · **SHA-256:** `bdad1c30e02eecda623b65a703dabcea4d595a5e95d025efe251f4d29d3cb4da`
@@ -8939,8 +9120,8 @@ surface is the honest one for the next policy design.
 
 ---
 
-<a id="doc-89"></a>
-### 89. `evidence/v0.3/campaigns/stability_100x20_full_causal/README.md`
+<a id="doc-90"></a>
+### 90. `evidence/v0.3/campaigns/stability_100x20_full_causal/README.md`
 
 **Path:** `evidence/v0.3/campaigns/stability_100x20_full_causal/README.md`  
 **Size:** 1293 bytes · **Lines:** 33 · **SHA-256:** `8426bc5f6820aedaed48c44166a825b209be77796b4e11863c2650139fc6b9ec`
@@ -8981,8 +9162,8 @@ the production decision.
 
 ---
 
-<a id="doc-90"></a>
-### 90. `evidence/v0.3/campaigns/thresholds/indistinguishability.md`
+<a id="doc-91"></a>
+### 91. `evidence/v0.3/campaigns/thresholds/indistinguishability.md`
 
 **Path:** `evidence/v0.3/campaigns/thresholds/indistinguishability.md`  
 **Size:** 682 bytes · **Lines:** 14 · **SHA-256:** `5b09bdce5b88bfc41b6c6d74b38abada4772c1fd00f72c5981fb524a7d52e652`
@@ -9004,8 +9185,8 @@ The comparison is selected vs next distinct topology from the same stored report
 
 ---
 
-<a id="doc-91"></a>
-### 91. `evidence/v0.3/campaigns/thresholds/parsimony.md`
+<a id="doc-92"></a>
+### 92. `evidence/v0.3/campaigns/thresholds/parsimony.md`
 
 **Path:** `evidence/v0.3/campaigns/thresholds/parsimony.md`  
 **Size:** 2143 bytes · **Lines:** 22 · **SHA-256:** `19f4b92059cab1627338c63b24cbfb579c6d3d2d861985a1caea3fb8f8337d5d`
@@ -9035,8 +9216,8 @@ than the AICc leader, following the shipped rule.
 
 ---
 
-<a id="doc-92"></a>
-### 92. `evidence/v0.3/campaigns/thresholds/rmse_floor.md`
+<a id="doc-93"></a>
+### 93. `evidence/v0.3/campaigns/thresholds/rmse_floor.md`
 
 **Path:** `evidence/v0.3/campaigns/thresholds/rmse_floor.md`  
 **Size:** 1473 bytes · **Lines:** 27 · **SHA-256:** `f9d8345a731a71e37109658427526544e7959d9f68421e752b28407f84c65de7`
@@ -9071,8 +9252,8 @@ floor.
 
 ---
 
-<a id="doc-93"></a>
-### 93. `evidence/v0.3/campaigns/top5_uncertainty_150/README.md`
+<a id="doc-94"></a>
+### 94. `evidence/v0.3/campaigns/top5_uncertainty_150/README.md`
 
 **Path:** `evidence/v0.3/campaigns/top5_uncertainty_150/README.md`  
 **Size:** 601 bytes · **Lines:** 15 · **SHA-256:** `d659e5b0116cc770d804ef86a9f41d1453a6df8c83b8defcd88a695f9077f11f`
@@ -9095,8 +9276,8 @@ not enabled by default. The production selector remains the AICc path.
 
 ---
 
-<a id="doc-94"></a>
-### 94. `evidence/v0.3/campaigns/v3_1_confirmation_r2_replay/README.md`
+<a id="doc-95"></a>
+### 95. `evidence/v0.3/campaigns/v3_1_confirmation_r2_replay/README.md`
 
 **Path:** `evidence/v0.3/campaigns/v3_1_confirmation_r2_replay/README.md`  
 **Size:** 498 bytes · **Lines:** 24 · **SHA-256:** `a171e0fd501568d768ea268dc5c5403a6a467939996a6aa75c392a511c29e296`
@@ -9128,8 +9309,8 @@ Overall: **GO**
 
 ---
 
-<a id="doc-95"></a>
-### 95. `evidence/v0.3/campaigns/v3_1_confirmation_replay/README.md`
+<a id="doc-96"></a>
+### 96. `evidence/v0.3/campaigns/v3_1_confirmation_replay/README.md`
 
 **Path:** `evidence/v0.3/campaigns/v3_1_confirmation_replay/README.md`  
 **Size:** 494 bytes · **Lines:** 24 · **SHA-256:** `4fbc20b28e0b463e1bd29f29728fba6aa0c9cb9e8f6f6e07b8ae903cead08230`
@@ -9161,8 +9342,8 @@ Overall: **GO**
 
 ---
 
-<a id="doc-96"></a>
-### 96. `evidence/v0.3/campaigns/v3_1_final_test_replay/README.md`
+<a id="doc-97"></a>
+### 97. `evidence/v0.3/campaigns/v3_1_final_test_replay/README.md`
 
 **Path:** `evidence/v0.3/campaigns/v3_1_final_test_replay/README.md`  
 **Size:** 445 bytes · **Lines:** 24 · **SHA-256:** `4e49cfa9b37102a48706735e764a7a56ec3e7f0fd3c6daabfc90a98b75a03e31`
@@ -9194,8 +9375,8 @@ Overall: **GO**
 
 ---
 
-<a id="doc-97"></a>
-### 97. `evidence/v0.3/campaigns/v3_confirmation/README.md`
+<a id="doc-98"></a>
+### 98. `evidence/v0.3/campaigns/v3_confirmation/README.md`
 
 **Path:** `evidence/v0.3/campaigns/v3_confirmation/README.md`  
 **Size:** 830 bytes · **Lines:** 38 · **SHA-256:** `5361151206d6a9f446ede3ec86a97816d49172ad2800fddaa678847aadef47ca`
@@ -9241,8 +9422,8 @@ denominator. The final test is separate and must be opened once.
 
 ---
 
-<a id="doc-98"></a>
-### 98. `evidence/v0.3/campaigns/weighting/summary.md`
+<a id="doc-99"></a>
+### 99. `evidence/v0.3/campaigns/weighting/summary.md`
 
 **Path:** `evidence/v0.3/campaigns/weighting/summary.md`  
 **Size:** 711 bytes · **Lines:** 25 · **SHA-256:** `2924dedd56e63fb9e63caf607350471305b215f1265bdfe17ff203cfbc3d1c63`
@@ -9275,8 +9456,8 @@ bug: the two objectives answer different error models.
 
 ---
 
-<a id="doc-99"></a>
-### 99. `models/README.md`
+<a id="doc-100"></a>
+### 100. `models/README.md`
 
 **Path:** `models/README.md`  
 **Size:** 2350 bytes · **Lines:** 61 · **SHA-256:** `5737cdc4176ba17589ee4e4b430edd32e14bc15a071aff50d300f03e8497d8fa`
@@ -9345,8 +9526,8 @@ tests; the reference artifact above is the one used for validation.
 
 ---
 
-<a id="doc-100"></a>
-### 100. `paper/FINAL_NUMBERS.md`
+<a id="doc-101"></a>
+### 101. `paper/FINAL_NUMBERS.md`
 
 **Path:** `paper/FINAL_NUMBERS.md`  
 **Size:** 15744 bytes · **Lines:** 247 · **SHA-256:** `eb5d0644ce183f766b67694e425eecfa73f45cea11f4240679b284ad56a57b45`
@@ -9601,8 +9782,8 @@ Registry values not listed in the sections above, so that every registry row has
 
 ---
 
-<a id="doc-101"></a>
-### 101. `paper/MANUSCRIPT.md`
+<a id="doc-102"></a>
+### 102. `paper/MANUSCRIPT.md`
 
 **Path:** `paper/MANUSCRIPT.md`  
 **Size:** 51994 bytes · **Lines:** 329 · **SHA-256:** `1d0010250bc956cdb10aac093227b6627bee800492ba1ee241dfe284d78af899`
@@ -9939,8 +10120,8 @@ The Supporting Information contains the frozen configuration, per-bank tables, t
 
 ---
 
-<a id="doc-102"></a>
-### 102. `paper/SUPPLEMENT.md`
+<a id="doc-103"></a>
+### 103. `paper/SUPPLEMENT.md`
 
 **Path:** `paper/SUPPLEMENT.md`  
 **Size:** 51189 bytes · **Lines:** 840 · **SHA-256:** `0cb676c0e037586246891bc7ca3b689c1b0b6630e7861dc39c43d191708e5666`
@@ -10788,8 +10969,8 @@ is a testable invariant. A violation proves that the multistart missed B's optim
 
 ---
 
-<a id="doc-103"></a>
-### 103. `paper/audits/CLAIM_MATRIX.md`
+<a id="doc-104"></a>
+### 104. `paper/audits/CLAIM_MATRIX.md`
 
 **Path:** `paper/audits/CLAIM_MATRIX.md`  
 **Size:** 4208 bytes · **Lines:** 31 · **SHA-256:** `50a8dd1570e2cb2e033dcca2dd372b1e8e223e7459ff56020c21b002fe7f8baf`
@@ -10828,8 +11009,8 @@ and that the manuscript must not make.
 
 ---
 
-<a id="doc-104"></a>
-### 104. `paper/audits/DENOMINATORS.md`
+<a id="doc-105"></a>
+### 105. `paper/audits/DENOMINATORS.md`
 
 **Path:** `paper/audits/DENOMINATORS.md`  
 **Size:** 1050 bytes · **Lines:** 21 · **SHA-256:** `48489b86189bb736914434a73f1be7e74408c98b229b59274c73bc51e601be07`
@@ -10858,8 +11039,8 @@ different estimand and the two are not interchangeable.
 
 ---
 
-<a id="doc-105"></a>
-### 105. `paper/audits/EQUATION_AUDIT.md`
+<a id="doc-106"></a>
+### 106. `paper/audits/EQUATION_AUDIT.md`
 
 **Path:** `paper/audits/EQUATION_AUDIT.md`  
 **Size:** 3318 bytes · **Lines:** 63 · **SHA-256:** `d9ae31fc116682b724d2ac909864651bf02477fb9953a71ec81082456b0f8df4`
@@ -10930,8 +11111,8 @@ recorded against the historical draft.
 
 ---
 
-<a id="doc-106"></a>
-### 106. `paper/audits/RELEASE_AUDIT.md`
+<a id="doc-107"></a>
+### 107. `paper/audits/RELEASE_AUDIT.md`
 
 **Path:** `paper/audits/RELEASE_AUDIT.md`  
 **Size:** 2183 bytes · **Lines:** 55 · **SHA-256:** `c009b6977f96ee84e27f4afc08b369186bf625e67c32b55505660fd2486b67be`
@@ -10994,8 +11175,8 @@ recorded against the historical draft.
 
 ---
 
-<a id="doc-107"></a>
-### 107. `paper/evidence/development_large/README.md`
+<a id="doc-108"></a>
+### 108. `paper/evidence/development_large/README.md`
 
 **Path:** `paper/evidence/development_large/README.md`  
 **Size:** 6694 bytes · **Lines:** 137 · **SHA-256:** `bcba5c1b3cc8761e08b960104373c3006d8bcce7336b7de09f3b278206b5a085`
@@ -11140,8 +11321,8 @@ replication. No V2 policy is promoted by these campaigns.
 
 ---
 
-<a id="doc-108"></a>
-### 108. `paper/evidence/external_controls/README.md`
+<a id="doc-109"></a>
+### 109. `paper/evidence/external_controls/README.md`
 
 **Path:** `paper/evidence/external_controls/README.md`  
 **Size:** 1073 bytes · **Lines:** 20 · **SHA-256:** `62433b498a8ad387f607c2cb1a45995fccdd145f4d1d102f2485ad569a8059df`
@@ -11169,8 +11350,8 @@ reported as unsupported, not failed.
 
 ---
 
-<a id="doc-109"></a>
-### 109. `paper/evidence/external_controls/autoeis_same_topology/comparison.md`
+<a id="doc-110"></a>
+### 110. `paper/evidence/external_controls/autoeis_same_topology/comparison.md`
 
 **Path:** `paper/evidence/external_controls/autoeis_same_topology/comparison.md`  
 **Size:** 720 bytes · **Lines:** 17 · **SHA-256:** `b433cc1877c27850395b68115c7fc2522a6ec5ab69afec719bb8415f8589a9a7`
@@ -11195,8 +11376,8 @@ point estimate is the posterior mean, not a CNLS optimum.
 
 ---
 
-<a id="doc-110"></a>
-### 110. `paper/evidence/external_controls/equal_compute_14/README.md`
+<a id="doc-111"></a>
+### 111. `paper/evidence/external_controls/equal_compute_14/README.md`
 
 **Path:** `paper/evidence/external_controls/equal_compute_14/README.md`  
 **Size:** 588 bytes · **Lines:** 19 · **SHA-256:** `3a3a9ff8d6e0becf15c6a9577342fe7302317c548a0d9b570e78b86c6a63dd0f`
@@ -11223,8 +11404,8 @@ interchangeable. No universal speed or accuracy claim is made.
 
 ---
 
-<a id="doc-111"></a>
-### 111. `paper/evidence/external_controls/impedancepy_same_topology/comparison.md`
+<a id="doc-112"></a>
+### 112. `paper/evidence/external_controls/impedancepy_same_topology/comparison.md`
 
 **Path:** `paper/evidence/external_controls/impedancepy_same_topology/comparison.md`  
 **Size:** 2702 bytes · **Lines:** 45 · **SHA-256:** `51ffc75253b87922395b5e4391d5f8a8e4ecc95de147bf97062ac989707913af`
@@ -11277,8 +11458,8 @@ path (data-derived ranges and multistart), not the shared guess.
 
 ---
 
-<a id="doc-112"></a>
-### 112. `paper/evidence/identifiability_pilot/summary.md`
+<a id="doc-113"></a>
+### 113. `paper/evidence/identifiability_pilot/summary.md`
 
 **Path:** `paper/evidence/identifiability_pilot/summary.md`  
 **Size:** 1035 bytes · **Lines:** 27 · **SHA-256:** `07c852e92238e9d927e1bad9e72a35c01f80d3c7c04ac980ee0cc3ad90e0b1a8`
@@ -11313,8 +11494,8 @@ The pilot is a stratified sample, not the full 2 969 spectra.
 
 ---
 
-<a id="doc-113"></a>
-### 113. `paper/evidence/identifiability_states/README.md`
+<a id="doc-114"></a>
+### 114. `paper/evidence/identifiability_states/README.md`
 
 **Path:** `paper/evidence/identifiability_states/README.md`  
 **Size:** 623 bytes · **Lines:** 20 · **SHA-256:** `d188f65761932f55687448725b04eb6ab086f9e0c0dd292708c6a7f58f678d1e`
@@ -11342,8 +11523,8 @@ campaign; it is `not_measured` per parameter here.
 
 ---
 
-<a id="doc-114"></a>
-### 114. `paper/evidence/internal_baselines/refit/summary.md`
+<a id="doc-115"></a>
+### 115. `paper/evidence/internal_baselines/refit/summary.md`
 
 **Path:** `paper/evidence/internal_baselines/refit/summary.md`  
 **Size:** 2314 bytes · **Lines:** 24 · **SHA-256:** `5967b4a420d3c1c4ebd6a317d18cb023132952a5749e9a33e811d0544dea90c0`
@@ -11375,8 +11556,8 @@ B5 is the full pipeline.
 
 ---
 
-<a id="doc-115"></a>
-### 115. `paper/evidence/internal_baselines/refit_development_confirmation/summary.md`
+<a id="doc-116"></a>
+### 116. `paper/evidence/internal_baselines/refit_development_confirmation/summary.md`
 
 **Path:** `paper/evidence/internal_baselines/refit_development_confirmation/summary.md`  
 **Size:** 861 bytes · **Lines:** 12 · **SHA-256:** `5fba284c344965a154a84a4a88b84c1ad64dc7cecf2aa6b0400e19f0e76a919e`
@@ -11396,8 +11577,8 @@ B5 is the full pipeline.
 
 ---
 
-<a id="doc-116"></a>
-### 116. `paper/evidence/internal_baselines/refit_holdout/summary.md`
+<a id="doc-117"></a>
+### 117. `paper/evidence/internal_baselines/refit_holdout/summary.md`
 
 **Path:** `paper/evidence/internal_baselines/refit_holdout/summary.md`  
 **Size:** 859 bytes · **Lines:** 12 · **SHA-256:** `7ed9f2fc2111d2a88f0cf40a6b2cef415d677c3a3291a01f69a422e501201c51`
@@ -11417,8 +11598,8 @@ B5 is the full pipeline.
 
 ---
 
-<a id="doc-117"></a>
-### 117. `paper/evidence/negative/README.md`
+<a id="doc-118"></a>
+### 118. `paper/evidence/negative/README.md`
 
 **Path:** `paper/evidence/negative/README.md`  
 **Size:** 1423 bytes · **Lines:** 24 · **SHA-256:** `c2b2155ce72929217b4332561567ca88c2ca835bf7f0a387a5526c1eae0f9585`
@@ -11450,8 +11631,8 @@ controls are in `paper/evidence/autoeis_native_147/`,
 
 ---
 
-<a id="doc-118"></a>
-### 118. `paper/evidence/negative/abstention/README.md`
+<a id="doc-119"></a>
+### 119. `paper/evidence/negative/abstention/README.md`
 
 **Path:** `paper/evidence/negative/abstention/README.md`  
 **Size:** 1853 bytes · **Lines:** 40 · **SHA-256:** `f210db757a5ee7b312c8280659187833d54416fed89dd92497bea250ea26a6d8`
@@ -11499,8 +11680,8 @@ controls are in `paper/evidence/autoeis_native_147/`,
 
 ---
 
-<a id="doc-119"></a>
-### 119. `paper/evidence/negative/adaptive_budget/README.md`
+<a id="doc-120"></a>
+### 120. `paper/evidence/negative/adaptive_budget/README.md`
 
 **Path:** `paper/evidence/negative/adaptive_budget/README.md`  
 **Size:** 1494 bytes · **Lines:** 23 · **SHA-256:** `42597adc0d0b127cb19b5881883d5c755bbf0f62314a3c760c620a1c78c2e4d7`
@@ -11531,8 +11712,8 @@ none is promoted by this replay.
 
 ---
 
-<a id="doc-120"></a>
-### 120. `paper/evidence/negative/calibration/README.md`
+<a id="doc-121"></a>
+### 121. `paper/evidence/negative/calibration/README.md`
 
 **Path:** `paper/evidence/negative/calibration/README.md`  
 **Size:** 1193 bytes · **Lines:** 27 · **SHA-256:** `49444b02be5063c842747cf7a2b8eadbede9881ce3e2f8cf8456b97295ee35a0`
@@ -11567,8 +11748,8 @@ domain with the threshold frozen beforehand. Until then `calibrated = false`.
 
 ---
 
-<a id="doc-121"></a>
-### 121. `paper/evidence/negative/drt_alternatives/README.md`
+<a id="doc-122"></a>
+### 122. `paper/evidence/negative/drt_alternatives/README.md`
 
 **Path:** `paper/evidence/negative/drt_alternatives/README.md`  
 **Size:** 1241 bytes · **Lines:** 27 · **SHA-256:** `77f8faa9c4dca3d5cef6d85a391c49385632016a8a46e5f33aab4e88eda3349f`
@@ -11603,8 +11784,8 @@ reference residual ≤ 0.05.
 
 ---
 
-<a id="doc-122"></a>
-### 122. `paper/evidence/negative/drt_methods/README.md`
+<a id="doc-123"></a>
+### 123. `paper/evidence/negative/drt_methods/README.md`
 
 **Path:** `paper/evidence/negative/drt_methods/README.md`  
 **Size:** 569 bytes · **Lines:** 15 · **SHA-256:** `420b5825f56fb250c1867723a90f2fb0860c9523aef51f67fdff3354ac3bad34`
@@ -11627,8 +11808,8 @@ physical truth, and the DRT remains auxiliary/audit evidence.
 
 ---
 
-<a id="doc-123"></a>
-### 123. `paper/evidence/negative/drt_selectors/README.md`
+<a id="doc-124"></a>
+### 124. `paper/evidence/negative/drt_selectors/README.md`
 
 **Path:** `paper/evidence/negative/drt_selectors/README.md`  
 **Size:** 787 bytes · **Lines:** 17 · **SHA-256:** `53be29eb16a6e7a578261a3540b8b40992b982d62fc61f07b7eb802d2b160e23`
@@ -11653,8 +11834,8 @@ No selector is promoted: the production path remains L-curve.
 
 ---
 
-<a id="doc-124"></a>
-### 124. `paper/evidence/negative/integrated/README.md`
+<a id="doc-125"></a>
+### 125. `paper/evidence/negative/integrated/README.md`
 
 **Path:** `paper/evidence/negative/integrated/README.md`  
 **Size:** 2315 bytes · **Lines:** 56 · **SHA-256:** `268a71468ce733add58d0df21a6a06a73dbc344aaf82bf5443ad86007250a457`
@@ -11718,8 +11899,8 @@ sample. The external comparison is not joined for the same reason.
 
 ---
 
-<a id="doc-125"></a>
-### 125. `paper/evidence/negative/risk_coverage/README.md`
+<a id="doc-126"></a>
+### 126. `paper/evidence/negative/risk_coverage/README.md`
 
 **Path:** `paper/evidence/negative/risk_coverage/README.md`  
 **Size:** 1059 bytes · **Lines:** 24 · **SHA-256:** `1a825724be8540ddeb410e6dd09e470cf56c7f1560c121e9d9e383228eed5b85`
@@ -11751,8 +11932,8 @@ does not support selective prediction.
 
 ---
 
-<a id="doc-126"></a>
-### 126. `paper/evidence/negative/topology_bootstrap/README.md`
+<a id="doc-127"></a>
+### 127. `paper/evidence/negative/topology_bootstrap/README.md`
 
 **Path:** `paper/evidence/negative/topology_bootstrap/README.md`  
 **Size:** 730 bytes · **Lines:** 21 · **SHA-256:** `6214edb0517f6f0498d212c23ebe728fee4035b95ef951cbae09986391e93b3e`
@@ -11781,8 +11962,8 @@ topologies outside the stored Top-5.
 
 ---
 
-<a id="doc-127"></a>
-### 127. `paper/evidence/negative/topology_calibration/README.md`
+<a id="doc-128"></a>
+### 128. `paper/evidence/negative/topology_calibration/README.md`
 
 **Path:** `paper/evidence/negative/topology_calibration/README.md`  
 **Size:** 1110 bytes · **Lines:** 31 · **SHA-256:** `7a118bcaaa063541898f2b1a05716e2833586a494b395c13499dff6f07b5e3a7`
@@ -11821,8 +12002,8 @@ fraction stays a descriptive trust diagnostic.
 
 ---
 
-<a id="doc-128"></a>
-### 128. `paper/evidence/parsimony/README.md`
+<a id="doc-129"></a>
+### 129. `paper/evidence/parsimony/README.md`
 
 **Path:** `paper/evidence/parsimony/README.md`  
 **Size:** 1303 bytes · **Lines:** 27 · **SHA-256:** `3a1ffff24d79dd6d1c5bddb0629d1f396c77c8090d7d3233df3c0003cd4092f6`
@@ -11857,8 +12038,8 @@ seeds require separate campaigns.
 
 ---
 
-<a id="doc-129"></a>
-### 129. `paper/evidence/reevaluation/README.md`
+<a id="doc-130"></a>
+### 130. `paper/evidence/reevaluation/README.md`
 
 **Path:** `paper/evidence/reevaluation/README.md`  
 **Size:** 1596 bytes · **Lines:** 35 · **SHA-256:** `b171e9f2bd1d58ee68313325135615ed12f211858ea8b9d750ecb2f6a05d4ff5`
@@ -11901,8 +12082,8 @@ evidence claim does.
 
 ---
 
-<a id="doc-130"></a>
-### 130. `paper/evidence/reevaluation/certified_references.md`
+<a id="doc-131"></a>
+### 131. `paper/evidence/reevaluation/certified_references.md`
 
 **Path:** `paper/evidence/reevaluation/certified_references.md`  
 **Size:** 1381 bytes · **Lines:** 19 · **SHA-256:** `ab422b9579e1afae8cdbb8bf78218fecf7da2f3cb4a8be49ec4a409ce1fb3462`
@@ -11929,8 +12110,8 @@ certified subset.
 
 ---
 
-<a id="doc-131"></a>
-### 131. `paper/evidence/reevaluation/thresholds/README.md`
+<a id="doc-132"></a>
+### 132. `paper/evidence/reevaluation/thresholds/README.md`
 
 **Path:** `paper/evidence/reevaluation/thresholds/README.md`  
 **Size:** 4196 bytes · **Lines:** 85 · **SHA-256:** `8612fd32b344955d660a046cfb1560e519de1f55372d30209e969c54127ea918`
@@ -12023,8 +12204,8 @@ top-1 never falls.
 
 ---
 
-<a id="doc-132"></a>
-### 132. `paper/evidence/reevaluation/thresholds/parsimony.md`
+<a id="doc-133"></a>
+### 133. `paper/evidence/reevaluation/thresholds/parsimony.md`
 
 **Path:** `paper/evidence/reevaluation/thresholds/parsimony.md`  
 **Size:** 2129 bytes · **Lines:** 22 · **SHA-256:** `95e202ac528ff07d426c1a888670b78f96392ac311e2cbf097abff97412a7181`
@@ -12054,8 +12235,8 @@ than the AICc leader, following the shipped rule.
 
 ---
 
-<a id="doc-133"></a>
-### 133. `paper/evidence/reevaluation/thresholds/rmse_floor.md`
+<a id="doc-134"></a>
+### 134. `paper/evidence/reevaluation/thresholds/rmse_floor.md`
 
 **Path:** `paper/evidence/reevaluation/thresholds/rmse_floor.md`  
 **Size:** 1473 bytes · **Lines:** 27 · **SHA-256:** `76d530899ca50bb30d053fba9081ffb5fab694e356f1c5facea0c4bec7eb4ff0`
@@ -12090,8 +12271,8 @@ floor.
 
 ---
 
-<a id="doc-134"></a>
-### 134. `paper/evidence/robustness/candidates/README.md`
+<a id="doc-135"></a>
+### 135. `paper/evidence/robustness/candidates/README.md`
 
 **Path:** `paper/evidence/robustness/candidates/README.md`  
 **Size:** 672 bytes · **Lines:** 20 · **SHA-256:** `17e8922b5a9a478344447e112446e4bf6a420351224270aed1bc9b01d6a88c57`
@@ -12119,8 +12300,8 @@ Jaccard is the fair overlap of the *models* in the pool.
 
 ---
 
-<a id="doc-135"></a>
-### 135. `paper/evidence/robustness/jacobian/README.md`
+<a id="doc-136"></a>
+### 136. `paper/evidence/robustness/jacobian/README.md`
 
 **Path:** `paper/evidence/robustness/jacobian/README.md`  
 **Size:** 1884 bytes · **Lines:** 54 · **SHA-256:** `9cc3f66169656b9fe030d4fc296804822bb15fb7ba639625156613872feedea3`
@@ -12182,8 +12363,8 @@ one-number maximum.
 
 ---
 
-<a id="doc-136"></a>
-### 136. `paper/evidence/robustness/multistart/summary.md`
+<a id="doc-137"></a>
+### 137. `paper/evidence/robustness/multistart/summary.md`
 
 **Path:** `paper/evidence/robustness/multistart/summary.md`  
 **Size:** 813 bytes · **Lines:** 15 · **SHA-256:** `102fef2f775a45c432cd5c5e48c70a0be4c0b54cd643fcf19e6406c425b399c4`
@@ -12206,8 +12387,8 @@ if a lower budget loses top-1 or objective, not merely if it is faster.
 
 ---
 
-<a id="doc-137"></a>
-### 137. `paper/evidence/robustness/seeds/README.md`
+<a id="doc-138"></a>
+### 138. `paper/evidence/robustness/seeds/README.md`
 
 **Path:** `paper/evidence/robustness/seeds/README.md`  
 **Size:** 1262 bytes · **Lines:** 37 · **SHA-256:** `308b58ab8819d2a8f76e47e92bb8ba1fef6dcbac5747bd5eb7e0e48310dd4459`
@@ -12252,8 +12433,8 @@ consensus thresholds are diagnostic until that set exists.
 
 ---
 
-<a id="doc-138"></a>
-### 138. `paper/evidence/robustness/weighting/README.md`
+<a id="doc-139"></a>
+### 139. `paper/evidence/robustness/weighting/README.md`
 
 **Path:** `paper/evidence/robustness/weighting/README.md`  
 **Size:** 1583 bytes · **Lines:** 38 · **SHA-256:** `d2e0c8c5697c3cbbb940173a4d99d229faf99e964b7d23df61f390c7cd75fb3e`
@@ -12299,8 +12480,8 @@ higher CPR.
 
 ---
 
-<a id="doc-139"></a>
-### 139. `paper/evidence/robustness/weighting/summary.md`
+<a id="doc-140"></a>
+### 140. `paper/evidence/robustness/weighting/summary.md`
 
 **Path:** `paper/evidence/robustness/weighting/summary.md`  
 **Size:** 711 bytes · **Lines:** 25 · **SHA-256:** `159fc553cd5de530cd3d65283d2466343821751cfbf636c25e8b3de4aff08923`
@@ -12333,8 +12514,8 @@ bug: the two objectives answer different error models.
 
 ---
 
-<a id="doc-140"></a>
-### 140. `paper/evidence/split_envelope_design/README.md`
+<a id="doc-141"></a>
+### 141. `paper/evidence/split_envelope_design/README.md`
 
 **Path:** `paper/evidence/split_envelope_design/README.md`  
 **Size:** 733 bytes · **Lines:** 14 · **SHA-256:** `4b4951ba7fccf659752eaa2aed2e642dbd18fcc4a6b6a0e6e31d61e9c73e6c7b`
@@ -12356,8 +12537,8 @@ The envelope is a model-disagreement band, not a calibrated interval.
 
 ---
 
-<a id="doc-141"></a>
-### 141. `paper/evidence/stability_100x20_full/README.md`
+<a id="doc-142"></a>
+### 142. `paper/evidence/stability_100x20_full/README.md`
 
 **Path:** `paper/evidence/stability_100x20_full/README.md`  
 **Size:** 1445 bytes · **Lines:** 38 · **SHA-256:** `9e206636f6b82dee3b3b6882fe955075d8c6ed6b5f77bba896850382a44441f2`
@@ -12403,8 +12584,8 @@ hard-case sample (39/100 exact, 49/100 canonical, quadrants
 
 ---
 
-<a id="doc-142"></a>
-### 142. `paper/evidence/stability_design/README.md`
+<a id="doc-143"></a>
+### 143. `paper/evidence/stability_design/README.md`
 
 **Path:** `paper/evidence/stability_design/README.md`  
 **Size:** 610 bytes · **Lines:** 16 · **SHA-256:** `159419957661301a49e352ee7c980cc2dcf07b7840f94aa366a314cea5ba3c0b`
@@ -12428,8 +12609,8 @@ draw of the same frame, not a confirmation of a frozen selector.
 
 ---
 
-<a id="doc-143"></a>
-### 143. `paper/evidence/stability_replication/README.md`
+<a id="doc-144"></a>
+### 144. `paper/evidence/stability_replication/README.md`
 
 **Path:** `paper/evidence/stability_replication/README.md`  
 **Size:** 413 bytes · **Lines:** 12 · **SHA-256:** `88bcc15e45344294415b3034d66a2fa55694f3f01b36e32b8da13895b30bb131`
@@ -12449,8 +12630,8 @@ draw of the same frame, not a confirmation of a frozen selector.
 
 ---
 
-<a id="doc-144"></a>
-### 144. `paper/evidence/top5_uncertainty_150/README.md`
+<a id="doc-145"></a>
+### 145. `paper/evidence/top5_uncertainty_150/README.md`
 
 **Path:** `paper/evidence/top5_uncertainty_150/README.md`  
 **Size:** 601 bytes · **Lines:** 15 · **SHA-256:** `7fa4a406f28a1899ff4134c39a3b07876e9e92fa233849aa8978c269b42f8946`
@@ -12473,8 +12654,8 @@ not enabled by default. The production selector remains the AICc path.
 
 ---
 
-<a id="doc-145"></a>
-### 145. `paper/figures/final/README.md`
+<a id="doc-146"></a>
+### 146. `paper/figures/final/README.md`
 
 **Path:** `paper/figures/final/README.md`  
 **Size:** 1366 bytes · **Lines:** 31 · **SHA-256:** `dd0695984a34eb7823f523cad4f54f4e940956b453d37751dc964855ca6b1bb3`
@@ -12513,8 +12694,8 @@ not enabled by default. The production selector remains the AICc path.
 
 ---
 
-<a id="doc-146"></a>
-### 146. `paper/manifests/sealed-originals/README.md`
+<a id="doc-147"></a>
+### 147. `paper/manifests/sealed-originals/README.md`
 
 **Path:** `paper/manifests/sealed-originals/README.md`  
 **Size:** 664 bytes · **Lines:** 15 · **SHA-256:** `15d026a5e80ca3011f463431aaf5c6ac0559cd30488a042698bebfbadc13fe4b`
@@ -12537,8 +12718,423 @@ checks both facts and runs with `make check`.
 
 ---
 
-<a id="doc-147"></a>
-### 147. `paper/submission/author_contributions.md`
+<a id="doc-148"></a>
+### 148. `paper/protocols/test-3/DEVELOPMENT.md`
+
+**Path:** `paper/protocols/test-3/DEVELOPMENT.md`  
+**Size:** 5707 bytes · **Lines:** 116 · **SHA-256:** `46b10e1e70202b999bd5fc07d22ef504e75e9a0e50c39768f58f0874c2253468`
+
+# Engine revision for sealed test 3 — development log
+
+Everything here comes from **development data**, as `PROTOCOL.md` §4
+defines it:
+* the synthetic validation draw (seed 118294061, and seed 772201944 for a
+  second draw);
+* the 100 spectra of the critical 100 × 20 sample, split into dev-A and dev-B
+  (`development/devA.txt`, `devB.txt`; `devA20.txt` is the first 20 of dev-A);
+* already-opened spectra.
+
+No engine has been run on any spectrum of sealed test 3. The numbers are in
+`development/results.json`.
+
+The development baseline is a local build of the paper engine (commit
+`10bb29f`; same sources as `64f47e0` plus experiment-only CLI flags with
+unchanged defaults). Its binary hash differs from the frozen
+`24fb7709…`, which exists only on the evaluation machine and is the
+baseline of the test itself.
+
+## Results so far
+
+### Synthetic validation draw (seed 118294061)
+
+The endpoint code is the one the test uses (`scripts/test3/endpoints.py`).
+
+| endpoint | baseline | c5 (current HEAD) | gate |
+| --- | --- | --- | --- |
+| E1 Top-1 truth, in-library KK-consistent (200) | 146 | 161 (+7.5 pp, 95 % CI +3.2 to +11.9) | pass |
+| E3 precision of `Resolved` | 0 `Resolved` | 33/34, Wilson lower bound 0.85 | pass |
+| E4 out-of-library `Resolved` (78) | 1 | 1 | pass |
+| E5 drift → `DataInvalid` (52) | 0 | 0 | **fail** |
+| E8 noise-free recognised / false flags | 0 / 0 | 52/52 / 0 of 278 | pass |
+
+How the candidate got there:
+* **c3** (noise-free detection and ranking floor): E1 148, E8 passes.
+* **c4** (adds the support-set cascade): E3 reaches 35 `Resolved`, but with
+  a Wilson lower bound of 0.74, so the gate fails.
+* **c5** (adds the classical Randles circuits, the exact-reproduction rule on
+  noise-free spectra and the Kramers–Kronig band) passes E3.
+
+The validation draw comes from the same generator as the sealed draw.
+Confirming on the second draw (seed 772201944, already generated, not yet
+run) is the next check against having tuned to one draw.
+
+### Seed stability (dev-A, 11 seeds, full mode)
+
+On dev-A20, the canonical Top-1 is identical in every seed for:
+
+| variant | stable | McNemar vs baseline | CPU |
+| --- | ---: | --- | --- |
+| baseline, c5, `--refine-starts 64` | 15/20 | — | 1× |
+| `--multistarts 4096` | 16/20 | b = 2, c = 1, p = 0.5 | ~3.7× |
+| `--neighbour-rounds 4 --neighbour-starts 1024` | 16/20 | b = 1, c = 0, p = 0.5 | ~1.2× |
+
+On all of dev-A the baseline and c5 are both stable for 33 of 50. Target 1
+(E2) is **not met yet**.
+
+What the diagnosis shows:
+* Most remaining instability is a better circuit two edits away from the modal
+  one (14 to 66 AICc units better) that only some seeds discover. These are
+  not ties.
+* With 4 096 starts, the "neighbour not generated" cause disappears and what
+  is left is mostly that discovery.
+* Earlier counts of "instability" included aliases (`L0-R0-…` versus
+  `R0-L0-…`). The harness now uses `reports.canonical`, the E2 function.
+
+## Decisions taken with the author
+
+* **Protocol:** develop on declared development data and judge on a new sealed
+  test. Test 3 was frozen and pushed before the first engine change
+  (`10bb29f`, 2026-11-05 15:54:25 UTC).
+* **Composition:** synthetic labelled, new measured banks, and unseen spectra
+  of used banks. EIS-GPT was dropped because the record has no per-spectrum
+  circuit.
+* **Gates:** proposed by Claude and accepted.
+* **E5 stays as pre-registered** (author's decision, 2026-11-05). It is
+  probably unreachable with any Kramers–Kronig test: linear drift of 3–10 %
+  is absorbed by Lin-KK and its residual signature matches correlated noise.
+  If E5 fails, the candidate is not adopted, and the result is published as a
+  negative.
+
+## Hypotheses tested and rejected
+
+* **Admitting neighbour reductions at AICc parity.** dev-A 29/50 against
+  32/50 (earlier harness canonical). Reverted.
+* **"The screening exhausts the evaluation budget."** False. Production uses
+  100 000 evaluations (`candidates.rs::baseline_fit_config`); the maximum
+  observed was 68 949. The 256-start multistart blocks belong to neighbour
+  fits. The 1 024 library starts are screened in full.
+* **More refined starts (`--refine-starts 64`).** No change.
+
+## Findings that the paper must reflect
+
+* **The Randles claim.** The baseline library has no classical Randles circuit
+  (`R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-G1)`); it calls the series forms
+  `R0-p(R1,CPE1)-W1/G1` "Randles". Manuscript §2.2 is inaccurate (see
+  `DEVIATIONS.md`).
+* **`Resolved` was unreachable.** In the baseline, split runs never reach
+  `Resolved`, because the old cascade judged competition on the whole Top-5.
+* **Lin-KK leniency.** `approximation_limited` downgrades `fail` to
+  `conditional_pass` even at a 24 % residual with runs z = −5. Not changed;
+  changing it moves `DataInvalid` on measured banks and needs its own
+  evaluation.
+* **Generator edge case.** `synthetic.py` cannot place three separated arcs in
+  a band of about 2 usable decades (seed 772201943). Not fixed, because any
+  change of its RNG consumption would break the byte-exact regeneration of the
+  sealed draw.
+
+## Engine changes on HEAD (all with unit tests; 488 tests, clippy clean)
+
+| commit | change |
+| --- | --- |
+| `da99f29` | Lin-KK `noise_free` flag; ranking floor `rss + 2n·(1e-5)²` on noise-free spectra |
+| `00159d2` | Support-set cascade (ΔAICc ≤ 8), support envelope, exact-reproduction limit (1e-8) on noise-free spectra |
+| `d6e7487` | Kramers–Kronig-consistent band (one edge, ≥ 2/3 of points, ≥ 2 decades, band residual ≤ 0.05); classical Randles W/G in the protected tier; `--max-evaluations` |
+| `7db3061` | Development harness, shared endpoint code, synthetic `--seed` |
+
+---
+
+<a id="doc-149"></a>
+### 149. `paper/protocols/test-3/DEVIATIONS.md`
+
+**Path:** `paper/protocols/test-3/DEVIATIONS.md`  
+**Size:** 2194 bytes · **Lines:** 40 · **SHA-256:** `acbdf540d8dcd274b7e27ac858897250c146ebc6018bb657aa962f931295ffe4`
+
+# Sealed test 3 — deviations
+
+Departures from `PROTOCOL.md`, recorded as they are found (date, description,
+effect on the endpoints).
+
+## 2026-11-05 — truth match: canonical function (clarification, before any run)
+
+`PROTOCOL.md` §6 says the truth match uses "the engine's canonical signature".
+The engine's CLI does not expose that signature for an arbitrary expression
+such as a truth circuit. Every earlier truth metric of the paper and the
+confirmation sets used `scripts/evaluation/reports.canonical`:
+`v3_1_confirmation.run_one` calls it on both the selection and the truth.
+
+Test 3 therefore uses the same function, through
+`scripts/test3/endpoints.py::truth_match`. It sorts commutative children,
+drops instance indices and strips a leading series resistance.
+
+Effect on the endpoints: none intended; this is the convention of every
+earlier truth result. Recorded before any engine run on the sealed sample.
+
+## 2026-11-05 — two "in-library" topologies were not in the baseline library (finding, before any run)
+
+`PROTOCOL.md` §3 lists among the 20 in-library topologies "Randles with W"
+and "Randles with G", which the sealed draw spells as the classical Randles
+circuits `R0-p(CPE1,R1-W1)` and `R0-p(CPE1,R1-G1)` (diffusion in series with
+the charge-transfer resistance, inside the double-layer branch). The
+baseline engine's library carries only the series forms
+`R0-p(R1,CPE1)-W1` and `R0-p(R1,CPE1)-G1`, which it names "Randles". It
+reaches the classical form only when the neighbourhood search happens to
+construct it. The paper's statement that the library "always includes the
+Randles circuit with a Warburg and with a Gerischer element" is therefore
+inaccurate for the baseline. It will be corrected in the manuscript.
+
+Found on the validation draw (seed 118294061) while developing the candidate.
+The candidate adds both classical forms to the protected diffusion tier.
+
+Effect on the endpoints: none of the populations or gates change. Two of the
+20 in-library topologies (24 of the 240 in-library spectra, 20 of the 200 in
+the E1/E3 population) are absent from the baseline's own library. That is
+part of what the paired comparison measures and is reported with it.
+
+---
+
+<a id="doc-150"></a>
+### 150. `paper/protocols/test-3/PROTOCOL.md`
+
+**Path:** `paper/protocols/test-3/PROTOCOL.md`  
+**Size:** 10797 bytes · **Lines:** 232 · **SHA-256:** `742f1fd5806727fa9974b903c5d48e43faeadcbd4d426be31302c79d3f1423f5`
+
+# Sealed test 3 — pre-registered protocol
+
+**Status:** frozen before any change of the engine. Its SHA-256 is recorded in
+`paper/manifests/test-3-manifest.json`; a change of this file after the freeze
+invalidates the test.
+
+## 1. Purpose
+
+The paper's evidence is weak where it matters most (`paper/MANUSCRIPT.md`
+§4.3). The re-evaluation sets B and C and the held-out front chose the final
+configuration. The prospective test 2 failed its coverage gate on banks whose
+earlier sample had informed a rule. The decision states were never checked
+against spectra of known circuit. The seed instability is mainly seed-dependent
+candidate discovery.
+
+The engine will be revised to address four weaknesses:
+1. seed-dependent candidate discovery;
+2. ranking on spectra without measurement noise;
+3. decision states that were never validated against known circuits;
+4. coverage on new measurement domains.
+
+Test 3 is the evidence on which the revised engine (the **candidate**) is
+judged against the frozen engine of the paper (the **baseline**). Its sample is
+fixed before the revision starts, so no change can have been tuned on it.
+
+## 2. Engines
+
+* **Baseline:** the paper's final engine, binary SHA-256
+  `24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec` (repository
+  commit `64f47e0`). That binary exists only on the evaluation machine; the test
+  must use it and no rebuild.
+* **Candidate:** the revised engine. Its binary SHA-256 is bound to the manifest
+  by `scripts/test3/bind.py` in a separate commit, pushed before the opening
+  (phase 2 of the seal). The analysis script `scripts/test3/analyse.py` is
+  committed in the same binding commit.
+
+Both engines run every spectrum of the test with the same configuration (§5).
+
+## 3. Sample
+
+All three parts are frozen by `scripts/test3/freeze.py` (seed 902317455).
+
+### S — labelled synthetic spectra (330)
+
+Generated by `scripts/test3/synthetic.py --draw sealed` with `pyimpspec`, an
+implementation independent of the engine. The configuration is in
+`paper/protocols/test-3/synthetic.json`.
+
+* **In-library (240):** 20 topologies, 12 spectra each. These are the 16
+  `frozen500` topologies plus Randles with W, Randles with G, two arcs with a
+  finite-length Warburg tail, and three arcs. The truth is the engine expression.
+* **Out-of-library (90):** 6 shapes, 15 spectra each: Havriliak–Negami arc,
+  de Levie porous electrode, blocking transmission line with a CPE boundary,
+  fractal Gerischer, anomalous finite Warburg and modified inductor. They have
+  no exact expression in the production library.
+* **Noise strata.** Each topology is split across the same strata:
+  * `none`: exact values, no noise;
+  * `proportional`: Gaussian, σ = 0.1–1 % of |Z|;
+  * `floor`: proportional plus an absolute floor;
+  * `correlated`: AR(1), ρ = 0.8, across frequency;
+  * `drift`: the resistances drift linearly by 3–10 % during a high-to-low
+    sweep, so the spectrum violates Kramers–Kronig.
+
+  In-library topologies get 2/4/2/2/2 spectra per stratum (in the order above);
+  out-of-library topologies get 2/7/2/2/2.
+* **KK-consistent strata:** `none`, `proportional`, `floor` and `correlated`.
+
+The mapping between `pyimpspec` and the engine was verified on a separate
+validation draw (seed 118294061, never part of the test). Every in-library
+topology was refitted without noise to a relative RMSE of about 1e-15 with its
+truth circuit as the only candidate (§9).
+
+### M — new measured banks (150)
+
+These banks come from groups and instruments that no part of the work has
+used. Their adapters were written from the file formats alone; the engine has
+not been run on any of their spectra.
+
+* `soec-graz-stack`: Mendeley 10.17632/n78tkm784n, a solid oxide electrolysis
+  stack under 100 operating conditions.
+* `pouch-wind-64ah`: Zenodo 17746533, a 64 Ah NMC/graphite pouch cell at
+  0–45 °C.
+* `perovskite-urjc`: Zenodo 17358727, a perovskite solar cell in the dark at
+  six biases.
+* `metsupercap-edlc`: the MetSuperCap open database from INRIM and WE, EDLC
+  supercapacitors.
+
+Allocation is proportional to the square root of the bank size, with at least
+two spectra per bank. MetSuperCap spectra are clustered by cell, so results
+are reported per bank as well as pooled.
+
+### U — never-opened spectra of used banks (150)
+
+U draws from two groups of banks:
+* measured banks used by the paper (`bronze-conservation`, `buchicchio`,
+  `single-dispersion`, `wisconsin-panasonic`, `zenodo-21700-eis`);
+* the 23-bank pool of the prospective tests.
+
+Every spectrum that any per-spectrum campaign of the work opened is excluded:
+* the paper banks;
+* every manifest in `paper/manifests/`;
+* the design and replication samples;
+* the 100 × 20 sample;
+* the 172 tuning spectra;
+* the expert-panel bank.
+
+U tests generalisation to unseen spectra of exposed banks. It does not test new
+domains.
+
+### Stability subset (60)
+
+30 spectra of M and 30 of U, drawn at the freeze.
+
+## 4. Data governance during the revision
+
+Allowed for development:
+* every spectrum that the work has already opened;
+* the synthetic validation draw;
+* `frozen500` and `eisbench-d`;
+* new synthetic draws with seeds other than the sealed one;
+* unsampled spectra of the U banks.
+
+Forbidden until the opening:
+* the sealed S draw;
+* **any** spectrum of the four M banks, sampled or not;
+* the sampled U spectra.
+
+No engine may be run on them, and their files are not inspected beyond format
+checks. A breach is reported as a deviation (§8) and the affected part is
+reported as non-prospective.
+
+## 5. Run configuration (both engines)
+
+* **S, M and U:** one run per spectrum.
+  * Full mode, 1 024 starts, root seed 42.
+  * `random-log-frequency` split, 20 %, split seed 7: the configuration of the
+    re-evaluation sets and of the earlier prospective tests.
+* **Stability subset:** 11 seeds (42 and 1–10), full mode, no split.
+* **No configuration flag** beyond those defaults is set for either engine.
+
+## 6. Endpoints and gates
+
+Definitions:
+* **Answered:** status not `Rejected` and training subset not structurally
+  insufficient.
+* **`Resolved`:** the run passes every check of the validity axis.
+* **New states:** any state the candidate adds counts as not `Resolved`, and as
+  answered only when its status is not `Rejected`.
+* **Truth match:** canonical topology equality (the engine's canonical
+  signature).
+* **Interval methods:**
+  * Wilson 95 % score intervals for single proportions;
+  * Newcombe's hybrid score interval (method 10) for paired differences;
+  * exact one-sided McNemar for paired superiority.
+
+The candidate is adopted only if **every** primary gate passes. Requiring all
+of them (an intersection–union rule) needs no multiplicity correction.
+
+| id | endpoint | population | gate (candidate) |
+| --- | --- | --- | --- |
+| E1 | Top-1 truth | S in-library, KK-consistent strata (200) | paired difference vs baseline: lower 95 % bound > −0.05 (non-inferiority) |
+| E2 | canonical Top-1 identical in all 11 seeds | stability subset (60) | higher than baseline, exact one-sided McNemar p < 0.05 |
+| E3 | precision of `Resolved` | S in-library, KK-consistent, candidate-`Resolved` runs | at least 20 such runs, and Wilson lower bound ≥ 0.80 |
+| E4 | false certainty | S out-of-library, KK-consistent (78) | `Resolved` share ≤ 0.10 |
+| E5 | drift detection | S `drift` stratum (52) / S KK-consistent (278) | `DataInvalid` sensitivity ≥ 0.70 and false `DataInvalid` ≤ 0.05 |
+| E6 | coverage and error, new banks | M (150) | answered ≥ 0.90; answered ≥ baseline − 0.03; median held-out relative RMSE ≤ 8.9e-3 |
+| E7 | coverage and error, unseen spectra | U (150) | same three gates as E6 |
+| E8 | noise-free recognition | S `none` (52) / S noisy strata (278) | the report marks the spectrum as noise-free in ≥ 0.90 of `none` and ≤ 0.05 of noisy runs |
+
+Why these gates:
+
+* **E1** stops a gain in stability or abstention from being bought with
+  accuracy. The 5-point margin is the smallest that 200 paired spectra can
+  resolve.
+* **E2** is the claim the revision exists to make, so it is a superiority test.
+* **E3** validates the state the paper uses to say "trust one circuit". A state
+  that fires fewer than 20 times cannot be validated, so the gate fails in that
+  case.
+* **E4** checks that `Resolved` does not certify a circuit the truth does not
+  contain.
+* **E5** checks that the full-spectrum Lin-KK flags non-stationary data without
+  rejecting valid data.
+* **E6 and E7** keep the coverage and error gates of the earlier tests, for
+  continuity, and add non-inferiority against the baseline.
+* **E8** checks the target 2 revision. The baseline has no such flag, so E8 is
+  a candidate-only gate.
+
+Secondary endpoints, reported for both engines with no gate:
+* Top-5 truth;
+* the Top-1 truth of every stratum;
+* the `Resolved` rate per class and stratum;
+* the state distribution;
+* coverage, error and states per bank, including bank-macro averages;
+* raw Top-5 stability and Jaccard on the stability subset;
+* run time.
+
+## 7. Decision and reporting commitments
+
+* **If every primary gate passes,** the candidate becomes the paper's engine.
+  The paper then reports test 3 as its prospective evidence and keeps tests 1
+  and 2 as history.
+* **If any gate fails,** the baseline stays the paper's engine. The candidate
+  and its test-3 results are reported as a negative result.
+* **In both cases,** both engines' values for every primary and secondary
+  endpoint are published.
+* **After the opening,** no endpoint, population, gate or analysis is added,
+  removed or redefined.
+* **The test is opened once.** Re-running it with another binary is a replay
+  and is labelled as such.
+
+## 8. Deviations
+
+Any departure from this protocol is recorded in
+`paper/protocols/test-3/DEVIATIONS.md` before the opening, or as soon as it is
+found. Each entry gives its date, a description and its effect on the
+endpoints.
+
+## 9. Recorded before the freeze
+
+* **Validation of the `pyimpspec`–engine mapping** (validation draw, `none`
+  stratum, truth circuit as the only candidate):
+  * 33 of 40 spectra reached a relative RMSE below 1e-14 in quick mode;
+  * in full mode, 6 of the other 7 did as well.
+  * The seventh, a three-arc circuit (`s3-val-0229`), stayed at 7e-4 even with
+    1 024 starts. That is a failure of the optimiser on the true circuit, not a
+    mapping error, and it is development material for revision target 1.
+* **Components considered and dropped:**
+  * **EIS-GPT:** its Zenodo record publishes the spectra and the unique
+    topologies, but not the circuit of each spectrum, so no truth exists.
+  * **LiBforSecUse:** MATLAB opaque objects that cannot be read without MATLAB.
+  * **ECSIM PEM:** no frequency column.
+  * **Bisquert 2024:** Mathematica notebooks only.
+
+---
+
+<a id="doc-151"></a>
+### 151. `paper/submission/author_contributions.md`
 
 **Path:** `paper/submission/author_contributions.md`  
 **Size:** 362 bytes · **Lines:** 8 · **SHA-256:** `191ab0588626593394807ad49dfa9503e130aad510a20d24f259fe1863a760bb`
@@ -12554,8 +13150,8 @@ their contribution stated explicitly; no ghost authorship.
 
 ---
 
-<a id="doc-148"></a>
-### 148. `paper/submission/checklist.md`
+<a id="doc-152"></a>
+### 152. `paper/submission/checklist.md`
 
 **Path:** `paper/submission/checklist.md`  
 **Size:** 2078 bytes · **Lines:** 45 · **SHA-256:** `eae75fff6d28b21957f2c0a6b97f204b33ca984cd01a045a238b9551ed74413c`
@@ -12608,8 +13204,8 @@ their contribution stated explicitly; no ghost authorship.
 
 ---
 
-<a id="doc-149"></a>
-### 149. `paper/submission/code_availability.md`
+<a id="doc-153"></a>
+### 153. `paper/submission/code_availability.md`
 
 **Path:** `paper/submission/code_availability.md`  
 **Size:** 654 bytes · **Lines:** 11 · **SHA-256:** `cc80e42c49ec9c8fe720035547ffc0a084f071dab74edc37bdb4125ff6d54108`
@@ -12628,8 +13224,8 @@ assigned at acceptance.
 
 ---
 
-<a id="doc-150"></a>
-### 150. `paper/submission/conflict_of_interest.md`
+<a id="doc-154"></a>
+### 154. `paper/submission/conflict_of_interest.md`
 
 **Path:** `paper/submission/conflict_of_interest.md`  
 **Size:** 139 bytes · **Lines:** 4 · **SHA-256:** `45fc9a68c8fd1f40bef2076941ae4a8dd75cd88b0b291a9e4bc495d7a837b469`
@@ -12641,8 +13237,8 @@ that could have influenced this work.
 
 ---
 
-<a id="doc-151"></a>
-### 151. `paper/submission/cover_letter.md`
+<a id="doc-155"></a>
+### 155. `paper/submission/cover_letter.md`
 
 **Path:** `paper/submission/cover_letter.md`  
 **Size:** 3255 bytes · **Lines:** 58 · **SHA-256:** `b192df57b3827fe45f88e207cea3e63061e12ff36106d91c569f0c07e92cbe0d`
@@ -12708,8 +13304,8 @@ jigonzalez930209@gmail.com
 
 ---
 
-<a id="doc-152"></a>
-### 152. `paper/submission/data_availability.md`
+<a id="doc-156"></a>
+### 156. `paper/submission/data_availability.md`
 
 **Path:** `paper/submission/data_availability.md`  
 **Size:** 1406 bytes · **Lines:** 26 · **SHA-256:** `0d0c057db7a8d2af7da6b680249a641dba465a05b5fefd10132d9aa0eece827a`
@@ -12743,8 +13339,8 @@ table.
 
 ---
 
-<a id="doc-153"></a>
-### 153. `paper/submission/graphical_abstract.md`
+<a id="doc-157"></a>
+### 157. `paper/submission/graphical_abstract.md`
 
 **Path:** `paper/submission/graphical_abstract.md`  
 **Size:** 1638 bytes · **Lines:** 30 · **SHA-256:** `e347598aa46b76c683074398e9520aedfb2a07cef93bbf64cf8a6bd920dfe8f7`
@@ -12782,8 +13378,8 @@ questions, not a leaderboard. No other software logo appears.
 
 ---
 
-<a id="doc-154"></a>
-### 154. `paper/submission/highlights.md`
+<a id="doc-158"></a>
+### 158. `paper/submission/highlights.md`
 
 **Path:** `paper/submission/highlights.md`  
 **Size:** 690 bytes · **Lines:** 8 · **SHA-256:** `9aad37b05795fc1dd3e9daaf11061c9c121b91fc06b18f114937db80d8a74da9`
@@ -12799,8 +13395,8 @@ questions, not a leaderboard. No other software logo appears.
 
 ---
 
-<a id="doc-155"></a>
-### 155. `paper/tables/final/README.md`
+<a id="doc-159"></a>
+### 159. `paper/tables/final/README.md`
 
 **Path:** `paper/tables/final/README.md`  
 **Size:** 872 bytes · **Lines:** 19 · **SHA-256:** `0a82d13a7215b8c0edb23e21f00aeffcba75ab964c1190cdae44128f2f6a25dc`
@@ -12827,8 +13423,8 @@ questions, not a leaderboard. No other software logo appears.
 
 ---
 
-<a id="doc-156"></a>
-### 156. `paper/tables/final/table01_datasets.md`
+<a id="doc-160"></a>
+### 160. `paper/tables/final/table01_datasets.md`
 
 **Path:** `paper/tables/final/table01_datasets.md`  
 **Size:** 1325 bytes · **Lines:** 35 · **SHA-256:** `177e1b817f23884fa626fdf0364cf9b7188edc1c73c393c302f50b76a19a6f9c`
@@ -12871,8 +13467,8 @@ the development banks are listed in Supporting Information S2.
 
 ---
 
-<a id="doc-157"></a>
-### 157. `paper/tables/final/table02_configuration.md`
+<a id="doc-161"></a>
+### 161. `paper/tables/final/table02_configuration.md`
 
 **Path:** `paper/tables/final/table02_configuration.md`  
 **Size:** 639 bytes · **Lines:** 19 · **SHA-256:** `1971870a416cf976fdcf3b7f3a7f8eddd8a8750fe5cfdeab3c4449614bbbbfb9`
@@ -12899,8 +13495,8 @@ the development banks are listed in Supporting Information S2.
 
 ---
 
-<a id="doc-158"></a>
-### 158. `paper/tables/final/table03_evaluation_history.md`
+<a id="doc-162"></a>
+### 162. `paper/tables/final/table03_evaluation_history.md`
 
 **Path:** `paper/tables/final/table03_evaluation_history.md`  
 **Size:** 913 bytes · **Lines:** 16 · **SHA-256:** `e768c8c9762d2a8039589672653ba57bc49397c43f553f426cb4d61941b3dc71`
@@ -12924,8 +13520,8 @@ was run, and opened once.
 
 ---
 
-<a id="doc-159"></a>
-### 159. `paper/tables/final/table04_stability.md`
+<a id="doc-163"></a>
+### 163. `paper/tables/final/table04_stability.md`
 
 **Path:** `paper/tables/final/table04_stability.md`  
 **Size:** 595 bytes · **Lines:** 9 · **SHA-256:** `efdc56d4e2729645fe430730d3de6027e1f8a5abcd310f82694029a24b325d34`
@@ -12942,8 +13538,8 @@ window-8 policy. Stability is exact canonical stability in all seeds.
 
 ---
 
-<a id="doc-160"></a>
-### 160. `paper/tables/final/table05_starts.md`
+<a id="doc-164"></a>
+### 164. `paper/tables/final/table05_starts.md`
 
 **Path:** `paper/tables/final/table05_starts.md`  
 **Size:** 875 bytes · **Lines:** 24 · **SHA-256:** `808d2a56885bd3a47f0a127cfb0b513af5578c023caeac7b353b97bec62001f3`
@@ -12975,8 +13571,8 @@ decision is reported in `paper/MANUSCRIPT.md`.
 
 ---
 
-<a id="doc-161"></a>
-### 161. `paper/tables/final/table06_prediction.md`
+<a id="doc-165"></a>
+### 165. `paper/tables/final/table06_prediction.md`
 
 **Path:** `paper/tables/final/table06_prediction.md`  
 **Size:** 612 bytes · **Lines:** 13 · **SHA-256:** `88b521328817e7d25a4e0bac8641c75913c4f3e8a9c103d5e66baf0b71f4bc88`
@@ -12997,8 +13593,8 @@ coverage is claimed.
 
 ---
 
-<a id="doc-162"></a>
-### 162. `paper/tables/final/table07_confirmations.md`
+<a id="doc-166"></a>
+### 166. `paper/tables/final/table07_confirmations.md`
 
 **Path:** `paper/tables/final/table07_confirmations.md`  
 **Size:** 787 bytes · **Lines:** 12 · **SHA-256:** `3b97b52a681a330156a7fd7aea0c48cec09e7359448d005ac6e4c43374b9c67b`
@@ -13018,8 +13614,8 @@ Denominators are the full set; failures are never dropped.
 
 ---
 
-<a id="doc-163"></a>
-### 163. `paper/tables/final/table08_identifiability.md`
+<a id="doc-167"></a>
+### 167. `paper/tables/final/table08_identifiability.md`
 
 **Path:** `paper/tables/final/table08_identifiability.md`  
 **Size:** 462 bytes · **Lines:** 19 · **SHA-256:** `76c7755977b314daaa7238f96a771f2e080c8488aac2ead07ff0f788e334c55d`
@@ -13046,8 +13642,8 @@ structural guarantee.
 
 ---
 
-<a id="doc-164"></a>
-### 164. `paper/tables/final/table09_drt.md`
+<a id="doc-168"></a>
+### 168. `paper/tables/final/table09_drt.md`
 
 **Path:** `paper/tables/final/table09_drt.md`  
 **Size:** 454 bytes · **Lines:** 10 · **SHA-256:** `f871d635bb2a2f4ed820d38e26b96d4cfc443228c6a158a5ac2fc2fb1352daaa`
@@ -13065,8 +13661,8 @@ DRT is an auxiliary candidate source; the ablation is not a mechanism claim.
 
 ---
 
-<a id="doc-165"></a>
-### 165. `paper/tables/final/table10_external.md`
+<a id="doc-169"></a>
+### 169. `paper/tables/final/table10_external.md`
 
 **Path:** `paper/tables/final/table10_external.md`  
 **Size:** 608 bytes · **Lines:** 11 · **SHA-256:** `193ee557305a6edec9a3c2c26d3281c77e529100fd2168c8e569bf04b97c43a8`
@@ -13085,8 +13681,8 @@ equal-CPU subsets are documented in `paper/MANUSCRIPT.md`.
 
 ---
 
-<a id="doc-166"></a>
-### 166. `paper/tables/final/table11_negative.md`
+<a id="doc-170"></a>
+### 170. `paper/tables/final/table11_negative.md`
 
 **Path:** `paper/tables/final/table11_negative.md`  
 **Size:** 782 bytes · **Lines:** 12 · **SHA-256:** `5843d9026200a64dd1a48a21058ef01205b64aaeb5772a51e0a55f4241edb0e2`
@@ -13106,8 +13702,8 @@ equal-CPU subsets are documented in `paper/MANUSCRIPT.md`.
 
 ---
 
-<a id="doc-167"></a>
-### 167. `paper/tables/final/table12_claims.md`
+<a id="doc-171"></a>
+### 171. `paper/tables/final/table12_claims.md`
 
 **Path:** `paper/tables/final/table12_claims.md`  
 **Size:** 1504 bytes · **Lines:** 18 · **SHA-256:** `d1edd7fa5e46371aed953d872d8714a714557077dd1c87ca7f84665a047f92e8`
@@ -13133,8 +13729,8 @@ Every value resolves to `paper/results_registry.json`.
 
 ---
 
-<a id="doc-168"></a>
-### 168. `python/README.md`
+<a id="doc-172"></a>
+### 172. `python/README.md`
 
 **Path:** `python/README.md`  
 **Size:** 2188 bytes · **Lines:** 51 · **SHA-256:** `9655a271009a7e9ce920545f2589b883825b290ffc697e38dfb98ca18e018ee6`
@@ -13193,8 +13789,8 @@ python -m unittest discover -s python/tests -q
 
 ---
 
-<a id="doc-169"></a>
-### 169. `reproduction/EXPECTED_OUTPUTS.md`
+<a id="doc-173"></a>
+### 173. `reproduction/EXPECTED_OUTPUTS.md`
 
 **Path:** `reproduction/EXPECTED_OUTPUTS.md`  
 **Size:** 582 bytes · **Lines:** 14 · **SHA-256:** `a7155eb733aadac6de097a7aca6fc489b9c022326f257a50c31de2c09eb6cabf`
@@ -13216,8 +13812,8 @@ The commands are in `reproduction/README.md`; the full verification is
 
 ---
 
-<a id="doc-170"></a>
-### 170. `reproduction/README.md`
+<a id="doc-174"></a>
+### 174. `reproduction/README.md`
 
 **Path:** `reproduction/README.md`  
 **Size:** 1742 bytes · **Lines:** 53 · **SHA-256:** `ce21dd3a6162827008fd17285b2e44d792f719e485ab4c802bb76e08cba9e567`
@@ -13278,8 +13874,8 @@ limitation, not a hidden claim.
 
 ---
 
-<a id="doc-171"></a>
-### 171. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`
+<a id="doc-175"></a>
+### 175. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`
 
 **Path:** `scripts/campaigns_v03/CAMPAIGN_PLAN.md`  
 **Size:** 11116 bytes · **Lines:** 165 · **SHA-256:** `680dc428cf1e856b920fc248141abbdab2cddab59b9178f8cd9a20a2c318a3f9`
@@ -13452,8 +14048,8 @@ Harness fixes found during the run (all in this directory):
 
 ---
 
-<a id="doc-172"></a>
-### 172. `scripts/corpus/legacy/README.md`
+<a id="doc-176"></a>
+### 176. `scripts/corpus/legacy/README.md`
 
 **Path:** `scripts/corpus/legacy/README.md`  
 **Size:** 674 bytes · **Lines:** 17 · **SHA-256:** `734700d8f4a2087a9a5cc94eaa3a80384f17cbb876462a26eba94d781be2613e`
@@ -13478,8 +14074,8 @@ used by the paper release.
 
 ---
 
-<a id="doc-173"></a>
-### 173. `scripts/evaluation/README.md`
+<a id="doc-177"></a>
+### 177. `scripts/evaluation/README.md`
 
 **Path:** `scripts/evaluation/README.md`  
 **Size:** 2578 bytes · **Lines:** 70 · **SHA-256:** `6b05fc1d0fbf0e7c95293fb1059f7d921545e9df1c574471f84a978291a84857`
