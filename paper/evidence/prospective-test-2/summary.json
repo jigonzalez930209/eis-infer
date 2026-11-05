@@ -1,0 +1,45 @@
+{
+  "campaign": "prospective-sealed-test-2",
+  "sample": 100,
+  "ok": 100,
+  "answered": 72,
+  "coverage": 0.72,
+  "labelled": 0,
+  "top1_truth": 0,
+  "top3_truth": 0,
+  "top5_truth": 0,
+  "mrr": null,
+  "median_test_rmse": 0.006674318133978105,
+  "reason_code_completeness": 1.0,
+  "data_invalid": 16,
+  "train_subset_insufficient": 3,
+  "states": {
+    "data_invalid": 16,
+    "topology_dependent": 14,
+    "predictively_equivalent": 15,
+    "parameters_not_identifiable": 40,
+    "prediction_unstable": 3,
+    "library_insufficient": 9,
+    "train_subset_insufficient": 3
+  },
+  "train_states": {
+    "sufficient": 82,
+    "marginal": 15,
+    "insufficient": 3
+  },
+  "domains": {
+    "prospective": 100
+  },
+  "status": {
+    "ok": 100
+  },
+  "gates": {
+    "coverage": false,
+    "prediction": true,
+    "reason_codes": true
+  },
+  "gate_pass": false,
+  "top5_secondary": true,
+  "notes": "V3.1 prospective confirmation; 1 024 starts; QC on the full spectrum; train-only modelling; no threshold selected on this set.",
+  "manifest_sha256": "ea7178873bd4506809866e47edf6131cefd914b23d28c3819f312baad0403eb8"
+}
