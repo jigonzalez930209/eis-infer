@@ -142,7 +142,15 @@ impl ResultSchema {
         );
         schema.decision.data_valid = Some(data_valid);
         schema.decision.effective_max_relative_rmse = Some(absolute_limit);
-        model_set::attach_to(&mut schema, data_valid, train_sufficient, absolute_limit);
+        // On a spectrum without measurement noise the decision state asks for
+        // an exact reproduction: a library circuit that only approximates the
+        // spectrum is not its generating circuit.
+        let state_fit_limit = if report.lin_kk.noise_free {
+            eis_fit::kk::NOISE_FREE_EXACT_FIT
+        } else {
+            absolute_limit
+        };
+        model_set::attach_to(&mut schema, data_valid, train_sufficient, state_fit_limit);
         schema
     }
 

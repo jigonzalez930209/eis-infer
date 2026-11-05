@@ -311,6 +311,17 @@ fn decision_state_flags_prediction_and_optimization_instability() {
         ],
         5,
     );
+    // The spread only matters between supported topologies: two seeds
+    // supporting different circuits whose held-out predictions disagree.
+    let competing = AggregatedTop5::from_evidence(
+        "s",
+        "d",
+        &[
+            state_seed(1, "R1-p(R2,C1)", "s(R-p(C,R))", "R-p(R,C)", true),
+            state_seed(2, "R3-p(R4,CPE2)", "s(R-p(CPE,R))", "R-p(R,C)", true),
+        ],
+        5,
+    );
     let series = vec![
         eis_pipeline::report::model::analysis::PredictionSeries {
             model: "a".to_string(),
@@ -333,7 +344,7 @@ fn decision_state_flags_prediction_and_optimization_instability() {
         eis_pipeline::report::model::analysis::Top5PredictionEnvelope::from_series(&series)
             .unwrap();
     let prediction = eis_pipeline::report::model::analysis::ModelSetDecision::from_aggregate(
-        &stable,
+        &competing,
         None,
         Some(&envelope),
         true,
@@ -343,6 +354,19 @@ fn decision_state_flags_prediction_and_optimization_instability() {
     assert_eq!(
         prediction.state,
         eis_pipeline::report::model::analysis::DecisionState::PredictionUnstable
+    );
+    // A single supported topology has no competitor to disagree with.
+    let single = eis_pipeline::report::model::analysis::ModelSetDecision::from_aggregate(
+        &stable,
+        None,
+        Some(&envelope),
+        true,
+        true,
+        eis_pipeline::report::model::analysis::DecisionCriteria::default(),
+    );
+    assert_eq!(
+        single.state,
+        eis_pipeline::report::model::analysis::DecisionState::StableSelection
     );
     let mut unstable = stable.clone();
     unstable.stability.unresolved_rate = Some(0.5);
@@ -441,4 +465,55 @@ fn confidence_set_marks_response_equivalent_variants() {
     assert!(b.response_equivalent);
     assert!(b.reasons.contains(&"response_equivalent".to_string()));
     assert!(!set.members[0].response_equivalent);
+}
+
+fn one_run_with_alternative(alternative_aicc: f64) -> AggregatedTop5 {
+    let primary = model("R1-p(R2,C1)", "s(R-p(C,R))", "R-p(R,C)", 1, 1, 100.0);
+    let alternative = model(
+        "R1-p(R2,CPE1)",
+        "s(R-p(CPE,R))",
+        "R-p(R,C)",
+        2,
+        2,
+        alternative_aicc,
+    );
+    AggregatedTop5::from_evidence(
+        "s",
+        "d",
+        &[evidence(
+            1,
+            vec![primary.clone(), alternative],
+            vec![primary],
+            chain("R1-p(R2,C1)", "R1-p(R2,C1)", "R1-p(R2,C1)"),
+        )],
+        5,
+    )
+}
+
+#[test]
+fn a_competitor_outside_the_support_window_does_not_veto_the_selection() {
+    // 20 AICc units behind: essentially no support.
+    assert_eq!(
+        decision_state(&one_run_with_alternative(120.0)),
+        eis_pipeline::report::model::analysis::DecisionState::StableSelection
+    );
+}
+
+#[test]
+fn a_supported_competitor_without_holdout_blocks_a_single_circuit() {
+    let decision = eis_pipeline::report::model::analysis::ModelSetDecision::from_aggregate(
+        &one_run_with_alternative(104.0),
+        None,
+        None,
+        true,
+        true,
+        eis_pipeline::report::model::analysis::DecisionCriteria::default(),
+    );
+    assert_eq!(
+        decision.state,
+        eis_pipeline::report::model::analysis::DecisionState::PredictivelyEquivalent
+    );
+    assert!(decision
+        .reason_codes
+        .contains(&"competing_topologies_without_holdout".to_string()));
 }

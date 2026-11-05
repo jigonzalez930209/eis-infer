@@ -66,6 +66,13 @@ pub struct SplitEvidence {
     /// Pointwise envelope of the raw Top-K models on the test frequencies.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub top5_prediction: Option<Top5PredictionEnvelope>,
+    /// Pointwise envelope of the support set only: the raw Top-K models
+    /// within the support window
+    /// ([`crate::report::model::analysis::SUPPORT_WINDOW`]) of the
+    /// best AICc. The decision reads this one; `top5_prediction` stays the
+    /// descriptive disagreement of the whole Top-K.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub support_prediction: Option<Top5PredictionEnvelope>,
     /// Per-model pointwise metrics on the held-out frequencies.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prediction: Option<PredictionMetrics>,

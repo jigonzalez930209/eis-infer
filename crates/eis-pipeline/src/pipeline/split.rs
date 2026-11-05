@@ -52,6 +52,7 @@ pub(super) fn prepare_split(
         test_evaluated: false,
         test_relative_rmse: None,
         top5_prediction: None,
+        support_prediction: None,
         prediction: None,
         top5_metrics: Vec::new(),
         test_relative_residuals: Vec::new(),
@@ -131,7 +132,7 @@ pub(super) fn evaluate_test_split(
             value.is_finite().then_some(value)
         })
         .collect();
-    let (envelope, metrics) = top5_envelope(fits, ranked, &test_points);
+    let (envelope, support, metrics) = top5_envelope(fits, ranked, &test_points);
     let mut values = metrics
         .iter()
         .map(|model| model.metrics.relative_rmse)
@@ -153,6 +154,7 @@ pub(super) fn evaluate_test_split(
         }
     }
     evidence.top5_prediction = envelope;
+    evidence.support_prediction = support;
     evidence.top5_metrics = metrics;
 }
 
@@ -185,13 +187,20 @@ fn test_relative_rmse(circuit: &Circuit, parameters: &[f64], points: &[Point]) -
     Some((sum / points.len() as f64).sqrt())
 }
 
+/// The Top-5 envelope, the support-set envelope and the Top-5 metrics.
+type Envelopes = (
+    Option<Top5PredictionEnvelope>,
+    Option<Top5PredictionEnvelope>,
+    Vec<ModelPredictionMetrics>,
+);
+
 fn top5_envelope(
     fits: &[Option<FitResult>],
     ranked: &[RankedCandidate],
     test_points: &[Point],
-) -> (Option<Top5PredictionEnvelope>, Vec<ModelPredictionMetrics>) {
+) -> Envelopes {
     if test_points.is_empty() {
-        return (None, Vec::new());
+        return (None, None, Vec::new());
     }
     let observed = test_points
         .iter()
@@ -216,6 +225,8 @@ fn top5_envelope(
             .total_cmp(&right.statistics.aicc)
             .then_with(|| left.name.cmp(&right.name))
     });
+    let best_aicc = raw.first().map(|entry| entry.statistics.aicc);
+    let mut support = Vec::new();
     for candidate in raw {
         let canonical = candidate
             .circuit
@@ -258,6 +269,15 @@ fn top5_envelope(
                 metrics: metric,
             });
         }
+        let in_support = best_aicc.is_some_and(|best| {
+            candidate.statistics.aicc - best <= crate::report::model::analysis::SUPPORT_WINDOW
+        });
+        if in_support {
+            support.push(PredictionSeries {
+                model: candidate.name.clone(),
+                points: points.clone(),
+            });
+        }
         series.push(PredictionSeries {
             model: candidate.name.clone(),
             points,
@@ -266,10 +286,10 @@ fn top5_envelope(
             break;
         }
     }
-    let envelope = if series.len() < 2 {
-        None
-    } else {
-        Top5PredictionEnvelope::from_series(&series).ok()
+    let envelope_of = |series: &[PredictionSeries]| {
+        (series.len() >= 2)
+            .then(|| Top5PredictionEnvelope::from_series(series).ok())
+            .flatten()
     };
-    (envelope, metrics)
+    (envelope_of(&series), envelope_of(&support), metrics)
 }
