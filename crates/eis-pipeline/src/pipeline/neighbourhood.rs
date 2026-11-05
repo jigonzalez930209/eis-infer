@@ -53,9 +53,6 @@ use super::helpers::successful_pairs;
 const PARENTS: usize = 3;
 /// Neighbours fitted (or refitted) per round, at most.
 const BUDGET: usize = 16;
-/// Rounds of the search; a round after the first runs only when a
-/// neighbour took the lead.
-const ROUNDS: usize = 2;
 
 /// The condition a fitted neighbour must meet to join the pool.
 #[derive(Clone, Copy, Debug)]
@@ -146,12 +143,14 @@ impl FitPool {
         }
     }
 
-    /// The rounds of the search: up to [`ROUNDS`] rounds of at most
-    /// [`BUDGET`] fits each.
+    /// The rounds of the search: up to
+    /// [`crate::config::AnalysisConfig::neighbour_rounds`]
+    /// rounds of at most [`BUDGET`] fits each; a round after the first runs
+    /// only when a neighbour took the lead.
     fn run_rounds(&mut self, context: &FitContext<'_>) {
         let mut explored: HashSet<String> = HashSet::new();
         let mut repaired: HashSet<usize> = HashSet::new();
-        for _ in 0..ROUNDS {
+        for _ in 0..context.config.neighbour_rounds {
             let round = self.plan_round(context, &mut explored, &mut repaired);
             if round.len() == 0 {
                 return;

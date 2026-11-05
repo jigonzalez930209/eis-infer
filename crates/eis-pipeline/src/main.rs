@@ -45,6 +45,9 @@ fn main() -> anyhow::Result<()> {
             parsimony_delta_aicc,
             drt_tau_extension,
             multistarts,
+            refine_starts,
+            neighbour_starts,
+            neighbour_rounds,
             start_strategy,
             seed,
             derived_seeds,
@@ -146,6 +149,17 @@ fn main() -> anyhow::Result<()> {
             if let Some(value) = multistarts {
                 anyhow::ensure!(value > 0, "multistarts must be greater than zero");
                 config.fitting.multistarts = value;
+            }
+            if let Some(value) = refine_starts {
+                anyhow::ensure!(value > 0, "refine-starts must be greater than zero");
+                config.fitting.refine_starts = value;
+            }
+            if let Some(value) = neighbour_starts {
+                anyhow::ensure!(value > 0, "neighbour-starts must be greater than zero");
+                config.neighbour_starts = value;
+            }
+            if let Some(value) = neighbour_rounds {
+                config.neighbour_rounds = value;
             }
             if let Some(strategy) = start_strategy {
                 config.fitting.start_strategy = strategy.into();

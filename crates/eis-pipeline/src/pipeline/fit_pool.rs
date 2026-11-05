@@ -16,10 +16,6 @@ use rayon::prelude::*;
 
 use super::helpers::initial_guesses;
 
-/// Random multistarts of a warm-started fit. The warm start carries a good
-/// optimum (a parent's, a submodel's), so the random starts are only a guard
-/// against a poor conversion; the library pass keeps the production budget.
-pub(super) const NEIGHBOUR_STARTS: usize = 256;
 
 /// The fitted candidate pool, index-aligned: `fits[i]` is `None` when the
 /// fit of `candidates[i]` failed.
@@ -44,7 +40,7 @@ pub(super) struct FitContext<'a> {
 pub(super) enum Budget {
     /// The configured production budget (the library pass).
     Library,
-    /// [`NEIGHBOUR_STARTS`] random starts beside the warm starts.
+    /// [`AnalysisConfig::neighbour_starts`] random starts beside the warm starts.
     Warm,
     /// The explicit guesses only: a deterministic local refinement.
     GuessesOnly,
@@ -146,7 +142,7 @@ pub(super) fn fit_batch(
             guesses.extend(warm.iter().cloned());
             let multistarts = match budget {
                 Budget::Library => config.fitting.multistarts,
-                Budget::Warm => config.fitting.multistarts.min(NEIGHBOUR_STARTS),
+                Budget::Warm => config.fitting.multistarts.min(config.neighbour_starts),
                 Budget::GuessesOnly => guesses.len(),
             };
             let fitting = FitConfig {

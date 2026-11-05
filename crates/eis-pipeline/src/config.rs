@@ -86,6 +86,16 @@ pub struct AnalysisConfig {
     /// library pass (`crate::candidates::neighbours`).
     #[serde(default = "default_true")]
     pub neighbour_search: bool,
+    /// Random multistarts of a warm-started fit (a neighbour, a nesting
+    /// refit), beside its warm starts. The warm start carries a good optimum,
+    /// so the random starts are a guard against a poor conversion; the
+    /// library pass keeps the production budget.
+    #[serde(default = "default_neighbour_starts")]
+    pub neighbour_starts: usize,
+    /// Rounds of the neighbourhood search; a round after the first runs only
+    /// when a neighbour took the lead.
+    #[serde(default = "default_neighbour_rounds")]
+    pub neighbour_rounds: usize,
     /// Refit every library model that fits worse than a model it contains,
     /// from the embedding of the submodel's fit (`pipeline::nesting_repair`).
     #[serde(default = "default_true")]
@@ -176,6 +186,8 @@ impl AnalysisConfig {
             max_candidates,
             structural_search: mode == AnalysisMode::Full,
             neighbour_search: true,
+            neighbour_starts: default_neighbour_starts(),
+            neighbour_rounds: default_neighbour_rounds(),
             candidates: Vec::new(),
             extended_diffusion: false,
             nesting_repair: true,
@@ -226,6 +238,14 @@ impl AnalysisConfig {
 
 fn is_false(value: &bool) -> bool {
     !*value
+}
+
+fn default_neighbour_starts() -> usize {
+    256
+}
+
+fn default_neighbour_rounds() -> usize {
+    2
 }
 
 fn default_true() -> bool {

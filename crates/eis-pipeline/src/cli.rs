@@ -290,6 +290,19 @@ pub(crate) enum Cmd {
         /// and baseline experiments; the default keeps the production value.
         #[arg(long)]
         multistarts: Option<usize>,
+        /// Number of best screened starts refined to convergence per candidate
+        /// (default: 16). Exposed for the seed-stability experiments; the
+        /// default keeps the production value.
+        #[arg(long)]
+        refine_starts: Option<usize>,
+        /// Random multistarts of a warm-started fit, a neighbour or a nesting
+        /// refit (default: 256). Exposed for the seed-stability experiments.
+        #[arg(long)]
+        neighbour_starts: Option<usize>,
+        /// Rounds of the neighbourhood search (default: 2). Exposed for the
+        /// seed-stability experiments.
+        #[arg(long)]
+        neighbour_rounds: Option<usize>,
         /// Multistart generation strategy (default: the frozen log-uniform
         /// stream). The research alternatives are `latin-hypercube`, `halton`,
         /// `sobol`, `differential-evolution`, `basin-hopping` and `cma-es`.
