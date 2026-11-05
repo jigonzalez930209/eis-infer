@@ -1,0 +1,13 @@
+{
+  "manifest": "test-3",
+  "opened": true,
+  "opened_at": "2026-11-05T21:48:14+00:00",
+  "manifest_sha256": "4c0567bd22a905c1cd2cead3d31e517df331f55311904e1d0dbba42886e22a72",
+  "adopted": false,
+  "failed_gates": [
+    "E2",
+    "E3",
+    "E5",
+    "E7"
+  ]
+}
