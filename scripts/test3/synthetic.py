@@ -42,6 +42,8 @@ import pyimpspec
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "paper" / "protocols" / "test-3" / "synthetic.json"
+# Every sealed draw's configuration: their sealed seeds are never development data.
+SEALED_CONFIGS = (CONFIG, ROOT / "paper" / "protocols" / "test-4" / "synthetic.json")
 
 
 class Sampler:
@@ -377,17 +379,21 @@ def main() -> int:
     parser.add_argument("--draw", choices=("validation", "sealed"), required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int,
-                        help="another development draw: a validation draw with this seed (never the sealed one)")
+                        help="another development draw: a validation draw with this seed (never a sealed one)")
+    parser.add_argument("--config", type=Path, default=CONFIG,
+                        help="the configuration (default: test 3); test 4 uses paper/protocols/test-4/synthetic.json")
     args = parser.parse_args()
-    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    config = json.loads(args.config.read_text(encoding="utf-8"))
     seed = config["seeds"][args.draw]
     if args.seed is not None:
-        if args.draw != "validation" or args.seed == config["seeds"]["sealed"]:
-            raise SystemExit("--seed draws development data only: --draw validation and not the sealed seed")
+        sealed = {json.loads(path.read_text(encoding="utf-8"))["seeds"]["sealed"] for path in SEALED_CONFIGS}
+        if args.draw != "validation" or args.seed in sealed:
+            raise SystemExit("--seed draws development data only: --draw validation and not a sealed seed")
         seed = args.seed
     rows = generate(args.draw, config, seed)
     manifest = write(rows, args.out, args.draw)
     manifest["seed"] = seed
+    manifest["config"] = str(args.config.resolve().relative_to(ROOT))
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"{args.draw}: {len(rows)} spectra -> {args.out}")
     return 0

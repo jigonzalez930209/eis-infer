@@ -8,10 +8,10 @@
 | --- | --- |
 | repository | `eis-infer-paper` |
 | branch | `main` |
-| HEAD | `4d1d370ec5cb3d6e7013ef281b4c82d15cbbfc83` |
+| HEAD | `88b1225cd34f3a6c6b74f4028d5b08884734a005` |
 | scope | `literal` |
-| documents | 177 |
-| total bytes | 639496 |
+| documents | 179 |
+| total bytes | 648707 |
 | generator | `python3 scripts/evaluation/consolidate_docs.py` |
 
 ## Scope
@@ -197,33 +197,35 @@ python3 scripts/evaluation/consolidate_docs.py --check
 - [148. `paper/protocols/test-3/DEVELOPMENT.md`](#doc-148)
 - [149. `paper/protocols/test-3/DEVIATIONS.md`](#doc-149)
 - [150. `paper/protocols/test-3/PROTOCOL.md`](#doc-150)
-- [151. `paper/submission/author_contributions.md`](#doc-151)
-- [152. `paper/submission/checklist.md`](#doc-152)
-- [153. `paper/submission/code_availability.md`](#doc-153)
-- [154. `paper/submission/conflict_of_interest.md`](#doc-154)
-- [155. `paper/submission/cover_letter.md`](#doc-155)
-- [156. `paper/submission/data_availability.md`](#doc-156)
-- [157. `paper/submission/graphical_abstract.md`](#doc-157)
-- [158. `paper/submission/highlights.md`](#doc-158)
-- [159. `paper/tables/final/README.md`](#doc-159)
-- [160. `paper/tables/final/table01_datasets.md`](#doc-160)
-- [161. `paper/tables/final/table02_configuration.md`](#doc-161)
-- [162. `paper/tables/final/table03_evaluation_history.md`](#doc-162)
-- [163. `paper/tables/final/table04_stability.md`](#doc-163)
-- [164. `paper/tables/final/table05_starts.md`](#doc-164)
-- [165. `paper/tables/final/table06_prediction.md`](#doc-165)
-- [166. `paper/tables/final/table07_confirmations.md`](#doc-166)
-- [167. `paper/tables/final/table08_identifiability.md`](#doc-167)
-- [168. `paper/tables/final/table09_drt.md`](#doc-168)
-- [169. `paper/tables/final/table10_external.md`](#doc-169)
-- [170. `paper/tables/final/table11_negative.md`](#doc-170)
-- [171. `paper/tables/final/table12_claims.md`](#doc-171)
-- [172. `python/README.md`](#doc-172)
-- [173. `reproduction/EXPECTED_OUTPUTS.md`](#doc-173)
-- [174. `reproduction/README.md`](#doc-174)
-- [175. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`](#doc-175)
-- [176. `scripts/corpus/legacy/README.md`](#doc-176)
-- [177. `scripts/evaluation/README.md`](#doc-177)
+- [151. `paper/protocols/test-4/DEVIATIONS.md`](#doc-151)
+- [152. `paper/protocols/test-4/PROTOCOL.md`](#doc-152)
+- [153. `paper/submission/author_contributions.md`](#doc-153)
+- [154. `paper/submission/checklist.md`](#doc-154)
+- [155. `paper/submission/code_availability.md`](#doc-155)
+- [156. `paper/submission/conflict_of_interest.md`](#doc-156)
+- [157. `paper/submission/cover_letter.md`](#doc-157)
+- [158. `paper/submission/data_availability.md`](#doc-158)
+- [159. `paper/submission/graphical_abstract.md`](#doc-159)
+- [160. `paper/submission/highlights.md`](#doc-160)
+- [161. `paper/tables/final/README.md`](#doc-161)
+- [162. `paper/tables/final/table01_datasets.md`](#doc-162)
+- [163. `paper/tables/final/table02_configuration.md`](#doc-163)
+- [164. `paper/tables/final/table03_evaluation_history.md`](#doc-164)
+- [165. `paper/tables/final/table04_stability.md`](#doc-165)
+- [166. `paper/tables/final/table05_starts.md`](#doc-166)
+- [167. `paper/tables/final/table06_prediction.md`](#doc-167)
+- [168. `paper/tables/final/table07_confirmations.md`](#doc-168)
+- [169. `paper/tables/final/table08_identifiability.md`](#doc-169)
+- [170. `paper/tables/final/table09_drt.md`](#doc-170)
+- [171. `paper/tables/final/table10_external.md`](#doc-171)
+- [172. `paper/tables/final/table11_negative.md`](#doc-172)
+- [173. `paper/tables/final/table12_claims.md`](#doc-173)
+- [174. `python/README.md`](#doc-174)
+- [175. `reproduction/EXPECTED_OUTPUTS.md`](#doc-175)
+- [176. `reproduction/README.md`](#doc-176)
+- [177. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`](#doc-177)
+- [178. `scripts/corpus/legacy/README.md`](#doc-178)
+- [179. `scripts/evaluation/README.md`](#doc-179)
 
 ## Workspace rules and overview
 
@@ -9787,7 +9789,7 @@ Registry values not listed in the sections above, so that every registry row has
 ### 102. `paper/MANUSCRIPT.md`
 
 **Path:** `paper/MANUSCRIPT.md`  
-**Size:** 51994 bytes · **Lines:** 329 · **SHA-256:** `1d0010250bc956cdb10aac093227b6627bee800492ba1ee241dfe284d78af899`
+**Size:** 52043 bytes · **Lines:** 329 · **SHA-256:** `40025c146981d110a1498934769c14a9bc29bc372ff17bdabb683b68991aeb45`
 
 # Topological instability, predictive disagreement and parameter identifiability in automated equivalent-circuit analysis of impedance spectra
 
@@ -9900,7 +9902,7 @@ Every spectrum evaluated in this work, with its source, adapter and transformati
 
 The measured impedance is $Z(\omega) = Z'(\omega) + jZ''(\omega)$, with $\omega = 2\pi f$. A circuit is a series–parallel combination of resistors (R), capacitors (C), inductors (L), constant-phase elements (CPE) and the classical distributed elements W, Wo, Ws and G (Supporting Information, S18); a capacitive arc has $Z'' < 0$. The canonical signature removes differences in spelling and series-resistance aliases. The engine works from a declared library, which is a prior and not an exhaustive search. Five generalised distributed elements are implemented but opt-in, and every result here uses the classical set.
 
-Candidates come from four sources: the distribution of relaxation times (DRT), heuristic families, literature shapes (always including the Randles circuit with a Warburg and with a Gerischer element, and the two-arc circuit with a finite-length Warburg tail, `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`) and a structural enumeration. When at least two of the lowest-frequency fifth of the points are inductive (above 1 % of the largest capacitive $|Z''|$), two adsorption-loop circuits are added. An optional machine-learning proposal can add candidates but never remove them. The DRT is computed by TR-NNLS with an L-curve selector [@saccoccio2014; @wan2015; @ciucci2019] and serves only as a source of candidates; its peaks are not read as mechanisms.
+Candidates come from four sources: the distribution of relaxation times (DRT), heuristic families, literature shapes (always including a charge-transfer arc in series with a Warburg or a Gerischer element, `R0-p(R1,CPE1)-W1` and `R0-p(R1,CPE1)-G1`, and the two-arc circuit with a finite-length Warburg tail, `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`) and a structural enumeration. When at least two of the lowest-frequency fifth of the points are inductive (above 1 % of the largest capacitive $|Z''|$), two adsorption-loop circuits are added. An optional machine-learning proposal can add candidates but never remove them. The DRT is computed by TR-NNLS with an L-curve selector [@saccoccio2014; @wan2015; @ciucci2019] and serves only as a source of candidates; its peaks are not read as mechanisms.
 
 ### 2.3 Measurement quality and training sufficiency
 
@@ -13212,7 +13214,226 @@ endpoints.
 ---
 
 <a id="doc-151"></a>
-### 151. `paper/submission/author_contributions.md`
+### 151. `paper/protocols/test-4/DEVIATIONS.md`
+
+**Path:** `paper/protocols/test-4/DEVIATIONS.md`  
+**Size:** 864 bytes · **Lines:** 19 · **SHA-256:** `9def00a664d69ce7107b1d8d57bb852d5fc1ca1ddf4be8cf3b28220a014a52f3`
+
+# Sealed test 4 — deviations
+
+Departures from `PROTOCOL.md`, recorded as they are found (date, description,
+effect on the endpoints).
+
+## 2026-11-05 — sealed synthetic seed (before the freeze)
+
+The generator cannot place three separated arcs in a band of about two
+usable decades for some seeds, and then exits with an error (the known edge
+case of `scripts/test3/synthetic.py`, `paper/protocols/test-3/DEVELOPMENT.md`).
+The generator is not changed, so the test-3 draw stays byte-exact.
+
+The sealed seed was therefore drawn at random (Python `secrets`) until the
+generator completed. The first try and two more random seeds failed; the
+fourth seed succeeded. The only thing observed was whether the generator
+exited without an error. The probe output was deleted unread, and the frozen
+draw was generated again by `freeze.py`.
+
+Effect on the endpoints: none.
+
+---
+
+<a id="doc-152"></a>
+### 152. `paper/protocols/test-4/PROTOCOL.md`
+
+**Path:** `paper/protocols/test-4/PROTOCOL.md`  
+**Size:** 8298 bytes · **Lines:** 182 · **SHA-256:** `357c592555f879f4372c14484440ce7d4b68686be33d890e44dd58ea6e8493f1`
+
+# Sealed test 4 — pre-registered protocol
+
+**Status:** frozen before any change of the engine made after test 3. Its
+SHA-256 is recorded in `paper/manifests/test-4-manifest.json`. A change of
+this file after the freeze invalidates the test.
+
+## 1. Purpose
+
+Test 3 judged a first revision of the engine and did not adopt it
+(`paper/evidence/test-3/summary.json`):
+* it passed E1, E4, E6 and E8;
+* it failed E2 (seed stability), E3 (precision of `Resolved`), E5 (drift
+  detection) and E7 (coverage on unseen spectra of used banks).
+
+Development continues on every opened spectrum, test 3 included. Test 4 judges
+the next candidate. It keeps the endpoints, populations and gates of test 3
+unchanged, so the two tests are directly comparable. Its sample is fixed
+before the new revision starts, so no change can have been tuned on it.
+
+## 2. Engines
+
+* **Baseline:** the paper's final engine, binary SHA-256
+  `24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec`. It is
+  the same binary as in test 3, run on the evaluation machine with no rebuild.
+* **Candidate:** the revised engine. Its binary SHA-256 and the SHA-256 of the
+  analysis code are bound to the manifest by `scripts/test3/bind.py` in a
+  separate commit, pushed before the opening (phase 2 of the seal). The
+  analysis is `scripts/test3/analyse.py`, applied to this manifest.
+
+Both engines run every spectrum of the test with the same configuration (§5).
+
+## 3. Sample
+
+All three parts are frozen by `scripts/test4/freeze.py` (seed 311752086).
+
+### S — labelled synthetic spectra (330)
+
+Generated by `scripts/test3/synthetic.py --draw sealed --config
+paper/protocols/test-4/synthetic.json`. The generator and its configuration
+are those of test 3; only the sealed seed is new and is never used for
+development. The design is the same as test 3:
+* 240 in-library spectra (20 topologies × 12);
+* 90 out-of-library spectra (6 shapes × 15);
+* the same noise strata and allocation;
+* KK-consistent strata `none`, `proportional`, `floor` and `correlated`.
+
+### M — never-opened spectra of the new banks of test 3 (150)
+
+The never-opened spectra of `soec-graz-stack` and `metsupercap-edlc`. The
+other two new banks of test 3 (`pouch-wind-64ah`, `perovskite-urjc`) have no
+spectrum left.
+
+These banks are **no longer new domains**. Test 3 opened 45 and 89 of their
+spectra, and the development may use those. M therefore tests unseen spectra
+of two banks whose test-3 sample is known.
+
+Allocation is proportional to the square root of the remaining pool, with at
+least two spectra per bank.
+
+### U — never-opened spectra of used banks (150)
+
+Drawn from the banks and with the rules of test 3. In addition, every spectrum
+that test 3 opened is excluded.
+
+### Stability subset (60)
+
+30 spectra of M and 30 of U, drawn at the freeze.
+
+## 4. Data governance during the revision
+
+Allowed for development:
+* every spectrum already opened, including all of test 3 (S, M, U and the
+  stability subset);
+* the synthetic validation draw and new synthetic draws with seeds other than
+  the sealed seeds of tests 3 and 4;
+* `frozen500` and `eisbench-d`;
+* unsampled spectra of the U banks.
+
+Forbidden until the opening:
+* the sealed S draw of test 4;
+* **every** never-opened spectrum of `soec-graz-stack` and `metsupercap-edlc`,
+  sampled or not;
+* the sampled U spectra.
+
+No engine may be run on them, and their files are not inspected beyond format
+checks. A breach is reported as a deviation (§8), and the affected part is
+reported as non-prospective.
+
+## 5. Run configuration (both engines)
+
+* **S, M and U:** one run per spectrum.
+  * Full mode, 1 024 starts, root seed 42.
+  * `random-log-frequency` split, 20 %, split seed 7: the configuration of the
+    re-evaluation sets and of the earlier prospective tests.
+* **Stability subset:** 11 seeds (42 and 1–10), full mode, no split.
+* **No configuration flag** beyond those defaults is set for either engine.
+
+## 6. Endpoints and gates
+
+Definitions:
+* **Answered:** status not `Rejected` and training subset not structurally
+  insufficient.
+* **`Resolved`:** the run passes every check of the validity axis.
+* **New states:** any state the candidate adds counts as not `Resolved`, and as
+  answered only when its status is not `Rejected`.
+* **Truth match:** canonical topology equality (the engine's canonical
+  signature).
+* **Interval methods:**
+  * Wilson 95 % score intervals for single proportions;
+  * Newcombe's hybrid score interval (method 10) for paired differences;
+  * exact one-sided McNemar for paired superiority.
+
+The candidate is adopted only if **every** primary gate passes. Requiring all
+of them (an intersection–union rule) needs no multiplicity correction.
+
+| id | endpoint | population | gate (candidate) |
+| --- | --- | --- | --- |
+| E1 | Top-1 truth | S in-library, KK-consistent strata (200) | paired difference vs baseline: lower 95 % bound > −0.05 (non-inferiority) |
+| E2 | canonical Top-1 identical in all 11 seeds | stability subset (60) | higher than baseline, exact one-sided McNemar p < 0.05 |
+| E3 | precision of `Resolved` | S in-library, KK-consistent, candidate-`Resolved` runs | at least 20 such runs, and Wilson lower bound ≥ 0.80 |
+| E4 | false certainty | S out-of-library, KK-consistent (78) | `Resolved` share ≤ 0.10 |
+| E5 | drift detection | S `drift` stratum (52) / S KK-consistent (278) | `DataInvalid` sensitivity ≥ 0.70 and false `DataInvalid` ≤ 0.05 |
+| E6 | coverage and error, new banks | M (150) | answered ≥ 0.90; answered ≥ baseline − 0.03; median held-out relative RMSE ≤ 8.9e-3 |
+| E7 | coverage and error, unseen spectra | U (150) | same three gates as E6 |
+| E8 | noise-free recognition | S `none` (52) / S noisy strata (278) | the report marks the spectrum as noise-free in ≥ 0.90 of `none` and ≤ 0.05 of noisy runs |
+
+Why these gates:
+
+* **E1** stops a gain in stability or abstention from being bought with
+  accuracy. The 5-point margin is the smallest that 200 paired spectra can
+  resolve.
+* **E2** is the claim the revision exists to make, so it is a superiority test.
+* **E3** validates the state the paper uses to say "trust one circuit". A state
+  that fires fewer than 20 times cannot be validated, so the gate fails in that
+  case.
+* **E4** checks that `Resolved` does not certify a circuit the truth does not
+  contain.
+* **E5** checks that the full-spectrum Lin-KK flags non-stationary data without
+  rejecting valid data.
+* **E6 and E7** keep the coverage and error gates of the earlier tests, for
+  continuity, and add non-inferiority against the baseline.
+* **E8** checks the target 2 revision. The baseline has no such flag, so E8 is
+  a candidate-only gate.
+
+Secondary endpoints, reported for both engines with no gate:
+* Top-5 truth;
+* the Top-1 truth of every stratum;
+* the `Resolved` rate per class and stratum;
+* the state distribution;
+* coverage, error and states per bank, including bank-macro averages;
+* raw Top-5 stability and Jaccard on the stability subset;
+* run time.
+
+## 7. Decision and reporting commitments
+
+* **If every primary gate passes,** the candidate becomes the paper's engine.
+  The paper then reports test 4 as its prospective evidence and keeps tests
+  1, 2 and 3 as history.
+* **If any gate fails,** the baseline stays the paper's engine. The candidate
+  and its test-4 results are reported as a negative result.
+* **In both cases,** both engines' values for every primary and secondary
+  endpoint are published.
+* **After the opening,** no endpoint, population, gate or analysis is added,
+  removed or redefined.
+* **The test is opened once.** Re-running it with another binary is a replay
+  and is labelled as such.
+
+## 8. Deviations
+
+Any departure from this protocol is recorded in
+`paper/protocols/test-4/DEVIATIONS.md` before the opening, or as soon as it is
+found. Each entry gives its date, a description and its effect on the
+endpoints.
+
+## 9. Relation to test 3
+
+* **Endpoint definitions** are those of test 3 (§6, and the clarifications in
+  `paper/protocols/test-3/DEVIATIONS.md`). The truth match uses
+  `scripts/evaluation/reports.canonical`. The `analyse.py` details recorded
+  there apply unchanged.
+* **Test 3 stays a closed result.** Re-running the test-3 sample with a new
+  binary is a replay and is labelled as such.
+
+---
+
+<a id="doc-153"></a>
+### 153. `paper/submission/author_contributions.md`
 
 **Path:** `paper/submission/author_contributions.md`  
 **Size:** 362 bytes · **Lines:** 8 · **SHA-256:** `191ab0588626593394807ad49dfa9503e130aad510a20d24f259fe1863a760bb`
@@ -13228,8 +13449,8 @@ their contribution stated explicitly; no ghost authorship.
 
 ---
 
-<a id="doc-152"></a>
-### 152. `paper/submission/checklist.md`
+<a id="doc-154"></a>
+### 154. `paper/submission/checklist.md`
 
 **Path:** `paper/submission/checklist.md`  
 **Size:** 2078 bytes · **Lines:** 45 · **SHA-256:** `eae75fff6d28b21957f2c0a6b97f204b33ca984cd01a045a238b9551ed74413c`
@@ -13282,8 +13503,8 @@ their contribution stated explicitly; no ghost authorship.
 
 ---
 
-<a id="doc-153"></a>
-### 153. `paper/submission/code_availability.md`
+<a id="doc-155"></a>
+### 155. `paper/submission/code_availability.md`
 
 **Path:** `paper/submission/code_availability.md`  
 **Size:** 654 bytes · **Lines:** 11 · **SHA-256:** `cc80e42c49ec9c8fe720035547ffc0a084f071dab74edc37bdb4125ff6d54108`
@@ -13302,8 +13523,8 @@ assigned at acceptance.
 
 ---
 
-<a id="doc-154"></a>
-### 154. `paper/submission/conflict_of_interest.md`
+<a id="doc-156"></a>
+### 156. `paper/submission/conflict_of_interest.md`
 
 **Path:** `paper/submission/conflict_of_interest.md`  
 **Size:** 139 bytes · **Lines:** 4 · **SHA-256:** `45fc9a68c8fd1f40bef2076941ae4a8dd75cd88b0b291a9e4bc495d7a837b469`
@@ -13315,8 +13536,8 @@ that could have influenced this work.
 
 ---
 
-<a id="doc-155"></a>
-### 155. `paper/submission/cover_letter.md`
+<a id="doc-157"></a>
+### 157. `paper/submission/cover_letter.md`
 
 **Path:** `paper/submission/cover_letter.md`  
 **Size:** 3255 bytes · **Lines:** 58 · **SHA-256:** `b192df57b3827fe45f88e207cea3e63061e12ff36106d91c569f0c07e92cbe0d`
@@ -13382,8 +13603,8 @@ jigonzalez930209@gmail.com
 
 ---
 
-<a id="doc-156"></a>
-### 156. `paper/submission/data_availability.md`
+<a id="doc-158"></a>
+### 158. `paper/submission/data_availability.md`
 
 **Path:** `paper/submission/data_availability.md`  
 **Size:** 1406 bytes · **Lines:** 26 · **SHA-256:** `0d0c057db7a8d2af7da6b680249a641dba465a05b5fefd10132d9aa0eece827a`
@@ -13417,8 +13638,8 @@ table.
 
 ---
 
-<a id="doc-157"></a>
-### 157. `paper/submission/graphical_abstract.md`
+<a id="doc-159"></a>
+### 159. `paper/submission/graphical_abstract.md`
 
 **Path:** `paper/submission/graphical_abstract.md`  
 **Size:** 1638 bytes · **Lines:** 30 · **SHA-256:** `e347598aa46b76c683074398e9520aedfb2a07cef93bbf64cf8a6bd920dfe8f7`
@@ -13456,8 +13677,8 @@ questions, not a leaderboard. No other software logo appears.
 
 ---
 
-<a id="doc-158"></a>
-### 158. `paper/submission/highlights.md`
+<a id="doc-160"></a>
+### 160. `paper/submission/highlights.md`
 
 **Path:** `paper/submission/highlights.md`  
 **Size:** 690 bytes · **Lines:** 8 · **SHA-256:** `9aad37b05795fc1dd3e9daaf11061c9c121b91fc06b18f114937db80d8a74da9`
@@ -13473,8 +13694,8 @@ questions, not a leaderboard. No other software logo appears.
 
 ---
 
-<a id="doc-159"></a>
-### 159. `paper/tables/final/README.md`
+<a id="doc-161"></a>
+### 161. `paper/tables/final/README.md`
 
 **Path:** `paper/tables/final/README.md`  
 **Size:** 872 bytes · **Lines:** 19 · **SHA-256:** `0a82d13a7215b8c0edb23e21f00aeffcba75ab964c1190cdae44128f2f6a25dc`
@@ -13501,8 +13722,8 @@ questions, not a leaderboard. No other software logo appears.
 
 ---
 
-<a id="doc-160"></a>
-### 160. `paper/tables/final/table01_datasets.md`
+<a id="doc-162"></a>
+### 162. `paper/tables/final/table01_datasets.md`
 
 **Path:** `paper/tables/final/table01_datasets.md`  
 **Size:** 1325 bytes · **Lines:** 35 · **SHA-256:** `177e1b817f23884fa626fdf0364cf9b7188edc1c73c393c302f50b76a19a6f9c`
@@ -13545,8 +13766,8 @@ the development banks are listed in Supporting Information S2.
 
 ---
 
-<a id="doc-161"></a>
-### 161. `paper/tables/final/table02_configuration.md`
+<a id="doc-163"></a>
+### 163. `paper/tables/final/table02_configuration.md`
 
 **Path:** `paper/tables/final/table02_configuration.md`  
 **Size:** 639 bytes · **Lines:** 19 · **SHA-256:** `1971870a416cf976fdcf3b7f3a7f8eddd8a8750fe5cfdeab3c4449614bbbbfb9`
@@ -13573,8 +13794,8 @@ the development banks are listed in Supporting Information S2.
 
 ---
 
-<a id="doc-162"></a>
-### 162. `paper/tables/final/table03_evaluation_history.md`
+<a id="doc-164"></a>
+### 164. `paper/tables/final/table03_evaluation_history.md`
 
 **Path:** `paper/tables/final/table03_evaluation_history.md`  
 **Size:** 913 bytes · **Lines:** 16 · **SHA-256:** `e768c8c9762d2a8039589672653ba57bc49397c43f553f426cb4d61941b3dc71`
@@ -13598,8 +13819,8 @@ was run, and opened once.
 
 ---
 
-<a id="doc-163"></a>
-### 163. `paper/tables/final/table04_stability.md`
+<a id="doc-165"></a>
+### 165. `paper/tables/final/table04_stability.md`
 
 **Path:** `paper/tables/final/table04_stability.md`  
 **Size:** 595 bytes · **Lines:** 9 · **SHA-256:** `efdc56d4e2729645fe430730d3de6027e1f8a5abcd310f82694029a24b325d34`
@@ -13616,8 +13837,8 @@ window-8 policy. Stability is exact canonical stability in all seeds.
 
 ---
 
-<a id="doc-164"></a>
-### 164. `paper/tables/final/table05_starts.md`
+<a id="doc-166"></a>
+### 166. `paper/tables/final/table05_starts.md`
 
 **Path:** `paper/tables/final/table05_starts.md`  
 **Size:** 875 bytes · **Lines:** 24 · **SHA-256:** `808d2a56885bd3a47f0a127cfb0b513af5578c023caeac7b353b97bec62001f3`
@@ -13649,8 +13870,8 @@ decision is reported in `paper/MANUSCRIPT.md`.
 
 ---
 
-<a id="doc-165"></a>
-### 165. `paper/tables/final/table06_prediction.md`
+<a id="doc-167"></a>
+### 167. `paper/tables/final/table06_prediction.md`
 
 **Path:** `paper/tables/final/table06_prediction.md`  
 **Size:** 612 bytes · **Lines:** 13 · **SHA-256:** `88b521328817e7d25a4e0bac8641c75913c4f3e8a9c103d5e66baf0b71f4bc88`
@@ -13671,8 +13892,8 @@ coverage is claimed.
 
 ---
 
-<a id="doc-166"></a>
-### 166. `paper/tables/final/table07_confirmations.md`
+<a id="doc-168"></a>
+### 168. `paper/tables/final/table07_confirmations.md`
 
 **Path:** `paper/tables/final/table07_confirmations.md`  
 **Size:** 787 bytes · **Lines:** 12 · **SHA-256:** `3b97b52a681a330156a7fd7aea0c48cec09e7359448d005ac6e4c43374b9c67b`
@@ -13692,8 +13913,8 @@ Denominators are the full set; failures are never dropped.
 
 ---
 
-<a id="doc-167"></a>
-### 167. `paper/tables/final/table08_identifiability.md`
+<a id="doc-169"></a>
+### 169. `paper/tables/final/table08_identifiability.md`
 
 **Path:** `paper/tables/final/table08_identifiability.md`  
 **Size:** 462 bytes · **Lines:** 19 · **SHA-256:** `76c7755977b314daaa7238f96a771f2e080c8488aac2ead07ff0f788e334c55d`
@@ -13720,8 +13941,8 @@ structural guarantee.
 
 ---
 
-<a id="doc-168"></a>
-### 168. `paper/tables/final/table09_drt.md`
+<a id="doc-170"></a>
+### 170. `paper/tables/final/table09_drt.md`
 
 **Path:** `paper/tables/final/table09_drt.md`  
 **Size:** 454 bytes · **Lines:** 10 · **SHA-256:** `f871d635bb2a2f4ed820d38e26b96d4cfc443228c6a158a5ac2fc2fb1352daaa`
@@ -13739,8 +13960,8 @@ DRT is an auxiliary candidate source; the ablation is not a mechanism claim.
 
 ---
 
-<a id="doc-169"></a>
-### 169. `paper/tables/final/table10_external.md`
+<a id="doc-171"></a>
+### 171. `paper/tables/final/table10_external.md`
 
 **Path:** `paper/tables/final/table10_external.md`  
 **Size:** 608 bytes · **Lines:** 11 · **SHA-256:** `193ee557305a6edec9a3c2c26d3281c77e529100fd2168c8e569bf04b97c43a8`
@@ -13759,8 +13980,8 @@ equal-CPU subsets are documented in `paper/MANUSCRIPT.md`.
 
 ---
 
-<a id="doc-170"></a>
-### 170. `paper/tables/final/table11_negative.md`
+<a id="doc-172"></a>
+### 172. `paper/tables/final/table11_negative.md`
 
 **Path:** `paper/tables/final/table11_negative.md`  
 **Size:** 782 bytes · **Lines:** 12 · **SHA-256:** `5843d9026200a64dd1a48a21058ef01205b64aaeb5772a51e0a55f4241edb0e2`
@@ -13780,8 +14001,8 @@ equal-CPU subsets are documented in `paper/MANUSCRIPT.md`.
 
 ---
 
-<a id="doc-171"></a>
-### 171. `paper/tables/final/table12_claims.md`
+<a id="doc-173"></a>
+### 173. `paper/tables/final/table12_claims.md`
 
 **Path:** `paper/tables/final/table12_claims.md`  
 **Size:** 1504 bytes · **Lines:** 18 · **SHA-256:** `d1edd7fa5e46371aed953d872d8714a714557077dd1c87ca7f84665a047f92e8`
@@ -13807,8 +14028,8 @@ Every value resolves to `paper/results_registry.json`.
 
 ---
 
-<a id="doc-172"></a>
-### 172. `python/README.md`
+<a id="doc-174"></a>
+### 174. `python/README.md`
 
 **Path:** `python/README.md`  
 **Size:** 2188 bytes · **Lines:** 51 · **SHA-256:** `9655a271009a7e9ce920545f2589b883825b290ffc697e38dfb98ca18e018ee6`
@@ -13867,8 +14088,8 @@ python -m unittest discover -s python/tests -q
 
 ---
 
-<a id="doc-173"></a>
-### 173. `reproduction/EXPECTED_OUTPUTS.md`
+<a id="doc-175"></a>
+### 175. `reproduction/EXPECTED_OUTPUTS.md`
 
 **Path:** `reproduction/EXPECTED_OUTPUTS.md`  
 **Size:** 582 bytes · **Lines:** 14 · **SHA-256:** `a7155eb733aadac6de097a7aca6fc489b9c022326f257a50c31de2c09eb6cabf`
@@ -13890,8 +14111,8 @@ The commands are in `reproduction/README.md`; the full verification is
 
 ---
 
-<a id="doc-174"></a>
-### 174. `reproduction/README.md`
+<a id="doc-176"></a>
+### 176. `reproduction/README.md`
 
 **Path:** `reproduction/README.md`  
 **Size:** 1742 bytes · **Lines:** 53 · **SHA-256:** `ce21dd3a6162827008fd17285b2e44d792f719e485ab4c802bb76e08cba9e567`
@@ -13952,8 +14173,8 @@ limitation, not a hidden claim.
 
 ---
 
-<a id="doc-175"></a>
-### 175. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`
+<a id="doc-177"></a>
+### 177. `scripts/campaigns_v03/CAMPAIGN_PLAN.md`
 
 **Path:** `scripts/campaigns_v03/CAMPAIGN_PLAN.md`  
 **Size:** 11116 bytes · **Lines:** 165 · **SHA-256:** `680dc428cf1e856b920fc248141abbdab2cddab59b9178f8cd9a20a2c318a3f9`
@@ -14126,8 +14347,8 @@ Harness fixes found during the run (all in this directory):
 
 ---
 
-<a id="doc-176"></a>
-### 176. `scripts/corpus/legacy/README.md`
+<a id="doc-178"></a>
+### 178. `scripts/corpus/legacy/README.md`
 
 **Path:** `scripts/corpus/legacy/README.md`  
 **Size:** 674 bytes · **Lines:** 17 · **SHA-256:** `734700d8f4a2087a9a5cc94eaa3a80384f17cbb876462a26eba94d781be2613e`
@@ -14152,8 +14373,8 @@ used by the paper release.
 
 ---
 
-<a id="doc-177"></a>
-### 177. `scripts/evaluation/README.md`
+<a id="doc-179"></a>
+### 179. `scripts/evaluation/README.md`
 
 **Path:** `scripts/evaluation/README.md`  
 **Size:** 2578 bytes · **Lines:** 70 · **SHA-256:** `6b05fc1d0fbf0e7c95293fb1059f7d921545e9df1c574471f84a978291a84857`
