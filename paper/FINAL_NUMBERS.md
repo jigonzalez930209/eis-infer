@@ -219,3 +219,29 @@ The development cells sum to 2 931; the held-out cells sum to 80. The
 | R-CONSENSUS-STABLE | Critical 100x20 consensus axis: StableSelection | 42/100 |
 | R-CONSENSUS-AMBIGUOUS | Critical 100x20 consensus axis: AmbiguousSelection | 46/100 |
 | R-CONSENSUS-NONE | Critical 100x20 consensus axis: NoConsensus | 12/100 |
+
+## Other registry values
+
+Registry values not listed in the sections above, so that every registry row has an index entry.
+
+| ID | quantity | value |
+| --- | --- | --- |
+| R-DEV-EXACT | Development exact label agreement | 53.8 % (705/1 310); 95 % CI 51.1–56.5 |
+| R-DEV-CLASS | Development class agreement | 63.7 % (834/1 310); 95 % CI 61.0–66.2 |
+| R-DEV-RESPONSE | Development response equivalence | 50.5 % (1 481/2 931); 95 % CI 48.7–52.3 |
+| R-DEV-DOMINANCE | Development certified dominance | 34.0 % (996/2 931); 95 % CI 32.3–35.7 |
+| R-HELD-RESPONSE | Held-out response equivalence | 30.0 % (24/80); 95 % CI 21.1–40.8 |
+| R-HELD-DOMINANCE | Held-out certified dominance | 2.5 % (2/80); 95 % CI 0.7–8.7 |
+| R-AUTOEIS-NATIVE-RMSE | AutoEIS native median relative RMSE | 3.46e-2 |
+| R-AUTOEIS-NATIVE-SECONDS | AutoEIS native median seconds | 61.7 s |
+| R-AUTOEIS-DEFAULT-RMSE | AutoEIS default-hyperparameter check relative RMSE | 5.49e-3 |
+| R-AUTOEIS-SAME-PARAM | AutoEIS same-topology median parameter recovery | 3.84e-3 |
+| R-FH-RANDOM-RMSE | Frequency holdout random-split RMSE range | 1.16e-3–2.40e-3 |
+| R-FROZEN500-CANONICAL | frozen500 canonical label agreement | 86.9 % (445/512); 95 % CI 83.7–89.6 |
+| R-CAUSE-STABLE | Seed pairs classified stable (100 x 20) | 76.5 % (14 535/19 000); 95 % CI 75.9–77.1 |
+| R-CAUSE-AICC | Seed pairs with an AICc-order change (100 x 20) | 0.4 % (78/19 000); 95 % CI 0.3–0.5 |
+| R-CAUSE-CANDIDATE | Seed pairs with a candidate-set change (100 x 20) | 23.0 % (4 368/19 000); 95 % CI 22.4–23.6 |
+| R-DRT-TOP5-DEFAULT | DRT ablation: Top-5 truth recall with DRT | 75.0 % (228/304); 95 % CI 69.8–79.5 |
+| R-DRT-TOP5-NODRT | DRT ablation: Top-5 truth recall without DRT | 65.8 % (200/304); 95 % CI 60.3–70.9 |
+| R-DRT-TOP1-DEFAULT | DRT ablation: Top-1 truth with DRT | 73.0 % (222/304); 95 % CI 67.8–77.7 |
+| R-DRT-TOP1-NODRT | DRT ablation: Top-1 truth without DRT | 64.1 % (195/304); 95 % CI 58.6–69.3 |

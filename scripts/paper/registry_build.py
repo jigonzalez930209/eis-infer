@@ -388,8 +388,8 @@ def used_in(identifier: str) -> list[str]:
 def build(payload: dict) -> dict:
     entries = []
     for entry in payload["entries"]:
-        if not entry.get("used_in"):
-            entry = {**entry, "used_in": used_in(entry["id"])}
+        # Always recomputed, so the list follows the documents as they change.
+        entry = {**entry, "used_in": used_in(entry["id"])}
         if entry["id"].startswith("R-V03-"):
             continue
         if entry["id"] in POINTERS or entry["id"] in DERIVED:
