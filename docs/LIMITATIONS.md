@@ -11,28 +11,34 @@
   deduplication, before the parsimony policy; the production Top-5 applies the
   frozen window-8 policy. Both are fixed, auditable candidate sets and their
   stability is reported as a distribution, not as a probability of truth.
-- Top-1 is stable on 35 % of the critical 100 × 20 spectra and Top-5 on 22 %
-  at 1 024 starts. This is a measured limitation.
-- The 100 × 20 causal audit classifies 19 000/19 000 seed pairs: 77.7 %
-  stable, 17.1 % AICc order and 5.3 % candidate set.
-- The 1 024-start budget is retained. 512 starts reproduces 86.0 % and the best
-  adaptive replay 88.5 % at 0.86× cost, below the 95 % gate.
+All values below are from the final engine (`paper/results_registry.json`).
+
+- The production Top-1 is stable on 47/100 of the critical 100 × 20 spectra and
+  the raw Top-5 on 17/100 at 1 024 starts. This is a measured limitation.
+- The 100 × 20 causal audit classifies 19 000/19 000 seed pairs: 76.5 %
+  stable, 23.0 % candidate-set change, 0.4 % AICc-order change and 19 alias-only pairs.
+- The 1 024-start budget is retained. 512 starts reproduce the 1 024-start Top-1
+  on 87.7 % of 1 000 spectrum–seed pairs; no adaptive policy reached the 95 % gate
+  (the adaptive replay was run on an earlier build).
 - Disagreement envelopes are reproducible descriptive spreads; they are not
   calibrated predictive intervals.
-- The full Top-5 per-model campaign reports 750/750 models, 64.9 % bootstrap
-  success and 96.0 % finite profiles.
+- The full Top-5 per-model campaign reports 750/750 models, 64.5 % bootstrap
+  success and 98.5 % finite profiles.
 - `TopologyDependent` is a native state for a mixed Top-5.
-- DRT is useful for candidate generation: 304-spectrum Top-5 recall 186 vs
-  134 and Top-1 truth 170 vs 128 without DRT, at +5.9 % median time.
+- DRT is useful for candidate generation: on 304 synthetic spectra, Top-5 recall
+  228 vs 200 and Top-1 truth 222 vs 195 without DRT.
 - L-curve is the production DRT selector; GCV/mGCV/LOO over-resolve on this
   grid.
-- Track C and Track D are controls, not a leaderboard. Track D equal-deadline
-  workspace 121/147 canonical vs AutoEIS 11/147 on the supported sample; the
-  equal-CPU subset answers 14/14 vs 2/14 at 60 CPU-seconds per process.
+- Track C and Track D are controls, not a leaderboard. Track D native workflow:
+  workspace 126/147 canonical vs AutoEIS 11/147 on the supported sample; the
+  equal-CPU subset answers 14/14 vs 0/14 at 60 CPU-seconds per spectrum.
 - The integrated 300-spectrum matrix shows no candidate that dominates the
   baseline.
-- The second corrected confirmation coverage is 96.0 % (144/150) and the final test is
-  96.0 % (96/100), with median train-only relative RMSE 5.29e-3 and 6.14e-3.
+- Re-evaluation set B answers 96.7 % (145/150) and set C 96.0 % (96/100), with
+  median held-out relative RMSE 5.24e-3 and 6.14e-3; both sets were opened during
+  development.
+- The prospective sealed test (100 spectra, 19 unused banks) answers 72.0 %
+  (72/100) with median held-out relative RMSE 6.67e-3: it fails the coverage gate.
 - QC-before-split removes the earlier `data_invalid` failure mode; the correction is
   methodological and auditable.
 
@@ -66,7 +72,9 @@
 
 ## 4. Historical sequence
 
-The record is deliberately reported including its failures:
+The record is deliberately reported including its failures. The values in this
+section are those of the builds that opened each set at the time, not of the final
+engine:
 
 - First confirmation: 150 spectra, coverage 86.7 % (130/150), NO-GO.
 - Diagnostic replay: coverage 150/150; the 20 `data_invalid` cases were a
@@ -76,11 +84,14 @@ The record is deliberately reported including its failures:
   frozen without calibration.
 - Corrected set B (disjoint from set A): the ratio clause became a warning; coverage 96.0 % (144/150), GO.
 - Sealed final test: 96.0 % (96/100), GO. Disjoint from A and B; opened once after the set-B GO.
-- This release: editorial and packaging closure; no algorithm change, no new dataset,
-  no new threshold.
+- First prospective sealed test (23-bank pool): 70.0 % (70/100), opened once with an
+  earlier build; replayed with the final engine at 69.0 % (69/100).
+- Final engine: every campaign rerun; the four sets above become re-evaluation sets
+  (set B 96.7 %, set C 96.0 %), and a second prospective sealed test, frozen before
+  its run, answers 72.0 % (72/100), NO-GO on coverage.
 
-The first corrected NO-GO remains published. The second corrected and final-test sets are closed and are
-never reused as confirmation.
+The first corrected NO-GO remains published. The re-evaluation and sealed sets are
+closed and are never reused as confirmation.
 
 ## 5. Human-only and external limitations
 
