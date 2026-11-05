@@ -35,9 +35,20 @@ pub fn baseline_fit_config() -> FitConfig {
 }
 
 /// The classical distributed elements in their canonical positions not
-/// already in the literature tier: the Randles circuit with a Gerischer
-/// element.
-const DIFFUSION_TIER: [(&str, &str); 1] = [("randles_g", "R0-p(R1,CPE1)-G1")];
+/// already in the literature tier: the series Randles form with a Gerischer
+/// element and the two classical Randles circuits.
+///
+/// The classical Randles circuit puts the diffusion element in series with
+/// the charge-transfer resistance, inside the branch parallel to the
+/// double-layer element (`R0-p(CPE1,R1-W1)`); the series forms above
+/// (`warburg`, `randles_g`) place it after the arc. Up to v0.3 the library
+/// carried only the series forms, and a classical Randles spectrum could
+/// reach the pool only through the neighbourhood search.
+const DIFFUSION_TIER: [(&str, &str); 3] = [
+    ("randles_g", "R0-p(R1,CPE1)-G1"),
+    ("randles_classic_w", "R0-p(CPE1,R1-W1)"),
+    ("randles_classic_g", "R0-p(CPE1,R1-G1)"),
+];
 
 /// The extended distributed elements in their canonical positions: after
 /// the charge-transfer arc (Randles) and alone in series with the ohmic
