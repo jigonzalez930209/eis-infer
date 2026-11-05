@@ -1,0 +1,38 @@
+{
+  "description": "Configuration of the labelled synthetic component (S) of sealed test 3. Every experimental parameter of scripts/test3/synthetic.py is read from here; the script has no defaults.",
+  "seeds": {
+    "sealed": 640217753,
+    "validation": 118294061
+  },
+  "grid": {
+    "fmax_log10_range": [3.0, 6.0],
+    "decades_range": [3.0, 7.0],
+    "fmin_floor_hz": 0.001,
+    "points_per_decade_range": [6, 12],
+    "arc_margin_decades": 0.5,
+    "arc_min_separation_decades": 1.0
+  },
+  "parameters": {
+    "r0_ohm_range": [1.0, 100.0],
+    "arc_r_over_r0_range": [0.5, 50.0],
+    "cpe_n_range": [0.70, 0.95],
+    "inductance_reactance_over_r0_at_fmax_range": [0.05, 0.5],
+    "diffusion_magnitude_over_total_r_range": [0.3, 3.0],
+    "hn_a_range": [0.65, 0.90],
+    "hn_b_range": [0.45, 0.75],
+    "fractal_gerischer_n_range": [0.65, 0.85],
+    "anomalous_warburg_n_range": [0.30, 0.42],
+    "modified_inductor_n_range": [0.60, 0.85],
+    "de_levie_n_range": [0.75, 0.95]
+  },
+  "noise": {
+    "relative_sigma_range": [0.001, 0.01],
+    "floor_factor_range": [1.0, 5.0],
+    "ar1_rho": 0.8,
+    "drift_fraction_range": [0.03, 0.10]
+  },
+  "allocation": {
+    "in_library_per_family": {"none": 2, "proportional": 4, "floor": 2, "correlated": 2, "drift": 2},
+    "out_of_library_per_family": {"none": 2, "proportional": 7, "floor": 2, "correlated": 2, "drift": 2}
+  }
+}
