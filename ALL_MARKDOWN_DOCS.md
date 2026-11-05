@@ -8,10 +8,10 @@
 | --- | --- |
 | repository | `eis-infer-paper` |
 | branch | `main` |
-| HEAD | `08d44f453de1f365980305bca96531baab755bb0` |
+| HEAD | `4d1d370ec5cb3d6e7013ef281b4c82d15cbbfc83` |
 | scope | `literal` |
 | documents | 177 |
-| total bytes | 635303 |
+| total bytes | 639496 |
 | generator | `python3 scripts/evaluation/consolidate_docs.py` |
 
 ## Scope
@@ -1167,7 +1167,7 @@ Three families lose exact Top-1 hits: `zarc2_w` (19 → 15), `randles_ws` (31 �
 ### 07. `docs/HANDOFF_ENGINE_REVISION.md`
 
 **Path:** `docs/HANDOFF_ENGINE_REVISION.md`  
-**Size:** 7635 bytes · **Lines:** 168 · **SHA-256:** `9290cd01e0b6563863e754b69971787a60a163e6cf06edf51a2c0abc17d49d02`
+**Size:** 7641 bytes · **Lines:** 169 · **SHA-256:** `34111ee334db7b514e621cb1a58da3ffbe5460d0ad4de74666d9d9d95fc177f7`
 
 # Handoff — engine revision and sealed test 3
 
@@ -1295,11 +1295,11 @@ Run time on a 12-thread laptop:
 
 ## 5. Next steps, in order
 
-1. **Confirm c5 on a second synthetic draw** (seed 772201944):
-   `synthetic.py --draw validation --seed 772201944`. Then repeat
-   `dev-synthetic`. E1, E3, E4 and E8 must hold there too, or the cascade
-   rules are tuned to one draw.
-2. **Target 1, seed stability (E2), the main open problem.**
+1. ~~**Confirm c5 on a second synthetic draw** (seed 772201944).~~ Done
+   2026-11-05: E1, E3, E4 and E8 hold. E3 has almost no margin (31/33);
+   see `DEVELOPMENT.md`.
+2. ~~**Target 1, seed stability (E2).**~~ Closed without a gain (S1 rejected;
+   dev-B 25/50 for both engines). The notes below stay for later work.
    * Stronger neighbourhood search (`--neighbour-rounds 4 --neighbour-starts
      1024`) and 4 096 starts each gave 16/20, against 15/20, on dev-A20; that
      is not significant.
@@ -1317,11 +1317,12 @@ Run time on a 12-thread laptop:
      whose 9 `zhu-zenodo` failures are low-frequency only.
    * Check that coverage on the measured development banks does not fall
      (E6/E7 non-inferiority).
-4. **Re-run dev-B** with the final candidate (once, at the end).
-5. **Phase 2 of the seal.** Write `scripts/test3/bind.py` (binds the candidate
-   hash) and `scripts/test3/analyse.py` (calls `runs.py` and `endpoints.py`
-   for S, M, U and the stability subset, with both binaries). Commit and push
-   both, then open on the evaluation machine with the `24fb7709…` baseline.
+4. ~~**Re-run dev-B**~~ Done: 25/50 for both engines.
+5. **Phase 2 of the seal.** `scripts/test3/bind.py` and
+   `scripts/test3/analyse.py` are written and dry-run tested on development
+   data. Bind c5 in its own commit, push it, then open on the evaluation
+   machine:
+   `EIS_MIRROR=… python3 scripts/test3/analyse.py open --candidate <c5> --workers 14`.
 6. **Update the paper** with the test-3 outcome, whichever way the gates go,
    and correct §2.2 (Randles).
 
@@ -12722,7 +12723,7 @@ checks both facts and runs with `make check`.
 ### 148. `paper/protocols/test-3/DEVELOPMENT.md`
 
 **Path:** `paper/protocols/test-3/DEVELOPMENT.md`  
-**Size:** 5707 bytes · **Lines:** 116 · **SHA-256:** `46b10e1e70202b999bd5fc07d22ef504e75e9a0e50c39768f58f0874c2253468`
+**Size:** 8458 bytes · **Lines:** 167 · **SHA-256:** `85f7966fe5fb1b6de75ebd741f40a3302fad63a1f6508f6a73852cad03f0b948`
 
 # Engine revision for sealed test 3 — development log
 
@@ -12765,8 +12766,36 @@ How the candidate got there:
   noise-free spectra and the Kramers–Kronig band) passes E3.
 
 The validation draw comes from the same generator as the sealed draw.
-Confirming on the second draw (seed 772201944, already generated, not yet
-run) is the next check against having tuned to one draw.
+
+### Second synthetic validation draw (seed 772201944)
+
+Run once with c5, unchanged, as a check against rules tuned to one draw. The
+first draw, re-run on the evaluation machine, reproduced the numbers above
+exactly (the engine is deterministic across machines).
+
+| endpoint | baseline | c5 | gate |
+| --- | --- | --- | --- |
+| E1 Top-1 truth (200) | 143 | 159 (+8.0 pp, 95 % CI +3.7 to +12.5) | pass |
+| E3 precision of `Resolved` | — | 31/33, Wilson lower bound 0.804 | pass |
+| E4 out-of-library `Resolved` (78) | — | 2 | pass |
+| E5 drift → `DataInvalid` (52) | 0 | 0 | **fail** |
+| E8 noise-free recognised / false flags | — | 51/52 / 0 of 278 | pass |
+
+E1, E3, E4 and E8 hold on both draws. E3 has almost no margin. The pooled
+precision (64/67) gives about a 20 % chance that a third draw of the same size
+fails the Wilson gate. Both wrong `Resolved` runs have a truth ending in `Wo1`
+and select the same circuit with a series `C1`, on 29–34 points:
+
+* in `s3-val-0128` (correlated noise) the truth trails by 13.7 AICc;
+* in `s3-val-0218` the truth fits at ΔAICc 3.1 but is discarded as not
+  converged.
+
+A rule that counts non-converged fits inside the support window as
+competitors was evaluated offline and rejected. It blocks 26 of the 33
+`Resolved` runs, almost all of them correct: a stalled supermodel at a
+boundary, such as `R0-p(R1,C1)` over a true `R0-C1`, is everywhere. In that
+band `Wo` is the one-edit supermodel of `C`, and only the generator's prior
+separates them. No engine change was made.
 
 ### Seed stability (dev-A, 11 seeds, full mode)
 
@@ -12778,8 +12807,12 @@ On dev-A20, the canonical Top-1 is identical in every seed for:
 | `--multistarts 4096` | 16/20 | b = 2, c = 1, p = 0.5 | ~3.7× |
 | `--neighbour-rounds 4 --neighbour-starts 1024` | 16/20 | b = 1, c = 0, p = 0.5 | ~1.2× |
 
-On all of dev-A the baseline and c5 are both stable for 33 of 50. Target 1
-(E2) is **not met yet**.
+On all of dev-A the baseline and c5 are both stable for 33 of 50. On
+dev-B, run once at the end, both are stable for the same 25 of 50 spectra
+(0 gained, 0 lost). Target 1 (E2) is **not met**: c5 goes to the test with
+the baseline's seed stability. Since E5 also fails on both validation draws,
+the author decided (2026-11-05) to stop the revision and open the test with
+c5. The result will be reported whichever way the gates go.
 
 What the diagnosis shows:
 * Most remaining instability is a better circuit two edits away from the modal
@@ -12814,6 +12847,25 @@ What the diagnosis shows:
   observed was 68 949. The 256-start multistart blocks belong to neighbour
   fits. The 1 024 library starts are screened in full.
 * **More refined starts (`--refine-starts 64`).** No change.
+* **Every move around the runners-up (S1, 2026-11-05).**
+  * Diagnosis on dev-A, where c5 reproduces 33/50 on the evaluation machine.
+    A runner-up of the top 3 explores only its reductions. A diffusion model
+    ranked 4th or lower gets every move.
+  * Example: in `…0018_SOC45eis`, `struct_3cpeg` ranks 2nd in 10 seeds and
+    never tries `+L`. It ranks 6th in one seed and finds `[+L]`, 52 AICc
+    better.
+  * On dev-A20 (11 seeds) the change gave 13/20 against 15/20 (0 gained,
+    2 lost). More moves create more near-tied variants that depend on the
+    seed. Reverted.
+* **Remaining instability by pattern (dev-A, c5).** 17 unstable spectra:
+  * discovery: a much better circuit (ΔAICc 22–311) that one or two seeds
+    reach;
+  * optimisation: the same circuit at ΔAICc 0 in one seed and 33–70 worse in
+    the rest;
+  * genuine ties: CPE → C at ΔAICc 2.2–2.5.
+
+  Behind the first two, the parent's library fit varies by up to 60 AICc
+  across seeds. That variation decides which models are explored.
 
 ## Findings that the paper must reflect
 
@@ -12847,7 +12899,7 @@ What the diagnosis shows:
 ### 149. `paper/protocols/test-3/DEVIATIONS.md`
 
 **Path:** `paper/protocols/test-3/DEVIATIONS.md`  
-**Size:** 2194 bytes · **Lines:** 40 · **SHA-256:** `acbdf540d8dcd274b7e27ac858897250c146ebc6018bb657aa962f931295ffe4`
+**Size:** 3630 bytes · **Lines:** 66 · **SHA-256:** `0d556ac497e347ac25cf0b39d475fc5de0dc860affa9c8766a290ee6482da05c`
 
 # Sealed test 3 — deviations
 
@@ -12889,6 +12941,32 @@ Effect on the endpoints: none of the populations or gates change. Two of the
 20 in-library topologies (24 of the 240 in-library spectra, 20 of the 200 in
 the E1/E3 population) are absent from the baseline's own library. That is
 part of what the paired comparison measures and is reported with it.
+
+## 2026-11-05 — analysis details fixed in `analyse.py` (clarification, before the opening)
+
+`PROTOCOL.md` §6 lists the endpoints but leaves the following details open.
+They are fixed in `scripts/test3/analyse.py`, whose SHA-256 `bind.py` records
+before the opening:
+
+* **Engine failures.** A run that exits with an error is kept as an
+  unanswered run in the state `engine_error`. Under §6 a new state counts as
+  not `Resolved` and, with no status, as not answered. One failing spectrum
+  therefore cannot stop the opening, and it counts against the engine.
+* **Top-5 used by the secondary endpoints.** Top-5 truth, raw Top-5
+  stability and the Jaccard index read the first five non-discarded entries
+  of `final_report.json → ranked`. That is the list `endpoints.read_run`
+  already stores.
+* **Jaccard.** The mean, over the 55 seed pairs of each spectrum, of the
+  Jaccard index of the two Top-5 sets, averaged over the subset.
+* **Run time.** The wall time of each engine call. It is summed per part and
+  engine, with 14 calls in parallel on the evaluation machine.
+* **Bank-macro averages.** The mean over banks of each bank's coverage and of
+  each bank's median held-out relative RMSE.
+* **Baseline values for the candidate-only gates.** E3, E4 and E5, and the
+  absolute E6/E7 thresholds, are also computed for the baseline. They are
+  reported as secondary values.
+
+Effect on the endpoints: none on the primary gates.
 
 ---
 
