@@ -102,8 +102,8 @@ def fig01_architecture() -> None:
         ("No certified candidate, or best fit above the limit?", "LibraryInsufficient"),
         ("Did too many seed runs fail to resolve?", "OptimizationUnresolved"),
         ("Do the Top-5 predictions spread beyond the limit?", "PredictionUnstable"),
-        ("Has the primary model no identifiable parameter?", "ParametersNotIdentifiable"),
-        ("Are some Top-5 models identifiable and others not?", "TopologyDependent"),
+        ("Is a parameter of the primary model not identifiable?", "ParametersNotIdentifiable"),
+        ("Within ΔAICc 8, do some models identify and others not?", "TopologyDependent"),
         ("Do models compete but predict alike in the band?", "PredictivelyEquivalent"),
     )
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 7.4), gridspec_kw={"width_ratios": [1, 1.25]})

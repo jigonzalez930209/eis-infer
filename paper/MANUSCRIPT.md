@@ -235,7 +235,7 @@ On a harmonised set of 147 synthetic spectra and seven shared simple circuits, t
 
 ### 3.5 Competing circuits can predict alike or differently
 
-On 1,800 train-only splits of the design sample (300 spectra × 6 schemes, 1,024 starts), the Top-5 disagreement on held-out frequencies is defined for 1,779 (98.8 %); the other 21 runs abstained. The median held-out relative RMSE is $4.4 \times 10^{-3}$ to $6.7 \times 10^{-3}$ for the in-band schemes and $1.75 \times 10^{-2}$ and $2.33 \times 10^{-2}$ for the low- and high-frequency tails, which are extrapolations and are reported apart (Supporting Information, Table S2). Disagreement is informative but not an error bar (Figure 5): some splits with a small spread have a large held-out error, and some with a large spread predict equally well. When the alternatives disagree, the model set is the honest output.
+On 1,800 train-only splits of the design sample (300 spectra × 6 schemes, 1,024 starts), 1,779 runs answered and 21 abstained; the Top-5 disagreement on held-out frequencies is defined for 1,763 of the answered runs (97.9 % of the splits). The median held-out relative RMSE is $4.4 \times 10^{-3}$ to $6.7 \times 10^{-3}$ for the in-band schemes and $1.75 \times 10^{-2}$ and $2.33 \times 10^{-2}$ for the low- and high-frequency tails, which are extrapolations and are reported apart (Supporting Information, Table S2). Disagreement is informative but not an error bar (Figure 5): some splits with a small spread have a large held-out error, and some with a large spread predict equally well. When the alternatives disagree, the model set is the honest output.
 
 [[FIG04]]
 

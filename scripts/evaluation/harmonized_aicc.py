@@ -95,7 +95,7 @@ def main() -> int:
             "total": values["production"] - values["aicc_shared"],
         }
     summary["notes"] = (
-        "Post-hoc re-scoring of the stored v0.2 production reports; no refit. "
+        "Post-hoc re-scoring of the stored production reports; no refit. "
         "The registered harmonised endpoint stays the minimum-RMSE rule."
     )
     print(json.dumps(summary, indent=2))
