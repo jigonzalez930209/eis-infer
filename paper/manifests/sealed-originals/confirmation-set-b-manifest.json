@@ -1,0 +1,1260 @@
+{
+  "manifest": "v3_1_confirmation_r2",
+  "status": "proposed_unopened",
+  "opened": false,
+  "role": "confirmation",
+  "rule": "iteration 2; stratified by bank, floor 2, seed 20261030; excludes every opened campaign, the opened r1 confirmation and the sealed final test",
+  "seed": 20261030,
+  "size": 150,
+  "missing_files": 0,
+  "pool_size": 2586,
+  "excluded": {
+    "autoeis-147": 147,
+    "drt-ablation": 304,
+    "drt-alternatives": 100,
+    "drt-methods": 100,
+    "drt-selectors": 100,
+    "harmonized-150": 147,
+    "heldout-batterydev-all": 80,
+    "top5-uncertainty": 150,
+    "topology-calibration": 192,
+    "v3-frame": 450,
+    "v3.1-confirmation-r1": 150,
+    "v3.1-final-test-sealed": 100,
+    "wallclock-147": 147
+  },
+  "banks": {
+    "batterydev500": 21,
+    "bronze-conservation": 3,
+    "buchicchio": 5,
+    "cobalt-corrosion": 1,
+    "corrosion-bayesian-sets": 13,
+    "frozen500": 10,
+    "galeotti-lipo": 23,
+    "leonardi-18650q": 21,
+    "mustafa-lfp": 19,
+    "nrel-capacity-eis": 17,
+    "realhyfc-pem": 3,
+    "single-dispersion": 9,
+    "siox-pdms": 2,
+    "wisconsin-panasonic": 3
+  },
+  "domains": {
+    "batteries": 109,
+    "conservation": 3,
+    "corrosion": 14,
+    "fuel-cells": 3,
+    "sensors": 2,
+    "synthetic": 19
+  },
+  "spectra": [
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-019",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "e894943eae6404570394cec69a79d23092cbd13106c59b5a27640c6126a0361b",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-019/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-015",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "6c1edf27f56f8acd371dc7e45d3b6d7dfc2702780c1f6b9181046b7fab561427",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-015/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-035",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f2e070a3863e842219c8692f73bc563035caef45efa66712f6dfeb866f687f6b",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-035/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-000",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "22ddb471a7b0b1f0855b5ea133b67a3622b01d021d34cb58552adff3c80a1cc9",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-RCPE-000/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-008",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b62b4888c3437795580e8d387c29881deaf77d15b18a5bc2b946d47f64ea3206",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-RCPE-008/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-014",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b87b11dcf71c74270ef724460cff1b682341ff569d6f1f4d1aa4541a4f5f0b5c",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-RCPE-014/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-026",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f3be9c74520a61dbcdfbe2dcb0b94cb4e0b080ed401a163c85c27611ee8633d3",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-RCPE-026/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "L-R-RCPE-RCPE-RCPE-042",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "9dc1a15798c71ab0deb3913348fdc21bc2a0b53a3ea6425aed2462c0f4bb0724",
+      "path": "benchmarks/batterydev500/pipeline/results/L-R-RCPE-RCPE-RCPE-042/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-G-G-001",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f9ef8a4238fef8dfc1571ca2a83f6dbc5ec08404067646336df31f7d0122323c",
+      "path": "benchmarks/batterydev500/pipeline/results/RC-G-G-001/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-G-G-013",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "c77256242a12cc4694370c6145db7da6316959c275a9b21ebbca6267c46cc95d",
+      "path": "benchmarks/batterydev500/pipeline/results/RC-G-G-013/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-025",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b43b38a0ebd6f653fa5f0c09a0fc2a160c19957622050b56021fea039ea4a864",
+      "path": "benchmarks/batterydev500/pipeline/results/RC-RC-RCPE-RCPE-025/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-033",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "81fd6802fe012be5d9ed669c5fd5da0e521c6b106f10bd7debd3041c8814299a",
+      "path": "benchmarks/batterydev500/pipeline/results/RC-RC-RCPE-RCPE-033/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RC-RC-RCPE-RCPE-053",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "2a671a3a3f4dd01d2c8b04c10dba1390b2fe1c28bf4812bade2551a7d2cab81e",
+      "path": "benchmarks/batterydev500/pipeline/results/RC-RC-RCPE-RCPE-053/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-019",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "2905243b2faaddb0a2f0cf5c24de48eb3f4efe9297e3ee8ac79be53564466ac3",
+      "path": "benchmarks/batterydev500/pipeline/results/RCPE-RCPE-019/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-040",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "64e99c720b42198ae29424ad3333d5849a37a4e5337260069872a36db906485e",
+      "path": "benchmarks/batterydev500/pipeline/results/RCPE-RCPE-040/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-016",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "6b3c9b5e252d144edd10727e30d2ba7ffff7875115b6c1dc9c0960d5e8f34fce",
+      "path": "benchmarks/batterydev500/pipeline/results/RCPE-RCPE-RCPE-016/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "c87ea6db4650cae835c41e61c91c63400c1d0d36189861caf36714480b16aa38",
+      "path": "benchmarks/batterydev500/pipeline/results/RCPE-RCPE-RCPE-050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-007",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "c7bee2d0ccbba6a477df9c220acdc9a5a4e7e0a9f8fa2bca2d78b6154c51ec07",
+      "path": "benchmarks/batterydev500/pipeline/results/RCPE-RCPE-RCPE-RCPE-007/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "RCPE-RCPE-RCPE-RCPE-018",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "8fa61fa5bb2759f4ce27ac917960b94d884769abae8051b513f9bcac1fadab7a",
+      "path": "benchmarks/batterydev500/pipeline/results/RCPE-RCPE-RCPE-RCPE-018/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-025",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "e1ff2a75a4c8a8fa0b0c411a6a6b8a1ff69511b26c9c561c592035cf315b8089",
+      "path": "benchmarks/batterydev500/pipeline/results/Rs_Ws-025/normalized_spectrum.csv"
+    },
+    {
+      "bank": "batterydev500",
+      "spectrum_id": "Rs_Ws-048",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "7647f284fc5283f00656b684a6098f731192fc07d1f3a7b54babb22d37db9ad2",
+      "path": "benchmarks/batterydev500/pipeline/results/Rs_Ws-048/normalized_spectrum.csv"
+    },
+    {
+      "bank": "bronze-conservation",
+      "spectrum_id": "B72_time0m_2",
+      "domain": "conservation",
+      "role": "external-unlabeled",
+      "sha256": "bda962d2900ccc8dab2c3e2bba97db2bf6c1813e295a2306b7815b50545cdd01",
+      "path": "benchmarks/bronze-conservation/pipeline-holdout/results/B72_time0m_2/normalized_spectrum.csv"
+    },
+    {
+      "bank": "bronze-conservation",
+      "spectrum_id": "BIncr_time36m_2",
+      "domain": "conservation",
+      "role": "external-unlabeled",
+      "sha256": "5a907273a208d3b37c7860499e12bc99a745fe91bcba7fadfbdf712daaad7156",
+      "path": "benchmarks/bronze-conservation/pipeline-holdout/results/BIncr_time36m_2/normalized_spectrum.csv"
+    },
+    {
+      "bank": "bronze-conservation",
+      "spectrum_id": "B_time36m_2",
+      "domain": "conservation",
+      "role": "external-unlabeled",
+      "sha256": "ce9e47e79c25b40e83b97a71a6bd427c9b760dac8944b0a967be64e8d2cd29bc",
+      "path": "benchmarks/bronze-conservation/pipeline-holdout/results/B_time36m_2/normalized_spectrum.csv"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "02_5-soc100",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "04c8cc82f4c461a68c0d4091d3b418fbb79e75f2d5ae45ea0cd1420e81a9d797",
+      "path": "benchmarks/buchicchio/pipeline-holdout/results/02_5-soc100/normalized_spectrum.csv"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "03_4-soc080",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "00112fabef9805b2938f9bc5387ec47da7f55c847a1dd873d1cf009f301c013e",
+      "path": "benchmarks/buchicchio/pipeline-holdout/results/03_4-soc080/normalized_spectrum.csv"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "03_5-soc050",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "3a8cfe8c9b1debedb68d7b3a654b89c73087c4182ad9dc7bacce34ae9133bdf9",
+      "path": "benchmarks/buchicchio/pipeline-holdout/results/03_5-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "05_3-soc030",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "388401a4836772fef6f412a6ca71f127bf605e2e7fdbd55da0bec4d0932f8cd0",
+      "path": "benchmarks/buchicchio/pipeline-holdout/results/05_3-soc030/normalized_spectrum.csv"
+    },
+    {
+      "bank": "buchicchio",
+      "spectrum_id": "06_3-soc080",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "37c769e2ff8c38c63a56123a4f1aac13c050cdedef6ef0e82740db29073df84a",
+      "path": "benchmarks/buchicchio/pipeline-holdout/results/06_3-soc080/normalized_spectrum.csv"
+    },
+    {
+      "bank": "cobalt-corrosion",
+      "spectrum_id": "5NaCl-2024-05-13",
+      "domain": "corrosion",
+      "role": "external-unlabeled",
+      "sha256": "604691813ebf490059a8df7eacb65895d9a244a039e11abba499b9b2a97a0c51",
+      "path": "benchmarks/cobalt-corrosion/pipeline-holdout/results/5NaCl-2024-05-13/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "coating-0002",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "f1dbe5aae797235e67957cb9f2c91937748bceb5941fe9f62d5ae2701c5ab791",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/coating-0002/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "coating-0026",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "d1fdce93172d1ac8c827098e7049aaa6781e8d44b760dd723984cbfe49d840d8",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/coating-0026/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "coating-0061",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "29dd914b2eb5d2715d665ab0127616b8e70d2b135dc87f3099cbbd9d38b53062",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/coating-0061/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "coating-0071",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "7bc21669fefb20be6df01bb76018da058d2e010b0095fe6128585f5ae633c941",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/coating-0071/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "coating-0092",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "41f97c4c6de2890e0e003d83214bed6dc3755a96716b90917ebdf9f94a4aaa27",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/coating-0092/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "passivating-0053",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "b69439856ae3f6f5f3cce270044dbf1c223656fd0d97b10981c27f17b268004d",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/passivating-0053/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "passivating-0073",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "58c9282276ab548a524354b6e4c9b1d71918f0a8dd264a3da795f7b822892258",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/passivating-0073/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "passivating-0088",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "265a4dbb3de7b7ff0a0188c8387c6e7f3017ec41e491798c186598c51fb76c0e",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/passivating-0088/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "passivating-0099",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "a11160ee052aedda4412db2f308736e4849c717121a7d64d2a1207d72ea39d35",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/passivating-0099/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0012",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "de868c322a8d14c452a1387320700c4cd28b4acc9542a40bba69172b8f6fe1cb",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/uniform-0012/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0028",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "14c693b6a54576d7b17c6d196e8b6a39ae8f4657895461a10f8eb04ddfe9e766",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/uniform-0028/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0076",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "adea4fc86429bceabc9c9f1413625971840372e1e7f503e993b9d6432ff09953",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/uniform-0076/normalized_spectrum.csv"
+    },
+    {
+      "bank": "corrosion-bayesian-sets",
+      "spectrum_id": "uniform-0089",
+      "domain": "corrosion",
+      "role": "development-in-library",
+      "sha256": "98880dbe81db02853b176f53f27df65d79add15bdc47bfb25fec6b8b7daba367",
+      "path": "benchmarks/corrosion-bayesian-sets/pipeline/results/uniform-0089/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "blocking_c-29",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "bfd440797d5005ecd790c0099c39f926004ed4ea2eb003b9d0892d01e473762f",
+      "path": "benchmarks/frozen500/pipeline/results/blocking_c-29/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "blocking_cpe-23",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "6f90d6f1a43eaf9ffe80f9a14b7c708ae0e2bde65ab4ce9f86f87905f4978c69",
+      "path": "benchmarks/frozen500/pipeline/results/blocking_cpe-23/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "blocking_cpe-30",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "e39a47627b8ecb4781215ec52ad0c44099c0d949619f25c9dae4b3592852ee27",
+      "path": "benchmarks/frozen500/pipeline/results/blocking_cpe-30/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "inductive-20",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "312f989ff5b4d9cc2930cdba77055854133041601e7d505ca293efce409626d1",
+      "path": "benchmarks/frozen500/pipeline/results/inductive-20/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "inductive_rc-19",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "ed6b154b9bd420da7aa90ea71028c61a38e9ae384d6d56fead9bcebc9541e1a9",
+      "path": "benchmarks/frozen500/pipeline/results/inductive_rc-19/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "mixed-22",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "7c689ff864dfa5e2ff156e7d146d9473dd9f242caef9706ccfab6fa770511ff2",
+      "path": "benchmarks/frozen500/pipeline/results/mixed-22/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "mixed-26",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "0307c8694813a256544fa80759dd4ce8ffcf8c59f30b9417458a184ee91c50da",
+      "path": "benchmarks/frozen500/pipeline/results/mixed-26/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "randles_wo-20",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "36bd34fb063dee305e514bfb955f2f365f3206f1931e86ce59251f14b9c86eba",
+      "path": "benchmarks/frozen500/pipeline/results/randles_wo-20/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2-22",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "8c8080285c82596211f0670556d826ad395246dc3ca968576fe9d698f2aa2810",
+      "path": "benchmarks/frozen500/pipeline/results/zarc2-22/normalized_spectrum.csv"
+    },
+    {
+      "bank": "frozen500",
+      "spectrum_id": "zarc2_w-20",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "a6afb8e0af6d28e09503b920280a9c6889ad6629157849c6654672ad593e402c",
+      "path": "benchmarks/frozen500/pipeline/results/zarc2_w-20/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_1-c180-s016",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "bdf1f5ecf651690567281a7c305a9425d90879dea9af35546a6c37e717c983ec",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_1-c180-s016/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c060-s028",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "69a452851a4ef77ca846a989d7f43c04efafedf47a0e18c502629b99032a26d6",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c060-s028/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c080-s059",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f8ba0d776d052690ba4074a57b7c7afa54fa3f3f9ff84224e4b084b4915b227a",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c080-s059/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c100-s059",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "c2099b419a7f975bdffa968318c10eced8cf4f64bac0f0912e4927a686937d41",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c100-s059/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c100-s100",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "27472766ea0f964d266e9a96360513da91f4032d8bb1fb1229b6d7e009ac51bd",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c100-s100/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c120-s069",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "dc1e298b3916d18a7a4f8c8d0d1f422b6868ee6906ca24873bc56c1f74e6030e",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c120-s069/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c200-s005",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "42142b7271af631ea9d2c732cdbd2c82e6ed94072086f32caaf1fb8d3cb03389",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c200-s005/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c200-s079",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "0e565d46c727bd251d918fe0b5148ab7af5cdd772a8b779dbae0ffe64e525489",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c200-s079/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c260-s079",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "d92b0b1b6c44cd6acbbff445997bece10fc55129c781ab846ed1978706c1886f",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c260-s079/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c280-s089",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "cb6b24cae7381847bb7a1d1d68689d5beadf2214b052aafb5eeff682bb0881da",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c280-s089/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_2-c320-s013",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "16c282984f34a348accc22f0d0d48e97744ad3aef6126dbe26339e2aedb5c8ca",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_2-c320-s013/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_3-c090-s034",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "6c1e53ca974a599241dc1e0f38f4f8e50a9f6d5057e8580c8187f0f0c36cf81c",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_3-c090-s034/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_3-c225-s052",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f3bb1cb00749b9320f85508e60167f4b527a1c2c56a79add75adc9448cee71f3",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_3-c225-s052/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c090-s018",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "8323b3b0b355a239e686b4d22014d2628b7961a908b943a187694b8239701d7c",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_4-c090-s018/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c090-s080",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b4990d335f875cfb1181cf64ae7c29179ba0a0bdbd46bc9d586b6fc577ab3d08",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_4-c090-s080/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c225-s077",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "cc6cfb9afe9fbbd6a41c1568844219ed94166d9344c50fbba3952bf86cd1d71e",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_4-c225-s077/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c270-s-01",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "0b2dbdf048fc65dd8239e45355ddeaae491ce256ff12bf3890bdbf73df8bfc1d",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_4-c270-s-01/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_4-c270-s062",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "a914c5393f756b7e19c7cd539ecfc1fe2b1ce35074fcc717fde118f08071e537",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_4-c270-s062/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c045-s018",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b66900e566ddc4ee47f59992ce35ed4763f55764ab7d3358f03c53eb3d9605ab",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_5-c045-s018/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c270-s090",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "22191022882bcb99a2df8ad33238dc9388201841066f3e69c8ec7e56477f252c",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_5-c270-s090/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c360-s089",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "4358b277dd2f9b54695a5f3a73f1bec5299a927099304aeef2b25ed581d65211",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_5-c360-s089/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c450-s076",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "c75fe4d23cb30cbb9d7aff631f975b4315813159643bc363fc4baf03d39de5b9",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_5-c450-s076/normalized_spectrum.csv"
+    },
+    {
+      "bank": "galeotti-lipo",
+      "spectrum_id": "LiPO_5-c495-s073",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "a3d54cc2e1e6067bf67e903d452ad76872e760cf2d0ae6f121d9841519744bc8",
+      "path": "benchmarks/galeotti-lipo/pipeline/results/LiPO_5-c495-s073/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell01-c025-soc075",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f85b5c2d16f0ef68977f1cfe55e39dd5e4dba591f17b2ac9710c35d412d8a372",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell01-c025-soc075/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell01-c025-soc100",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "1864bd21a08a25984293e1f0be3416e65ef591e291ce359682b484b9a524698e",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell01-c025-soc100/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell01-c075-soc050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "d5444d5aed8f20dcece16aa668a55eb445f560e0d5e95a19c95eb7dc3c63b854",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell01-c075-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell01-c100-soc075",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "ec9ab36f8635beab7bb32bc953a279d96b850dcf7e88414172b7f763b8c326ad",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell01-c100-soc075/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell02-c275-soc000",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "5862133a3769cd103657e53196ae620f0ef492cf4467e710da6e91fdfafba095",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell02-c275-soc000/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell03-c025-soc075",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "67859b8812d0ece87c5be60a66b4fa40624fef3e5840eb5f59dbce3e59a6a7ab",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell03-c025-soc075/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell03-c050-soc100",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "5884c4a2e09e3c188c0445f54032eadcec0229f87b7ad341e2605f27144a9f71",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell03-c050-soc100/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell03-c225-soc075",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "166800b6ed0927caa7990d6a3f833264339b1a12277e6e8a3275939fec931775",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell03-c225-soc075/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell04-c000-soc050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b1f15e15ffaa67e0bc70929ceedd9a1cc732752792e1a70d2152fa3cc8293e24",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell04-c000-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell04-c175-soc050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "af6e217b8f28482cbb92a08809afd4b2564fb6623fe34f3e09f9757c0aa1b7ca",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell04-c175-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell04-c225-soc050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "bcf79a8278159efc8f09869fa935893baa72baf575b2584ea6daf2e6b713df85",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell04-c225-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell05-c200-soc000",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "a165f9e2d13fa0337f7f7f9d5c0bcff372774c592af7cca000c99c214594199a",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell05-c200-soc000/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell06-c050-soc025",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "c792d72b5e8416c1ad648e64fa01b50d68216efd3af4fbfc21dc3d432497770e",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell06-c050-soc025/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell06-c075-soc000",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "0ea24f78a1811c2635046e7bd77c67cdb7791831bae4aacde654401a311b86be",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell06-c075-soc000/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell06-c100-soc025",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "1dfa31e5b7fdb140b743b91eaa944605291ef4c388a3c1737331cf8df53b2d1f",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell06-c100-soc025/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c075-soc100",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "62b1cbb1229c3ce1469d44412fc2afaa7390b4bcf645b8f878ddff7454b3e0fc",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell07-c075-soc100/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c100-soc100",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "d7dfacb80fd930408c602cc66a5425d9779c1784c6a354172b331d9f931dcec0",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell07-c100-soc100/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c250-soc050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "46e545b43f9f8910892215ae4e2bbd13946ab7ee866f7e056021c2668401d0da",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell07-c250-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell07-c350-soc050",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "75c1a4001c141f80ebabfa083eeaf527e2a762369b138ad04a4559a2990fe927",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell07-c350-soc050/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c200-soc000",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "df08fda949712fcfa3e1a946dca3e721b901114dd5fef4d9d29284b949bfa4c2",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell08-c200-soc000/normalized_spectrum.csv"
+    },
+    {
+      "bank": "leonardi-18650q",
+      "spectrum_id": "Cell08-c225-soc075",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "5401388acf0538e01c3d1b5824332e503b7537d292e157a8a89f325b443b5cde",
+      "path": "benchmarks/leonardi-18650q/pipeline/results/Cell08-c225-soc075/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B01-Hk_IFR14500_SoC_25_04-07-2023_01-27",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "7d7989ad80228ef9c27324a52663bf37ad1f40e0748ff95a19ff5b5f3b15c041",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B01-Hk_IFR14500_SoC_25_04-07-2023_01-27/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B01-Hk_IFR14500_SoC_35_03-07-2023_23-38",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "b983cec525dda3e794593e2878625b2283366e512d5babde42ea7e84282b92b7",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B01-Hk_IFR14500_SoC_35_03-07-2023_23-38/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B01-Hk_IFR14500_SoC_75_03-07-2023_16-24",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "b6f2ea33260e79f24870eb8efb46a877797e17a66e3240eb29de46581518f18f",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B01-Hk_IFR14500_SoC_75_03-07-2023_16-24/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B02-Hk_IFR14500_SoC_90_28-06-2023_16-49",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "d0c15f9cbfc415291c8869866a30359de0b26c466446f8fc7c950d6edef512db",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B02-Hk_IFR14500_SoC_90_28-06-2023_16-49/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B03-Hk_IFR14500_SoC_100_08-06-2023_18-18",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "9628c2091e050f14c1d371a416a682078ca01faaa1b5593084764b0323987bcd",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B03-Hk_IFR14500_SoC_100_08-06-2023_18-18/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B03-Hk_IFR14500_SoC_10_06-07-2023_07-27",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "09d8fbac9b58925cb893064526ae1f7c2a53ca9e1a860a68b21aab26704c0c2d",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B03-Hk_IFR14500_SoC_10_06-07-2023_07-27/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B03-Hk_IFR14500_SoC_55_05-07-2023_23-24",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "9bfa467c5f9147e44d811d9842e90f6c9d33623f5b5fcfc387354cbbbe62a282",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B03-Hk_IFR14500_SoC_55_05-07-2023_23-24/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B03-Hk_IFR14500_SoC_55_09-06-2023_02-34",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "784b8e2d684793302b9b2fbbbe3f3f7991d8550c8632603b8c60d99ae6abcf32",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B03-Hk_IFR14500_SoC_55_09-06-2023_02-34/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B03-Hk_IFR14500_SoC_85_05-07-2023_17-58",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "968026f8cdb06d80ede53445328bd80836a7af08764074b3f0692a6ec975e8b9",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B03-Hk_IFR14500_SoC_85_05-07-2023_17-58/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B04-Hk_IFR14500_SoC_5_08-06-2023_05-19",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "a8d7096c4254d4161b404675e7145b436bd9cceb8196b19702d4d8d60ba146e8",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B04-Hk_IFR14500_SoC_5_08-06-2023_05-19/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B05-Hk_IFR14500_SoC_65_01-03-2023_19-38",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "c1338f0814bf6c9a19a9bceba3ba8483e99d1773f19b2f1b88530acc79f05314",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B05-Hk_IFR14500_SoC_65_01-03-2023_19-38/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B06-Hk_IFR14500_SoC_70_22-03-2023_16-25",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "968c36ad1be0ae7dab761f21732e949679d5c272bc1a3790822ea2048023c665",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B06-Hk_IFR14500_SoC_70_22-03-2023_16-25/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B06-Hk_IFR14500_SoC_75_22-03-2023_15-37",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "06af6b942797dfeb3abb18e06be9e5fb6bc1a562459977f988f42f0d5d0beefd",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B06-Hk_IFR14500_SoC_75_22-03-2023_15-37/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_30_04-03-2023_06-18",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "aba72f0bc851d4e01d512c107a98ad7e98adaee8cd326ddfe38a115700171fba",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B07-Hk_IFR14500_SoC_30_04-03-2023_06-18/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B07-Hk_IFR14500_SoC_50_29-03-2023_21-00",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "5a3fea0e307afdc5da11d23555419b7132127ac23b337b2f50c857d38d91a113",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B07-Hk_IFR14500_SoC_50_29-03-2023_21-00/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B09-Hk_IFR14500_SoC_100_31-03-2023_12-11",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "3af40a213a4b8c7b334c18013243135590f3d7b5e166bca4fac6213cf8b8d8e1",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B09-Hk_IFR14500_SoC_100_31-03-2023_12-11/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B09-Hk_IFR14500_SoC_85_10-03-2023_14-18",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "998c889eae6a1ee6c8c447c662d742425a82f7564303429e991807ea85319fc0",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B09-Hk_IFR14500_SoC_85_10-03-2023_14-18/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B10-Hk_IFR14500_SoC_50_15-03-2023_19-05",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "8ccac061297a95dae144b060edda5a198fd82ba9221c22045fdb9a8dcfef1790",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B10-Hk_IFR14500_SoC_50_15-03-2023_19-05/normalized_spectrum.csv"
+    },
+    {
+      "bank": "mustafa-lfp",
+      "spectrum_id": "B11-Hk_IFR14500_SoC_50_27-04-2023_01-16",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "2005e2c772aedafc178b8a863dc6910999bdf6f8661b86670862ff2c7f17dd9f",
+      "path": "benchmarks/mustafa-lfp/pipeline-holdout/results/B11-Hk_IFR14500_SoC_50_27-04-2023_01-16/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0007",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "cd3d33f9ebe9159b4dc92a2b9f297c2858b1049f43afd7c85e574fdd9954d08e",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0007/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0077",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b955095e6c366b99cb5e5f6548123d2ef0ede5678d54bb20ad4efcc26ded3732",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0077/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0081",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "74d249e89a7a5914805902b0ab80b7c5631be262d596ac4b46cd64a8b32492b2",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0081/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0095",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "01eccf6f3c40b947d39e9d5dc1366145a8c518611152decc3329792fdde70cd2",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0095/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0097",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "4f4d3c3b61e08699fa51d3a238afa40f337cd039e6335dbd4e1d4d7da126cb0e",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0097/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0105",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f250657af1de8c8826bd7cce7a57c49a1c059eab8cf54e17979fb9568ad0c2a8",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0105/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0157",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "f6069226071af606f98235d45b14a51e67f6b79fbfbe05a5bad72ffad4fe7adb",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0157/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0166",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "bd1ab16dc39559391d0c5febc119ca50db45b68010b72ef9d60d2beba1177817",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0166/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0186",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "7c86c0344762af40e3fb65caf85310b783391434ad61261297bc7bc7f45922d4",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0186/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0206",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "183099e5b48b3b4bce29692abca33c82542b0d77130ca67592f306bfb56f6148",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0206/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0217",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "12913d8ba188e00f4961030bff37953d8da85836e0480bb90057f338b7863157",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0217/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0247",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "b4e248ca65b9c6c7d5cbf65fcf2209dcff7ccf1c318875f8bdeb5bd819905b1a",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0247/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0336",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "479bbce8100ad5654770cbe23181c6b405b1ef0bfd7024c3489e68f4db992c1c",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0336/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0359",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "ac4cccdddad38fa2e111a47761c4d6e8c5c17e25d125fb93f0675ed337207804",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0359/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0364",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "69b4352f780310b4eeaa4bcd9fde7c4ada20534372684265143d696acae4b0f2",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0364/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0381",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "09fa90667de9acfae6930f935cc68eb514a6447e74f3fdfd2e932120cfa18b5d",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0381/normalized_spectrum.csv"
+    },
+    {
+      "bank": "nrel-capacity-eis",
+      "spectrum_id": "denso-0400",
+      "domain": "batteries",
+      "role": "development-in-library",
+      "sha256": "868484a353c4c84b2fe1c06871e8cf26f35ade432b4772744925c45b6e6509af",
+      "path": "benchmarks/nrel-capacity-eis/pipeline/results/denso-0400/normalized_spectrum.csv"
+    },
+    {
+      "bank": "realhyfc-pem",
+      "spectrum_id": "25A_6-3A_ampl_101_tst-25a_6-3a_ampl_101tst03",
+      "domain": "fuel-cells",
+      "role": "external-unlabeled",
+      "sha256": "0499c12dc900e6889317a4c75025be603e32c20e7962d8643dc31cc1093ee6ef",
+      "path": "benchmarks/realhyfc-pem/pipeline-holdout/results/25A_6-3A_ampl_101_tst-25a_6-3a_ampl_101tst03/normalized_spectrum.csv"
+    },
+    {
+      "bank": "realhyfc-pem",
+      "spectrum_id": "25A_6-3A_ampl_101_tst-25a_6-3a_ampl_101tst05",
+      "domain": "fuel-cells",
+      "role": "external-unlabeled",
+      "sha256": "3a6799e48f78e8f5bec64581aa23ad026217ff6dec76cf64d6ab8b164cded2c7",
+      "path": "benchmarks/realhyfc-pem/pipeline-holdout/results/25A_6-3A_ampl_101_tst-25a_6-3a_ampl_101tst05/normalized_spectrum.csv"
+    },
+    {
+      "bank": "realhyfc-pem",
+      "spectrum_id": "50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst07",
+      "domain": "fuel-cells",
+      "role": "external-unlabeled",
+      "sha256": "725c23c57d2b842f4423aa692711214f6c80724e501057c0e5675f34cd0bab6b",
+      "path": "benchmarks/realhyfc-pem/pipeline-holdout/results/50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst07/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "056",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "71c06efa27e2642a8e426d1a0088eaa61cba6eff66bafab0717c2a42041f2e18",
+      "path": "benchmarks/single-dispersion/pipeline/results/056/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "1018",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "edf37ba506124bf232303477a32007819cddbff802d1bfa88c815f0737de0838",
+      "path": "benchmarks/single-dispersion/pipeline/results/1018/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "1213",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "7cfcad67795b24b1fdc74b0b2da277b49401e5eb09aa2a89f414d2f171527cef",
+      "path": "benchmarks/single-dispersion/pipeline/results/1213/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "1314",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "067a59b6355898d9f0e0eeea816bfddd5268fcc9ff3d52e30f1e3e539f5a020a",
+      "path": "benchmarks/single-dispersion/pipeline/results/1314/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "1315",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "4fb04d20c279b431a444dfa825e7460584adeb3f9f161ecb97de25c9034b5e50",
+      "path": "benchmarks/single-dispersion/pipeline/results/1315/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "1325",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "fa64ef07906d6cd092f7da5424b5dfb812bb7b6c16cb8c28ce3a64b4ff207135",
+      "path": "benchmarks/single-dispersion/pipeline/results/1325/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "391",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "2005c929670d72daa256807fe288acb91f656774825a3a544148d202f60b6ab3",
+      "path": "benchmarks/single-dispersion/pipeline/results/391/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "394",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "af1e65be6a62081e711a66f598ca769e4051ccdb840640a94457c5878ae66e6c",
+      "path": "benchmarks/single-dispersion/pipeline/results/394/normalized_spectrum.csv"
+    },
+    {
+      "bank": "single-dispersion",
+      "spectrum_id": "395",
+      "domain": "synthetic",
+      "role": "synthetic-truth",
+      "sha256": "c45b1b42b1858fad6da6373402f82eeb83b0a30caf992dd0389daf307720a83e",
+      "path": "benchmarks/single-dispersion/pipeline/results/395/normalized_spectrum.csv"
+    },
+    {
+      "bank": "siox-pdms",
+      "spectrum_id": "10.Stelle_EISPOT_PDMS_manuscript",
+      "domain": "sensors",
+      "role": "external-unlabeled",
+      "sha256": "9f9bd4a7fa73068d5786f95af8b4a1e6e099e207d270c9b9aec356b2f930e830",
+      "path": "benchmarks/siox-pdms/pipeline-holdout/results/10.Stelle_EISPOT_PDMS_manuscript/normalized_spectrum.csv"
+    },
+    {
+      "bank": "siox-pdms",
+      "spectrum_id": "8.Stelle_EISPOT_PDMS",
+      "domain": "sensors",
+      "role": "external-unlabeled",
+      "sha256": "9307529285f7948af10f5dedc7d556d06230b227ecbd6910030e0e072ce68c57",
+      "path": "benchmarks/siox-pdms/pipeline-holdout/results/8.Stelle_EISPOT_PDMS/normalized_spectrum.csv"
+    },
+    {
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3541_EIS00008",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "3cb27260c337a1027f5a6469ec68f99252ae72e3248a79bed5e8cd479852e00f",
+      "path": "benchmarks/wisconsin-panasonic/pipeline-holdout/results/Panasonic 18650PF Data-3541_EIS00008/normalized_spectrum.csv"
+    },
+    {
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3576_EIS00002",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "08ca74b8c4568425a864eeb0186b76d18708b69ab0a360865de7bc9bfe45d210",
+      "path": "benchmarks/wisconsin-panasonic/pipeline-holdout/results/Panasonic 18650PF Data-3576_EIS00002/normalized_spectrum.csv"
+    },
+    {
+      "bank": "wisconsin-panasonic",
+      "spectrum_id": "Panasonic 18650PF Data-3576_EIS00003",
+      "domain": "batteries",
+      "role": "external-unlabeled",
+      "sha256": "6800850bdbd1b2617d1fead1c3eb681c89b021610a9858c6f622ef2e6d33fa30",
+      "path": "benchmarks/wisconsin-panasonic/pipeline-holdout/results/Panasonic 18650PF Data-3576_EIS00003/normalized_spectrum.csv"
+    }
+  ],
+  "limitations": "Every licensed bank participated in the corpus-wide evaluation and in at least one development campaign at the aggregate level; this set excludes every spectrum individually opened by a frozen campaign but cannot claim a virgin bank.",
+  "signature": {
+    "pi": null,
+    "algorithm_owner": null,
+    "status": "unsigned; the set is not opened until the protocol is signed"
+  },
+  "iteration": 2,
+  "authorized_by": "Jose Ivan <jigonzalez930209@gmail.com>"
+}
