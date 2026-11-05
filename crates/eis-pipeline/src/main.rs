@@ -46,6 +46,7 @@ fn main() -> anyhow::Result<()> {
             drt_tau_extension,
             multistarts,
             refine_starts,
+            max_evaluations,
             neighbour_starts,
             neighbour_rounds,
             start_strategy,
@@ -149,6 +150,10 @@ fn main() -> anyhow::Result<()> {
             if let Some(value) = multistarts {
                 anyhow::ensure!(value > 0, "multistarts must be greater than zero");
                 config.fitting.multistarts = value;
+            }
+            if let Some(value) = max_evaluations {
+                anyhow::ensure!(value > 0, "max-evaluations must be greater than zero");
+                config.fitting.max_evaluations = value;
             }
             if let Some(value) = refine_starts {
                 anyhow::ensure!(value > 0, "refine-starts must be greater than zero");

@@ -153,6 +153,22 @@ pub fn analyze(
     let started = Instant::now();
     // The manifest must record when the run started, not when it finished.
     let started_at = now_iso8601();
+    // Quality always describes the ingested measurement, never the training
+    // subset. A frequency split is a validation device: it removes points by
+    // design, so assessing the decimated series would count the removed
+    // frequencies as data gaps and the decimation steps as robust outliers,
+    // and would reject a valid measurement for an artefact of the experiment.
+    let quality = assess_imported(imported, &config.quality);
+    // Lin-KK, like quality control, judges the measurement and therefore runs
+    // on the full ingested spectrum, not on the training subset of a split.
+    // When it fails at one edge only, the analysis continues on the
+    // consistent band (`kk_band`), and the report records the cut.
+    let full_kk = lin_kk(&imported.spectrum, &config.kk)?;
+    let band = kk_band::consistent_band(imported, &full_kk, &config.kk)?;
+    let (imported, lin_kk) = match &band {
+        Some(band) => (&band.imported, band.report.clone()),
+        None => (imported, full_kk),
+    };
     let prepared = config
         .split
         .as_ref()
@@ -161,21 +177,23 @@ pub fn analyze(
     let spectrum = prepared
         .as_ref()
         .map_or(&imported.spectrum, |prepared| &prepared.spectrum);
-    // Quality always describes the ingested measurement, never the training
-    // subset. A frequency split is a validation device: it removes points by
-    // design, so assessing the decimated series would count the removed
-    // frequencies as data gaps and the decimation steps as robust outliers,
-    // and would reject a valid measurement for an artefact of the experiment.
-    let quality = assess_imported(imported, &config.quality);
     // the current contract: the subset left by the split is a separate question. It is
     // assessed on the train indices only and never feeds `data_valid`.
     let train_config = TrainSufficiencyConfig::default();
     let mut train_sufficiency = prepared.as_ref().map(|prepared| {
         assess_train_sufficiency(&imported.spectrum, &prepared.evidence.plan, &train_config)
     });
-    // Lin-KK, like quality control, judges the measurement and therefore runs
-    // on the full ingested spectrum, not on the training subset of a split.
-    let lin_kk = lin_kk(&imported.spectrum, &config.kk)?;
+    // On a spectrum without measurement noise the information criteria rank
+    // on a floor: an exact fit's RSS measures the optimiser, not the data.
+    let floored;
+    let config = if lin_kk.noise_free {
+        let mut adjusted = config.clone();
+        adjusted.fitting.ranking_floor_relative = eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
+        floored = adjusted;
+        &floored
+    } else {
+        config
+    };
     // The fit keeps the proportional error model. The Lin-KK report carries
     // an estimate of an additive noise floor, and `FitConfig::modulus_floor_ohm`
     // can apply one explicitly, but it is not applied by default: on the
@@ -534,6 +552,7 @@ mod evidence;
 mod fit_pool;
 mod helpers;
 mod hypotheses;
+mod kk_band;
 mod neighbourhood;
 mod nesting_repair;
 mod reference;

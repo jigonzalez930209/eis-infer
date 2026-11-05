@@ -295,6 +295,11 @@ pub(crate) enum Cmd {
         /// default keeps the production value.
         #[arg(long)]
         refine_starts: Option<usize>,
+        /// Function-evaluation budget shared by the screening and refinement
+        /// phases of one candidate's multistart (default: 50 000). Exposed for
+        /// the optimiser-budget experiments.
+        #[arg(long)]
+        max_evaluations: Option<usize>,
         /// Random multistarts of a warm-started fit, a neighbour or a nesting
         /// refit (default: 256). Exposed for the seed-stability experiments.
         #[arg(long)]
