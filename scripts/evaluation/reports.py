@@ -54,10 +54,12 @@ BANK_ROLE: dict[str, dict] = {
         "domain": "batteries",
         "role": "development-in-library",
     },
+    # Measured bioimpedance spectra (Zenodo 15795175) with a literature
+    # reference circuit: development, not a label test and not synthetic.
     "single-dispersion": {
         "split": "development",
-        "domain": "synthetic",
-        "role": "synthetic-truth",
+        "domain": "materials-devices",
+        "role": "development-in-library",
     },
     "batterydev-all": {
         "split": "internal_held_out",
