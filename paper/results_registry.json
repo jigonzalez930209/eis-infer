@@ -4415,7 +4415,7 @@
     },
     {
       "id": "R-PROSP-COVERAGE",
-      "label": "Prospective sealed test coverage",
+      "label": "First prospective sample coverage, earlier build",
       "kind": "rate",
       "value": 0.7,
       "numerator": 70,
@@ -4430,7 +4430,7 @@
       "unit": "fraction",
       "scope": "prospective-test",
       "status": "certified",
-      "notes": "Frozen and committed before it was run; banks never used by any partition.",
+      "notes": "Opened once with an earlier build of the engine; superseded by the replay and the second sealed test.",
       "source": {
         "files": [
           "paper/evidence/prospective-test/summary.json"
@@ -4451,7 +4451,7 @@
     },
     {
       "id": "R-PROSP-RMSE",
-      "label": "Prospective sealed test median held-out relative RMSE",
+      "label": "First prospective sample median held-out relative RMSE, earlier build",
       "kind": "scalar",
       "value": 0.009354558717531103,
       "numerator": null,
@@ -4467,6 +4467,142 @@
       "source": {
         "files": [
           "paper/evidence/prospective-test/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-PROSP2-COVERAGE",
+      "label": "Prospective sealed test coverage",
+      "kind": "rate",
+      "value": 0.72,
+      "numerator": 72,
+      "denominator": 100,
+      "rate": 0.72,
+      "ci95": {
+        "low": 0.6251197129007884,
+        "high": 0.7986031478881379
+      },
+      "display": "72.0 % (72/100)",
+      "display_ci": "72.0 % (72/100); 95 % CI 62.5–79.9",
+      "unit": "fraction",
+      "scope": "prospective-test-2",
+      "status": "certified",
+      "notes": "Frozen and pushed before it was run; spectra of the 23 unused banks not in the first prospective sample.",
+      "source": {
+        "files": [
+          "paper/evidence/prospective-test-2/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-PROSP2-RMSE",
+      "label": "Prospective sealed test median held-out relative RMSE",
+      "kind": "scalar",
+      "value": 0.006674318133978105,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "6.67e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "prospective-test-2",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/prospective-test-2/summary.json"
+        ],
+        "json_pointers": [
+          "/median_test_rmse"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-PROSP-REPLAY-COVERAGE",
+      "label": "First prospective sample, final-engine replay coverage",
+      "kind": "rate",
+      "value": 0.69,
+      "numerator": 69,
+      "denominator": 100,
+      "rate": 0.69,
+      "ci95": {
+        "low": 0.5937394428051057,
+        "high": 0.7722030278762395
+      },
+      "display": "69.0 % (69/100)",
+      "display_ci": "69.0 % (69/100); 95 % CI 59.4–77.2",
+      "unit": "fraction",
+      "scope": "prospective-test-replay",
+      "status": "certified",
+      "notes": "Replay of a sample opened once with an earlier build; not prospective.",
+      "source": {
+        "files": [
+          "paper/evidence/prospective-test-replay/summary.json"
+        ],
+        "json_pointers": [
+          "/answered",
+          "/sample"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-03"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-PROSP-REPLAY-RMSE",
+      "label": "First prospective sample, final-engine replay median held-out relative RMSE",
+      "kind": "scalar",
+      "value": 0.008113023964655321,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "8.11e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "prospective-test-replay",
+      "status": "certified",
+      "notes": "Replay; not prospective.",
+      "source": {
+        "files": [
+          "paper/evidence/prospective-test-replay/summary.json"
         ],
         "json_pointers": [
           "/median_test_rmse"
