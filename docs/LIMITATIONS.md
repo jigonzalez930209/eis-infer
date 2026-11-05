@@ -30,14 +30,18 @@ All values below are from the final engine (`paper/results_registry.json`).
 - L-curve is the production DRT selector; GCV/mGCV/LOO over-resolve on this
   grid.
 - Track C and Track D are controls, not a leaderboard. Track D native workflow:
-  workspace 126/147 canonical vs AutoEIS 11/147 on the supported sample; the
+  workspace 126/147 canonical vs AutoEIS 11/147 on the supported sample, where
+  AutoEIS cannot express the W, Wo, Ws and Gerischer families (not a comparison of
+  accuracy); the
   equal-CPU subset answers 14/14 vs 0/14 at 60 CPU-seconds per spectrum.
 - The integrated 300-spectrum matrix shows no candidate that dominates the
   baseline.
 - Re-evaluation set B answers 96.7 % (145/150) and set C 96.0 % (96/100), with
   median held-out relative RMSE 5.24e-3 and 6.14e-3; both sets were opened during
-  development.
-- The prospective sealed test (100 spectra, 19 unused banks) answers 72.0 %
+  development and used to choose the final configuration
+  (`paper/evidence/engine_comparison.json`), so they are development estimates.
+- The prospective sealed test (100 spectra, 19 banks outside every partition, whose
+  earlier sample informed the Lin-KK rule) answers 72.0 %
   (72/100) with median held-out relative RMSE 6.67e-3: it fails the coverage gate.
 - QC-before-split removes the earlier `data_invalid` failure mode; the correction is
   methodological and auditable.
@@ -56,6 +60,15 @@ All values below are from the final engine (`paper/results_registry.json`).
   toolchain or synthetic sample.
 - Any claim that an expert panel, multi-institutional validation or
   independent reproduction was completed.
+- "Equivalent-circuit selection is unstable in general": the instability was
+  measured with one engine and is mainly seed-dependent candidate discovery.
+- "Sets B and C confirm the engine": the final configuration was chosen with them.
+- "`LibraryInsufficient` shows that the circuit is missing from the library": it
+  means no acceptable fit within the library.
+- Any reading of the BatteryDEV or `corrosion-bayesian-sets` results as results on
+  measured spectra.
+- "The decision states are correct": they were never checked against spectra of
+  known circuit.
 
 ## 3. Negative results preserved
 
@@ -108,6 +121,15 @@ closed and are never reused as confirmation.
 - Unsupported AutoEIS families (W/Wo/Ws/Gerischer) remain unsupported, not
   failed.
 - The full-sample equal-CPU external extension was not run.
+- The critical 100 × 20 stability campaign ran in quick mode (four base library
+  candidates, no structural enumeration); it was not repeated in full mode.
+- 1 316 of the 2 969 development spectra and the whole held-out front are synthetic
+  or noise-free (BatteryDEV fits below 1e-6 relative RMSE; corrosion sets generated
+  with 2 % noise); the tuning set holds 108 such spectra of 172.
+- The internal held-out front and two rules of the decision cascade were
+  development-exposed (commit `02ea22a`, `engine_comparison.json`).
+- The validity states have not been validated against the synthetic banks of known
+  circuit.
 
 ## 6. What the repository does not contain
 
