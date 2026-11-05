@@ -62,14 +62,13 @@ in every campaign.
 | Track D native | 147 | native AutoEIS workflow |
 | external same-topology controls | 203 synthetic + up to 150 real | fitting controls |
 | pyimpspec controls | 480 | same-topology fitting control |
-| full corpus quick pass | 142 691 | 132 144 answered / 10 547 abstained (7.39 %); 65 234 Valid, 66 910 Qualified, 10 547 Rejected |
+| full corpus quick pass | 142 691 | 132 763 answered / 9 928 abstained (6.96 %); 66 941 Valid, 65 822 Qualified, 9 928 Rejected |
 
-The full-corpus quick pass is descriptive and is not used by the primary
-confirmation or final-test evidence. The 2026-10-31 current-release pass uses
-the quick candidate set with the six literature diffusion/Gerischer shapes; the
-2026-10-25 snapshot used a smaller quick set and abstained on 1,088 more
-spectra. The primary full-mode results use the 24-candidate set and are
-unchanged; Lin-KK is identical (7,606 failures, 5.33 %).
+The full-corpus quick pass is descriptive and is not used by the re-evaluation
+or prospective evidence. The values are those of the final engine
+(`paper/evidence/corpus_survey/summary.json`, registry `R-CORPUS-*`): 58 179 real
+spectra (16.52 % abstained) and 84 512 synthetic spectra (0.37 % abstained);
+Lin-KK fails on 7 570 spectra (5.31 %), all real.
 
 The seven tier-B banks in the production measurement are `batterydev500`,
 `corrosion-bayesian-sets`, `frozen500`, `galeotti-lipo`, `leonardi-18650q`,
@@ -112,15 +111,20 @@ cannot be reported as missing frequencies or robust outliers.
 
 ## 5. Confirmation and final-test sets
 
-The closed evaluation sets are never reused as confirmation.
+The closed evaluation sets are never reused as confirmation. The decision column
+is the build that opened each set; the last column is the final engine, under
+which the four sets are re-evaluation sets (the first set, A, B and C of the
+manuscript).
 
-| set | n | state | decision |
-| --- | ---: | --- | --- |
-| First confirmation | 150 | `opened-first-confirmation` | NO-GO, coverage 86.7 % |
-| Diagnostic replay | 150 | diagnostic only | not promotional, coverage 150/150 |
-| Corrected set A | 150 | `opened-corrected-1` | NO-GO, coverage 54.7 % |
-| Corrected set B | 150 | `opened-corrected-2` | GO, coverage 96.0 % |
-| Sealed final test | 100 | `opened-sealed-final-test` | GO, coverage 96.0 % |
+| set | n | state | decision when opened | final engine |
+| --- | ---: | --- | --- | --- |
+| First confirmation | 150 | `opened-first-confirmation` | NO-GO, coverage 86.7 % | 97.3 % (146/150) |
+| Diagnostic replay | 150 | diagnostic only | not promotional, coverage 150/150 | – |
+| Corrected set A | 150 | `opened-corrected-1` | NO-GO, coverage 54.7 % | 96.7 % (145/150) |
+| Corrected set B | 150 | `opened-corrected-2` | GO, coverage 96.0 % | 96.7 % (145/150) |
+| Sealed final test (set C) | 100 | `opened-sealed-final-test` | GO, coverage 96.0 % | 96.0 % (96/100) |
+| First prospective sample | 100 | `prospective-test-opened` | NO-GO, coverage 70.0 % | replay 69.0 % (69/100) |
+| Prospective sealed test | 100 | `prospective-test-2-opened` | NO-GO, coverage 72.0 % (final engine) | 72.0 % (72/100) |
 
 The manifests and opening records are in `paper/manifests/`. The first
 confirmation, corrected set A, corrected set B and the sealed final test are

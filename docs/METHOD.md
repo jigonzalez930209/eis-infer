@@ -208,8 +208,8 @@ DRT is auxiliary candidate generation, not physical-mechanism evidence:
   current grid;
 - peaks require independent evidence before a mechanism is claimed.
 
-The 304-spectrum ablation reports Top-5 recall 186/304 with DRT vs 134/304
-without it, Top-1 truth 170 vs 128, at +5.5 % median time. This is a
+The 304-spectrum ablation (final engine) reports Top-5 recall 228/304 with DRT
+vs 200/304 without it, Top-1 truth 222 vs 195, at +6.9 % median time. This is a
 candidate-generation effect.
 
 ## 10. Fitting, certification and ranking

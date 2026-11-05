@@ -240,7 +240,7 @@ The 147 spectra are the first 21 of the seven `frozen500` families AutoEIS 0.0.4
 | native workflow, exact topology | 121/147 | 126/147 | 11/147 |
 | harmonized: the 7 shared circuits, each tool's own selection | — | 136/147 | 58/147 |
 
-The paper's harmonized engine figure (49/147) is a different quantity: its harness selected the shared circuit with the lowest relative RMSE, not the engine's decision, which overfits every one-arc spectrum (`debye` 0/21). `eis bench --candidates` ranks the same seven circuits with the engine's own AICc and parsimony policy; the seven circuits carry no diffusion element and the neighbourhood is off with an explicit set.
+The paper's harmonized engine figure (34/147 with the final engine) is a different quantity: its harness selected the shared circuit with the lowest relative RMSE, not the engine's decision, which overfits every one-arc spectrum (`debye` 0/21). `eis bench --candidates` ranks the same seven circuits with the engine's own AICc and parsimony policy; the seven circuits carry no diffusion element and the neighbourhood is off with an explicit set.
 
 The diffusive families have no AutoEIS counterpart in this comparison: the v0.2 AutoEIS evaluation treats the `W`, `Wo`, `Ws` and `G` families as unsupported (`docs/LIMITATIONS.md`), and no claim is made about AutoEIS on them or on the extended elements.
 
