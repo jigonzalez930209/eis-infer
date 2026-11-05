@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
 import re
@@ -28,7 +29,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 REGISTRY = ROOT / "paper" / "results_registry.json"
 EVIDENCE = "paper/evidence"
-GENERATED_AT = "2026-11-03"
+GENERATED_AT = "2026-11-05"
+# The engine commit whose `eval` build (SHA-256 24fb770971ed…) ran every
+# campaign, and the commit that imported the campaigns' evidence.
+ENGINE_COMMIT = "64f47e09614556722fddeac39359aba9cc523577"
+EVALUATION_COMMIT = "d7d4818235d928bcafc569ef64307ccc3fe302bc"
 Z95 = 1.959963984540054
 
 REEVAL = "reevaluation/summary.json"
@@ -390,7 +395,16 @@ def build(payload: dict) -> dict:
         if entry["id"] in POINTERS or entry["id"] in DERIVED:
             entry = compute(entry)
         entries.append(entry)
-    return {**payload, "entries": entries}
+    lock = ROOT / "Cargo.lock"
+    provenance = {
+        "engine_commit": ENGINE_COMMIT,
+        "evaluation_commit": EVALUATION_COMMIT,
+        "environment_lock": "Cargo.lock",
+        "environment_lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
+        "generated_at": GENERATED_AT,
+        "generator": "scripts/paper/registry_build.py",
+    }
+    return {**payload, "generated_from": provenance, "entries": entries}
 
 
 def main() -> int:
