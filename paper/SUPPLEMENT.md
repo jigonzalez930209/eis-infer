@@ -598,14 +598,15 @@ single-seed report and reproduces the engine's state in 7585 of 7585 runs
 engine's cascade and with three variants: the topology-dependence check extended from the AICc
 support set (ΔAICc ≤ 8) to the whole Top-5, that check removed, and both it and the
 primary-identifiability check removed. The re-evaluation row covers sets A, B and C, whose runs
-use a frequency split.
+use a frequency split. The development row is the sum of the two development groups of
+`state_analysis.json`, whose split grouped the measured `single-dispersion` bank (202 runs) with
+the synthetic `frozen500`; only the pooled row is reported.
 
 | dataset | runs | engine | whole Top-5 | no topology check | no topology or identifiability check |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | held-out | 80 | 50 | 21 | 61 | 80 |
-| measured development | 2255 | 574 | 148 | 1137 | 2240 |
+| development | 2969 | 680 | 175 | 1576 | 2916 |
 | external | 636 | 174 | 9 | 276 | 626 |
-| synthetic development | 714 | 106 | 27 | 439 | 676 |
 | design 300 x 11 | 3300 | 700 | 99 | 1497 | 3280 |
 | re-evaluation sets | 400 | 1 | 1 | 1 | 2 |
 | first prospective sample (replay) | 100 | 0 | 0 | 1 | 1 |
@@ -745,6 +746,12 @@ band on both split schemes. A universal abstention threshold was not adopted, be
 transfer failed. A calibrated topology probability was not adopted, because the 192-spectrum audit
 gave an expected calibration error of 0.055–0.078, above the 0.05 gate. Adaptive start budgets,
 alternative optimisers, alternative DRT solvers and a predictive tie-break were tested and not promoted.
+
+These audits were run during development, on earlier builds of the engine, and were not repeated
+with the final engine; they record why a design was rejected, not a final-engine estimate. The
+adaptive-budget replay in particular uses the earlier seed-budget runs: its fixed 512-start arm
+agrees with 1 024 starts on 88.5 % of the trajectories, against 87.7 % for the final engine
+(`paper/evidence/seed_budget/summary.json`), and no policy reaches the 95 % gate in either.
 
 The start-generator pilot (50 spectra each) behind the "alternative optimisers" row:
 

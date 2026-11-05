@@ -17,7 +17,7 @@ circuit-based interpretation really is.
 The answer is that a single circuit is often not an auditable inference. With
 intensive fitting (more than a thousand starts per seed, AICc ranking,
 DRT-derived and neighbouring candidates), the top-ranked circuit was the same in
-every one of 20 seeds for 46 of 100 battery spectra, the five-model set for 17,
+every one of 20 seeds for 47 of 100 battery spectra, the five-model set for 17,
 and stable selections often had parameters that the data did not determine. The
 same stored fits recover the generating circuit of 34, 115 or 126 of 147
 synthetic spectra depending only on the ranking rule. We therefore propose that
@@ -26,10 +26,10 @@ starts, their disagreement on held-out frequencies and the identifiability of
 their parameters, with a reason for every abstention.
 
 We report the limits as results. Two frozen re-evaluation sets were answered at
-96 %, but they were opened during development, and the manuscript says so. We
+96.7 % and 96.0 %, but they were opened during development, and the manuscript says so. We
 therefore added a prospective sealed test, frozen and committed to the public
-repository before it was run: 100 spectra from 23 measurement banks that no part
-of the work used. It answered 70 % of them, below the 90 % gate. We present this
+repository before it was run: 100 spectra from 19 measurement banks that no part
+of the work used. It answered 72 % of them, below the 90 % gate. We present this
 as a falsification of the transfer of the coverage threshold to new domains, not
 as a success; most failures were classified as Lin-KK-inconsistent data or
 circuits outside the library rather than forced selections. Calibrated
