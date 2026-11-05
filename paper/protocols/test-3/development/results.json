@@ -1,0 +1,186 @@
+{
+ "synthetic_validation_seed_118294061": {
+  "baseline (dev build of the paper engine)": {
+   "E1": {
+    "population": 200,
+    "candidate_top1_truth": 146
+   },
+   "E3": {
+    "resolved": 0,
+    "correct": 0,
+    "gate": false
+   },
+   "E4": {
+    "population": 78,
+    "resolved": 1,
+    "rate": 0.01282051282051282,
+    "gate": true
+   },
+   "E5": {
+    "drift": 52,
+    "detected": 0,
+    "sensitivity": 0.0,
+    "kk_consistent": 278,
+    "false_data_invalid": 0,
+    "false_rate": 0.0,
+    "gate": false
+   },
+   "E8": {
+    "exact": 52,
+    "flagged": 0,
+    "sensitivity": 0.0,
+    "noisy": 278,
+    "false_flag": 0,
+    "false_rate": 0.0,
+    "gate": false
+   }
+  },
+  "c3: noise-free detection + ranking floor": {
+   "E1": {
+    "population": 200,
+    "candidate_top1_truth": 148,
+    "baseline_top1_truth": 146,
+    "difference": 0.010000000000000009,
+    "ci95": [
+     -0.008645930392718722,
+     0.029255719123922455
+    ],
+    "gate": true
+   },
+   "E3": {
+    "resolved": 0,
+    "correct": 0,
+    "gate": false
+   },
+   "E4": {
+    "population": 78,
+    "resolved": 1,
+    "rate": 0.01282051282051282,
+    "gate": true
+   },
+   "E5": {
+    "drift": 52,
+    "detected": 0,
+    "sensitivity": 0.0,
+    "kk_consistent": 278,
+    "false_data_invalid": 0,
+    "false_rate": 0.0,
+    "gate": false
+   },
+   "E8": {
+    "exact": 52,
+    "flagged": 52,
+    "sensitivity": 1.0,
+    "noisy": 278,
+    "false_flag": 0,
+    "false_rate": 0.0,
+    "gate": true
+   }
+  },
+  "c4: c3 + support-set cascade": {
+   "E1": {
+    "population": 200,
+    "candidate_top1_truth": 148,
+    "baseline_top1_truth": 146,
+    "difference": 0.010000000000000009,
+    "ci95": [
+     -0.008645930392718722,
+     0.029255719123922455
+    ],
+    "gate": true
+   },
+   "E3": {
+    "resolved": 35,
+    "correct": 31,
+    "wilson95": [
+     0.7404853135378618,
+     0.9546482066690264
+    ],
+    "gate": false
+   },
+   "E4": {
+    "population": 78,
+    "resolved": 7,
+    "rate": 0.08974358974358974,
+    "gate": true
+   },
+   "E5": {
+    "drift": 52,
+    "detected": 0,
+    "sensitivity": 0.0,
+    "kk_consistent": 278,
+    "false_data_invalid": 0,
+    "false_rate": 0.0,
+    "gate": false
+   },
+   "E8": {
+    "exact": 52,
+    "flagged": 52,
+    "sensitivity": 1.0,
+    "noisy": 278,
+    "false_flag": 0,
+    "false_rate": 0.0,
+    "gate": true
+   }
+  },
+  "c5: c4 + classical Randles + exact reproduction + KK band": {
+   "E1": {
+    "population": 200,
+    "candidate_top1_truth": 161,
+    "baseline_top1_truth": 146,
+    "difference": 0.07500000000000007,
+    "ci95": [
+     0.032457878031469566,
+     0.1191443330424303
+    ],
+    "gate": true
+   },
+   "E3": {
+    "resolved": 34,
+    "correct": 33,
+    "wilson95": [
+     0.8508442670731406,
+     0.9947890937237309
+    ],
+    "gate": true
+   },
+   "E4": {
+    "population": 78,
+    "resolved": 1,
+    "rate": 0.01282051282051282,
+    "gate": true
+   },
+   "E5": {
+    "drift": 52,
+    "detected": 0,
+    "sensitivity": 0.0,
+    "kk_consistent": 278,
+    "false_data_invalid": 0,
+    "false_rate": 0.0,
+    "gate": false
+   },
+   "E8": {
+    "exact": 52,
+    "flagged": 52,
+    "sensitivity": 1.0,
+    "noisy": 278,
+    "false_flag": 0,
+    "false_rate": 0.0,
+    "gate": true
+   }
+  }
+ },
+ "note": "Development results only (PROTOCOL.md section 4); none of these spectra belong to sealed test 3.",
+ "seed_stability_devA20_11_seeds_full_mode": {
+  "baseline": "15/20",
+  "c5": "15/20",
+  "refine-starts 64": "15/20",
+  "multistarts 4096": "16/20 (McNemar vs baseline b=2,c=1,p=0.5; ~3.7x CPU)",
+  "neighbour-rounds 4 + neighbour-starts 1024": "16/20 (b=1,c=0,p=0.5; ~1.2x CPU)"
+ },
+ "seed_stability_devA_50_11_seeds_full_mode": {
+  "baseline": "33/50",
+  "c5": "33/50",
+  "reductions-at-parity (rejected)": "29/50 under the earlier harness canonical (baseline 32/50 there)"
+ }
+}
