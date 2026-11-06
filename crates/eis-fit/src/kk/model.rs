@@ -16,7 +16,7 @@ pub(super) fn fit(
     config: &KkConfig,
 ) -> anyhow::Result<Vec<Complex64>> {
     let mut point_weights = vec![1.0f64; frequencies.len()];
-    let mut solution = solve(frequencies, impedances, terms, config, &point_weights)?;
+    let mut solution = solve(frequencies, impedances, terms, config, &point_weights, &[])?;
     if config.robust {
         let delta = config.robust_delta.max(1e-12);
         for _ in 0..config.robust_iterations.max(1) {
@@ -36,7 +36,7 @@ pub(super) fn fit(
                 next.push(weight);
             }
             point_weights = next;
-            solution = solve(frequencies, impedances, terms, config, &point_weights)?;
+            solution = solve(frequencies, impedances, terms, config, &point_weights, &[])?;
             if change < 1e-6 {
                 break;
             }
@@ -56,10 +56,15 @@ struct Solution {
     c_column: Option<usize>,
     /// Column of the series inductance, when present.
     l_column: Option<usize>,
+    /// Coefficients of the extra regressors, in the order given.
+    extra: Vec<f64>,
 }
 
-/// Builds and solves the normalized design system (shared by [`fit`] and the
-/// Schönleber scan).
+/// Builds and solves the normalized design system (shared by [`fit`], the
+/// Schönleber scan and the sweep-drift test).
+///
+/// `extra` holds additional complex regressors, one value per frequency, each
+/// with one real coefficient (the drift term of [`drift_test`]).
 ///
 /// The design matrix has two rows per frequency (real and imaginary parts)
 /// and one column per unknown: `R0`, one `R_k` per term, and optionally `L`
@@ -72,6 +77,7 @@ fn solve(
     terms: usize,
     config: &KkConfig,
     point_weights: &[f64],
+    extra: &[Vec<Complex64>],
 ) -> anyhow::Result<Solution> {
     anyhow::ensure!(
         point_weights.len() == frequencies.len(),
@@ -90,6 +96,8 @@ fn solve(
         columns += 1;
         column
     });
+    let extra_column = columns;
+    columns += extra.len();
 
     let rows = frequencies.len() * 2;
     let mut design = vec![vec![0.0f64; columns]; rows];
@@ -121,6 +129,10 @@ fn solve(
             design[imag_row][column] = -weight / w;
         }
         rhs[imag_row] = impedance.im * weight;
+        for (j, regressor) in extra.iter().enumerate() {
+            design[real_row][extra_column + j] = weight * regressor[i].re;
+            design[imag_row][extra_column + j] = weight * regressor[i].im;
+        }
     }
 
     // Normalize columns to unit norm and remember the scales.
@@ -157,7 +169,8 @@ fn solve(
         .map(|(value, norm)| value / norm)
         .collect::<Vec<_>>();
     Ok(Solution {
-        values,
+        extra: values[extra_column..].to_vec(),
+        values: values[..extra_column].to_vec(),
         taus,
         c_column,
         l_column,
@@ -188,6 +201,68 @@ fn reconstruct(solution: &Solution, frequencies: &[f64]) -> Vec<Complex64> {
             z
         })
         .collect()
+}
+
+/// The sweep-drift test: does a measurement that changes during the sweep
+/// explain the data better than any Kramers–Kronig-consistent spectrum?
+///
+/// The drift model scales the whole impedance linearly in the sweep position,
+/// `Z_k (1 + β t_k)` with `t_k` from 0 to 1 over the points in frequency
+/// order: the first-order effect of resistances that drift during the
+/// measurement. It is one extra regressor, `t_k Ẑ_k`, beside the measurement
+/// model fitted with `terms` RC elements. Returns the F statistic of that
+/// regressor (one numerator degree of freedom) and `β`, the relative change of
+/// the impedance over the sweep.
+///
+/// The test does not depend on the sweep direction: `(1 - t) Ẑ` and `-t Ẑ`
+/// differ by `Ẑ`, which the measurement model already spans, so the F statistic
+/// is the same and only the sign of `β` changes.
+pub(super) fn drift_test(
+    frequencies: &[f64],
+    impedances: &[Complex64],
+    terms: usize,
+    config: &KkConfig,
+) -> anyhow::Result<(f64, f64)> {
+    let n = frequencies.len();
+    anyhow::ensure!(n >= 3, "the drift test needs at least three points");
+    let unit = vec![1.0f64; n];
+    let base = solve(frequencies, impedances, terms, config, &unit, &[])?;
+    let fitted = reconstruct(&base, frequencies);
+    let regressor = fitted
+        .iter()
+        .enumerate()
+        .map(|(k, z)| z * (k as f64 / (n - 1) as f64))
+        .collect::<Vec<_>>();
+    let drifted = solve(
+        frequencies,
+        impedances,
+        terms,
+        config,
+        &unit,
+        std::slice::from_ref(&regressor),
+    )?;
+    let beta = drifted.extra[0];
+    let refitted = reconstruct(&drifted, frequencies)
+        .into_iter()
+        .zip(&regressor)
+        .map(|(z, r)| z + r * beta)
+        .collect::<Vec<_>>();
+    let sum_squares = |model: &[Complex64]| {
+        impedances
+            .iter()
+            .zip(model)
+            .map(|(z, m)| (z - m).norm_sqr() / z.norm_sqr().max(1e-300))
+            .sum::<f64>()
+    };
+    let (before, after) = (sum_squares(&fitted), sum_squares(&refitted));
+    let parameters = base.values.len() + 1;
+    let freedom = (2 * n).saturating_sub(parameters).max(1) as f64;
+    let f_statistic = if after > 0.0 {
+        ((before - after).max(0.0)) / (after / freedom)
+    } else {
+        0.0
+    };
+    Ok((f_statistic, beta))
 }
 
 /// Logarithmic grid of `terms` time constants covering the measured window.
@@ -223,7 +298,7 @@ pub(super) fn schoenleber(
     let mut last = (limit, 1.0);
     let unit = vec![1.0f64; frequencies.len()];
     for terms in 1..=limit {
-        let solution = solve(frequencies, impedances, terms, config, &unit)?;
+        let solution = solve(frequencies, impedances, terms, config, &unit, &[])?;
         let mu = mu_of(&solution.values[1..=terms]);
         last = (terms, mu);
         if mu < config.schoenleber_cutoff {

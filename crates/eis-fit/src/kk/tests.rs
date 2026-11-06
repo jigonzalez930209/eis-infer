@@ -1,6 +1,6 @@
 //! Unit tests that need access to the private Lin-KK model internals.
 
-use super::model::{fit, relative_residuals, rms, runs_z, tau_grid};
+use super::model::{drift_test, fit, relative_residuals, rms, runs_z, tau_grid};
 use super::{
     classify_status, noise_floor, still_improving_with_terms, without_measurement_noise, KkConfig,
     Weighting,
@@ -130,4 +130,62 @@ fn exact_and_noisy_residuals_separate_by_level_and_decay() {
     assert!(!without_measurement_noise(4.5e-4, Some(1.4e-3), 14));
     // A falling residual at a measurement level is not exact.
     assert!(!without_measurement_noise(2e-3, Some(1e-2), 60));
+}
+
+/// A Randles-like spectrum, `R0 + R1 / (1 + jωR1C1)`, measured over 50 points
+/// from 100 kHz down to 0.1 Hz while every resistance changes by `drift`
+/// (linearly in the sweep), with a deterministic ±`noise` alternating error.
+fn drifting_rc(drift: f64, noise: f64) -> (Vec<f64>, Vec<Complex64>) {
+    let n = 50;
+    let frequencies = (0..n)
+        .map(|k| 10f64.powf(5.0 - 6.0 * k as f64 / (n - 1) as f64))
+        .collect::<Vec<_>>();
+    let impedances = frequencies
+        .iter()
+        .enumerate()
+        .map(|(k, &f)| {
+            let scale = 1.0 + drift * k as f64 / (n - 1) as f64;
+            let (r0, r1, c1) = (10.0 * scale, 100.0 * scale, 1e-5);
+            let w = std::f64::consts::TAU * f;
+            let z = r0 + r1 / (1.0 + Complex64::new(0.0, w * r1 * c1));
+            z * (1.0 + noise * if k % 2 == 0 { 1.0 } else { -1.0 })
+        })
+        .collect::<Vec<_>>();
+    (frequencies, impedances)
+}
+
+#[test]
+fn drift_test_flags_a_measurement_that_changes_during_the_sweep() {
+    let (frequencies, impedances) = drifting_rc(0.08, 1e-3);
+    let (f, beta) = drift_test(&frequencies, &impedances, 25, &KkConfig::default()).unwrap();
+    assert!(f > super::SWEEP_DRIFT_F, "F = {f}");
+    assert!(beta.abs() >= super::SWEEP_DRIFT_FRACTION, "beta = {beta}");
+}
+
+#[test]
+fn drift_test_leaves_a_stationary_measurement_alone() {
+    let (frequencies, impedances) = drifting_rc(0.0, 1e-3);
+    let (f, beta) = drift_test(&frequencies, &impedances, 25, &KkConfig::default()).unwrap();
+    assert!(
+        !(f > super::SWEEP_DRIFT_F && beta.abs() >= super::SWEEP_DRIFT_FRACTION),
+        "F = {f}, beta = {beta}"
+    );
+}
+
+#[test]
+fn drift_test_does_not_depend_on_the_sweep_direction() {
+    let (mut frequencies, mut impedances) = drifting_rc(0.08, 1e-3);
+    let config = KkConfig::default();
+    let (forward, beta) = drift_test(&frequencies, &impedances, 25, &config).unwrap();
+    frequencies.reverse();
+    impedances.reverse();
+    let (backward, beta_back) = drift_test(&frequencies, &impedances, 25, &config).unwrap();
+    assert!(
+        (forward - backward).abs() < 1e-6 * forward,
+        "{forward} vs {backward}"
+    );
+    assert!(
+        (beta + beta_back).abs() < 0.2 * beta.abs(),
+        "{beta} vs {beta_back}"
+    );
 }
