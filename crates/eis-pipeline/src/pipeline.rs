@@ -1,7 +1,7 @@
 //! End-to-end orchestration of the analysis pipeline.
 
 use crate::candidates::{fixed_candidates, generate_candidates, Candidate, CandidateOptions};
-use crate::config::{AnalysisConfig, AnalysisMode, RunManifest};
+use crate::config::{AnalysisConfig, AnalysisMode, EffectiveSample, RunManifest};
 use crate::hints::HintReport;
 use crate::report::{AnalysisReport, InputSummary};
 use crate::trace::Trace;
@@ -256,7 +256,17 @@ fn analyze_pass(
     // on a floor: an exact fit's RSS measures the optimiser, not the data.
     // On a noisy one they count only the observations the serial correlation
     // of the Lin-KK residuals leaves independent.
-    let effective_fraction = lin_kk.effective_sample_fraction.unwrap_or(1.0);
+    let correlated = lin_kk
+        .residual_runs_z
+        .is_some_and(|z| z < eis_fit::kk::STRUCTURED_RUNS_Z);
+    let effective_fraction = match config.effective_sample {
+        EffectiveSample::Always => true,
+        EffectiveSample::Correlated => correlated,
+        EffectiveSample::Off => false,
+    }
+    .then_some(lin_kk.effective_sample_fraction)
+    .flatten()
+    .map_or(1.0, |fraction| fraction.max(config.effective_fraction_floor).min(1.0));
     let adjusted_config;
     let config = if lin_kk.noise_free || effective_fraction < 1.0 {
         let mut adjusted = config.clone();

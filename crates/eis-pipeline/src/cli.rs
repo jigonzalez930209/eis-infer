@@ -173,6 +173,27 @@ impl From<WeightingArg> for Weighting {
     }
 }
 
+/// Effective-sample selector.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, ValueEnum)]
+pub(crate) enum EffectiveSampleArg {
+    /// Whenever Lin-KK estimates a fraction below one.
+    Always,
+    /// Only when the Lin-KK residual signs are serially correlated.
+    Correlated,
+    /// Never.
+    Off,
+}
+
+impl From<EffectiveSampleArg> for eis_pipeline::config::EffectiveSample {
+    fn from(value: EffectiveSampleArg) -> Self {
+        match value {
+            EffectiveSampleArg::Always => Self::Always,
+            EffectiveSampleArg::Correlated => Self::Correlated,
+            EffectiveSampleArg::Off => Self::Off,
+        }
+    }
+}
+
 // The CLI is parsed once at startup and never stored in a hot collection;
 // the size difference between the variants is irrelevant.
 #[allow(clippy::large_enum_variant)]
@@ -352,6 +373,14 @@ pub(crate) enum Cmd {
         /// contains).
         #[arg(long, default_value_t = false)]
         no_nesting_repair: bool,
+        /// When the information criteria count only the effective sample
+        /// size estimated from the serial correlation of the Lin-KK residuals
+        /// (default: always).
+        #[arg(long, value_enum)]
+        effective_sample: Option<EffectiveSampleArg>,
+        /// Lower bound of the effective sample fraction (default: 0.2).
+        #[arg(long)]
+        effective_fraction_floor: Option<f64>,
         /// Maximum number of elements in structurally generated circuits.
         #[arg(long)]
         max_elements: Option<usize>,

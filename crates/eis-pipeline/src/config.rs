@@ -104,6 +104,16 @@ pub struct AnalysisConfig {
     /// from the embedding of the submodel's fit (`pipeline::nesting_repair`).
     #[serde(default = "default_true")]
     pub nesting_repair: bool,
+    /// When the information criteria count only the observations the serial
+    /// correlation of the Lin-KK residuals leaves independent
+    /// (`LinKkReport::effective_sample_fraction`).
+    #[serde(default)]
+    pub effective_sample: EffectiveSample,
+    /// Lower bound of the effective fraction the analysis applies (the
+    /// Lin-KK estimate is already floored at
+    /// `eis_fit::kk::EFFECTIVE_FRACTION_FLOOR`).
+    #[serde(default = "default_effective_fraction_floor")]
+    pub effective_fraction_floor: f64,
     /// Decide the identifiability of the models within 8 AICc units of the
     /// best by the profile likelihood instead of the local standard error
     /// (`eis_fit::uncertainty::profile_identifiability`).
@@ -196,6 +206,8 @@ impl AnalysisConfig {
             candidates: Vec::new(),
             extended_diffusion: false,
             nesting_repair: true,
+            effective_sample: EffectiveSample::default(),
+            effective_fraction_floor: default_effective_fraction_floor(),
             profile_primary: true,
             max_elements: 10,
             disabled_sources: Vec::new(),
@@ -247,6 +259,24 @@ fn is_false(value: &bool) -> bool {
 
 fn default_neighbour_starts() -> usize {
     256
+}
+
+fn default_effective_fraction_floor() -> f64 {
+    eis_fit::kk::EFFECTIVE_FRACTION_FLOOR
+}
+
+/// When the effective sample size enters the information criteria.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EffectiveSample {
+    /// Whenever Lin-KK estimates a fraction below one.
+    #[default]
+    Always,
+    /// Only when the Lin-KK residual signs are serially correlated
+    /// (`residual_runs_z` below `eis_fit::kk::STRUCTURED_RUNS_Z`).
+    Correlated,
+    /// Never: every observation counts.
+    Off,
 }
 
 fn default_consensus_passes() -> usize {
