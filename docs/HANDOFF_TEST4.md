@@ -35,7 +35,8 @@ Read first:
 | E3 `Resolved` precision | 54/59, Wilson lower bound 0.816 | yes |
 | E4 out-of-library `Resolved` | 3/78 = 0.038 | yes |
 | E5 drift detection | 38/52 = 0.73 | yes |
-| E6/E7 real data | M3/U3 of c7e were running at handoff | see below |
+| E6 new banks (M3) | 145/150 = 0.967, RMSE 5.86e-3 | yes |
+| E7 unseen spectra (U3) | 113/150 = 0.753, RMSE 9.16e-3 | **no** (coverage and RMSE) |
 | E8 noise-free | 51/52 | yes |
 
 **Known weak point: E7 on U3.**
@@ -47,14 +48,9 @@ Read first:
 
 ## 2. Next steps, in order
 
-1. **Finish c7e tier 1.** Re-run M3 and U3; `score.py run` skips finished
-   runs:
-
-   ```bash
-   python3 scripts/test4/score.py run --binary $EIS_DEV_WORK/eis-c7e --name c7e --sets M3,U3 --workers 14
-   python3 scripts/test4/score.py compare --name c7e --ref baseline --sets S3,M3,U3
-   ```
-
+1. **Follow `docs/GUIDELINES_TEST4.md`.** It gives the experiment order and
+   the keep/reject rules. Tier 1 of c7e finished. All runs were stopped at
+   handoff.
 2. **Tune `n_eff` for real data.** Make one change at a time and run tier 1
    each time. Try:
    * a floor of 0.5 (`EFFECTIVE_FRACTION_FLOOR` in `crates/eis-fit/src/kk/mod.rs`);
