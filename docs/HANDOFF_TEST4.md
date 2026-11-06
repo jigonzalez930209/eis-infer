@@ -46,6 +46,11 @@ Read first:
 * The coverage gate of 0.90 looks out of reach with honest means: too few
   points, nasa-pcoe QC, split density.
 
+**Update 2026-11-06 (second machine).** P1 and P2.1/P2.2 are implemented as
+flags and measured on S3 only (`docs/GUIDELINES_TEST4.md`, "Update"). The
+binary of c7e-r, c7f-r, c7g and c7h has SHA-256 `71e21151…`; c7e-r
+reproduces c7e exactly. M3, U3 and ST3 wait for the mirror data.
+
 ## 2. Next steps, in order
 
 1. **Follow `docs/GUIDELINES_TEST4.md`.** It gives the experiment order and

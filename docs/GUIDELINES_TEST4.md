@@ -32,6 +32,30 @@ its development values against the baseline (`24fb7709…`):
 * **E7 RMSE.** It now exceeds the gate. The cause is the `n_eff` correction
   (c7b): without it, c7 gives 7.21e-3.
 
+### Update 2026-11-06 (second machine): P1 and P2 on S3
+
+The flags `--effective-sample always|correlated|off` and
+`--effective-fraction-floor` are in the engine (default = c7e). Results on
+S3 only, in `paper/protocols/test-4/DEVELOPMENT.md` ("In progress"):
+
+| S3 | c7e-r | c7f-r (off) | c7g (floor 0.5) | c7h (correlated) |
+| --- | ---: | ---: | ---: | ---: |
+| E1 Top-1 (200) | 159 | 141 | 155 | 152 |
+| E3 correct/total (lower bound) | 54/59 (0.816) | 51/55 (0.827) | 53/58 (0.814) | 51/55 (0.827) |
+| E4 (78) | 3 | 1 | 3 | 1 |
+
+**Next, in order:**
+1. Copy the test-3 inputs and the c5/baseline reports from the evaluation
+   mirror (`final_report.json`, `report.json`, `*.csv` only), then
+   `python3 scripts/test4/score.py import`.
+2. Lin-KK screen of M3/U3 in diagnose mode: which spectra each variant can
+   change.
+3. c7f-r, c7g and c7h on M3 and U3 (same binary, flags in `meta.json`);
+   E1 compare against `baseline` for the lower bound.
+4. Choose one variant: U3 RMSE ≤ 8.9e-3, E1 lower bound > −0.05, E3 and E4
+   pass. If none passes, implement P2.3 (`n_eff` only in the penalty).
+5. Then P3 and P4 as below.
+
 ## 2. Experiments, in priority order
 
 Change one thing at a time, and give every build a new tag (`eis-c7f`,

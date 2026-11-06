@@ -183,6 +183,55 @@ baseline gives 26, c5 25, c7 35 (p = 0.032), c7b 37 (p = 0.013).
 The scorecards (`score.py compare` outputs) and the SHA-256 of each binary are
 in `development/scorecards/<engine>/`.
 
+## In progress — P1 and P2: tuning `n_eff` (2026-11-06, second machine)
+
+`docs/GUIDELINES_TEST4.md` P1 and P2. One binary carries every variant, so
+they share a SHA-256 and differ only in flags:
+* `--effective-sample always|correlated|off` (default `always`, = c7e);
+* `--effective-fraction-floor <f>` (default 0.2, = c7e).
+
+The pipeline applies the Lin-KK fraction only in the chosen scope and raises
+it to the floor (`pipeline.rs`, `AnalysisConfig::effective_sample`,
+`effective_fraction_floor`).
+
+**S3 only.** This machine has no copy of the test-3 inputs or references
+(`$EIS_MIRROR`), so M3, U3 and ST3, and the E1 pairing with the baseline,
+are still to run. All counts are S3 (E1 population 200, E4 population 78).
+
+| S3 | c7e | **c7e-r** | c7f-r (P1) | c7g (P2.1) | c7h (P2.2) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| flags | — | (default) | `--effective-sample off` | `--effective-fraction-floor 0.5` | `--effective-sample correlated` |
+| E1 Top-1 (200) | 159 | **159** | 141 | 155 | 152 |
+| E1 vs c7e-r, gained/lost | — | — | +2/−20 | +3/−7 | +0/−7 |
+| E1 vs c7e-r, 95 % CI of the difference | — | — | [−0.136, −0.045] | [−0.054, 0.013] | [−0.065, −0.007] |
+| E3 `Resolved` correct/total | 54/59 | 54/59 | 51/55 | 53/58 | 51/55 |
+| E3 Wilson lower bound | 0.816 | 0.816 | 0.827 | 0.814 | 0.827 |
+| E4 out-of-library `Resolved` (78) | 3 | 3 | 1 | 3 | 1 |
+| E5 detected (52) / false (278) | 38 / 6 | 38 / 6 | 38 / 6 | 38 / 6 | 38 / 6 |
+| E8 flagged (52) | 51 | 51 | 51 | 51 | 51 |
+
+* **c7e-r reproduces c7e exactly** with a binary built on another machine,
+  so the flags leave the default unchanged and the runs are reproducible
+  across machines. c7f-r gives E1 141, the same as c7 (no `n_eff`), as
+  expected: the c7e rule changes only the decision.
+* **P1 (c7f-r)** passes its own rule on S3 (c7 with the same 141 had a lower
+  bound of −0.037 against the baseline; E3 and E4 pass) but gives back
+  18 points of E1 against c7e.
+* **P2.1 (c7g) and P2.2 (c7h)** both keep E1 ≥ 150, the P2 rule.
+* **Lin-KK screen.** On S3, `n_eff < 1` on 279 of 330 spectra, and below
+  0.5 (the only ones the floor of 0.5 changes) on 92. 51 are noise-free.
+  The screen runs in diagnose mode (`--mode diagnose`, ~7 ms per spectrum)
+  and tells, before a full run, which spectra a variant can change.
+* **Not decided.** The deciding criterion is the U3 median held-out RMSE
+  (≤ 8.9e-3). Next: Lin-KK screen of M3/U3, then c7f-r, c7g and c7h on M3
+  and U3, then choose one variant.
+* **Expectation, not measured.** Real spectra are mostly correlated, so c7h
+  may behave like c7e on U3; c7g is the more likely to lower the RMSE.
+
+**Run time.** With `RAYON_NUM_THREADS=1` and `--workers 12` on 12 threads,
+S3 (330 runs) took 31–33 min for every variant. Whether this setting is
+faster than leaving the internal parallelism on was not measured.
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,
@@ -238,10 +287,10 @@ in `development/scorecards/<engine>/`.
   * ST3, to confirm that E2 holds. The rule changes only the decision, not
     the fits.
 * **The real-data cost of `n_eff` (c7b).** U3 RMSE is 9.16e-3 against the
-  8.9e-3 gate, and coverage is 113 against 121 without it. Options:
-  * a higher floor (0.5);
-  * `n_eff` only in the ranking penalty;
-  * `n_eff` only when Lin-KK flags correlation.
+  8.9e-3 gate, and coverage is 113 against 121 without it. P1 (off), the
+  floor of 0.5 and the correlated-only scope are measured on S3 (see "In
+  progress"); M3 and U3 are still to run. `n_eff` only in the ranking
+  penalty is not implemented yet.
 * **E3 on real data.** `Resolved` is low (c7d: M3 2, U3 13) because of c6b
   (`NoiseCorrelated`). Not discussed with the author yet.
 
