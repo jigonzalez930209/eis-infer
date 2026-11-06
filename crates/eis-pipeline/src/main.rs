@@ -60,6 +60,8 @@ fn main() -> anyhow::Result<()> {
             candidates,
             extended_diffusion,
             no_nesting_repair,
+            effective_sample,
+            effective_fraction_floor,
             max_elements,
             top_k,
             max_candidates,
@@ -196,6 +198,16 @@ fn main() -> anyhow::Result<()> {
             config.candidates = candidates.unwrap_or_default();
             config.extended_diffusion = extended_diffusion;
             config.nesting_repair = !no_nesting_repair;
+            if let Some(value) = effective_sample {
+                config.effective_sample = value.into();
+            }
+            if let Some(value) = effective_fraction_floor {
+                anyhow::ensure!(
+                    (0.0..=1.0).contains(&value) && value > 0.0,
+                    "effective-fraction-floor must be in (0, 1]"
+                );
+                config.effective_fraction_floor = value;
+            }
             if let Some(value) = max_elements {
                 config.max_elements = value;
             }
