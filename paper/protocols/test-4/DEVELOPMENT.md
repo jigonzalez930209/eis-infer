@@ -74,6 +74,14 @@ with the author.
 * **S1 (every move around the runners-up).** dev-A20 13/20 vs 15/20.
 * **S2 (refit the five leaders with 4 096 starts after the neighbourhood).**
   dev-A20 14/20 vs 15/20, with 1.3× the time.
+* **S3 (a runner-up also tries `+L` when the leader carries an inductance).**
+  * The motivating case: in `…0018` the DRT reports no inductance (no
+    positive Im), yet circuits with L win by 52 AICc, and only one seed finds
+    them.
+  * Result: dev-A 31/50 vs 33/50 (0 gained, 2 lost).
+* **Lesson.** Every extra exploration tried (S1, S3, earlier C3) adds
+  seed-dependent near-ties. Every cut (C1, C4, C5 of the 2026-11-05 lab)
+  costs truth.
 
 ## Open
 
