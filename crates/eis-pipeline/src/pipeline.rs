@@ -266,7 +266,9 @@ fn analyze_pass(
     }
     .then_some(lin_kk.effective_sample_fraction)
     .flatten()
-    .map_or(1.0, |fraction| fraction.max(config.effective_fraction_floor).min(1.0));
+    .map_or(1.0, |fraction| {
+        fraction.max(config.effective_fraction_floor).min(1.0)
+    });
     let adjusted_config;
     let config = if lin_kk.noise_free || effective_fraction < 1.0 {
         let mut adjusted = config.clone();
