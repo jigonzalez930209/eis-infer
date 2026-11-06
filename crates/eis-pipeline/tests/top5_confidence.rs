@@ -517,3 +517,28 @@ fn a_supported_competitor_without_holdout_blocks_a_single_circuit() {
         .reason_codes
         .contains(&"competing_topologies_without_holdout".to_string()));
 }
+
+#[test]
+fn correlated_residuals_withhold_the_selection_states() {
+    // The competitor is outside the support window: without the correlated
+    // residuals this run would be StableSelection.
+    let single = one_run_with_alternative(120.0);
+    let criteria = eis_pipeline::report::model::analysis::DecisionCriteria {
+        residuals_independent: false,
+        ..eis_pipeline::report::model::analysis::DecisionCriteria::default()
+    };
+    let decision = eis_pipeline::report::model::analysis::ModelSetDecision::from_aggregate(
+        &single, None, None, true, true, criteria,
+    );
+    assert_eq!(
+        decision.state,
+        eis_pipeline::report::model::analysis::DecisionState::NoiseCorrelated
+    );
+    assert!(decision
+        .reason_codes
+        .contains(&"correlated_residuals".to_string()));
+    assert_eq!(
+        serde_json::to_string(&decision.state).unwrap(),
+        "\"noise_correlated\""
+    );
+}

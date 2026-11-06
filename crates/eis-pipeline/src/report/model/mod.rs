@@ -130,7 +130,12 @@ impl ResultSchema {
                     .to_string(),
             },
         };
-        let data_valid = report.quality.usable_for_fitting && report.lin_kk.status != "fail";
+        // A measurement that changed during the sweep is not valid data for
+        // any circuit, but the run still states its best circuit: the state
+        // says not to trust it, the decision is not withdrawn.
+        let data_valid = report.quality.usable_for_fitting
+            && report.lin_kk.status != "fail"
+            && !report.lin_kk.sweep_drift;
         let train_sufficient = report
             .split
             .as_ref()
@@ -141,6 +146,16 @@ impl ResultSchema {
             Some(report.lin_kk.high_frequency_residual),
         );
         schema.decision.data_valid = Some(data_valid);
+        // The information criterion assumes independent errors. Serially
+        // correlated residuals (the Lin-KK runs test, on a spectrum that
+        // carries noise) leave its ranking overconfident.
+        schema.decision.residuals_independent = Some(
+            report.lin_kk.noise_free
+                || report
+                    .lin_kk
+                    .residual_runs_z
+                    .is_none_or(|z| z >= eis_fit::kk::STRUCTURED_RUNS_Z),
+        );
         schema.decision.effective_max_relative_rmse = Some(absolute_limit);
         // On a spectrum without measurement noise the decision state asks for
         // an exact reproduction: a library circuit that only approximates the
@@ -424,6 +439,7 @@ fn decision_result(report: &AnalysisReport) -> DecisionResult {
             .filter(|value| value.is_finite())
             .collect(),
         data_valid: None,
+        residuals_independent: None,
         effective_max_relative_rmse: None,
     }
 }

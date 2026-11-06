@@ -195,6 +195,10 @@ pub struct DecisionResult {
     /// Whether the spectrum passed the QC and Lin-KK gates.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub data_valid: Option<bool>,
+    /// Whether the measurement residuals look serially independent (the
+    /// error model of the information criterion); `None` in older reports.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub residuals_independent: Option<bool>,
     /// Effective absolute relative-RMSE limit used by the decision.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub effective_max_relative_rmse: Option<f64>,

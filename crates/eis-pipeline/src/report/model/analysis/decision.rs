@@ -25,6 +25,10 @@ pub enum DecisionState {
     /// split cannot support a reliable fit (the current contract).
     TrainSubsetInsufficient,
     OptimizationUnresolved,
+    /// The residuals are serially correlated: the independent-error model of
+    /// the information criterion does not hold, so its ranking cannot single
+    /// out one circuit. The model set is still reported.
+    NoiseCorrelated,
 }
 
 /// Explicit thresholds used by the descriptive state classifier.
@@ -51,6 +55,14 @@ pub struct DecisionCriteria {
     /// topology-dependent. `None` compares every raw Top-K model.
     #[serde(default = "default_topology_support_window")]
     pub topology_support_window: Option<f64>,
+    /// The measurement residuals look serially independent. When false, no
+    /// selection state is granted (`NoiseCorrelated`).
+    #[serde(default = "default_true")]
+    pub residuals_independent: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 /// AICc window of the support set: the certified models within it of the
@@ -80,6 +92,7 @@ impl Default for DecisionCriteria {
             absolute_fit_limit: default_absolute_fit_limit(),
             require_certified_candidate: default_require_certified_candidate(),
             topology_support_window: default_topology_support_window(),
+            residuals_independent: true,
         }
     }
 }
@@ -279,6 +292,17 @@ impl ModelSetDecision {
                     confidence_set_size,
                 );
             }
+        }
+        // Every check above passed; what remains would name a selection. The
+        // ranking that names it assumes independent errors.
+        if !criteria.residuals_independent {
+            reasons.push("correlated_residuals".to_string());
+            return Self::build(
+                DecisionState::NoiseCorrelated,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
         }
         if modal < criteria.consensus_frequency {
             reasons.push("no_modal_consensus".to_string());
