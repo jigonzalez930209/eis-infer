@@ -50,7 +50,10 @@ Read first:
 flags and measured on S3 only (`docs/GUIDELINES_TEST4.md`, "Update"). The
 binary of c7e-r, c7f-r, c7g and c7h has SHA-256 `71e21151…` (built from
 `ab409d3`; rebuild from the current commit and use new tags); c7e-r
-reproduces c7e exactly. M3, U3 and ST3 wait for the mirror data.
+reproduces c7e exactly. M3, U3 and ST3 wait for the mirror data. On the machine
+that holds the mirror, run `scripts/test4/run_p2.sh`. The V1/V2 draws are in
+`paper/protocols/test-4/development/draws/` (the script warns if an older
+`$EIS_DEV_WORK/s3val*` copy differs from them).
 
 ## 2. Next steps, in order
 
@@ -110,7 +113,7 @@ None of it is in git, because it is large. Copy it from the old machine
 | --- | ---: | --- | --- |
 | `$EIS_MIRROR/benchmarks/<bank>/` | part of the mirror | measured spectra of M3/U3 | `HANDOFF_ENGINE_REVISION.md` §3 |
 | `$EIS_MIRROR/paper-evaluation/test-3/` | 2.1 GB | test-3 outputs of c5 and the baseline: the S3/M3/U3/ST3 references | copy only, since it is the opened evidence |
-| `$EIS_DEV_WORK/s3val`, `s3val2` | 1 MB | V1/V2 draws | `.venv/autoeis/bin/python -I scripts/test3/synthetic.py --draw validation --out $EIS_DEV_WORK/s3val`; V2: the same with `--seed 772201944 --out $EIS_DEV_WORK/s3val2` |
+| `paper/protocols/test-4/development/draws/V1`, `V2` (in git) | 1 MB | V1/V2 draws | `.venv/autoeis/bin/python -I scripts/test3/synthetic.py --draw validation --out $EIS_DEV_WORK/s3val`; V2: the same with `--seed 772201944 --out $EIS_DEV_WORK/s3val2` |
 | `$EIS_DEV_WORK/synthetic/seed-*/{c5,baseline}` | 1 GB | V1/V2 reference runs | `scripts/test3/runs.py dev-synthetic …` (see `HANDOFF_ENGINE_REVISION.md` §4) |
 | `$EIS_DEV_WORK/{c5,baseline}-{A,B}` | — | dev-A/dev-B reference runs | `scripts/test3/dev_stability.py run …` |
 | `$EIS_DEV_WORK/eis-baseline` | 10 MB | paper engine | build `10bb29f` in a worktree (`HANDOFF_ENGINE_REVISION.md` §3); the frozen `24fb7709…` lives on the evaluation machine |
