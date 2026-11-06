@@ -10,7 +10,7 @@ Sets (development data only, `paper/protocols/test-4/PROTOCOL.md` §4):
 | set | content | runs |
 | --- | --- | --- |
 | `S3` | the opened sealed synthetic draw of test 3 (330) | single |
-| `V1`, `V2` | the synthetic validation draws, seeds 118294061 and 772201944 | single |
+| `V1`, `V2` | the synthetic validation draws, seeds 118294061 and 772201944 (in `development/draws/`) | single |
 | `M3`, `U3` | the opened measured parts of test 3 (150 + 150) | single |
 | `ST3` | the opened stability subset of test 3 (60 x 11 seeds) | stability |
 | `DA`, `DB` | dev-A and dev-B (50 x 11 seeds each) | stability |
@@ -48,7 +48,8 @@ WORK = Path(os.environ.get("EIS_DEV_WORK", Path.home() / "eis-dev-work")) / "sco
 TEST3 = MIRROR / "paper-evaluation" / "test-3"
 TEST3_MANIFEST = ROOT / "paper" / "manifests" / "test-3-manifest.json"
 DRAWS = {"S3": ROOT / "paper" / "manifests" / "test-3" / "synthetic",
-         "V1": WORK.parent / "s3val", "V2": WORK.parent / "s3val2"}
+         "V1": ROOT / "paper" / "protocols" / "test-4" / "development" / "draws" / "V1",
+         "V2": ROOT / "paper" / "protocols" / "test-4" / "development" / "draws" / "V2"}
 DEV_LISTS = {"DA": ROOT / "paper" / "protocols" / "test-3" / "development" / "devA.txt",
              "DB": ROOT / "paper" / "protocols" / "test-3" / "development" / "devB.txt"}
 SINGLE = ("S3", "V1", "V2", "M3", "U3")

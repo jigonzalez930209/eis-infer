@@ -1,0 +1,12 @@
+{
+  "draw": "validation",
+  "seed": 118294061,
+  "spectra": 330,
+  "sha256": {
+    "spectra.csv": "9d181d5ab6f133fa6ac10f629062e84f04b0fe8516d2c40890146f00f86ecde3",
+    "truth.csv": "41703c5ca59de410d512a2a71f61633c05a42c7c613d4966582d10e94e59f58a"
+  },
+  "generator": "scripts/test3/synthetic.py",
+  "config": "paper/protocols/test-3/synthetic.json",
+  "pyimpspec": "unknown"
+}

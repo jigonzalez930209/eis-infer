@@ -44,7 +44,11 @@ S3 only, in `paper/protocols/test-4/DEVELOPMENT.md` ("In progress"):
 | E3 correct/total (lower bound) | 54/59 (0.816) | 51/55 (0.827) | 53/58 (0.814) | 51/55 (0.827) |
 | E4 (78) | 3 | 1 | 3 | 1 |
 
-**Next, in order:**
+**Next, in order.** On the machine with the evaluation mirror, steps 1–3 are
+one command, `scripts/test4/run_p2.sh` (it builds the binary, imports the
+references, screens Lin-KK and runs and scores the four variants; it can be
+restarted). The V1/V2 draws are now in the repo
+(`paper/protocols/test-4/development/draws/`), so they need no regeneration.
 1. Copy the test-3 inputs and the c5/baseline reports from the evaluation
    mirror (`final_report.json`, `report.json`, `*.csv` only), then
    `python3 scripts/test4/score.py import`.
