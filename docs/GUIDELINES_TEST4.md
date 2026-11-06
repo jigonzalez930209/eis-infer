@@ -32,6 +32,19 @@ its development values against the baseline (`24fb7709…`):
 * **E7 RMSE.** It now exceeds the gate. The cause is the `n_eff` correction
   (c7b): without it, c7 gives 7.21e-3.
 
+### Correction 2026-11-06: the premise of P1/P2 was wrong
+
+`docs/ENGINE_STRATEGY.md` §2 shows from the stored scorecards that `n_eff`
+does not worsen prediction: the median paired RMSE ratio on commonly
+answered U3 spectra is 1.000 (c7b vs c5, c7e vs baseline). The U3 median
+moved because c7b answers 8 fewer spectra. The likely cause is the AICc
+small-sample correction computed on `n_eff` instead of the nominal n (not
+the QAICc of Burnham and Anderson): on S3 it discards 83 models in 17 runs as
+"too many parameters for AICc". The fix under test is `--nominal-small-sample`
+(1a in the strategy). **P2.3 ("`n_eff` only in the penalty") is dropped**; it
+goes the wrong way. U3 now also runs on any machine from the public corpus
+(`scripts/test4/local_inputs.py`).
+
 ### Update 2026-11-06 (second machine): P1 and P2 on S3
 
 The flags `--effective-sample always|correlated|off` and

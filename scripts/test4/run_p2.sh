@@ -49,10 +49,11 @@ run() {  # tag sets flags...
 # Same flags as the S3 tags of the second machine (c7e-r, c7f-r, c7g, c7h);
 # the suffix 2 marks the rebuilt binary.
 run c7e2 M3,U3
+run c7q2 M3,U3 --nominal-small-sample
 run c7f2 M3,U3 --effective-sample off
 run c7g2 M3,U3 --effective-fraction-floor 0.5
 run c7h2 M3,U3 --effective-sample correlated
-for tag in c7e2 c7f2 c7g2 c7h2; do
+for tag in c7e2 c7f2 c7g2 c7h2 c7q2; do
   python3 scripts/test4/score.py compare --name "$tag" --ref baseline --sets M3,U3
 done
 
@@ -60,7 +61,8 @@ run c7e2 S3
 run c7f2 S3 --effective-sample off
 run c7g2 S3 --effective-fraction-floor 0.5
 run c7h2 S3 --effective-sample correlated
-for tag in c7e2 c7f2 c7g2 c7h2; do
+run c7q2 S3 --nominal-small-sample
+for tag in c7e2 c7f2 c7g2 c7h2 c7q2; do
   python3 scripts/test4/score.py compare --name "$tag" --ref baseline --sets S3,M3,U3
   [ "$tag" = c7e2 ] || python3 scripts/test4/score.py compare --name "$tag" --ref c7e2 --sets S3,M3,U3
 done
@@ -70,7 +72,7 @@ import json, os
 from pathlib import Path
 work = Path(os.environ["EIS_DEV_WORK"]) / "score"
 print("tag   E1   E1 lower   E3 c/r (lower)   E4   M3 ans RMSE   U3 ans RMSE")
-for tag in ("c7e2", "c7f2", "c7g2", "c7h2"):
+for tag in ("c7e2", "c7f2", "c7g2", "c7h2", "c7q2"):
     d = json.loads((work / tag / "compare-baseline.json").read_text())
     s, m, u = d["S3"], d["M3"], d["U3"]
     print(tag, s["E1"]["candidate_top1_truth"], round(s["E1"]["ci95"][0], 3),
