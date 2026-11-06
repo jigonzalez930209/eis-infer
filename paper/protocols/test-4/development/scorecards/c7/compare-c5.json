@@ -1,0 +1,59 @@
+{
+ "ST3": {
+  "population": 60,
+  "candidate_stable": 35,
+  "baseline_stable": 25,
+  "discordant": [
+   15,
+   5
+  ],
+  "p_one_sided": 0.020694732666015625,
+  "gate": true,
+  "mcnemar": {
+   "gained": 15,
+   "lost": 5,
+   "p_better": 0.0207,
+   "p_worse": 0.9941
+  }
+ },
+ "M3": {
+  "population": 150,
+  "answered": 148,
+  "coverage": 0.9866666666666667,
+  "median_test_relative_rmse": 0.00529688129421464,
+  "baseline_answered": 147,
+  "gate": true,
+  "mcnemar_answered": {
+   "gained": 1,
+   "lost": 0,
+   "p_better": 0.5,
+   "p_worse": 1.0
+  },
+  "ref_median_test_relative_rmse": 0.005226610745641275,
+  "paired_rmse_ratio_median": 0.9999999999999812,
+  "resolved": [
+   1,
+   37
+  ]
+ },
+ "U3": {
+  "population": 150,
+  "answered": 121,
+  "coverage": 0.8066666666666666,
+  "median_test_relative_rmse": 0.007209050981774727,
+  "baseline_answered": 118,
+  "gate": false,
+  "mcnemar_answered": {
+   "gained": 3,
+   "lost": 0,
+   "p_better": 0.125,
+   "p_worse": 1.0
+  },
+  "ref_median_test_relative_rmse": 0.008272050569847814,
+  "paired_rmse_ratio_median": 0.99999999999999,
+  "resolved": [
+   7,
+   17
+  ]
+ }
+}

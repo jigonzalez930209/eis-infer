@@ -67,6 +67,122 @@ Cost on real data: `Resolved` falls from 37 to 4 (M3) and from 17 to 10 (U3).
 The residuals of real instruments are mostly correlated. Not yet discussed
 with the author.
 
+### c7 — the Levenberg–Marquardt step in scaled coordinates (E2)
+
+**Root cause of the seed instability.** LM solved the unscaled damped system
+`JᵀJ + λ·D` by QR with a 1e-12 relative pivot tolerance.
+* For deep circuits the columns of `J` span many decades, so at most random
+  starts the solve failed. LM then stopped without a trial step: "stalled"
+  after one iteration and about 2k evaluations.
+* Which circuits a seed could fit was therefore a matter of luck. One fixed
+  circuit's AICc ranged from −257 to −904 across seeds.
+
+**Fix** (`lm.rs::damped_step`).
+* Solve in √diag-scaled coordinates. The step is the same in exact
+  arithmetic.
+* Treat a failed solve as a rejected step: shrink the radius and raise λ.
+* All seeds now converge, into at most two basins.
+* **Cost:** about 5× the CPU time per run. Tier 1 takes about 50 min on 28
+  threads.
+
+**Effect on its own (c7):**
+* ST3 is **35/60 against 26 for the baseline** (+14/−5, p = 0.032). E2
+  passes on development data for the first time.
+* The fix exposes a hidden dependency: the earlier engines' truth accuracy and
+  `Resolved` counts relied on deep competitors failing to fit.
+  * S3 Top-1 falls to 141 (c5: 153).
+  * E3 collapses to 10 `Resolved`.
+
+### c7b — effective sample size in the information criterion (E1)
+
+AICc counts every point as independent. Lin-KK measures how correlated the
+residuals are, from the fraction of sign changes `p` of its residuals:
+* `ρ = cos(π·min(p, ½))`;
+* `n_eff/n = (1−ρ)/(1+ρ)`, the AR(1) effective sample size, floored at
+  `EFFECTIVE_FRACTION_FLOOR = 0.2`.
+
+The ranking AICc, BIC and AIC use `n_eff` in the likelihood and penalty terms
+(`FitResult::ranking_statistics`, `stats::statistics_effective`). A
+noise-free spectrum keeps `n_eff = n`.
+* S3 Top-1 **159/200** (baseline 138: +29/−8). ST3 **37/60** (+16/−5,
+  p = 0.013).
+* **Cost on real data:**
+  * U3 coverage 113/150 (c7: 121);
+  * U3 median held-out RMSE **9.16e-3, above the 8.9e-3 gate** (c7: 7.21e-3);
+  * M3 145/150 at 5.86e-3 (c7: 148, 5.30e-3).
+* Status: kept for now. The floor or the scope must be tuned (see Open).
+
+### c7e — nested extensions of a determined primary are not competitors (E3, E4)
+
+With every competitor fitted, the support window now contains trivial
+extensions of the primary that the data cannot identify, e.g. `R0-p(R1,C1)`
+and `R0-CPE1` at ΔAICc ≈ 2.2 beside the true `R0-C1`. They make the run
+`topology_dependent`, which is why E3 fell to 10.
+
+**Rule** (`decision.rs`). A model is set aside from the support set when all
+of the following hold:
+* it **extends** the primary: a chain of edits, each removing a leaf or an
+  arc, or specialising a CPE to a capacitor, turns it into the primary
+  (`candidates::nesting::extends`);
+* its AICc is worse;
+* it is never identifiable;
+* **the primary is determined:** across seeds, the median of the largest
+  relative standard error of its parameters is ≤ `DETERMINED_RELATIVE_ERROR`
+  = 0.10. The value travels as `worst_relative_error` in `RankedCandidate`
+  and `RankedModel`, and as `median_worst_relative_error` in
+  `AggregatedModel`.
+
+**How it got there:**
+* **c7c** set aside every larger, worse, non-identifiable model, nested or
+  not. E3 67/75 (Wilson lower bound 0.803), but **E4 17/78 = 0.22**: it also
+  removed non-nested competitors, the other explanations that had kept
+  out-of-library spectra unresolved.
+* **c7d** restricted it to true extensions. E3 55/60 (0.819), but E4 still
+  **10/78 = 0.128**.
+* **Diagnosis of the 10 cases.** They are out-of-library truths
+  (fractal-Gerischer 5, modified-inductor 3, de Levie 1, TLM 1) that a
+  library circuit fits to noise level. None of these separate them from
+  in-library correct runs:
+  * the lack-of-fit ratio against Lin-KK;
+  * the residual runs test;
+  * the AICc gain per parameter;
+  * the decision state (all are `ambiguous_selection`).
+
+  What does separate them is precision. 7 of 9 have a primary parameter with
+  relative error above 10 %, against 2 of 46 correct in-library runs. A
+  library circuit that imitates a distributed element fits well but loosely.
+* **c7e** adds the determined-primary condition.
+
+| S3 | baseline | c5 | c7 | c7b | c7c | c7d | **c7e** |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| E1 Top-1 (200) | 138 | 153 | 141 | 159 | 159 | 159 | **159** |
+| E3 `Resolved` correct/total | — | 27/29 | 10/10 | 10/10 | 67/75 | 55/60 | **54/59** |
+| E3 Wilson lower bound | — | 0.78 | 0.72 | 0.72 | 0.803 | 0.819 | **0.816** |
+| E4 out-of-library `Resolved` (78) | — | 2 | 1 | 1 | 17 | 10 | **3** |
+| E5 drift detected (52) | 0 | 0 | 38 | 38 | 38 | 38 | **38** |
+| E8 noise-free (52) | — | 51 | 51 | 51 | 51 | 51 | **51** |
+
+The 0.10 threshold was chosen looking at S3. V1 and V2 (tier 2) are its
+independent check.
+
+Real data (tier 1). E6 is M3 and E7 is U3. "Answered" counts runs that return
+a model; the RMSE is the median held-out relative RMSE. The E7 gates are
+coverage ≥ 0.90 and RMSE ≤ 8.9e-3.
+
+| engine | M3 answered | M3 RMSE | M3 `Resolved` | U3 answered | U3 RMSE | U3 `Resolved` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 146 | 5.23e-3 | — | 107 | 7.21e-3 | — |
+| c5 | 147 | 5.23e-3 | 37 | 118 | 8.27e-3 | 17 |
+| c7 | 148 | 5.30e-3 | 1 | 121 | 7.21e-3 | 7 |
+| c7b, c7c, c7d | 145 | 5.86e-3 | 0 / 3 / 2 | 113 | 9.16e-3 | 9 / 17 / 13 |
+| c7e | pending | | | | | |
+
+Stability (ST3, canonical Top-1 identical in all 11 seeds, 60 spectra): the
+baseline gives 26, c5 25, c7 35 (p = 0.032), c7b 37 (p = 0.013).
+
+The scorecards (`score.py compare` outputs) and the SHA-256 of each binary are
+in `development/scorecards/<engine>/`.
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,
@@ -79,11 +195,35 @@ with the author.
     positive Im), yet circuits with L win by 52 AICc, and only one seed finds
     them.
   * Result: dev-A 31/50 vs 33/50 (0 gained, 2 lost).
+* **S4 (three independent search passes, pools merged, best fit per
+  circuit).**
+  * An offline simulation with overlapping seed groups predicted dev-A 41/50.
+    It was optimistic.
+  * Measured: 34/50 vs 33/50 (+4/−3, p = 0.5), at 2.9× the run time.
+* **S5 (three search passes, the most frequent selected topology wins).**
+  Kept as the option `--consensus-passes` (default 1).
+  * dev-A 39/50 vs 33/50 (+7/−1, p = 0.035), at 2.9× the run time.
+  * The full scorecard did not confirm it:
+    * ST3 28/60, against 25 for c5 and 26 for the baseline (+5/−3, p = 0.36);
+    * S3 Top-1 150 against 153 for c5 (three losses);
+    * E3, E4, E5, E8 and M3/U3 coverage unchanged.
 * **Lesson.** Every extra exploration tried (S1, S3, earlier C3) adds
   seed-dependent near-ties. Every cut (C1, C4, C5 of the 2026-11-05 lab)
   costs truth.
 
 ## Open
+
+* **c7e tier 2.** Still to run:
+  * V1 and V2, to check E1, E3 and E4 and the 0.10 threshold on new draws;
+  * ST3, to confirm that E2 holds. The rule changes only the decision, not
+    the fits.
+* **The real-data cost of `n_eff` (c7b).** U3 RMSE is 9.16e-3 against the
+  8.9e-3 gate, and coverage is 113 against 121 without it. Options:
+  * a higher floor (0.5);
+  * `n_eff` only in the ranking penalty;
+  * `n_eff` only when Lin-KK flags correlation.
+* **E3 on real data.** `Resolved` is low (c7d: M3 2, U3 13) because of c6b
+  (`NoiseCorrelated`). Not discussed with the author yet.
 
 * **E7 (U3 coverage 118/150).** The unanswered runs come from:
   * nasa-pcoe: mixed-sign spectra, outliers, all candidates non-identifiable;
