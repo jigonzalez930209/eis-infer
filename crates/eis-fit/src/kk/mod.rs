@@ -19,7 +19,9 @@ mod model;
 mod tests;
 
 use eis_core::{Point, Spectrum};
-use model::{band_residuals, fit, relative_residuals, rms, runs_z, schoenleber, signed_residuals};
+use model::{
+    band_residuals, drift_test, fit, relative_residuals, rms, runs_z, schoenleber, signed_residuals,
+};
 use serde::{Deserialize, Serialize};
 
 pub use crate::weighting::Weighting;
@@ -167,6 +169,21 @@ pub struct KkReport {
     /// assumes a noise model cannot rank circuits on it.
     #[serde(default)]
     pub noise_free: bool,
+    /// F statistic of the sweep-drift regressor (see [`SWEEP_DRIFT_F`]):
+    /// how much better a spectrum that changes linearly during the sweep
+    /// explains the data than the Kramers–Kronig measurement model alone.
+    #[serde(default)]
+    pub drift_f_statistic: Option<f64>,
+    /// Relative change of the impedance over the sweep that the drift test
+    /// fits (signed; the sign depends on the sweep direction).
+    #[serde(default)]
+    pub drift_fraction: Option<f64>,
+    /// The measurement changed during the sweep: the drift regressor is
+    /// significant (`F > SWEEP_DRIFT_F`) and the change is at least
+    /// [`SWEEP_DRIFT_FRACTION`]. The data are not stationary; the report
+    /// marks them invalid but still states the best circuit.
+    #[serde(default)]
+    pub sweep_drift: bool,
     /// Status of the full spectrum when this report describes its
     /// Kramers–Kronig-consistent band (`None`: the report is the full one).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -269,9 +286,19 @@ fn noise_floor(moduli: &[f64], relative_residuals: &[f64]) -> Option<f64> {
     Some((intercept / slope).sqrt().min(median))
 }
 
+/// F statistic above which the sweep-drift regressor is significant. Under
+/// white noise the statistic follows F(1, ~n), and 15 is beyond its 0.1 %
+/// tail; correlated noise inflates it, which [`SWEEP_DRIFT_FRACTION`] bounds.
+/// Set on the development draws (`paper/protocols/test-4/`).
+pub const SWEEP_DRIFT_F: f64 = 15.0;
+/// Smallest relative change of the impedance over the sweep that counts as
+/// drift: smaller changes are significant on very clean data but do not
+/// change the fitted circuit.
+pub const SWEEP_DRIFT_FRACTION: f64 = 0.025;
+
 /// Runs-test z-score below which the residual signs are taken as structured
 /// (one-sided, about the 2.5 % level).
-const STRUCTURED_RUNS_Z: f64 = -1.96;
+pub const STRUCTURED_RUNS_Z: f64 = -1.96;
 
 /// True when the residual keeps decreasing with the ladder size: the finite
 /// RC approximation limits it, not noise or an inconsistency.
@@ -414,6 +441,23 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
             .push("Residual above the threshold but random in sign (noise-dominated)".to_string());
     }
     let noise_free = without_measurement_noise(main_rms, half_rms, points.len());
+    // The drift test uses a smaller ladder than the main fit: a ladder with
+    // one element per point absorbs a smooth drift.
+    let (drift_f_statistic, drift_fraction) = if noise_free || points.len() < 8 {
+        (None, None)
+    } else {
+        let (f, beta) = drift_test(&frequencies, &impedances, (terms / 2).max(2), config)?;
+        (Some(f), Some(beta))
+    };
+    let sweep_drift = drift_f_statistic.is_some_and(|f| f > SWEEP_DRIFT_F)
+        && drift_fraction.is_some_and(|beta| beta.abs() >= SWEEP_DRIFT_FRACTION);
+    if sweep_drift {
+        warnings.push(format!(
+            "The measurement changed during the sweep (about {:.1} % of |Z|, drift test F = {:.0}): the data are not stationary",
+            100.0 * drift_fraction.unwrap_or(0.0).abs(),
+            drift_f_statistic.unwrap_or(0.0)
+        ));
+    }
     if noise_free {
         warnings.push(
             "No measurement noise: the residual is at the ladder-approximation level (model-generated spectrum?)"
@@ -461,6 +505,9 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
             &residuals,
         ),
         noise_free,
+        drift_f_statistic,
+        drift_fraction,
+        sweep_drift,
         full_spectrum_status: None,
         band_cut: None,
     })
