@@ -31,6 +31,7 @@ pub(crate) fn decision_for_spectrum(
         .and_then(|split| split.support_prediction.as_ref());
     let criteria = DecisionCriteria {
         absolute_fit_limit: Some(absolute_fit_limit),
+        residuals_independent: report.decision.residuals_independent.unwrap_or(true),
         ..DecisionCriteria::default()
     };
     let decision = ModelSetDecision::from_aggregate(
