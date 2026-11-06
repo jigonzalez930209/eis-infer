@@ -271,12 +271,13 @@ pub(super) fn optimize(
             if problem.budget_exhausted() {
                 break;
             }
-            let mut damped = normal.clone();
-            for (d, row) in damped.iter_mut().enumerate() {
-                row[d] += lambda * normal[d][d].abs().max(1e-12);
-            }
-            let Some(mut step) = lstsq_qr(damped, gradient.iter().map(|g| -g).collect()) else {
-                break;
+            let Some(mut step) = damped_step(&normal, &gradient, lambda) else {
+                // A system the solver cannot factor at this damping is a
+                // rejected step, not a stationary point: more damping makes
+                // it better conditioned.
+                radius = (radius * TRUST_SHRINK).max(TRUST_RADIUS_MIN);
+                lambda *= 5.0;
+                continue;
             };
             bound_step(&u, &mut step, radius);
             let trial_step_norm = norm(&step);
@@ -359,11 +360,7 @@ pub(super) fn optimize(
                     projected_gradient[index] = 0.0;
                 }
             }
-            let mut damped = projected_normal.clone();
-            for (d, row) in damped.iter_mut().enumerate() {
-                row[d] += lambda * projected_normal[d][d].abs().max(1e-12);
-            }
-            if let Some(step) = lstsq_qr(damped, projected_gradient.iter().map(|g| -g).collect()) {
+            if let Some(step) = damped_step(&projected_normal, &projected_gradient, lambda) {
                 let projected_norm = norm(&step);
                 step_norm = Some(projected_norm);
                 if projected_norm < config.tolerance * (1.0 + norm(&u)) {
@@ -386,6 +383,41 @@ pub(super) fn optimize(
         step_norm,
         objective_delta,
     }
+}
+
+/// The Levenberg-Marquardt step `-(N + λ D)⁻¹ g`, with `D` the diagonal of
+/// the normal matrix `N` (floored at 1e-12).
+///
+/// The system is solved in the coordinates scaled by `√D`, where it reads
+/// `(D^-½ N D^-½ + λ I) y = -D^-½ g` and `step = D^-½ y`. The step is the same
+/// in exact arithmetic, but the scaled matrix has a unit diagonal, so its
+/// conditioning no longer carries the spread of the parameter sensitivities.
+/// Unscaled, that spread (squared by `JᵀJ`) made the factorisation report
+/// a singular system at most random starts of a deep circuit, and the
+/// optimizer stopped there without trying a single step.
+fn damped_step(normal: &[Vec<f64>], gradient: &[f64], lambda: f64) -> Option<Vec<f64>> {
+    let scale = normal
+        .iter()
+        .enumerate()
+        .map(|(d, row)| row[d].abs().max(1e-12).sqrt())
+        .collect::<Vec<_>>();
+    let scaled = normal
+        .iter()
+        .enumerate()
+        .map(|(i, row)| {
+            row.iter()
+                .enumerate()
+                .map(|(j, value)| value / (scale[i] * scale[j]) + if i == j { lambda } else { 0.0 })
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let rhs = gradient
+        .iter()
+        .zip(&scale)
+        .map(|(g, s)| -g / s)
+        .collect::<Vec<_>>();
+    let y = lstsq_qr(scaled, rhs)?;
+    Some(y.iter().zip(&scale).map(|(y, s)| y / s).collect())
 }
 
 fn scale_rows(jacobian: &[Vec<f64>], weights: &[f64]) -> Vec<Vec<f64>> {
