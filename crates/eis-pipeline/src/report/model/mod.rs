@@ -346,6 +346,7 @@ fn ranking_result(report: &AnalysisReport) -> RankingResult {
             parameters: entry.statistics.parameters,
             converged: entry.converged,
             identifiable: entry.identifiable,
+            worst_relative_error: entry.worst_relative_error,
             discarded: entry.discarded.clone(),
         })
         .collect::<Vec<_>>();

@@ -118,6 +118,7 @@ fn ranked_model(
         weight: entry.weight,
         certified: entry.converged,
         identifiable: entry.identifiable,
+        worst_relative_error: entry.worst_relative_error,
         discarded: entry.discarded.clone(),
         diffusion_elements: diffusion,
         inductance_elements: inductance,

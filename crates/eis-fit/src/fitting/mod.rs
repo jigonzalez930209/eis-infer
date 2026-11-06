@@ -110,6 +110,12 @@ pub struct FitResult {
     /// [`FitConfig::ranking_floor_relative`] of the fit.
     #[serde(default)]
     pub ranking_floor_relative: f64,
+    /// [`FitConfig::effective_fraction`] of the fit.
+    #[serde(
+        default = "config::unit_fraction",
+        skip_serializing_if = "config::is_unit"
+    )]
+    pub effective_fraction: f64,
 }
 
 impl FitResult {
@@ -117,6 +123,17 @@ impl FitResult {
     /// ranking floor over its `2n` scalar residuals.
     pub fn ranking_rss(&self) -> f64 {
         self.rss + 2.0 * self.residuals.len() as f64 * self.ranking_floor_relative.powi(2)
+    }
+
+    /// The information criteria the ranking uses: those of the ranking RSS,
+    /// counting [`Self::effective_fraction`] of the observations.
+    pub fn ranking_statistics(&self) -> crate::stats::ModelStatistics {
+        crate::stats::statistics_effective(
+            self.residuals.len(),
+            self.parameters.len(),
+            self.ranking_rss(),
+            self.effective_fraction,
+        )
     }
 }
 

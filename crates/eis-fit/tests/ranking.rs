@@ -44,6 +44,7 @@ fn dummy_fit(
         covariance: None,
         warnings: Vec::new(),
         ranking_floor_relative: 0.0,
+        effective_fraction: 1.0,
     }
 }
 

@@ -1,7 +1,7 @@
 //! Nesting between candidates and the embedding of a submodel's fit.
 
 use eis_core::Circuit;
-use eis_pipeline::candidates::nesting::{contains, embeddings};
+use eis_pipeline::candidates::nesting::{contains, embeddings, extends};
 
 fn parse(code: &str) -> Circuit {
     code.parse().expect("parses")
@@ -148,4 +148,25 @@ fn continuation_starts_branch_the_removed_element() {
         assert_eq!(&start[..4], &values[..]);
     }
     assert!(starts[1][4] < starts[2][4] && starts[2][4] < starts[3][4]);
+}
+
+#[test]
+fn extends_follows_reductions_and_cpe_specialisation() {
+    let primary = parse("R0-C1");
+    for outer in [
+        "R0-p(R1,C1)",
+        "R0-CPE1",
+        "R0-p(R1,CPE1)",
+        "L0-R0-C1",
+        "C1-R0-W1",
+    ] {
+        assert!(extends(&parse(outer), &primary), "{outer} extends R0-C1");
+    }
+    assert!(!extends(&primary, &primary));
+    assert!(!extends(&parse("R0-p(R1,C1)"), &parse("R0-CPE1")));
+    // A different arrangement of the same elements is another explanation.
+    assert!(!extends(
+        &parse("R0-p(R1,CPE1)-p(R2,CPE2)"),
+        &parse("p(CPE1,CPE2-R0)-R1")
+    ));
 }

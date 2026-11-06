@@ -33,6 +33,7 @@ fn model(
         weight: Some(0.5),
         certified: true,
         identifiable: true,
+        worst_relative_error: None,
         discarded: None,
         diffusion_elements: 0,
         inductance_elements: 0,
@@ -331,6 +332,7 @@ fn entry(rank: usize, name: &str, circuit: &str, discarded: Option<&str>) -> Ran
         parameters: 2,
         converged: discarded.is_none(),
         identifiable: true,
+        worst_relative_error: None,
         discarded: discarded.map(str::to_string),
     }
 }

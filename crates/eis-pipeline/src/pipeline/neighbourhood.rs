@@ -38,7 +38,7 @@ use crate::candidates::{data_ranges, Candidate};
 use eis_core::{commutative_signature, Circuit, ParameterOrder};
 use eis_fit::fitting::FitResult;
 use eis_fit::stats::diffusion::{noise_level, EVIDENCE_LEVEL};
-use eis_fit::stats::{rank_candidates, statistics, PARSIMONY_DELTA_AICC};
+use eis_fit::stats::{rank_candidates, PARSIMONY_DELTA_AICC};
 use std::collections::{HashMap, HashSet};
 
 use super::fit_pool::{fit_batch, Budget, FitContext, FitPool};
@@ -119,9 +119,7 @@ impl FitPool {
     /// the published circuit the library carries. The library's fits are
     /// the first `library` entries of the pool.
     pub(super) fn keep_evidenced_neighbours(&mut self, library: usize) {
-        let aicc = |fit: &FitResult| {
-            statistics(fit.residuals.len(), fit.parameters.len(), fit.ranking_rss()).aicc
-        };
+        let aicc = |fit: &FitResult| fit.ranking_statistics().aicc;
         let best_library = self.fits[..library]
             .iter()
             .flatten()
@@ -180,8 +178,7 @@ impl FitPool {
                 let Ok((fit, diagnostics)) = result else {
                     continue;
                 };
-                let aicc =
-                    statistics(fit.residuals.len(), fit.parameters.len(), fit.ranking_rss()).aicc;
+                let aicc = fit.ranking_statistics().aicc;
                 if admission.admits(aicc, window) {
                     self.candidates.push(candidate);
                     self.fits.push(Some(fit));
@@ -311,12 +308,7 @@ impl FitPool {
                     }
                     Some(&index) => {
                         let contending = self.fits[index].as_ref().is_some_and(|fit| {
-                            let aicc = statistics(
-                                fit.residuals.len(),
-                                fit.parameters.len(),
-                                fit.ranking_rss(),
-                            )
-                            .aicc;
+                            let aicc = fit.ranking_statistics().aicc;
                             aicc <= leader_aicc + parsimony
                         });
                         if !contending && repaired.insert(index) {

@@ -308,6 +308,10 @@ pub(crate) enum Cmd {
         /// seed-stability experiments.
         #[arg(long)]
         neighbour_rounds: Option<usize>,
+        /// Independent analysis passes; the most frequent selected topology
+        /// is reported (default: 1).
+        #[arg(long)]
+        consensus_passes: Option<usize>,
         /// Multistart generation strategy (default: the frozen log-uniform
         /// stream). The research alternatives are `latin-hypercube`, `halton`,
         /// `sobol`, `differential-evolution`, `basin-hopping` and `cma-es`.

@@ -373,6 +373,21 @@ pub(super) fn runs_z(values: &[f64]) -> Option<f64> {
     (variance > 0.0).then(|| (runs - mean) / variance.sqrt())
 }
 
+/// Share of consecutive residuals whose sign changes, in frequency order
+/// (`None` below eight non-zero values, as for [`runs_z`]).
+pub(super) fn sign_change_fraction(values: &[f64]) -> Option<f64> {
+    let signs = values
+        .iter()
+        .filter(|value| **value != 0.0)
+        .map(|value| *value > 0.0)
+        .collect::<Vec<_>>();
+    if signs.len() < 8 {
+        return None;
+    }
+    let changes = signs.windows(2).filter(|pair| pair[0] != pair[1]).count();
+    Some(changes as f64 / (signs.len() - 1) as f64)
+}
+
 /// Root mean square of a slice (0 for an empty slice).
 pub(super) fn rms(values: &[f64]) -> f64 {
     if values.is_empty() {

@@ -32,6 +32,7 @@ fn model(
         weight: Some(0.5),
         certified: true,
         identifiable: true,
+        worst_relative_error: None,
         discarded: None,
         diffusion_elements: 0,
         inductance_elements: 0,

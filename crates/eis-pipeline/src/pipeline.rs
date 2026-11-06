@@ -141,11 +141,80 @@ fn profile_supported(
 
 /// Runs the analysis pipeline on an already imported spectrum.
 ///
+/// With [`AnalysisConfig::consensus_passes`] above one, the whole analysis
+/// runs once per pass, each with its own seed (pass 0 keeps the run's seed),
+/// and the report of the **most frequent selected topology** is returned:
+/// ties go to the lowest AICc of the selected model. Which basin a
+/// multistart reaches, and which neighbour the search discovers, depend on
+/// the seed; the mode of a few independent searches depends on it far less
+/// than any one of them.
+///
 /// # Errors
 ///
 /// Fails if a sub-analysis (Lin-KK, DRT, fitting setup) cannot run. Fitting
 /// failures of individual candidates are recorded as warnings, not errors.
 pub fn analyze(
+    imported: &ImportedSpectrum,
+    config: &AnalysisConfig,
+) -> anyhow::Result<AnalysisReport> {
+    let passes = config.consensus_passes.max(1);
+    if passes == 1 {
+        return analyze_pass(imported, config);
+    }
+    let mut reports = Vec::with_capacity(passes);
+    for pass in 0..passes {
+        let mut adjusted = config.clone();
+        adjusted.consensus_passes = 1;
+        if pass > 0 {
+            adjusted.fitting.seed = pass_seed(config.fitting.seed, pass);
+        }
+        reports.push(analyze_pass(imported, &adjusted)?);
+    }
+    let topology = |report: &AnalysisReport| {
+        report
+            .decision
+            .selected_circuit
+            .as_deref()
+            .and_then(|code| code.parse::<eis_core::Circuit>().ok())
+            .map(|circuit| eis_core::commutative_signature(&circuit.root))
+    };
+    let selected_aicc = |report: &AnalysisReport| {
+        report
+            .decision
+            .selected_circuit
+            .as_deref()
+            .and_then(|code| report.ranked.iter().find(|entry| entry.circuit == code))
+            .map_or(f64::INFINITY, |entry| entry.statistics.aicc)
+    };
+    let votes = reports.iter().map(topology).collect::<Vec<_>>();
+    let count = |vote: &Option<String>| votes.iter().filter(|other| *other == vote).count();
+    let winner = (0..passes)
+        .min_by(|&a, &b| {
+            count(&votes[b])
+                .cmp(&count(&votes[a]))
+                .then(selected_aicc(&reports[a]).total_cmp(&selected_aicc(&reports[b])))
+                .then(a.cmp(&b))
+        })
+        .unwrap_or(0);
+    let agreeing = count(&votes[winner]);
+    let mut report = reports.swap_remove(winner);
+    report.warnings.push(format!(
+        "consensus: {agreeing} of {passes} search passes selected this topology (pass {winner} reported)"
+    ));
+    Ok(report)
+}
+
+/// The seed of pass `pass` (> 0), derived from the run's seed.
+fn pass_seed(seed: u64, pass: usize) -> u64 {
+    // SplitMix64 finaliser of the seed offset by the pass.
+    let mut z = seed.wrapping_add((pass as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+    z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+    z ^ (z >> 31)
+}
+
+/// One pass of the analysis pipeline with the configuration's seed.
+fn analyze_pass(
     imported: &ImportedSpectrum,
     config: &AnalysisConfig,
 ) -> anyhow::Result<AnalysisReport> {
@@ -185,12 +254,18 @@ pub fn analyze(
     });
     // On a spectrum without measurement noise the information criteria rank
     // on a floor: an exact fit's RSS measures the optimiser, not the data.
-    let floored;
-    let config = if lin_kk.noise_free {
+    // On a noisy one they count only the observations the serial correlation
+    // of the Lin-KK residuals leaves independent.
+    let effective_fraction = lin_kk.effective_sample_fraction.unwrap_or(1.0);
+    let adjusted_config;
+    let config = if lin_kk.noise_free || effective_fraction < 1.0 {
         let mut adjusted = config.clone();
-        adjusted.fitting.ranking_floor_relative = eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
-        floored = adjusted;
-        &floored
+        if lin_kk.noise_free {
+            adjusted.fitting.ranking_floor_relative = eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
+        }
+        adjusted.fitting.effective_fraction = effective_fraction;
+        adjusted_config = adjusted;
+        &adjusted_config
     } else {
         config
     };

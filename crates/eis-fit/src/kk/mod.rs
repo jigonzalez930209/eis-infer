@@ -20,7 +20,8 @@ mod tests;
 
 use eis_core::{Point, Spectrum};
 use model::{
-    band_residuals, drift_test, fit, relative_residuals, rms, runs_z, schoenleber, signed_residuals,
+    band_residuals, drift_test, fit, relative_residuals, rms, runs_z, schoenleber,
+    sign_change_fraction, signed_residuals,
 };
 use serde::{Deserialize, Serialize};
 
@@ -152,6 +153,18 @@ pub struct KkReport {
     /// frequency order (the more negative of the two).
     #[serde(default)]
     pub residual_runs_z: Option<f64>,
+    /// Share of the observations an information criterion should count as
+    /// independent, `n_eff / n = (1 - rho) / (1 + rho)` for the lag-1
+    /// correlation `rho` of the residuals (AR(1) errors), floored at
+    /// [`EFFECTIVE_FRACTION_FLOOR`]. `rho` comes from the signs: for
+    /// Gaussian AR(1) errors consecutive signs differ with probability
+    /// `arccos(rho) / pi`, so `rho = cos(pi p)` for the observed share `p` of
+    /// sign changes (the smaller of the real and imaginary series). The
+    /// estimate needs no error model and ignores outliers. `None` on a
+    /// noise-free spectrum or below eight points; one when the residuals do
+    /// not change sign less often than independent noise.
+    #[serde(default)]
+    pub effective_sample_fraction: Option<f64>,
     /// The residual is above the conditional threshold but its signs are
     /// consistent with random noise: the spectrum is noisy, not
     /// Kramers–Kronig inconsistent, and is classified `conditional_pass`.
@@ -300,6 +313,12 @@ pub const SWEEP_DRIFT_FRACTION: f64 = 0.025;
 /// (one-sided, about the 2.5 % level).
 pub const STRUCTURED_RUNS_Z: f64 = -1.96;
 
+/// Lowest [`KkReport::effective_sample_fraction`]. Below about a fifth, the
+/// small-sample correction makes every multi-arc circuit inadmissible on a
+/// short spectrum. On the S3 development draw, floors from 0.15 to 0.25
+/// gave the same selections.
+pub const EFFECTIVE_FRACTION_FLOOR: f64 = 0.2;
+
 /// True when the residual keeps decreasing with the ladder size: the finite
 /// RC approximation limits it, not noise or an inconsistency.
 fn still_improving_with_terms(by_terms: &[(usize, f64)], main_rms: f64) -> bool {
@@ -441,6 +460,21 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
             .push("Residual above the threshold but random in sign (noise-dominated)".to_string());
     }
     let noise_free = without_measurement_noise(main_rms, half_rms, points.len());
+    let effective_sample_fraction = if noise_free {
+        None
+    } else {
+        [
+            sign_change_fraction(&signed_residuals(&impedances, &fitted, |delta| delta.re)),
+            sign_change_fraction(&signed_residuals(&impedances, &fitted, |delta| delta.im)),
+        ]
+        .into_iter()
+        .flatten()
+        .reduce(f64::min)
+        .map(|changes| {
+            let rho = (std::f64::consts::PI * changes.min(0.5)).cos();
+            ((1.0 - rho) / (1.0 + rho)).clamp(EFFECTIVE_FRACTION_FLOOR, 1.0)
+        })
+    };
     // The drift test uses a smaller ladder than the main fit: a ladder with
     // one element per point absorbs a smooth drift.
     let (drift_f_statistic, drift_fraction) = if noise_free || points.len() < 8 {
@@ -499,6 +533,7 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
         schoenleber_mu,
         robust: config.robust,
         residual_runs_z,
+        effective_sample_fraction,
         noise_dominated,
         noise_floor_ohm: noise_floor(
             &impedances.iter().map(|z| z.norm()).collect::<Vec<_>>(),

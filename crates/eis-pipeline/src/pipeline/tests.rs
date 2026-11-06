@@ -41,6 +41,7 @@ fn fit(code: &str) -> FitResult {
         covariance: None,
         warnings: Vec::new(),
         ranking_floor_relative: 0.0,
+        effective_fraction: 1.0,
     }
 }
 
@@ -60,6 +61,7 @@ fn ranked(name: &str, circuit: &str, identifiable: bool) -> RankedCandidate {
         relative_rmse: 0.01,
         converged: true,
         identifiable,
+        worst_relative_error: None,
         weight: 1.0,
         discarded: None,
     }

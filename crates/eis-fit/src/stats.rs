@@ -58,13 +58,31 @@ pub struct ModelStatistics {
 /// cancel when comparing models on the same data. The AICc penalty is only
 /// defined for `2·points > k + 1`; otherwise it is infinite.
 pub fn statistics(points: usize, parameters: usize, rss: f64) -> ModelStatistics {
+    statistics_effective(points, parameters, rss, 1.0)
+}
+
+/// [`statistics`] counting only `fraction` of the `2·points` scalar
+/// observations as independent (`n_eff = fraction · n`).
+///
+/// For errors with serial correlation the Gaussian log-likelihood carries
+/// about `n_eff` observations' worth of evidence, so the fit term is
+/// `n_eff ln(RSS/n)` and the small-sample correction uses `n_eff`. The
+/// penalty per parameter is unchanged; relative to the fit term it grows by
+/// `1 / fraction`. `fraction = 1` is the classical criterion.
+pub fn statistics_effective(
+    points: usize,
+    parameters: usize,
+    rss: f64,
+    fraction: f64,
+) -> ModelStatistics {
     let observations = 2 * points;
     let n = observations as f64;
+    let effective = n * fraction.clamp(f64::MIN_POSITIVE, 1.0);
     let k = parameters as f64;
     let rss = rss.max(f64::MIN_POSITIVE);
-    let aic = n * (rss / n).ln() + 2.0 * k;
-    let bic = n * (rss / n).ln() + k * n.ln();
-    let denominator = n - k - 1.0;
+    let aic = effective * (rss / n).ln() + 2.0 * k;
+    let bic = effective * (rss / n).ln() + k * effective.ln();
+    let denominator = effective - k - 1.0;
     let aicc = if denominator > 0.0 {
         aic + 2.0 * k * (k + 1.0) / denominator
     } else {
@@ -96,6 +114,10 @@ pub struct RankedCandidate {
     pub relative_rmse: f64,
     pub converged: bool,
     pub identifiable: bool,
+    /// Largest relative standard error `se / |value|` among the free
+    /// parameters; `None` without a covariance.
+    #[serde(default)]
+    pub worst_relative_error: Option<f64>,
     /// Akaike weight from the AICc differences, normalized among valid entries.
     pub weight: f64,
     /// Reason the candidate was excluded from the ranking.
@@ -169,7 +191,16 @@ pub fn rank_candidates(
                 .parameters
                 .iter()
                 .all(|parameter| parameter.identifiable);
-            let stats = statistics(fit.residuals.len(), fit.parameters.len(), fit.ranking_rss());
+            let worst_relative_error = fit
+                .parameters
+                .iter()
+                .filter_map(|parameter| {
+                    parameter
+                        .std_error
+                        .map(|se| se / parameter.value.abs().max(f64::MIN_POSITIVE))
+                })
+                .reduce(f64::max);
+            let stats = fit.ranking_statistics();
             let better_than_converged =
                 best_converged.is_finite() && fit.relative_rmse < best_converged;
             // A fit that stalled at a stationary point is a candidate optimum,
@@ -193,6 +224,7 @@ pub fn rank_candidates(
                 relative_rmse: fit.relative_rmse,
                 converged: fit.converged,
                 identifiable,
+                worst_relative_error,
                 weight: 0.0,
                 discarded,
             }
