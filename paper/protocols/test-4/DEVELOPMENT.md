@@ -175,7 +175,7 @@ coverage ≥ 0.90 and RMSE ≤ 8.9e-3.
 | c5 | 147 | 5.23e-3 | 37 | 118 | 8.27e-3 | 17 |
 | c7 | 148 | 5.30e-3 | 1 | 121 | 7.21e-3 | 7 |
 | c7b, c7c, c7d | 145 | 5.86e-3 | 0 / 3 / 2 | 113 | 9.16e-3 | 9 / 17 / 13 |
-| c7e | pending | | | | | |
+| c7e | 145 | 5.86e-3 | 1 | 113 | 9.16e-3 | 11 |
 
 Stability (ST3, canonical Top-1 identical in all 11 seeds, 60 spectra): the
 baseline gives 26, c5 25, c7 35 (p = 0.032), c7b 37 (p = 0.013).
@@ -213,6 +213,26 @@ in `development/scorecards/<engine>/`.
 
 ## Open
 
+* **c7e gate status on development data.**
+  * Pass: E1, E2 (from c7b), E3, E4, E5, E6 and E8.
+  * **Fail: E7.** Coverage is 113/150 = 0.753 (gate 0.90) and RMSE 9.16e-3
+    (gate 8.9e-3).
+
+  The protocol adopts only if every gate passes. The baseline itself has U3
+  coverage 0.713, and no engine has reached 0.90.
+
+  Why the 37 U3 runs that c7e does not answer are rejected:
+
+  | cause | runs |
+  | --- | ---: |
+  | Lin-KK or QC failure | 13 |
+  | train subset insufficient, or split | 8 |
+  | non-identifiable best candidate, or poor fit | ~15 |
+  | engine error ("a frequency split needs at least 10 points") | 1 |
+
+  By bank, nasa-pcoe accounts for 13.
+
+  See `docs/GUIDELINES_TEST4.md`.
 * **c7e tier 2.** Still to run:
   * V1 and V2, to check E1, E3 and E4 and the 0.10 threshold on new draws;
   * ST3, to confirm that E2 holds. The rule changes only the decision, not

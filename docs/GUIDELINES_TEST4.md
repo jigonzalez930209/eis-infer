@@ -1,0 +1,113 @@
+# Guidelines for continuing the test-4 engine revision
+
+These were written on 2026-11-06, when the runs were stopped.
+* Results and history: `paper/protocols/test-4/DEVELOPMENT.md`.
+* Machine setup and data: `docs/HANDOFF_TEST4.md`.
+
+## 1. Where we are
+
+The current candidate is **c7e** (commit `8ed2b61` plus the logs). These are
+its development values against the baseline (`24fb7709…`):
+
+| gate | rule | c7e | status |
+| --- | --- | --- | --- |
+| E1 Top-1 truth (S3, 200) | lower bound of the difference > −0.05 | 159 vs 138, difference +0.105 [0.046, 0.164] | pass |
+| E2 stability (ST3, 60 × 11 seeds) | better than baseline, McNemar p < 0.05 | 37 vs 26, p = 0.013 (c7b, same fits) | pass; confirm on c7e |
+| E3 `Resolved` precision | ≥ 20 runs, Wilson lower bound ≥ 0.80 | 54/59, lower bound 0.816 | pass, thin margin |
+| E4 out-of-library `Resolved` (78) | ≤ 0.10 | 3/78 = 0.038 | pass |
+| E5 drift | sensitivity ≥ 0.70, false ≤ 0.05 | 38/52 = 0.73, 6/278 = 0.022 | pass, thin margin |
+| E6 new banks (M3, 150) | answered ≥ 0.90 and ≥ baseline − 0.03; RMSE ≤ 8.9e-3 | 0.967; 5.86e-3 | pass |
+| E7 unseen spectra (U3, 150) | same as E6 | **0.753; 9.16e-3** | **fail** |
+| E8 noise-free | ≥ 0.90 / ≤ 0.05 | 51/52 | pass |
+
+**What the revision achieved.**
+* E2 passes for the first time, through the fix to the LM step.
+* E1 gains 10 points.
+* E5 goes from 0 to 0.73.
+* E3 and E4 pass together.
+
+**What blocks adoption.**
+* **E7 coverage.** The 0.90 gate was not reached by any engine: baseline
+  0.713, c5 0.787, best 0.807 (c7).
+* **E7 RMSE.** It now exceeds the gate. The cause is the `n_eff` correction
+  (c7b): without it, c7 gives 7.21e-3.
+
+## 2. Experiments, in priority order
+
+Change one thing at a time, and give every build a new tag (`eis-c7f`,
+`eis-c7g`, …).
+
+### P1 — c7f: c7e without `n_eff` (expected to fix the E7 RMSE)
+
+Rationale: c7 (no `n_eff`) gave U3 121/150 at 7.21e-3, M3 148 at 5.30e-3,
+ST3 35/60 (p = 0.032), and E1 141 vs 138 with lower bound −0.037, which
+passes. What is unknown is E3/E4 with the c7e rule on top.
+* **Implementation.** Add a switch that keeps `effective_fraction = 1.0` in
+  `analyze_pass`. Add it as a config/CLI option (`--no-effective-sample`)
+  rather than a code fork, so both engines stay buildable from one commit.
+* **Run tier 1**, then ST3.
+* **Keep it if** E1 stays above −0.05, E3 ≥ 20 with lower bound ≥ 0.80,
+  E4 ≤ 0.10, and ST3 p < 0.05.
+
+### P2 — milder `n_eff`, only if P1 loses E1 or E3
+
+Try them in this order, each against c7e:
+1. floor 0.5 instead of 0.2 (`EFFECTIVE_FRACTION_FLOOR`, `crates/eis-fit/src/kk/mod.rs`);
+2. `n_eff` only when Lin-KK flags correlation (`residual_runs_z < −1.96`);
+3. `n_eff` only in the penalty term, not in the likelihood term.
+
+**Keep a variant if** U3 RMSE ≤ 8.9e-3 and E1 ≥ 150.
+
+### P3 — E7 coverage (U3 answered 113/150)
+
+c7e leaves 37 U3 runs unanswered. Their causes:
+
+| cause | runs | lead |
+| --- | ---: | --- |
+| Lin-KK / QC failure | 13 | Check whether the failures are real (nasa-pcoe mixed-sign spectra, outliers) or come from the band limits. Accept only fixes that are physically justified. |
+| train subset insufficient / split | 8 | For short spectra, fall back to an unsplit analysis instead of rejecting. Then fix the engine error "a frequency split needs at least 10 points" (tissue-bioimpedance). |
+| non-identifiable best candidate / poor fit | ~15 | Check whether a simpler identifiable circuit inside the support window could answer. This is a policy question: discuss with the author first. |
+
+By bank: nasa-pcoe 13, buchicchio 5, and 2–3 each in seven other banks.
+* Reaching 0.90 needs **at least 22 more answered runs**, without losing
+  E6/E7 RMSE or E3/E4. That is unlikely to be honest.
+* Measure each fix on U3 *and* M3, and against S3 (E3/E4 must not move).
+
+### P4 — validation of the chosen candidate
+
+* **Tier 2:** V1 and V2 (the 0.10 threshold of c7e was chosen on S3; this is
+  its independent check), and ST3.
+* **Tier 3:** dev-A and dev-B (E2 on other spectra), if time allows.
+
+## 3. The decision the author must take before the opening
+
+Under the pre-registered rule, every gate must pass. If E7 coverage stays
+below 0.90, the options are:
+1. **Open test 4 as registered.** The expected result is "not adopted"
+   (E7), as in test 3. Report it as a negative result, with the gains on
+   E1, E2, E3, E4 and E5.
+2. **Amend the E7 gate before the opening.** For example, keep only the two
+   non-inferiority conditions. Record it in `paper/protocols/test-4/DEVIATIONS.md`
+   with the reason, before anyone runs an engine on the sealed sample. The
+   change is visible and weakens the test, because the gate was set before
+   these development results were known.
+3. **Keep developing** until E7 passes honestly.
+
+Recommendation: do not change any gate silently. If option 2 is chosen, it
+must be a deliberate, dated, pushed amendment, made before the binding.
+
+## 4. Working rules (unchanged)
+
+* **Never run an engine on test-4 sealed data:**
+  * `paper/manifests/test-4/synthetic/`;
+  * unopened spectra of `soec-graz-stack` and `metsupercap-edlc`;
+  * the sampled U spectra in `paper/manifests/test-4-manifest.json`.
+* **Nested test workflow.** One small change, then tier 1 (S3, M3, U3), then
+  tier 2 (V1, V2, ST3), then tier 3 (dev-A, dev-B). Revert on a significant
+  regression.
+* **Log every experiment** in `DEVELOPMENT.md`, kept or rejected, with its
+  numbers. Copy its scorecards into `development/scorecards/<tag>/`.
+* **Before long runs**, check `df -h /`; `target/debug` can be deleted.
+* **Binding and opening** follow `docs/HANDOFF_TEST4.md` §2.5. Push only with
+  the author's yes.
+* **No co-author trailers** or assistant configuration in the repository.
