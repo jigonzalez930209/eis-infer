@@ -228,6 +228,26 @@ are still to run. All counts are S3 (E1 population 200, E4 population 78).
 * **Expectation, not measured.** Real spectra are mostly correlated, so c7h
   may behave like c7e on U3; c7g is the more likely to lower the RMSE.
 
+**Correction and c7q (QAICc), 2026-11-06.** The P1/P2 premise was wrong
+(`docs/ENGINE_STRATEGY.md` §2):
+* the median paired U3 RMSE ratio is 1.000 for c7b vs c5 and for c7e vs the
+  baseline; the U3 median moved because c7b answers 8 fewer spectra;
+* the AICc small-sample correction used `n_eff`; on S3, c7e-r discards 83
+  models in 17 runs as "too many parameters for AICc" (c7f-r, c7g: none);
+* on U3, 69 of 148 spectra sit at the floor 0.2 (Lin-KK screen,
+  `scripts/test4/screen_neff.py`).
+
+c7q keeps `n_eff` in the likelihood term and uses the nominal n in the
+correction (QAICc, `--nominal-small-sample`). S3: E1 158 (+2/−3 vs c7e-r),
+E3 52/57 (0.811), E4 3, E5 38/6, E8 51, no discards. U3 to run on the mirror
+machine (`run_p2.sh`, tag `c7q2`). U3 inputs can now also be built from the
+public corpus (`scripts/test4/local_inputs.py`; all 150 match the frozen
+hashes).
+
+Not done: the engine error on the 9-point `tissue-bioimpedance` spectrum
+("a frequency split needs at least 10 points") still aborts the run instead of
+returning a `Rejected` report.
+
 **Run time.** With `RAYON_NUM_THREADS=1` and `--workers 12` on 12 threads,
 S3 (330 runs) took 31–33 min for every variant. Whether this setting is
 faster than leaving the internal parallelism on was not measured.

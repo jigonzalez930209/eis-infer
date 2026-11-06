@@ -55,6 +55,12 @@ that holds the mirror, run `scripts/test4/run_p2.sh`. The V1/V2 draws are in
 `paper/protocols/test-4/development/draws/` (the script warns if an older
 `$EIS_DEV_WORK/s3val*` copy differs from them).
 
+**Update 2026-11-06, end of the second-machine session.** Read
+`docs/ENGINE_STRATEGY.md` first: the `n_eff` diagnosis changed. The leading
+variant is c7q (`--nominal-small-sample`, QAICc), which keeps S3 E1 at 158.
+Its U3/M3 result decides. On the mirror machine run
+`scripts/test4/run_p2.sh` (c7e2 and c7q2 first, then c7f2, c7g2, c7h2).
+
 ## 2. Next steps, in order
 
 1. **Follow `docs/GUIDELINES_TEST4.md`.** It gives the experiment order and
