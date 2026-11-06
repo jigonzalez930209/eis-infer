@@ -95,6 +95,14 @@ pub struct FitConfig {
     /// optimiser converged, not an error model.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub ranking_floor_relative: f64,
+    /// Share of the scalar residuals the information criteria count as
+    /// independent observations (`n_eff / n`, in `(0, 1]`). One, the default,
+    /// is the classical criterion. It is set from the serial correlation of
+    /// the Lin-KK residuals (`KkReport::effective_sample_fraction`): with
+    /// correlated errors `n` independent-error observations overstate the
+    /// evidence, and the criteria reward parameters that fit the noise.
+    #[serde(default = "unit_fraction", skip_serializing_if = "is_unit")]
+    pub effective_fraction: f64,
     /// Robust loss.
     pub robust: RobustLoss,
     /// Extra initial guesses in depth-first [`ParameterOrder`].
@@ -141,6 +149,7 @@ impl Default for FitConfig {
             weighting: Weighting::Modulus,
             modulus_floor_ohm: None,
             ranking_floor_relative: 0.0,
+            effective_fraction: 1.0,
             robust: RobustLoss::LeastSquares,
             initial_guesses: Vec::new(),
             start_strategy: StartStrategy::LogUniform,
@@ -151,6 +160,14 @@ impl Default for FitConfig {
             correlation_threshold: 0.95,
         }
     }
+}
+
+pub(crate) fn unit_fraction() -> f64 {
+    1.0
+}
+
+pub(crate) fn is_unit(value: &f64) -> bool {
+    *value == 1.0
 }
 
 fn is_zero(value: &f64) -> bool {

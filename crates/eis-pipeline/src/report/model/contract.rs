@@ -96,6 +96,9 @@ pub struct RankingEntry {
     pub parameters: usize,
     pub converged: bool,
     pub identifiable: bool,
+    /// Largest relative standard error among the parameters.
+    #[serde(default)]
+    pub worst_relative_error: Option<f64>,
     pub discarded: Option<String>,
 }
 
@@ -128,6 +131,9 @@ pub struct RankedModel {
     pub weight: Option<f64>,
     pub certified: bool,
     pub identifiable: bool,
+    /// Largest relative standard error among the parameters.
+    #[serde(default)]
+    pub worst_relative_error: Option<f64>,
     pub discarded: Option<String>,
     pub diffusion_elements: usize,
     pub inductance_elements: usize,

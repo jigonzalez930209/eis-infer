@@ -273,6 +273,7 @@ pub(super) fn assemble(input: ReportInputs<'_, '_>) -> FitResult {
         covariance: exported_covariance,
         warnings,
         ranking_floor_relative: config.ranking_floor_relative,
+        effective_fraction: config.effective_fraction,
     }
 }
 

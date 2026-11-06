@@ -77,3 +77,21 @@ fn the_default_library_proposes_no_extended_element() {
         .expect("parses")
         .uses_extended_elements()));
 }
+
+#[test]
+fn consensus_passes_report_the_most_frequent_topology() {
+    let codes = ["R0-p(R1,C1)", "R0-p(R1,CPE1)", "R0-C1"];
+    let mut options = config(&codes);
+    let single = analyze(&spectrum(), &options).expect("one pass runs");
+    options.consensus_passes = 3;
+    let report = analyze(&spectrum(), &options).expect("three passes run");
+    // Every pass finds the generating circuit, so the vote is unanimous.
+    assert_eq!(
+        report.decision.selected_circuit,
+        single.decision.selected_circuit
+    );
+    assert!(report
+        .warnings
+        .iter()
+        .any(|warning| warning.starts_with("consensus: 3 of 3 search passes")));
+}

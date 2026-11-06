@@ -1,7 +1,13 @@
 //! Descriptive multimodel decision state.
 
-use super::{AggregatedTop5, ConfidenceSet, Top5PredictionEnvelope};
+use super::{AggregatedModel, AggregatedTop5, ConfidenceSet, Top5PredictionEnvelope};
+use crate::candidates::nesting::extends;
+use eis_core::Circuit;
 use serde::{Deserialize, Serialize};
+
+/// Largest relative standard error of the primary's parameters at which the
+/// data determine it (see the unsupported-extension rule).
+pub const DETERMINED_RELATIVE_ERROR: f64 = 0.10;
 
 /// Structural state of the multimodel answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -213,6 +219,31 @@ impl ModelSetDecision {
             .reduce(f64::min);
         let window = criteria.topology_support_window.unwrap_or(f64::INFINITY);
         let primary = &aggregate.models[0];
+        // A model that extends the primary (`R0-p(R1,C1)` or `R0-CPE1`
+        // beside `R0-C1`), fits worse and whose parameters the data do not
+        // identify is the primary plus unsupported structure. It offers no
+        // other explanation of the data, so it is not a competing topology.
+        // A non-nested model is one, whatever its parameter count. This
+        // holds only when the data determine the primary itself: a library
+        // circuit that approximates a process outside the library (a
+        // distributed or fractal element) fits as well, but loosely, and
+        // then its extensions are not safely set aside.
+        let primary_circuit = primary
+            .median_worst_relative_error
+            .is_some_and(|error| error <= DETERMINED_RELATIVE_ERROR)
+            .then(|| primary.circuit.parse::<Circuit>().ok())
+            .flatten();
+        let unsupported_extension = |model: &&AggregatedModel| {
+            model.identifiable_count == 0
+                && match (model.median_aicc, primary.median_aicc) {
+                    (Some(aicc), Some(primary)) => aicc > primary,
+                    _ => false,
+                }
+                && match (model.circuit.parse::<Circuit>(), &primary_circuit) {
+                    (Ok(outer), Some(inner)) => extends(&outer, inner),
+                    _ => false,
+                }
+        };
         let support = aggregate
             .models
             .iter()
@@ -221,6 +252,7 @@ impl ModelSetDecision {
                 *index == 0
                     || (model.seed_count > 0
                         && model.certified_count > 0
+                        && !unsupported_extension(model)
                         && match (model.median_aicc, best_aicc) {
                             (Some(aicc), Some(best)) => aicc - best <= window,
                             _ => false,

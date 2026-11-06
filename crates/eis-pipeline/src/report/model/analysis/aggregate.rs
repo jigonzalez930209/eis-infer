@@ -74,6 +74,10 @@ pub struct AggregatedModel {
     /// Median in-sample relative RMSE across the seeds where the model appears.
     #[serde(default)]
     pub median_fit_relative_rmse: Option<f64>,
+    /// Median across the seeds of the largest relative standard error among
+    /// the model's parameters.
+    #[serde(default)]
+    pub median_worst_relative_error: Option<f64>,
 }
 
 /// One classified transition between consecutive seed runs.
@@ -274,6 +278,7 @@ struct Accumulator {
     aicc: Vec<f64>,
     prediction: Vec<f64>,
     fit_rmse: Vec<f64>,
+    worst_relative_error: Vec<f64>,
     sources: BTreeSet<String>,
     seed_count: usize,
     top1_count: usize,
@@ -298,6 +303,7 @@ impl Accumulator {
             aicc: Vec::new(),
             prediction: Vec::new(),
             fit_rmse: Vec::new(),
+            worst_relative_error: Vec::new(),
             sources: BTreeSet::new(),
             seed_count: 0,
             top1_count: 0,
@@ -321,6 +327,9 @@ impl Accumulator {
         }
         if let Some(relative_rmse) = model.relative_rmse.filter(|value| value.is_finite()) {
             self.fit_rmse.push(relative_rmse);
+        }
+        if let Some(error) = model.worst_relative_error.filter(|value| value.is_finite()) {
+            self.worst_relative_error.push(error);
         }
         self.sources.extend(model.sources.iter().cloned());
         *self.spellings.entry(model.circuit.clone()).or_default() += 1;
@@ -376,6 +385,7 @@ impl Accumulator {
             worst_prediction_rmse: self.prediction.iter().copied().reduce(f64::max),
             best_fit_relative_rmse: self.fit_rmse.iter().copied().reduce(f64::min),
             median_fit_relative_rmse: median(&self.fit_rmse),
+            median_worst_relative_error: median(&self.worst_relative_error),
         }
     }
 }

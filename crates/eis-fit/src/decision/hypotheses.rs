@@ -27,7 +27,7 @@
 //! to the published model.
 
 use crate::fitting::FitResult;
-use crate::stats::{statistics, Candidate, RankedCandidate};
+use crate::stats::{Candidate, RankedCandidate};
 use eis_core::discrepancy::{is_indistinguishable, response_discrepancy};
 use eis_core::{equivalence_signature, Circuit};
 use num_complex::Complex64;
@@ -293,11 +293,7 @@ fn comparison_row(
     ranked: &[RankedCandidate],
     non_inferiority: &NonInferiority,
 ) -> Hypothesis {
-    let model_statistics = statistics(
-        model.fit.residuals.len(),
-        model.fit.parameters.len(),
-        model.fit.ranking_rss(),
-    );
+    let model_statistics = model.fit.ranking_statistics();
     let delta_aicc = model_statistics.aicc - selection.statistics.aicc;
     let response = response_of_fit(model.fit, frequencies);
     let discrepancy = match (selection_response, &response) {

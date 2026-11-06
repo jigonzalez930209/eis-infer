@@ -17,8 +17,8 @@
 use eis_core::edit::{
     edit_leaf, match_elements, merge_series_resistors, values_by_name, NamedValues,
 };
-use eis_core::{commutative_signature, Circuit, Node};
-use std::collections::HashMap;
+use eis_core::{commutative_signature, Circuit, Element, ElementKind, Node};
+use std::collections::{HashMap, HashSet};
 
 /// At most this many free parameters are searched on the full
 /// `{low, middle, high}` grid; beyond, on the box corners only.
@@ -63,15 +63,14 @@ pub fn continuation_starts(embedding: &Embedding) -> Vec<Vec<f64>> {
 
 /// The one-edit reductions of `circuit`: the reduced tree after merging the
 /// series resistors (the kept resistor carries its own name).
-fn reductions(circuit: &Circuit) -> Vec<Node> {
+fn reductions(root: &Node) -> Vec<Node> {
     let mut out = Vec::new();
-    let leaves = circuit.elements().len();
-    for index in 0..leaves {
-        if let Some(root) = edit_leaf(&circuit.root, index, None) {
+    for index in 0..root.element_count() {
+        if let Some(root) = edit_leaf(root, index, None) {
             out.push(root);
         }
     }
-    if let Node::Series(children) = &circuit.root {
+    if let Node::Series(children) = root {
         for (position, child) in children.iter().enumerate() {
             if matches!(child, Node::Parallel(_)) {
                 let mut kept = children.clone();
@@ -95,9 +94,52 @@ pub fn contains(outer: &Circuit, inner: &Circuit) -> bool {
         return false;
     }
     let target = commutative_signature(&inner.root);
-    reductions(outer)
+    reductions(&outer.root)
         .iter()
         .any(|root| commutative_signature(root) == target)
+}
+
+/// True when `outer` is `inner` plus structure: a chain of edits, each one a
+/// reduction or a CPE specialised to an ideal capacitor (`n = 1`), turns
+/// `outer` into a circuit commutatively equal to `inner`. Every edit fixes
+/// or removes parameters, so `outer` reproduces any fit of `inner`.
+pub fn extends(outer: &Circuit, inner: &Circuit) -> bool {
+    let parameters = inner.param_count();
+    if parameters >= outer.param_count() {
+        return false;
+    }
+    let target = commutative_signature(&inner.root);
+    let mut seen = HashSet::new();
+    let mut frontier = vec![outer.root.clone()];
+    while let Some(root) = frontier.pop() {
+        let signature = commutative_signature(&root);
+        if signature == target {
+            return true;
+        }
+        if !seen.insert(signature) {
+            continue;
+        }
+        let specialised = root
+            .elements()
+            .iter()
+            .enumerate()
+            .filter(|(_, element)| element.kind == ElementKind::Cpe)
+            .filter_map(|(index, element)| {
+                let capacitor = Node::Element(Element {
+                    kind: ElementKind::C,
+                    name: element.name.clone(),
+                });
+                edit_leaf(&root, index, Some(&capacitor))
+            })
+            .collect::<Vec<_>>();
+        frontier.extend(
+            reductions(&root)
+                .into_iter()
+                .chain(specialised)
+                .filter(|node| node.param_count() >= parameters),
+        );
+    }
+    false
 }
 
 /// Starts for `outer` (boxes `ranges`) that reproduce `inner` fitted at
@@ -133,7 +175,7 @@ pub fn embeddings(
         cursor += count;
     }
     let mut out: Vec<Embedding> = Vec::new();
-    for root in reductions(outer) {
+    for root in reductions(&outer.root) {
         if commutative_signature(&root) != target {
             continue;
         }

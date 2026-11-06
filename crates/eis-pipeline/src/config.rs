@@ -96,6 +96,10 @@ pub struct AnalysisConfig {
     /// when a neighbour took the lead.
     #[serde(default = "default_neighbour_rounds")]
     pub neighbour_rounds: usize,
+    /// Independent analysis passes whose most frequent selected topology is
+    /// reported (`pipeline::analyze`); 1 runs the analysis once.
+    #[serde(default = "default_consensus_passes")]
+    pub consensus_passes: usize,
     /// Refit every library model that fits worse than a model it contains,
     /// from the embedding of the submodel's fit (`pipeline::nesting_repair`).
     #[serde(default = "default_true")]
@@ -188,6 +192,7 @@ impl AnalysisConfig {
             neighbour_search: true,
             neighbour_starts: default_neighbour_starts(),
             neighbour_rounds: default_neighbour_rounds(),
+            consensus_passes: default_consensus_passes(),
             candidates: Vec::new(),
             extended_diffusion: false,
             nesting_repair: true,
@@ -242,6 +247,10 @@ fn is_false(value: &bool) -> bool {
 
 fn default_neighbour_starts() -> usize {
     256
+}
+
+fn default_consensus_passes() -> usize {
+    1
 }
 
 fn default_neighbour_rounds() -> usize {
