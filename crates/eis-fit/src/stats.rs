@@ -58,7 +58,7 @@ pub struct ModelStatistics {
 /// cancel when comparing models on the same data. The AICc penalty is only
 /// defined for `2·points > k + 1`; otherwise it is infinite.
 pub fn statistics(points: usize, parameters: usize, rss: f64) -> ModelStatistics {
-    statistics_effective(points, parameters, rss, 1.0)
+    statistics_effective(points, parameters, rss, 1.0, false)
 }
 
 /// [`statistics`] counting only `fraction` of the `2·points` scalar
@@ -66,23 +66,27 @@ pub fn statistics(points: usize, parameters: usize, rss: f64) -> ModelStatistics
 ///
 /// For errors with serial correlation the Gaussian log-likelihood carries
 /// about `n_eff` observations' worth of evidence, so the fit term is
-/// `n_eff ln(RSS/n)` and the small-sample correction uses `n_eff`. The
-/// penalty per parameter is unchanged; relative to the fit term it grows by
-/// `1 / fraction`. `fraction = 1` is the classical criterion.
+/// `n_eff ln(RSS/n)` and the small-sample correction uses `n_eff`, or the
+/// nominal `n` when `nominal_small_sample` is set (QAICc, Burnham and
+/// Anderson 2002, §2.5). The penalty per parameter is unchanged; relative to
+/// the fit term it grows by `1 / fraction`. `fraction = 1` is the classical
+/// criterion, and then the two corrections coincide.
 pub fn statistics_effective(
     points: usize,
     parameters: usize,
     rss: f64,
     fraction: f64,
+    nominal_small_sample: bool,
 ) -> ModelStatistics {
     let observations = 2 * points;
     let n = observations as f64;
     let effective = n * fraction.clamp(f64::MIN_POSITIVE, 1.0);
+    let correction_sample = if nominal_small_sample { n } else { effective };
     let k = parameters as f64;
     let rss = rss.max(f64::MIN_POSITIVE);
     let aic = effective * (rss / n).ln() + 2.0 * k;
     let bic = effective * (rss / n).ln() + k * effective.ln();
-    let denominator = effective - k - 1.0;
+    let denominator = correction_sample - k - 1.0;
     let aicc = if denominator > 0.0 {
         aic + 2.0 * k * (k + 1.0) / denominator
     } else {
@@ -311,4 +315,28 @@ pub fn rank_candidates(
         }
     }
     ranked
+}
+
+#[cfg(test)]
+mod nominal_small_sample_tests {
+    use super::statistics_effective;
+
+    #[test]
+    fn the_nominal_correction_keeps_a_model_the_effective_one_discards() {
+        // 20 points = 40 observations; fraction 0.2 gives n_eff = 8, so a
+        // model with 8 parameters has n_eff - k - 1 < 0.
+        let effective = statistics_effective(20, 8, 1e-3, 0.2, false);
+        let nominal = statistics_effective(20, 8, 1e-3, 0.2, true);
+        assert!(effective.aicc.is_infinite());
+        assert!(nominal.aicc.is_finite());
+        // The likelihood term and the AIC are the same in both.
+        assert_eq!(effective.aic, nominal.aic);
+    }
+
+    #[test]
+    fn at_unit_fraction_the_corrections_coincide() {
+        let a = statistics_effective(30, 5, 2e-3, 1.0, false);
+        let b = statistics_effective(30, 5, 2e-3, 1.0, true);
+        assert_eq!(a.aicc, b.aicc);
+    }
 }

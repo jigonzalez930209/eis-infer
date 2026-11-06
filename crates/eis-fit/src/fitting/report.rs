@@ -274,6 +274,7 @@ pub(super) fn assemble(input: ReportInputs<'_, '_>) -> FitResult {
         warnings,
         ranking_floor_relative: config.ranking_floor_relative,
         effective_fraction: config.effective_fraction,
+        nominal_small_sample: config.nominal_small_sample,
     }
 }
 

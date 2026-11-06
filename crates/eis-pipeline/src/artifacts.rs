@@ -139,6 +139,11 @@ fn run_config_yaml(config: &AnalysisConfig) -> String {
         "effective_fraction_floor: {}",
         config.effective_fraction_floor
     );
+    let _ = writeln!(
+        yaml,
+        "nominal_small_sample: {}",
+        config.nominal_small_sample
+    );
     let _ = writeln!(yaml, "max_elements: {}", config.max_elements);
     let _ = writeln!(
         yaml,

@@ -381,6 +381,10 @@ pub(crate) enum Cmd {
         /// Lower bound of the effective sample fraction (default: 0.2).
         #[arg(long)]
         effective_fraction_floor: Option<f64>,
+        /// AICc small-sample correction on the nominal sample size (QAICc)
+        /// instead of the effective one.
+        #[arg(long, default_value_t = false)]
+        nominal_small_sample: bool,
         /// Maximum number of elements in structurally generated circuits.
         #[arg(long)]
         max_elements: Option<usize>,

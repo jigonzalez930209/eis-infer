@@ -276,6 +276,7 @@ fn analyze_pass(
             adjusted.fitting.ranking_floor_relative = eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
         }
         adjusted.fitting.effective_fraction = effective_fraction;
+        adjusted.fitting.nominal_small_sample = config.nominal_small_sample;
         adjusted_config = adjusted;
         &adjusted_config
     } else {

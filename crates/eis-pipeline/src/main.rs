@@ -62,6 +62,7 @@ fn main() -> anyhow::Result<()> {
             no_nesting_repair,
             effective_sample,
             effective_fraction_floor,
+            nominal_small_sample,
             max_elements,
             top_k,
             max_candidates,
@@ -208,6 +209,7 @@ fn main() -> anyhow::Result<()> {
                 );
                 config.effective_fraction_floor = value;
             }
+            config.nominal_small_sample = nominal_small_sample;
             if let Some(value) = max_elements {
                 config.max_elements = value;
             }

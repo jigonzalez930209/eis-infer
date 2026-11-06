@@ -41,6 +41,7 @@ fn fit(circuit: &str, parameters: usize, rss: f64) -> FitResult {
         warnings: Vec::new(),
         ranking_floor_relative: 0.0,
         effective_fraction: 1.0,
+        nominal_small_sample: false,
     }
 }
 

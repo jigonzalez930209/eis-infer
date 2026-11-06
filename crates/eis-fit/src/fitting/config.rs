@@ -103,6 +103,13 @@ pub struct FitConfig {
     /// evidence, and the criteria reward parameters that fit the noise.
     #[serde(default = "unit_fraction", skip_serializing_if = "is_unit")]
     pub effective_fraction: f64,
+    /// Small-sample correction of AICc on the nominal `n` instead of
+    /// `n_eff`: the QAICc of Burnham and Anderson, which scales only the
+    /// likelihood term by `n_eff / n`. With the correction on `n_eff`, a
+    /// short spectrum with a low fraction gives an infinite AICc to every
+    /// model with `k ≥ n_eff − 1`, and the ranking discards them.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub nominal_small_sample: bool,
     /// Robust loss.
     pub robust: RobustLoss,
     /// Extra initial guesses in depth-first [`ParameterOrder`].
@@ -150,6 +157,7 @@ impl Default for FitConfig {
             modulus_floor_ohm: None,
             ranking_floor_relative: 0.0,
             effective_fraction: 1.0,
+            nominal_small_sample: false,
             robust: RobustLoss::LeastSquares,
             initial_guesses: Vec::new(),
             start_strategy: StartStrategy::LogUniform,
