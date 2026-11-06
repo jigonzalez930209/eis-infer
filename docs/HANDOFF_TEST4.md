@@ -48,7 +48,8 @@ Read first:
 
 **Update 2026-11-06 (second machine).** P1 and P2.1/P2.2 are implemented as
 flags and measured on S3 only (`docs/GUIDELINES_TEST4.md`, "Update"). The
-binary of c7e-r, c7f-r, c7g and c7h has SHA-256 `71e21151…`; c7e-r
+binary of c7e-r, c7f-r, c7g and c7h has SHA-256 `71e21151…` (built from
+`ab409d3`; rebuild from the current commit and use new tags); c7e-r
 reproduces c7e exactly. M3, U3 and ST3 wait for the mirror data.
 
 ## 2. Next steps, in order
