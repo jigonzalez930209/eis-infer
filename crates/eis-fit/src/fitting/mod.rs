@@ -116,6 +116,9 @@ pub struct FitResult {
         skip_serializing_if = "config::is_unit"
     )]
     pub effective_fraction: f64,
+    /// [`FitConfig::nominal_small_sample`] of the fit.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub nominal_small_sample: bool,
 }
 
 impl FitResult {
@@ -133,6 +136,7 @@ impl FitResult {
             self.parameters.len(),
             self.ranking_rss(),
             self.effective_fraction,
+            self.nominal_small_sample,
         )
     }
 }
