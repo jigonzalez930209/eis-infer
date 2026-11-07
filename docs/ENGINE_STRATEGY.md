@@ -215,6 +215,33 @@ cause, what is honest:
   For a product, analysing a 1 000-spectrum campaign in hours rather than
   days matters more than one more point of E1.
 
+* **Measured on the paper re-run (2026-11-07, 28 threads, 97 % CPU).**
+  * The critical-stability campaign, 2 000 quick runs, does about 12 runs
+    per minute with the adopted engine.
+  * The baseline engine did about 78 per minute on the same campaign.
+  * So the adopted engine is about 6.5× slower here.
+* **Proposal (after the paper): GPU offload of the multistart.** The machine
+  has an RTX 5050 with 8 GB.
+  * *What does not pay:* moving single LM solves to the GPU. Each problem
+    is small (about 70 frequencies, fewer than 20 parameters), so kernel
+    launch and transfer costs dominate.
+  * *What might pay:* batching every start of one candidate into one
+    kernel. Each candidate has 1 024 random starts, each start is an
+    independent LM run, and all of them evaluate the same impedance model.
+    The batched kernel would evaluate Z(ω) and the Jacobian for every start
+    at once, then do a batched small dense solve. `wgpu` keeps it portable
+    (it also runs on WebGPU for the playground); CUDA through `cudarc` is
+    faster on NVIDIA.
+  * *Constraints:*
+    * the GPU path changes floating-point results, so it is a new engine;
+    * it must be compared run for run with the CPU path (same selected
+      circuit and AICc within a tolerance);
+    * it needs a new sealed test before any paper uses it;
+    * the CPU path stays the reference and the default.
+  * *First step:* a prototype for one fixed circuit
+    (R0-p(R1,CPE1)-p(R2,CPE2)-W1, 1 024 starts), timed against the
+    current CPU multistart on the same spectrum.
+
 ## 8. Problem 7 — how the revision is judged
 
 * **Verified:**
