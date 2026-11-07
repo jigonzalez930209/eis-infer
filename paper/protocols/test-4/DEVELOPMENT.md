@@ -416,6 +416,26 @@ amendment (`DEVIATIONS.md`, 2026-11-07), U3 gives 118 against 107: 11 gained,
 0 lost, p = 0.0005, RMSE 7.83e-3. The frozen absolute gate (≥ 0.90) still
 fails, and is reported as `gate_as_frozen`.
 
+## The bound candidate (2026-11-07)
+
+* **QAICc became the engine default** (`997f430`). The flag
+  `--nominal-small-sample` is replaced by the opt-out
+  `--effective-small-sample`. The bound binary therefore is c7r with no
+  extra option, and both engines run the configuration of `runs.py`
+  (§5).
+* **Build.** Release build of `f848220` on the evaluation machine. Binary
+  SHA-256 `79d228d6…`.
+* **Identity check on development data.** The binary was run on S3, M3 and
+  U3 with no extra option and compared with c7r run by run: state,
+  selection, Top-5, noise flag and test RMSE. There were **0 differences
+  in 630 runs**.
+* **Format check of the sealed material** (hashes only, no engine run):
+  * protocol, baseline binary (`24fb7709…`) and synthetic files match;
+  * the points of all 300 measured spectra match;
+  * the work directory does not exist yet.
+* **Binding.** `scripts/test3/bind.py --test test-4` (generalised in
+  `f848220`). E7 uses the amended gate (`DEVIATIONS.md`, 2026-11-07).
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,
