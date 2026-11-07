@@ -355,8 +355,31 @@ End to end, zhu III-0011 is now `Qualified`, `R0-p(R1,CPE1)-W1`, test RMSE
 U3 +1, with M3 and S3 unchanged, so U3 should reach 118/150 = 0.787.
 **The honest ceiling of U3 coverage is therefore about 0.79**, just below
 the 0.80–0.85 target. Every other unanswered run is a justified abstention.
-Tier 1 of `c7r` (c7q + split fix + adequacy rule, `--nominal-small-sample`,
-binary `927483b6…`) is running to confirm this.
+**Tier 1 of c7r** (c7q + split fix + adequacy rule, `--nominal-small-sample`,
+binary `927483b6…` from `3cd41bd`). Scorecards are in
+`development/scorecards/c7r/`.
+
+| tier 1 | c7q2 | **c7r** |
+| --- | ---: | ---: |
+| S3 E1 Top-1 (200), lower bound | 158, 0.045 | 158, 0.045 |
+| S3 E3 (Wilson lower bound) / E4 / E5 / E8 | 52/57 (0.811) / 3 / 38/6 / 51 | identical |
+| M3 answered, median RMSE | 148, 5.48e-3 | 148, 5.48e-3 |
+| U3 answered vs baseline 107 (gained/lost) | 117 (11/1) | **118 (11/0, p = 0.0005)** |
+| U3 median test RMSE | 7.21e-3 | 7.83e-3 |
+| U3 paired RMSE ratio, median | 1.000 | 1.000 |
+
+* **The fix behaves exactly as simulated.**
+  * It gains one U3 run, zhu III-0011, and loses none.
+  * S3 and M3 are unchanged, run by run.
+* **The RMSE rise is composition only.**
+  * The paired ratio is 1.000.
+  * The rise comes from adding one spectrum with test RMSE 0.036 to an
+    even count, where the median is the mean of the two middle values.
+  * 7.83e-3 is still under the 8.9e-3 gate.
+* **U3 coverage is 0.787.** This is the honest ceiling.
+  * Every one of the remaining 32 unanswered runs is a justified
+    abstention (table above).
+  * E7 coverage is the only gate that still fails.
 
 ## Rejected
 
