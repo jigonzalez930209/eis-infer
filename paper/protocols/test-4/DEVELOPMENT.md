@@ -505,3 +505,42 @@ fails, and is reported as `gate_as_frozen`.
   * Lin-KK failures.
 * **E2 (seed stability).** Most of the remaining instability is a circuit one
   or two edits away, found by one or two seeds.
+
+## The opening (2026-11-07)
+
+Opened once, from 13:04 to 15:57 UTC, on this machine:
+`scripts/test3/analyse.py open --test test-4` with 28 workers.
+* Candidate `79d228d6…`, built from `f848220`.
+* Baseline `24fb7709…`.
+* Before the run, `analyse.py` re-checked every bound hash.
+* Evidence is in `paper/evidence/test-4/`, recorded by
+  `paper/manifests/test-4-opened.json` (commit `108f8f1`).
+
+**Decision: the candidate is adopted. Every primary gate passes.**
+
+| endpoint | candidate | baseline | gate |
+| --- | --- | --- | --- |
+| E1, S Top-1 truth (KK-consistent, in library) | 156/200 | 141/200 | diff +0.075, CI [0.017, 0.133] > −0.05: pass |
+| E2, ST stable in 11 seeds | 43/60 | 27/60 | discordant 20/4, p = 0.0008: pass |
+| E3, precision of `Resolved` | 59/65 | — | Wilson lower bound 0.813 ≥ 0.80: pass |
+| E4, out-of-library resolved | 2/78 (0.026) | — | ≤ 0.10: pass |
+| E5, drift detected; false `DataInvalid` | 41/52 (0.79); 10/278 (0.036) | — | ≥ 0.70; ≤ 0.05: pass |
+| E6, M answered; median held-out RMSE | 146/150 (0.973); 5.66e-3 | 145/150 | pass |
+| E7, U answered; median held-out RMSE | 114/150 (0.760); 6.11e-3 | 104/150 (0.693) | discordant 10/0, p = 0.001: pass (amended gate) |
+| E8, noise-free flagged; false flags | 51/52; 0/278 | — | pass |
+
+* **E7 under the gate as frozen (answered ≥ 0.90): fail**, 0.760.
+  * Recorded as `gate_as_frozen: false` in `summary.json`.
+  * The paper must state it with the amendment (`DEVIATIONS.md`,
+    2026-11-07).
+* Sealed U coverage (0.760) is below the development value on U3 (0.787).
+* Candidate U states:
+  * not answered: 38 `DataInvalid`, 8 `TrainSubsetInsufficient`;
+  * the rest answer under their reason codes (55
+    `ParametersNotIdentifiable`, 26 `TopologyDependent`, 8
+    `AmbiguousSelection`, …).
+
+**Consequence (§7).** c7r becomes the paper's engine. The paper reports
+test 4 as its prospective evidence and keeps tests 1–3 as history. Both
+engines' values for every endpoint are in `summary.json`. Nothing about
+test 4 may be redefined from here on.
