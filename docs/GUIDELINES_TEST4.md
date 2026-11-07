@@ -103,8 +103,13 @@ below 0.90 for both, so §3 (the author's decision) is still needed.
 * **The new candidate is c7r** (c7q + split fix + adequacy rule). It is
   expected to answer 118/150 = 0.787 on U3, so the honest ceiling is
   about 0.79.
+* **c7r tier 1 is done (2026-11-07).**
+  * U3 118/150 = 0.787, with no losses.
+  * U3 median RMSE 7.83e-3, a composition effect: the paired ratio is
+    1.000.
+  * S3 and M3 are identical to c7q2.
 * **Next steps.**
-  * Tier 1, then tier 2, of c7r.
+  * Tier 2 of c7r (running).
   * Then tier 3 (dev-A, dev-B).
   * Then the E7 amendment in `DEVIATIONS.md`, which needs the author's yes
     before binding.

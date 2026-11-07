@@ -1,0 +1,113 @@
+{
+ "S3": {
+  "E1": {
+   "population": 200,
+   "candidate_top1_truth": 158,
+   "baseline_top1_truth": 138,
+   "difference": 0.10000000000000009,
+   "ci95": [
+    0.04534824765294484,
+    0.15494353953119486
+   ],
+   "gate": true,
+   "mcnemar": {
+    "gained": 26,
+    "lost": 6,
+    "p_better": 0.0003,
+    "p_worse": 0.9999
+   }
+  },
+  "E3": {
+   "resolved": 57,
+   "correct": 52,
+   "wilson95": [
+    0.8105512290044132,
+    0.9619483282220778
+   ],
+   "gate": true
+  },
+  "E4": {
+   "population": 78,
+   "resolved": 3,
+   "rate": 0.038461538461538464,
+   "gate": true
+  },
+  "E5": {
+   "drift": 52,
+   "detected": 38,
+   "sensitivity": 0.7307692307692307,
+   "kk_consistent": 278,
+   "false_data_invalid": 6,
+   "false_rate": 0.02158273381294964,
+   "gate": true
+  },
+  "E8": {
+   "exact": 52,
+   "flagged": 51,
+   "sensitivity": 0.9807692307692307,
+   "noisy": 278,
+   "false_flag": 0,
+   "false_rate": 0.0,
+   "gate": true
+  },
+  "top5_in_kk": [
+   179,
+   160
+  ],
+  "ref": {
+   "E3": {
+    "resolved": 0,
+    "correct": 0
+   },
+   "E4": {
+    "resolved": 0
+   },
+   "E5": {
+    "detected": 0
+   },
+   "E8": {
+    "flagged": 0
+   }
+  }
+ },
+ "M3": {
+  "population": 150,
+  "answered": 148,
+  "coverage": 0.9866666666666667,
+  "median_test_relative_rmse": 0.005476296643554035,
+  "baseline_answered": 146,
+  "gate": true,
+  "mcnemar_answered": {
+   "gained": 2,
+   "lost": 0,
+   "p_better": 0.25,
+   "p_worse": 1.0
+  },
+  "ref_median_test_relative_rmse": 0.005225291204728709,
+  "paired_rmse_ratio_median": 1.0000000000000129,
+  "resolved": [
+   0,
+   0
+  ]
+ },
+ "U3": {
+  "population": 150,
+  "answered": 118,
+  "coverage": 0.7866666666666666,
+  "median_test_relative_rmse": 0.007833718263821964,
+  "baseline_answered": 107,
+  "gate": false,
+  "mcnemar_answered": {
+   "gained": 11,
+   "lost": 0,
+   "p_better": 0.0005,
+   "p_worse": 1.0
+  },
+  "ref_median_test_relative_rmse": 0.007209050981774762,
+  "paired_rmse_ratio_median": 1.0000000000000004,
+  "resolved": [
+   9,
+   0
+  ]
+ }
+}
