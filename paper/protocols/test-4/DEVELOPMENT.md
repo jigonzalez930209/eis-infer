@@ -308,6 +308,56 @@ baseline (`24fb7709…`). Scorecards are in
   * The choice is the author's. Tier 2 (V1, V2, ST3) runs on both, on the
     same binary.
 
+### Tier 2 on the mirror machine (2026-11-07)
+
+Same binary (`48f29e85…`), paired with the baseline. Scorecards:
+`development/scorecards/{c7q2,c7g2}/compare-{baseline,c5}.json`.
+
+| tier 2 | **c7q2 (QAICc)** | c7g2 (floor 0.5) |
+| --- | ---: | ---: |
+| V1 E1 Top-1 (200), lower bound | **165 vs 146, 0.041** | 160 vs 146, 0.013 |
+| V2 E1 Top-1 (200), lower bound | **159 vs 143, 0.018** | 159 vs 143, 0.018 |
+| V1 E3 correct/total (Wilson lower bound) | 67/69 (0.900) | 67/69 (0.900) |
+| V2 E3 correct/total (Wilson lower bound) | 56/62 (0.805) | 58/64 (0.810) |
+| V1 / V2 E4 (78) | 2 / 7 | 2 / 7 |
+| V1 / V2 E5 sensitivity, false `DataInvalid` | 0.81, 0.036 / 0.83, 0.025 | same |
+| V1 / V2 E8 sensitivity, false flags | 1.00, 0 / 0.98, 0 | same |
+| **ST3 E2 stable (60) vs baseline 26** | **36, p = 0.021 (pass)** | 33, p = 0.072 (**fail**) |
+
+* **c7q2 passes every tier-2 gate.** E2 on ST3 is the strongest so far
+  (15 gained, 5 lost). c7g2 fails E2.
+* **This confirms the author's choice of c7q (2026-11-06).** c7g is
+  dropped.
+
+### c7r — adequacy before parsimony, and the 33 unanswered U3 runs (2026-11-07)
+
+**Diagnosis of the 33 U3 runs that c7q2 leaves unanswered.**
+
+| cause | runs | verdict |
+| --- | ---: | --- |
+| nasa-pcoe: Re rises with frequency while Im stays negative; Lin-KK reaches only 5 % even with as many terms as points | 13 | honest abstention (data physically inconsistent) |
+| Lin-KK fails elsewhere: real drift (ammonia, zhu VIII, F = 524) or high noise (skin) | 6 | honest. pyimpspec Lin-KK also fails on the five checked, with relative RMS 0.47–5.5 (ours 0.34–0.78) |
+| Lin-KK itself at 8.6–9.5 % (`approximation_limited`): cavallaro 3, wisconsin 1 | 4 | honest |
+| training subset insufficient: buchicchio 14-point spectra at 2.56 points per decade; tissue spectra of 10 and 9 points | 8 | honest; the 9-point spectrum is now a `Rejected` with `train_too_few_points` (`cf5e863`) instead of an engine error |
+| non-identifiable: ammonia 150C, listeria rep2 | 2 | honest |
+| zhu III-0011: the parsimony-preferred `R0-p(R1,W1)` fits at 0.110, above the 0.100 limit, while `R0-p(R1,CPE1)-W1` fits at 0.095 and is the AICc best | 1 | **engine defect, fixed** |
+
+**The fix (`3cd41bd`, `decision/mod.rs`).** The parsimony tie-break still
+orders the identifiable candidates. If the preferred one fits above the
+acceptance limit, the first identifiable candidate that fits is selected,
+and a warning records it. Before, the run was rejected even though a
+fitting identifiable model existed. Unit test
+`an_inadequate_preferred_model_yields_to_an_identifiable_one_that_fits`.
+End to end, zhu III-0011 is now `Qualified`, `R0-p(R1,CPE1)-W1`, test RMSE
+0.036.
+
+**Expected effect.** An offline simulation on the stored c7q2 outputs gives
+U3 +1, with M3 and S3 unchanged, so U3 should reach 118/150 = 0.787.
+**The honest ceiling of U3 coverage is therefore about 0.79**, just below
+the 0.80–0.85 target. Every other unanswered run is a justified abstention.
+Tier 1 of `c7r` (c7q + split fix + adequacy rule, `--nominal-small-sample`,
+binary `927483b6…`) is running to confirm this.
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,

@@ -1,0 +1,161 @@
+{
+ "V1": {
+  "E1": {
+   "population": 200,
+   "candidate_top1_truth": 160,
+   "baseline_top1_truth": 161,
+   "difference": -0.0050000000000000044,
+   "ci95": [
+    -0.045554527374187616,
+    0.03536843082427772
+   ],
+   "gate": true,
+   "mcnemar": {
+    "gained": 7,
+    "lost": 8,
+    "p_better": 0.6964,
+    "p_worse": 0.5
+   }
+  },
+  "E3": {
+   "resolved": 69,
+   "correct": 67,
+   "wilson95": [
+    0.9003341623693445,
+    0.9920147973076358
+   ],
+   "gate": true
+  },
+  "E4": {
+   "population": 78,
+   "resolved": 2,
+   "rate": 0.02564102564102564,
+   "gate": true
+  },
+  "E5": {
+   "drift": 52,
+   "detected": 42,
+   "sensitivity": 0.8076923076923077,
+   "kk_consistent": 278,
+   "false_data_invalid": 10,
+   "false_rate": 0.03597122302158273,
+   "gate": true
+  },
+  "E8": {
+   "exact": 52,
+   "flagged": 52,
+   "sensitivity": 1.0,
+   "noisy": 278,
+   "false_flag": 0,
+   "false_rate": 0.0,
+   "gate": true
+  },
+  "top5_in_kk": [
+   188,
+   188
+  ],
+  "ref": {
+   "E3": {
+    "resolved": 34,
+    "correct": 33
+   },
+   "E4": {
+    "resolved": 1
+   },
+   "E5": {
+    "detected": 0
+   },
+   "E8": {
+    "flagged": 52
+   }
+  }
+ },
+ "V2": {
+  "E1": {
+   "population": 200,
+   "candidate_top1_truth": 159,
+   "baseline_top1_truth": 159,
+   "difference": 0.0,
+   "ci95": [
+    -0.0458517797450228,
+    0.0458517797450228
+   ],
+   "gate": true,
+   "mcnemar": {
+    "gained": 10,
+    "lost": 10,
+    "p_better": 0.5881,
+    "p_worse": 0.5881
+   }
+  },
+  "E3": {
+   "resolved": 64,
+   "correct": 58,
+   "wilson95": [
+    0.810171204003544,
+    0.9563217474148016
+   ],
+   "gate": true
+  },
+  "E4": {
+   "population": 78,
+   "resolved": 7,
+   "rate": 0.08974358974358974,
+   "gate": true
+  },
+  "E5": {
+   "drift": 52,
+   "detected": 43,
+   "sensitivity": 0.8269230769230769,
+   "kk_consistent": 278,
+   "false_data_invalid": 7,
+   "false_rate": 0.025179856115107913,
+   "gate": true
+  },
+  "E8": {
+   "exact": 52,
+   "flagged": 51,
+   "sensitivity": 0.9807692307692307,
+   "noisy": 278,
+   "false_flag": 0,
+   "false_rate": 0.0,
+   "gate": true
+  },
+  "top5_in_kk": [
+   187,
+   184
+  ],
+  "ref": {
+   "E3": {
+    "resolved": 33,
+    "correct": 31
+   },
+   "E4": {
+    "resolved": 2
+   },
+   "E5": {
+    "detected": 0
+   },
+   "E8": {
+    "flagged": 51
+   }
+  }
+ },
+ "ST3": {
+  "population": 60,
+  "candidate_stable": 33,
+  "baseline_stable": 25,
+  "discordant": [
+   13,
+   5
+  ],
+  "p_one_sided": 0.048126220703125,
+  "gate": true,
+  "mcnemar": {
+   "gained": 13,
+   "lost": 5,
+   "p_better": 0.0481,
+   "p_worse": 0.9846
+  }
+ }
+}
