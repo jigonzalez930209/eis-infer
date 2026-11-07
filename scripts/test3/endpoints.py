@@ -170,8 +170,16 @@ def synthetic_endpoints(truth: dict[str, dict], candidate: dict[str, Run], basel
     return result
 
 
-def coverage_endpoint(candidate: dict[str, Run], baseline: dict[str, Run] | None) -> dict:
-    """E6 / E7 on a measured part (M or U)."""
+def coverage_endpoint(candidate: dict[str, Run], baseline: dict[str, Run] | None,
+                      superiority: bool = False) -> dict:
+    """E6 / E7 on a measured part (M or U).
+
+    By default the coverage gate is absolute (answered >= 0.90), as frozen for tests 3
+    and 4. With `superiority`, it is instead "answers more than the baseline, exact
+    one-sided McNemar p < 0.05": the test-4 E7 amendment of 2026-11-07
+    (`paper/protocols/test-4/DEVIATIONS.md`). The frozen gate is then still reported,
+    as `gate_as_frozen`.
+    """
     keys = sorted(candidate)
     answered = sum(candidate[key].answered for key in keys)
     errors = [candidate[key].test_relative_rmse for key in keys
@@ -179,12 +187,23 @@ def coverage_endpoint(candidate: dict[str, Run], baseline: dict[str, Run] | None
     median = statistics.median(errors) if errors else None
     out = {"population": len(keys), "answered": answered, "coverage": answered / len(keys),
            "median_test_relative_rmse": median}
-    gate = answered / len(keys) >= 0.90 and median is not None and median <= 8.9e-3
+    error_gate = median is not None and median <= 8.9e-3
+    absolute = answered / len(keys) >= 0.90
+    gate = absolute and error_gate
     if baseline is not None:
         assert set(baseline) == set(candidate)
         base_answered = sum(baseline[key].answered for key in keys)
         out["baseline_answered"] = base_answered
-        gate = gate and answered / len(keys) >= base_answered / len(keys) - 0.03
+        non_inferior = answered / len(keys) >= base_answered / len(keys) - 0.03
+        gate = gate and non_inferior
+        if superiority:
+            b, c, p = mcnemar_one_sided([(candidate[key].answered, baseline[key].answered) for key in keys])
+            out["answered_discordant"] = [b, c]
+            out["answered_p_one_sided"] = p
+            out["gate_as_frozen"] = gate
+            gate = answered > base_answered and p < 0.05 and non_inferior and error_gate
+    elif superiority:
+        raise ValueError("the superiority coverage gate needs the baseline")
     out["gate"] = gate
     return out
 

@@ -126,7 +126,13 @@ def run_set(binary: Path, tag: str, name: str, extra: list[str], workers: int) -
 
 def read(directory: Path, key: str) -> endpoints.Run:
     report = directory / "final_report.json"
-    return endpoints.read_run(key, report) if report.exists() else analyse.failed(key)
+    if report.exists():
+        return endpoints.read_run(key, report)
+    if (directory / "engine_error.txt").exists():
+        return analyse.failed(key)
+    # Neither a report nor an engine error: the run never happened (a reference that was
+    # not imported, or a set that was not run). Scoring it as a failure would be silent.
+    raise SystemExit(f"no output for {key} in {directory}: run the set or import the reference first")
 
 
 def load(tag: str, name: str) -> dict:
@@ -162,7 +168,8 @@ def score_set(name: str, tag: str, ref: str) -> dict:
                       for k in ("E3", "E4", "E5", "E8")}
         return out
     if name in ("M3", "U3"):
-        out = endpoints.coverage_endpoint(cand, base)
+        # E7 (U) uses the amended superiority gate (test-4 DEVIATIONS.md, 2026-11-07); E6 (M) is unchanged.
+        out = endpoints.coverage_endpoint(cand, base, superiority=name == "U3")
         out["mcnemar_answered"] = mcnemar([(cand[k].answered, base[k].answered) for k in sorted(cand)])
         errors = [base[k].test_relative_rmse for k in base if base[k].answered and base[k].test_relative_rmse]
         out["ref_median_test_relative_rmse"] = statistics.median(errors) if errors else None
