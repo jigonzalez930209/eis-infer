@@ -1,6 +1,6 @@
 {
   "manifest": "test-4",
-  "status": "frozen_unopened",
+  "status": "bound_unopened",
   "frozen_at": "2026-11-05T22:52:11+00:00",
   "repository_commit": "88b1225cd34f3a6c6b74f4028d5b08884734a005",
   "protocol": "paper/protocols/test-4/PROTOCOL.md",
@@ -8,8 +8,10 @@
   "seed": 311752086,
   "engines": {
     "baseline_binary_sha256": "24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec",
-    "candidate_binary_sha256": null,
-    "candidate_binding": "set by scripts/test3/bind.py --test test-4 in a separate commit before the opening"
+    "candidate_binary_sha256": "79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5",
+    "candidate_binding": "bound by scripts/test3/bind.py --test test-4",
+    "candidate_source_commit": "f848220fba10a885f65289bc1351c39797758da9",
+    "bound_at": "2026-11-07T13:03:41+00:00"
   },
   "synthetic": {
     "path": "paper/manifests/test-4/synthetic",
@@ -2238,5 +2240,14 @@
       "points": 60,
       "sha256": "7dc4a9a43d91e2e3fdbdc4f5949a589193d33e6a8a96fbb7e00bcb95fee7e37e"
     }
-  ]
+  ],
+  "analysis": {
+    "sha256": {
+      "scripts/test3/analyse.py": "548bebaf3e1ff56f5e5cbdae51b73d8223ac9ae1f93378d8789f9da2060bd538",
+      "scripts/test3/runs.py": "0796ce635bdc8104d07bec125fee50e112d8957b2d3474ca066dd1c06b75fcae",
+      "scripts/test3/endpoints.py": "6b9838b44c09a80ce4f022855fe6bf1cf74548d212b94bbe889fa4ae9a8b548b",
+      "scripts/evaluation/reports.py": "7ab35f9d300c173fba0c3885cffe1ebfe59f927c3bb991a14fd65f9fb9df9b3b"
+    },
+    "entry_point": "scripts/test3/analyse.py open --test test-4"
+  }
 }
