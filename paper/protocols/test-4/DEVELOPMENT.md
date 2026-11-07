@@ -265,6 +265,49 @@ points".
 S3 (330 runs) took 31–33 min for every variant. Whether this setting is
 faster than leaving the internal parallelism on was not measured.
 
+### Tier 1 on the mirror machine (2026-11-06)
+
+`scripts/test4/run_p2.sh` was run with `WORKERS=28`, binary `eis-p2-84b0b65`
+(SHA-256 `48f29e85…`, commit `84b0b65`). Every column is paired with the
+baseline (`24fb7709…`). Scorecards are in
+`development/scorecards/<tag>/`.
+
+| tier 1 | c7e2 | c7f2 (off) | c7g2 (floor 0.5) | c7h2 (correlated) | **c7q2 (QAICc)** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| E1 Top-1 (200), lower bound | 159, 0.046 | 141, −0.037 | 155, 0.029 | 152, 0.014 | **158, 0.045** |
+| E3 correct/total (Wilson lower bound) | 54/59 (0.816) | 51/55 (0.827) | 53/58 (0.814) | 51/55 (0.827) | 52/57 (0.811) |
+| E4 (78) | 3 | 1 | 3 | 1 | 3 |
+| E5 / E8 | 38/6, 51 | same | same | same | same |
+| M3 answered, median RMSE | 145, 5.86e-3 | 148, 5.30e-3 | 148, 5.38e-3 | 145, 5.86e-3 | **148, 5.48e-3** |
+| U3 answered, median RMSE | 113, 9.16e-3 | 121, 7.21e-3 | 121, 7.51e-3 | 113, 9.03e-3 | **117, 7.21e-3** |
+| U3 answered vs baseline, gained/lost | 11/5 | — | 14/0 (p = 0.0001) | — | 11/1 (p = 0.003) |
+| U3 paired RMSE ratio, median | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+**What this establishes.**
+* **c7e2 reproduces c7e exactly** (159; M3 145, 5.86e-3; U3 113, 9.16e-3).
+  The rebuild and the scripts are faithful.
+* **The diagnosis of `docs/ENGINE_STRATEGY.md` §2 holds.**
+  * Removing only the `n_eff` small-sample correction (c7q2) recovers 4 U3
+    spectra and brings the U3 RMSE back to 7.21e-3.
+  * It keeps 158 of the 159 E1 hits.
+  * The paired RMSE ratio is 1.000 everywhere, so the error moved by
+    composition only.
+* **c7h2 (correlated only) is rejected.** Real spectra are correlated, so it
+  behaves like c7e on U3 (9.03e-3, above the gate).
+* **c7f2 (off) is rejected.** It loses 18 E1 hits. Its lower bound,
+  −0.037, passes the gate but leaves little margin.
+* **Two variants pass every tier-1 rule:**
+  * c7q2: E1 158, U3 RMSE 7.21e-3, U3 answered 117;
+  * c7g2: E1 155, U3 RMSE 7.51e-3, U3 answered 121.
+
+  Either one passes E1, E3, E4, E5, E6 and E8, and the E7 RMSE. **E7 coverage
+  (0.78 and 0.81 against 0.90) is the only gate that still fails.**
+* **c7q against c7g.**
+  * c7q is the textbook QAICc, with no tuned constant, and has the higher E1.
+  * c7g answers 4 more U3 spectra, through an empirical floor.
+  * The choice is the author's. Tier 2 (V1, V2, ST3) runs on both, on the
+    same binary.
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,

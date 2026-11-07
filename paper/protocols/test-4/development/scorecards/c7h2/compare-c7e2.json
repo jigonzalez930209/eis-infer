@@ -1,0 +1,113 @@
+{
+ "S3": {
+  "E1": {
+   "population": 200,
+   "candidate_top1_truth": 152,
+   "baseline_top1_truth": 159,
+   "difference": -0.03500000000000003,
+   "ci95": [
+    -0.06488883673749003,
+    -0.006961374247234784
+   ],
+   "gate": false,
+   "mcnemar": {
+    "gained": 0,
+    "lost": 7,
+    "p_better": 1.0,
+    "p_worse": 0.0078
+   }
+  },
+  "E3": {
+   "resolved": 55,
+   "correct": 51,
+   "wilson95": [
+    0.8274005992784393,
+    0.9713559397669594
+   ],
+   "gate": true
+  },
+  "E4": {
+   "population": 78,
+   "resolved": 1,
+   "rate": 0.01282051282051282,
+   "gate": true
+  },
+  "E5": {
+   "drift": 52,
+   "detected": 38,
+   "sensitivity": 0.7307692307692307,
+   "kk_consistent": 278,
+   "false_data_invalid": 6,
+   "false_rate": 0.02158273381294964,
+   "gate": true
+  },
+  "E8": {
+   "exact": 52,
+   "flagged": 51,
+   "sensitivity": 0.9807692307692307,
+   "noisy": 278,
+   "false_flag": 0,
+   "false_rate": 0.0,
+   "gate": true
+  },
+  "top5_in_kk": [
+   177,
+   181
+  ],
+  "ref": {
+   "E3": {
+    "resolved": 59,
+    "correct": 54
+   },
+   "E4": {
+    "resolved": 3
+   },
+   "E5": {
+    "detected": 38
+   },
+   "E8": {
+    "flagged": 51
+   }
+  }
+ },
+ "M3": {
+  "population": 150,
+  "answered": 145,
+  "coverage": 0.9666666666666667,
+  "median_test_relative_rmse": 0.005862869879404639,
+  "baseline_answered": 145,
+  "gate": true,
+  "mcnemar_answered": {
+   "gained": 0,
+   "lost": 0,
+   "p_better": 1.0,
+   "p_worse": 1.0
+  },
+  "ref_median_test_relative_rmse": 0.005862869879404639,
+  "paired_rmse_ratio_median": 1.0,
+  "resolved": [
+   1,
+   1
+  ]
+ },
+ "U3": {
+  "population": 150,
+  "answered": 113,
+  "coverage": 0.7533333333333333,
+  "median_test_relative_rmse": 0.009034078912493724,
+  "baseline_answered": 113,
+  "gate": false,
+  "mcnemar_answered": {
+   "gained": 0,
+   "lost": 0,
+   "p_better": 1.0,
+   "p_worse": 1.0
+  },
+  "ref_median_test_relative_rmse": 0.00915723025292427,
+  "paired_rmse_ratio_median": 1.0,
+  "resolved": [
+   8,
+   11
+  ]
+ }
+}
