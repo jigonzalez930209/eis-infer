@@ -147,6 +147,10 @@ opening".
   * Driver: `run_all.sh`, the final-eval driver with the mirror path
     changed: `run_queues.sh`, then `run_queue5.sh`, both under
     `guarded_queue.sh`.
+  * Since 17:57 UTC it runs with `EIS_GUARD_CPU_PCT=2800` and
+    `RAYON_NUM_THREADS=10`, about 97 % CPU. Results do not depend on the
+    thread count: the reports are byte-identical with this binary at 1, 4,
+    8 and 14 threads.
   * Logs: `logs/queues.log` and `logs/run_all.log`. `logs/run_all.done`
     marks the end.
   * It is resumable: re-running `run_all.sh` skips finished outputs.
