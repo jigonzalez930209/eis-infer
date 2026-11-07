@@ -115,8 +115,10 @@ pub struct AnalysisConfig {
     #[serde(default = "default_effective_fraction_floor")]
     pub effective_fraction_floor: f64,
     /// AICc small-sample correction on the nominal `n` (QAICc) instead of
-    /// `n_eff` (`eis_fit::FitConfig::nominal_small_sample`).
-    #[serde(default)]
+    /// `n_eff` (`eis_fit::FitConfig::nominal_small_sample`). On by default:
+    /// the correction on `n_eff` gives an infinite AICc to every model with
+    /// `k >= n_eff - 1` on short spectra and discards them.
+    #[serde(default = "default_true")]
     pub nominal_small_sample: bool,
     /// Decide the identifiability of the models within 8 AICc units of the
     /// best by the profile likelihood instead of the local standard error
@@ -212,7 +214,7 @@ impl AnalysisConfig {
             nesting_repair: true,
             effective_sample: EffectiveSample::default(),
             effective_fraction_floor: default_effective_fraction_floor(),
-            nominal_small_sample: false,
+            nominal_small_sample: true,
             profile_primary: true,
             max_elements: 10,
             disabled_sources: Vec::new(),
