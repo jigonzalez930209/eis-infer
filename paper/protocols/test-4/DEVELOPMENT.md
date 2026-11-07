@@ -339,7 +339,7 @@ Same binary (`48f29e85…`), paired with the baseline. Scorecards:
 | Lin-KK fails elsewhere: real drift (ammonia, zhu VIII, F = 524) or high noise (skin) | 6 | honest. pyimpspec Lin-KK also fails on the five checked, with relative RMS 0.47–5.5 (ours 0.34–0.78) |
 | Lin-KK itself at 8.6–9.5 % (`approximation_limited`): cavallaro 3, wisconsin 1 | 4 | honest |
 | training subset insufficient: buchicchio 14-point spectra at 2.56 points per decade; tissue spectra of 10 and 9 points | 8 | honest; the 9-point spectrum is now a `Rejected` with `train_too_few_points` (`cf5e863`) instead of an engine error |
-| non-identifiable: ammonia 150C, listeria rep2 | 2 | honest |
+| non-identifiable: ammonia 150C (listeria rep2 is non-identifiable too, but is counted above under cavallaro) | 1 | honest |
 | zhu III-0011: the parsimony-preferred `R0-p(R1,W1)` fits at 0.110, above the 0.100 limit, while `R0-p(R1,CPE1)-W1` fits at 0.095 and is the AICc best | 1 | **engine defect, fixed** |
 
 **The fix (`3cd41bd`, `decision/mod.rs`).** The parsimony tie-break still
