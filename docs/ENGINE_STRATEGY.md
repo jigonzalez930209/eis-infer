@@ -149,7 +149,7 @@ cause, what is honest:
 
 | cause (runs) | honest fix | coverage effect | status |
 | --- | --- | --- | --- |
-| engine error "a frequency split needs at least 10 points" (1) | return a structured `Rejected` with a reason | none; robustness | proposal, must do |
+| engine error "a frequency split needs at least 10 points" (1) | return a structured `Rejected` with a reason | none; robustness | **done** 2026-11-06: the split no longer refuses short spectra, and `train_too_few_points` rejects them |
 | training subset insufficient after the 20 % split (8; U3 has spectra of 9 points) | none within the endpoint: a 9-point spectrum cannot spare 20 % and still validate. As a product feature, answer on the full spectrum in a separate state `AnsweredUnvalidated`, which the endpoint counts as unanswered | none on E7 | proposal (product) |
 | Lin-KK / QC failure (13, mostly nasa-pcoe) | first check whether the data are invalid. If they are, abstaining is correct and is the engine's value. The robust IRLS Lin-KK exists (`KkConfig::robust`, off). Test it on these 13 and on the S3 drift stratum: E5 must keep sensitivity ≥ 0.70 and false `DataInvalid` ≤ 0.05 | a few runs, only if the failures come from outliers | proposal, diagnose first |
 | best fit above 10 % relative RMSE (~15) | classify each run by Lin-KK RMSE against best-fit RMSE. If Lin-KK fits at noise level but no circuit does, either the library lacks the shape or the optimiser missed it (check with more starts). Then add a missing element family the domain needs, if one is found, and nothing else | some, if a missing family exists | proposal, diagnose first |

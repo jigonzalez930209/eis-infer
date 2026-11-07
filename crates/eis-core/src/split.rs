@@ -67,9 +67,11 @@ impl FrequencySplitPlan {
     ///
     /// # Errors
     ///
-    /// Returns an error when fewer than 10 points are available, when the
-    /// fraction is not strictly between 0 and 1, or when the resulting
-    /// training or test set would be empty.
+    /// Returns an error when the fraction is not strictly between 0 and 1,
+    /// or when the resulting training or test set would be empty. A short
+    /// spectrum still gets a plan: whether its training subset can support a
+    /// fit is the policy of `eis_fit::quality::assess_train_sufficiency`
+    /// (`train_too_few_points`), which rejects the run with a reason.
     pub fn new(point_count: usize, scheme: SplitScheme, fraction: f64) -> Result<Self, String> {
         Self::with_seed(point_count, scheme, fraction, 0)
     }
@@ -88,9 +90,6 @@ impl FrequencySplitPlan {
         fraction: f64,
         seed: u64,
     ) -> Result<Self, String> {
-        if point_count < 10 {
-            return Err("a frequency split needs at least 10 points".to_string());
-        }
         if !(0.0 < fraction && fraction < 1.0) {
             return Err("the held-out fraction must be in (0, 1)".to_string());
         }
@@ -129,8 +128,8 @@ impl FrequencySplitPlan {
     ///
     /// # Errors
     ///
-    /// Fails when there are fewer than 10 points, when a frequency is not
-    /// finite and positive, or when the resulting train or test set is empty.
+    /// Fails when a frequency is not finite and positive, or when the
+    /// resulting train or test set is empty.
     pub fn from_frequencies(
         frequencies_hz: &[f64],
         scheme: SplitScheme,
@@ -139,9 +138,6 @@ impl FrequencySplitPlan {
     ) -> Result<Self, String> {
         if scheme != SplitScheme::LeaveOneDecadeOut {
             return Self::with_seed(frequencies_hz.len(), scheme, fraction, seed);
-        }
-        if frequencies_hz.len() < 10 {
-            return Err("a frequency split needs at least 10 points".to_string());
         }
         if !(0.0 < fraction && fraction < 1.0) {
             return Err("the held-out fraction must be in (0, 1)".to_string());
