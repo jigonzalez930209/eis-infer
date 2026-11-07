@@ -381,6 +381,17 @@ binary `927483b6…` from `3cd41bd`). Scorecards are in
     abstention (table above).
   * E7 coverage is the only gate that still fails.
 
+**Tier 2 of c7r (2026-11-07).** The result is identical to c7q2, spectrum
+by spectrum:
+* V1: E1 165 vs 146 (lower bound 0.041); E3 67/69 (0.900); E4 2; E5 42
+  detected, 10 false; E8 52, 0 false.
+* V2: E1 159 vs 143 (0.018); E3 56/62 (0.805); E4 7; E5 43, 7 false; E8
+  51, 0 false.
+* ST3: E2 36/60 vs 26, p = 0.021, which passes. There are 0 discordant
+  runs against c7q2.
+
+**Every gate except E7 coverage passes on tiers 1 and 2.**
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,
