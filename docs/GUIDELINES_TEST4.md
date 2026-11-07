@@ -122,6 +122,30 @@ below 0.90 for both, so §3 (the author's decision) is still needed.
     * rebuild c7r on the evaluation machine;
     * bind the binary and analysis hashes, push, and open.
 
+### Result 2026-11-07: test 4 opened, candidate adopted
+
+Opened once (13:04–15:57 UTC). Every primary gate passes, so c7r
+(`79d228d6…`, commit `f848220`) becomes the paper's engine (§7).
+* E1: 156 vs 141 of 200.
+* E2: 43 vs 27 of 60, p = 0.0008.
+* E3: 59/65, lower bound 0.813.
+* E4: 2/78.
+* E5: 41/52 detected, 10/278 false.
+* E6: 146/150, RMSE 5.66e-3.
+* E7: 114 vs 104 of 150, p = 0.001, RMSE 6.11e-3. It fails the gate as
+  frozen (0.76 < 0.90).
+* E8: 51/52 flagged, 0/278 false.
+
+The full table is in `paper/protocols/test-4/DEVELOPMENT.md`, "The
+opening".
+
+**What remains:**
+* re-run the paper's evaluation with the adopted engine;
+* update the engine hash and every number in the manuscript;
+* write tests 3 and 4 into the manuscript (§2.8, §3.8, Limitations), with
+  the E7 amendment disclosed;
+* regenerate the PDFs and `submission/`.
+
 ## 2. Experiments, in priority order
 
 Change one thing at a time, and give every build a new tag (`eis-c7f`,
