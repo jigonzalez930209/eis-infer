@@ -140,7 +140,23 @@ The full table is in `paper/protocols/test-4/DEVELOPMENT.md`, "The
 opening".
 
 **What remains:**
-* re-run the paper's evaluation with the adopted engine;
+* re-run the paper's evaluation with the adopted engine. **Running since
+  2026-11-07 17:20 UTC.**
+  * Mirror `~/github/eis-infer-c7r-eval`, built by `setup_mirror.py` with
+    `--binary .../eis-candidate-test4` (`79d228d6…`).
+  * Driver: `run_all.sh`, the final-eval driver with the mirror path
+    changed: `run_queues.sh`, then `run_queue5.sh`, both under
+    `guarded_queue.sh`.
+  * Logs: `logs/queues.log` and `logs/run_all.log`. `logs/run_all.done`
+    marks the end.
+  * It is resumable: re-running `run_all.sh` skips finished outputs.
+  * The baseline run took about 8 h. The adopted engine is about 5× slower.
+  * When it ends, import with `scripts/campaigns_v03/import_evidence.py
+    --mirror ~/github/eis-infer-c7r-eval --check`, then `--write`, then
+    run the `DERIVED` scripts.
+* The manuscript is a snapshot of the adopted engine only. It has no
+  development history, and its negative results are the current engine's
+  own.
 * update the engine hash and every number in the manuscript;
 * write tests 3 and 4 into the manuscript (§2.8, §3.8, Limitations), with
   the E7 amendment disclosed;
