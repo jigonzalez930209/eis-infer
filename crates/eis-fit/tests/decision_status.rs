@@ -467,3 +467,33 @@ fn parsimony_promotion_never_drops_diffusion() {
     assert_eq!(ranked[0].name, "truth", "{ranked:?}");
     assert_eq!(ranked[1].name, "promoted", "{ranked:?}");
 }
+
+#[test]
+fn an_inadequate_preferred_model_yields_to_an_identifiable_one_that_fits() {
+    // The simpler model ranks first (same RSS, fewer parameters) but fits
+    // above the 10 % limit; the larger identifiable model fits below it.
+    let simple = fit("R0-p(R1,C1)", &[5.0, 90.0, 3e-4], 0.11, true);
+    let larger = fit("R0-p(R1,C1)-p(R2,C2)", &[5.0, 90.0, 3e-4, 40.0, 1e-2], 0.095, true);
+    let ranked = rank_candidates(
+        &[
+            Candidate {
+                name: "simple",
+                fit: &simple,
+            },
+            Candidate {
+                name: "larger",
+                fit: &larger,
+            },
+        ],
+        false,
+        eis_fit::stats::PARSIMONY_DELTA_AICC,
+    );
+    assert_eq!(ranked[0].name, "simple");
+    let decision = decide(&ranked, &DecisionConfig::default());
+    assert_eq!(decision.selected.as_deref(), Some("larger"), "{decision:?}");
+    assert_eq!(decision.status, DecisionStatus::Qualified);
+    assert!(decision
+        .warnings
+        .iter()
+        .any(|warning| warning.contains("fits above the acceptance limit")));
+}
