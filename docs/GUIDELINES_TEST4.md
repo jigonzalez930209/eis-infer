@@ -111,10 +111,16 @@ below 0.90 for both, so §3 (the author's decision) is still needed.
 * **Next steps.**
   * Tier 2 of c7r: **done**, identical to c7q2. All gates pass, ST3 36/60
     (p = 0.021).
-  * Tier 3 (dev-A, dev-B): running.
-  * Then tier 3 (dev-A, dev-B).
-  * Then the E7 amendment in `DEVIATIONS.md`, which needs the author's yes
-    before binding.
+  * Tier 3: **done**. dev-A 44/50 vs 33 (p = 0.0017); dev-B 39/50 vs 25
+    (p = 0.0003).
+  * E7 amendment: **adopted by the author** (superiority over the baseline,
+    `DEVIATIONS.md` 2026-11-07). c7r passes it on U3 (118 vs 107,
+    p = 0.0005).
+  * **Remaining, each only with the author's yes:**
+    * generalise `scripts/test3/{bind,analyse}.py` to `--test test-4`, with
+      E7 through `coverage_endpoint(..., superiority=True)`;
+    * rebuild c7r on the evaluation machine;
+    * bind the binary and analysis hashes, push, and open.
 
 ## 2. Experiments, in priority order
 

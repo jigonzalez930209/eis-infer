@@ -392,6 +392,30 @@ by spectrum:
 
 **Every gate except E7 coverage passes on tiers 1 and 2.**
 
+**Tier 3 of c7r (2026-11-07): E2 on dev-A and dev-B, 50 spectra × 11 seeds
+each.**
+
+| set | c7r stable | baseline stable | gained/lost | p (one-sided) |
+| --- | ---: | ---: | --- | ---: |
+| dev-A (`lg3500-cathode-eis`) | **44** | 33 | 12/1 | 0.0017 |
+| dev-B (`zenodo-21700-eis`) | **39** | 25 | 15/1 | 0.0003 |
+
+* The baseline reference for dev-A did not exist on this machine. It was run
+  here with `dev_stability.py`, using the same rebuilt baseline (`84fa93e4…`)
+  as dev-B. Its metadata are in `development/scorecards/baseline-A/`. It gives
+  33/50, the same count as c5.
+* **A fix in `score.py`.** The first comparison read the missing reference as
+  50 failed runs. Since 11 empty selections agree with each other, all 50
+  counted as stable, so c7r appeared to "lose 6".
+  * `score.py` now refuses to score a run that has neither a report nor an
+    `engine_error.txt`.
+  * Every stored scorecard was re-scored, and none had a missing run.
+
+**c7r passes every development gate on all three tiers.** Under the E7
+amendment (`DEVIATIONS.md`, 2026-11-07), U3 gives 118 against 107: 11 gained,
+0 lost, p = 0.0005, RMSE 7.83e-3. The frozen absolute gate (≥ 0.90) still
+fails, and is reported as `gate_as_frozen`.
+
 ## Rejected
 
 * **Non-converged fits inside the support window as competitors.** Offline,
