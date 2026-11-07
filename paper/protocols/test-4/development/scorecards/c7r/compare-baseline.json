@@ -96,7 +96,13 @@
   "coverage": 0.7866666666666666,
   "median_test_relative_rmse": 0.007833718263821964,
   "baseline_answered": 107,
-  "gate": false,
+  "answered_discordant": [
+   11,
+   0
+  ],
+  "answered_p_one_sided": 0.00048828125,
+  "gate_as_frozen": false,
+  "gate": true,
   "mcnemar_answered": {
    "gained": 11,
    "lost": 0,
@@ -267,6 +273,40 @@
    "lost": 5,
    "p_better": 0.0207,
    "p_worse": 0.9941
+  }
+ },
+ "DA": {
+  "population": 50,
+  "candidate_stable": 44,
+  "baseline_stable": 33,
+  "discordant": [
+   12,
+   1
+  ],
+  "p_one_sided": 0.001708984375,
+  "gate": true,
+  "mcnemar": {
+   "gained": 12,
+   "lost": 1,
+   "p_better": 0.0017,
+   "p_worse": 0.9999
+  }
+ },
+ "DB": {
+  "population": 50,
+  "candidate_stable": 39,
+  "baseline_stable": 25,
+  "discordant": [
+   15,
+   1
+  ],
+  "p_one_sided": 0.0002593994140625,
+  "gate": true,
+  "mcnemar": {
+   "gained": 15,
+   "lost": 1,
+   "p_better": 0.0003,
+   "p_worse": 1.0
   }
  }
 }

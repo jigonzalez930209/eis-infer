@@ -1,0 +1,36 @@
+{
+ "DA": {
+  "population": 50,
+  "candidate_stable": 44,
+  "baseline_stable": 33,
+  "discordant": [
+   12,
+   1
+  ],
+  "p_one_sided": 0.001708984375,
+  "gate": true,
+  "mcnemar": {
+   "gained": 12,
+   "lost": 1,
+   "p_better": 0.0017,
+   "p_worse": 0.9999
+  }
+ },
+ "DB": {
+  "population": 50,
+  "candidate_stable": 39,
+  "baseline_stable": 25,
+  "discordant": [
+   15,
+   1
+  ],
+  "p_one_sided": 0.0002593994140625,
+  "gate": true,
+  "mcnemar": {
+   "gained": 15,
+   "lost": 1,
+   "p_better": 0.0003,
+   "p_worse": 1.0
+  }
+ }
+}
