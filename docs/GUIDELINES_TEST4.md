@@ -73,6 +73,22 @@ restarted). The V1/V2 draws are now in the repo
    pass. If none passes, implement P2.3 (`n_eff` only in the penalty).
 5. Then P3 and P4 as below.
 
+### Update 2026-11-06 (mirror machine): tier 1 of P1/P2 done
+
+`run_p2.sh` finished. Full table: `DEVELOPMENT.md`, "Tier 1 on the mirror
+machine".
+
+| variant | E1 (lower bound) | U3 answered, RMSE | verdict |
+| --- | --- | --- | --- |
+| c7e2 | 159 (0.046) | 113, 9.16e-3 | = c7e; fails E7 RMSE |
+| c7q2 (QAICc) | 158 (0.045) | 117, 7.21e-3 | **passes tier 1** |
+| c7g2 (floor 0.5) | 155 (0.029) | 121, 7.51e-3 | **passes tier 1** |
+| c7h2 (correlated) | 152 (0.014) | 113, 9.03e-3 | rejected |
+| c7f2 (off) | 141 (−0.037) | 121, 7.21e-3 | rejected (E1 −18) |
+
+**Now.** Tier 2 (V1, V2, ST3) runs on c7q2 and c7g2. E7 coverage stays
+below 0.90 for both, so §3 (the author's decision) is still needed.
+
 ## 2. Experiments, in priority order
 
 Change one thing at a time, and give every build a new tag (`eis-c7f`,
