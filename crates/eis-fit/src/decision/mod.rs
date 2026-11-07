@@ -264,7 +264,18 @@ pub fn decide_with_noise(
         );
     }
     let winner = valid[0];
-    let best_identifiable = identifiable[0];
+    // Adequacy before parsimony: the parsimony tie-break may rank a simpler
+    // identifiable model first even when it fits above the acceptance limit
+    // and a larger identifiable one within reach fits below it (zhu-zenodo,
+    // U3: `R0-p(R1,W1)` at 0.110 ahead of `R0-p(R1,CPE1)-W1` at 0.095, which
+    // is also the AICc best). An inadequate model is not a parsimonious
+    // explanation, so the first identifiable candidate that fits is chosen.
+    let preferred_identifiable = identifiable[0];
+    let best_identifiable = identifiable
+        .iter()
+        .copied()
+        .find(|candidate| candidate.relative_rmse <= effective_max)
+        .unwrap_or(preferred_identifiable);
     // the winner's *topology* is the answer when its fit is
     // acceptable, even when its parameters are not identifiable. The
     // topology is the scientific claim; the parameter values are the
@@ -313,6 +324,17 @@ pub fn decide_with_noise(
         warnings.push(format!(
             "fit at the measurement noise level (relative RMSE {:.3}, threshold {:.3})",
             selection.relative_rmse, effective_max
+        ));
+    }
+    if selection.name == best_identifiable.name
+        && best_identifiable.name != preferred_identifiable.name
+    {
+        warnings.push(format!(
+            "the preferred identifiable candidate '{}' fits above the acceptance limit (relative RMSE {:.3}, threshold {:.3}); selected the first identifiable candidate that fits, '{}'",
+            preferred_identifiable.name,
+            preferred_identifiable.relative_rmse,
+            effective_max,
+            best_identifiable.name
         ));
     }
     if !winner.identifiable {
