@@ -109,7 +109,9 @@ below 0.90 for both, so §3 (the author's decision) is still needed.
     1.000.
   * S3 and M3 are identical to c7q2.
 * **Next steps.**
-  * Tier 2 of c7r (running).
+  * Tier 2 of c7r: **done**, identical to c7q2. All gates pass, ST3 36/60
+    (p = 0.021).
+  * Tier 3 (dev-A, dev-B): running.
   * Then tier 3 (dev-A, dev-B).
   * Then the E7 amendment in `DEVIATIONS.md`, which needs the author's yes
     before binding.
