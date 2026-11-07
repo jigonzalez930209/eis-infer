@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Opening and analysis of sealed test 3 (`paper/protocols/test-3/PROTOCOL.md`).
+"""Opening and analysis of a sealed test (`paper/protocols/<test>/PROTOCOL.md`, test 3 or 4).
 
-    EIS_MIRROR=<mirror> python3 scripts/test3/analyse.py open --candidate <eis> --workers 14
+    EIS_MIRROR=<mirror> python3 scripts/test3/analyse.py open --test test-4 --candidate <eis> --workers 28
 
 Before any run it checks:
 * the manifest is bound (`bind.py`) and was never opened;
@@ -16,12 +16,16 @@ It then runs both engines with the configuration of `runs.py` (§5):
 
 It computes the primary endpoints with `endpoints.py` (§6) and the secondary
 endpoints listed there, and writes:
-* `paper/evidence/test-3/summary.json`;
+* `paper/evidence/<test>/summary.json`;
 * `per_run.csv` and `stability.csv` in the same directory;
-* the opening record `paper/manifests/test-3-opened.json`.
+* the opening record `paper/manifests/<test>-opened.json`.
+
+For test 4, E7 uses the coverage gate amended on 2026-11-07 (superiority over
+the baseline, `paper/protocols/test-4/DEVIATIONS.md`); the frozen gate is
+reported with it as `gate_as_frozen`.
 
 It refuses to run twice. Engine outputs go to
-`$EIS_MIRROR/paper-evaluation/test-3/`, which must not exist yet.
+`$EIS_MIRROR/paper-evaluation/<test>/`, which must not exist yet.
 
 A run that exits with an error is kept as an unanswered run in the state
 `engine_error` (a new state: not `Resolved`, not answered), so one failing
@@ -48,12 +52,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import endpoints  # noqa: E402
 import runs  # noqa: E402
-from bind import ANALYSIS_FILES, MANIFEST, PROTOCOL, analysis_hashes, sha256  # noqa: E402
+from bind import ANALYSIS_FILES, TESTS, analysis_hashes, manifest_path, protocol_path, sha256  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-SYNTHETIC = ROOT / "paper" / "manifests" / "test-3" / "synthetic"
-OPENED = ROOT / "paper" / "manifests" / "test-3-opened.json"
-EVIDENCE = ROOT / "paper" / "evidence" / "test-3"
 ENGINES = ("candidate", "baseline")
 
 
@@ -64,12 +65,22 @@ def points_hash(points: list[tuple[str, str, str]]) -> str:
 
 # ---------------------------------------------------------------- checks
 
-def check(manifest: dict, binaries: dict[str, Path]) -> None:
-    if OPENED.exists():
-        raise SystemExit("test 3 was already opened; it runs once (a re-run is a replay)")
+def synthetic_dir(test: str) -> Path:
+    return ROOT / "paper" / "manifests" / test / "synthetic"
+
+
+def opened_path(test: str) -> Path:
+    return ROOT / "paper" / "manifests" / f"{test}-opened.json"
+
+
+def check(test: str, manifest: dict, binaries: dict[str, Path]) -> None:
+    if opened_path(test).exists():
+        raise SystemExit(f"{test} was already opened; it runs once (a re-run is a replay)")
     if manifest["status"] != "bound_unopened":
         raise SystemExit(f"manifest status is {manifest['status']!r}; run bind.py first")
-    if sha256(PROTOCOL) != manifest["protocol_sha256"]:
+    if manifest["protocol"] != f"paper/protocols/{test}/PROTOCOL.md":
+        raise SystemExit(f"the manifest names the protocol {manifest['protocol']!r}, not that of {test}")
+    if sha256(protocol_path(test)) != manifest["protocol_sha256"]:
         raise SystemExit("PROTOCOL.md changed since the freeze")
     if analysis_hashes() != manifest["analysis"]["sha256"]:
         changed = [name for name in ANALYSIS_FILES
@@ -81,7 +92,7 @@ def check(manifest: dict, binaries: dict[str, Path]) -> None:
         if sha256(path) != expected[engine]:
             raise SystemExit(f"the {engine} binary {path} differs from the bound one")
     for name, digest in manifest["synthetic"]["sha256"].items():
-        if sha256(SYNTHETIC / name) != digest:
+        if sha256(synthetic_dir(test) / name) != digest:
             raise SystemExit(f"sealed synthetic file {name} changed since the freeze")
 
 
@@ -219,18 +230,21 @@ def stability_secondary(engine: dict[str, list[endpoints.Run]]) -> dict:
 # ---------------------------------------------------------------- opening
 
 def open_test(args: argparse.Namespace) -> int:
+    test = args.test
     mirror = Path(os.environ["EIS_MIRROR"])
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    manifest_file = manifest_path(test)
+    evidence = ROOT / "paper" / "evidence" / test
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
     binaries = {"candidate": Path(args.candidate).resolve(),
                 "baseline": Path(args.baseline or mirror / "target" / "eval" / "eis").resolve()}
-    check(manifest, binaries)
-    work = mirror / "paper-evaluation" / "test-3"
+    check(test, manifest, binaries)
+    work = mirror / "paper-evaluation" / test
     if work.exists():
         raise SystemExit(f"{work} exists; the opening starts from an empty work directory")
     measured, items = measured_inputs(manifest, mirror, work / "inputs")
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    synthetic, truth = runs.synthetic_inputs(SYNTHETIC, work / "S")
+    synthetic, truth = runs.synthetic_inputs(synthetic_dir(test), work / "S")
     parts = {
         "M": {k: p for k, p in measured.items() if items[k]["part"] == "M"},
         "U": {k: p for k, p in measured.items() if items[k]["part"] == "U"},
@@ -252,7 +266,8 @@ def open_test(args: argparse.Namespace) -> int:
     primary = endpoints.synthetic_endpoints(truth, cand["S"], base["S"])
     primary["E2"] = endpoints.stability_endpoint(cand["stability"], base["stability"])
     primary["E6"] = endpoints.coverage_endpoint(cand["M"], base["M"])
-    primary["E7"] = endpoints.coverage_endpoint(cand["U"], base["U"])
+    # Test 4: E7 coverage by superiority over the baseline (DEVIATIONS.md, 2026-11-07).
+    primary["E7"] = endpoints.coverage_endpoint(cand["U"], base["U"], superiority=test == "test-4")
     primary = {key: primary[key] for key in sorted(primary)}
     adopted = all(value["gate"] for value in primary.values())
 
@@ -272,16 +287,16 @@ def open_test(args: argparse.Namespace) -> int:
     secondary["baseline"]["M"]["E6_as_candidate"] = endpoints.coverage_endpoint(base["M"], None)
     secondary["baseline"]["U"]["E7_as_candidate"] = endpoints.coverage_endpoint(base["U"], None)
 
-    manifest_sha256 = sha256(MANIFEST)
+    manifest_sha256 = sha256(manifest_file)
     summary = {
-        "test": "test-3", "manifest_sha256": manifest_sha256, "protocol_sha256": manifest["protocol_sha256"],
+        "test": test, "manifest_sha256": manifest_sha256, "protocol_sha256": manifest["protocol_sha256"],
         "binaries": {engine: {"path": str(path), "sha256": sha256(path)} for engine, path in binaries.items()},
         "started_at": started_at, "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "adopted": adopted, "failed_gates": [key for key, value in primary.items() if not value["gate"]],
         "primary": primary, "secondary": secondary,
     }
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    with (EVIDENCE / "per_run.csv").open("w", newline="") as handle:
+    evidence.mkdir(parents=True, exist_ok=True)
+    with (evidence / "per_run.csv").open("w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["part", "key", "engine", "answered", "state", "selected", "top5", "noise_free",
                          "test_relative_rmse", "truth", "stratum", "top1_truth", "seconds"])
@@ -294,7 +309,7 @@ def open_test(args: argparse.Namespace) -> int:
                                      " | ".join(run.top5), run.noise_free, run.test_relative_rmse,
                                      row.get("expression", ""), row.get("stratum", ""), hit,
                                      round(seconds[engine][part][key], 3)])
-    with (EVIDENCE / "stability.csv").open("w", newline="") as handle:
+    with (evidence / "stability.csv").open("w", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["key", "engine", "seed", "state", "selected", "canonical", "top5"])
         for engine in ENGINES:
@@ -302,9 +317,9 @@ def open_test(args: argparse.Namespace) -> int:
                 for seed, run in zip(runs.STABILITY_SEEDS, runs_):
                     writer.writerow([key, engine, seed, run.state, run.selected or "",
                                      endpoints.reports.canonical(run.selected or ""), " | ".join(run.top5)])
-    (EVIDENCE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    OPENED.write_text(json.dumps({
-        "manifest": "test-3", "opened": True, "opened_at": started_at,
+    (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    opened_path(test).write_text(json.dumps({
+        "manifest": test, "opened": True, "opened_at": started_at,
         "manifest_sha256": manifest_sha256, "adopted": adopted, "failed_gates": summary["failed_gates"],
     }, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"adopted": adopted, "failed_gates": summary["failed_gates"],
@@ -316,6 +331,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     o = sub.add_parser("open")
+    o.add_argument("--test", required=True, choices=TESTS)
     o.add_argument("--candidate", required=True)
     o.add_argument("--baseline", help="default: $EIS_MIRROR/target/eval/eis")
     o.add_argument("--workers", type=int, required=True)
