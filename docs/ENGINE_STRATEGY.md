@@ -153,7 +153,8 @@ cause, what is honest:
 | training subset insufficient after the 20 % split (8; U3 has spectra of 9 points) | none within the endpoint: a 9-point spectrum cannot spare 20 % and still validate. As a product feature, answer on the full spectrum in a separate state `AnsweredUnvalidated`, which the endpoint counts as unanswered | none on E7 | proposal (product) |
 | Lin-KK / QC failure (13, mostly nasa-pcoe) | first check whether the data are invalid. If they are, abstaining is correct and is the engine's value. The robust IRLS Lin-KK exists (`KkConfig::robust`, off). Test it on these 13 and on the S3 drift stratum: E5 must keep sensitivity ≥ 0.70 and false `DataInvalid` ≤ 0.05 | a few runs, only if the failures come from outliers | proposal, diagnose first |
 | best fit above 10 % relative RMSE (~15) | classify each run by Lin-KK RMSE against best-fit RMSE. If Lin-KK fits at noise level but no circuit does, either the library lacks the shape or the optimiser missed it (check with more starts). Then add a missing element family the domain needs, if one is found, and nothing else | some, if a missing family exists | proposal, diagnose first |
-| `n_eff` (8 of the 37, the c7 → c7b loss) | 1a / 1b / 1c above | up to 8 | being tested |
+| `n_eff` (8 of the 37, the c7 → c7b loss) | 1a / 1b / 1c above | up to 8 | **done**: QAICc (c7q) recovers 4 (U3 117) |
+| preferred identifiable model above the acceptance limit while a larger identifiable one fits (1, zhu III-0011) | select the first identifiable candidate that fits | +1 | **done** 2026-11-07 (`3cd41bd`) |
 
 * **Not acceptable for test 4: a descriptive fallback.** This means
   answering with a Voigt chain or DRT model when no circuit fits.
@@ -161,6 +162,11 @@ cause, what is honest:
     answered. In substance, it redefines "answered" from "a circuit" to "a
     curve".
   * It is a good product feature, if reported apart.
+* **Diagnosis done (2026-11-07).** Of the 33 U3 runs c7q leaves
+  unanswered, 32 are honest abstentions. The 13 nasa-pcoe runs are
+  physically inconsistent data. The 6 other Lin-KK failures are confirmed
+  by pyimpspec. The rest are Lin-KK at 8.6–9.5 %, too few training points,
+  or non-identifiable. The table is in `DEVELOPMENT.md`, "c7r".
 * **Realistic ceiling.** With 1a and the honest fixes, U3 coverage is
   probably 0.80–0.85. **0.90 is not reachable honestly.** The baseline
   itself answers 0.713. The gate came from earlier sets with other banks

@@ -89,6 +89,26 @@ machine".
 **Now.** Tier 2 (V1, V2, ST3) runs on c7q2 and c7g2. E7 coverage stays
 below 0.90 for both, so §3 (the author's decision) is still needed.
 
+### Update 2026-11-07: tier 2 done, c7q confirmed, adequacy fix
+
+| variant | V1 / V2 E1 | V1 / V2 E3 lower bound | ST3 E2 | verdict |
+| --- | --- | --- | --- | --- |
+| c7q2 | 165 / 159 | 0.900 / 0.805 | 36/60 vs 26, p = 0.021 | **passes tier 2** |
+| c7g2 | 160 / 159 | 0.900 / 0.810 | 33/60 vs 26, p = 0.072 | fails E2, dropped |
+
+* Of the 33 U3 runs c7q2 leaves unanswered, 32 are honest abstentions
+  (`DEVELOPMENT.md`, "c7r"). The remaining one, zhu III-0011, exposed a
+  decision defect, fixed in `3cd41bd`: a preferred model above the
+  acceptance limit now yields to an identifiable one that fits.
+* **The new candidate is c7r** (c7q + split fix + adequacy rule). It is
+  expected to answer 118/150 = 0.787 on U3, so the honest ceiling is
+  about 0.79.
+* **Next steps.**
+  * Tier 1, then tier 2, of c7r.
+  * Then tier 3 (dev-A, dev-B).
+  * Then the E7 amendment in `DEVIATIONS.md`, which needs the author's yes
+    before binding.
+
 ## 2. Experiments, in priority order
 
 Change one thing at a time, and give every build a new tag (`eis-c7f`,
