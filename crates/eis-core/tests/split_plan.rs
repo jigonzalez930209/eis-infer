@@ -28,7 +28,7 @@ fn the_hash_is_deterministic() {
 
 #[test]
 fn invalid_plans_are_rejected() {
-    assert!(FrequencySplitPlan::new(9, SplitScheme::Block, 0.2).is_err());
+    assert!(FrequencySplitPlan::new(2, SplitScheme::Block, 0.2).is_err());
     assert!(FrequencySplitPlan::new(41, SplitScheme::Block, 0.0).is_err());
     assert!(FrequencySplitPlan::new(41, SplitScheme::Block, 1.0).is_err());
 }
@@ -118,4 +118,13 @@ fn leave_one_decade_out_rejects_invalid_frequencies() {
         0
     )
     .is_err());
+}
+
+#[test]
+fn a_short_spectrum_still_gets_a_plan() {
+    // The sufficiency of the training subset is judged downstream
+    // (`assess_train_sufficiency`), not by refusing the split.
+    let plan = FrequencySplitPlan::new(9, SplitScheme::Interleaved, 0.2).unwrap();
+    assert_eq!(plan.train_indices.len() + plan.test_indices.len(), 9);
+    assert!(!plan.test_indices.is_empty() && !plan.train_indices.is_empty());
 }

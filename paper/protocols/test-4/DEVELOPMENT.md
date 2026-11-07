@@ -244,9 +244,22 @@ machine (`run_p2.sh`, tag `c7q2`). U3 inputs can now also be built from the
 public corpus (`scripts/test4/local_inputs.py`; all 150 match the frozen
 hashes).
 
-Not done: the engine error on the 9-point `tissue-bioimpedance` spectrum
-("a frequency split needs at least 10 points") still aborts the run instead of
-returning a `Rejected` report.
+**Fixed (mirror machine, 2026-11-06).** The 9-point `tissue-bioimpedance`
+spectrum aborted with the engine error "a frequency split needs at least 10
+points".
+* **Cause.** `FrequencySplitPlan` refused any spectrum with fewer than 10
+  points. That duplicated the policy of `assess_train_sufficiency`, which
+  already rejects a training subset with fewer than 10 points
+  (`train_too_few_points`), with a reason.
+* **Fix.** The split now builds a plan for any spectrum that leaves both a
+  training and a test set. Plans for 10 or more points are unchanged, and so
+  are their hashes.
+* **Result.** The run now returns `Rejected` with the reason
+  "quality control: spectrum unusable for fitting; train subset insufficient:
+  train_too_few_points" (7 training points, 2 test points).
+* **Effect on the gates.** E7 coverage does not change: the run was
+  unanswered before and still is. Only robustness improves.
+* **Not in the P1/P2 binary** (`eis-p2-84b0b65`). It enters the next build.
 
 **Run time.** With `RAYON_NUM_THREADS=1` and `--workers 12` on 12 threads,
 S3 (330 runs) took 31–33 min for every variant. Whether this setting is

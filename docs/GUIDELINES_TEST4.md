@@ -106,7 +106,7 @@ c7e leaves 37 U3 runs unanswered. Their causes:
 | cause | runs | lead |
 | --- | ---: | --- |
 | Lin-KK / QC failure | 13 | Check whether the failures are real (nasa-pcoe mixed-sign spectra, outliers) or come from the band limits. Accept only fixes that are physically justified. |
-| train subset insufficient / split | 8 | For short spectra, fall back to an unsplit analysis instead of rejecting. Then fix the engine error "a frequency split needs at least 10 points" (tissue-bioimpedance). |
+| train subset insufficient / split | 8 | For short spectra, fall back to an unsplit analysis instead of rejecting. The engine error "a frequency split needs at least 10 points" (tissue-bioimpedance) is fixed (2026-11-06): the run now ends `Rejected` with `train_too_few_points`. |
 | non-identifiable best candidate / poor fit | ~15 | Check whether a simpler identifiable circuit inside the support window could answer. This is a policy question: discuss with the author first. |
 
 By bank: nasa-pcoe 13, buchicchio 5, and 2–3 each in seven other banks.
