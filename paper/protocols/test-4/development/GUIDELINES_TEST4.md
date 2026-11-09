@@ -2,7 +2,7 @@
 
 These were written on 2026-11-06, when the runs were stopped.
 * Results and history: `paper/protocols/test-4/DEVELOPMENT.md`.
-* Machine setup and data: `docs/HANDOFF_TEST4.md`.
+* Machine setup and data: `paper/protocols/test-4/development/HANDOFF_TEST4.md`.
 
 ## 1. Where we are
 
@@ -34,7 +34,7 @@ its development values against the baseline (`24fb7709…`):
 
 ### Correction 2026-11-06: the premise of P1/P2 was wrong
 
-`docs/ENGINE_STRATEGY.md` §2 shows from the stored scorecards that `n_eff`
+`paper/protocols/test-4/development/ENGINE_STRATEGY.md` §2 shows from the stored scorecards that `n_eff`
 does not worsen prediction: the median paired RMSE ratio on commonly
 answered U3 spectra is 1.000 (c7b vs c5, c7e vs baseline). The U3 median
 moved because c7b answers 8 fewer spectra. The likely cause is the AICc
@@ -242,6 +242,6 @@ must be a deliberate, dated, pushed amendment, made before the binding.
 * **Log every experiment** in `DEVELOPMENT.md`, kept or rejected, with its
   numbers. Copy its scorecards into `development/scorecards/<tag>/`.
 * **Before long runs**, check `df -h /`; `target/debug` can be deleted.
-* **Binding and opening** follow `docs/HANDOFF_TEST4.md` §2.5. Push only with
+* **Binding and opening** follow `paper/protocols/test-4/development/HANDOFF_TEST4.md` §2.5. Push only with
   the author's yes.
 * **No co-author trailers** or assistant configuration in the repository.

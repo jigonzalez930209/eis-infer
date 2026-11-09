@@ -185,7 +185,7 @@ in `development/scorecards/<engine>/`.
 
 ## In progress — P1 and P2: tuning `n_eff` (2026-11-06, second machine)
 
-`docs/GUIDELINES_TEST4.md` P1 and P2. One binary carries every variant, so
+`paper/protocols/test-4/development/GUIDELINES_TEST4.md` P1 and P2. One binary carries every variant, so
 they share a SHA-256 and differ only in flags:
 * `--effective-sample always|correlated|off` (default `always`, = c7e);
 * `--effective-fraction-floor <f>` (default 0.2, = c7e).
@@ -229,7 +229,7 @@ are still to run. All counts are S3 (E1 population 200, E4 population 78).
   may behave like c7e on U3; c7g is the more likely to lower the RMSE.
 
 **Correction and c7q (QAICc), 2026-11-06.** The P1/P2 premise was wrong
-(`docs/ENGINE_STRATEGY.md` §2):
+(`paper/protocols/test-4/development/ENGINE_STRATEGY.md` §2):
 * the median paired U3 RMSE ratio is 1.000 for c7b vs c5 and for c7e vs the
   baseline; the U3 median moved because c7b answers 8 fewer spectra;
 * the AICc small-sample correction used `n_eff`; on S3, c7e-r discards 83
@@ -286,7 +286,7 @@ baseline (`24fb7709…`). Scorecards are in
 **What this establishes.**
 * **c7e2 reproduces c7e exactly** (159; M3 145, 5.86e-3; U3 113, 9.16e-3).
   The rebuild and the scripts are faithful.
-* **The diagnosis of `docs/ENGINE_STRATEGY.md` §2 holds.**
+* **The diagnosis of `paper/protocols/test-4/development/ENGINE_STRATEGY.md` §2 holds.**
   * Removing only the `n_eff` small-sample correction (c7q2) recovers 4 U3
     spectra and brings the U3 RMSE back to 7.21e-3.
   * It keeps 158 of the 159 E1 hits.
@@ -485,7 +485,7 @@ fails, and is reported as `gate_as_frozen`.
 
   By bank, nasa-pcoe accounts for 13.
 
-  See `docs/GUIDELINES_TEST4.md`.
+  See `paper/protocols/test-4/development/GUIDELINES_TEST4.md`.
 * **c7e tier 2.** Still to run:
   * V1 and V2, to check E1, E3 and E4 and the 0.10 threshold on new draws;
   * ST3, to confirm that E2 holds. The rule changes only the decision, not

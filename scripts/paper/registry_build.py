@@ -29,11 +29,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 REGISTRY = ROOT / "paper" / "results_registry.json"
 EVIDENCE = "paper/evidence"
-GENERATED_AT = "2026-11-05"
-# The engine commit whose `eval` build (SHA-256 24fb770971ed…) ran every
+GENERATED_AT = "2026-11-09"
+# The engine commit whose `eval` build (SHA-256 79d228d68ff0…) ran every
 # campaign, and the commit that imported the campaigns' evidence.
-ENGINE_COMMIT = "64f47e09614556722fddeac39359aba9cc523577"
-EVALUATION_COMMIT = "d7d4818235d928bcafc569ef64307ccc3fe302bc"
+ENGINE_COMMIT = "f848220fba10a885f65289bc1351c39797758da9"
+EVALUATION_COMMIT = "4190acee9e65d3c4400525b0a58cd64908baad04"
 Z95 = 1.959963984540054
 
 REEVAL = "reevaluation/summary.json"
@@ -193,7 +193,9 @@ def resolve(document, pointer: str):
 
 def inconclusive(split_name: str):
     counts = load(REEVAL)["splits"][split_name]["counts"]
-    classes = counts["outcome_classes"]
+    # The summary lists only the outcome classes that occur.
+    classes = {"inconclusive_reference_uncertified": 0, "inconclusive_selected_uncertified": 0,
+               **counts["outcome_classes"]}
     numerator = classes["inconclusive_reference_uncertified"] + classes["inconclusive_selected_uncertified"]
     return (numerator, counts["answered"], [REEVAL], [f"/splits/{split_name}/counts"],
             f"outcome_classes.inconclusive_reference_uncertified ({classes['inconclusive_reference_uncertified']}) + "
@@ -295,14 +297,15 @@ def wilson(successes: int, total: int) -> dict:
 
 def scalar_like(old: str, value: float) -> str:
     """Formats ``value`` like the old display (scientific digits or decimals, unit suffix)."""
-    match = re.match(r"^\s*([0-9.]+)(e-?\d+)?(.*)$", old)
+    match = re.match(r"^\s*-?([0-9.]+)(e-?\d+)?(.*)$", old)
     mantissa, exponent, suffix = match.groups()
     decimals = len(mantissa.split(".")[1]) if "." in mantissa else 0
     if exponent:
         text = f"{value:.{decimals}e}"
         base, power = text.split("e")
         return f"{base}e{int(power)}{suffix}"
-    return f"{value:.{decimals}f}{suffix}"
+    # `+ 0.0` turns a negative zero (e.g. an entropy of -0.0) into 0.
+    return f"{round(value, decimals) + 0.0:.{decimals}f}{suffix}"
 
 
 def percent_decimals(old: str) -> int:

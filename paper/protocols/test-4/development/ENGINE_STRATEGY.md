@@ -2,7 +2,7 @@
 
 Written on 2026-11-06, after the S3 runs of P1/P2 and the first U3 runs on
 the second machine. It complements, and where they disagree corrects:
-* `docs/GUIDELINES_TEST4.md` (the experiment order of the test-4 revision);
+* `paper/protocols/test-4/development/GUIDELINES_TEST4.md` (the experiment order of the test-4 revision);
 * `paper/protocols/test-4/DEVELOPMENT.md` (every result, kept or rejected).
 
 Labels used below:

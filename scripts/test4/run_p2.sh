@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# P1/P2 of docs/GUIDELINES_TEST4.md on the machine that holds the evaluation
+# P1/P2 of paper/protocols/test-4/development/GUIDELINES_TEST4.md on the machine that holds the evaluation
 # mirror: the `n_eff` variants on M3 and U3 (the deciding E7 RMSE), then on
 # S3 for the E1 pairing with the baseline. Development data only.
 #
