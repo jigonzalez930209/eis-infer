@@ -5,8 +5,8 @@
 
 | metric | value |
 | --- | ---: |
-| raw exact stable | 64/150 (42.7 %) |
-| canonical Top-1 stable | 70/150 (46.7 %) |
-| class stable | 74/150 (49.3 %) |
-| raw Top-5 set stable | 29/150 (19.3 %) |
-| median Top-5 Jaccard | 0.667 |
+| raw exact stable | 104/150 (69.3 %) |
+| canonical Top-1 stable | 109/150 (72.7 %) |
+| class stable | 111/150 (74.0 %) |
+| raw Top-5 set stable | 83/150 (55.3 %) |
+| median Top-5 Jaccard | 1.000 |

@@ -78,6 +78,8 @@ def main() -> int:
     parser.add_argument("--samples", type=int, default=30)
     parser.add_argument("--tag", default="harmonized")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--pipeline", default="pipeline",
+                        help="folder under benchmarks/frozen500 that holds the engine reports")
     args = parser.parse_args()
     out = ROOT / "paper-evaluation" / "external_tools" / args.tag
     import autoeis
@@ -104,7 +106,7 @@ def main() -> int:
     for identifier in selected:
         truth_row = truth[identifier]
         frequencies, measured = spectrum(identifier)
-        report_path = BANK / "pipeline" / "results" / identifier / "final_report.json"
+        report_path = BANK / args.pipeline / "results" / identifier / "final_report.json"
         try:
             report = json.loads(report_path.read_text())
         except (OSError, json.JSONDecodeError):

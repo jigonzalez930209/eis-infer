@@ -3,61 +3,45 @@
     "held-out": {
       "runs": 80,
       "engine_states": {
-        "parameters_not_identifiable": 20,
-        "topology_dependent": 46,
-        "resolved": 14
-      },
-      "resolved": {
-        "engine": 14,
-        "full_top5": 0,
-        "no_topology": 60,
-        "no_identifiability": 80
+        "library_insufficient": 41,
+        "parameters_not_identifiable": 5,
+        "topology_dependent": 2,
+        "predictively_equivalent": 16,
+        "resolved": 16
       }
     },
     "measured development": {
       "runs": 2457,
       "engine_states": {
         "data_invalid": 53,
-        "library_insufficient": 1,
-        "parameters_not_identifiable": 1096,
-        "topology_dependent": 1147,
-        "resolved": 160
-      },
-      "resolved": {
-        "engine": 160,
-        "full_top5": 37,
-        "no_topology": 1307,
-        "no_identifiability": 2403
+        "library_insufficient": 276,
+        "parameters_not_identifiable": 945,
+        "topology_dependent": 881,
+        "predictively_equivalent": 76,
+        "noise_correlated": 33,
+        "resolved": 193
       }
     },
     "external": {
       "runs": 636,
       "engine_states": {
         "data_invalid": 15,
-        "library_insufficient": 3,
-        "parameters_not_identifiable": 323,
-        "topology_dependent": 231,
-        "resolved": 64
-      },
-      "resolved": {
-        "engine": 64,
-        "full_top5": 11,
-        "no_topology": 295,
-        "no_identifiability": 618
+        "library_insufficient": 51,
+        "parameters_not_identifiable": 298,
+        "topology_dependent": 119,
+        "predictively_equivalent": 21,
+        "noise_correlated": 33,
+        "resolved": 99
       }
     },
     "synthetic development": {
       "runs": 512,
       "engine_states": {
         "parameters_not_identifiable": 145,
-        "topology_dependent": 352,
-        "resolved": 15
-      },
-      "resolved": {
-        "engine": 15,
-        "full_top5": 0,
-        "no_topology": 367,
-        "no_identifiability": 512
+        "topology_dependent": 102,
+        "predictively_equivalent": 18,
+        "noise_correlated": 2,
+        "resolved": 245
       }
     },
     "re-evaluation sets": {
@@ -65,67 +49,30 @@
       "engine_states": {
         "data_invalid": 14,
         "train_subset_insufficient": 14,
-        "prediction_unstable": 2,
-        "parameters_not_identifiable": 179,
-        "topology_dependent": 168,
-        "predictively_equivalent": 23
-      },
-      "resolved": {
-        "engine": 0,
-        "full_top5": 0,
-        "no_topology": 0,
-        "no_identifiability": 0
-      }
-    },
-    "prospective replay": {
-      "runs": 0,
-      "engine_states": {},
-      "resolved": {
-        "engine": 0,
-        "full_top5": 0,
-        "no_topology": 0,
-        "no_identifiability": 0
-      }
-    },
-    "prospective test 2": {
-      "runs": 0,
-      "engine_states": {},
-      "resolved": {
-        "engine": 0,
-        "full_top5": 0,
-        "no_topology": 0,
-        "no_identifiability": 0
+        "library_insufficient": 37,
+        "parameters_not_identifiable": 159,
+        "topology_dependent": 121,
+        "predictively_equivalent": 12,
+        "noise_correlated": 3,
+        "resolved": 40
       }
     },
     "design 300 x 11": {
       "runs": 3300,
       "engine_states": {
         "data_invalid": 44,
-        "parameters_not_identifiable": 1541,
-        "topology_dependent": 1509,
-        "resolved": 206
-      },
-      "resolved": {
-        "engine": 206,
-        "full_top5": 32,
-        "no_topology": 1715,
-        "no_identifiability": 3256
+        "library_insufficient": 344,
+        "parameters_not_identifiable": 1329,
+        "topology_dependent": 912,
+        "predictively_equivalent": 147,
+        "noise_correlated": 87,
+        "resolved": 437
       }
     }
   },
-  "rules": {
-    "engine": "topology-dependence checked among the Top-5 models within dAICc 8 of the best",
-    "full_top5": "topology-dependence checked among every Top-5 model",
-    "no_topology": "topology-dependence check removed",
-    "no_identifiability": "topology-dependence and primary-identifiability checks removed"
-  },
   "design_state_reproducibility": {
     "spectra": 300,
-    "same_state_in_every_seed": 236,
+    "same_state_in_every_seed": 231,
     "seeds": 11
-  },
-  "reproduces_engine_state": {
-    "yes": 5354,
-    "no": 2031
   }
 }
