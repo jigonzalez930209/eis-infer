@@ -16,15 +16,21 @@ under `~/eis-dev-work/score`); it is never re-run. Outputs:
 
 ## Steps
 
-| step | set | runs | endpoints | measured time* |
+| step | set | runs | endpoints | time |
 | --- | --- | --- | --- | --- |
-| PH | measured dummy cells (12, `datasets/banks/dummy-*`) + synthetic physical bank PS (40, `physical_synth.py`, seed 20261109) | 52 | Top-1 (strict / equivalent / class), Top-5, false certainty, noise-free flag | 6-15 min |
-| S3 | labelled synthetic draw of test 3 (330) | 330 | E1, Top-5, E3, E4, E5, E8 | 20-40 min |
-| M3, U3 | measured spectra of test 3 (150 + 150) | 300 | E6, E7, held-out RMSE, Resolved | 20-50 min each |
-| ST3 | stability subset of test 3 (60 × 11 seeds) | 660 | E2 | 35-60 min |
+| PH | measured dummy cells (12, `datasets/banks/dummy-*`) + synthetic physical bank PS (40, `physical_synth.py`, seed 20261109) | 52 | Top-1 (strict / equivalent / class), Top-5, false certainty, noise-free flag | 4.5 min |
+| S3 | labelled synthetic draw of test 3 (330) | 330 | E1, Top-5, E3, E4, E5, E8 | 12.6 min |
+| M3, U3 | measured spectra of test 3 (150 + 150) | 300 | E6, E7, held-out RMSE, Resolved | 15.3 + 10.3 min |
+| ST3 | stability subset of test 3 (60 × 6 seeds) | 360 | E2 | 37.6 min |
 
-\* The lower figure is an idle 28-thread machine, the upper one a machine
-shared with a second campaign.
+Measured with the released build on an otherwise idle 28-thread machine
+(14 workers × 2 threads): **80 minutes** in all. A machine shared with
+another campaign takes two to three times longer.
+
+The stability step uses the first six of the sealed tests' eleven seeds. On
+the stored ST3 runs of three engines, 569 of 600 random six-seed subsets gave
+the eleven-seed verdict; the other 31 lost significance on a real
+improvement, and none produced a spurious loss.
 
 A step that is significantly worse than the reference stops the suite and
 the change is reverted (`--keep-going` runs every step anyway):
