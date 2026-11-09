@@ -1,0 +1,233 @@
+{
+ "method": "c7r per-spectrum reports of the sealed test (engine 'candidate'). Non-identifiable causes: the primary model of each ParametersNotIdentifiable run, its parameters with identifiable = false; 'core' is any parameter that is neither an inductance (L) nor a CPE exponent (.n). NASA: the lin_kk block of final_report.json.",
+ "parameters_not_identifiable": {
+  "S": {
+   "spectra": 80,
+   "includes_core_parameter": 75,
+   "inductance_undetermined": 12,
+   "primary_has_inductance": 20,
+   "undetermined_at_bound": 10,
+   "only_inductance": 5,
+   "undetermined_parameter_types": {
+    "CPE.Q": 52,
+    "R": 74,
+    "W": 7,
+    "L": 12,
+    "C": 17,
+    "Wo.R": 6,
+    "Wo.tau": 5,
+    "CPE.n": 28,
+    "G.R": 2,
+    "G.tau": 2,
+    "Ws.R": 3,
+    "Ws.tau": 1
+   }
+  },
+  "M": {
+   "spectra": 77,
+   "includes_core_parameter": 67,
+   "inductance_undetermined": 0,
+   "primary_has_inductance": 72,
+   "undetermined_at_bound": 25,
+   "only_cpe_exponents": 10,
+   "undetermined_parameter_types": {
+    "R": 62,
+    "CPE.n": 39,
+    "Wo.R": 10,
+    "Wo.tau": 10,
+    "CPE.Q": 34,
+    "W": 1,
+    "C": 6
+   }
+  },
+  "U": {
+   "spectra": 55,
+   "includes_core_parameter": 36,
+   "inductance_undetermined": 3,
+   "primary_has_inductance": 34,
+   "undetermined_at_bound": 15,
+   "only_cpe_exponents": 19,
+   "undetermined_parameter_types": {
+    "R": 25,
+    "C": 11,
+    "CPE.Q": 16,
+    "CPE.n": 33,
+    "L": 3,
+    "W": 2,
+    "G.tau": 1,
+    "Wo.R": 3,
+    "Wo.tau": 3
+   }
+  }
+ },
+ "nasa_pcoe": [
+  {
+   "key": "nasa-pcoe__B0005-imp075",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.06225382625667447,
+   "residual_mid": 0.05124424359478857,
+   "residual_low": 0.035676286620932626,
+   "sweep_drift": true,
+   "drift_f_statistic": 17.492586030159455,
+   "drift_fraction": -0.2637105075451904,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.129)"
+  },
+  {
+   "key": "nasa-pcoe__B0005-imp088",
+   "state": "library_insufficient",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.06476241993792566,
+   "residual_mid": 0.04808334031758533,
+   "residual_low": 0.03537418548125927,
+   "sweep_drift": false,
+   "drift_f_statistic": 13.110327750652251,
+   "drift_fraction": -0.2370387251609189,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.134)"
+  },
+  {
+   "key": "nasa-pcoe__B0005-imp112",
+   "state": "library_insufficient",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.06487536654237559,
+   "residual_mid": 0.04938439512512086,
+   "residual_low": 0.03791409695526668,
+   "sweep_drift": false,
+   "drift_f_statistic": 14.372450825877465,
+   "drift_fraction": -0.24949208567149544,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.129)"
+  },
+  {
+   "key": "nasa-pcoe__B0006-imp017",
+   "state": "data_invalid",
+   "lin_kk_status": "fail",
+   "residual_high": 0.2536972880602547,
+   "residual_mid": 0.2950320614797287,
+   "residual_low": 0.6169081653293209,
+   "sweep_drift": false,
+   "drift_f_statistic": 0.9216428832148806,
+   "drift_fraction": -0.6158527653542802,
+   "decision_reason": "quality control: spectrum unusable for fitting; Lin-KK validation failed"
+  },
+  {
+   "key": "nasa-pcoe__B0006-imp022",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.07562981192720299,
+   "residual_mid": 0.06422722292320623,
+   "residual_low": 0.051835094308393774,
+   "sweep_drift": true,
+   "drift_f_statistic": 24.653054120165706,
+   "drift_fraction": -0.38787156333948514,
+   "decision_reason": "all candidates have non-identifiable parameters"
+  },
+  {
+   "key": "nasa-pcoe__B0006-imp056",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.07514670042497953,
+   "residual_mid": 0.06309770933431545,
+   "residual_low": 0.04748804139125523,
+   "sweep_drift": true,
+   "drift_f_statistic": 22.169777983727542,
+   "drift_fraction": -0.3629932068679744,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.172)"
+  },
+  {
+   "key": "nasa-pcoe__B0006-imp233",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.07029116623926343,
+   "residual_mid": 0.07014473124944748,
+   "residual_low": 0.05149712067306275,
+   "sweep_drift": true,
+   "drift_f_statistic": 33.24784472871449,
+   "drift_fraction": -0.4158463431192153,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.159)"
+  },
+  {
+   "key": "nasa-pcoe__B0034-imp083",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.04857819352772034,
+   "residual_mid": 0.022531675619080854,
+   "residual_low": 0.06756312197113483,
+   "sweep_drift": false,
+   "drift_f_statistic": 7.626578692299261,
+   "drift_fraction": -0.18277114922811816,
+   "decision_reason": "quality control: spectrum unusable for fitting"
+  },
+  {
+   "key": "nasa-pcoe__B0036-imp033",
+   "state": "library_insufficient",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.056701986951108355,
+   "residual_mid": 0.038154364203550714,
+   "residual_low": 0.029893523673856517,
+   "sweep_drift": false,
+   "drift_f_statistic": 5.446168228706536,
+   "drift_fraction": -0.13564307823351862,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.115)"
+  },
+  {
+   "key": "nasa-pcoe__B0040-imp001",
+   "state": "library_insufficient",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.04707696647350125,
+   "residual_mid": 0.042376063274920474,
+   "residual_low": 0.05110089346296006,
+   "sweep_drift": false,
+   "drift_f_statistic": 3.1063069677655237,
+   "drift_fraction": -0.11823663424499203,
+   "decision_reason": "best identifiable candidate fit is poor (relative RMSE 0.128)"
+  },
+  {
+   "key": "nasa-pcoe__B0045-imp001",
+   "state": "data_invalid",
+   "lin_kk_status": "fail",
+   "residual_high": 0.12377427845792596,
+   "residual_mid": 0.09060232461645626,
+   "residual_low": 0.6094170253557746,
+   "sweep_drift": false,
+   "drift_f_statistic": 0.4826302498747818,
+   "drift_fraction": -0.3420937720848815,
+   "decision_reason": "quality control: spectrum unusable for fitting; Lin-KK validation failed"
+  },
+  {
+   "key": "nasa-pcoe__B0054-imp045",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.05922270314843885,
+   "residual_mid": 0.0532854522918631,
+   "residual_low": 0.028403013388886164,
+   "sweep_drift": true,
+   "drift_f_statistic": 16.764354577248813,
+   "drift_fraction": -0.2882794418527724,
+   "decision_reason": "quality control: spectrum unusable for fitting"
+  },
+  {
+   "key": "nasa-pcoe__B0055-imp029",
+   "state": "library_insufficient",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.05476265028632435,
+   "residual_mid": 0.07762503351059982,
+   "residual_low": 0.1258547624010276,
+   "sweep_drift": false,
+   "drift_f_statistic": 4.566367587161275,
+   "drift_fraction": -0.3013709605063393,
+   "decision_reason": "all candidates have non-identifiable parameters"
+  },
+  {
+   "key": "nasa-pcoe__B0056-imp007",
+   "state": "data_invalid",
+   "lin_kk_status": "conditional_pass",
+   "residual_high": 0.04706570631700101,
+   "residual_mid": 0.06000629968864693,
+   "residual_low": 0.03963868418123145,
+   "sweep_drift": true,
+   "drift_f_statistic": 23.63114065034026,
+   "drift_fraction": -0.32272487989157744,
+   "decision_reason": "quality control: spectrum unusable for fitting"
+  }
+ ]
+}

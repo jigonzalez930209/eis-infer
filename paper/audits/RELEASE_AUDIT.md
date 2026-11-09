@@ -25,7 +25,7 @@
 - [x] the sealed test is reported per endpoint, for both engines, with its recorded deviation;
 - [x] failures stay in the denominators;
 - [x] negative results of the released engine are included (coverage on U below the 90 % target,
-  rare `Resolved` on measured spectra, sensitivity to the engine's own choices in final table 11);
+  rare `Resolved` on measured spectra, sensitivity to the engine's own choices in Table S4);
 - [x] the limitations are complete (`docs/LIMITATIONS.md`);
 - [x] no universal-superiority claim;
 - [x] no calibrated-interval claim;

@@ -234,7 +234,7 @@ value (median relative error 0.16 %), and 11 of 13 `topology_dependent` paramete
 small to validate it.
 
 The 150-spectrum per-model campaign in the main text is a separate screening
-campaign at 128 starts, 20 bootstrap samples and 11 profile points (final table 8, `paper/tables/final/table08_identifiability.md`);
+campaign at 128 starts, 20 bootstrap samples and 11 profile points (main text, Section 3.6 and Figure 6);
 the 100-spectrum pilot above uses 50 samples and 21 points. The two campaigns
 are not pooled.
 
@@ -630,9 +630,27 @@ three skin-contact, two `ammonia-gas-sensor`, one coating and one lithium-ion sp
 `TrainSubsetInsufficient` (five `buchicchio` spectra and three tissue sweeps, too short or too
 sparse to hold out a test subset) and 5 are `LibraryInsufficient` (the other five `nasa-pcoe`
 spectra). The real part of the `nasa-pcoe` spectra rises with frequency while the imaginary part
-stays negative, which Lin-KK cannot reproduce. A `LibraryInsufficient` spectrum is one for which
+stays negative. Their Lin-KK residual is at least 2 % in each of the low, middle and high bands
+(high band 4.7–25 %, middle 2.3–30 %, low 2.8–62 %), so the inconsistency is not confined to one
+edge and the consistent-band trim (main text, Section 2.3) cannot keep two thirds of the points.
+Of the nine `DataInvalid` ones, six carry a significant sweep drift (F between 16.8 and 33.2,
+drift fraction −26 % to −42 %), two fail Lin-KK outright and one is rejected by quality control;
+the five `LibraryInsufficient` ones pass Lin-KK conditionally, but no identifiable library circuit
+fits them within the absolute limit (`paper/evidence/test-4/unanswered_causes.json`). A `LibraryInsufficient` spectrum is one for which
 no library candidate reaches an acceptable fit (`crates/eis-fit/src/decision/mod.rs`); the state
-does not separate a missing circuit from a measurement the library cannot describe. The
+does not separate a missing circuit from a measurement the library cannot describe.
+
+In the 132 measured spectra (77 of M, 55 of U) that stop at `ParametersNotIdentifiable`, the
+undetermined parameters of the primary model include a resistance, a capacitance, a CPE
+coefficient or a diffusion parameter in 103 (67 and 36) and are only CPE exponents in 29 (10 and
+19). The primary model contains an inductance in 106 of them; the inductance is undetermined in 3
+and is never the only undetermined parameter. In 40 of the 132, an undetermined parameter lies at
+its bound, and in 20 of these it is a CPE exponent at the edge of its box [0.4, 1]
+(`paper/evidence/test-4/unanswered_causes.json`). The profile check evaluates a side that would
+leave the box at the box edge, and a parameter at its bound counts as not determined (main text,
+Section 2.6).
+
+The
 `cavallaro-pathogens` spectra are model-generated curves: their held-out errors are near
 $10^{-10}$, and the engine flags three of the four as noise-free.
 
@@ -839,12 +857,26 @@ validity cascade and carries a reason; the support set and its Akaike weights ar
 conditional on the candidate set. The sealed test (S17) measures the precision of `Resolved`
 only on synthetic spectra of known circuit.
 
-How the answer moves with the engine's own choices is in the final table 11
-(`paper/tables/final/table11_sensitivity.md`): the start budget, the error weighting, the DRT
-candidate source, the ranking rule and the parsimony window, all measured with the released
-engine. The start budget has no adaptive rule: 512 starts reproduce the 1 024-start Top-1 on
-93.5 % of 1 000 spectrum–seed pairs (`paper/evidence/seed_budget/summary.json`), and the
-engine keeps the fixed budget.
+How the answer moves with the engine's own choices is in Table S4: the start budget, the error
+weighting, the DRT candidate source, the ranking rule and the parsimony window, all measured with
+the released engine. The start budget has no adaptive rule, and the engine keeps the fixed budget
+of 1 024 starts.
+
+**Table S4. Sensitivity of the answer to the engine's own choices.** Each row changes one choice
+and keeps the others at their released values. The samples differ between rows, so the rows are
+not comparable with each other.
+
+| choice | sample | change | effect |
+| --- | --- | --- | --- |
+| start budget | 50 spectra × 20 seeds | 512 / 128 / 32 starts instead of 1 024 | same Top-1 as with 1 024 starts in 93.5 % / 84.0 % / 77.0 % of 1 000 spectrum–seed pairs |
+| error weighting | 30 spectra | unit instead of modulus weighting | same Top-1 in 14 of 30 |
+| candidate source | 304 synthetic spectra | DRT candidates removed | Top-1 equals the generating circuit in {{R-DRT-TOP1-DEFAULT}} → {{R-DRT-TOP1-NODRT}} |
+| ranking rule | 147 synthetic spectra, same fits | minimum RMSE / AICc on shared candidates / AICc on the full pool / production | Top-1 equals the generating circuit in 28 / 117 / 99 / 129 |
+| parsimony window | 1 310 labelled development spectra | strict rule off → on | canonical agreement {{R-PARSIMONY-CANONICAL-OFF}} → {{R-PARSIMONY-CANONICAL-ON}} |
+
+Sources: `paper/evidence/seed_budget/summary.json`, `paper/evidence/robustness/weighting/`,
+the DRT ablation (Figure S2), `paper/evidence/harmonized_150/aicc_rescore.json` and the
+parsimony evidence of S10.
 
 ## S20. Candidate sources, neighbourhood search and nesting-consistent fitting
 
