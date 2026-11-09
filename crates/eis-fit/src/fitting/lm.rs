@@ -233,14 +233,22 @@ pub(super) fn optimize(
             break;
         }
         iterations = iteration + 1;
-        let weighted = scale_rows(&jacobian, &weights);
-        let mut normal = jtj(&weighted);
+        // Unit robust weights (least squares) leave every row unchanged
+        // (`x * 1.0 == x`): the copy would only allocate.
+        let scaled;
+        let weighted: &[Vec<f64>] = if weights.iter().all(|&weight| weight == 1.0) {
+            &jacobian
+        } else {
+            scaled = scale_rows(&jacobian, &weights);
+            &scaled
+        };
+        let mut normal = jtj(weighted);
         let pseudo = residuals
             .iter()
             .zip(&weights)
             .map(|(r, w)| r * w)
             .collect::<Vec<_>>();
-        let mut gradient = jt_vec(&weighted, &pseudo);
+        let mut gradient = jt_vec(weighted, &pseudo);
         for (index, is_fixed) in fixed.iter().enumerate() {
             // A coordinate at the logistic saturation plateau (`|u| > 20`)
             // is numerically immobile: its Jacobian column vanishes and its
