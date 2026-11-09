@@ -20,9 +20,9 @@
 | `fig05_identifiability.svg` | `da04f91ff4d71f01…` |
 | `fig05_identifiability.pdf` | `e0fc8a5dd38b54b8…` |
 | `fig05_identifiability.png` | `cf09fe2480bfa2ac…` |
-| `fig06_external.svg` | `e406ad71f84c6e45…` |
-| `fig06_external.pdf` | `575160ddf075431b…` |
-| `fig06_external.png` | `24a5f11831c086cc…` |
+| `fig06_external.svg` | `85fe825f4db9ec31…` |
+| `fig06_external.pdf` | `d9dddbe3bfec44a4…` |
+| `fig06_external.png` | `022990a74d5e362b…` |
 | `fig07_drt.svg` | `2714514c039880c2…` |
 | `fig07_drt.pdf` | `445aa715d516988e…` |
 | `fig07_drt.png` | `70e8fb70d321c567…` |
