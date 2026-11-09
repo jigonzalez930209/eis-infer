@@ -6,10 +6,12 @@ paired spectrum by spectrum, with a stored reference run (no reference re-run):
 
 | step | set | runs | endpoints | time (28 threads) |
 | --- | --- | --- | --- | --- |
-| 1 | `PH` measured dummy cells (12) + `PS` synthetic physical bank (40) | 52 | physical P1-P4 | ~6 min |
-| 2 | `S3` labelled synthetic draw (330) | 330 | E1, Top-5, E3, E4, E5, E8 | ~20 min |
-| 3 | `M3`, `U3` measured spectra (150 + 150) | 300 | E6, E7, held-out RMSE | ~20 min |
-| 4 | `ST3` stability subset (60 x 6 seeds) | 360 | E2 | ~40 min |
+| 1 | `PH` measured dummy cells (12) + `PS` synthetic physical bank (40) | 52 | physical P1-P4 | 4.5 min |
+| 2 | `S3` labelled synthetic draw (330) | 330 | E1, Top-5, E3, E4, E5, E8 | 12.6 min |
+| 3 | `M3`, `U3` measured spectra (150 + 150) | 300 | E6, E7, held-out RMSE | 25.6 min |
+| 4 | `ST3` stability subset (60 x 6 seeds) | 360 | E2 | 37.6 min |
+
+Total 80 minutes for the released build on an idle machine (14 workers x 2 threads).
 
 They are the sets of the sealed tests' design (same sizes, same endpoint code
 `scripts/test3/endpoints.py`, same paired McNemar tests), so each decision has
