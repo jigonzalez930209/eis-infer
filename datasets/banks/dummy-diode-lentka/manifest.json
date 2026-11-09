@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "slug": "dummy-diode-lentka",
+  "spectra": 1,
+  "points": 22,
+  "source": "G. Lentka, Gdansk University of Technology, Bridge of Knowledge open research data, doi:10.34808/qsv8-v072 (CC BY-NC 4.0)",
+  "source_sha256": [
+    {
+      "name": "dioda_0V_02-26-2008.log",
+      "doi": "10.34808/qsv8-v072",
+      "licence": "CC BY-NC 4.0",
+      "size": 39160,
+      "sha256": "83dfec5e68e2405f66465bff16c62116d0aebcb6747de4e14623532c84f3bb69"
+    }
+  ],
+  "labels": {
+    "constructed network": "R0-p(R1,C1)"
+  },
+  "nominal": {
+    "diode-0v": {
+      "R0": 1000.0,
+      "C1": 9.991e-07
+    }
+  },
+  "notes": "Physical RC model with a 1N4148 silicon diode at 0 V DC, measured between RE1 and RE2+WE: R1 = 1 kohm (0.1 %) in series with (diode || C2 = 999.1 nF), from the circuit figure of the dataset page. The diode at 0 V is taken as a resistor (its dynamic resistance, no nominal value) in parallel with its junction capacitance, which merges with C2. Z = |Zx| exp(j ph) from the |Zx| and ph columns (the ReZ column has the opposite sign); the repeated readings at each frequency are averaged as complex numbers, and the frequencies outside the documented 10 mHz - 100 kHz range (5 mHz, 1 MHz) are left out.",
+  "spectra_sha256": "e588e8ff476da2733cf45c47456546642e31f87899b0cebe6aaf6ddd3fe34a63",
+  "truth_sha256": "3d542470d8f56befd094568722feed6a972200a234218d3774b1bfb62968d0fc"
+}
