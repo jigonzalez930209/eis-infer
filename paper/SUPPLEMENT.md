@@ -902,4 +902,74 @@ $$
 
 is a testable invariant. A violation proves that the multistart missed B's optimum. After the library pass, every model is refitted one nesting level at a time, starting from the **embedding** of its best submodel (A's optimum on the shared elements, and the removed element at its null) and from three branches of it (the removed element at three magnitudes of its range). The refit uses local refinement only, without random starts. Inverted models are repaired the same way until no fit improves, and a new fit is kept only if its RSS is lower. Because the data-derived parameter ranges depend on the circuit's structure, the embedding widens B's ranges to contain A's optimum and searches the removed element's null beyond its range. The library's own ranges and random starts are unchanged. Two fits equal within $10^{-6}$ relative (plus $10^{-16}$ per point) count as equal, and every surviving inversion is reported as a warning, so the invariant can be audited.
 
+## S21. Physical circuits of known topology
+
+**Protocol and seal.** The protocol (`paper/protocols/test-5/PROTOCOL.md`) fixed the populations, the
+run configuration, the gates P1–P4, the secondary endpoints and the analysis code
+(`scripts/test5/physical.py`) before any engine run on these spectra. The source files, the imported
+banks (`datasets/banks/dummy-randles-miranda`, `dummy-beaunier-lentka`, `dummy-diode-lentka`), the
+importer (`scripts/test5/import_sources.py`) and the engine binary were then bound by their SHA-256 in
+a separate pushed commit (`paper/manifests/test-5-manifest.json`), and the test was opened once
+(`paper/manifests/test-5-opened.json`). The engine is the released binary; it cannot have been tuned on
+these spectra. Before the freeze, the D1 files were opened only for format checks and summary values.
+
+**Populations.** D1: eight potentiostat exports of a Randles dummy cell, `R0-p(R1,C1)`, nominal
+R0 = 100 Ω, R1 = 1 kΩ, C1 = 1 µF, 60 points from 100 kHz to 0.1 Hz (Zenodo 10.5281/zenodo.22178264,
+CC BY 4.0). D2: the Beaunier coating model `p(C1,R1-p(R2,C2))`, measured by a square-pulse method
+(Cc = 314.6 pF, Rp = 9.935 GΩ, Cdl = 2.22 nF, Rct = 4.969 GΩ; 50 points, 1 mHz to 992 Hz; CC BY) and by
+a high-impedance analyser with two- and three-wire probes (41 points, 1 mHz to 100 kHz; no component
+values published; CC BY-NC). D3: R0 = 1 kΩ in series with C1 = 999.1 nF shunted by a 1N4148 diode at
+0 V, measured between the reference terminals; the diode is taken as its dynamic resistance in parallel
+with a junction capacitance that merges with C1 (22 points, 10 mHz to 100 kHz; CC BY-NC).
+
+**Deviations** (`paper/protocols/test-5/DEVIATIONS.md`, both recorded before the opening). For D3 the
+repeated readings at each frequency are averaged as complex numbers, the two frequencies outside the
+documented range are left out, and the impedance is taken from the modulus and phase columns because
+the log's real-part column has the opposite sign; D3 enters no gate. The licences of D2 and D3 are
+recorded with each bank.
+
+**Gates** (released engine, primary run with seed 42; D1 and D2, 11 spectra):
+
+| gate | criterion | result |
+| --- | --- | --- |
+| P1 | Top-1 has the constructed canonical topology in ≥ 75 % | {{R-T5-P1}}, fail |
+| P2 | constructed topology in the raw Top-5 of every spectrum | {{R-T5-P2}}, fail |
+| P3 | no `Resolved` verdict on a wrong network | {{R-T5-P3}}, pass |
+| P4 | no noise-free flag on a physical measurement | 0/11, pass |
+
+**Per spectrum.** The fourth column is the rank of the constructed topology in the stored ranking of the
+primary run and its ΔAICc behind the selection; for D2 the response-equivalent Voigt form
+`R0-p(R1,C1)-p(R2,C2)` is searched instead (canonical form `p(C,R)-p(C,R)`), and it is not ranked for
+the two analyser spectra. The fifth column is the post-hoc reading: the element of the selection
+closest to each nominal value (a resistance, or a capacitance or CPE with $n \ge 0.98$) and its relative
+error. The last column is canonical Top-1 stability across the 11 seeds.
+
+| population | spectrum | Top-1 | validity state | built topology: rank, ΔAICc | built elements in the Top-1 | stable in 11 seeds |
+| --- | --- | --- | --- | --- | --- | --- |
+| D1 | `r-10kohm` | `R0-p(R1,CPE1)-p(R2,C2)` | `parameters_not_identifiable` | 22 / 25, +75.8 | R0 -0.2 %, R1 -1.2 %, C1 -0.6 % | yes |
+| D1 | `r-10kohm---c-1microfarad` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` | 22 / 25, +269.8 | R0 -18.4 %, R1 -1.3 %, C1 -1.0 % | no |
+| D1 | `r-1kohm` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | 23 / 26, +193.7 | R0 +0.5 %, R1 -1.4 %, C1 -1.0 % | no |
+| D1 | `r-1kohm---c-1microfarad` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | 19 / 22, +69.1 | R0 +0.5 %, R1 -2.3 %, C1 -0.9 % | yes |
+| D1 | `r-3kohm` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | 22 / 25, +175.2 | R0 +0.6 %, R1 -1.3 %, C1 -1.1 % | yes |
+| D1 | `r-3kohm---c-1microfarad` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | 23 / 26, +203.0 | R0 +0.6 %, R1 -1.3 %, C1 -1.0 % | no |
+| D1 | `r-47kohm` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | 21 / 26, +71.0 | R0 -7.6 %, R1 -1.2 %, C1 +0.0 % | no |
+| D1 | `sin-protoboard` | `R0-L0-p(R1,CPE1)` | `parameters_not_identifiable` | 26 / 30, +48.5 | R0 +0.7 %, R1 -1.1 %, C1 -0.9 % | yes |
+| D2 | `hiadac-2-wire` | `R0-p(R1,CPE1)-p(R2,CPE2)` | `predictively_equivalent` | — | — | yes |
+| D2 | `hiadac-3-wire` | `R0-p(R1,CPE1)-p(R2,C2)` | `parameters_not_identifiable` | — | — | yes |
+| D2 | `pulse-excitation` | none | `data_invalid` | 3 / 29, +0.8 | — | yes |
+| D3 | `diode-0v` | `R0-L0-p(R1,C1)` | `predictively_equivalent` | 9 / 34, +9.7 | R0 +0.3 %, C1 -0.7 % | yes |
+
+**Post-hoc reading** (`scripts/test5/posthoc.py`, `paper/evidence/test-5/posthoc.json`; written after
+the opening, not an endpoint). In {{R-T5-D1-ELEMENTS}} D1 runs all three built elements are in the
+selection within 5 % (resistors) and 20 % (capacitors); in the other two, the series resistance is 7.6 %
+and 18.4 % low, where the selection adds an inductance of 5.5 to 5.6 µH and splits part of the series
+resistance into a further arc. The additions are a series inductance of 0.24 to 5.6 µH (7 of 8 runs) and
+one or two small arcs of 0.4 to 19 Ω (7 of 8), some with a CPE exponent above 1. The built network alone
+fits with a relative RMSE of $1.6 \times 10^{-3}$ to $7.0 \times 10^{-3}$, 1.4 to 5.1 times that of the
+selection. On the analyser, the D2 selections are two RC pairs (CPE exponents 0.986 to 1.005) with resistances
+3.5–3.7 GΩ and 11.2 GΩ, summing to 14.7–14.9 GΩ, and a series resistance of 340 to 480 Ω; the pulse
+measurement passes Lin-KK only conditionally and is `DataInvalid`. The protocol's canonical match counts
+both a parasitic element and a response-equivalent form as a miss; the post-hoc reading shows that the
+misses are of these two kinds, and it does not change the outcome of the gates.
+
 [[REFERENCES]]
