@@ -32,11 +32,6 @@ pub(crate) fn decision_for_spectrum(
     let criteria = DecisionCriteria {
         absolute_fit_limit: Some(absolute_fit_limit),
         residuals_independent: report.decision.residuals_independent.unwrap_or(true),
-        accuracy_primary: report
-            .decision
-            .accuracy_primary
-            .clone()
-            .zip(report.decision.instrument_accuracy),
         ..DecisionCriteria::default()
     };
     let decision = ModelSetDecision::from_aggregate(

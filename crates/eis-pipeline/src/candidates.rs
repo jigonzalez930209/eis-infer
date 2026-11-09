@@ -258,20 +258,6 @@ pub fn generate_candidates(
         "R0-p(R1,CPE1)-p(R2,C2)".to_string(),
         "heuristic".to_string(),
     ));
-    // The ideal-capacitor two-arc network (Voigt form): the network of dummy
-    // cells and of dielectric coatings. Its CPE versions are proposed above,
-    // but the DRT does not always resolve two blocks (a GΩ coating defeats
-    // it), so it keeps a reserved slot instead of depending on its peaks. The
-    // coating ladder `R0-p(C1,R1-p(R2,C2))` is not proposed beside it: it has
-    // the same impedance for every parameter set (the Cauer and Foster forms
-    // of one network), so it would only add a tie.
-    protected.insert("R0-p(R1,C1)-p(R2,C2)".to_string());
-    extra_budget += 1;
-    entries.push((
-        "rc2".to_string(),
-        "R0-p(R1,C1)-p(R2,C2)".to_string(),
-        "heuristic".to_string(),
-    ));
     entries.push((
         "zarc2_w".to_string(),
         "R0-p(R1,CPE1)-p(R2,CPE2)-W1".to_string(),

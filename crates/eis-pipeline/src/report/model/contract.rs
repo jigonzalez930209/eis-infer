@@ -208,13 +208,6 @@ pub struct DecisionResult {
     /// Effective absolute relative-RMSE limit used by the decision.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub effective_max_relative_rmse: Option<f64>,
-    /// The model selected at instrument accuracy (a submodel of the AICc
-    /// winner that fits within it) and the accuracy applied; `None` when the
-    /// rule did not apply.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub accuracy_primary: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub instrument_accuracy: Option<f64>,
 }
 
 /// One start of a multistart fit when the engine preserved it.
