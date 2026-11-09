@@ -5,11 +5,11 @@
 
 | metric | value |
 | --- | ---: |
-| raw exact stable | 140/300 (46.7 %) |
-| canonical Top-1 stable | 158/300 (52.7 %) |
-| class stable | 158/300 (52.7 %) |
-| raw Top-5 set stable | 71/300 (23.7 %) |
-| median Top-5 Jaccard | 0.667 |
+| raw exact stable | 208/300 (69.3 %) |
+| canonical Top-1 stable | 226/300 (75.3 %) |
+| class stable | 219/300 (73.0 %) |
+| raw Top-5 set stable | 160/300 (53.3 %) |
+| median Top-5 Jaccard | 1.000 |
 
 The design and replication samples are described in
 `paper/evidence/development_large/README.md`. The replication sample is a fresh

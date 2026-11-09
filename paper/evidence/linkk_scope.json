@@ -6,8 +6,9 @@
         "pass": 138,
         "conditional_pass": 12
       },
+      "sweep_drift": 1,
       "stored_data_invalid": 1,
-      "full_spectrum_invalid": 0
+      "full_spectrum_invalid": 1
     },
     "confirmation-set-a": {
       "spectra": 150,
@@ -15,8 +16,9 @@
         "pass": 134,
         "conditional_pass": 16
       },
+      "sweep_drift": 3,
       "stored_data_invalid": 3,
-      "full_spectrum_invalid": 0
+      "full_spectrum_invalid": 3
     },
     "confirmation-set-b": {
       "spectra": 150,
@@ -24,8 +26,9 @@
         "pass": 133,
         "conditional_pass": 17
       },
+      "sweep_drift": 5,
       "stored_data_invalid": 5,
-      "full_spectrum_invalid": 0
+      "full_spectrum_invalid": 5
     },
     "sealed-final-test": {
       "spectra": 100,
@@ -33,370 +36,11 @@
         "pass": 88,
         "conditional_pass": 12
       },
+      "sweep_drift": 6,
       "stored_data_invalid": 6,
-      "full_spectrum_invalid": 0
-    },
-    "prospective-test-replay": {
-      "spectra": 100,
-      "full_spectrum_lin_kk": {
-        "None": 100
-      },
-      "stored_data_invalid": 18,
-      "full_spectrum_invalid": 0
-    },
-    "prospective-test-2": {
-      "spectra": 100,
-      "full_spectrum_lin_kk": {
-        "None": 100
-      },
-      "stored_data_invalid": 16,
-      "full_spectrum_invalid": 0
+      "full_spectrum_invalid": 6
     }
   },
-  "differences": [
-    {
-      "set": "first-confirmation",
-      "bank": "wisconsin-panasonic",
-      "spectrum_id": "Panasonic 18650PF Data-3576_EIS00006",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "pass"
-    },
-    {
-      "set": "confirmation-set-a",
-      "bank": "cobalt-corrosion",
-      "spectrum_id": "0.3NaCl-2024-04-19",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "confirmation-set-a",
-      "bank": "single-dispersion",
-      "spectrum_id": "1277",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "confirmation-set-a",
-      "bank": "single-dispersion",
-      "spectrum_id": "1324",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "confirmation-set-b",
-      "bank": "bronze-conservation",
-      "spectrum_id": "B72_time0m_2",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "pass"
-    },
-    {
-      "set": "confirmation-set-b",
-      "bank": "cobalt-corrosion",
-      "spectrum_id": "5NaCl-2024-05-13",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "confirmation-set-b",
-      "bank": "single-dispersion",
-      "spectrum_id": "1314",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "confirmation-set-b",
-      "bank": "single-dispersion",
-      "spectrum_id": "1315",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "confirmation-set-b",
-      "bank": "single-dispersion",
-      "spectrum_id": "1325",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "sealed-final-test",
-      "bank": "bronze-conservation",
-      "spectrum_id": "BIH2_time0m_1",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "pass"
-    },
-    {
-      "set": "sealed-final-test",
-      "bank": "bronze-conservation",
-      "spectrum_id": "B_time0m_1",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "pass"
-    },
-    {
-      "set": "sealed-final-test",
-      "bank": "single-dispersion",
-      "spectrum_id": "1290",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "sealed-final-test",
-      "bank": "single-dispersion",
-      "spectrum_id": "1317",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "conditional_pass"
-    },
-    {
-      "set": "sealed-final-test",
-      "bank": "siox-pdms",
-      "spectrum_id": "12.Stelle_EISPOT_PDMS",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "pass"
-    },
-    {
-      "set": "sealed-final-test",
-      "bank": "siox-pdms",
-      "spectrum_id": "9.Stelle_EISPOT CVD+PDMS",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": "pass"
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "ammonia-gas-sensor",
-      "spectrum_id": "EIS AS48-rGO-Fe-MoS2 KBI2 RT SyntAir_1V DC-m24Rp",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "ammonia-gas-sensor",
-      "spectrum_id": "EIS AS48b-rGO-Fe-MoS2 KBI2 100C NH3_1V DC_m5",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "graphene-epoxy-corrosion",
-      "spectrum_id": "0-5-wt-grep-24h",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "nasa-pcoe",
-      "spectrum_id": "B0054-imp026",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mx-w-mx-eco-sapndex-black-0-1mm-1",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mxene-ecoflex-5pct-01-2",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mxene-ecoflex-5pct-2-01",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "textrode-mxene",
-      "spectrum_id": "Reference sqare Kendall",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "textrode-mxene",
-      "spectrum_id": "Reference sqare Kendall -1",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_III_25C01-0160",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_III_35C02-0215",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_III_45C02-0121",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_25C01-0192",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_25C03-0039",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_35C01-0264",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_45C02-0149",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_45C02-0169",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-replay",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_VIII_25C07-0078",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "ammonia-gas-sensor",
-      "spectrum_id": "EIS AS48-rGO-Fe-MoS2 KBI2 50C N2_1V DC-m2",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "ammonia-gas-sensor",
-      "spectrum_id": "EIS AS48-rGO-Fe-MoS2 KBI2 RT N2_1V DC-m23Rp",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "ammonia-gas-sensor",
-      "spectrum_id": "EIS AS48b-rGO-Fe-MoS2 KBI2 50C NH3_1V DC",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "nasa-pcoe",
-      "spectrum_id": "B0045-imp014",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "nasa-pcoe",
-      "spectrum_id": "B0047-imp036",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mx-7-5pct-5mm-01",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "mxene-ecoflex-5pct-01",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "skin-contact-impedance",
-      "spectrum_id": "ta-mx-w-mx-eco-sapndex-black-1",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_III_25C05-0106",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_III_35C01-0224",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_35C02-0166",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_II_45C02-0026",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_VIII_25C06-0102",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_VII_25C07-0046",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_VI_25C03-0021",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    },
-    {
-      "set": "prospective-test-2",
-      "bank": "zhu-zenodo",
-      "spectrum_id": "EIS_state_VI_25C05-0258",
-      "stored_state": "data_invalid",
-      "full_spectrum_lin_kk": null
-    }
-  ],
-  "notes": "eis diagnose runs quality control and Lin-KK on the full ingested spectrum, as the engine does for the stored state."
+  "differences": [],
+  "notes": "eis diagnose runs quality control, Lin-KK and the sweep-drift test on the full ingested spectrum, as the engine does for the stored state."
 }
