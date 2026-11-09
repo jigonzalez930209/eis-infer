@@ -1,6 +1,6 @@
 //! Levenberg-Marquardt optimizer with bounded parameter transformations.
 
-use super::jacobian::residuals_and_jacobian;
+use super::jacobian::{residuals_and_jacobian, Jacobian};
 use super::trust::{bound_step, norm, trust_radius, SATURATION_U, TRUST_RADIUS_MIN, TRUST_SHRINK};
 use super::{FitConfig, RobustLoss};
 use crate::linalg::lstsq_qr;
@@ -145,7 +145,7 @@ impl<'a> Problem<'a> {
     /// Counts one evaluation: the circuit's value and its derivatives come
     /// from the same traversal, so the Jacobian costs no extra objective
     /// evaluation.
-    pub(super) fn residuals_and_jacobian(&mut self, u: &[f64]) -> (Vec<f64>, Vec<Vec<f64>>) {
+    pub(super) fn residuals_and_jacobian(&mut self, u: &[f64]) -> (Vec<f64>, Jacobian) {
         self.evaluations += 1;
         residuals_and_jacobian(
             self.circuit,
@@ -236,10 +236,10 @@ pub(super) fn optimize(
         // Unit robust weights (least squares) leave every row unchanged
         // (`x * 1.0 == x`): the copy would only allocate.
         let scaled;
-        let weighted: &[Vec<f64>] = if weights.iter().all(|&weight| weight == 1.0) {
+        let weighted: &Jacobian = if weights.iter().all(|&weight| weight == 1.0) {
             &jacobian
         } else {
-            scaled = scale_rows(&jacobian, &weights);
+            scaled = jacobian.scaled_rows(&weights);
             &scaled
         };
         let mut normal = jtj(weighted);
@@ -428,19 +428,11 @@ fn damped_step(normal: &[Vec<f64>], gradient: &[f64], lambda: f64) -> Option<Vec
     Some(y.iter().zip(&scale).map(|(y, s)| y / s).collect())
 }
 
-fn scale_rows(jacobian: &[Vec<f64>], weights: &[f64]) -> Vec<Vec<f64>> {
-    jacobian
-        .iter()
-        .zip(weights)
-        .map(|(row, weight)| row.iter().map(|value| value * weight).collect())
-        .collect()
-}
-
 /// Normal matrix `JᵀJ`.
-pub(super) fn jtj(jacobian: &[Vec<f64>]) -> Vec<Vec<f64>> {
-    let k = jacobian.first().map_or(0, Vec::len);
+pub(super) fn jtj(jacobian: &Jacobian) -> Vec<Vec<f64>> {
+    let k = jacobian.columns();
     let mut out = vec![vec![0.0; k]; k];
-    for row in jacobian {
+    for row in jacobian.iter() {
         for i in 0..k {
             for j in i..k {
                 let value = row[i] * row[j];
@@ -455,8 +447,8 @@ pub(super) fn jtj(jacobian: &[Vec<f64>]) -> Vec<Vec<f64>> {
 }
 
 /// Matrix-vector product `Jᵀv`.
-pub(super) fn jt_vec(jacobian: &[Vec<f64>], vector: &[f64]) -> Vec<f64> {
-    let k = jacobian.first().map_or(0, Vec::len);
+pub(super) fn jt_vec(jacobian: &Jacobian, vector: &[f64]) -> Vec<f64> {
+    let k = jacobian.columns();
     let mut out = vec![0.0; k];
     for (row, &value) in jacobian.iter().zip(vector) {
         for (j, &entry) in row.iter().enumerate() {

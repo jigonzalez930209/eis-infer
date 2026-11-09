@@ -17,6 +17,57 @@ use super::lm::Transform;
 use eis_core::Circuit;
 use num_complex::Complex64;
 
+/// A dense Jacobian stored row by row in one buffer: `rows × columns`
+/// values, row `i` at `data[i * columns..(i + 1) * columns]`. One allocation
+/// instead of one per residual.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Jacobian {
+    columns: usize,
+    data: Vec<f64>,
+}
+
+impl Jacobian {
+    /// A zero Jacobian.
+    pub(crate) fn zeros(rows: usize, columns: usize) -> Self {
+        Self {
+            columns,
+            data: vec![0.0; rows * columns],
+        }
+    }
+
+    /// Number of columns (the unbounded coordinates); 0 without rows.
+    pub(crate) fn columns(&self) -> usize {
+        if self.data.is_empty() {
+            0
+        } else {
+            self.columns
+        }
+    }
+
+    /// The rows, in residual order.
+    pub(crate) fn iter(&self) -> std::slice::ChunksExact<'_, f64> {
+        self.data.chunks_exact(self.columns.max(1))
+    }
+
+    /// Mutable row `index`.
+    pub(crate) fn row_mut(&mut self, index: usize) -> &mut [f64] {
+        &mut self.data[index * self.columns..(index + 1) * self.columns]
+    }
+
+    /// Every row multiplied by its weight.
+    pub(crate) fn scaled_rows(&self, weights: &[f64]) -> Self {
+        let mut out = self.clone();
+        if self.columns > 0 {
+            for (row, weight) in out.data.chunks_exact_mut(self.columns).zip(weights) {
+                for value in row {
+                    *value *= weight;
+                }
+            }
+        }
+        out
+    }
+}
+
 /// The weighted residuals and their Jacobian in the unbounded coordinates.
 ///
 /// The rows follow the residual order of the objective: the real part and
@@ -29,11 +80,11 @@ pub(super) fn residuals_and_jacobian(
     data_weights: &[f64],
     transform: &Transform,
     u: &[f64],
-) -> (Vec<f64>, Vec<Vec<f64>>) {
+) -> (Vec<f64>, Jacobian) {
     let params = transform.to_params(u);
     let scales = transform.scales(u);
     let mut residuals = Vec::with_capacity(2 * frequencies.len());
-    let mut jacobian = vec![vec![0.0; u.len()]; 2 * frequencies.len()];
+    let mut jacobian = Jacobian::zeros(2 * frequencies.len(), u.len());
     // One gradient buffer for every frequency: the evaluation allocates
     // nothing per point.
     let mut gradient = vec![Complex64::new(0.0, 0.0); params.len()];
@@ -49,8 +100,8 @@ pub(super) fn residuals_and_jacobian(
         for (column, derivative) in gradient.iter().enumerate() {
             // The chain rule: d(residual)/du = -w · dZ/dp · dp/du.
             let scaled = derivative * scales[column];
-            jacobian[2 * index][column] = -weight * scaled.re;
-            jacobian[2 * index + 1][column] = -weight * scaled.im;
+            jacobian.row_mut(2 * index)[column] = -weight * scaled.re;
+            jacobian.row_mut(2 * index + 1)[column] = -weight * scaled.im;
         }
     }
     (residuals, jacobian)
