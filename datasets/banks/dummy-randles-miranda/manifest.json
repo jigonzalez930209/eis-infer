@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "slug": "dummy-randles-miranda",
+  "spectra": 8,
+  "points": 480,
+  "source": "Gonzalez, Toledo and Miranda, Zenodo doi:10.5281/zenodo.22178264 v1.0.0 (CC BY 4.0), data/Main_Fig4: dummy-cell and potentiostat validation exports",
+  "source_sha256": [
+    {
+      "name": "tio2.zip",
+      "size": 872535,
+      "sha256": "fe1696549bf7a28c8747260afccbb9ace0fda4a880752b90c46e41b707909eb7"
+    }
+  ],
+  "labels": {
+    "constructed network": "R0-p(R1,C1)"
+  },
+  "nominal": {
+    "r-10kohm---c-1microfarad": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "r-10kohm": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "r-1kohm---c-1microfarad": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "r-1kohm": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "r-3kohm---c-1microfarad": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "r-3kohm": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "r-47kohm": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    },
+    "sin-protoboard": {
+      "R0": 100.0,
+      "R1": 1000.0,
+      "C1": 1e-06
+    }
+  },
+  "notes": "Physical Randles dummy cell R0 = 100 ohm in series with (R1 = 1 kohm || C1 = 1 uF), nominal values from the source documentation. One spectrum per export, 60 points, 100 kHz to 0.1 Hz, as exported; z_im = -(-Z'').",
+  "spectra_sha256": "858d898f55ac26c3e5d403ee3397384703ecab75cbab93748d1829f59c1b7b9b",
+  "truth_sha256": "d48164e1acddb541c9f6d75d47b498aae33c14abccbf963f1a02358737693baf"
+}
