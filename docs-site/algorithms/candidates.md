@@ -13,7 +13,8 @@ the best fits.
 | tier | proposes | when |
 | --- | --- | --- |
 | literature | the published circuits of the development banks: Randles with W, Wo, Ws; series Ws, G; two Gerischers; corrosion coatings; the two-arc finite-diffusion cell circuit | always |
-| heuristic | one- and two-arc ZARC families, mixed CPE/C | always |
+| heuristic | one- and two-arc ZARC families, mixed CPE/C; the ideal-capacitor two-arc network of dummy cells and coatings (`R0-p(R1,C1)-p(R2,C2)`, response-equivalent to the coating ladder `R0-p(C1,R1-p(R2,C2))`), with a reserved slot | always |
+| accuracy | the submodels of the AICc winner ([Instrument accuracy](./instrument-accuracy)) | measured spectra far cleaner than the instrument accuracy |
 | inductive | `L0-R0` with one, two or three ZARCs | always; diffusion-tailed variants when the DRT sees an inductance |
 | data-gated | blocking electrode (`R0-C1`, `R0-CPE1`), parallel-first ladders, the low-frequency adsorption loop `R0-p(CPE1,R1-p(R2,L1))` | when the spectrum shows the signature |
 | DRT structural | one arc per persistent in-band peak, up to `--max-elements` | full mode |
