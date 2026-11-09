@@ -125,6 +125,13 @@ pub struct AnalysisConfig {
     /// (`eis_fit::uncertainty::profile_identifiability`).
     #[serde(default = "default_true")]
     pub profile_primary: bool,
+    /// Relative accuracy of the instrument (fraction of |Z|). On a measured
+    /// spectrum whose Lin-KK residual is far below it, structure the data
+    /// resolve but that changes the impedance by less than this fraction is
+    /// not attributed to the cell: the simplest submodel of the AICc winner
+    /// that fits within it is selected (`pipeline::accuracy`). 0 disables.
+    #[serde(default = "default_instrument_accuracy")]
+    pub instrument_accuracy: f64,
     /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`): their library tier, their neighbourhood moves, and their use
     /// in the explicit candidate set and the reference circuit. Off by
@@ -216,6 +223,7 @@ impl AnalysisConfig {
             effective_fraction_floor: default_effective_fraction_floor(),
             nominal_small_sample: true,
             profile_primary: true,
+            instrument_accuracy: default_instrument_accuracy(),
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,
@@ -270,6 +278,10 @@ fn default_neighbour_starts() -> usize {
 
 fn default_effective_fraction_floor() -> f64 {
     eis_fit::kk::EFFECTIVE_FRACTION_FLOOR
+}
+
+fn default_instrument_accuracy() -> f64 {
+    crate::pipeline::accuracy::DEFAULT_INSTRUMENT_ACCURACY
 }
 
 /// When the effective sample size enters the information criteria.
