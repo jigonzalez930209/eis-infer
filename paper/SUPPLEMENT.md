@@ -369,9 +369,9 @@ generating topology with RMSE 5.49e-3 in 56 s (one iteration).
 (20 per element, 60 frequencies) agree within 1.53e-15 maximum relative
 complex error at a tolerance of 1e-6, and 480/480 same-topology fits succeed
 with median relative RMSE 5.69e-3, median relative RSS 3.23e-5 and median
-parameter recovery 5.92e-4. The harmonised and native EIS-Infer rows come from the stored reports of the build that preceded the final one (3 November 2026). Under the registered minimum-RMSE rule AutoEIS recovers the generating circuit more often than EIS-Infer. On the 147 harmonized spectra the top-1 agreement is {{R-HARMONIZED-147-TOP1}}, the
+parameter recovery 5.92e-4. The harmonised track starts AutoEIS from the engine's stored fits of the shared circuits. Under the registered minimum-RMSE rule AutoEIS recovers the generating circuit more often than EIS-Infer. On the 147 harmonized spectra the top-1 agreement is {{R-HARMONIZED-147-TOP1}}, the
 generating truth is recovered on {{R-HARMONIZED-147-ENGINE}} (EIS-Infer) vs {{R-HARMONIZED-147-AUTOEIS}} (AutoEIS), and
-the median selected relative RMSE is 5.45e-3 vs 5.76e-3. Ranking the same stored EIS-Infer fits by AICc instead of minimum RMSE recovers the truth on {{R-HARMONIZED-147-AICC}} (`paper/evidence/harmonized_150/aicc_rescore.json`); over the full stored pool without the parsimony window it is 100/147, and the production answer is {{R-NATIVE-147-ENGINE-TRUTH}}. The shared set holds
+the median selected relative RMSE is 5.40e-3 vs 5.73e-3. Ranking the same stored EIS-Infer fits by AICc instead of minimum RMSE recovers the truth on {{R-HARMONIZED-147-AICC}} (`paper/evidence/harmonized_150/aicc_rescore.json`); over the full stored pool without the parsimony window it is 99/147, and the production answer is {{R-NATIVE-147-ENGINE-TRUTH}}. The shared set holds
 only seven simple topologies (blocking, one-arc and two-arc) drawn from the same families
 that the EIS-Infer library contains, so this track tests ranking among given
 candidates and not circuit discovery. The native workflow at 147 supported-family

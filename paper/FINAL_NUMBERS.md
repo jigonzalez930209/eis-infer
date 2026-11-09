@@ -173,9 +173,9 @@ re-evaluation sets or the sealed test.
 | R-PYIMPSPEC-RMSE | pyimpspec same-topology median relative RMSE | 5.69e-3 |
 | R-PYIMPSPEC-RSS | pyimpspec same-topology median relative RSS | 3.23e-5 |
 | R-PYIMPSPEC-PARAM | pyimpspec same-topology median parameter recovery | 5.92e-4 |
-| R-HARMONIZED-147-TOP1 | Harmonized 147 top-1 agreement | 42.2 % (62/147); 95 % CI 34.5–50.3 |
-| R-HARMONIZED-147-ENGINE | Harmonized 147 workspace truth | 23.1 % (34/147); 95 % CI 17.0–30.6 |
-| R-HARMONIZED-147-AUTOEIS | Harmonized 147 AutoEIS truth | 38.1 % (56/147); 95 % CI 30.6–46.2 |
+| R-HARMONIZED-147-TOP1 | Harmonized 147 top-1 agreement | 35.4 % (52/147); 95 % CI 28.1–43.4 |
+| R-HARMONIZED-147-ENGINE | Harmonized 147 workspace truth | 19.0 % (28/147); 95 % CI 13.5–26.2 |
+| R-HARMONIZED-147-AUTOEIS | Harmonized 147 AutoEIS truth | 40.1 % (59/147); 95 % CI 32.6–48.2 |
 | R-NATIVE-147-ENGINE | Native 147 workspace answered | 100.0 % (147/147); 95 % CI 97.5–100.0 |
 | R-NATIVE-147-AUTOEIS | Native 147 AutoEIS answered | 74.1 % (109/147) |
 | R-NATIVE-147-ENGINE-TRUTH | Native 147 workspace canonical truth | 87.8 % (129/147); 95 % CI 81.5–92.1 |

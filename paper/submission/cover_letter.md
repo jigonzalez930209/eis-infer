@@ -22,8 +22,8 @@ the five-model set only for 53, and stable selections often had parameters that
 the data did not determine. Almost every remaining change between seeds came
 from candidates that one seed found and another did not, so the instability
 belongs to the search as much as to the data; we measured it with one engine and
-say so. The same stored fits recover the generating circuit of a different number
-of 147 synthetic spectra depending only on the ranking rule. We therefore propose
+say so. The same stored fits recover the generating circuit of 28, 117 or 129 of 147
+synthetic spectra depending only on the ranking rule. We therefore propose
 that automated EIS analysis report the competing circuits, their stability across
 starts, their disagreement on held-out frequencies and the identifiability of
 their parameters, with a reason for every abstention.

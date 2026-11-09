@@ -179,13 +179,13 @@ opening".
     points there.
 * `state_analysis.py` now reads the engine's stored states, and
   `linkk_scope.py` includes the drift test (`92f0a06`).
-* **Left:** the harmonised AutoEIS track, re-run on the adopted engine's
-  reports. The previous values came from the baseline's fits.
-  * Command: `harmonized.py --pipeline pipeline_v03 --per-family 21 --tag
-    harmonized_c7r`.
-  * Then import it into `paper/evidence/harmonized_150/`, re-run
-    `harmonized_aicc.py`, update the registry, and fix the S12 text and the
-    cover letter.
+* The harmonised AutoEIS track was re-run on the adopted engine's reports
+  (`harmonized.py --pipeline pipeline_v03 --per-family 21 --tag
+  harmonized_c7r`, 147 spectra). Result: top-1 agreement 52, truth 28
+  (engine) against 59 (AutoEIS); the AICc rescore reproduces the engine
+  column on 147 of 147. It is now imported like every other source
+  (`import_evidence.py` `COPIES`).
+* Every PDF is rebuilt. Nothing of the manuscript step is left.
 
 ## 2. Experiments, in priority order
 
