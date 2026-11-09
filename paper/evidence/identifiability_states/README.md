@@ -2,16 +2,16 @@
 
 **Spectra:** 150  
 **Models:** 750  
-**Parameters:** 6214
+**Parameters:** 6439
 
 | state | parameters |
 | --- | ---: |
-| `within_model_stable` | 2813 |
-| `topology_dependent` | 2061 |
-| `bound_limited` | 310 |
-| `not_identifiable` | 1030 |
+| `within_model_stable` | 3066 |
+| `topology_dependent` | 2070 |
+| `bound_limited` | 432 |
+| `not_identifiable` | 871 |
 
-Spectra with at least one topology-dependent parameter: **139/150**.
+Spectra with at least one topology-dependent parameter: **136/150**.
 
 `bound_limited` means the local fit reports an active bound.
 `not_identifiable` means the local flag is false, the profile is

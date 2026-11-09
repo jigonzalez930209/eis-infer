@@ -3,99 +3,99 @@
   "sample": 150,
   "seeds": 11,
   "runs": 1650,
-  "raw_stable": 64,
-  "canonical_stable": 70,
-  "class_stable": 74,
-  "top5_set_stable": 29,
-  "median_jaccard": 0.6666666666666666,
+  "raw_stable": 104,
+  "canonical_stable": 109,
+  "class_stable": 111,
+  "top5_set_stable": 83,
+  "median_jaccard": 1.0,
   "by_domain": {
     "batteries": {
       "spectra": 105,
       "canonical_stable": {
-        "successes": 42,
+        "successes": 77,
         "total": 105,
-        "rate": 0.4,
-        "wilson_low": 0.31142450373600916,
-        "wilson_high": 0.4956345619153594
+        "rate": 0.7333333333333333,
+        "wilson_low": 0.64161109764051,
+        "wilson_high": 0.8085844158396298
       },
       "class_stable": {
-        "successes": 46,
+        "successes": 77,
         "total": 105,
-        "rate": 0.4380952380952381,
-        "wilson_low": 0.3470420653581746,
-        "wilson_high": 0.5335183086164821
+        "rate": 0.7333333333333333,
+        "wilson_low": 0.64161109764051,
+        "wilson_high": 0.8085844158396298
       },
       "top5_set_stable": {
-        "successes": 13,
+        "successes": 59,
         "total": 105,
-        "rate": 0.12380952380952381,
-        "wilson_low": 0.07380094170864485,
-        "wilson_high": 0.2003736385988846
+        "rate": 0.5619047619047619,
+        "wilson_low": 0.46648169138351786,
+        "wilson_high": 0.6529579346418253
       }
     },
     "conservation": {
       "spectra": 2,
       "canonical_stable": {
-        "successes": 0,
+        "successes": 1,
         "total": 2,
-        "rate": 0.0,
-        "wilson_low": 0.0,
-        "wilson_high": 0.6576280471103807
+        "rate": 0.5,
+        "wilson_low": 0.09452865480086614,
+        "wilson_high": 0.9054713451991339
       },
       "class_stable": {
-        "successes": 0,
+        "successes": 1,
         "total": 2,
-        "rate": 0.0,
-        "wilson_low": 0.0,
-        "wilson_high": 0.6576280471103807
+        "rate": 0.5,
+        "wilson_low": 0.09452865480086614,
+        "wilson_high": 0.9054713451991339
       },
       "top5_set_stable": {
-        "successes": 0,
+        "successes": 1,
         "total": 2,
-        "rate": 0.0,
-        "wilson_low": 0.0,
-        "wilson_high": 0.6576280471103807
+        "rate": 0.5,
+        "wilson_low": 0.09452865480086614,
+        "wilson_high": 0.9054713451991339
       }
     },
     "corrosion": {
       "spectra": 13,
       "canonical_stable": {
-        "successes": 5,
+        "successes": 8,
         "total": 13,
-        "rate": 0.38461538461538464,
-        "wilson_low": 0.17709446581236818,
-        "wilson_high": 0.6447751902773146
+        "rate": 0.6153846153846154,
+        "wilson_low": 0.35522480972268555,
+        "wilson_high": 0.8229055341876319
       },
       "class_stable": {
-        "successes": 5,
+        "successes": 9,
         "total": 13,
-        "rate": 0.38461538461538464,
-        "wilson_low": 0.17709446581236818,
-        "wilson_high": 0.6447751902773146
+        "rate": 0.6923076923076923,
+        "wilson_low": 0.4236888781333764,
+        "wilson_high": 0.8731950283838191
       },
       "top5_set_stable": {
-        "successes": 4,
+        "successes": 7,
         "total": 13,
-        "rate": 0.3076923076923077,
-        "wilson_low": 0.12680497161618087,
-        "wilson_high": 0.5763111218666236
+        "rate": 0.5384615384615384,
+        "wilson_low": 0.2914343243183205,
+        "wilson_high": 0.7679424569851186
       }
     },
     "fuel-cells": {
       "spectra": 2,
       "canonical_stable": {
-        "successes": 1,
+        "successes": 2,
         "total": 2,
-        "rate": 0.5,
-        "wilson_low": 0.09452865480086614,
-        "wilson_high": 0.9054713451991339
+        "rate": 1.0,
+        "wilson_low": 0.34237195288961925,
+        "wilson_high": 1.0
       },
       "class_stable": {
-        "successes": 1,
+        "successes": 2,
         "total": 2,
-        "rate": 0.5,
-        "wilson_low": 0.09452865480086614,
-        "wilson_high": 0.9054713451991339
+        "rate": 1.0,
+        "wilson_low": 0.34237195288961925,
+        "wilson_high": 1.0
       },
       "top5_set_stable": {
         "successes": 1,
@@ -108,18 +108,18 @@
     "sensors": {
       "spectra": 1,
       "canonical_stable": {
-        "successes": 1,
+        "successes": 0,
         "total": 1,
-        "rate": 1.0,
-        "wilson_low": 0.20654329147389294,
-        "wilson_high": 1.0
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.7934567085261071
       },
       "class_stable": {
-        "successes": 1,
+        "successes": 0,
         "total": 1,
-        "rate": 1.0,
-        "wilson_low": 0.20654329147389294,
-        "wilson_high": 1.0
+        "rate": 0.0,
+        "wilson_low": 0.0,
+        "wilson_high": 0.7934567085261071
       },
       "top5_set_stable": {
         "successes": 0,
@@ -139,18 +139,18 @@
         "wilson_high": 0.8939290451059105
       },
       "class_stable": {
-        "successes": 21,
+        "successes": 22,
         "total": 27,
-        "rate": 0.7777777777777778,
-        "wilson_low": 0.5924270453692919,
-        "wilson_high": 0.8939290451059105
+        "rate": 0.8148148148148148,
+        "wilson_low": 0.6330094349480825,
+        "wilson_high": 0.9181941342571468
       },
       "top5_set_stable": {
-        "successes": 11,
+        "successes": 15,
         "total": 27,
-        "rate": 0.4074074074074074,
-        "wilson_low": 0.24514513372857344,
-        "wilson_high": 0.5927361694463591
+        "rate": 0.5555555555555556,
+        "wilson_low": 0.37312719479576884,
+        "wilson_high": 0.7241440232992717
       }
     }
   },

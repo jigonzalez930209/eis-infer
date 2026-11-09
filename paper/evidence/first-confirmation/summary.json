@@ -6,30 +6,33 @@
   "coverage": 0.9733333333333334,
   "labelled": 20,
   "top1_truth": 17,
-  "top3_truth": 19,
+  "top3_truth": 18,
   "top5_truth": 19,
   "top5_rate": 0.95,
-  "mrr": 0.9,
+  "mrr": 0.8958333333333334,
   "design_top5_rate": 0.8780487804878049,
   "design_median_rmse": 0.00593,
-  "median_test_rmse": 0.004695063452945768,
+  "median_test_rmse": 0.004793012365117975,
   "reason_code_completeness": 1.0,
   "states": {
-    "topology_dependent": 41,
-    "predictively_equivalent": 39,
-    "parameters_not_identifiable": 65,
-    "prediction_unstable": 1,
-    "train_subset_insufficient": 4
+    "library_insufficient": 18,
+    "parameters_not_identifiable": 57,
+    "ambiguous_selection": 23,
+    "predictively_equivalent": 6,
+    "train_subset_insufficient": 4,
+    "topology_dependent": 40,
+    "noise_correlated": 1,
+    "data_invalid": 1
   },
   "v1_status": {
-    "Valid": 81,
-    "Qualified": 65,
+    "Valid": 91,
+    "Qualified": 55,
     "Rejected": 4
   },
   "status": {
     "ok": 150
   },
-  "median_duration_ms": 2822.0,
+  "median_duration_ms": 13530.0,
   "gates": {
     "coverage": true,
     "top5_recall": true,

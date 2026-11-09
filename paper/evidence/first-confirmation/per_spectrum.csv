@@ -1,151 +1,151 @@
 bank,spectrum_id,domain,status,answered,selected,selected_circuit,v1_status,state,reason_codes,calibrated,truth,top1_truth,top3_truth,top5_truth,truth_rank,mrr,test_relative_rmse,duration_ms,reason
-batterydev-all,RCPE-RCPE-RCPE-035,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,,,,,,0.0,4.214839790103171e-09,4776,
-batterydev-all,RCPE-RCPE-RCPE-RCPE-007,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,predictively_equivalent,1,False,,,,,,0.0,0.00014520768079342582,3205,qualified decision with 1 warning(s)
-batterydev-all,RCPE-RCPE-RCPE-RCPE-020,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,1.2013317865503689e-05,5105,
-batterydev-all,RCPE-RCPE-RCPE-RCPE-032,batteries,ok,True,zarc4_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",Qualified,predictively_equivalent,1,False,,,,,,0.0,2.1856380710363118e-07,3291,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-022,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,predictively_equivalent,1,False,,,,,,0.0,8.469948118259356e-09,2883,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-024,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,topology_dependent,1,False,,,,,,0.0,4.471212590425233e-10,2827,
-batterydev500,RCPE-RCPE-RCPE-025,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,1.6883793160437843e-09,3148,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-032,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,1.271880846231591e-05,1385,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-036,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,predictively_equivalent,1,False,,,,,,0.0,4.051627945894585e-10,2484,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-037,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,3.002672894262762e-10,3918,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-038,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,predictively_equivalent,1,False,,,,,,0.0,1.2642563931865514e-09,1829,
-batterydev500,RCPE-RCPE-RCPE-048,batteries,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,4.785310778782962e-09,1840,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-RCPE-000,batteries,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Valid,predictively_equivalent,1,False,,,,,,0.0,2.0902162990663616e-08,2013,
-batterydev500,RCPE-RCPE-RCPE-RCPE-009,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,1.5186979172981375e-08,4131,
-batterydev500,RCPE-RCPE-RCPE-RCPE-015,batteries,ok,True,struct_3cpeg,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,1.95049557927002e-05,2817,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-RCPE-024,batteries,ok,True,rc_rc_rcpe_rcpe[C0->CPE][C1->CPE],"p(R0,CPE1)-p(R1,CPE4)-p(R2,CPE2)-p(R3,CPE3)",Qualified,predictively_equivalent,1,False,,,,,,0.0,3.965316340560991e-07,4642,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-RCPE-032,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,6.232156621196573e-06,3209,qualified decision with 1 warning(s)
-batterydev500,RCPE-RCPE-RCPE-RCPE-037,batteries,ok,True,rc_rc_rcpe_rcpe,"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,1.3889678956618685e-05,2183,
-batterydev500,RCPE-RCPE-RCPE-RCPE-040,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,predictively_equivalent,1,False,,,,,,0.0,1.5585983019707303e-06,1216,
-batterydev500,Rs_Ws-001,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,7.626714649311008e-05,2356,qualified decision with 1 warning(s)
-batterydev500,Rs_Ws-031,batteries,ok,True,rc_rc_rcpe_rcpe,"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,6.582093079040008e-05,1949,
-batterydev500,Rs_Ws-034,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.001462888268042627,3893,
-batterydev500,Rs_Ws-036,batteries,ok,True,zarc2_wo,"R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,1.2476401757709248e-06,3544,qualified decision with 1 warning(s)
-batterydev500,Rs_Ws-043,batteries,ok,True,struct_2cpeg,"R0-p(R1,CPE1)-p(R2,CPE2)-G1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.00031427123596960917,3207,
-bronze-conservation,BM_time0m_3,conservation,ok,True,corrosion_coating,"R0-p(CPE1,R1-p(CPE2,R2-CPE3))",Qualified,prediction_unstable,1,False,,,,,,0.0,0.02744242034923591,2037,qualified decision with 1 warning(s)
-bronze-conservation,BM_time36m_3,conservation,ok,True,corrosion_coating,"R0-p(CPE1,R1-p(CPE2,R2-CPE3))",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.026102916387174546,2687,qualified decision with 1 warning(s)
-buchicchio,05_3-soc070,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,947,train subset insufficient: train_density_insufficient
-buchicchio,05_4-soc050,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,894,train subset insufficient: train_density_insufficient
-buchicchio,05_4-soc100,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,685,train subset insufficient: train_density_insufficient
-buchicchio,06_3-soc060,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,1170,train subset insufficient: train_density_insufficient
-cobalt-corrosion,multiEIS-4MNaCl-2024-05-01_ovtp-0.5V,corrosion,ok,True,adsorption_loop[CPE1->C],"R0-p(C1,R1-p(R2,L1))",Valid,topology_dependent,1,False,,,,,,0.0,0.011077609991756067,3052,
-corrosion-bayesian-sets,passivating-0092,corrosion,ok,True,corrosion_passivating,"p(CPE1,CPE2-R0)-R1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.09055444409100098,2989,qualified decision with 2 warning(s)
-corrosion-bayesian-sets,uniform-0001,corrosion,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.025415428042828918,3756,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0019,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.11500906236616863,3545,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0020,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.11373307878199483,3688,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0022,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.08034155795104182,4266,
-corrosion-bayesian-sets,uniform-0035,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.07707450549788458,3127,qualified decision with 2 warning(s)
-corrosion-bayesian-sets,uniform-0039,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.08988706760825224,3681,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0045,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,topology_dependent,1,False,,,,,,0.0,0.07225092852572652,3620,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0077,corrosion,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.06525533106370844,3968,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0085,corrosion,ok,True,zarc2_mixed,"R0-p(R1,CPE1)-p(R2,C2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.09369405064540194,4756,qualified decision with 2 warning(s)
-corrosion-bayesian-sets,uniform-0086,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,topology_dependent,1,False,,,,,,0.0,0.093791910167248,3673,qualified decision with 1 warning(s)
-corrosion-bayesian-sets,uniform-0087,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.11000249089338278,3477,qualified decision with 1 warning(s)
-frozen500,randles_ws-08,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.0070825242781625795,2511,
-frozen500,randles_ws-10,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,predictively_equivalent,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.006864299813231886,2509,
-frozen500,randles_ws-14,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,predictively_equivalent,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.005388730490052421,3046,
-frozen500,randles_ws-31,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,predictively_equivalent,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.005845647169500287,2163,
-frozen500,ws_series-10,synthetic,ok,True,ws_series,R0-Ws1,Valid,topology_dependent,1,False,R0-Ws1,True,True,True,1,1.0,0.004694967208215456,3202,
-frozen500,ws_series-21,synthetic,ok,True,ws_series,R0-Ws1,Valid,topology_dependent,1,False,R0-Ws1,True,True,True,1,1.0,0.005651742628030205,3189,
-frozen500,ws_series-24,synthetic,ok,True,ws_series,R0-Ws1,Valid,topology_dependent,1,False,R0-Ws1,True,True,True,1,1.0,0.0039281499412578,2226,
-frozen500,ws_series-31,synthetic,ok,True,ws_series,R0-Ws1,Valid,topology_dependent,1,False,R0-Ws1,True,True,True,1,1.0,0.007131824884959293,3476,
-frozen500,zarc-00,synthetic,ok,True,zarc,"R0-p(R1,CPE1)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.00621498013857843,2043,
-frozen500,zarc-19,synthetic,ok,True,zarc,"R0-p(R1,CPE1)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.007219302591045037,2680,
-frozen500,zarc-27,synthetic,ok,True,zarc,"R0-p(R1,CPE1)",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.0064486735587132174,3311,
-frozen500,zarc2-01,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",False,True,True,3,0.3333333333333333,0.007372171641916814,2398,
-frozen500,zarc2-05,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.005981182159566728,2535,
-frozen500,zarc2-15,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.005598271636514581,2407,
-frozen500,zarc2-24,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.00677469935833487,2676,
-frozen500,zarc2-27,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.006882127584243157,2203,
-frozen500,zarc2_w-03,synthetic,ok,True,zarc2_w,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",True,True,True,1,1.0,0.00755549902905305,3961,qualified decision with 1 warning(s)
-frozen500,zarc2_w-07,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",False,True,True,2,0.5,0.005727168992458213,2755,
-frozen500,zarc2_w-09,synthetic,ok,True,warburg,"R0-p(R1,CPE1)-W1",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",False,False,False,6,0.16666666666666666,0.007795914536529923,2602,
-frozen500,zarc2_w-17,synthetic,ok,True,zarc2_w,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",True,True,True,1,1.0,0.006070098610975315,2985,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_4-c090-s008,batteries,ok,True,zarc2_wo_inductive[CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0010866573867329456,3336,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_4-c090-s100,batteries,ok,True,struct_3cpe,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0007503499203680196,2205,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_4-c135-s008,batteries,ok,True,struct_3_mixed[+W],"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0007891362894830156,2011,
-galeotti-lipo,LiPO_4-c135-s100,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.000784588162600242,2583,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_4-c180-s047,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0005656360668140106,1784,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_4-c180-s100,batteries,ok,True,zarc2_ws_inductive[Ws1->G],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-G1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0009297767084798681,2601,
-galeotti-lipo,LiPO_4-c225-s089,batteries,ok,True,zarc2_wo_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.00043306461419478123,2291,
-galeotti-lipo,LiPO_4-c315-s014,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0010858859530903636,1744,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_5-c000-s028,batteries,ok,True,zarc2_wo_inductive[CPE2->C][Wo1->G],"L0-R0-p(R1,CPE1)-p(R2,C1)-G1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0008260008367706131,2677,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_5-c000-s067,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0006542140906736351,2471,
-galeotti-lipo,LiPO_5-c000-s100,batteries,ok,True,struct_3cpe,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0006336314483228515,2053,
-galeotti-lipo,LiPO_5-c090-s100,batteries,ok,True,struct_3cpe,"R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0005560301592446325,2204,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_5-c135-s018,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.000792668564342789,2159,
-galeotti-lipo,LiPO_5-c135-s068,batteries,ok,True,struct_3cpe[-R3],"R0-L0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.0005885671961079451,2270,
-galeotti-lipo,LiPO_5-c180-s049,batteries,ok,True,zarc2_wo_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.000729738342450255,2509,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_5-c180-s079,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.0007001246361175303,2443,
-galeotti-lipo,LiPO_5-c225-s059,batteries,ok,True,struct_3cpe[-R3],"R0-L0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0005771474558338347,2040,
-galeotti-lipo,LiPO_5-c315-s048,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.0005695107142875177,2419,
-galeotti-lipo,LiPO_5-c405-s011,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.000883422057152319,1836,qualified decision with 1 warning(s)
-galeotti-lipo,LiPO_5-c405-s089,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0004921795662670817,2100,
-galeotti-lipo,LiPO_5-c450-s100,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.0009133887642577159,2764,
-galeotti-lipo,LiPO_5-c540-s053,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0006868631867800415,2740,
-leonardi-18650q,Cell07-c100-soc025,batteries,ok,True,denso_inductive[Wo1->W],"L0-R0-p(R1,C1)-p(R2,C2)-W1-C3",Qualified,topology_dependent,1,False,,,,,,0.0,0.007390709357236565,3504,qualified decision with 1 warning(s)
-leonardi-18650q,Cell07-c150-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.007965677371667432,2985,
-leonardi-18650q,Cell07-c175-soc075,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.00721631684439509,2409,
-leonardi-18650q,Cell07-c175-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.008206157042685236,3180,
-leonardi-18650q,Cell07-c225-soc025,batteries,ok,True,zarc3_inductive[-R3][CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.007234222912652104,3107,
-leonardi-18650q,Cell07-c275-soc000,batteries,ok,True,zarc2_ws_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.013455716876782528,2946,
-leonardi-18650q,Cell07-c300-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007691701576699967,2227,
-leonardi-18650q,Cell07-c350-soc000,batteries,ok,True,zarc3_inductive[-R3],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0076082521200192595,3144,
-leonardi-18650q,Cell07-c350-soc025,batteries,ok,True,struct_3_mixed[+W],"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.007475193058468535,2927,qualified decision with 1 warning(s)
-leonardi-18650q,Cell07-c400-soc050,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.007634917404709201,3856,
-leonardi-18650q,Cell07-c400-soc075,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007499371570865231,2766,
-leonardi-18650q,Cell08-c000-soc100,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,predictively_equivalent,1,False,,,,,,0.0,0.004891057535942372,2856,
-leonardi-18650q,Cell08-c025-soc000,batteries,ok,True,zarc2_ws_inductive[-R2],"L0-R0-p(R1,CPE1)-CPE2-Ws1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.009751262182401563,2972,
-leonardi-18650q,Cell08-c075-soc050,batteries,ok,True,denso_inductive,"L0-R0-p(R1,C1)-p(R2,C2)-Wo1-C3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.006242556019943147,2420,qualified decision with 1 warning(s)
-leonardi-18650q,Cell08-c175-soc025,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.005808849498890627,2996,
-leonardi-18650q,Cell08-c225-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0067710203696973595,2779,
-leonardi-18650q,Cell08-c275-soc000,batteries,ok,True,zarc2_ws_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.012149528527030978,3064,
-leonardi-18650q,Cell08-c375-soc000,batteries,ok,True,zarc2_ws_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.010010179649588759,3251,
-leonardi-18650q,Cell08-c375-soc075,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.006297358579742117,2831,
-leonardi-18650q,Cell08-c400-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.006535013732399735,2673,
-mustafa-lfp,B07-Hk_IFR14500_SoC_10_30-03-2023_04-14,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0027105944374790306,2193,qualified decision with 1 warning(s)
-mustafa-lfp,B07-Hk_IFR14500_SoC_25_04-03-2023_07-19,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0019840089395423296,2534,
-mustafa-lfp,B07-Hk_IFR14500_SoC_40_04-03-2023_04-30,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0016383131793905612,1949,
-mustafa-lfp,B07-Hk_IFR14500_SoC_40_29-03-2023_22-48,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0016036742912526024,2439,
-mustafa-lfp,B07-Hk_IFR14500_SoC_5_30-03-2023_05-15,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0026430102202993754,2473,
-mustafa-lfp,B08-Hk_IFR14500_SoC_15_24-03-2023_02-25,batteries,ok,True,zarc3_inductive[+W],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",Qualified,predictively_equivalent,1,False,,,,,,0.0,0.0027085118193626804,2356,qualified decision with 1 warning(s)
-mustafa-lfp,B08-Hk_IFR14500_SoC_45_23-03-2023_20-59,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0022965491732388293,2300,qualified decision with 1 warning(s)
-mustafa-lfp,B08-Hk_IFR14500_SoC_85_30-03-2023_13-40,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.002754719867147022,2147,qualified decision with 1 warning(s)
-mustafa-lfp,B09-Hk_IFR14500_SoC_5_01-04-2023_05-30,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.00238551226224335,2655,
-mustafa-lfp,B09-Hk_IFR14500_SoC_65_10-03-2023_17-55,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0021571221040210015,2222,
-mustafa-lfp,B10-Hk_IFR14500_SoC_25_15-03-2023_23-43,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0019196441638741199,2814,qualified decision with 1 warning(s)
-mustafa-lfp,B10-Hk_IFR14500_SoC_35_19-04-2023_01-50,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0023750703574614345,1847,qualified decision with 1 warning(s)
-mustafa-lfp,B10-Hk_IFR14500_SoC_40_15-03-2023_20-54,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0021221786100709137,2327,qualified decision with 1 warning(s)
-mustafa-lfp,B10-Hk_IFR14500_SoC_80_18-04-2023_17-35,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0020753150558600617,2268,
-mustafa-lfp,B10-Hk_IFR14500_SoC_85_18-04-2023_16-47,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.002875189949181507,1606,qualified decision with 1 warning(s)
-mustafa-lfp,B11-Hk_IFR14500_SoC_5_15-03-2023_03-40,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0024868105675034465,2696,
-mustafa-lfp,B11-Hk_IFR14500_SoC_70_14-03-2023_15-48,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0022160176426753533,2002,qualified decision with 1 warning(s)
-mustafa-lfp,B11-Hk_IFR14500_SoC_75_26-04-2023_20-51,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0022112326251867544,3171,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0290,batteries,ok,True,zarc2_inductive[CPE1->C][-R2],"L0-R0-p(R1,C1)-CPE2",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.04537854974350346,4432,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0291,batteries,ok,True,denso_inductive[Wo1->W],"L0-R0-p(R1,C1)-p(R2,C2)-W1-C3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.027875011768614125,3299,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0308,batteries,ok,True,struct_2cpe,"R0-L0-p(R1,CPE1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.03597122163131977,4568,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0312,batteries,ok,True,struct_2_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.02807498134737816,3773,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0313,batteries,ok,True,struct_2_mixed[-R1],"R0-L0-CPE1-p(R2,C2)",Valid,topology_dependent,1,False,,,,,,0.0,0.04297231246140533,3899,
-nrel-capacity-eis,denso-0316,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Qualified,topology_dependent,1,False,,,,,,0.0,0.057397334612640766,4607,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0323,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.022924226169951583,3911,
-nrel-capacity-eis,denso-0340,batteries,ok,True,zarc2_inductive[-R2][CPE1->C],"L0-R0-p(R1,C1)-CPE2",Valid,topology_dependent,1,False,,,,,,0.0,0.03609432015086159,3000,
-nrel-capacity-eis,denso-0343,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.029344906254758475,3835,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0349,batteries,ok,True,struct_2_mixed[-R1],"R0-L0-CPE1-p(R2,C2)",Valid,topology_dependent,1,False,,,,,,0.0,0.03310700804470793,4315,
-nrel-capacity-eis,denso-0365,batteries,ok,True,struct_2_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.02197060385840266,3931,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0369,batteries,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.03773421415965895,3247,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0370,batteries,ok,True,zarc2_inductive[-R2][CPE1->C],"L0-R0-p(R1,C1)-CPE2",Qualified,topology_dependent,1,False,,,,,,0.0,0.06018126829887158,4324,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0371,batteries,ok,True,denso_inductive[-arc2],"L0-R0-p(R2,C2)-Wo1-C3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.06430324350666247,3725,qualified decision with 2 warning(s)
-nrel-capacity-eis,denso-0379,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.05302935681817659,4160,qualified decision with 1 warning(s)
-nrel-capacity-eis,denso-0401,batteries,ok,True,zarc2_w_inductive[CPE1->C][CPE2->C],"L0-R0-p(R1,C1)-p(R2,C2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.024068559511160926,3233,
-realhyfc-pem,50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst05,fuel-cells,ok,True,rc_rc_rcpe_rcpe[CPE2->C],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.010118651963169054,2957,qualified decision with 1 warning(s)
-realhyfc-pem,50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst08,fuel-cells,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.007146916854749697,2812,
-single-dispersion,409,synthetic,ok,True,struct_3_mixed[CPE1->C][+W],"R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0011904623552698708,12957,qualified decision with 1 warning(s)
-single-dispersion,614,synthetic,ok,True,rc_rc_rcpe_rcpe[CPE2->C][+W],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.002362106539601036,14704,
-single-dispersion,617,synthetic,ok,True,rc_rc_rcpe_rcpe[-R1][CPE2->C],"p(R0,C0)-C1-p(R2,C2)-p(R3,CPE3)",Valid,topology_dependent,1,False,,,,,,0.0,0.0024347745336664047,11233,
-single-dispersion,619,synthetic,ok,True,rc_rc_rcpe_rcpe[CPE2->C][+W],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0022513136304538424,15112,
-single-dispersion,622,synthetic,ok,True,rc_rc_rcpe_rcpe[CPE2->C][+W],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0022433862938895715,11782,
-single-dispersion,624,synthetic,ok,True,rc_rc_rcpe_rcpe[CPE2->C][+W],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.002156980460305786,10946,
-single-dispersion,630,synthetic,ok,True,struct_3_mixed[+W][CPE1->C],"R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Qualified,predictively_equivalent,1,False,,,,,,0.0,0.0023252231439163332,10107,qualified decision with 1 warning(s)
-siox-pdms,4.Stelle_EISPOT_REFP4,sensors,ok,True,rc_rc_rcpe_rcpe,"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.00469515969767608,3004,qualified decision with 1 warning(s)
-wisconsin-panasonic,Panasonic 18650PF Data-3576_EIS00006,batteries,ok,True,zarc2_wo_inductive[CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1",Valid,topology_dependent,1,False,,,,,,0.0,0.013705982524009895,2227,
+batterydev-all,RCPE-RCPE-RCPE-035,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,4.2148365069001e-09,19618,
+batterydev-all,RCPE-RCPE-RCPE-RCPE-007,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,library_insufficient,1,False,,,,,,0.0,0.00020354067488617046,13769,qualified decision with 1 warning(s)
+batterydev-all,RCPE-RCPE-RCPE-RCPE-020,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,1.116099342981653e-07,15888,
+batterydev-all,RCPE-RCPE-RCPE-RCPE-032,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,1.2419335154589871e-05,18455,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-022,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,library_insufficient,1,False,,,,,,0.0,3.4220807558006637e-07,15049,
+batterydev500,RCPE-RCPE-RCPE-024,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,ambiguous_selection,1,False,,,,,,0.0,4.4712002966602943e-10,12817,
+batterydev500,RCPE-RCPE-RCPE-025,batteries,ok,True,zarc3_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,predictively_equivalent,1,False,,,,,,0.0,1.6894195327521026e-09,16145,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-032,batteries,ok,True,zarc2_w,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,1.1335626449322854e-08,8618,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-036,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,ambiguous_selection,1,False,,,,,,0.0,7.079549469070968e-10,8161,
+batterydev500,RCPE-RCPE-RCPE-037,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,ambiguous_selection,1,False,,,,,,0.0,4.2866946711472143e-10,13569,
+batterydev500,RCPE-RCPE-RCPE-038,batteries,ok,True,randles_classic_g,"R0-p(CPE1,R1-G1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,2.3045074186582536e-06,9095,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-048,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,predictively_equivalent,1,False,,,,,,0.0,6.910527445996415e-09,7625,
+batterydev500,RCPE-RCPE-RCPE-RCPE-000,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,library_insufficient,1,False,,,,,,0.0,2.6557215386844893e-08,6983,
+batterydev500,RCPE-RCPE-RCPE-RCPE-009,batteries,ok,True,zarc2_parallel,"p(R1,CPE1)-p(R2,CPE2)",Valid,library_insufficient,1,False,,,,,,0.0,3.2410719878517425e-07,16954,
+batterydev500,RCPE-RCPE-RCPE-RCPE-015,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,4.5751471112640825e-07,18665,
+batterydev500,RCPE-RCPE-RCPE-RCPE-024,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,library_insufficient,1,False,,,,,,0.0,6.611235507945458e-07,15571,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-RCPE-032,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,library_insufficient,1,False,,,,,,0.0,6.232156531153942e-06,15543,qualified decision with 1 warning(s)
+batterydev500,RCPE-RCPE-RCPE-RCPE-037,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,1.2799290374015496e-07,10602,
+batterydev500,RCPE-RCPE-RCPE-RCPE-040,batteries,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,library_insufficient,1,False,,,,,,0.0,1.5585983033128168e-06,6255,
+batterydev500,Rs_Ws-001,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,5.280083973022665e-05,8631,
+batterydev500,Rs_Ws-031,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,1.8446619835812606e-05,8601,
+batterydev500,Rs_Ws-034,batteries,ok,True,struct_3cpe,"R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,0.0014628882680436837,16536,
+batterydev500,Rs_Ws-036,batteries,ok,True,randles_classic_w,"R0-p(CPE1,R1-W1)",Qualified,library_insufficient,1,False,,,,,,0.0,2.281774265128815e-06,12933,qualified decision with 1 warning(s)
+batterydev500,Rs_Ws-043,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,library_insufficient,1,False,,,,,,0.0,6.346323529570088e-05,11083,qualified decision with 1 warning(s)
+bronze-conservation,BM_time0m_3,conservation,ok,True,corrosion_coating,"R0-p(CPE1,R1-p(CPE2,R2-CPE3))",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.027442423642488164,11585,qualified decision with 1 warning(s)
+bronze-conservation,BM_time36m_3,conservation,ok,True,corrosion_coating,"R0-p(CPE1,R1-p(CPE2,R2-CPE3))",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.02610291757841906,13657,qualified decision with 1 warning(s)
+buchicchio,05_3-soc070,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,3439,train subset insufficient: train_density_insufficient
+buchicchio,05_4-soc050,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,4695,train subset insufficient: train_density_insufficient
+buchicchio,05_4-soc100,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,4948,train subset insufficient: train_density_insufficient
+buchicchio,06_3-soc060,batteries,ok,False,,,Rejected,train_subset_insufficient,1,False,,,,,,0.0,,4292,train subset insufficient: train_density_insufficient
+cobalt-corrosion,multiEIS-4MNaCl-2024-05-01_ovtp-0.5V,corrosion,ok,True,adsorption_loop,"R0-p(CPE1,R1-p(R2,L1))",Valid,topology_dependent,1,False,,,,,,0.0,0.010816820422671302,20617,
+corrosion-bayesian-sets,passivating-0092,corrosion,ok,True,randles_classic_w,"R0-p(CPE1,R1-W1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.09117164034214623,20023,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,uniform-0001,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.017294540672982812,14167,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0019,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.11500906239047574,14837,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0020,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.11373307878201373,14858,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0022,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.08034155791880158,15870,
+corrosion-bayesian-sets,uniform-0035,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.07707450549788464,14702,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,uniform-0039,corrosion,ok,True,zarc4_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.08884849681536737,22068,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,uniform-0045,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,ambiguous_selection,1,False,,,,,,0.0,0.07225092851499815,15788,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0077,corrosion,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.06602681364680645,18961,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0085,corrosion,ok,True,zarc2_mixed,"R0-p(R1,CPE1)-p(R2,C2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.09369405084537932,15176,qualified decision with 2 warning(s)
+corrosion-bayesian-sets,uniform-0086,corrosion,ok,True,zarc4_parallel,"p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",Qualified,ambiguous_selection,1,False,,,,,,0.0,0.09110903114020213,17292,qualified decision with 1 warning(s)
+corrosion-bayesian-sets,uniform-0087,corrosion,ok,True,zarc,"R0-p(R1,CPE1)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.11000249090235818,14335,qualified decision with 1 warning(s)
+frozen500,randles_ws-08,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.007082524277266726,11472,
+frozen500,randles_ws-10,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.006864299833472502,8838,
+frozen500,randles_ws-14,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.005388730512832136,9879,
+frozen500,randles_ws-31,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)-Ws1",True,True,True,1,1.0,0.005845647169668877,9521,
+frozen500,ws_series-10,synthetic,ok,True,ws_series,R0-Ws1,Valid,ambiguous_selection,1,False,R0-Ws1,True,True,True,1,1.0,0.0046949672067483975,10286,
+frozen500,ws_series-21,synthetic,ok,True,ws_series,R0-Ws1,Valid,ambiguous_selection,1,False,R0-Ws1,True,True,True,1,1.0,0.005651742634876308,11632,
+frozen500,ws_series-24,synthetic,ok,True,ws_series,R0-Ws1,Valid,ambiguous_selection,1,False,R0-Ws1,True,True,True,1,1.0,0.003928149941190624,9678,
+frozen500,ws_series-31,synthetic,ok,True,ws_series,R0-Ws1,Valid,ambiguous_selection,1,False,R0-Ws1,True,True,True,1,1.0,0.007131824898247244,11888,
+frozen500,zarc-00,synthetic,ok,True,zarc,"R0-p(R1,CPE1)",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.00621498013857843,12042,
+frozen500,zarc-19,synthetic,ok,True,zarc,"R0-p(R1,CPE1)",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.007219302591045034,8497,
+frozen500,zarc-27,synthetic,ok,True,zarc,"R0-p(R1,CPE1)",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)",True,True,True,1,1.0,0.006448673554671549,9170,
+frozen500,zarc2-01,synthetic,ok,True,randles_ws,"R0-p(R1,CPE1)-Ws1",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",False,False,True,4,0.25,0.007372171644734164,10425,
+frozen500,zarc2-05,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.005981182159616358,10041,
+frozen500,zarc2-15,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,ambiguous_selection,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.005598271631623485,7718,
+frozen500,zarc2-24,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.006774699358334869,10645,
+frozen500,zarc2-27,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)",True,True,True,1,1.0,0.006882127577578121,9709,
+frozen500,zarc2_w-03,synthetic,ok,True,zarc2_w,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",True,True,True,1,1.0,0.007555499026153283,10591,qualified decision with 1 warning(s)
+frozen500,zarc2_w-07,synthetic,ok,True,zarc2,"R0-p(R1,CPE1)-p(R2,CPE2)",Valid,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",False,True,True,2,0.5,0.005727168990798006,11788,
+frozen500,zarc2_w-09,synthetic,ok,True,warburg,"R0-p(R1,CPE1)-W1",Valid,topology_dependent,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",False,False,False,6,0.16666666666666666,0.007795914540606865,13470,
+frozen500,zarc2_w-17,synthetic,ok,True,zarc2_w,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,"R0-p(R1,CPE1)-p(R2,CPE2)-W1",True,True,True,1,1.0,0.006070098610975118,14679,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_4-c090-s008,batteries,ok,True,zarc2_wo_inductive[CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0010866573855360384,15585,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_4-c090-s100,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0008263220932257763,11666,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_4-c135-s008,batteries,ok,True,struct_3_mixed[+W],"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,ambiguous_selection,1,False,,,,,,0.0,0.0007891362912211708,13918,
+galeotti-lipo,LiPO_4-c135-s100,batteries,ok,True,zarc2_ws_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.0007826707805382636,13005,
+galeotti-lipo,LiPO_4-c180-s047,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0005656360771284216,11290,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_4-c180-s100,batteries,ok,True,zarc2_ws_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.000937135870546365,12020,
+galeotti-lipo,LiPO_4-c225-s089,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,topology_dependent,1,False,,,,,,0.0,0.0004977847019006433,12015,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_4-c315-s014,batteries,ok,True,struct_3_mixed[-R1],"R0-L0-CPE1-p(R2,C2)-p(R3,CPE3)",Valid,topology_dependent,1,False,,,,,,0.0,0.0008195223362139675,13428,
+galeotti-lipo,LiPO_5-c000-s028,batteries,ok,True,struct_3_mixed[-R3][CPE3->C],"R0-L0-p(R1,CPE1)-p(R2,C2)-C1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.000859779957535234,14444,
+galeotti-lipo,LiPO_5-c000-s067,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.00043942654587314457,10922,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_5-c000-s100,batteries,ok,True,zarc2_ws_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.000747475078146572,13666,
+galeotti-lipo,LiPO_5-c090-s100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.0006912286229345699,12409,
+galeotti-lipo,LiPO_5-c135-s018,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.0007926685643427784,12257,
+galeotti-lipo,LiPO_5-c135-s068,batteries,ok,True,zarc3_inductive[-R3],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.0005885672579911923,13106,
+galeotti-lipo,LiPO_5-c180-s049,batteries,ok,True,struct_3cpe[-R3],"R0-L0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.0007347516040415782,12967,
+galeotti-lipo,LiPO_5-c180-s079,batteries,ok,True,zarc3_inductive[-R3],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0006644259614430021,13536,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_5-c225-s059,batteries,ok,True,struct_3cpe[-R3],"R0-L0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.0005771474450716791,14340,
+galeotti-lipo,LiPO_5-c315-s048,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.000522422560371305,11564,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_5-c405-s011,batteries,ok,True,struct_3_mixed[-R2][CPE3->C],"R0-L0-p(R1,CPE1)-C2-p(R3,C1)",Valid,ambiguous_selection,1,False,,,,,,0.0,0.0007485769221429059,13306,
+galeotti-lipo,LiPO_5-c405-s089,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0004921795662670961,11697,
+galeotti-lipo,LiPO_5-c450-s100,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Qualified,topology_dependent,1,False,,,,,,0.0,0.0009133887786070616,13116,qualified decision with 1 warning(s)
+galeotti-lipo,LiPO_5-c540-s053,batteries,ok,True,struct_3_mixed,"R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0006868631743695543,14464,
+leonardi-18650q,Cell07-c100-soc025,batteries,ok,True,struct_1cpew,"R0-L0-p(R1,CPE1)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.011485762080222627,13870,qualified decision with 1 warning(s)
+leonardi-18650q,Cell07-c150-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007965677386158823,15113,
+leonardi-18650q,Cell07-c175-soc075,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007216316844395092,15072,
+leonardi-18650q,Cell07-c175-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.00820615704198238,11907,
+leonardi-18650q,Cell07-c225-soc025,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.0087590965285862,14776,
+leonardi-18650q,Cell07-c275-soc000,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.01406720716441709,14348,qualified decision with 1 warning(s)
+leonardi-18650q,Cell07-c300-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007691701581061087,14513,
+leonardi-18650q,Cell07-c350-soc000,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.012192686407070037,13100,qualified decision with 1 warning(s)
+leonardi-18650q,Cell07-c350-soc025,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.008936977121239148,14043,
+leonardi-18650q,Cell07-c400-soc050,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007634917404330233,14479,
+leonardi-18650q,Cell07-c400-soc075,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.007499371595575367,14200,
+leonardi-18650q,Cell08-c000-soc100,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.004891057523487552,15243,
+leonardi-18650q,Cell08-c025-soc000,batteries,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.01131255168067761,14531,qualified decision with 1 warning(s)
+leonardi-18650q,Cell08-c075-soc050,batteries,ok,True,zarc2_w_inductive[CPE1->C][CPE2->C],"L0-R0-p(R1,C1)-p(R2,C2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.006535147603270566,14635,
+leonardi-18650q,Cell08-c175-soc025,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.005808849539131477,14990,
+leonardi-18650q,Cell08-c225-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.006771020361291902,12789,
+leonardi-18650q,Cell08-c275-soc000,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.012819777487567904,15355,
+leonardi-18650q,Cell08-c375-soc000,batteries,ok,True,zarc3_inductive[-R3],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.006165156099141722,18947,
+leonardi-18650q,Cell08-c375-soc075,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.006297358579742124,13531,
+leonardi-18650q,Cell08-c400-soc100,batteries,ok,True,zarc2_w_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.006535013742445769,13529,
+mustafa-lfp,B07-Hk_IFR14500_SoC_10_30-03-2023_04-14,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.002710594553050906,8348,qualified decision with 1 warning(s)
+mustafa-lfp,B07-Hk_IFR14500_SoC_25_04-03-2023_07-19,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.002449266816974387,8495,qualified decision with 1 warning(s)
+mustafa-lfp,B07-Hk_IFR14500_SoC_40_04-03-2023_04-30,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.001638313179390524,7776,
+mustafa-lfp,B07-Hk_IFR14500_SoC_40_29-03-2023_22-48,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0023115359248467543,8233,
+mustafa-lfp,B07-Hk_IFR14500_SoC_5_30-03-2023_05-15,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,library_insufficient,1,False,,,,,,0.0,0.002643010089268715,7309,
+mustafa-lfp,B08-Hk_IFR14500_SoC_15_24-03-2023_02-25,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.002766824475488948,8271,qualified decision with 1 warning(s)
+mustafa-lfp,B08-Hk_IFR14500_SoC_45_23-03-2023_20-59,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Valid,noise_correlated,1,False,,,,,,0.0,0.00254785963391129,8184,
+mustafa-lfp,B08-Hk_IFR14500_SoC_85_30-03-2023_13-40,batteries,ok,True,struct_2cpews[+L][-R2],"L1-R0-p(R1,CPE1)-CPE2-Ws1",Valid,predictively_equivalent,1,False,,,,,,0.0,0.0020018180689694003,8425,
+mustafa-lfp,B09-Hk_IFR14500_SoC_5_01-04-2023_05-30,batteries,ok,True,zarc3_inductive[+W][CPE3->C],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,C1)-W1",Valid,library_insufficient,1,False,,,,,,0.0,0.0023855120902742293,8661,
+mustafa-lfp,B09-Hk_IFR14500_SoC_65_10-03-2023_17-55,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Valid,ambiguous_selection,1,False,,,,,,0.0,0.0021657818465757486,7670,
+mustafa-lfp,B10-Hk_IFR14500_SoC_25_15-03-2023_23-43,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0017960304171794977,8833,qualified decision with 1 warning(s)
+mustafa-lfp,B10-Hk_IFR14500_SoC_35_19-04-2023_01-50,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0018433928805889831,8181,qualified decision with 1 warning(s)
+mustafa-lfp,B10-Hk_IFR14500_SoC_40_15-03-2023_20-54,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Valid,ambiguous_selection,1,False,,,,,,0.0,0.0023223215599822242,7597,
+mustafa-lfp,B10-Hk_IFR14500_SoC_80_18-04-2023_17-35,batteries,ok,True,zarc3_inductive[+W][W1->Wo],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0012061318908413623,7854,qualified decision with 1 warning(s)
+mustafa-lfp,B10-Hk_IFR14500_SoC_85_18-04-2023_16-47,batteries,ok,True,zarc3_inductive[-R3][CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-CPE3",Valid,ambiguous_selection,1,False,,,,,,0.0,0.0028559901379104284,9730,
+mustafa-lfp,B11-Hk_IFR14500_SoC_5_15-03-2023_03-40,batteries,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Valid,ambiguous_selection,1,False,,,,,,0.0,0.0024868105675755277,7757,
+mustafa-lfp,B11-Hk_IFR14500_SoC_70_14-03-2023_15-48,batteries,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.004168593916717474,7233,
+mustafa-lfp,B11-Hk_IFR14500_SoC_75_26-04-2023_20-51,batteries,ok,True,zarc3_inductive[+W][W1->Wo],"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.001161612799349675,9117,qualified decision with 1 warning(s)
+nrel-capacity-eis,denso-0290,batteries,ok,True,zarc2_inductive[CPE1->C][-R2],"L0-R0-p(R1,C1)-CPE2",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.04537854974350299,21397,qualified decision with 1 warning(s)
+nrel-capacity-eis,denso-0291,batteries,ok,True,zarc2_inductive[CPE1->C][-R2],"L0-R0-p(R1,C1)-CPE2",Valid,topology_dependent,1,False,,,,,,0.0,0.028608595284724102,20109,
+nrel-capacity-eis,denso-0308,batteries,ok,True,zarc2_inductive[-R2],"L0-R0-p(R1,CPE1)-CPE2",Valid,topology_dependent,1,False,,,,,,0.0,0.03597218166590774,21785,
+nrel-capacity-eis,denso-0312,batteries,ok,True,struct_2_mixed[-R1],"R0-L0-CPE1-p(R2,C2)",Valid,topology_dependent,1,False,,,,,,0.0,0.028067338776081988,19933,
+nrel-capacity-eis,denso-0313,batteries,ok,True,struct_2_mixed[-R1],"R0-L0-CPE1-p(R2,C2)",Valid,topology_dependent,1,False,,,,,,0.0,0.04297231246230874,21937,
+nrel-capacity-eis,denso-0316,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Qualified,topology_dependent,1,False,,,,,,0.0,0.0573973346126411,20304,qualified decision with 1 warning(s)
+nrel-capacity-eis,denso-0323,batteries,ok,True,struct_3_mixed[-R3],"R0-L0-p(R1,CPE1)-p(R2,C2)-CPE3",Valid,topology_dependent,1,False,,,,,,0.0,0.022924226164057628,19725,
+nrel-capacity-eis,denso-0340,batteries,ok,True,zarc2_inductive[-R2][CPE1->C],"L0-R0-p(R1,C1)-CPE2",Valid,topology_dependent,1,False,,,,,,0.0,0.036094320157971586,21419,
+nrel-capacity-eis,denso-0343,batteries,ok,True,struct_1cpews[-R1],R0-L0-CPE1-Ws1,Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.031461933093572314,20750,
+nrel-capacity-eis,denso-0349,batteries,ok,True,struct_2_mixed[-R1],"R0-L0-CPE1-p(R2,C2)",Valid,topology_dependent,1,False,,,,,,0.0,0.03310700804360559,20312,
+nrel-capacity-eis,denso-0365,batteries,ok,True,struct_2_mixed[-R1],"R0-L0-CPE1-p(R2,C2)",Valid,topology_dependent,1,False,,,,,,0.0,0.02181796300376781,21998,
+nrel-capacity-eis,denso-0369,batteries,ok,True,zarc2_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.03773421418622562,22245,qualified decision with 1 warning(s)
+nrel-capacity-eis,denso-0370,batteries,ok,True,struct_1cw,"R0-L0-p(R1,C1)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.06846285919966574,17197,qualified decision with 2 warning(s)
+nrel-capacity-eis,denso-0371,batteries,ok,True,struct_1cw,"R0-L0-p(R1,C1)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.07231040340292487,19598,qualified decision with 2 warning(s)
+nrel-capacity-eis,denso-0379,batteries,ok,True,zarc2_w_inductive[CPE1->C],"L0-R0-p(R1,C1)-p(R2,CPE2)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.05302935696234765,20371,
+nrel-capacity-eis,denso-0401,batteries,ok,True,struct_1cpews,"R0-L0-p(R1,CPE1)-Ws1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.02672222055684405,19094,qualified decision with 1 warning(s)
+realhyfc-pem,50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst05,fuel-cells,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.005969725701124873,10573,qualified decision with 1 warning(s)
+realhyfc-pem,50A_25-2A_ampl_454A_tst-50a_25-2a_ampl_454a_tst08,fuel-cells,ok,True,zarc2_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)",Valid,ambiguous_selection,1,False,,,,,,0.0,0.007146916854010171,8578,
+single-dispersion,409,synthetic,ok,True,zarc3_inductive,"L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.000798477246664845,66507,qualified decision with 1 warning(s)
+single-dispersion,614,synthetic,ok,True,rc_rc_rcpe_rcpe[CPE3->C][+W],"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,C2)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.002348294416583434,78855,qualified decision with 1 warning(s)
+single-dispersion,617,synthetic,ok,True,rc_rc_rcpe_rcpe[-R3],"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-CPE3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0024258606446898577,77463,qualified decision with 1 warning(s)
+single-dispersion,619,synthetic,ok,True,rc_rc_rcpe_rcpe[CPE2->C][+W],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0022456305525529164,73645,qualified decision with 1 warning(s)
+single-dispersion,622,synthetic,ok,True,rc_rc_rcpe_rcpe[-R3],"p(R0,C0)-p(R1,C1)-p(R2,CPE2)-CPE3",Qualified,parameters_not_identifiable,1,False,,,,,,0.0,0.0024265549606471404,70993,qualified decision with 1 warning(s)
+single-dispersion,624,synthetic,ok,True,rc_rc_rcpe_rcpe[+W][CPE2->C],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,parameters_not_identifiable,1,False,,,,,,0.0,0.0021569817832770154,63052,
+single-dispersion,630,synthetic,ok,True,rc_rc_rcpe_rcpe[+W][CPE2->C],"p(R0,C0)-p(R1,C1)-p(R2,C2)-p(R3,CPE3)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.002161650663482039,60326,
+siox-pdms,4.Stelle_EISPOT_REFP4,sensors,ok,True,warburg,"R0-p(R1,CPE1)-W1",Valid,topology_dependent,1,False,,,,,,0.0,0.008034268930640506,23851,
+wisconsin-panasonic,Panasonic 18650PF Data-3576_EIS00006,batteries,ok,True,zarc2_wo_inductive[CPE2->C],"L0-R0-p(R1,CPE1)-p(R2,C1)-Wo1",Valid,data_invalid,1,False,,,,,,0.0,0.013705982524009952,17306,

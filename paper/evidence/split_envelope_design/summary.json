@@ -21,57 +21,57 @@
   "by_scheme": {
     "interleaved": {
       "runs": 300,
-      "median_test_relative_rmse": 0.0066908867646318666,
-      "median_relative_spread": 0.010225510167308945,
-      "median_max_relative_spread": 0.2349284485001042,
-      "median_models": 5.0,
+      "median_test_relative_rmse": 0.006737283358167899,
+      "median_relative_spread": 0.005479801434374894,
+      "median_max_relative_spread": 0.11917981301668047,
+      "median_models": 5,
       "abstentions": 7,
-      "envelope_fraction": 0.9733333333333334
+      "envelope_fraction": 0.9766666666666667
     },
     "block": {
       "runs": 300,
-      "median_test_relative_rmse": 0.004472664088303373,
-      "median_relative_spread": 0.02161152885754882,
-      "median_max_relative_spread": 0.09011857779213307,
+      "median_test_relative_rmse": 0.004682448678160007,
+      "median_relative_spread": 0.008102571346151796,
+      "median_max_relative_spread": 0.03972264905173053,
       "median_models": 5,
       "abstentions": 7,
-      "envelope_fraction": 0.97
+      "envelope_fraction": 0.9766666666666667
     },
     "high-tail": {
       "runs": 300,
-      "median_test_relative_rmse": 0.023299819969803633,
-      "median_relative_spread": 0.053379315334576835,
-      "median_max_relative_spread": 1.3973182133366344,
+      "median_test_relative_rmse": 0.027487079049362012,
+      "median_relative_spread": 0.031964077061724404,
+      "median_max_relative_spread": 0.7815997146611726,
       "median_models": 5.0,
       "abstentions": 0,
-      "envelope_fraction": 0.9866666666666667
+      "envelope_fraction": 1.0
     },
     "low-tail": {
       "runs": 300,
-      "median_test_relative_rmse": 0.01750355653250949,
-      "median_relative_spread": 0.108137427291783,
-      "median_max_relative_spread": 1.287314263777278,
-      "median_models": 5,
+      "median_test_relative_rmse": 0.017035729263914598,
+      "median_relative_spread": 0.05690610844146852,
+      "median_max_relative_spread": 0.8452084192508842,
+      "median_models": 5.0,
       "abstentions": 0,
-      "envelope_fraction": 0.99
+      "envelope_fraction": 1.0
     },
     "random-log-frequency": {
       "runs": 300,
-      "median_test_relative_rmse": 0.0043713775574552955,
-      "median_relative_spread": 0.00967756327098243,
-      "median_max_relative_spread": 0.1881249271581642,
-      "median_models": 5.0,
+      "median_test_relative_rmse": 0.004603189635953999,
+      "median_relative_spread": 0.005281525792171017,
+      "median_max_relative_spread": 0.10313595091903545,
+      "median_models": 5,
       "abstentions": 7,
-      "envelope_fraction": 0.9666666666666667
+      "envelope_fraction": 0.9766666666666667
     },
     "leave-one-decade-out": {
       "runs": 300,
-      "median_test_relative_rmse": 0.006141056808851406,
-      "median_relative_spread": 0.026031441664061034,
-      "median_max_relative_spread": 0.142408061365824,
-      "median_models": 5,
+      "median_test_relative_rmse": 0.006231656456919827,
+      "median_relative_spread": 0.011832401413489835,
+      "median_max_relative_spread": 0.07831270238394779,
+      "median_models": 5.0,
       "abstentions": 0,
-      "envelope_fraction": 0.99
+      "envelope_fraction": 1.0
     }
   },
   "notes": "1024 starts, full candidate mode, 300 design spectra, native envelope on 20 % held-out points."

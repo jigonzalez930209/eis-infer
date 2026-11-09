@@ -2,44 +2,39 @@
   "spectra": 100,
   "runs": 2000,
   "states": {
-    "parameters_not_identifiable": 88,
-    "topology_dependent": 5,
-    "ambiguous_selection": 4,
-    "no_consensus": 3
+    "parameters_not_identifiable": 68,
+    "topology_dependent": 29,
+    "noise_correlated": 3
   },
-  "reach_last_check": 7,
+  "reach_last_check": 3,
   "stable_selection": 0,
-  "modal_top1_at_least_0_8": 74,
+  "modal_top1_at_least_0_8": 83,
   "consensus_axis": {
-    "ambiguous_selection": 46,
-    "stable_selection": 42,
-    "no_consensus": 12
+    "stable_selection": 80,
+    "ambiguous_selection": 15,
+    "no_consensus": 5
   },
   "consensus_rule": "stable_selection: modal Top-1 frequency >= 0.80, modal structural class frequency >= 0.80 and mean Top-5 Jaccard >= 0.80; no_consensus: modal Top-1 frequency < 0.50; otherwise ambiguous_selection",
   "validity_by_consensus": {
-    "ambiguous_selection / ambiguous_selection": 3,
-    "ambiguous_selection / stable_selection": 1,
-    "no_consensus / no_consensus": 3,
-    "parameters_not_identifiable / ambiguous_selection": 41,
-    "parameters_not_identifiable / no_consensus": 8,
-    "parameters_not_identifiable / stable_selection": 39,
-    "topology_dependent / ambiguous_selection": 2,
-    "topology_dependent / no_consensus": 1,
-    "topology_dependent / stable_selection": 2
+    "noise_correlated / ambiguous_selection": 1,
+    "noise_correlated / stable_selection": 2,
+    "parameters_not_identifiable / ambiguous_selection": 11,
+    "parameters_not_identifiable / no_consensus": 1,
+    "parameters_not_identifiable / stable_selection": 56,
+    "topology_dependent / ambiguous_selection": 3,
+    "topology_dependent / no_consensus": 4,
+    "topology_dependent / stable_selection": 22
   },
   "unique_classes_in_aggregate": {
-    "3": 10,
-    "4": 21,
-    "5": 31,
-    "6": 7,
-    "7": 11,
-    "8": 5,
-    "9": 3,
-    "10": 6,
+    "2": 19,
+    "3": 32,
+    "4": 24,
+    "5": 17,
+    "6": 3,
+    "8": 2,
+    "10": 1,
     "11": 1,
-    "12": 3,
-    "14": 1,
-    "20": 1
+    "15": 1
   },
   "notes": "Offline aggregation of the stored reports with `eis aggregate-top5`; no refit. `unique_classes` counts the structural classes of every model in the aggregated Top-5, and StableSelection requires it to be 1."
 }

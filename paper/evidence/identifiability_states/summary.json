@@ -2,46 +2,46 @@
   "campaign": "top5-identifiability-states",
   "spectra": 150,
   "models": 750,
-  "parameters": 6214,
+  "parameters": 6439,
   "by_state": {
-    "not_identifiable": 1030,
-    "bound_limited": 310,
-    "topology_dependent": 2061,
-    "within_model_stable": 2813
+    "not_identifiable": 871,
+    "topology_dependent": 2070,
+    "within_model_stable": 3066,
+    "bound_limited": 432
   },
   "by_rank": {
     "1": {
-      "not_identifiable": 162,
-      "bound_limited": 20,
-      "topology_dependent": 420,
-      "within_model_stable": 637
+      "not_identifiable": 87,
+      "topology_dependent": 411,
+      "within_model_stable": 660,
+      "bound_limited": 23
     },
     "2": {
-      "not_identifiable": 223,
-      "bound_limited": 69,
-      "topology_dependent": 433,
-      "within_model_stable": 563
+      "not_identifiable": 186,
+      "within_model_stable": 626,
+      "bound_limited": 76,
+      "topology_dependent": 421
     },
     "3": {
-      "topology_dependent": 435,
-      "within_model_stable": 558,
-      "bound_limited": 63,
-      "not_identifiable": 221
+      "topology_dependent": 427,
+      "within_model_stable": 619,
+      "bound_limited": 94,
+      "not_identifiable": 189
     },
     "4": {
-      "topology_dependent": 392,
-      "within_model_stable": 552,
-      "not_identifiable": 202,
-      "bound_limited": 67
+      "topology_dependent": 415,
+      "within_model_stable": 602,
+      "bound_limited": 114,
+      "not_identifiable": 210
     },
     "5": {
-      "topology_dependent": 381,
-      "within_model_stable": 503,
-      "not_identifiable": 222,
-      "bound_limited": 91
+      "within_model_stable": 559,
+      "topology_dependent": 396,
+      "bound_limited": 125,
+      "not_identifiable": 199
     }
   },
-  "topology_dependent_spectra": 139,
+  "topology_dependent_spectra": 136,
   "seed_sensitivity": "not_measured_per_parameter",
   "notes": "Every parameter of every raw Top-5 model receives a state. Topology-dependent uses disjoint profile intervals for the same parameter name across models. Seed sensitivity is not measured per parameter in this 150-spectrum confirmation campaign."
 }

@@ -1,23 +1,23 @@
 {
-  "spectra": 9,
+  "spectra": 10,
   "by_state": {
     "not_identifiable": {
       "parameters": 1,
-      "median_relative_error": 0.5315605592144735,
-      "p90_relative_error": 0.5315605592144735,
+      "median_relative_error": 0.5315605592144707,
+      "p90_relative_error": 0.5315605592144707,
       "within_10_percent": 0
     },
     "topology_dependent": {
-      "parameters": 12,
-      "median_relative_error": 0.0021558698616655713,
-      "p90_relative_error": 0.028754698560029317,
-      "within_10_percent": 10
+      "parameters": 13,
+      "median_relative_error": 0.0014056870207286363,
+      "p90_relative_error": 0.02875470035469143,
+      "within_10_percent": 11
     },
     "within_model_stable": {
-      "parameters": 21,
-      "median_relative_error": 0.0018589563736701906,
-      "p90_relative_error": 0.005206413855735268,
-      "within_10_percent": 20
+      "parameters": 25,
+      "median_relative_error": 0.0015756167289472827,
+      "p90_relative_error": 0.004502878166670685,
+      "within_10_percent": 24
     }
   },
   "notes": "Top-5 models whose circuit equals the generating expression; relative error of each estimated parameter against the generating value."
