@@ -47,7 +47,7 @@ Read first:
   points, nasa-pcoe QC, split density.
 
 **Update 2026-11-06 (second machine).** P1 and P2.1/P2.2 are implemented as
-flags and measured on S3 only (`docs/GUIDELINES_TEST4.md`, "Update"). The
+flags and measured on S3 only (`paper/protocols/test-4/development/GUIDELINES_TEST4.md`, "Update"). The
 binary of c7e-r, c7f-r, c7g and c7h has SHA-256 `71e21151…` (built from
 `ab409d3`; rebuild from the current commit and use new tags); c7e-r
 reproduces c7e exactly. M3, U3 and ST3 wait for the mirror data. On the machine
@@ -56,14 +56,14 @@ that holds the mirror, run `scripts/test4/run_p2.sh`. The V1/V2 draws are in
 `$EIS_DEV_WORK/s3val*` copy differs from them).
 
 **Update 2026-11-06, end of the second-machine session.** Read
-`docs/ENGINE_STRATEGY.md` first: the `n_eff` diagnosis changed. The leading
+`paper/protocols/test-4/development/ENGINE_STRATEGY.md` first: the `n_eff` diagnosis changed. The leading
 variant is c7q (`--nominal-small-sample`, QAICc), which keeps S3 E1 at 158.
 Its U3/M3 result decides. On the mirror machine run
 `scripts/test4/run_p2.sh` (c7e2 and c7q2 first, then c7f2, c7g2, c7h2).
 
 ## 2. Next steps, in order
 
-1. **Follow `docs/GUIDELINES_TEST4.md`.** It gives the experiment order and
+1. **Follow `paper/protocols/test-4/development/GUIDELINES_TEST4.md`.** It gives the experiment order and
    the keep/reject rules. Tier 1 of c7e finished. All runs were stopped at
    handoff.
 2. **Tune `n_eff` for real data.** Make one change at a time and run tier 1

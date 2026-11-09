@@ -1,6 +1,6 @@
 # Handoff — engine revision and sealed test 3
 
-> Test 3 is opened. The current work is test 4: see `docs/HANDOFF_TEST4.md`.
+> Test 3 is opened. The current work is test 4: see `paper/protocols/test-4/development/HANDOFF_TEST4.md`.
 
 How to continue the engine revision on another machine. Read first:
 * `paper/protocols/test-3/PROTOCOL.md`: the pre-registered test;
