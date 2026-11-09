@@ -1,4 +1,4 @@
-# Table 5 — starts and optimizer strategies
+# Table 5 — start budget
 
 ## Start budget
 
@@ -11,14 +11,3 @@
 
 The last column is the median entropy of the seed vote; the budget
 decision is reported in `paper/MANUSCRIPT.md`.
-
-## Start generators
-
-| strategy | runs | median best AICc | median relative RMSE | median duration (ms) | abstentions |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| log-uniform | 50 | -1018.68 | 5.98e-3 | 1898.5 | 0 |
-| latin-hypercube | 50 | -980.93 | 5.98e-3 | 1736.0 | 0 |
-| halton | 50 | -1001.72 | 5.98e-3 | 1803.0 | 0 |
-| basin-hopping | 50 | -966.18 | 6.48e-3 | 1777.5 | 0 |
-| sobol | 50 | -968.41 | 6.37e-3 | 1687.0 | 0 |
-| cma-es | 50 | -996.34 | 5.98e-3 | 1852.5 | 0 |

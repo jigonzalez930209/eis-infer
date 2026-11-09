@@ -74,7 +74,7 @@ def table_configuration() -> str:
         ("starts", "1 024"),
         ("root seed", "42"),
         ("split", "random-log-frequency, 20 %, seed 7"),
-        ("ranking", "raw AICc"),
+        ("ranking", "AICc, likelihood term scaled to the effective sample size (Lin-KK residual correlation, floor 0.2)"),
         ("Top-5", "canonical unique certified models"),
         ("prediction output", "disagreement envelope only"),
         ("probabilistic intervals", "disabled"),
@@ -82,7 +82,7 @@ def table_configuration() -> str:
         ("universal abstention", "disabled"),
         ("DRT", "auxiliary candidate generation"),
         ("identifiability", "topology-conditioned"),
-        ("decision states", "11"),
+        ("decision states", "12 (9 validity checks, 3 consensus states)"),
     )
     return "\n".join(
         [
@@ -100,9 +100,30 @@ FROZEN_SETS = (
     ("Re-evaluation set A", DEV / "confirmation-set-a" / "summary.json"),
     ("Re-evaluation set B", DEV / "confirmation-set-b" / "summary.json"),
     ("Re-evaluation set C", DEV / "sealed-final-test" / "summary.json"),
-    ("First prospective sample, replay", DEV / "prospective-test-replay" / "summary.json"),
-    ("Prospective sealed test", DEV / "prospective-test-2" / "summary.json"),
+    ("Sealed test, part M", ("E6", "M")),
+    ("Sealed test, part U", ("E7", "U")),
 )
+
+
+def sealed_part(endpoint: str, part: str) -> dict:
+    """One measured part of the sealed test in the shape of a frozen-set summary."""
+    summary = load(DEV / "test-4" / "summary.json")
+    primary = summary["primary"][endpoint]
+    states = summary["secondary"]["candidate"][part]["states"]
+    return {
+        "sample": primary["population"],
+        "answered": primary["answered"],
+        "coverage": primary["coverage"],
+        "median_test_rmse": primary["median_test_relative_rmse"],
+        "gate_pass": primary["gate"],
+        "data_invalid": states.get("data_invalid", 0),
+        "train_subset_insufficient": states.get("train_subset_insufficient", 0),
+        "labelled": "—",
+    }
+
+
+def frozen_set(source) -> dict:
+    return sealed_part(*source) if isinstance(source, tuple) else load(source)
 
 
 def table_versions() -> str:
@@ -113,8 +134,8 @@ def table_versions() -> str:
         "| set | spectra | answered | coverage | median RMSE | GO gates |",
         "| --- | ---: | ---: | ---: | ---: | --- |",
     ]
-    for label, path in FROZEN_SETS:
-        data = load(path)
+    for label, source in FROZEN_SETS:
+        data = frozen_set(source)
         verdict = "pass" if data.get("gate_pass") else "fail"
         lines.append(
             f"| {label} | {data['sample']} | {data['answered']} | "
@@ -122,11 +143,11 @@ def table_versions() -> str:
         )
     lines += [
         "",
-        "All sets are evaluated with the final engine. The four re-evaluation sets were opened",
-        "while the engine was developed, so their values are re-evaluations. The first prospective",
-        "sample was opened once with an earlier build; the row is a replay with the final engine",
-        "and is not prospective. The prospective sealed test was frozen and committed before it",
-        "was run, and opened once.",
+        "All sets are evaluated with the released engine. The four re-evaluation sets were opened",
+        "while the engine was developed, so their values are development estimates. The sealed test",
+        "was frozen and committed before the engine was built, and opened once; its gates for M and U",
+        "are those of the protocol (U: superiority over the comparator build; the absolute 90 %",
+        "coverage target is not met).",
     ]
     return "\n".join(lines)
 
@@ -165,10 +186,10 @@ def table_stability() -> str:
 
 
 def table_starts() -> str:
-    """Table 5: starts and optimizers."""
+    """Table 5: start budget."""
     budget = load(DEV / "seed_budget" / "summary.json")
     lines = [
-        "# Table 5 — starts and optimizer strategies",
+        "# Table 5 — start budget",
         "",
         "## Start budget",
         "",
@@ -186,19 +207,7 @@ def table_starts() -> str:
         "",
         "The last column is the median entropy of the seed vote; the budget",
         "decision is reported in `paper/MANUSCRIPT.md`.",
-        "",
-        "## Start generators",
-        "",
-        "| strategy | runs | median best AICc | median relative RMSE | median duration (ms) | abstentions |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
-    pilot = load(DEV / "optimizer_pilot" / "summary.json")
-    for name, entry in pilot["by_strategy"].items():
-        lines.append(
-            f"| {name} | {entry['runs']} | {entry['median_best_aicc']:.2f} | "
-            f"{sci(entry['median_relative_rmse'])} | {entry['median_duration_ms']:.1f} | "
-            f"{entry['abstentions']} |"
-        )
     return "\n".join(lines)
 
 
@@ -226,25 +235,28 @@ def table_prediction() -> str:
 
 
 def table_confirmations() -> str:
-    """Table 7: re-evaluation sets and the prospective test."""
+    """Table 7: re-evaluation sets and the sealed test."""
     campaigns = FROZEN_SETS
     lines = [
-        "# Table 7 — re-evaluation sets and the prospective test",
+        "# Table 7 — re-evaluation sets and the sealed test",
         "",
         "| set | spectra | answered | coverage | median RMSE | reasons | `data_invalid` | `train_subset_insufficient` | labelled (Top-5) |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for label, path in campaigns:
-        data = load(path)
+    for label, source in campaigns:
+        data = frozen_set(source)
+        reasons = data.get("reason_code_completeness")
         lines.append(
             f"| {label} | {data['sample']} | {data['answered']} | "
             f"{pct(data['coverage'])} | {sci(data['median_test_rmse'])} | "
-            f"{pct(data['reason_code_completeness'], 0)} | {data.get('data_invalid', 'NA')} | "
+            f"{pct(reasons, 0) if reasons is not None else '—'} | {data.get('data_invalid', 'NA')} | "
             f"{data.get('train_subset_insufficient', 'NA')} | {data['labelled']} |"
         )
     lines += [
         "",
-        "Denominators are the full set; failures are never dropped.",
+        "Denominators are the full set; failures are never dropped. For the sealed test the",
+        "`data_invalid` column counts every run in that state, answered or not (a drifting",
+        "spectrum is `DataInvalid` and still answered).",
     ]
     return "\n".join(lines)
 
@@ -338,33 +350,42 @@ def table_external() -> str:
         ]
     )
 
-def adaptive_budget_result() -> str:
-    """Best post-hoc adaptive policy that is cheaper than the fixed budget."""
-    policies = load(DEV / "negative" / "adaptive_budget" / "summary.json")["policies"]
-    cheaper = [policy for policy in policies if policy["cost_ratio_vs_1024"] < 1.0]
-    best = max(cheaper, key=lambda policy: policy["agreement"])
-    return f"{pct(best['agreement'])} at {best['cost_ratio_vs_1024']:.2f}× cost"
+def registry_display(identifier: str) -> str:
+    return next(entry["display"] for entry in load(REGISTRY)["entries"] if entry["id"] == identifier)
 
 
-def table_negative() -> str:
-    """Table 11: negative decisions."""
+def table_sensitivity() -> str:
+    """Table 11: how the answer moves with the engine's own choices."""
+    budget = load(DEV / "seed_budget" / "summary.json")["agreement_with_1024"]
+    weighting = load(DEV / "robustness" / "weighting" / "summary.json")
+    drt = load(DEV / "drt_ablation_frozen500_300" / "summary.json")["by_arm"]
+    rescore = load(EXT / "harmonized_150" / "aicc_rescore.json")
     rows = (
-        ("Calibrated probabilistic intervals", "±5-point calibration band", "missed on at least one scheme", "not adopted"),
-        ("Universal abstention", "cross-bank transfer", "fails", "not adopted"),
-        ("Calibrated topology probability", "192-spectrum audit", "ECE 0.055–0.078 > 0.05", "not adopted"),
-        ("Adaptive start budget", "50 × 20 × 4 budgets", adaptive_budget_result(), "rejected"),
-        ("Alternative optimizers", "six-strategy pilot", "none dominates", "not promoted"),
-        ("Alternative DRT solvers", "100-spectrum audit", "none promoted", "not promoted"),
-        ("Predictive tie-break", "policy grid", "no policy dominates", "not promoted"),
-        ("Universal superiority", "external tracks", "not demonstrated", "forbidden"),
+        ("start budget", "50 spectra x 20 seeds", "512 / 128 / 32 starts against 1 024",
+         f"same Top-1 in {pct(budget['512']['fraction'])} / {pct(budget['128']['fraction'])} / "
+         f"{pct(budget['32']['fraction'])} of 1 000 pairs"),
+        ("error weighting", f"{weighting['spectra']} spectra", "unit instead of modulus weighting",
+         f"same Top-1 in {weighting['top1_same']}/{weighting['spectra']}"),
+        ("candidate source", f"{drt['default']['labelled']} synthetic spectra", "DRT candidates removed",
+         f"Top-1 truth {drt['default']['top1_truth']} -> {drt['no-drt']['top1_truth']}"),
+        ("ranking rule", f"{rescore['spectra']} synthetic spectra, same fits",
+         "minimum RMSE / AICc (shared candidates) / AICc (full pool) / production",
+         f"truth {rescore['exact']['rmse_shared']} / {rescore['exact']['aicc_shared']} / "
+         f"{rescore['exact']['aicc_full']} / {rescore['exact']['production']}"),
+        ("parsimony window", "labelled development spectra", "window off -> on",
+         f"canonical truth {registry_display('R-PARSIMONY-CANONICAL-OFF')} -> "
+         f"{registry_display('R-PARSIMONY-CANONICAL-ON')}"),
     )
     return "\n".join(
         [
-            "# Table 11 — negative decisions",
+            "# Table 11 — sensitivity of the answer to the engine's choices",
             "",
-            "| proposal | evidence | result | decision |",
+            "| choice | sample | change | effect |",
             "| --- | --- | --- | --- |",
             *[f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows],
+            "",
+            "Every row comes from the released engine. The report offers no calibrated interval,",
+            "no universal abstention threshold and no calibrated topology probability.",
         ]
     )
 
@@ -385,6 +406,12 @@ def table_claims() -> str:
         "R-SEED-TOP1",
         "R-DEV-CPR",
         "R-HELD-CPR",
+        "R-T4-E1-ENGINE",
+        "R-T4-E2-ENGINE",
+        "R-T4-E3",
+        "R-T4-E4",
+        "R-T4-E6-COVERAGE",
+        "R-T4-E7-COVERAGE",
     )
     entries = {entry["id"]: entry for entry in registry["entries"]}
     lines = [
@@ -411,7 +438,7 @@ def table_claims() -> str:
 TABLES = (
     ("table01_datasets.md", table_datasets),
     ("table02_configuration.md", table_configuration),
-    ("table03_evaluation_history.md", table_versions),
+    ("table03_evaluation_sets.md", table_versions),
     ("table04_stability.md", table_stability),
     ("table05_starts.md", table_starts),
     ("table06_prediction.md", table_prediction),
@@ -419,7 +446,7 @@ TABLES = (
     ("table08_identifiability.md", table_identifiability),
     ("table09_drt.md", table_drt),
     ("table10_external.md", table_external),
-    ("table11_negative.md", table_negative),
+    ("table11_sensitivity.md", table_sensitivity),
     ("table12_claims.md", table_claims),
 )
 

@@ -162,12 +162,23 @@ POINTERS: dict[str, tuple] = {
     "R-HARMONIZED-147-AUTOEIS": ("harmonized_150/summary.json", "/autoeis_truth", "/spectra"),
     "R-NATIVE-147-ENGINE": ("autoeis_native_147/engine_summary.json", "/answered", "/spectra"),
     "R-NATIVE-147-ENGINE-TRUTH": ("autoeis_native_147/engine_summary.json", "/canonical_matches", "/spectra"),
-    "R-PROSP-COVERAGE": ("prospective-test/summary.json", "/answered", "/sample"),
-    "R-PROSP-RMSE": ("prospective-test/summary.json", "/median_test_rmse"),
-    "R-PROSP2-COVERAGE": ("prospective-test-2/summary.json", "/answered", "/sample"),
-    "R-PROSP2-RMSE": ("prospective-test-2/summary.json", "/median_test_rmse"),
-    "R-PROSP-REPLAY-COVERAGE": ("prospective-test-replay/summary.json", "/answered", "/sample"),
-    "R-PROSP-REPLAY-RMSE": ("prospective-test-replay/summary.json", "/median_test_rmse"),
+    "R-T4-E1-ENGINE": ("test-4/summary.json", "/primary/E1/candidate_top1_truth", "/primary/E1/population"),
+    "R-T4-E1-COMPARATOR": ("test-4/summary.json", "/primary/E1/baseline_top1_truth", "/primary/E1/population"),
+    "R-T4-E2-ENGINE": ("test-4/summary.json", "/primary/E2/candidate_stable", "/primary/E2/population"),
+    "R-T4-E2-COMPARATOR": ("test-4/summary.json", "/primary/E2/baseline_stable", "/primary/E2/population"),
+    "R-T4-E2-P": ("test-4/summary.json", "/primary/E2/p_one_sided"),
+    "R-T4-E3": ("test-4/summary.json", "/primary/E3/correct", "/primary/E3/resolved"),
+    "R-T4-E4": ("test-4/summary.json", "/primary/E4/resolved", "/primary/E4/population"),
+    "R-T4-E5-DETECTED": ("test-4/summary.json", "/primary/E5/detected", "/primary/E5/drift"),
+    "R-T4-E5-FALSE": ("test-4/summary.json", "/primary/E5/false_data_invalid", "/primary/E5/kk_consistent"),
+    "R-T4-E6-COVERAGE": ("test-4/summary.json", "/primary/E6/answered", "/primary/E6/population"),
+    "R-T4-E6-RMSE": ("test-4/summary.json", "/primary/E6/median_test_relative_rmse"),
+    "R-T4-E7-COVERAGE": ("test-4/summary.json", "/primary/E7/answered", "/primary/E7/population"),
+    "R-T4-E7-COMPARATOR": ("test-4/summary.json", "/primary/E7/baseline_answered", "/primary/E7/population"),
+    "R-T4-E7-P": ("test-4/summary.json", "/primary/E7/answered_p_one_sided"),
+    "R-T4-E7-RMSE": ("test-4/summary.json", "/primary/E7/median_test_relative_rmse"),
+    "R-T4-E8-FLAGGED": ("test-4/summary.json", "/primary/E8/flagged", "/primary/E8/exact"),
+    "R-T4-E8-FALSE": ("test-4/summary.json", "/primary/E8/false_flag", "/primary/E8/noisy"),
     "R-HARMONIZED-147-AICC": ("harmonized_150/aicc_rescore.json", "/exact/aicc_shared", "/spectra"),
     "R-CONSENSUS-STABLE": ("stability_100x20_full/decision_states.json", "/consensus_axis/stable_selection", "/spectra"),
     "R-CONSENSUS-AMBIGUOUS": ("stability_100x20_full/decision_states.json", "/consensus_axis/ambiguous_selection", "/spectra"),
@@ -388,6 +399,21 @@ def used_in(identifier: str) -> list[str]:
     return hits
 
 
+FINAL_NUMBERS = ROOT / "paper" / "FINAL_NUMBERS.md"
+INDEX_ROW = re.compile(r"^\| (R-[A-Z0-9-]+) \| [^|]*\| [^|]*\|$", re.MULTILINE)
+
+
+def final_numbers(entries: list[dict]) -> str:
+    """The human index with every row's label and value taken from the registry."""
+    by_id = {entry["id"]: entry for entry in entries}
+
+    def row(match: re.Match) -> str:
+        entry = by_id[match.group(1)]
+        return f"| {entry['id']} | {entry['label']} | {entry.get('display_ci') or entry['display']} |"
+
+    return INDEX_ROW.sub(row, FINAL_NUMBERS.read_text(encoding="utf-8"))
+
+
 def build(payload: dict) -> dict:
     entries = []
     for entry in payload["entries"]:
@@ -418,13 +444,15 @@ def main() -> int:
     args = parser.parse_args()
     payload = json.loads(REGISTRY.read_text(encoding="utf-8"))
     fresh = build(payload)
+    index = final_numbers(fresh["entries"])
     if args.check:
-        if fresh != payload:
+        if fresh != payload or index != FINAL_NUMBERS.read_text(encoding="utf-8"):
             print("stale registry values: run scripts/paper/registry_build.py --write", file=sys.stderr)
             return 1
         print(f"registry values current ({len(POINTERS) + len(DERIVED)} engine-dependent entries)")
         return 0
     REGISTRY.write_text(json.dumps(fresh, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    FINAL_NUMBERS.write_text(index, encoding="utf-8")
     print(f"rebuilt {len(POINTERS) + len(DERIVED)} entries in {REGISTRY.relative_to(ROOT)}")
     return 0
 

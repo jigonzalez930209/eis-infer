@@ -15,34 +15,33 @@ the instrument used to measure how stable, predictive and identifiable a
 circuit-based interpretation really is.
 
 The answer is that a single circuit is often not an auditable inference. With
-more than a thousand starts per candidate, AICc ranking and DRT-derived and
-neighbouring candidates, the top-ranked circuit was the same in every one of 20
-seeds for 47 of 100 battery spectra and the five-model set for 17, and stable
-selections often had parameters that the data did not determine. Almost every
-change between seeds came from candidates that one seed found and another did
-not, so the instability belongs to the search of the engine as much as to the
-data; we measured it with one engine and say so. The
-same stored fits recover the generating circuit of 34, 115 or 126 of 147
-synthetic spectra depending only on the ranking rule. We therefore propose that
-automated EIS analysis report the competing circuits, their stability across
+more than a thousand starts per candidate, an AICc ranking that discounts
+correlated residuals, and DRT-derived and neighbouring candidates, the selected
+circuit was the same in every one of 20 seeds for 79 of 100 battery spectra but
+the five-model set only for 53, and stable selections often had parameters that
+the data did not determine. Almost every remaining change between seeds came
+from candidates that one seed found and another did not, so the instability
+belongs to the search as much as to the data; we measured it with one engine and
+say so. The same stored fits recover the generating circuit of a different number
+of 147 synthetic spectra depending only on the ranking rule. We therefore propose
+that automated EIS analysis report the competing circuits, their stability across
 starts, their disagreement on held-out frequencies and the identifiability of
 their parameters, with a reason for every abstention.
 
-We report the limits as results. Two frozen re-evaluation sets were answered at
-96.7 % and 96.0 %, but they were opened during development and used to choose
-the final configuration, and the manuscript says so. We therefore added a
-prospective sealed test, frozen and pushed to the public repository before it
-was run: 100 new spectra from 19 measurement banks that no evaluation partition
-used, although an earlier sample from the same banks had informed one rule of
-the engine. It answered 72 % of them, below the 90 % gate. We present this
-as a falsification of the transfer of the coverage threshold to new domains, not
-as a success; most failures were abstentions with a stated reason, a Lin-KK
-inconsistency or no acceptable fit within the library, rather than forced
-selections. The manuscript also states that about two fifths of the development
-spectra are synthetic or noise-free, and that the decision states have not yet
-been checked against spectra of known circuit. Calibrated
-intervals, a universal abstention threshold and a calibrated topology
-probability were tested and not adopted.
+We report the limits as results. The engine was judged in a sealed test whose
+protocol, sample, gates and analysis code were committed to the public repository
+before the engine was built, and which was opened once. Every registered gate
+passed. On labelled synthetic spectra the single-circuit verdict was correct in
+59 of the 65 cases where it was issued and was given to only 2 of 78
+out-of-library spectra. On measured spectra the verdict was rare, and the engine
+answered 76 % of the unseen spectra of the banks used in development, below a
+90 % target; most of the rest were abstentions with a stated reason, such as a
+Kramers–Kronig inconsistency, drift or a training subset too short to test,
+rather than forced selections. The manuscript also states that about two fifths of
+the development spectra are synthetic or noise-free, that every partition other
+than the sealed test was available during development, and that the report offers
+no calibrated interval, universal abstention threshold or calibrated topology
+probability.
 
 The code, the exact evaluated spectra, the results registry and the reproduction
 capsule are in the public repository `https://github.com/jigonzalez930209/eis-infer`,

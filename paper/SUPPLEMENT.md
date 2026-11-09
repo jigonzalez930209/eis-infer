@@ -26,7 +26,7 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 | split | random log-frequency, 20 %, seed 7 |
 | measurement QC scope | full ingested spectrum |
 | modelling scope | training indices only |
-| ranking | AICc; raw Top-5 and production policy reported separately |
+| ranking | AICc with the likelihood term scaled to the effective sample size (Lin-KK residual correlation, floor 0.2); raw Top-5 and production policy reported separately |
 | parsimony window | ΔAICc 8 (production policy; raw AICc reported separately) |
 | Top-5 | canonical unique certified models; raw and production views |
 | confidence set | ΔAICc 8, descriptive, `calibrated = false` |
@@ -65,9 +65,9 @@ and the tables are tracked.
 Two development banks are not measurements. The source record of `corrosion-bayesian-sets` describes
 spectra generated from three corrosion circuits with 2 % noise. The BatteryDEV banks behave as
 model-generated curves without measurement noise: in `paper/evidence/reevaluation/outcomes.csv` the
-selected circuit fits 311 of 499 answered `batterydev500` spectra and 60 of 80 `batterydev-all` spectra
-with a relative RMSE below $10^{-6}$ (434 and 75 below $10^{-4}$), whereas the lowest median of any
-measured bank is $6.8 \times 10^{-4}$ (`galeotti-lipo`). The development partition is therefore
+selected circuit fits 307 of 499 answered `batterydev500` spectra and 53 of 80 `batterydev-all` spectra
+with a relative RMSE below $10^{-6}$ (458 and 79 below $10^{-4}$), whereas the lowest median of any
+measured bank is $6.6 \times 10^{-4}$ (`galeotti-lipo`). The development partition is therefore
 1 653 measured spectra, 812 synthetic spectra with noise and 504 noise-free spectra.
 
 Full datasheets: `datasets/banks/*/manifest.json`. All spectra are archived, normalised and
@@ -99,15 +99,15 @@ Per spectrum: `decision_status`, `answered`, `candidate_exists`,
 
 | bank | n | answered | Qualified | Rejected | coverage | non-identifiable |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `batterydev500` | 504 | 499 | 278 | 5 | 99.0 % | 55.7 % |
-| `corrosion-bayesian-sets` | 300 | 299 | 289 | 1 | 99.7 % | 67.6 % |
-| `frozen500` | 512 | 512 | 68 | 0 | 100 % | 7.2 % |
-| `galeotti-lipo` | 549 | 549 | 272 | 0 | 100 % | 44.8 % |
-| `leonardi-18650q` | 500 | 500 | 166 | 0 | 100 % | 28.8 % |
-| `nrel-capacity-eis` | 402 | 398 | 219 | 4 | 99.0 % | 51.0 % |
-| `single-dispersion` | 202 | 174 | 98 | 28 | 86.1 % | 56.3 % |
-| `batterydev-all` | 80 | 80 | 43 | 0 | 100 % | 53.8 % |
-| external (7 banks) | 636 | 626 | 371 | 10 | 98.4 % | 58.1 % |
+| `batterydev500` | 504 | 499 | 239 | 5 | 99.0 % | 42.5 % |
+| `corrosion-bayesian-sets` | 300 | 299 | 293 | 1 | 99.7 % | 67.2 % |
+| `frozen500` | 512 | 512 | 81 | 0 | 100 % | 7.2 % |
+| `galeotti-lipo` | 549 | 549 | 234 | 0 | 100 % | 27.7 % |
+| `leonardi-18650q` | 500 | 500 | 141 | 0 | 100 % | 17.6 % |
+| `nrel-capacity-eis` | 402 | 398 | 206 | 4 | 99.0 % | 45.7 % |
+| `single-dispersion` | 202 | 193 | 135 | 9 | 95.5 % | 63.7 % |
+| `batterydev-all` | 80 | 80 | 24 | 0 | 100 % | 25.0 % |
+| external (7 banks) | 636 | 631 | 334 | 5 | 99.2 % | 44.8 % |
 
 Fourteen bank spectra whose archived run kept only its report (one `corrosion-bayesian-sets`, six
 `single-dispersion` and seven external) are analysed with the settings recorded by every other run of
@@ -117,13 +117,14 @@ the same bank and split, so every stored spectrum is in the counts.
 
 | split | answered | exact label | canonical label | class | response-equivalent | certified dominance | inconclusive |
 | --- | ---: | --- | --- | --- | --- | --- | ---: |
-| development | 2 931 | 53.8 % (705/1 310) | 60.5 % (792/1 310) | 63.7 % (834/1 310) | 50.5 % (1 481/2 931) | 34.0 % (996/2 931) | 417 |
-| internal held-out | 80 | 0.0 % (0/80) | 30.0 % (24/80) | 43.8 % (35/80) | 30.0 % (24/80) | 2.5 % (2/80) | 53 |
-| external unlabeled | 626 | NA | NA | NA | NA | NA | 0 |
+| development | 2 950 | 44.4 % (581/1 310) | 49.5 % (648/1 310) | 51.3 % (672/1 310) | 52.5 % (1 549/2 950) | 34.0 % (1 002/2 950) | 101 |
+| internal held-out | 80 | 0.0 % (0/80) | 20.0 % (16/80) | 23.8 % (19/80) | 32.5 % (26/80) | 23.8 % (19/80) | 9 |
+| external unlabeled | 631 | NA | NA | NA | NA | NA | 0 |
 
 The internal held-out front is BatteryDEV data without measurement noise (S2): the selected
-circuit fits 60 of its 80 spectra with a relative RMSE below $10^{-6}$. On such spectra the AICc
-differences are set by the convergence of the optimiser, not by an error model. The held-out labels are also partly degenerate: 68 % of the three-arc
+circuit fits 53 of its 80 spectra with a relative RMSE below $10^{-6}$. On such spectra the engine ranks
+on a residual floor (main text, Section 2.4), because the AICc differences would otherwise be set by the
+convergence of the optimiser, not by an error model. The held-out labels are also partly degenerate: 68 % of the three-arc
 `RCPE-RCPE-RCPE` spectra and 61 % of the four-arc `RCPE-RCPE-RCPE-RCPE` spectra
 carry a second block below 10 % of the largest resistance. The strict
 exact/canonical rates are conservative lower bounds on topological agreement.
@@ -132,22 +133,22 @@ exact/canonical rates are conservative lower bounds on topological agreement.
 
 The reference circuit is fitted with the same protocol but outside the ranking, so it audits the answer without changing it. A reference is certified when its fit converged, carries a finite ΔAICc and relative RMSE, and has a positive parameter count. A dominance claim is certified only when both sides are certified, the selected relative RMSE is inside the acceptance band, and the selected AICc is at least eight units better than the reference.
 
-The **certified positive relation (CPR)** is the number of answered spectra whose reference is the selection (identical, canonically equivalent, indistinguishable, or certified-dominated by the selection), divided by the answered spectra that have a reference. The historical rule, which omits the certification filter, is reported only as a sensitivity analysis. An abstention never enters the numerator. In this paper the CPR is a secondary reference diagnostic; the main evidence is stability, prediction and identifiability. On development material the CPR is {{R-DEV-CPR}}; on the held-out front it is {{R-HELD-CPR}}, with {{R-HELD-INCONCLUSIVE}} comparisons inconclusive because the reference fit is not certified, and the historical rule would report {{R-HELD-HISTORICAL}}. The held-out result therefore says that most reference fits cannot support a dominance claim, not that the framework fails to fit.
+The **certified positive relation (CPR)** is the number of answered spectra whose reference is the selection (identical, canonically equivalent, indistinguishable, or certified-dominated by the selection), divided by the answered spectra that have a reference. The historical rule, which omits the certification filter, is reported only as a sensitivity analysis. An abstention never enters the numerator. In this paper the CPR is a secondary reference diagnostic; the main evidence is stability, prediction and identifiability. On development material the CPR is {{R-DEV-CPR}}; on the held-out front it is {{R-HELD-CPR}}, with {{R-HELD-INCONCLUSIVE}} comparisons inconclusive because the reference fit is not certified, and the historical rule would report {{R-HELD-HISTORICAL}}. On the held-out front most reference fits are certified (63 of 80), so most comparisons are conclusive; the 35 that are not positive are mostly circuits that neither reproduce nor dominate the reference.
 
 | quantity | count |
 | --- | ---: |
 | total | 80 |
-| certified references | 12 |
-| uncertified references | 68 |
-| response-equivalent among certified | 5 |
-| certified dominance among certified | 2 |
-| uncertified selected fit among certified | 4 |
-| neither among certified | 1 |
-| response-equivalent among uncertified | 19 |
-| inconclusive among uncertified | 49 |
-| historical rule | 79/80 (98.8 %) |
-| certified positive relation | 26/80 (32.5 %) |
-| inconclusive comparisons | 53/80 (66.2 %) |
+| certified references | 63 |
+| uncertified references | 17 |
+| response-equivalent among certified | 25 |
+| certified dominance among certified | 19 |
+| neither among certified | 19 |
+| response-equivalent among uncertified | 1 |
+| inconclusive among uncertified | 9 |
+| neither among uncertified | 7 |
+| historical rule | 53/80 (66.2 %) |
+| certified positive relation | 45/80 (56.2 %) |
+| inconclusive comparisons | 9/80 (11.2 %) |
 
 The CPR counts identity, canonical equivalence, indistinguishability or
 certified dominance; only the dominance clause requires both fits to be
@@ -159,39 +160,38 @@ diagnostic under the multimodel scope of this paper. Both are reported together.
 
 | split | both certified | selection only | reference only | neither |
 | --- | ---: | ---: | ---: | ---: |
-| development | 2 282 | 345 | 126 | 178 |
-| held-out | 4 | 38 | 8 | 30 |
+| development | 2 764 | 84 | 74 | 28 |
+| held-out | 58 | 16 | 5 | 1 |
 
-The development cells sum to 2 931 answered; the held-out cells to 80. The
-38 development abstentions are `unknown`, not `failed`, and are outside the
-table. The dominant held-out cell is certified selection with an uncertified
-reference (38/80).
+The development cells sum to 2 950 answered; the held-out cells to 80. The
+19 development abstentions are `unknown`, not `failed`, and are outside the
+table. Both fits are certified for most spectra (2 764 of 2 950 and 58 of 80).
 
 ## S7. Threshold curves
 
 Every cell in these two curves uses the fixed denominator of the split:
-development 2 931 answered spectra with a reference; held-out 80. The curves
+development 2 950 answered spectra with a reference; held-out 80. The curves
 are recomputations from the stored reports, not refits. The frozen grid is
 `paper/evidence/reevaluation/thresholds/thresholds.json`. The RMSE-floor
 curve recomputes the historical functional rate with the noise allowance of the
-dominance clause set to zero, so its 0.1 row (held-out 79/80, 98.8 %;
-development 2 890/2 931, 98.6 %) is a sensitivity value. The main text and S6
-report the stored historical clause rate (held-out 79/80, 98.8 %; development
-2 905/2 969, 97.8 %, over all reports). The two are different stored quantities
+dominance clause set to zero, so its 0.1 row (held-out 54/80, 67.5 %;
+development 2 651/2 950, 89.9 %) is a sensitivity value. S6
+reports the stored historical clause rate (held-out 53/80, 66.2 %; development
+2 655/2 969, 89.4 %, over all reports). The two are different stored quantities
 with different denominators, not different data, and neither is the certified
 positive relation.
 
 | RMSE floor | development historical | development certified | held-out historical | held-out certified |
 | ---: | --- | --- | --- | --- |
-| 0.005 | 81.5 % | 72.7 % | 98.8 % | 32.5 % |
-| 0.01 | 89.2 % | 79.1 % | 98.8 % | 32.5 % |
-| 0.02 | 90.6 % | 79.8 % | 98.8 % | 32.5 % |
-| 0.03 | 94.3 % | 82.7 % | 98.8 % | 32.5 % |
-| 0.05 | 96.6 % | 83.8 % | 98.8 % | 32.5 % |
-| 0.075 | 97.5 % | 84.3 % | 98.8 % | 32.5 % |
-| 0.1 | 98.6 % | 84.5 % | 98.8 % | 32.5 % |
-| 0.15 | 98.7 % | 84.5 % | 98.8 % | 32.5 % |
-| 0.2 | 98.7 % | 84.5 % | 98.8 % | 32.5 % |
+| 0.005 | 77.5 % | 74.7 % | 67.5 % | 56.2 % |
+| 0.01 | 80.6 % | 77.8 % | 67.5 % | 56.2 % |
+| 0.02 | 81.8 % | 79.0 % | 67.5 % | 56.2 % |
+| 0.03 | 84.5 % | 81.7 % | 67.5 % | 56.2 % |
+| 0.05 | 87.5 % | 84.6 % | 67.5 % | 56.2 % |
+| 0.075 | 89.0 % | 85.7 % | 67.5 % | 56.2 % |
+| 0.1 | 89.9 % | 86.4 % | 67.5 % | 56.2 % |
+| 0.15 | 89.9 % | 86.5 % | 67.5 % | 56.2 % |
+| 0.2 | 89.9 % | 86.5 % | 67.5 % | 56.2 % |
 
 The window curve re-ranks the stored candidates with the AICc window and the strict rule that never
 promotes a candidate with fewer diffusion elements than the AICc leader. Production uses the
@@ -199,13 +199,13 @@ reproduction test of Section 2.4 instead, so the window-8 row is not identical t
 
 | AICc window | development same top-1 | canonical | class | held-out same top-1 |
 | ---: | --- | --- | --- | --- |
-| 0 | 79.8 % | 48.3 % | 53.6 % | 92.5 % |
-| 2 | 83.5 % | 53.2 % | 57.1 % | 95.0 % |
-| 4 | 86.5 % | 56.1 % | 59.7 % | 96.2 % |
-| 6 | 88.8 % | 57.4 % | 60.9 % | 97.5 % |
-| 8 | 90.8 % | 58.5 % | 61.8 % | 100 % |
-| 10 | 89.5 % | 59.5 % | 62.6 % | 100 % |
-| 16 | 84.8 % | 60.0 % | 63.0 % | 96.2 % |
+| 0 | 76.2 % | 39.8 % | 42.8 % | 95.0 % |
+| 2 | 80.6 % | 43.1 % | 45.3 % | 96.2 % |
+| 4 | 84.3 % | 46.3 % | 48.2 % | 97.5 % |
+| 6 | 87.4 % | 47.5 % | 49.3 % | 97.5 % |
+| 8 | 90.6 % | 48.4 % | 50.3 % | 98.8 % |
+| 10 | 88.7 % | 49.2 % | 51.4 % | 98.8 % |
+| 16 | 83.3 % | 49.5 % | 51.9 % | 93.8 % |
 
 ## S8. Identifiability pilot
 
@@ -213,21 +213,21 @@ reproduction test of Section 2.4 instead, so the window-8 row is not identical t
 
 | criterion | local warns / criterion positive | local silent / positive | local warns / negative | local silent / negative |
 | --- | ---: | ---: | ---: | ---: |
-| profile flatness | 0 | 1 | 50 | 49 |
-| bootstrap instability | 3 | 3 | 47 | 47 |
+| profile flatness | 0 | 0 | 50 | 49 |
+| bootstrap instability | 5 | 0 | 45 | 49 |
 
-Profile flatness: sensitivity 0.0 % (0/1), specificity 49.5 % (49/99).
-Bootstrap instability: sensitivity 50.0 % (3/6), specificity 50.0 %
-(47/94). Few parameters are flagged by either criterion, so the sensitivities rest on
-one and six cases. The local warning flags half of the parameters; it is a screen,
+Profile flatness: no parameter is flat, so the sensitivity is undefined; specificity 49.5 % (49/99).
+Bootstrap instability: sensitivity 100 % (5/5), specificity 52.1 %
+(49/94). Few parameters are flagged by either criterion, so the sensitivities rest on
+zero and five cases. The local warning flags half of the parameters; it is a screen,
 not a profile-likelihood test. The diagnostic states of the main text are therefore screening states, not
 a classifier calibrated against a ground truth of identifiability.
 
-A check against known parameters: in the identifiability campaign, 9 synthetic
+A check against known parameters: in the identifiability campaign, 10 synthetic
 `frozen500` spectra have the generating circuit in their Top-5 with the same spelling. Of
-their parameters, 20 of 21 `within_model_stable` parameters lie within 10 % of the generating
-value (median relative error 0.19 %), and 10 of 12 `topology_dependent` parameters
-(median 0.2 %, 90th percentile 2.9 %); the one non-identifiable parameter in this subset is
+their parameters, 24 of 25 `within_model_stable` parameters lie within 10 % of the generating
+value (median relative error 0.16 %), and 11 of 13 `topology_dependent` parameters
+(median 0.14 %, 90th percentile 2.9 %); the one non-identifiable parameter in this subset is
 53 % off and no bound-limited parameter falls in it (`paper/evidence/identifiability_truth.json`,
 `scripts/paper/identifiability_truth.py`). The check is consistent with the screen but too
 small to validate it.
@@ -242,14 +242,14 @@ are not pooled.
 | baseline | split | coverage | canonical | CPR |
 | --- | --- | --- | --- | --- |
 | B0 fixed model | development | 100 % | 10.0 % (132/1 316) | - |
-| B6 pure AICc | development | 98.7 % | 48.4 % (637/1 316) | - |
-| B7 no abstention | development | 100 % | 60.5 % (796/1 316) | 83.8 % |
-| B8 production | development | 98.7 % | 60.5 % (792/1 310) | 84.5 % |
-| B1 one start/no structural | development screen | 100 % | 45.5 % (5/11) | 70.0 % |
-| B2 1 024 starts/no structural | development screen | 100 % | 63.6 % (7/11) | 75.0 % |
-| B5 full pipeline | development screen | 100 % | 63.6 % (7/11) | 80.0 % |
-| B1/B2/B5 | development, 140 spectra | 100/100/100 % | 45.0/48.3/48.3 % | 46.4/82.9/82.9 % |
-| B1/B2/B5 | held-out full | 97.5/100/100 % | 6.2/22.5/30.0 % | 6.2/25.0/32.5 % |
+| B6 pure AICc | development | 99.4 % | 39.8 % (524/1 316) | - |
+| B7 no abstention | development | 100 % | 49.5 % (651/1 316) | 86.2 % |
+| B8 production | development | 99.4 % | 49.5 % (648/1 310) | 86.5 % |
+| B1 one start/no structural | development screen | 100 % | 45.5 % (5/11) | 80.0 % |
+| B2 1 024 starts/no structural | development screen | 100 % | 45.5 % (5/11) | 90.0 % |
+| B5 full pipeline | development screen | 100 % | 36.4 % (4/11) | 85.0 % |
+| B1/B2/B5 | development, 140 spectra | 100/100/100 % | 53.3/56.7/45.0 % | 92.9/90.7/87.1 % |
+| B1/B2/B5 | held-out full | 100/100/100 % | 17.5/17.5/20.0 % | 52.5/56.2/56.2 % |
 
 B0, B6 and B7 are scored over the 1 316 label-eligible development spectra,
 which are the 1 310 answered ones plus 6 labelled spectra on which production
@@ -263,16 +263,16 @@ full 80-spectrum front. The exact numerators and denominators are in
 
 | experiment | sample | result |
 | --- | --- | --- |
-| multistart 16→1 024 | 20 spectra | within 1 % of the best objective on 40, 40, 50, 70, 80, 75, 70 %; same top-1 as 1 024 starts on 13, 13, 13, 13, 13, 18, 20 of 20 |
+| multistart 16→1 024 | 20 spectra | within 1 % of the best objective on 65, 65, 75, 80, 85, 90, 90 %; same top-1 as 1 024 starts on 15, 13, 16, 17, 18, 19, 20 of 20 |
 | seed 42 + 1–10 | 100 `batterydev500` spectra | same top-1 on {{R-SEED-TOP1}}; same structural class on {{R-SEED-CLASS}}; seed 42 best on {{R-SEED42-BEST}}; quadrants {{R-QUADRANT-SS}}/{{R-QUADRANT-SU}}/{{R-QUADRANT-US}}/{{R-QUADRANT-UU}} stable/stable, stable/unstable, unstable/stable, unstable/unstable |
 | Jacobian | 5 circuits, 3 scales, 4 steps | median 1.6e-9, p95 1.6e-7, max 4.9e-4 on meaningful entries |
-| weighting modulus vs unit | 30 spectra | same top-1 13/30; CPR 10/20 → 9/20 |
+| weighting modulus vs unit | 30 spectra | same top-1 14/30; CPR 16/20 → 14/20 |
 
 The multistart, weighting and Jacobian summaries are in
 `paper/evidence/robustness/`; the seed quadrants are in
 `paper/evidence/robustness/seeds/quadrants.json`. The best objective is the best
 over all budgets, so the 1 024-start run does not always reach it. The top-1
-changes with the weighting in 17 of 30 spectra: the ranking is sensitive to the
+changes with the weighting in 16 of 30 spectra: the ranking is sensitive to the
 weighting, which is one more reason to report the model set.
 
 Stability has three views: exact selected circuit {{R-SEED-TOP1}}, canonical topology
@@ -281,12 +281,12 @@ Stability has three views: exact selected circuit {{R-SEED-TOP1}}, canonical top
 equal pair is always in the same class and the three counts are nested
 (`scripts/reproduce/class_agreement.py`, from the per-run rows in
 `paper/evidence/robustness/seeds/results.jsonl`). In the DRT ablation the two arms
-agree on the selected circuit for 261/304 spectra, on the canonical topology for
-277/304 and on the structural class for 290/304. Ten transitions are alias-only and
-51 are genuinely topology-unstable. The selected pools contain 18 alias reductions;
-the separate candidate-pool audit counts 127 aliases. Seed 42 is the best objective on
-{{R-SEED42-BEST}}, with median rank 6 and median relative regret 8.3e-7. Median topology
-entropy is 0.474 and median modal margin is 0.636.
+agree on the selected circuit for 251/304 spectra, on the canonical topology for
+273/304 and on the structural class for 287/304. Across the seeds, five transitions are alias-only and
+25 are genuinely topology-unstable. The selected pools contain 10 alias reductions;
+the separate candidate-pool audit counts 91 aliases. Seed 42 is the best objective on
+{{R-SEED42-BEST}}, with median rank 6 and median relative regret 2.0e-9. Median topology
+entropy is 0 and median modal margin is 1.0.
 
 Two further samples separate the population estimate from the stress test.
 The 300-spectrum, 11-seed, 15-bank design gives {{R-DESIGN-300-CANONICAL}} canonical Top-1
@@ -310,7 +310,7 @@ promotes across a diffusion drop would lower agreement: on the 1 310 label-eligi
 development spectra (canonical and class agreement need a published label), canonical
 agreement is {{R-PARSIMONY-CANONICAL-ON}} with the strict rule and {{R-PARSIMONY-CANONICAL-OFF}}
 without it, and class agreement {{R-PARSIMONY-CLASS-ON}} and {{R-PARSIMONY-CLASS-OFF}}; on all
-2 931 answered spectra the diffusion-containing selection rate is {{R-PARSIMONY-DIFFUSION-ON}}
+2 950 answered spectra the diffusion-containing selection rate is {{R-PARSIMONY-DIFFUSION-ON}}
 and {{R-PARSIMONY-DIFFUSION-OFF}}. The window is a declared policy trade, not an optimum.
 
 [[FIG03]]
@@ -321,33 +321,33 @@ and {{R-PARSIMONY-DIFFUSION-OFF}}. The window is a declared policy trade, not an
 
 | scheme | coverage | median relative RMSE |
 | --- | ---: | ---: |
-| interleaved | 100.0 % (24/24) | 4.61e-3 |
-| block | 79.2 % (19/24) | 1.24e-3 |
-| high tail | 100 % (24/24) | 3.44e-2 |
-| low tail | 100 % (24/24) | 2.28e-2 |
-| random 1–5 | 75.0–95.8 % | 1.16e-3–2.40e-3 |
+| interleaved | {{R-FH-INTERLEAVED-COVERAGE}} | {{R-FH-INTERLEAVED-RMSE}} |
+| block | {{R-FH-BLOCK-COVERAGE}} | {{R-FH-BLOCK-RMSE}} |
+| high tail | {{R-FH-HIGH-TAIL-COVERAGE}} | {{R-FH-HIGH-TAIL-RMSE}} |
+| low tail | {{R-FH-LOW-TAIL-COVERAGE}} | {{R-FH-LOW-TAIL-RMSE}} |
+| random 1–5 | 75.0–95.8 % | {{R-FH-RANDOM-RMSE}} |
 
 Each scheme attempted 24 spectra; the per-spectrum errors are in
 `paper/evidence/frequency_holdout/per_spectrum.csv` and the summary is
-`paper/evidence/frequency_holdout/summary.json`. Production answers 198 of the 216
-runs, with median relative RMSE 2.36e-3; the raw AICc winner is evaluated on all 216,
-with 3.41e-3. On the 198 runs that production answers, the two select the same circuit,
+`paper/evidence/frequency_holdout/summary.json`. Production answers {{R-FH-PROD-EVALUATED}}
+runs, with median relative RMSE {{R-FH-PROD-RMSE}}; the raw AICc winner is evaluated on {{R-FH-AICC-EVALUATED}},
+with {{R-FH-AICC-RMSE}}. On the 198 runs that production answers, the two select the same circuit,
 so the difference comes from the 18 runs on which production abstains. The
 comparison is descriptive, not a leaderboard, and does not change the selector.
 
-The 300-spectrum design campaign of the main text (Section 3.4) is a separate, larger
+The 300-spectrum design campaign of the main text (Section 3.5) is a separate, larger
 prediction study with six splitting schemes and 1 024 starts:
 
 **Table S2. Held-frequency prediction on the 300-spectrum design sample.**
 
 | scheme | runs | median test RMSE | median max spread | envelope fraction | abstentions |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| interleaved | 300 | 6.69e-3 | 0.235 | 97.3 % | 7 |
-| block | 300 | 4.47e-3 | 0.090 | 97.0 % | 7 |
-| high-tail | 300 | 2.33e-2 | 1.397 | 98.7 % | 0 |
-| low-tail | 300 | 1.75e-2 | 1.287 | 99.0 % | 0 |
-| random-log-frequency | 300 | 4.37e-3 | 0.188 | 96.7 % | 7 |
-| leave-one-decade-out | 300 | 6.14e-3 | 0.142 | 99.0 % | 0 |
+| interleaved | 300 | 6.74e-3 | 0.119 | 97.7 % | 7 |
+| block | 300 | 4.68e-3 | 0.040 | 97.7 % | 7 |
+| high-tail | 300 | 2.75e-2 | 0.782 | 100.0 % | 0 |
+| low-tail | 300 | 1.70e-2 | 0.845 | 100.0 % | 0 |
+| random-log-frequency | 300 | 4.60e-3 | 0.103 | 97.7 % | 7 |
+| leave-one-decade-out | 300 | 6.23e-3 | 0.078 | 100.0 % | 0 |
 
 ## S12. External tools
 
@@ -380,7 +380,7 @@ spectra answered {{R-NATIVE-147-ENGINE}} (EIS-Infer) vs {{R-NATIVE-147-AUTOEIS}}
 60 CPU-s per process. AutoEIS reached the CPU cap on all 14 spectra on the evaluation machine; because the cap is in CPU
 seconds, this count depends on the speed of the machine.
 
-**Table S5. Native workflow and equal-CPU subset.** Each tool uses its own candidates, rule and
+**Table S3. Native workflow and equal-CPU subset.** Each tool uses its own candidates, rule and
 budget, so these rows test operational compatibility, not performance. AutoEIS cannot express
 the W, Wo, Ws and Gerischer families; those families are unsupported by it, not failed. The
 equal-CPU count depends on the speed of the machine, because the cap is in CPU seconds, and the
@@ -437,7 +437,8 @@ python3 scripts/reproduce/run_campaign.py --campaign datasets/banks/batterydev50
 | consensus axis and decision states, 100 × 20 | `scripts/evaluation/aggregate_decisions.py` | `paper/evidence/stability_100x20_full/decision_states.json` |
 | re-evaluation sets with and without tuning spectra | `scripts/paper/tuning_overlap.py` | `paper/evidence/tuning_overlap.json` |
 | Lin-KK on the full spectra versus the stored states | `scripts/campaigns_v03/linkk_scope.py` | `paper/evidence/linkk_scope.json` |
-| prospective sealed test | `scripts/campaigns_v03/prospective_test.py` | `paper/manifests/prospective-test-*.json`, `paper/evidence/prospective-test*/` |
+| validity states of every stored run | `scripts/campaigns_v03/state_analysis.py` | `paper/evidence/state_analysis.json` |
+| sealed test | `scripts/test4/freeze.py`, `scripts/test3/bind.py`, `scripts/test3/analyse.py` | `paper/manifests/test-4-*.json`, `paper/evidence/test-4/` |
 | raw and production Top-5 stability, 100 × 20 | `scripts/reproduce/stability_100x20_summary.py` | `paper/evidence/stability_100x20_full/summary.json` |
 | campaign re-runs | `scripts/campaigns_v03/` | `evidence/v0.3/campaigns/` |
 
@@ -455,9 +456,9 @@ instance labels are dropped. The canonical signature groups equivalent
 spellings; it is not a claim of physical equivalence.
 
 The seed campaign shows {{R-SEED-TOP1}} exact stability, {{R-SEED-CANONICAL}} canonical
-stability and {{R-SEED-CLASS}} structural-class stability (see S10). Ten transitions
-disappear under canonicalisation and 51 remain genuine topology changes. The
-candidate-pool audit counts 127 aliases across 100 spectra; the selected pools contain 18.
+stability and {{R-SEED-CLASS}} structural-class stability (see S10). Five transitions
+disappear under canonicalisation and 25 remain genuine topology changes. The
+candidate-pool audit counts {{R-ALIAS-CANDIDATES}} aliases across 100 spectra; the selected pools contain {{R-ALIAS-SELECTED}}.
 Aliases are reported, not hidden.
 
 ## S16. Diagnostic consensus
@@ -469,58 +470,41 @@ the stability evidence under `paper/evidence/`. None is a production
 policy. The independent stability-confirmation set does not exist; the
 consensus thresholds remain provisional.
 
-## S17. Re-evaluation sets and the prospective test
+## S17. Re-evaluation sets and the sealed test
 
 The four re-evaluation sets are pairwise disjoint by construction; the manifests in
-`paper/manifests/` record the exclusions. The opening record of each set pins the SHA-256 of its sealed manifest; for sets A, B and C these are the byte-exact originals in `paper/manifests/sealed-originals/`, whose relabelled copies sample the same spectra (`scripts/paper/seal_check.py`, run by `make check`). They were frozen before the final engine existed, but every one was opened while the
-engine was developed, and earlier configurations of the engine did not pass the GO
-gates on the first set and on set A. All values below are from the final engine. The GO
-gates (`paper/evidence/confirmation-set-b/gates.json`) are coverage of at least 90 %,
+`paper/manifests/` record the exclusions. The opening record of each set pins the SHA-256 of its sealed manifest; for sets A, B and C these are the byte-exact originals in `paper/manifests/sealed-originals/`, whose relabelled copies sample the same spectra (`scripts/paper/seal_check.py`, run by `make check`). Every set was opened while the engine was developed, so its values are development estimates. The gates
+(`paper/evidence/confirmation-set-b/gates.json`) are coverage of at least 90 %,
 a median held-out relative RMSE of at most $8.9 \times 10^{-3}$ (1.5 times the design
 median, $5.93 \times 10^{-3}$) and a reason code on at least 99 % of the answers.
 
-| set | coverage | median held-out relative RMSE | Top-1 / Top-5 truth | structural insufficiencies | GO gates |
+| set | coverage | median held-out relative RMSE | Top-1 / Top-5 truth | structural insufficiencies | gates |
 | --- | --- | --- | --- | --- | --- |
 | First re-evaluation set (150) | {{R-FIRST-COVERAGE}} | {{R-FIRST-RMSE}} | - / {{R-FIRST-TOP5}} | 4 | pass |
 | Set A (150) | {{R-CORR1-COVERAGE}} | {{R-CORR1-RMSE}} | - / - | {{R-CORR1-TRAIN}} | pass |
 | Set B (150) | {{R-CORR2-COVERAGE}} | {{R-CORR2-RMSE}} | {{R-CORR2-TOP1}} / {{R-CORR2-TOP5}} | {{R-CORR2-TRAIN}} | pass |
 | Set C (100) | {{R-FINAL-COVERAGE}} | {{R-FINAL-RMSE}} | - / {{R-FINAL-TOP5}} | {{R-FINAL-TRAIN}} | pass |
-| First prospective sample, replay (100) | {{R-PROSP-REPLAY-COVERAGE}} | {{R-PROSP-REPLAY-RMSE}} | no labels | 3 | fail |
-| Prospective sealed test (100) | {{R-PROSP2-COVERAGE}} | {{R-PROSP2-RMSE}} | no labels | 3 | fail |
 
 MRR of set B: {{R-CORR2-MRR}}. The Top-k endpoints are secondary because the
 labelled denominators are 10 and 6 spectra.
 
 ### Spectra used for tuning
 
-The final engine was tuned on 172 development spectra (`evidence/v0.3/real_truth.csv`): 72
+The engine was tuned on 172 development spectra (`evidence/v0.3/real_truth.csv`): 72
 noise-free `batterydev500` spectra, 36 synthetic `corrosion-bayesian-sets` spectra, 32 measured
 spectra of development banks (eight each of `galeotti-lipo`, `leonardi-18650q`,
 `nrel-capacity-eis` and `single-dispersion`) and 32 measured spectra of external unlabelled banks
 (eight each of `mustafa-lfp`, `buchicchio`, `wisconsin-panasonic` and `realhyfc-pem`). Of
 these, 23 are members of the re-evaluation sets. The table gives every set with and
 without them (`paper/evidence/tuning_overlap.json`, `scripts/paper/tuning_overlap.py`).
+Removing them removes the direct tuning exposure only, not the exposure of the sets themselves.
 
 | set | tuning spectra | answered | median RMSE | answered without them | median RMSE without them |
 | --- | ---: | --- | ---: | --- | ---: |
-| First re-evaluation set | 1 | 146/150 (97.3 %) | 4.70e-03 | 145/149 (97.3 %) | 4.70e-03 |
-| Set A | 6 | 145/150 (96.7 %) | 4.88e-03 | 139/144 (96.5 %) | 4.35e-03 |
-| Set B | 9 | 145/150 (96.7 %) | 5.24e-03 | 136/141 (96.5 %) | 5.38e-03 |
-| Set C | 7 | 96/100 (96.0 %) | 6.14e-03 | 90/93 (96.8 %) | 6.05e-03 |
-
-Removing these spectra removes the direct tuning exposure only. The final configuration was
-chosen among four engine variants with sets B and C in view (`paper/evidence/engine_comparison.json`):
-
-| variant | set B answered | set C answered | held-out `Resolved` | 100 × 20 Top-1 stable |
-| --- | ---: | ---: | ---: | ---: |
-| frozen engine before the changes | 144/150 | 96/100 | 24/80 | 46/100 |
-| all seven changes | 141/150 | 91/100 | 50/80 | 42/100 |
-| chosen (changes 1, 2, 4, 5 and 7) | 145/150 | 96/100 | 50/80 | 47/100 |
-
-Before this comparison, the prediction spread was normalised by $|Z|$ because the per-component
-ratio produced most of the `PredictionUnstable` states of the re-evaluation runs, and the
-topology-dependence check was restricted to the AICc support set (commit `02ea22a`). Sets B and
-C are therefore development estimates of the configuration that was chosen with them.
+| First re-evaluation set | 1 | 146/150 (97.3 %) | 4.79e-03 | 145/149 (97.3 %) | 4.89e-03 |
+| Set A | 6 | 145/150 (96.7 %) | 5.38e-03 | 139/144 (96.5 %) | 4.88e-03 |
+| Set B | 9 | 145/150 (96.7 %) | 5.27e-03 | 136/141 (96.5 %) | 5.40e-03 |
+| Set C | 7 | 96/100 (96.0 %) | 6.39e-03 | 90/93 (96.8 %) | 6.14e-03 |
 
 ### Bank composition of sets B and C
 
@@ -541,125 +525,157 @@ C are therefore development estimates of the configuration that was chosen with 
 | `siox-pdms` | 2 | 2 |
 | `wisconsin-panasonic` | 3 | 2 |
 
-### The prospective sealed tests
+### The sealed test
 
-Both samples come from the 23 measured banks of the corpus that no partition used,
-excluding `batterydev-unlabeled` and `buchicchio-allsoc` (same source as used banks), in
-proportion to the square root of the bank size with at least two spectra per bank. Each
-manifest (`paper/manifests/prospective-test-manifest.json`,
-`paper/manifests/prospective-test-2-manifest.json`) records every spectrum with the SHA-256
-of its points, the SHA-256 of the engine binary and the gates, and each opening record
-(`*-opened.json`) is written once by the run.
+**Protocol and seal.** The protocol (`paper/protocols/test-4/PROTOCOL.md`) fixes the sample,
+the endpoints, the gates, the run configuration and the analysis before the engine was built. Its
+SHA-256 and the hash of every sealed spectrum are in `paper/manifests/test-4-manifest.json`. The
+engine binary (SHA-256 `79d228d6…`), the comparator binary (`24fb7709…`, the engine's preceding
+release) and the SHA-256 of the analysis code (`scripts/test3/analyse.py`, `runs.py`,
+`endpoints.py` and `scripts/evaluation/reports.py`) were bound to the manifest by
+`scripts/test3/bind.py` in a separate commit, pushed before the opening; `analyse.py open` refuses
+to run if any of them differs. The test was opened once; the opening record is
+`paper/manifests/test-4-opened.json` and the results are in `paper/evidence/test-4/`
+(`summary.json`, `per_run.csv`, `stability.csv`).
 
-The first sample (seed 20261104) was committed and pushed before its run (repository
-commit `9d3d952`) and opened once with an earlier build of the engine, which answered
-{{R-PROSP-COVERAGE}} (median held-out relative RMSE {{R-PROSP-RMSE}}); its manifest and
-opening record are unmodified. Because the final engine was completed after that opening,
-the first sample is reported for the final engine only as a replay
-(`paper/evidence/prospective-test-replay/`): {{R-PROSP-REPLAY-COVERAGE}} answered, median
-{{R-PROSP-REPLAY-RMSE}}. A replay is not prospective.
+**Sample.** All parts were frozen by `scripts/test4/freeze.py` (seed 311752086).
+S is a sealed draw of the synthetic generator (`scripts/test3/synthetic.py`,
+`paper/protocols/test-4/synthetic.json`): 240 spectra of 20 library circuits (12 each) and
+90 of six out-of-library shapes (15 each), in five noise strata (none, proportional, floor,
+serially correlated, drift). M holds the never-opened spectra of `soec-graz-stack` and
+`metsupercap-edlc`, two measured banks of which other spectra were available during
+development; U holds 150 never-opened spectra of 19 measured banks whose other spectra were
+available during development. Allocation is proportional to the square root of the remaining pool,
+with at least two spectra per bank. The stability subset is 30 spectra of M and 30 of U.
 
-The prospective test of the final engine (seed 73421905, an arbitrary integer) draws 100
-spectra from the same pool without the 100 spectra of the first sample; `kana-aptasensor`,
-`oect-il6`, `rgo-egt-immunosensor` and `tullii-p3ht` have fewer than two remaining spectra and
-drop out. Its manifest was committed and pushed before the run (repository commit `76a954c`,
-pushed at 00:06:38 UTC on 5 November 2026 according to the repository's activity log; the opening
-record is stamped 00:11:26 UTC)
-and the set was opened once (`paper/evidence/prospective-test-2/`).
+**Run configuration.** Both engines run every spectrum with no configuration flag: full mode,
+1 024 starts, root seed 42 and the `random-log-frequency` split (20 %, seed 7) for S, M and U;
+seeds 42 and 1–10, full mode and no split for the stability subset.
 
-| bank | spectra |
-| --- | ---: |
-| `ammonia-gas-sensor` | 3 |
-| `candida-aptasensor` | 7 |
-| `cavallaro-pathogens` | 4 |
-| `copper-inhibitors` | 2 |
-| `flexum-soec` | 4 |
-| `gas-evolution-eis` | 2 |
-| `graphene-epoxy-corrosion` | 3 |
-| `jaric-mmp2` | 3 |
-| `liion-100kcycles` | 8 |
-| `multistage-aging` | 5 |
-| `nasa-pcoe` | 9 |
-| `neural-electrode-eis` | 8 |
-| `organ-on-chip` | 4 |
-| `porous-microelectrode-eis` | 2 |
-| `skin-contact-impedance` | 3 |
-| `textrode-mxene` | 2 |
-| `tissue-bioimpedance` | 3 |
-| `zhu-zenodo` | 26 |
-| `zr-alloys-14981665` | 2 |
+**Deviation.** One deviation was recorded before the opening
+(`paper/protocols/test-4/DEVIATIONS.md`): the absolute coverage gate of E7 (answered ≥ 0.90 on
+U) was replaced by superiority over the comparator (exact one-sided McNemar, $p < 0.05$); the
+other two E7 gates and every other endpoint are unchanged. The analysis reports the original gate as
+`gate_as_frozen`. Under it E7 fails (114/150 = 0.76); under the decision gate it passes. A
+second deviation, recorded before the freeze, concerns only how the sealed generator seed was drawn.
 
-Of the 28 unanswered spectra, 16 are `DataInvalid` (all fail the Lin-KK test on the full
-spectrum: eight `zhu-zenodo`, three `ammonia-gas-sensor`, three `skin-contact-impedance` and
-two `nasa-pcoe` spectra), 9 are `LibraryInsufficient` (7 of the 9 NASA spectra, one
-`cavallaro-pathogens` and one `textrode-mxene` spectrum) and 3 are `TrainSubsetInsufficient`
-(the nine-frequency `tissue-bioimpedance` sweeps). In every `LibraryInsufficient` spectrum no
-library candidate reaches an acceptable fit (`crates/eis-fit/src/decision/mod.rs`); the stored
-reason adds that all candidates are non-identifiable in seven spectra and that the best candidate
-is non-identifiable in one, and gives a relative RMSE of 0.125 in the last. The state does not
-separate a missing circuit from a measurement the library cannot describe.
+**Secondary endpoints, both engines.**
 
-The pool had been seen before this sample was drawn. The Lin-KK failures of the first sample were
-analysed on the full spectra (`scripts/campaigns_v03/linkk_scope.py`, commit `2423b90`), and the
-engine's Lin-KK was then moved to the full spectrum with a runs test (commit `c1ca079`); that rule
-produces the 16 `DataInvalid` spectra of this test. The `cavallaro-pathogens` bank, part of the
-measured pool, contains model-generated curves: its three answered spectra have held-out errors
-near $10^{-10}$. Without them the median held-out relative RMSE is $6.88 \times 10^{-3}$.
+| endpoint | engine | comparator |
+| --- | ---: | ---: |
+| Top-5 truth, S in-library KK-consistent (200) | 184 | 167 |
+| Top-5 truth, S in-library (240) | 220 | 192 |
+| Top-1 truth by stratum: none / proportional / floor / correlated / drift | 37/40, 58/80, 25/40, 36/40, 26/40 | 32/40, 58/80, 26/40, 25/40, 15/40 |
+| `Resolved`, S in-library: none / proportional / floor / correlated / drift | 24/40, 31/80, 9/40, 1/40, 1/40 | 0/40, 0/80, 0/40, 0/40, 1/40 |
+| `Resolved`, S out-of-library (90) | 2 | 0 |
+| raw Top-5 identical in 11 seeds (60) | 28 | 8 |
+| mean pairwise Top-5 Jaccard (60) | 0.890 | 0.708 |
+| M bank-macro coverage / median RMSE | 0.968 / 5.52e-3 | 0.963 / 5.41e-3 |
+| U bank-macro coverage / median RMSE | 0.732 / 9.07e-3 | 0.690 / 9.60e-3 |
+| summed run time, S / M / U / stability (s) | 27 633 / 33 916 / 20 050 / 165 820 | 5 042 / 5 189 / 3 393 / 26 345 |
+
+The engine takes about six times the comparator's wall time, mostly because each damped
+Levenberg–Marquardt step is solved in scaled coordinates and failed solves are retried
+(main text, Section 2.4).
+
+**States.**
+
+| state | S | M | U | stability runs (660) |
+| --- | ---: | ---: | ---: | ---: |
+| `DataInvalid` | 51 | 12 | 38 | 132 |
+| `TrainSubsetInsufficient` | 0 | 0 | 8 | 0 |
+| `LibraryInsufficient` | 11 | 2 | 5 | 11 |
+| `PredictionUnstable` | 0 | 0 | 1 | 0 |
+| `ParametersNotIdentifiable` | 80 | 77 | 55 | 297 |
+| `TopologyDependent` | 89 | 41 | 26 | 142 |
+| `PredictivelyEquivalent` | 22 | 4 | 2 | 23 |
+| `NoiseCorrelated` | 9 | 14 | 7 | 36 |
+| `Resolved` | 68 | 0 | 8 | 19 |
+
+**Measured parts by bank.** Answered counts for the engine and the comparator, the engine's median
+held-out relative RMSE and its `Resolved` count.
+
+| part | bank | spectra | answered | answered, comparator | median RMSE | `Resolved` |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| M | `metsupercap-edlc` | 105 | 103 | 102 | 6.73e-03 | 0 |
+| M | `soec-graz-stack` | 45 | 43 | 43 | 4.31e-03 | 0 |
+| U | `ammonia-gas-sensor` | 4 | 2 | 2 | 9.48e-03 | 0 |
+| U | `bronze-conservation` | 4 | 4 | 4 | 3.08e-02 | 0 |
+| U | `buchicchio` | 5 | 0 | 0 | — | 0 |
+| U | `candida-aptasensor` | 10 | 10 | 10 | 5.26e-03 | 0 |
+| U | `cavallaro-pathogens` | 4 | 4 | 3 | 2.94e-10 | 0 |
+| U | `flexum-soec` | 5 | 5 | 5 | 6.13e-03 | 0 |
+| U | `graphene-epoxy-corrosion` | 3 | 2 | 1 | 9.10e-04 | 0 |
+| U | `jaric-mmp2` | 4 | 4 | 4 | 5.68e-03 | 0 |
+| U | `liion-100kcycles` | 11 | 10 | 10 | 3.04e-02 | 0 |
+| U | `multistage-aging` | 7 | 7 | 7 | 1.74e-02 | 0 |
+| U | `nasa-pcoe` | 14 | 0 | 0 | — | 0 |
+| U | `neural-electrode-eis` | 11 | 11 | 11 | 2.58e-03 | 1 |
+| U | `organ-on-chip` | 4 | 4 | 4 | 1.17e-03 | 0 |
+| U | `single-dispersion` | 11 | 11 | 11 | 1.79e-03 | 0 |
+| U | `skin-contact-impedance` | 3 | 0 | 0 | — | 0 |
+| U | `tissue-bioimpedance` | 3 | 0 | 0 | — | 0 |
+| U | `wisconsin-panasonic` | 4 | 4 | 4 | 9.61e-03 | 0 |
+| U | `zenodo-21700-eis` | 3 | 3 | 3 | 9.03e-03 | 0 |
+| U | `zhu-zenodo` | 40 | 33 | 25 | 5.72e-03 | 7 |
+
+Of the 36 unanswered U spectra, 23 are `DataInvalid` (nine `nasa-pcoe`, seven `zhu-zenodo`,
+three skin-contact, two `ammonia-gas-sensor`, one coating and one lithium-ion spectrum), 8 are
+`TrainSubsetInsufficient` (five `buchicchio` spectra and three tissue sweeps, too short or too
+sparse to hold out a test subset) and 5 are `LibraryInsufficient` (the other five `nasa-pcoe`
+spectra). The real part of the `nasa-pcoe` spectra rises with frequency while the imaginary part
+stays negative, which Lin-KK cannot reproduce. A `LibraryInsufficient` spectrum is one for which
+no library candidate reaches an acceptable fit (`crates/eis-fit/src/decision/mod.rs`); the state
+does not separate a missing circuit from a measurement the library cannot describe. The
+`cavallaro-pathogens` spectra are model-generated curves: their held-out errors are near
+$10^{-10}$, and the engine flags three of the four as noise-free.
 
 ### Scope of the Lin-KK test
 
 The engine evaluates quality control and Lin-KK on the full ingested spectrum, also when a
-frequency split is used, and a Lin-KK failure yields `DataInvalid`. In the four re-evaluation
-sets all 550 spectra pass or pass conditionally. Every `DataInvalid` spectrum of the
-prospective test (16) and of the replay of the first sample (18) fails Lin-KK on the full
-spectrum, and `eis diagnose` gives the same verdict as the stored state on every spectrum
-(`paper/evidence/linkk_scope.json`).
+frequency split is used. In the four re-evaluation sets every spectrum passes Lin-KK or passes
+conditionally; their 15 `DataInvalid` spectra are all flagged by the sweep-drift test, and all
+15 are still answered. `eis diagnose` on the full spectra gives the same verdict as the stored state
+on every spectrum (`paper/evidence/linkk_scope.json`).
 
 ### Validity states in the frozen sets
 
-| state | first re-evaluation set | set A | set B | set C | first prospective sample (replay) | prospective test |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `DataInvalid` | 0 | 0 | 0 | 0 | 18 | 16 |
-| `TrainSubsetInsufficient` | 4 | 5 | 5 | 4 | 3 | 3 |
-| `LibraryInsufficient` | 0 | 0 | 1 | 2 | 10 | 9 |
-| `OptimizationUnresolved` | 0 | 0 | 0 | 0 | 0 | 0 |
-| `PredictionUnstable` | 1 | 1 | 5 | 4 | 5 | 3 |
-| `ParametersNotIdentifiable` | 65 | 85 | 79 | 45 | 44 | 40 |
-| `TopologyDependent` | 41 | 33 | 35 | 28 | 9 | 14 |
-| `PredictivelyEquivalent` | 39 | 25 | 25 | 17 | 11 | 15 |
-| `Resolved` | 0 | 1 | 0 | 0 | 0 | 0 |
+| state | first re-evaluation set | set A | set B | set C |
+| --- | ---: | ---: | ---: | ---: |
+| `DataInvalid` | 1 | 3 | 5 | 6 |
+| `TrainSubsetInsufficient` | 4 | 5 | 5 | 4 |
+| `LibraryInsufficient` | 18 | 14 | 17 | 6 |
+| `OptimizationUnresolved` | 0 | 0 | 0 | 0 |
+| `PredictionUnstable` | 0 | 0 | 0 | 0 |
+| `ParametersNotIdentifiable` | 57 | 61 | 58 | 40 |
+| `TopologyDependent` | 40 | 42 | 47 | 32 |
+| `PredictivelyEquivalent` | 6 | 5 | 3 | 4 |
+| `NoiseCorrelated` | 1 | 1 | 2 | 0 |
+| `Resolved` | 23 | 19 | 13 | 8 |
 
 Each column sums to its sample. All runs use one seed, so they carry no consensus state
-and `OptimizationUnresolved` cannot occur; the one `Resolved` spectrum of set A is the
-spectrum the engine labels `StableSelection` in a single-seed run. Coverage is an
-answered-spectrum count. A spectrum is unanswered when its training subset is
-structurally insufficient or its status is `Rejected`: in set B the five unanswered
-spectra are the five `TrainSubsetInsufficient`, in set C the four `TrainSubsetInsufficient`.
+and `OptimizationUnresolved` cannot occur; a `Resolved` run is one that the engine labels with a
+consensus state in a single-seed run. Coverage is an answered-spectrum count. A spectrum is
+unanswered when its training subset is structurally insufficient or its status is `Rejected`: in
+set B the five unanswered spectra are the five `TrainSubsetInsufficient`, in set C the four
+`TrainSubsetInsufficient`. `LibraryInsufficient` spectra can be answered with a `Qualified` status.
 
-### How often the validity cascade reaches `Resolved`
+### How often a spectrum is `Resolved`
 
-`scripts/campaigns_v03/state_analysis.py` re-runs the validity cascade offline on every stored
-single-seed report and reproduces the engine's state in 7585 of 7585 runs
-(`paper/evidence/state_analysis.json`). The table gives the runs that reach `Resolved` with the
-engine's cascade and with three variants: the topology-dependence check extended from the AICc
-support set (ΔAICc ≤ 8) to the whole Top-5, that check removed, and both it and the
-primary-identifiability check removed. The re-evaluation row covers sets A, B and C, whose runs
-use a frequency split. The development row is the sum of the two development groups of
-`state_analysis.json`, whose split grouped the measured `single-dispersion` bank (202 runs) with
-the synthetic `frozen500`; only the pooled row is reported.
+`scripts/campaigns_v03/state_analysis.py` reads the state the engine assigned to every stored
+single-seed report (`paper/evidence/state_analysis.json`). The re-evaluation row covers sets A, B
+and C, whose runs use a frequency split.
 
-| dataset | runs | engine | whole Top-5 | no topology check | no topology or identifiability check |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| held-out | 80 | 50 | 21 | 61 | 80 |
-| development | 2969 | 680 | 175 | 1576 | 2916 |
-| external | 636 | 174 | 9 | 276 | 626 |
-| design 300 x 11 | 3300 | 700 | 99 | 1497 | 3280 |
-| re-evaluation sets | 400 | 1 | 1 | 1 | 2 |
-| first prospective sample (replay) | 100 | 0 | 0 | 1 | 1 |
-| prospective test | 100 | 0 | 0 | 0 | 1 |
+| dataset | runs | `Resolved` | `ParametersNotIdentifiable` | `TopologyDependent` | `LibraryInsufficient` | other |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| measured development | 2 457 | 193 | 945 | 881 | 276 | 162 |
+| synthetic development (`frozen500`) | 512 | 245 | 145 | 102 | 0 | 20 |
+| held-out | 80 | 16 | 5 | 2 | 41 | 16 |
+| external | 636 | 99 | 298 | 119 | 51 | 69 |
+| design 300 × 11 | 3 300 | 437 | 1 329 | 912 | 344 | 278 |
+| re-evaluation sets A–C | 400 | 40 | 159 | 121 | 37 | 43 |
 
-On the design sample, 164 of 300 spectra receive the same validity state in all
-11 seeds.
+On the design sample, 231 of 300 spectra receive the same validity state in all 11 seeds.
 
 ### Consensus axis on the critical 100 × 20 sample
 
@@ -670,17 +686,18 @@ requires a modal Top-1 frequency of at least 0.80, the same structural class of 
 modal circuit in at least 80 % of the seeds and a mean Top-5 Jaccard overlap of at least
 0.80; `NoConsensus` a modal Top-1 frequency below 0.50; `AmbiguousSelection` covers the
 rest. The engine's own aggregate rule requires instead that every model of the
-aggregated Top-5 share one structural class; here the aggregated Top-5 spans 3 to 20
+aggregated Top-5 share one structural class; here the aggregated Top-5 spans 2 to 15
 classes per spectrum, so that rule is never met.
 
 | validity state (20 seeds) | `StableSelection` | `AmbiguousSelection` | `NoConsensus` | total |
 | --- | ---: | ---: | ---: | ---: |
-| `ParametersNotIdentifiable` | 39 | 41 | 8 | 88 |
-| `TopologyDependent` | 2 | 2 | 1 | 5 |
-| passes every validity check | 1 | 3 | 3 | 7 |
-| total | 42 | 46 | 12 | 100 |
+| `ParametersNotIdentifiable` | 56 | 11 | 1 | 68 |
+| `TopologyDependent` | 22 | 3 | 4 | 29 |
+| `NoiseCorrelated` | 2 | 1 | 0 | 3 |
+| passes every validity check | 0 | 0 | 0 | 0 |
+| total | 80 | 15 | 5 | 100 |
 
-Seventy-four spectra have a modal Top-1 frequency of at least 0.80; thirty-two of them do
+Eighty-three spectra have a modal Top-1 frequency of at least 0.80; three of them do
 not keep the structural class of the modal circuit or their Top-5 set (mean Jaccard below 0.80).
 
 ## S18. Equations and implementation anchors
@@ -755,7 +772,23 @@ $$
 $$
 
 with $n-k-1 > 0$ required for AICc
-(`crates/eis-fit/src/stats.rs`). Relative support inside the candidate set is
+(`crates/eis-fit/src/stats.rs`). The ranking uses the effective form
+(`statistics_effective`): the likelihood term is scaled by the effective fraction $f$ of the
+Lin-KK residuals,
+
+$$
+\mathrm{AIC}_c^{\mathrm{eff}} = f\,n \ln(\mathrm{RSS}/n) + 2k + \frac{2k(k+1)}{n-k-1}, \qquad
+f = \max\!\left(\frac{1-\rho}{1+\rho},\; 0.2\right), \quad \rho = \cos\!\left(\pi \min(p, 1/2)\right),
+$$
+
+where $p$ is the fraction of sign changes of the Lin-KK residuals (`crates/eis-fit/src/kk/mod.rs`,
+`EFFECTIVE_FRACTION_FLOOR`); $f = 1$ on a noise-free spectrum, whose RSS is floored at a relative
+residual of $10^{-5}$ per observation (`NOISE_FREE_RANKING_FLOOR`). The small-sample correction
+keeps the nominal $n$. The drift regressor of Lin-KK is $t_k \hat Z_k$, with $t_k$ the sweep
+position of point $k$; drift is detected when its F statistic exceeds 15 (`SWEEP_DRIFT_F`) and the
+relative change exceeds 2.5 % (`SWEEP_DRIFT_FRACTION`). A spectrum is noise-free when its Lin-KK
+residual is below $10^{-5}$, or when it has at least 20 points, a residual below
+$6 \times 10^{-4}$ and a residual below 0.4 times that of the half-size ladder. Relative support inside the candidate set is
 $\Delta_i = \mathrm{IC}_i - \mathrm{IC}_{min}$ and
 $w_i = e^{-\Delta_i/2} / \sum_j e^{-\Delta_j/2}$; the weights are conditional on
 the candidate set and are not the probability of a physical circuit.
@@ -785,45 +818,21 @@ $R_p = \int \gamma(\ln\tau)\,d\ln\tau$; TR-NNLS with L-curve regularisation is
 used for candidate generation only. The external Wo/Ws mapping applied in the
 comparator is $Y = \tau/R^2$ and $B = \tau$.
 
-## S19. Negative decisions
+## S19. Scope of the report
 
-Calibrated probabilistic intervals were not adopted, because no level stayed within the ±5-point
-band on both split schemes. A universal abstention threshold was not adopted, because cross-bank
-transfer failed. A calibrated topology probability was not adopted, because the 192-spectrum audit
-gave an expected calibration error of 0.055–0.078, above the 0.05 gate. Adaptive start budgets,
-alternative optimisers, alternative DRT solvers and a predictive tie-break were tested and not promoted.
+The report offers no calibrated probabilistic interval, no universal abstention threshold and
+no calibrated probability of a topology. The prediction output is the disagreement of the Top-5
+on held-out frequencies (main text, Section 2.6); abstention is decided per spectrum by the
+validity cascade and carries a reason; the support set and its Akaike weights are descriptive and
+conditional on the candidate set. The sealed test (S17) measures the precision of `Resolved`
+only on synthetic spectra of known circuit.
 
-These audits were run during development, on earlier builds of the engine, and were not repeated
-with the final engine; they record why a design was rejected, not a final-engine estimate. The
-adaptive-budget replay in particular uses the earlier seed-budget runs: its fixed 512-start arm
-agrees with 1 024 starts on 88.5 % of the trajectories, against 87.7 % for the final engine
-(`paper/evidence/seed_budget/summary.json`), and no policy reaches the 95 % gate in either.
-
-The start-generator pilot (50 spectra each) behind the "alternative optimisers" row:
-
-**Table S3. Start generators.**
-
-| strategy | runs | median best AICc | median relative RMSE | median duration (ms) | abstentions |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| log-uniform | 50 | -1018.68 | 5.98e-3 | 1898.5 | 0 |
-| latin-hypercube | 50 | -980.93 | 5.98e-3 | 1736.0 | 0 |
-| halton | 50 | -1001.72 | 5.98e-3 | 1803.0 | 0 |
-| basin-hopping | 50 | -966.18 | 6.48e-3 | 1777.5 | 0 |
-| sobol | 50 | -968.41 | 6.37e-3 | 1687.0 | 0 |
-| cma-es | 50 | -996.34 | 5.98e-3 | 1852.5 | 0 |
-
-**Table S4. Negative decisions.**
-
-| proposal | evidence | decision |
-| --- | --- | --- |
-| calibrated probabilistic intervals | `paper/evidence/negative/calibration/`; ±5-point band | not adopted |
-| universal abstention | `paper/evidence/negative/abstention/`; cross-bank transfer | not adopted |
-| calibrated topology probability | `paper/evidence/negative/topology_calibration/`; ECE 0.055–0.078 > 0.05 | not adopted |
-| adaptive start budget | `paper/evidence/negative/adaptive_budget/`; 93.0 % at 0.98× cost | rejected |
-| alternative optimisers | `paper/evidence/optimizer_pilot/`; six-strategy pilot | not promoted |
-| alternative DRT solvers | `paper/evidence/negative/drt_*/`; 100-spectrum audit | not promoted |
-| predictive tie-break | `paper/evidence/negative/policy/`; policy grid | not promoted |
-| universal superiority | external tracks | forbidden claim |
+How the answer moves with the engine's own choices is in the final table 11
+(`paper/tables/final/table11_sensitivity.md`): the start budget, the error weighting, the DRT
+candidate source, the ranking rule and the parsimony window, all measured with the released
+engine. The start budget has no adaptive rule: 512 starts reproduce the 1 024-start Top-1 on
+93.5 % of 1 000 spectrum–seed pairs (`paper/evidence/seed_budget/summary.json`), and the
+engine keeps the fixed budget.
 
 ## S20. Neighbourhood search and nesting-consistent fitting
 

@@ -23,7 +23,7 @@
 
 - [x] Headline tokens and registry entries resolve to `paper/results_registry.json`; tables read the frozen evidence.
 - [x] No `physical non-inferiority` headline in the manuscript.
-- [x] Held-out presented as 16 positive / 62 inconclusive / 2 negative.
+- [x] Held-out presented as 45 positive / 9 inconclusive / 26 negative.
 - [x] Seed instability declared in the abstract and conclusions.
 - [x] Uncertified references do not support primary dominance.
 - [x] AutoEIS described as executed, not blocked.
@@ -40,6 +40,5 @@
 
 - Reviewer names.
 - Make the code repository public with the library release and re-check the URL.
-- Independent stability confirmation.
 - External review and reproduction.
 - Expert panel.

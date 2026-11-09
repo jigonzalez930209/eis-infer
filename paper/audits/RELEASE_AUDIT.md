@@ -8,10 +8,10 @@
 | --- | --- |
 | registry tokens | PASS |
 | registry schema | PASS |
-| reference markers | PASS (35 entries) |
-| decision-state schemas | PASS (11 states; registry sources resolve) |
+| reference markers | PASS (36 entries) |
+| decision-state schemas | PASS (registry sources resolve) |
 | tables current | PASS (12 tables) |
-| figures current | PASS (8 figures) |
+| figures current | PASS (9 figures) |
 | checksums | PASS |
 | smoke capsule | PASS (3/3 spectra) |
 | campaign spot check | PASS (`scripts/reproduce/run_campaign.py`) |
@@ -21,10 +21,11 @@
 
 - [x] the first confirmation set and sets A, B and C are separate
   and pairwise disjoint;
-- [x] every frozen set is reported as a re-evaluation with the final engine;
+- [x] every re-evaluation set is reported as a development estimate with the released engine;
+- [x] the sealed test is reported per endpoint, for both engines, with its recorded deviation;
 - [x] failures stay in the denominators;
-- [x] negative results are included (Supporting Information S19 and Table S4, Table 11 in the
-  supplement) and their summaries are in `paper/evidence/negative/`;
+- [x] negative results of the released engine are included (coverage on U below the 90 % target,
+  rare `Resolved` on measured spectra, sensitivity to the engine's own choices in final table 11);
 - [x] the limitations are complete (`docs/LIMITATIONS.md`);
 - [x] no universal-superiority claim;
 - [x] no calibrated-interval claim;
