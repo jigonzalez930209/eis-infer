@@ -105,12 +105,13 @@ def target(name: str, tag: str, key: str) -> Path:
     return WORK / tag / name / key
 
 
-def run_set(binary: Path, tag: str, name: str, extra: list[str], workers: int) -> None:
+def run_set(binary: Path, tag: str, name: str, extra: list[str], workers: int,
+            seeds: tuple[int, ...] = runs.STABILITY_SEEDS) -> None:
     inputs, _ = set_inputs(name)
     if name in SINGLE:
         jobs = [(key, None) for key in inputs]
     else:
-        jobs = [(key, seed) for key in inputs for seed in runs.STABILITY_SEEDS]
+        jobs = [(key, seed) for key in inputs for seed in seeds]
 
     def one(job: tuple[str, int | None]) -> None:
         key, seed = job
@@ -135,11 +136,11 @@ def read(directory: Path, key: str) -> endpoints.Run:
     raise SystemExit(f"no output for {key} in {directory}: run the set or import the reference first")
 
 
-def load(tag: str, name: str) -> dict:
+def load(tag: str, name: str, seeds: tuple[int, ...] = runs.STABILITY_SEEDS) -> dict:
     inputs, _ = set_inputs(name)
     if name in SINGLE:
         return {key: read(target(name, tag, key), key) for key in inputs}
-    return {key: [read(target(name, tag, key) / f"seed-{seed}", key) for seed in runs.STABILITY_SEEDS]
+    return {key: [read(target(name, tag, key) / f"seed-{seed}", key) for seed in seeds]
             for key in inputs}
 
 
@@ -152,9 +153,9 @@ def mcnemar(pairs: list[tuple[bool, bool]]) -> dict:
     return {"gained": better, "lost": worse, "p_better": round(p_better, 4), "p_worse": round(p_worse, 4)}
 
 
-def score_set(name: str, tag: str, ref: str) -> dict:
+def score_set(name: str, tag: str, ref: str, seeds: tuple[int, ...] = runs.STABILITY_SEEDS) -> dict:
     _, meta = set_inputs(name)
-    cand, base = load(tag, name), load(ref, name)
+    cand, base = load(tag, name, seeds), load(ref, name, seeds)
     if name in DRAWS:
         truth = meta
         out = endpoints.synthetic_endpoints(truth, cand, base)

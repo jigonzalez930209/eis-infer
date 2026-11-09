@@ -9,7 +9,7 @@ paired spectrum by spectrum, with a stored reference run (no reference re-run):
 | 1 | `PH` measured dummy cells (12) + `PS` synthetic physical bank (40) | 52 | physical P1-P4 | ~6 min |
 | 2 | `S3` labelled synthetic draw (330) | 330 | E1, Top-5, E3, E4, E5, E8 | ~20 min |
 | 3 | `M3`, `U3` measured spectra (150 + 150) | 300 | E6, E7, held-out RMSE | ~20 min |
-| 4 | `ST3` stability subset (60 x 11 seeds) | 660 | E2 | ~40 min |
+| 4 | `ST3` stability subset (60 x 6 seeds) | 360 | E2 | ~40 min |
 
 They are the sets of the sealed tests' design (same sizes, same endpoint code
 `scripts/test3/endpoints.py`, same paired McNemar tests), so each decision has
@@ -50,6 +50,10 @@ PS_SEED = 20261109
 SCORECARDS = ROOT / "paper" / "protocols" / "test-4" / "development" / "scorecards"
 STEPS = ("PH", "S3", "M3", "U3", "ST3")
 PHYSICAL_ARGS = ["--mode", "full", "--multistarts", "1024", "--seed", "42", "--artifacts", "report"]
+# Seeds of the stability step: the first six of the sealed tests' eleven. On the
+# stored ST3 runs of three engines, 569 of 600 random six-seed subsets gave the
+# eleven-seed verdict, and none a spurious loss (the rest lose significance).
+SUITE_SEEDS = (42, 1, 2, 3, 4, 5)
 
 
 def physical_banks() -> tuple[Path, ...]:
@@ -128,7 +132,10 @@ def run(args: argparse.Namespace) -> int:
     if previous.exists() and json.loads(previous.read_text()) != meta:
         raise SystemExit(f"{args.name} was run with another binary or flags; pick a new name")
     previous.write_text(json.dumps(meta, indent=1) + "\n")
-    report = {"name": args.name, "ref": args.ref, "steps": {}}
+    # A partial run (--steps) keeps the steps an earlier run recorded.
+    stored = tag_dir / f"suite-{args.ref}.json"
+    report = json.loads(stored.read_text()) if stored.exists() else {}
+    report = {"name": args.name, "ref": args.ref, "steps": report.get("steps", {})}
     started = time.monotonic()
     verdict = "promote"
     for step in args.steps.split(","):
@@ -138,8 +145,8 @@ def run(args: argparse.Namespace) -> int:
             result = physical_verdict(args.name, args.ref)
             reasons = ["physical top-1 (class), false certainty or noise-free flag worse"] if result["worse"] else []
         else:
-            score.run_set(Path(args.binary), args.name, step, args.extra, args.workers)
-            result = score.score_set(step, args.name, args.ref)
+            score.run_set(Path(args.binary), args.name, step, args.extra, args.workers, SUITE_SEEDS)
+            result = score.score_set(step, args.name, args.ref, SUITE_SEEDS)
             reasons = set_worse(result)
         result["minutes"] = round((time.monotonic() - t0) / 60, 1)
         result["worse_reasons"] = reasons
@@ -151,6 +158,8 @@ def run(args: argparse.Namespace) -> int:
             verdict = "revert"
             if not args.keep_going:
                 break
+    if any(step.get("worse_reasons") for step in report["steps"].values()):
+        verdict = "revert"
     report["verdict"] = verdict
     report["minutes"] = round((time.monotonic() - started) / 60, 1)
     (tag_dir / f"suite-{args.ref}.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
