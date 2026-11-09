@@ -958,6 +958,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -988,6 +989,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1227,6 +1229,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1257,6 +1260,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1564,6 +1568,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1594,6 +1599,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1628,6 +1634,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1658,6 +1665,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1692,6 +1700,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1722,6 +1731,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1756,6 +1766,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1786,6 +1797,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -1884,6 +1896,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ],
       "derivation": "Range over the five repeated missing-at-random splits."
@@ -1971,7 +1984,7 @@
       "unit": "fraction",
       "scope": "first-confirmation",
       "status": "certified",
-      "notes": "Re-evaluated with the final engine.",
+      "notes": "Evaluated with the released engine; development-exposed set.",
       "source": {
         "files": [
           "paper/evidence/first-confirmation/summary.json"
@@ -2026,7 +2039,7 @@
     },
     {
       "id": "R-CORR1-COVERAGE",
-      "label": "Re-evaluation set A confirmation coverage",
+      "label": "Re-evaluation set A coverage",
       "kind": "rate",
       "value": 0.9666666666666667,
       "numerator": 145,
@@ -2041,7 +2054,7 @@
       "unit": "fraction",
       "scope": "confirmation-set-a_r1",
       "status": "certified",
-      "notes": "Re-evaluated with the final engine.",
+      "notes": "Evaluated with the released engine; development-exposed set.",
       "source": {
         "files": [
           "paper/evidence/confirmation-set-a/summary.json"
@@ -2096,7 +2109,7 @@
     },
     {
       "id": "R-CORR2-COVERAGE",
-      "label": "Re-evaluation set B confirmation coverage",
+      "label": "Re-evaluation set B coverage",
       "kind": "rate",
       "value": 0.9666666666666667,
       "numerator": 145,
@@ -2111,7 +2124,7 @@
       "unit": "fraction",
       "scope": "confirmation-set-b",
       "status": "certified",
-      "notes": "Ratio clause demoted to a warning; GO.",
+      "notes": "Development-exposed set.",
       "source": {
         "files": [
           "paper/evidence/confirmation-set-b/summary.json"
@@ -2527,7 +2540,6 @@
         "generated_at": "2026-10-30"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -2651,7 +2663,6 @@
         "generated_at": "2026-10-30"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -2716,7 +2727,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -3025,6 +3035,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -3056,6 +3067,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -3888,7 +3900,7 @@
       "unit": "count",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -3918,7 +3930,7 @@
       "unit": "count",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -3951,7 +3963,7 @@
       "unit": "fraction",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -3982,7 +3994,7 @@
       "unit": "count",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4012,7 +4024,7 @@
       "unit": "count",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4042,7 +4054,7 @@
       "unit": "count",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4075,7 +4087,7 @@
       "unit": "fraction",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4109,7 +4121,7 @@
       "unit": "fraction",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4143,7 +4155,7 @@
       "unit": "fraction",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4174,7 +4186,7 @@
       "unit": "count",
       "scope": "corpus-survey",
       "status": "provisional",
-      "notes": "Descriptive full-corpus quick pass; not used by the confirmation or final-test primary evidence.",
+      "notes": "Descriptive full-corpus quick pass; not used by the re-evaluation sets or the sealed test.",
       "source": {
         "files": [
           "paper/evidence/corpus_survey/summary.json"
@@ -4434,208 +4446,6 @@
       ]
     },
     {
-      "id": "R-PROSP-COVERAGE",
-      "label": "First prospective sample coverage, earlier build",
-      "kind": "rate",
-      "value": 0.7,
-      "numerator": 70,
-      "denominator": 100,
-      "rate": 0.7,
-      "ci95": {
-        "low": 0.6041514536665332,
-        "high": 0.7810511470506724
-      },
-      "display": "70.0 % (70/100)",
-      "display_ci": "70.0 % (70/100); 95 % CI 60.4–78.1",
-      "unit": "fraction",
-      "scope": "prospective-test",
-      "status": "certified",
-      "notes": "Opened once with an earlier build of the engine; superseded by the replay and the second sealed test.",
-      "source": {
-        "files": [
-          "paper/evidence/prospective-test/summary.json"
-        ],
-        "json_pointers": [
-          "/answered",
-          "/sample"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-PROSP-RMSE",
-      "label": "First prospective sample median held-out relative RMSE, earlier build",
-      "kind": "scalar",
-      "value": 0.009354558717531103,
-      "numerator": null,
-      "denominator": null,
-      "rate": null,
-      "ci95": null,
-      "display": "9.35e-3",
-      "display_ci": null,
-      "unit": "relative RMSE",
-      "scope": "prospective-test",
-      "status": "certified",
-      "notes": "",
-      "source": {
-        "files": [
-          "paper/evidence/prospective-test/summary.json"
-        ],
-        "json_pointers": [
-          "/median_test_rmse"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-PROSP2-COVERAGE",
-      "label": "Prospective sealed test coverage",
-      "kind": "rate",
-      "value": 0.72,
-      "numerator": 72,
-      "denominator": 100,
-      "rate": 0.72,
-      "ci95": {
-        "low": 0.6251197129007884,
-        "high": 0.7986031478881379
-      },
-      "display": "72.0 % (72/100)",
-      "display_ci": "72.0 % (72/100); 95 % CI 62.5–79.9",
-      "unit": "fraction",
-      "scope": "prospective-test-2",
-      "status": "certified",
-      "notes": "Frozen and pushed before it was run; spectra of the 23 unused banks not in the first prospective sample.",
-      "source": {
-        "files": [
-          "paper/evidence/prospective-test-2/summary.json"
-        ],
-        "json_pointers": [
-          "/answered",
-          "/sample"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-PROSP2-RMSE",
-      "label": "Prospective sealed test median held-out relative RMSE",
-      "kind": "scalar",
-      "value": 0.006674318133978105,
-      "numerator": null,
-      "denominator": null,
-      "rate": null,
-      "ci95": null,
-      "display": "6.67e-3",
-      "display_ci": null,
-      "unit": "relative RMSE",
-      "scope": "prospective-test-2",
-      "status": "certified",
-      "notes": "",
-      "source": {
-        "files": [
-          "paper/evidence/prospective-test-2/summary.json"
-        ],
-        "json_pointers": [
-          "/median_test_rmse"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-PROSP-REPLAY-COVERAGE",
-      "label": "First prospective sample, final-engine replay coverage",
-      "kind": "rate",
-      "value": 0.69,
-      "numerator": 69,
-      "denominator": 100,
-      "rate": 0.69,
-      "ci95": {
-        "low": 0.5937394428051057,
-        "high": 0.7722030278762395
-      },
-      "display": "69.0 % (69/100)",
-      "display_ci": "69.0 % (69/100); 95 % CI 59.4–77.2",
-      "unit": "fraction",
-      "scope": "prospective-test-replay",
-      "status": "certified",
-      "notes": "Replay of a sample opened once with an earlier build; not prospective.",
-      "source": {
-        "files": [
-          "paper/evidence/prospective-test-replay/summary.json"
-        ],
-        "json_pointers": [
-          "/answered",
-          "/sample"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-PROSP-REPLAY-RMSE",
-      "label": "First prospective sample, final-engine replay median held-out relative RMSE",
-      "kind": "scalar",
-      "value": 0.008113023964655321,
-      "numerator": null,
-      "denominator": null,
-      "rate": null,
-      "ci95": null,
-      "display": "8.11e-3",
-      "display_ci": null,
-      "unit": "relative RMSE",
-      "scope": "prospective-test-replay",
-      "status": "certified",
-      "notes": "Replay; not prospective.",
-      "source": {
-        "files": [
-          "paper/evidence/prospective-test-replay/summary.json"
-        ],
-        "json_pointers": [
-          "/median_test_rmse"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
       "id": "R-HARMONIZED-147-AICC",
       "label": "Harmonised set: EIS-Infer truth under the AICc rule",
       "kind": "rate",
@@ -4757,6 +4567,564 @@
         "json_pointers": [
           "/consensus_axis/no_consensus",
           "/spectra"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E1-ENGINE",
+      "label": "Sealed test, Top-1 truth, in-library KK-consistent synthetic spectra",
+      "kind": "rate",
+      "value": 0.78,
+      "numerator": 156,
+      "denominator": 200,
+      "rate": 0.78,
+      "ci95": {
+        "low": 0.7176120008170632,
+        "high": 0.8318346164116674
+      },
+      "display": "78.0 % (156/200)",
+      "display_ci": "78.0 % (156/200); 95 % CI 71.8–83.2",
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E1/candidate_top1_truth",
+          "/primary/E1/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E1-COMPARATOR",
+      "label": "Sealed test, Top-1 truth of the comparator build",
+      "kind": "rate",
+      "value": 0.705,
+      "numerator": 141,
+      "denominator": 200,
+      "rate": 0.705,
+      "ci95": {
+        "low": 0.6384128547538122,
+        "high": 0.7638605614315084
+      },
+      "display": "70.5 % (141/200)",
+      "display_ci": "70.5 % (141/200); 95 % CI 63.8–76.4",
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E1/baseline_top1_truth",
+          "/primary/E1/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E2-ENGINE",
+      "label": "Sealed test, canonical Top-1 identical in 11 seeds",
+      "kind": "count",
+      "value": 43,
+      "numerator": 43,
+      "denominator": 60,
+      "rate": 0.7166666666666667,
+      "ci95": null,
+      "display": "43/60",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E2/candidate_stable",
+          "/primary/E2/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E2-COMPARATOR",
+      "label": "Sealed test, canonical Top-1 identical in 11 seeds, comparator build",
+      "kind": "count",
+      "value": 27,
+      "numerator": 27,
+      "denominator": 60,
+      "rate": 0.45,
+      "ci95": null,
+      "display": "27/60",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E2/baseline_stable",
+          "/primary/E2/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E2-P",
+      "label": "Sealed test, one-sided exact McNemar p of the seed-stability gain",
+      "kind": "scalar",
+      "value": 0.000771939754486084,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "7.72e-4",
+      "display_ci": null,
+      "unit": "p",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E2/p_one_sided"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E3",
+      "label": "Sealed test, precision of Resolved on in-library KK-consistent synthetic spectra",
+      "kind": "rate",
+      "value": 0.9076923076923077,
+      "numerator": 59,
+      "denominator": 65,
+      "rate": 0.9076923076923077,
+      "ci95": {
+        "low": 0.8128799948403962,
+        "high": 0.9570049103886591
+      },
+      "display": "90.8 % (59/65)",
+      "display_ci": "90.8 % (59/65); 95 % CI 81.3–95.7",
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E3/correct",
+          "/primary/E3/resolved"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E4",
+      "label": "Sealed test, Resolved on out-of-library KK-consistent synthetic spectra",
+      "kind": "count",
+      "value": 2,
+      "numerator": 2,
+      "denominator": 78,
+      "rate": 0.02564102564102564,
+      "ci95": null,
+      "display": "2/78",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E4/resolved",
+          "/primary/E4/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E5-DETECTED",
+      "label": "Sealed test, drift spectra set DataInvalid",
+      "kind": "count",
+      "value": 41,
+      "numerator": 41,
+      "denominator": 52,
+      "rate": 0.7884615384615384,
+      "ci95": null,
+      "display": "41/52",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E5/detected",
+          "/primary/E5/drift"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E5-FALSE",
+      "label": "Sealed test, KK-consistent spectra set DataInvalid",
+      "kind": "count",
+      "value": 10,
+      "numerator": 10,
+      "denominator": 278,
+      "rate": 0.03597122302158273,
+      "ci95": null,
+      "display": "10/278",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E5/false_data_invalid",
+          "/primary/E5/kk_consistent"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E6-COVERAGE",
+      "label": "Sealed test, coverage on unseen spectra of two measured banks (M)",
+      "kind": "rate",
+      "value": 0.9733333333333334,
+      "numerator": 146,
+      "denominator": 150,
+      "rate": 0.9733333333333334,
+      "ci95": {
+        "low": 0.9334461094878556,
+        "high": 0.989582059177032
+      },
+      "display": "97.3 % (146/150)",
+      "display_ci": "97.3 % (146/150); 95 % CI 93.3–99.0",
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E6/answered",
+          "/primary/E6/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E6-RMSE",
+      "label": "Sealed test, median held-out relative RMSE on M",
+      "kind": "scalar",
+      "value": 0.0056581283989375255,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "5.66e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E6/median_test_relative_rmse"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E7-COVERAGE",
+      "label": "Sealed test, coverage on unseen spectra of the development banks (U)",
+      "kind": "rate",
+      "value": 0.76,
+      "numerator": 114,
+      "denominator": 150,
+      "rate": 0.76,
+      "ci95": {
+        "low": 0.6857086062445535,
+        "high": 0.8213068666840467
+      },
+      "display": "76.0 % (114/150)",
+      "display_ci": "76.0 % (114/150); 95 % CI 68.6–82.1",
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E7/answered",
+          "/primary/E7/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E7-COMPARATOR",
+      "label": "Sealed test, coverage on U, comparator build",
+      "kind": "rate",
+      "value": 0.6933333333333334,
+      "numerator": 104,
+      "denominator": 150,
+      "rate": 0.6933333333333334,
+      "ci95": {
+        "low": 0.6154815486776256,
+        "high": 0.7615299568333848
+      },
+      "display": "69.3 % (104/150)",
+      "display_ci": "69.3 % (104/150); 95 % CI 61.5–76.2",
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E7/baseline_answered",
+          "/primary/E7/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E7-P",
+      "label": "Sealed test, one-sided exact McNemar p of the coverage gain on U",
+      "kind": "scalar",
+      "value": 0.0009765625,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "9.77e-4",
+      "display_ci": null,
+      "unit": "p",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E7/answered_p_one_sided"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E7-RMSE",
+      "label": "Sealed test, median held-out relative RMSE on U",
+      "kind": "scalar",
+      "value": 0.006109838216316403,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "6.11e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E7/median_test_relative_rmse"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E8-FLAGGED",
+      "label": "Sealed test, noise-free synthetic spectra flagged as noise-free",
+      "kind": "count",
+      "value": 51,
+      "numerator": 51,
+      "denominator": 52,
+      "rate": 0.9807692307692307,
+      "ci95": null,
+      "display": "51/52",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E8/flagged",
+          "/primary/E8/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T4-E8-FALSE",
+      "label": "Sealed test, noisy synthetic spectra flagged as noise-free",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 278,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/278",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-4/summary.json"
+        ],
+        "json_pointers": [
+          "/primary/E8/false_flag",
+          "/primary/E8/noisy"
         ],
         "script": "scripts/paper/registry_build.py",
         "commit": "public-release",

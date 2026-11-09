@@ -1,18 +1,18 @@
 # Denominator audit
 
-Final engine; source `paper/evidence/reevaluation/summary.json`.
+Released engine; source `paper/evidence/reevaluation/summary.json`.
 
 | check | result | detail |
 | --- | --- | --- |
 | held-out total | PASS | 80 |
-| held-out 26 + 53 + 1 | PASS | 26 positive + 53 inconclusive + 1 negative |
-| inconclusive causes | PASS | 49 uncertified references + 4 uncertified selections |
+| held-out 45 + 9 + 26 | PASS | 45 positive + 9 inconclusive + 26 negative |
+| inconclusive causes | PASS | 9 uncertified references + 0 uncertified selections |
 | development total | PASS | 2 969 |
-| development answered | PASS | 2 931 |
-| development certified positive relation | PASS | 2 477/2 931 |
-| development inconclusive | PASS | 417/2 931 (311 uncertified references + 106 uncertified selections) |
-| development parameter warning | PASS | 1 208/2 931 |
-| pooled parameter warning | PASS | 1 615/3 637 |
+| development answered | PASS | 2 950 |
+| development certified positive relation | PASS | 2 551/2 950 |
+| development inconclusive | PASS | 101/2 950 (33 uncertified references + 68 uncertified selections) |
+| development parameter warning | PASS | 995/2 950 |
+| pooled parameter warning | PASS | 1 298/3 661 |
 
 The parameter-warning counts are the `non_identifiable_answered` field (answered
 reports whose selected model carries a non-identifiable parameter; registry

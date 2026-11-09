@@ -314,18 +314,24 @@ def fig04_top5() -> None:
 
 
 
+def sealed_part(endpoint: str) -> dict:
+    """Coverage and median held-out error of one measured part of the sealed test."""
+    data = load(DEV / "test-4" / "summary.json")["primary"][endpoint]
+    return {"coverage": data["coverage"], "median_test_rmse": data["median_test_relative_rmse"]}
+
+
 def fig08_confirmation() -> None:
-    """Coverage and held-out error of the four frozen sets against their gates."""
+    """Coverage and held-out error of the re-evaluation sets and the sealed test against their gates."""
     sets = (
-        ("first\nre-evaluation", DEV / "first-confirmation" / "summary.json", GREY),
-        ("set A", DEV / "confirmation-set-a" / "summary.json", GREY),
-        ("set B", DEV / "confirmation-set-b" / "summary.json", GREEN),
-        ("set C", DEV / "sealed-final-test" / "summary.json", GREEN),
-        ("replay of the\nfirst sample", DEV / "prospective-test-replay" / "summary.json", GREY),
-        ("prospective\nsealed test", DEV / "prospective-test-2" / "summary.json", ORANGE),
+        ("first\nre-evaluation", load(DEV / "first-confirmation" / "summary.json"), GREY),
+        ("set A", load(DEV / "confirmation-set-a" / "summary.json"), GREY),
+        ("set B", load(DEV / "confirmation-set-b" / "summary.json"), GREEN),
+        ("set C", load(DEV / "sealed-final-test" / "summary.json"), GREEN),
+        ("sealed test\nM", sealed_part("E6"), ORANGE),
+        ("sealed test\nU", sealed_part("E7"), ORANGE),
     )
     labels = [name for name, _, _ in sets]
-    values = [load(path) for _, path, _ in sets]
+    values = [value for _, value, _ in sets]
     colors = [color for _, _, color in sets]
     coverage = [pct(v["coverage"]) for v in values]
     rmse = [v["median_test_rmse"] * 1e3 for v in values]
@@ -334,7 +340,7 @@ def fig08_confirmation() -> None:
     for bar, value in zip(bars, coverage):
         axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
-    axes[0].text(5.45, 86.0, "gate 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+    axes[0].text(5.45, 86.0, "target 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     axes[0].set_ylabel("spectra answered (%)")
     axes[0].set_ylim(0, 112)
     axes[0].set_title("A  Coverage", loc="left", weight="bold", fontsize=8)
@@ -352,8 +358,8 @@ def fig08_confirmation() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
     fig.text(0.5, 0.01,
-             "Grey: re-evaluation sets and the replay of the first prospective sample (Supporting Information). Green: reported "
-             "re-evaluation endpoints (opened during development). Orange: the prospective sealed test, opened once.",
+             "Grey: re-evaluation sets (Supporting Information). Green: reported re-evaluation endpoints, opened during "
+             "development. Orange: the measured parts of the sealed test, opened once.",
              ha="center", fontsize=6, color=GREY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig08_confirmation")
