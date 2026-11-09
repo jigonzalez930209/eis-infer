@@ -3,7 +3,7 @@ PYTHON ?= python3
 # Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
 FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 
-.PHONY: smoke verify tables figures paper complete check checksums python-test python-develop docs docs-dev
+.PHONY: smoke verify tables figures paper complete check checksums python-test python-develop docs docs-dev fast-suite
 
 smoke:
 	$(PYTHON) scripts/paper/capsule.py
@@ -46,3 +46,10 @@ docs:
 
 docs-dev:
 	cd docs-site && npm run dev
+
+# Fast suite (scripts/fastsuite/suite.py): every sealed-test endpoint plus the
+# physical-circuit sets for one engine build, paired against a stored reference
+# run, in under two hours on 28 threads.
+#   make fast-suite BIN=target/release/eis NAME=<tag> REF=<reference tag>
+fast-suite:
+	$(PYTHON) scripts/fastsuite/suite.py run --binary $(BIN) --name $(NAME) --ref $(REF) --workers 14
