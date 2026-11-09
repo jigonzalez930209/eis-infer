@@ -2,8 +2,8 @@
   "_provenance": {
     "source_commit": "unknown",
     "evaluation_commit": "unknown",
-    "input_manifest_hash": "07e8f9780c54063717ec39a830f95adbf2c0f5b59b5f210272b80d00630f310d",
-    "generated_at": "2026-11-04T17:38:31+00:00",
+    "input_manifest_hash": "521cd35b6bd47c1616e2b402290b93d9d283111fc14fd577dce46e3044c0e813",
+    "generated_at": "2026-11-09T06:39:57+00:00",
     "operation_type": "weighting-sensitivity-refit",
     "refit": true,
     "rerank": false,
@@ -12,19 +12,19 @@
   },
   "summary": {
     "spectra": 30,
-    "top1_same": 13,
-    "class_same": 15,
+    "top1_same": 14,
+    "class_same": 17,
     "transition_matrix": {
-      "Qualified->Qualified": 12,
+      "Qualified->Qualified": 13,
       "Qualified->Rejected": 2,
-      "Qualified->Valid": 4,
-      "Valid->Qualified": 3,
-      "Valid->Valid": 9
+      "Qualified->Valid": 1,
+      "Valid->Qualified": 6,
+      "Valid->Valid": 8
     },
-    "median_relative_rmse_shift": 0.034647520017522374,
-    "median_aicc_shift": -169.84284004288753,
-    "modulus_cpr": 10,
-    "unit_cpr": 9,
+    "median_relative_rmse_shift": 0.01708882361965331,
+    "median_aicc_shift": -49.32338046445605,
+    "modulus_cpr": 16,
+    "unit_cpr": 14,
     "reference_spectra": 20
   }
 }

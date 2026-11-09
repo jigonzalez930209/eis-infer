@@ -9,21 +9,23 @@
   "top3_truth": 9,
   "top5_truth": 9,
   "mrr": 1.0,
-  "median_test_rmse": 0.004884340497599146,
+  "median_test_rmse": 0.005383994769863548,
   "reason_code_completeness": 1.0,
-  "data_invalid": 0,
+  "data_invalid": 3,
   "train_subset_insufficient": 5,
   "states": {
-    "stable_selection": 1,
-    "predictively_equivalent": 25,
-    "parameters_not_identifiable": 85,
-    "topology_dependent": 33,
+    "ambiguous_selection": 19,
+    "predictively_equivalent": 5,
+    "library_insufficient": 14,
+    "parameters_not_identifiable": 61,
+    "topology_dependent": 42,
     "train_subset_insufficient": 5,
-    "prediction_unstable": 1
+    "data_invalid": 3,
+    "noise_correlated": 1
   },
   "train_states": {
-    "sufficient": 82,
-    "marginal": 63,
+    "sufficient": 92,
+    "marginal": 53,
     "insufficient": 5
   },
   "domains": {

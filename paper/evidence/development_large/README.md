@@ -9,25 +9,25 @@
 
 | sample | spectra | runs | raw stable | canonical stable | class stable | Top-5 set stable | median Jaccard |
 | --- | ---: | ---: | --- | --- | --- | --- | ---: |
-| design | 300 | 3300 | 46.7 % | 52.7 % | 52.7 % | 23.7 % | 0.667 |
-| replication | 150 | 1650 | 42.7 % | 46.7 % | 49.3 % | 19.3 % | 0.667 |
+| design | 300 | 3300 | 69.3 % | 75.3 % | 73.0 % | 53.3 % | 1.000 |
+| replication | 150 | 1650 | 69.3 % | 72.7 % | 74.0 % | 55.3 % | 1.000 |
 
 ### By domain (canonical stable)
 
 | sample | domain | spectra | canonical stable | Top-5 set stable |
 | --- | --- | ---: | --- | --- |
-| design | batteries | 208 | 42.8 % | 16.8 % |
-| design | conservation | 4 | 0.0 % | 0.0 % |
-| design | corrosion | 26 | 80.8 % | 38.5 % |
-| design | fuel-cells | 3 | 100.0 % | 33.3 % |
-| design | sensors | 3 | 33.3 % | 33.3 % |
-| design | synthetic | 56 | 78.6 % | 42.9 % |
-| replication | batteries | 105 | 40.0 % | 12.4 % |
-| replication | conservation | 2 | 0.0 % | 0.0 % |
-| replication | corrosion | 13 | 38.5 % | 30.8 % |
-| replication | fuel-cells | 2 | 50.0 % | 50.0 % |
-| replication | sensors | 1 | 100.0 % | 0.0 % |
-| replication | synthetic | 27 | 77.8 % | 40.7 % |
+| design | batteries | 208 | 71.6 % | 47.6 % |
+| design | conservation | 4 | 75.0 % | 75.0 % |
+| design | corrosion | 26 | 92.3 % | 76.9 % |
+| design | fuel-cells | 3 | 100.0 % | 100.0 % |
+| design | sensors | 3 | 66.7 % | 66.7 % |
+| design | synthetic | 56 | 80.4 % | 58.9 % |
+| replication | batteries | 105 | 73.3 % | 56.2 % |
+| replication | conservation | 2 | 50.0 % | 50.0 % |
+| replication | corrosion | 13 | 61.5 % | 53.8 % |
+| replication | fuel-cells | 2 | 100.0 % | 50.0 % |
+| replication | sensors | 1 | 0.0 % | 0.0 % |
+| replication | synthetic | 27 | 77.8 % | 55.6 % |
 
 ### Denominators and failures
 
@@ -40,60 +40,60 @@
 
 | sample | spectra | canonical top-1 | top-3 | top-5 | MRR | truncated |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| design | 112 | 58.0 % | 70.5 % | 82.1 % | 0.663 | 0 |
-| replication | 56 | 55.4 % | 67.9 % | 71.4 % | 0.615 | 0 |
+| design | 112 | 44.6 % | 66.1 % | 74.1 % | 0.560 | 0 |
+| replication | 56 | 44.6 % | 53.6 % | 62.5 % | 0.507 | 0 |
 
 ## Prediction (nine frequency splits, strict train-only)
 
 | sample | scheme | runs | coverage | median relative RMSE | median p90 | leakage diagnostic |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| design | block | 300 | 91.3 % | 3.196e-03 | 3.601e-03 | 1.641e-03 |
-| design | high_tail | 300 | 100.0 % | 2.330e-02 | 3.394e-02 | 4.600e-03 |
-| design | interleaved | 300 | 99.3 % | 5.541e-03 | 4.335e-03 | 3.778e-03 |
-| design | low_tail | 300 | 99.7 % | 1.746e-02 | 1.877e-02 | 2.944e-03 |
-| design | random-1 | 300 | 96.7 % | 4.574e-03 | 5.005e-03 | 3.775e-03 |
-| design | random-2 | 300 | 98.0 % | 5.190e-03 | 4.595e-03 | 3.363e-03 |
-| design | random-3 | 300 | 99.7 % | 5.107e-03 | 6.522e-03 | 4.639e-03 |
-| design | random-4 | 300 | 89.3 % | 3.025e-03 | 2.778e-03 | 2.200e-03 |
-| design | random-5 | 300 | 91.7 % | 3.803e-03 | 4.268e-03 | 3.119e-03 |
-| replication | block | 150 | 89.3 % | 2.144e-03 | 2.315e-03 | 1.314e-03 |
-| replication | high_tail | 150 | 100.0 % | 2.567e-02 | 4.066e-02 | 3.601e-03 |
-| replication | interleaved | 150 | 100.0 % | 5.558e-03 | 4.340e-03 | 3.146e-03 |
-| replication | low_tail | 150 | 100.0 % | 1.461e-02 | 1.733e-02 | 3.224e-03 |
-| replication | random-1 | 150 | 98.0 % | 3.923e-03 | 3.458e-03 | 3.260e-03 |
-| replication | random-2 | 150 | 95.3 % | 5.274e-03 | 4.032e-03 | 3.303e-03 |
-| replication | random-3 | 150 | 100.0 % | 5.044e-03 | 6.470e-03 | 4.625e-03 |
-| replication | random-4 | 150 | 92.0 % | 2.913e-03 | 2.349e-03 | 1.424e-03 |
-| replication | random-5 | 150 | 90.7 % | 3.231e-03 | 3.430e-03 | 2.587e-03 |
+| design | block | 300 | 91.3 % | 3.809e-03 | 4.271e-03 | 1.641e-03 |
+| design | high_tail | 300 | 100.0 % | 2.865e-02 | 4.538e-02 | 4.600e-03 |
+| design | interleaved | 300 | 99.7 % | 5.690e-03 | 5.113e-03 | 3.909e-03 |
+| design | low_tail | 300 | 99.7 % | 1.719e-02 | 1.895e-02 | 2.944e-03 |
+| design | random-1 | 300 | 96.7 % | 4.777e-03 | 5.976e-03 | 3.775e-03 |
+| design | random-2 | 300 | 98.0 % | 5.384e-03 | 5.003e-03 | 3.363e-03 |
+| design | random-3 | 300 | 99.7 % | 5.289e-03 | 6.815e-03 | 4.639e-03 |
+| design | random-4 | 300 | 89.3 % | 3.317e-03 | 3.420e-03 | 2.200e-03 |
+| design | random-5 | 300 | 91.7 % | 4.320e-03 | 5.188e-03 | 3.119e-03 |
+| replication | block | 150 | 89.3 % | 2.472e-03 | 2.755e-03 | 1.314e-03 |
+| replication | high_tail | 150 | 100.0 % | 3.115e-02 | 4.830e-02 | 3.601e-03 |
+| replication | interleaved | 150 | 100.0 % | 5.628e-03 | 3.523e-03 | 3.146e-03 |
+| replication | low_tail | 150 | 100.0 % | 1.426e-02 | 1.685e-02 | 3.224e-03 |
+| replication | random-1 | 150 | 98.0 % | 3.923e-03 | 5.069e-03 | 3.260e-03 |
+| replication | random-2 | 150 | 95.3 % | 5.684e-03 | 4.365e-03 | 3.303e-03 |
+| replication | random-3 | 150 | 100.0 % | 4.910e-03 | 5.359e-03 | 4.625e-03 |
+| replication | random-4 | 150 | 92.0 % | 3.702e-03 | 2.407e-03 | 1.424e-03 |
+| replication | random-5 | 150 | 90.7 % | 3.531e-03 | 4.412e-03 | 2.587e-03 |
 
 ### Prediction by domain (median relative RMSE)
 
 | sample | domain | runs | median |
 | --- | --- | ---: | ---: |
-| design | batteries | 1796 | 3.248e-03 |
-| design | conservation | 33 | 3.834e-02 |
-| design | corrosion | 217 | 8.993e-02 |
-| design | fuel-cells | 26 | 1.298e-02 |
-| design | sensors | 27 | 1.097e-02 |
-| design | synthetic | 498 | 5.883e-03 |
-| replication | batteries | 905 | 3.121e-03 |
-| replication | conservation | 18 | 2.032e-02 |
-| replication | corrosion | 107 | 6.474e-02 |
-| replication | fuel-cells | 18 | 1.369e-02 |
-| replication | sensors | 9 | 6.455e-03 |
-| replication | synthetic | 241 | 5.793e-03 |
+| design | batteries | 1796 | 3.514e-03 |
+| design | conservation | 33 | 4.056e-02 |
+| design | corrosion | 218 | 9.048e-02 |
+| design | fuel-cells | 26 | 1.106e-02 |
+| design | sensors | 27 | 1.329e-02 |
+| design | synthetic | 498 | 5.890e-03 |
+| replication | batteries | 905 | 3.288e-03 |
+| replication | conservation | 18 | 1.520e-02 |
+| replication | corrosion | 107 | 6.586e-02 |
+| replication | fuel-cells | 18 | 1.129e-02 |
+| replication | sensors | 9 | 9.696e-03 |
+| replication | synthetic | 241 | 5.792e-03 |
 
 ### Selected-model prediction failures
 
-- design: 2700 runs, 103 abstentions (3.8 %) and 0 numeric failures (0.0 %); errors: none.
+- design: 2700 runs, 102 abstentions (3.8 %) and 0 numeric failures (0.0 %); errors: none.
 - replication: 1350 runs, 52 abstentions (3.9 %) and 0 numeric failures (0.0 %); errors: none.
 
 ## Predictive envelope of the five models
 
 | sample | runs | median selected | median best (oracle) | median median | median worst | top-1 is best | selected = best |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| design | 2700 | 5.786e-03 | 5.366e-03 | 6.470e-03 | 9.060e-03 | 43.2 % | 57.9 % |
-| replication | 1350 | 5.627e-03 | 5.120e-03 | 6.399e-03 | 8.430e-03 | 43.5 % | 56.5 % |
+| design | 2700 | 5.898e-03 | 5.437e-03 | 6.432e-03 | 8.462e-03 | 31.8 % | 68.5 % |
+| replication | 1350 | 5.714e-03 | 5.138e-03 | 6.408e-03 | 8.258e-03 | 33.5 % | 66.9 % |
 
 The *median best* is chosen with the holdout, so it is an oracle bound,
 not a deployable prediction. The selected model is already the best of
@@ -106,22 +106,22 @@ improve the typical answer.
 
 | budget | spectra | runs | canonical stable | median modal frequency | median entropy |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 32 | 50 | 1000 | 16/50 | 0.825 | 0.509 |
-| 128 | 50 | 1000 | 16/50 | 0.825 | 0.540 |
-| 512 | 50 | 1000 | 25/50 | 0.975 | 0.099 |
-| 1024 | 50 | 1000 | 23/50 | 0.950 | 0.199 |
+| 32 | 50 | 1000 | 27/50 | 1.000 | -0.000 |
+| 128 | 50 | 1000 | 30/50 | 1.000 | -0.000 |
+| 512 | 50 | 1000 | 37/50 | 1.000 | -0.000 |
+| 1024 | 50 | 1000 | 38/50 | 1.000 | -0.000 |
 
 | budget | same top-1 as 1024 | pairs | median ms |
 | --- | ---: | ---: | ---: |
-| 32 | 56.9 % | 1000 | 544 |
-| 128 | 67.8 % | 1000 | 989 |
-| 512 | 87.7 % | 1000 | 1664 |
-| 1024 | 100.0 % | 1000 | 2688 |
+| 32 | 77.0 % | 1000 | 2219 |
+| 128 | 84.0 % | 1000 | 3554 |
+| 512 | 93.5 % | 1000 | 9422 |
+| 1024 | 100.0 % | 1000 | 15272 |
 
 ## Reading
 
-- Stability replicates: canonical stability is 52.7 % on design and 46.7 % on replication, a gap of 6.0 points.
-- The Top-5 set does not stabilize: it is identical across seeds on 23.7 % of design spectra and 19.3 % of replication spectra; the median Jaccard is 0.667.
+- Stability replicates: canonical stability is 75.3 % on design and 72.7 % on replication, a gap of 2.7 points.
+- The Top-5 set does not stabilize: it is identical across seeds on 53.3 % of design spectra and 55.3 % of replication spectra; the median Jaccard is 1.000.
 - Prediction is split-dominated: the high and low frequency tails are
   several times worse than block and random holds; the selected model
   abstains or fails on a small but non-zero share of train-only runs,

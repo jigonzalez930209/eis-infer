@@ -3,20 +3,20 @@
   "successful": 100,
   "confusion": {
     "local_warns_profile_flat": 0,
-    "local_silent_profile_flat": 1,
+    "local_silent_profile_flat": 0,
     "local_warns_profile_bounded": 50,
     "local_silent_profile_bounded": 49
   },
-  "sensitivity": 0.0,
+  "sensitivity": null,
   "specificity": 0.494949494949495,
   "bootstrap_confusion": {
-    "local_warns_bootstrap_unstable": 3,
-    "local_silent_bootstrap_unstable": 3,
-    "local_warns_bootstrap_stable": 47,
-    "local_silent_bootstrap_stable": 47
+    "local_warns_bootstrap_unstable": 5,
+    "local_silent_bootstrap_unstable": 0,
+    "local_warns_bootstrap_stable": 45,
+    "local_silent_bootstrap_stable": 49
   },
-  "bootstrap_sensitivity": 0.5,
-  "bootstrap_specificity": 0.5,
+  "bootstrap_sensitivity": 1.0,
+  "bootstrap_specificity": 0.5212765957446809,
   "by_category": {
     "identifiable": 25,
     "non_identifiable": 25,

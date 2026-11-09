@@ -6,98 +6,98 @@
   "note": "Exact-spelling fit matching; no refit of the engine.",
   "production": {
     "evaluated": 198,
-    "median_relative_rmse": 0.002360361680547379
+    "median_relative_rmse": 0.0026310141597259036
   },
   "aicc_winner": {
     "evaluated": 216,
-    "median_relative_rmse": 0.003412565195517388
+    "median_relative_rmse": 0.0037225990751717777
   },
   "by_scheme": {
     "block": {
       "runs": 24,
       "successful": 19,
       "coverage": 0.7916666666666666,
-      "median_relative_rmse": 0.0012446033184063767,
+      "median_relative_rmse": 0.0008775845827956435,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.0019030914897947213
+      "aicc_median_relative_rmse": 0.001717819453924027
     },
     "high_tail": {
       "runs": 24,
       "successful": 24,
       "coverage": 1.0,
-      "median_relative_rmse": 0.03444902760543914,
+      "median_relative_rmse": 0.033437229237455825,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.03444902760543914
+      "aicc_median_relative_rmse": 0.033437229237455825
     },
     "interleaved": {
       "runs": 24,
       "successful": 24,
       "coverage": 1.0,
-      "median_relative_rmse": 0.004606832398320445,
+      "median_relative_rmse": 0.004606832396778998,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.004606832398320445
+      "aicc_median_relative_rmse": 0.004606832396778998
     },
     "low_tail": {
       "runs": 24,
       "successful": 24,
       "coverage": 1.0,
-      "median_relative_rmse": 0.022842358205245713,
+      "median_relative_rmse": 0.013940795412130353,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.022842358205245713
+      "aicc_median_relative_rmse": 0.013940795412130353
     },
     "random-1": {
       "runs": 24,
       "successful": 23,
       "coverage": 0.9583333333333334,
-      "median_relative_rmse": 0.0015201334334747777,
+      "median_relative_rmse": 0.0015201334334747098,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.00163463669805075
+      "aicc_median_relative_rmse": 0.0015411675611292017
     },
     "random-2": {
       "runs": 24,
       "successful": 21,
       "coverage": 0.875,
-      "median_relative_rmse": 0.002401890445210074,
+      "median_relative_rmse": 0.004951964355617361,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.004358293026801099
+      "aicc_median_relative_rmse": 0.006796051079709304
     },
     "random-3": {
       "runs": 24,
       "successful": 23,
       "coverage": 0.9583333333333334,
-      "median_relative_rmse": 0.001430070141273309,
+      "median_relative_rmse": 0.0016045978591690162,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.0013157241600855196
+      "aicc_median_relative_rmse": 0.001415125364210176
     },
     "random-4": {
       "runs": 24,
       "successful": 18,
       "coverage": 0.75,
-      "median_relative_rmse": 0.0011576316449986067,
+      "median_relative_rmse": 0.0006699187496751933,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.0011778007517485307
+      "aicc_median_relative_rmse": 0.0008528504183141885
     },
     "random-5": {
       "runs": 24,
       "successful": 22,
       "coverage": 0.9166666666666666,
-      "median_relative_rmse": 0.0019101904871597067,
+      "median_relative_rmse": 0.0019101904684380908,
       "aicc_evaluated": 24,
-      "aicc_median_relative_rmse": 0.0019101904871597067
+      "aicc_median_relative_rmse": 0.0019101904684380908
     }
   },
   "by_split": {
     "development": {
       "runs": 62,
-      "median_relative_rmse": 0.02635784074660767
+      "median_relative_rmse": 0.03297949196865506
     },
     "external_unlabeled": {
       "runs": 67,
-      "median_relative_rmse": 0.008611190704322114
+      "median_relative_rmse": 0.008867657961398661
     },
     "internal_held_out": {
       "runs": 69,
-      "median_relative_rmse": 3.2619474303894835e-06
+      "median_relative_rmse": 9.431672235175869e-07
     }
   }
 }

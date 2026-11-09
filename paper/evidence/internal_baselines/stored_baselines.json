@@ -2,8 +2,8 @@
   "_provenance": {
     "source_commit": "unknown",
     "evaluation_commit": "unknown",
-    "input_manifest_hash": "5123b4ad0102105b3715d015f86c11f7abc25a0725d5cf412fcffb86fc2fd551",
-    "generated_at": "2026-11-04T18:35:41+00:00",
+    "input_manifest_hash": "4f34b4d1ad49fd156155dd2da66dd84f385b4f0d758aed49c02c8708c3bcd20e",
+    "generated_at": "2026-11-09T08:05:09+00:00",
     "operation_type": "stored-baselines-and-rerank",
     "refit": false,
     "rerank": true,
@@ -42,35 +42,35 @@
       "development": {
         "total": 1316,
         "canonical": {
-          "numerator": 637,
+          "numerator": 524,
           "denominator": 1316,
-          "rate": 0.48404255319148937,
-          "ci95_low": 0.4571279626895289,
-          "ci95_high": 0.5110500334483347
+          "rate": 0.3981762917933131,
+          "ci95_low": 0.37206152960371863,
+          "ci95_high": 0.4248837790855057
         },
         "class": {
-          "numerator": 637,
+          "numerator": 524,
           "denominator": 1316,
-          "rate": 0.48404255319148937,
-          "ci95_low": 0.4571279626895289,
-          "ci95_high": 0.5110500334483347
+          "rate": 0.3981762917933131,
+          "ci95_low": 0.37206152960371863,
+          "ci95_high": 0.4248837790855057
         }
       },
       "internal_held_out": {
         "total": 80,
         "canonical": {
-          "numerator": 25,
+          "numerator": 16,
           "denominator": 80,
-          "rate": 0.3125,
-          "ci95_low": 0.2215040411289482,
-          "ci95_high": 0.4206777574468744
+          "rate": 0.2,
+          "ci95_low": 0.12702844043960787,
+          "ci95_high": 0.30046243728170835
         },
         "class": {
-          "numerator": 25,
+          "numerator": 16,
           "denominator": 80,
-          "rate": 0.3125,
-          "ci95_low": 0.2215040411289482,
-          "ci95_high": 0.4206777574468744
+          "rate": 0.2,
+          "ci95_low": 0.12702844043960787,
+          "ci95_high": 0.30046243728170835
         }
       }
     },
@@ -78,21 +78,21 @@
       "development": {
         "total": 2969,
         "answered": {
-          "numerator": 2931,
+          "numerator": 2950,
           "denominator": 2969,
-          "rate": 0.9872010778039744,
-          "ci95_low": 0.982482120006278,
-          "ci95_high": 0.9906609285125735
+          "rate": 0.9936005389019872,
+          "ci95_low": 0.9900261906361854,
+          "ci95_high": 0.9958992415134011
         }
       },
       "external_unlabeled": {
         "total": 636,
         "answered": {
-          "numerator": 626,
+          "numerator": 631,
           "denominator": 636,
-          "rate": 0.9842767295597484,
-          "ci95_low": 0.9713010747170958,
-          "ci95_high": 0.9914374154322658
+          "rate": 0.9921383647798742,
+          "ci95_low": 0.9817299223691983,
+          "ci95_high": 0.9966374393734968
         }
       },
       "internal_held_out": {
@@ -112,35 +112,35 @@
       "development": {
         "total": 1316,
         "canonical": {
-          "numerator": 796,
+          "numerator": 651,
           "denominator": 1316,
-          "rate": 0.6048632218844985,
-          "ci95_low": 0.5781814256017075,
-          "ci95_high": 0.6309345997780467
+          "rate": 0.4946808510638298,
+          "ci95_low": 0.4677231181264639,
+          "ci95_high": 0.5216695472528239
         },
         "class": {
-          "numerator": 796,
+          "numerator": 651,
           "denominator": 1316,
-          "rate": 0.6048632218844985,
-          "ci95_low": 0.5781814256017075,
-          "ci95_high": 0.6309345997780467
+          "rate": 0.4946808510638298,
+          "ci95_low": 0.4677231181264639,
+          "ci95_high": 0.5216695472528239
         }
       },
       "internal_held_out": {
         "total": 80,
         "canonical": {
-          "numerator": 24,
+          "numerator": 16,
           "denominator": 80,
-          "rate": 0.3,
-          "ci95_low": 0.2106457126008134,
-          "ci95_high": 0.40768153921339734
+          "rate": 0.2,
+          "ci95_low": 0.12702844043960787,
+          "ci95_high": 0.30046243728170835
         },
         "class": {
-          "numerator": 24,
+          "numerator": 16,
           "denominator": 80,
-          "rate": 0.3,
-          "ci95_low": 0.2106457126008134,
-          "ci95_high": 0.40768153921339734
+          "rate": 0.2,
+          "ci95_low": 0.12702844043960787,
+          "ci95_high": 0.30046243728170835
         }
       }
     },
@@ -149,21 +149,21 @@
       "development": {
         "total": 2969,
         "positive": {
-          "numerator": 2488,
+          "numerator": 2560,
           "denominator": 2969,
-          "rate": 0.837992590097676,
-          "ci95_low": 0.824303710145818,
-          "ci95_high": 0.850807972666949
+          "rate": 0.8622431795217245,
+          "ci95_low": 0.8493773291330563,
+          "ci95_high": 0.8741728600698643
         }
       },
       "internal_held_out": {
         "total": 80,
         "positive": {
-          "numerator": 26,
+          "numerator": 45,
           "denominator": 80,
-          "rate": 0.325,
-          "ci95_low": 0.2324416184435817,
-          "ci95_high": 0.4335947268938527
+          "rate": 0.5625,
+          "ci95_low": 0.4534113429694972,
+          "ci95_high": 0.6658613908385618
         }
       }
     }
@@ -173,35 +173,35 @@
       "development": {
         "total": 1310,
         "canonical": {
-          "numerator": 792,
+          "numerator": 648,
           "denominator": 1310,
-          "rate": 0.6045801526717557,
-          "ci95_low": 0.5778343542511937,
-          "ci95_high": 0.6307144003648637
+          "rate": 0.4946564885496183,
+          "ci95_low": 0.4676373915748322,
+          "ci95_high": 0.5217068326418656
         },
         "class": {
-          "numerator": 792,
+          "numerator": 648,
           "denominator": 1310,
-          "rate": 0.6045801526717557,
-          "ci95_low": 0.5778343542511937,
-          "ci95_high": 0.6307144003648637
+          "rate": 0.4946564885496183,
+          "ci95_low": 0.4676373915748322,
+          "ci95_high": 0.5217068326418656
         }
       },
       "internal_held_out": {
         "total": 80,
         "canonical": {
-          "numerator": 24,
+          "numerator": 16,
           "denominator": 80,
-          "rate": 0.3,
-          "ci95_low": 0.2106457126008134,
-          "ci95_high": 0.40768153921339734
+          "rate": 0.2,
+          "ci95_low": 0.12702844043960787,
+          "ci95_high": 0.30046243728170835
         },
         "class": {
-          "numerator": 24,
+          "numerator": 16,
           "denominator": 80,
-          "rate": 0.3,
-          "ci95_low": 0.2106457126008134,
-          "ci95_high": 0.40768153921339734
+          "rate": 0.2,
+          "ci95_low": 0.12702844043960787,
+          "ci95_high": 0.30046243728170835
         }
       }
     },
@@ -209,21 +209,21 @@
       "development": {
         "total": 2969,
         "answered": {
-          "numerator": 2931,
+          "numerator": 2950,
           "denominator": 2969,
-          "rate": 0.9872010778039744,
-          "ci95_low": 0.982482120006278,
-          "ci95_high": 0.9906609285125735
+          "rate": 0.9936005389019872,
+          "ci95_low": 0.9900261906361854,
+          "ci95_high": 0.9958992415134011
         }
       },
       "external_unlabeled": {
         "total": 636,
         "answered": {
-          "numerator": 626,
+          "numerator": 631,
           "denominator": 636,
-          "rate": 0.9842767295597484,
-          "ci95_low": 0.9713010747170958,
-          "ci95_high": 0.9914374154322658
+          "rate": 0.9921383647798742,
+          "ci95_low": 0.9817299223691983,
+          "ci95_high": 0.9966374393734968
         }
       },
       "internal_held_out": {
@@ -239,23 +239,23 @@
     },
     "cpr": {
       "development": {
-        "total": 2931,
+        "total": 2950,
         "positive": {
-          "numerator": 2477,
-          "denominator": 2931,
-          "rate": 0.8451040600477653,
-          "ci95_low": 0.8315548205973895,
-          "ci95_high": 0.8577498755455162
+          "numerator": 2551,
+          "denominator": 2950,
+          "rate": 0.8647457627118644,
+          "ci95_low": 0.8519291394143622,
+          "ci95_high": 0.8766136852432533
         }
       },
       "internal_held_out": {
         "total": 80,
         "positive": {
-          "numerator": 26,
+          "numerator": 45,
           "denominator": 80,
-          "rate": 0.325,
-          "ci95_low": 0.2324416184435817,
-          "ci95_high": 0.4335947268938527
+          "rate": 0.5625,
+          "ci95_low": 0.4534113429694972,
+          "ci95_high": 0.6658613908385618
         }
       }
     }

@@ -5,7 +5,7 @@
     "engine_commit": "528d583339812d1646172ca208b7b8e264ea9561",
     "evaluation_commit": "unknown",
     "engine_tag": "jes-eval-freeze-2026-10-26",
-    "binary_sha256": "24fb770971ed609d36e606d16afd0b116716766ccbf6ea989383e5cc49d414ec",
+    "binary_sha256": "79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5",
     "result_schema_version": "jes-development-v2",
     "dataset_manifest_sha256": "439f25891675a1388931a276e2097bad8ef643e801872e405f79b68e33bd8379",
     "split_id": "full-budget-100x20",
@@ -21,7 +21,7 @@
     "refit": false,
     "rerank": false,
     "reevaluate": false,
-    "generated_at": "2026-11-04T18:27:31+00:00",
+    "generated_at": "2026-11-09T07:56:53+00:00",
     "status": "ok",
     "notes": "Reads the stored 100 \u00d7 20 full-budget seed runs; no refit.",
     "summary": {
@@ -30,10 +30,9 @@
       "unclassified": 0,
       "coverage": 1.0,
       "causes": {
-        "candidate_set_change": 4368,
-        "stable": 14535,
-        "aicc_order_change": 78,
-        "alias_only": 19
+        "stable": 17456,
+        "candidate_set_change": 1524,
+        "aicc_order_change": 20
       },
       "spectra": 100
     }
@@ -44,10 +43,9 @@
     "unclassified": 0,
     "coverage": 1.0,
     "causes": {
-      "candidate_set_change": 4368,
-      "stable": 14535,
-      "aicc_order_change": 78,
-      "alias_only": 19
+      "stable": 17456,
+      "candidate_set_change": 1524,
+      "aicc_order_change": 20
     },
     "spectra": 100
   }

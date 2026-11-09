@@ -1,27 +1,27 @@
 {
   "spectra": 147,
-  "stored_engine_best_reproduced": 147,
+  "stored_engine_best_reproduced": 103,
   "exact": {
-    "rmse_shared": 34,
-    "aicc_shared": 115,
-    "aicc_full": 100,
-    "production": 126
+    "rmse_shared": 28,
+    "aicc_shared": 117,
+    "aicc_full": 99,
+    "production": 129
   },
   "canonical": {
-    "rmse_shared": 34,
-    "aicc_shared": 115,
-    "aicc_full": 100,
-    "production": 126
+    "rmse_shared": 28,
+    "aicc_shared": 117,
+    "aicc_full": 99,
+    "production": 129
   },
   "gap_exact": {
-    "candidates_outside_shared": -15,
-    "parsimony_window": 26,
-    "total": 11
+    "candidates_outside_shared": -18,
+    "parsimony_window": 30,
+    "total": 12
   },
   "gap_canonical": {
-    "candidates_outside_shared": -15,
-    "parsimony_window": 26,
-    "total": 11
+    "candidates_outside_shared": -18,
+    "parsimony_window": 30,
+    "total": 12
   },
   "notes": "Post-hoc re-scoring of the stored production reports; no refit. The registered harmonised endpoint stays the minimum-RMSE rule."
 }
