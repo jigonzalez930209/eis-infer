@@ -270,7 +270,7 @@ FIGURE_LIST = (
     ("fig01_framework", "How a spectrum becomes a report. A, the three data scopes of the pipeline: measurement quality (green) is judged on the full spectrum before any split; modelling (blue) uses only the training subset of a deterministic 20 \\% split; evaluation (pink) uses only the held-out points; the decision state (orange) is the report's verdict. B, the validity cascade, where the first check that holds sets the state and a spectrum that passes all nine is Resolved, and the consensus axis, evaluated separately across seeds (Table 3)."),
 
 
-    ("fig02_stability", "Multiseed stability of 100 battery spectra over 20 seeds, 1 024 starts per seed, in quick mode (reduced library budget, no structural enumeration). A, the share of spectra whose Top-1, raw Top-5 and production Top-5 are identical in all 20 seeds. B, the Jaccard overlap of the raw Top-5 sets, averaged over seed pairs; the dashed line is the 0.80 stability gate. C, the entropy of the Top-1 choice across seeds (0 = the same model in every seed). D, the 19 000 seed pairs, classified by what changed."),
+    ("fig02_stability", "Multiseed stability of 100 battery spectra over 20 seeds, 1 024 starts per seed, in quick mode (reduced library budget, no structural enumeration). A, the share of spectra whose Top-1, raw Top-5 and production Top-5 are identical in all 20 seeds. B, the Jaccard overlap of the raw Top-5 sets, averaged over seed pairs; the dashed line is the 0.80 stability gate. C, the entropy of the Top-1 choice across seeds (0 = the same model in every seed). D, the 19 000 seed pairs, classified by the primary source of disagreement (candidate set, AICc order or alias) under the taxonomy of Section 2.7."),
     ("fig03_quadrant", "Topology and parameter stability of 100 batterydev500 spectra (noise-free) over 11 seeds. Each spectrum is placed on two questions: is its selected circuit the same in every seed (topology), and are the parameters of that circuit stable across seeds, with a median coefficient of variation of at most 0.5 (parameters)? Numbers are spectra."),
 
     ("fig04_top5", "Predictive spread versus held-out error for 1 779 splits with a defined spread (300 design spectra in six splitting schemes). A, each point is one split: the spread (x) is the largest disagreement among the five models on held-out frequencies, and the error (y) is the relative RMSE on those frequencies. B, the spread for each scheme; boxes show the median and quartiles."),
@@ -278,7 +278,7 @@ FIGURE_LIST = (
     ("fig06_external", "External controls. A, equation check: the maximum relative complex error for each element against the $10^{-6}$ tolerance (dashed line). B, same-topology fitting: all three tools fit every spectrum. C, harmonised ranking of 147 synthetic spectra: the same seven candidates and stored fits of the released engine, ranked by the minimum-RMSE rule for both tools and, for EIS-Infer, by AICc. The native-workflow comparison is in the Supporting Information (S12)."),
 
     ("fig07_drt", "Candidate-source ablation on 304 synthetic spectra. A, the share of spectra whose generating circuit is the top model, or is in the Top-5, with and without DRT candidates. B, median run time per spectrum. DRT adds candidates; it is not a test of mechanism."),
-    ("fig08_confirmation", "Coverage and prediction error of the four re-evaluation sets and of the two measured parts of the sealed test. A, the share of spectra answered; B, the median relative RMSE on held-out points. Grey: the first re-evaluation set and set A (Supporting Information); green: the reported re-evaluation endpoints, sets B and C, opened during development; orange: the sealed test, part M (unseen spectra of two measured banks) and part U (unseen spectra of the development banks), opened once. The dashed lines are the coverage target of 90 \\% and the error gate, a median relative RMSE of at most 8.9e-3, 1.5 times the design median."),
+    ("fig08_confirmation", "Coverage and prediction error of the four re-evaluation sets and of the two measured parts of the sealed test. A, report coverage, the share of spectra that receive a model set and a reason code (not the share that is \\texttt{Resolved}); B, the median relative RMSE on held-out points. Grey: the first re-evaluation set and set A (Supporting Information); green: the reported re-evaluation endpoints, sets B and C, opened during development; orange: the sealed test, part M (unseen spectra of two measured banks) and part U (unseen spectra of the development banks), opened once. The dashed lines are the coverage target of 90 \\% and the error gate, a median relative RMSE of at most 8.9e-3, 1.5 times the design median."),
 
 
 )
@@ -286,11 +286,13 @@ FIGURE_LIST = (
 
 CASE_FIGURE = (
     "fig_case_nyquist_bode",
-    "One real spectrum (galeotti-lipo, LiPO\\_2-c020-s009) read through the report. A, Nyquist and B, Bode "
-    "plots of the measured points with the fits of the three best circuits (relative RMSE in the legend); the "
-    "first two circuits give the same response. C, extrapolation one decade beyond the measured band "
-    "(shaded); the maximum divergence in |Z| is relative to the three curves' mean. D, parameters of the "
-    "primary model (values from the stored production report) with their states from the identifiability campaign.",
+    "One real spectrum (galeotti-lipo, LiPO\\_2-c020-s009) read through the report. A, Nyquist plot of the "
+    "measured points with the fits of the three best circuits (relative RMSE in the legend); the first two "
+    "circuits give the same response, so their curves coincide in B and C. B, relative residual of each fit at the measured frequencies. C, "
+    "difference in |Z| of each circuit from the primary model, inside the measured band (shaded) and one decade "
+    "beyond it; the maximum divergence in the title is relative to the three curves' mean. D, parameters of the "
+    "primary model (values from the stored production report) with their states from the identifiability "
+    "campaign; the cross-topology flag is the parameter-level flag of Figure 6.",
 )
 
 
@@ -358,9 +360,11 @@ def main() -> int:
         path = FIGURES / f"{name}.png"
         if not path.exists():
             continue
+        # Figure 1 carries the whole framework; it gets a page of its own.
+        placement, width, height = ("p", "1.0", "0.82") if index == 1 else ("htbp", "0.95", "0.52")
         block = (
-            "\\begin{figure}[htbp]\n\\centering\n"
-            f"\\includegraphics[width=0.95\\linewidth,height=0.52\\textheight,keepaspectratio]{{{path}}}\n"
+            f"\\begin{{figure}}[{placement}]\n\\centering\n"
+            f"\\includegraphics[width={width}\\linewidth,height={height}\\textheight,keepaspectratio]{{{path}}}\n"
             f"\\caption{{{caption}}}\n"
             "\\end{figure}"
         )

@@ -234,7 +234,7 @@ def fig02_stability() -> None:
     ax.set_ylabel(f"seed pairs (%, n = {thousands(pairs)})")
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, thousands(v), ha="center", fontsize=6)
-    ax.set_title("D  Why two seeds disagree", loc="left", weight="bold", fontsize=8)
+    ax.set_title("D  Primary source of disagreement between seed pairs", loc="left", weight="bold", fontsize=8)
 
     for ax in axes.flat:
         ax.spines["top"].set_visible(False)
@@ -342,9 +342,9 @@ def fig08_confirmation() -> None:
         axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
     axes[0].text(5.45, 86.0, "target 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
-    axes[0].set_ylabel("spectra answered (%)")
+    axes[0].set_ylabel("report coverage (%)")
     axes[0].set_ylim(0, 112)
-    axes[0].set_title("A  Coverage", loc="left", weight="bold", fontsize=8)
+    axes[0].set_title("A  Report coverage", loc="left", weight="bold", fontsize=8)
     axes[0].tick_params(axis="x", labelsize=6)
     bars = axes[1].bar(labels, rmse, color=colors)
     for bar, value in zip(bars, rmse):
@@ -437,8 +437,8 @@ def fig08_drt() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6))
     width = 0.38
     xs = range(len(arms))
-    b1 = axes[0].bar([x - width / 2 for x in xs], top1, width, color=BLUE, label="correct circuit is the top model")
-    b5 = axes[0].bar([x + width / 2 for x in xs], top5, width, color=ORANGE, label="correct circuit is in the Top-5")
+    b1 = axes[0].bar([x - width / 2 for x in xs], top1, width, color=BLUE, label="generating circuit is the top model")
+    b5 = axes[0].bar([x + width / 2 for x in xs], top5, width, color=ORANGE, label="generating circuit is in the Top-5")
     for bars, values in ((b1, top1), (b5, top5)):
         for bar, value in zip(bars, values):
             axes[0].text(bar.get_x() + bar.get_width() / 2, value + 1.5, f"{value:.0f} %", ha="center", fontsize=6)
@@ -527,7 +527,7 @@ def fig06_external() -> None:
     ax = axes[2]
     n = harmonized["spectra"]
     aicc = load(EXT / "harmonized_150" / "aicc_rescore.json")["exact"]["aicc_shared"]
-    labels = ["EIS-Infer\ntruth\n(min-RMSE)", "AutoEIS\ntruth\n(min-RMSE)", "EIS-Infer\ntruth\n(AICc)", "tools agree\non top-1"]
+    labels = ["EIS-Infer\nrecovery\n(min-RMSE)", "AutoEIS\nrecovery\n(min-RMSE)", "EIS-Infer\nrecovery\n(AICc)", "tools agree\non top-1"]
     values = [harmonized["engine_truth"], harmonized["autoeis_truth"], aicc, harmonized["top1_agreement"]]
     pcts = [100.0 * v / n for v in values]
     bars = ax.bar(labels, pcts, color=[BLUE, ORANGE, GREEN, GREY])
