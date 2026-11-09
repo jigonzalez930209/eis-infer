@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "slug": "dummy-beaunier-lentka",
+  "spectra": 3,
+  "points": 132,
+  "source": "G. Lentka (and J. Hoja), Gdansk University of Technology, Bridge of Knowledge open research data: doi:10.34808/4gns-yv68 (CC BY), doi:10.34808/zy3k-k339 and doi:10.34808/6vsq-ge59 (CC BY-NC)",
+  "source_sha256": [
+    {
+      "name": "pomiar_U_I_irr_1G_pom1000s_12bit_0s1.zip",
+      "doi": "10.34808/4gns-yv68",
+      "licence": "CC BY 4.0",
+      "size": 1639,
+      "sha256": "304567fc0a6935e9ddc4945389a35d42103874b1f7c5df064f80da9375cb267b"
+    },
+    {
+      "name": "model_RC_2w.txt",
+      "doi": "10.34808/zy3k-k339",
+      "licence": "CC BY-NC 4.0",
+      "size": 4061,
+      "sha256": "3454d75058e95cf4b1b0f1e718533ef1fe42b933c6d816f8e369fb8529cded96"
+    },
+    {
+      "name": "model_RC_3w.txt",
+      "doi": "10.34808/6vsq-ge59",
+      "licence": "CC BY-NC 4.0",
+      "size": 4059,
+      "sha256": "d44b5d2e432282dd274e18c967ca4319c91b600b586016e232dcd080cf33d308"
+    }
+  ],
+  "labels": {
+    "constructed network": "p(C1,R1-p(R2,C2))"
+  },
+  "nominal": {
+    "pulse-excitation": {
+      "C1": 3.146e-10,
+      "R1": 9935000000.0,
+      "R2": 4969000000.0,
+      "C2": 2.22e-09
+    },
+    "hiadac-2-wire": {},
+    "hiadac-3-wire": {}
+  },
+  "notes": "Physical Beaunier coating model p(Cc, Rp - p(Rct, Cdl)) built from discrete parts. Nominal values (Cc = 314.6 pF, Rp = 9.935 Gohm, Rct = 4.969 Gohm, Cdl = 2.22 nF) are stated only for the pulse-excitation dataset; the HIADAC pages state none. Rows as exported, no re-gridding; z_im = -ImZ (the exports store -Z'').",
+  "spectra_sha256": "63218ecda959facc80777b57be4643e5546d0284e95472f3ad6c4efa7f99fa94",
+  "truth_sha256": "ab640f2bb204d3edb24c6eb23eab5a0a7a7a3ca6b9aefaab46093a15c0aa89b1"
+}

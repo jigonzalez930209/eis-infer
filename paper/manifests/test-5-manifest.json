@@ -1,6 +1,6 @@
 {
   "manifest": "test-5",
-  "status": "frozen_unbound",
+  "status": "bound_unopened",
   "frozen_at": "2026-11-09T14:07:53+00:00",
   "repository_commit_before_freeze": "78ff016548bde10731375e1354d244522b99822a",
   "protocol": "paper/protocols/test-5/PROTOCOL.md",
@@ -19,6 +19,86 @@
     "D1": {
       "doi": "10.5281/zenodo.22178264",
       "archive_sha256": "fe1696549bf7a28c8747260afccbb9ace0fda4a880752b90c46e41b707909eb7"
+    }
+  },
+  "bound_at": "2026-11-09T14:23:14+00:00",
+  "repository_commit_before_binding": "5f39b34fd825465dbccb9cfb6982fa6b061a50fa",
+  "importer_sha256": "509a3d5419a498fd05fc404d05aaa9200c26fe7b0b252f79e8db25f7bab2283e",
+  "populations": {
+    "D1": {
+      "bank": "dummy-randles-miranda",
+      "spectra": 8,
+      "source_sha256": [
+        {
+          "name": "tio2.zip",
+          "size": 872535,
+          "sha256": "fe1696549bf7a28c8747260afccbb9ace0fda4a880752b90c46e41b707909eb7"
+        }
+      ],
+      "files_sha256": {
+        "datasets/banks/dummy-randles-miranda/manifest.json": "73a555b06bd5f08fd6f39b067becc27263bf6c7cbd7f0d79ccb0c75f6f6cd689",
+        "datasets/banks/dummy-randles-miranda/spectra/r-10kohm---c-1microfarad.csv": "b6a846fd17e3b99b7215641e14ca952dc64b33602dad5fb74953c3a51093c2e0",
+        "datasets/banks/dummy-randles-miranda/spectra/r-10kohm.csv": "346f12683defbcb5189b6d9e11e959c0c1552fb44e840c7281e6ca4f52cd060a",
+        "datasets/banks/dummy-randles-miranda/spectra/r-1kohm---c-1microfarad.csv": "d7c7b724ab9ef51ed7f7cd8ee847fdc59ecac646a4af6b57b472b5fb6a547e72",
+        "datasets/banks/dummy-randles-miranda/spectra/r-1kohm.csv": "e2da8dc1d5b3ef3afbf7aaf4d2ce1a5ac50a77df5c315597ff07931751220304",
+        "datasets/banks/dummy-randles-miranda/spectra/r-3kohm---c-1microfarad.csv": "3a716ee5d825a6853d546e8993ed5d132311c6aaeb114dd45bac93ff3419776e",
+        "datasets/banks/dummy-randles-miranda/spectra/r-3kohm.csv": "3724374326bd001ec5a66bce69c442ab35e94fd341e585573f99935f079531cd",
+        "datasets/banks/dummy-randles-miranda/spectra/r-47kohm.csv": "23a598f2fa1c7313bf1ffc666493b752aacb092b1d37c1dcadcfe37bc45ec409",
+        "datasets/banks/dummy-randles-miranda/spectra/sin-protoboard.csv": "1d3f7c52db5b6b5c14551ee58c94b0e4389ccdca52ec7aeb52bb411c6754eadd",
+        "datasets/banks/dummy-randles-miranda/truth.csv": "d48164e1acddb541c9f6d75d47b498aae33c14abccbf963f1a02358737693baf"
+      }
+    },
+    "D2": {
+      "bank": "dummy-beaunier-lentka",
+      "spectra": 3,
+      "source_sha256": [
+        {
+          "name": "pomiar_U_I_irr_1G_pom1000s_12bit_0s1.zip",
+          "doi": "10.34808/4gns-yv68",
+          "licence": "CC BY 4.0",
+          "size": 1639,
+          "sha256": "304567fc0a6935e9ddc4945389a35d42103874b1f7c5df064f80da9375cb267b"
+        },
+        {
+          "name": "model_RC_2w.txt",
+          "doi": "10.34808/zy3k-k339",
+          "licence": "CC BY-NC 4.0",
+          "size": 4061,
+          "sha256": "3454d75058e95cf4b1b0f1e718533ef1fe42b933c6d816f8e369fb8529cded96"
+        },
+        {
+          "name": "model_RC_3w.txt",
+          "doi": "10.34808/6vsq-ge59",
+          "licence": "CC BY-NC 4.0",
+          "size": 4059,
+          "sha256": "d44b5d2e432282dd274e18c967ca4319c91b600b586016e232dcd080cf33d308"
+        }
+      ],
+      "files_sha256": {
+        "datasets/banks/dummy-beaunier-lentka/manifest.json": "6f0a9466b0a1b99a77180eb7c9d8f2966844793f6a8808086bdafb3b00d2eac2",
+        "datasets/banks/dummy-beaunier-lentka/spectra/hiadac-2-wire.csv": "efa1ee6a0e375080e61679e96319dc6ddd5e563a2b594792dde1d99e0956642e",
+        "datasets/banks/dummy-beaunier-lentka/spectra/hiadac-3-wire.csv": "68351a34635a38dcaf94af1efeedfd00fc7cb4475d31699b062ebeff8d1edf00",
+        "datasets/banks/dummy-beaunier-lentka/spectra/pulse-excitation.csv": "d4ac8aa511a4144ffc082f5227309076a464971833266f26e3d612e6dd47975c",
+        "datasets/banks/dummy-beaunier-lentka/truth.csv": "ab640f2bb204d3edb24c6eb23eab5a0a7a7a3ca6b9aefaab46093a15c0aa89b1"
+      }
+    },
+    "D3": {
+      "bank": "dummy-diode-lentka",
+      "spectra": 1,
+      "source_sha256": [
+        {
+          "name": "dioda_0V_02-26-2008.log",
+          "doi": "10.34808/qsv8-v072",
+          "licence": "CC BY-NC 4.0",
+          "size": 39160,
+          "sha256": "83dfec5e68e2405f66465bff16c62116d0aebcb6747de4e14623532c84f3bb69"
+        }
+      ],
+      "files_sha256": {
+        "datasets/banks/dummy-diode-lentka/manifest.json": "a234a379e7cd05dbe23641cfa68371e573c6cf9a80af1dffb4de3f8925f4adf4",
+        "datasets/banks/dummy-diode-lentka/spectra/diode-0v.csv": "e588e8ff476da2733cf45c47456546642e31f87899b0cebe6aaf6ddd3fe34a63",
+        "datasets/banks/dummy-diode-lentka/truth.csv": "3d542470d8f56befd094568722feed6a972200a234218d3774b1bfb62968d0fc"
+      }
     }
   }
 }
