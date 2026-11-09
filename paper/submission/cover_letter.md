@@ -30,9 +30,11 @@ their parameters, with a reason for every abstention.
 
 We report the limits as results. The engine was judged in a sealed test whose
 protocol, sample, gates and analysis code were committed to the public repository
-before the engine was built, and which was opened once. Every registered gate
-passed. On labelled synthetic spectra the single-circuit verdict was correct in
-59 of the 65 cases where it was issued and was given to only 2 of 78
+before the engine was built, and which was opened once. Its measured parts come
+from banks already known in development, so it is a within-domain test. All decision
+gates passed, with one gate amended before the opening; under the original absolute
+coverage gate for the unseen spectra of those banks, the test fails, and we say so. On labelled synthetic spectra the single-circuit verdict recovered the generating
+topology in 59 of the 65 cases where it was issued and was given to only 2 of 78
 out-of-library spectra. On measured spectra the verdict was rare, and the engine
 answered 76 % of the unseen spectra of the banks used in development, below a
 90 % target; most of the rest were abstentions with a stated reason, such as a
