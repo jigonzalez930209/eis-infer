@@ -383,7 +383,13 @@ def fig07_identifiability() -> None:
     total = states["parameters"]
     counts = [states["by_state"][name] for name in names]
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6), gridspec_kw={"width_ratios": [1.1, 1]})
-    bars = axes[0].barh(names, counts, color=[GREEN, GREY, ORANGE, BLUE][: len(names)])
+    labels = {
+        "within_model_stable": "within-model stable",
+        "topology_dependent": "cross-topology flag",
+        "bound_limited": "bound-limited",
+        "not_identifiable": "not identifiable",
+    }
+    bars = axes[0].barh([labels[name] for name in names], counts, color=[GREEN, GREY, ORANGE, BLUE][: len(names)])
     for bar, count in zip(bars, counts):
         axes[0].text(bar.get_width() + 25, bar.get_y() + bar.get_height() / 2,
                      f"{count:,} ({100.0 * count / total:.0f} %)".replace(",", " "), va="center", fontsize=6)
@@ -411,9 +417,8 @@ def fig07_identifiability() -> None:
         ax.tick_params(labelsize=6.5)
     fig.suptitle("Parameter identifiability depends on the topology", fontsize=9)
     fig.text(0.5, 0.01,
-             "A parameter is within-model stable when its interval is well defined in its own model; "
-             "topology-dependent when the same positional parameter has non-overlapping intervals "
-             "across Top-5 models.",
+             "A parameter is within-model stable when its interval is well defined in its own model; it carries the "
+             "cross-topology flag when the same positional parameter has non-overlapping intervals across Top-5 models.",
              ha="center", fontsize=5.5, color=GREY)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     save(fig, "fig05_identifiability")
