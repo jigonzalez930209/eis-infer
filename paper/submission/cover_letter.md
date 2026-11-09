@@ -39,7 +39,11 @@ out-of-library spectra. On measured spectra the verdict was rare, and the engine
 issued a model-set report for 76 % of the unseen spectra of the banks used in development, below a
 90 % target; most of the rest were abstentions with a stated reason, such as a
 Kramers–Kronig inconsistency, drift or a training subset too short to test,
-rather than forced selections. The manuscript also states that about two fifths of
+rather than forced selections. A second sealed test ran the released engine on 12 public
+measurements of dummy cells built from discrete parts, and it failed: the engine never
+selected the built network alone, because it added the structure of the leads and the
+instrument, although it reproduced the built elements and certified none of these
+selections. The manuscript also states that about two fifths of
 the development spectra are synthetic or noise-free, that every partition other
 than the sealed test was available during development, and that the report offers
 no calibrated interval, universal abstention threshold or calibrated topology

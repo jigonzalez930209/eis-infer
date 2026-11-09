@@ -4812,6 +4812,138 @@
       ]
     },
     {
+      "id": "R-T5-P1",
+      "label": "Physical-circuit test, Top-1 equals the constructed topology (D1 and D2)",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 11,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/summary.json"
+        ],
+        "json_pointers": [
+          "/gates/P1_top1_match/k",
+          "/gates/P1_top1_match/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-P2",
+      "label": "Physical-circuit test, constructed topology in the raw Top-5 (D1 and D2)",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 11,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/summary.json"
+        ],
+        "json_pointers": [
+          "/gates/P2_top5_contains/k",
+          "/gates/P2_top5_contains/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-P3",
+      "label": "Physical-circuit test, Resolved verdicts on a wrong network (D1 and D2)",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 11,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/summary.json"
+        ],
+        "json_pointers": [
+          "/gates/P3_false_certainty/count",
+          "/gates/P3_false_certainty/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-D1-ELEMENTS",
+      "label": "Physical-circuit test, post hoc: D1 selections containing the three built elements within part tolerance",
+      "kind": "count",
+      "value": 6,
+      "numerator": 6,
+      "denominator": 8,
+      "rate": 0.75,
+      "ci95": null,
+      "display": "6/8",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "post hoc reading, not a protocol endpoint",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/posthoc.json"
+        ],
+        "json_pointers": [
+          "/d1_all_three_nominal_elements_within_tolerance/k",
+          "/d1_all_three_nominal_elements_within_tolerance/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
       "id": "R-T4-E5-DETECTED",
       "label": "Sealed test, drift spectra set DataInvalid",
       "kind": "count",

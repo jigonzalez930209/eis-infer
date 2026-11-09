@@ -220,6 +220,10 @@ its protocol.
 | R-T4-E2-P | Sealed test, one-sided exact McNemar p of the seed-stability gain | 7.72e-4 |
 | R-T4-E3 | Sealed test, precision of Resolved on in-library KK-consistent synthetic spectra | 90.8 % (59/65); 95 % CI 81.3–95.7 |
 | R-T4-E4 | Sealed test, Resolved on out-of-library KK-consistent synthetic spectra | 2/78 |
+| R-T5-P1 | Physical-circuit test, Top-1 equals the constructed topology (D1 and D2) | 0/11 |
+| R-T5-P2 | Physical-circuit test, constructed topology in the raw Top-5 (D1 and D2) | 0/11 |
+| R-T5-P3 | Physical-circuit test, Resolved verdicts on a wrong network (D1 and D2) | 0/11 |
+| R-T5-D1-ELEMENTS | Physical-circuit test, post hoc: D1 selections containing the three built elements within part tolerance | 6/8 |
 | R-T4-E5-DETECTED | Sealed test, drift spectra set DataInvalid | 41/52 |
 | R-T4-E5-FALSE | Sealed test, KK-consistent spectra set DataInvalid | 10/278 |
 | R-T4-E6-COVERAGE | Sealed test, coverage on unseen spectra of two measured banks (M) | 97.3 % (146/150); 95 % CI 93.3–99.0 |

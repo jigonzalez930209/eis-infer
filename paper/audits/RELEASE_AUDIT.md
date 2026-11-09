@@ -48,7 +48,8 @@
 
 ## Open, declared limitations
 
-- no expert panel, dummy cells or multi-institutional validation;
+- no expert panel or multi-institutional validation; the only physical check is the
+  failed sealed test 5 on 12 public dummy-cell spectra (resistors and capacitors only);
 - no independent third-party reproduction;
 - labelled denominators of 10 and 6 spectra for the confirmation endpoints;
 - no untouched bank; the closed sets exclude every individually opened
