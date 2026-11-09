@@ -373,12 +373,6 @@ pub(crate) enum Cmd {
         /// contains).
         #[arg(long, default_value_t = false)]
         no_nesting_repair: bool,
-        /// Relative accuracy of the instrument (fraction of |Z|): on a
-        /// measured spectrum far cleaner than this, structure that changes
-        /// the impedance by less is not attributed to the cell (default:
-        /// 0.003; 0 disables).
-        #[arg(long)]
-        instrument_accuracy: Option<f64>,
         /// When the information criteria count only the effective sample
         /// size estimated from the serial correlation of the Lin-KK residuals
         /// (default: always).

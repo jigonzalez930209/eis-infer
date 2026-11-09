@@ -338,11 +338,6 @@ fn analyze_pass(
         if config.neighbour_search && config.candidates.is_empty() {
             pool.explore_neighbourhood(&context);
         }
-        if config.candidates.is_empty()
-            && accuracy::resolves_below_accuracy(&lin_kk, config.instrument_accuracy)
-        {
-            pool.fit_accuracy_submodels(&context);
-        }
     }
     // Index-aligned with `candidates`: `None` marks a candidate whose fit
     // failed, so names and fits can never drift apart after a failure.
@@ -357,13 +352,7 @@ fn analyze_pass(
         profile_supported(spectrum, config, &candidates, &mut fits, &mut warnings);
     }
     let candidate_refs = successful_pairs(&candidates, &fits);
-    let mut ranked = rank_candidates(&candidate_refs, false, config.decision.parsimony_delta_aicc);
-    let accuracy_selection = (config.mode != AnalysisMode::Diagnose)
-        .then(|| accuracy::accuracy_reduction(&mut ranked, &lin_kk, config.instrument_accuracy))
-        .flatten();
-    if let Some(selection) = &accuracy_selection {
-        warnings.push(selection.warning());
-    }
+    let ranked = rank_candidates(&candidate_refs, false, config.decision.parsimony_delta_aicc);
     // The caller's reference model (a published circuit, a labelled bank's
     // truth) is fitted with the same protocol but kept *out* of the ranking:
     // the engine's selection must be the one it would have chosen without
@@ -630,7 +619,6 @@ fn analyze_pass(
         trace: None,
         split: split_evidence,
         top5_uncertainty,
-        accuracy_selection,
     };
     report.hints = HintReport::derive(&report);
     if config.trace {
@@ -647,7 +635,6 @@ fn analyze_pass(
 
 /// Pairs every fitted candidate with its fit, preserving candidate order.
 ///
-pub mod accuracy;
 mod design;
 mod evidence;
 mod fit_pool;
@@ -666,8 +653,6 @@ use helpers::{propose, selected_candidate_index, successful_pairs};
 
 #[cfg(test)]
 mod tests;
-#[cfg(test)]
-mod tests_accuracy;
 #[cfg(test)]
 mod tests_neighbourhood;
 #[cfg(test)]

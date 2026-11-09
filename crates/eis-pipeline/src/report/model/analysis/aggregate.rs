@@ -339,23 +339,6 @@ impl Accumulator {
         self.policy_seed_count += 1;
         self.policy_top1_count += usize::from(model.rank_policy == 1);
         *self.spellings.entry(model.circuit.clone()).or_default() += 1;
-        // A selection from outside the raw view (the instrument-accuracy
-        // submodel, or a parsimony pick beyond the raw Top-K) has no raw
-        // record in this seed: its fit evidence comes with the policy entry.
-        // It still counts no raw seed, so it never competes as a raw model.
-        if model.rank_raw == 0 {
-            self.certified_count += usize::from(model.certified);
-            self.identifiable_count += usize::from(model.identifiable);
-            if let Some(aicc) = model.aicc.filter(|value| value.is_finite()) {
-                self.aicc.push(aicc);
-            }
-            if let Some(relative_rmse) = model.relative_rmse.filter(|value| value.is_finite()) {
-                self.fit_rmse.push(relative_rmse);
-            }
-            if let Some(error) = model.worst_relative_error.filter(|value| value.is_finite()) {
-                self.worst_relative_error.push(error);
-            }
-        }
     }
 
     fn record_prediction(&mut self, relative_rmse: f64) {

@@ -65,13 +65,6 @@ pub struct DecisionCriteria {
     /// selection state is granted (`NoiseCorrelated`).
     #[serde(default = "default_true")]
     pub residuals_independent: bool,
-    /// The model selected at instrument accuracy and the accuracy applied
-    /// (`pipeline::accuracy`). When set, that model is the primary, and the
-    /// support set holds the models that fit within the accuracy with no more
-    /// parameters: structure the instrument cannot vouch for is not a
-    /// competing explanation.
-    #[serde(default)]
-    pub accuracy_primary: Option<(String, f64)>,
 }
 
 fn default_true() -> bool {
@@ -106,7 +99,6 @@ impl Default for DecisionCriteria {
             require_certified_candidate: default_require_certified_candidate(),
             topology_support_window: default_topology_support_window(),
             residuals_independent: true,
-            accuracy_primary: None,
         }
     }
 }
@@ -143,25 +135,6 @@ impl ModelSetDecision {
         criteria: DecisionCriteria,
     ) -> Self {
         let confidence_set_size = confidence.map_or(0, |set| set.members.len());
-        // The model selected at instrument accuracy leads the aggregate.
-        let accuracy_index = criteria.accuracy_primary.as_ref().and_then(|(circuit, _)| {
-            aggregate
-                .models
-                .iter()
-                .position(|model| model.circuit == *circuit)
-        });
-        let accuracy = accuracy_index.and(criteria.accuracy_primary.as_ref().map(|(_, a)| *a));
-        let reordered;
-        let aggregate = match accuracy_index {
-            Some(index) if index > 0 => {
-                let mut copy = aggregate.clone();
-                let model = copy.models.remove(index);
-                copy.models.insert(0, model);
-                reordered = copy;
-                &reordered
-            }
-            _ => aggregate,
-        };
         let mut reasons = Vec::new();
         let modal = aggregate.stability.modal_top1_frequency.unwrap_or(0.0);
         if !data_valid {
@@ -277,16 +250,7 @@ impl ModelSetDecision {
             .enumerate()
             .filter(|(index, model)| {
                 *index == 0
-                    || accuracy.is_some_and(|accuracy| {
-                        model.seed_count > 0
-                            && model.certified_count > 0
-                            && model.parameters <= primary.parameters
-                            && model
-                                .best_fit_relative_rmse
-                                .is_some_and(|rmse| rmse <= accuracy)
-                    })
-                    || (accuracy.is_none()
-                        && model.seed_count > 0
+                    || (model.seed_count > 0
                         && model.certified_count > 0
                         && !unsupported_extension(model)
                         && match (model.median_aicc, best_aicc) {
@@ -381,18 +345,7 @@ impl ModelSetDecision {
                 confidence_set_size,
             );
         }
-        // At instrument accuracy the models outside the support set are the
-        // primary plus structure the instrument cannot vouch for: only the
-        // support set's classes count.
-        let classes = match accuracy {
-            Some(_) => support
-                .iter()
-                .map(|model| model.class.as_str())
-                .collect::<std::collections::BTreeSet<_>>()
-                .len(),
-            None => aggregate.stability.unique_classes,
-        };
-        if classes > 1 {
+        if aggregate.stability.unique_classes > 1 {
             reasons.push("multiple_structural_classes".to_string());
             return Self::build(
                 DecisionState::AmbiguousSelection,

@@ -201,10 +201,6 @@ pub struct AnalysisReport {
     /// Per-model uncertainty, present only when requested.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub top5_uncertainty: Option<Top5Uncertainty>,
-    /// The selection made at instrument accuracy, present only when the rule
-    /// moved a submodel of the AICc winner to the top (`pipeline::accuracy`).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub accuracy_selection: Option<crate::pipeline::accuracy::AccuracySelection>,
 }
 
 impl AnalysisReport {

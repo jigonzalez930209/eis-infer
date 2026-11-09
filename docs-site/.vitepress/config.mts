@@ -59,7 +59,6 @@ const algorithms = [
     text: "Evidence",
     items: [
       { text: "Certification and ranking", link: "/algorithms/ranking" },
-      { text: "Instrument accuracy", link: "/algorithms/instrument-accuracy" },
       { text: "Identifiability", link: "/algorithms/identifiability" },
       { text: "Prediction envelope", link: "/algorithms/prediction" },
       { text: "Decision cascade", link: "/algorithms/decision" },
