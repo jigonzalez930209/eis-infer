@@ -1,0 +1,24 @@
+{
+  "manifest": "test-5",
+  "status": "frozen_unbound",
+  "frozen_at": "2026-11-09T14:07:53+00:00",
+  "repository_commit_before_freeze": "78ff016548bde10731375e1354d244522b99822a",
+  "protocol": "paper/protocols/test-5/PROTOCOL.md",
+  "protocol_sha256": "f9fb62df2c1f86659882ac8355646da4afbe80983ab22bf8a7274a5033826fba",
+  "analysis_sha256": {
+    "scripts/test5/physical.py": "65edd8806b5892f1be51452e126857f48a67f3da23f8e0c08344c5a281746078",
+    "scripts/test3/endpoints.py": "6b9838b44c09a80ce4f022855fe6bf1cf74548d212b94bbe889fa4ae9a8b548b",
+    "scripts/test3/runs.py": "0796ce635bdc8104d07bec125fee50e112d8957b2d3474ca066dd1c06b75fcae",
+    "scripts/evaluation/reports.py": "7ab35f9d300c173fba0c3885cffe1ebfe59f927c3bb991a14fd65f9fb9df9b3b"
+  },
+  "engine": {
+    "binary_sha256": "79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5",
+    "source_commit": "f848220fba10a885f65289bc1351c39797758da9"
+  },
+  "sources": {
+    "D1": {
+      "doi": "10.5281/zenodo.22178264",
+      "archive_sha256": "fe1696549bf7a28c8747260afccbb9ace0fda4a880752b90c46e41b707909eb7"
+    }
+  }
+}
