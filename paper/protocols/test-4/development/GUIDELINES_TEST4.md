@@ -166,6 +166,27 @@ opening".
   the E7 amendment disclosed;
 * regenerate the PDFs and `submission/`.
 
+**Status 2026-11-09.**
+* The re-run finished with no failed step. The evidence is imported
+  (`4190ace`), and the registry, tables and figures are rebuilt (`b7054a1`).
+* The manuscript is rewritten as a snapshot of the adopted engine
+  (`46f4111`).
+  * Test 4 is "the sealed test". The baseline is "the comparator, the
+    engine's preceding release".
+  * E7 is reported under both gates, and the deviation is disclosed.
+  * Tests 1–3 and the earlier prospective samples are not in the paper.
+    They stay in `paper/protocols/`, and the Data availability statement
+    points there.
+* `state_analysis.py` now reads the engine's stored states, and
+  `linkk_scope.py` includes the drift test (`92f0a06`).
+* **Left:** the harmonised AutoEIS track, re-run on the adopted engine's
+  reports. The previous values came from the baseline's fits.
+  * Command: `harmonized.py --pipeline pipeline_v03 --per-family 21 --tag
+    harmonized_c7r`.
+  * Then import it into `paper/evidence/harmonized_150/`, re-run
+    `harmonized_aicc.py`, update the registry, and fix the S12 text and the
+    cover letter.
+
 ## 2. Experiments, in priority order
 
 Change one thing at a time, and give every build a new tag (`eis-c7f`,
