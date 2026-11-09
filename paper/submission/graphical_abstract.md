@@ -22,9 +22,9 @@ a single circuit hides it*.
 **Right — the decision contract.** The validity states (`DataInvalid`,
 `TrainSubsetInsufficient`, `LibraryInsufficient`, `ParametersNotIdentifiable`,
 `TopologyDependent`, `PredictivelyEquivalent`, `NoiseCorrelated`, `Resolved`) with a
-reason code on every answered spectrum, and the sealed-test results: `Resolved`
-correct in 59/65 labelled synthetic spectra, and unseen measured spectra answered at
-97.3 % (146/150) and 76.0 % (114/150). Under it,
+reason code on every issued report, and the sealed-test results: `Resolved`
+matching the generating topology in 59/65 synthetic spectra, and a model-set report issued for
+97.3 % (146/150) and 76.0 % (114/150) of the unseen measured spectra. Under it,
 the sentence: *reproducible is not unique*.
 
 The visual message is that topology, prediction and parameters are different

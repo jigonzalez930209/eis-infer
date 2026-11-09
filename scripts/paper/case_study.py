@@ -244,24 +244,30 @@ def figure() -> None:
     f_meas = [row[0] for row in case["measured"]]
     z_meas = [complex(row[1], row[2]) for row in case["measured"]]
     nyquist.plot([z.real for z in z_meas], [-z.imag for z in z_meas], "o", ms=3, color=figures.INK, label="measured")
-    bode.loglog(f_meas, [abs(z) for z in z_meas], "o", ms=3, color=figures.INK, label="measured")
+    primary_curve = [abs(complex(row[1], row[2])) for row in case["models"][0]["curve"]]
     for colour, model in zip(colours, case["models"]):
         inside = [row for row in model["curve"] if low <= row[0] <= high]
         label = f"{model['circuit']} ({model['relative_rmse_stored']:.2e})"
         nyquist.plot([row[1] for row in inside], [-row[2] for row in inside], color=colour, lw=1, label=label)
-        bode.loglog([row[0] for row in inside], [abs(complex(row[1], row[2])) for row in inside], color=colour, lw=1)
-        extra.loglog([row[0] for row in model["curve"]], [abs(complex(row[1], row[2])) for row in model["curve"]],
-                     color=colour, lw=1)
+        fitted = curve(model["circuit"], model["parameters"], f_meas)
+        bode.semilogx(f_meas, [100 * abs(z - m) / abs(z) for z, m in zip(z_meas, fitted)],
+                      "o-", ms=2, lw=0.8, color=colour)
+        extra.semilogx([row[0] for row in model["curve"]],
+                       [100 * (abs(complex(row[1], row[2])) - p) / p for row, p in zip(model["curve"], primary_curve)],
+                       color=colour, lw=1)
     nyquist.set(xlabel="Z' (Ω)", ylabel="−Z'' (Ω)", title="A  Nyquist (measured band)")
     nyquist.set_aspect("equal", adjustable="datalim")
     nyquist.legend(fontsize=6, frameon=False)
-    bode.set(xlabel="frequency (Hz)", ylabel="|Z| (Ω)", title="B  Bode (measured band)")
+    bode.set(xlabel="frequency (Hz)", ylabel=r"$|Z_\mathrm{obs} - Z_\mathrm{model}| \,/\, |Z_\mathrm{obs}|$ (%)", title="B  Residuals in the measured band")
     extra.axvspan(low, high, color=figures.GREY, alpha=0.15, lw=0)
-    extra.set(xlabel="frequency (Hz)", ylabel="|Z| (Ω)",
-              title=f"C  Extrapolation (max divergence {100 * case['max_relative_divergence_abs_z']:.1f} %)")
+    extra.axhline(0.0, color=figures.GREY, lw=0.6, ls="--")
+    extra.set(xlabel="frequency (Hz)", ylabel="difference from the primary in |Z| (%)",
+              title=f"C  Difference from the primary (max divergence {100 * case['max_relative_divergence_abs_z']:.1f} %)")
     table.axis("off")
     primary = case["models"][0]
-    rows = [[name, f"{value:.3g}", case["primary_parameter_states"].get(name, "—")]
+    shown = {"within_model_stable": "within-model stable", "topology_dependent": "cross-topology flag",
+             "bound_limited": "bound-limited", "not_identifiable": "not identifiable"}
+    rows = [[name, f"{value:.3g}", shown.get(case["primary_parameter_states"].get(name, "—"), "—")]
             for name, value in primary["parameters"].items()]
     cell = table.table(cellText=rows, colLabels=["parameter", "value", "state"], loc="center", cellLoc="left",
                        colWidths=[0.22, 0.22, 0.56])

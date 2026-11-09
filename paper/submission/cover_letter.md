@@ -15,13 +15,13 @@ the instrument used to measure how stable, predictive and identifiable a
 circuit-based interpretation really is.
 
 The answer is that a single circuit is often not an auditable inference. With
-more than a thousand starts per candidate, an AICc ranking that discounts
-correlated residuals, and DRT-derived and neighbouring candidates, the selected
+more than a thousand starts per candidate, an effective AICc ranking adjusted
+for correlated residuals, and DRT-derived and neighbouring candidates, the selected
 circuit was the same in every one of 20 seeds for 79 of 100 battery spectra but
 the five-model set only for 53, and stable selections often had parameters that
 the data did not determine. Almost every remaining change between seeds came
-from candidates that one seed found and another did not, so the instability
-belongs to the search as much as to the data; we measured it with one engine and
+from candidates that one seed found and another did not, so candidate discovery
+dominated the observed instability; we measured it with one engine and
 say so. The same stored fits recover the generating circuit of 28, 117 or 129 of 147
 synthetic spectra depending only on the ranking rule. We therefore propose
 that automated EIS analysis report the competing circuits, their stability across
@@ -36,7 +36,7 @@ gates passed, with one gate amended before the opening; under the original absol
 coverage gate for the unseen spectra of those banks, the test fails, and we say so. On labelled synthetic spectra the single-circuit verdict recovered the generating
 topology in 59 of the 65 cases where it was issued and was given to only 2 of 78
 out-of-library spectra. On measured spectra the verdict was rare, and the engine
-answered 76 % of the unseen spectra of the banks used in development, below a
+issued a model-set report for 76 % of the unseen spectra of the banks used in development, below a
 90 % target; most of the rest were abstentions with a stated reason, such as a
 Kramers–Kronig inconsistency, drift or a training subset too short to test,
 rather than forced selections. The manuscript also states that about two fifths of
