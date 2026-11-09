@@ -22,6 +22,8 @@ use num_complex::Complex64;
 /// in the depth-first order of the circuit.
 pub type Gradient = Vec<Complex64>;
 
+const ZERO: Complex64 = Complex64::new(0.0, 0.0);
+
 impl Circuit {
     /// The impedance at frequency `f` (Hz) and its partial derivatives with
     /// respect to the parameters.
@@ -34,65 +36,97 @@ impl Circuit {
     /// Panics if `p.len()` does not match [`Circuit::param_count`]; this is a
     /// programming error, not a data condition.
     pub fn impedance_with_gradient(&self, f: f64, p: &[f64]) -> (Complex64, Gradient) {
+        let mut gradient = vec![ZERO; p.len()];
+        let value = self.impedance_with_gradient_into(f, p, &mut gradient);
+        (value, gradient)
+    }
+
+    /// [`Circuit::impedance_with_gradient`] into a caller's buffer: the same
+    /// values, computed with the same operations in the same order, without
+    /// allocating. Every entry of `gradient` is overwritten.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `p.len()` or `gradient.len()` does not match
+    /// [`Circuit::param_count`]; this is a programming error, not a data
+    /// condition.
+    pub fn impedance_with_gradient_into(
+        &self,
+        f: f64,
+        p: &[f64],
+        gradient: &mut [Complex64],
+    ) -> Complex64 {
         assert_eq!(
             p.len(),
             self.param_count(),
             "wrong number of parameters for {}",
             self.code
         );
+        assert_eq!(
+            gradient.len(),
+            p.len(),
+            "wrong gradient length for {}",
+            self.code
+        );
         let w = std::f64::consts::TAU * f;
         let mut cursor = 0;
-        self.root.impedance_with_gradient(w, p, &mut cursor)
+        self.root
+            .impedance_with_gradient(w, p, &mut cursor, gradient)
     }
 }
 
 impl Node {
-    /// The impedance at `w` and its partial derivatives with respect to the
-    /// subtree's parameters, consuming the values from `cursor`.
+    /// The impedance at `w`; the partial derivatives with respect to the
+    /// subtree's parameters land in `gradient` at the subtree's positions
+    /// (`cursor` before and after the call), the values are consumed from
+    /// `cursor`.
     pub(crate) fn impedance_with_gradient(
         &self,
         w: f64,
         p: &[f64],
         cursor: &mut usize,
-    ) -> (Complex64, Gradient) {
+        gradient: &mut [Complex64],
+    ) -> Complex64 {
         match self {
             Node::Element(element) => {
+                let start = *cursor;
                 let count = element.kind.param_count();
-                let slice = &p[*cursor..*cursor + count];
                 *cursor += count;
-                element_gradient(element.kind, w, slice)
+                let (value, derivatives) =
+                    element_gradient(element.kind, w, &p[start..start + count]);
+                gradient[start..start + count].copy_from_slice(&derivatives[..count]);
+                value
             }
             Node::Series(children) => {
                 let mut value = Complex64::new(0.0, 0.0);
-                let mut gradient = Vec::new();
                 for child in children {
-                    let (child_value, child_gradient) = child.impedance_with_gradient(w, p, cursor);
-                    value += child_value;
-                    gradient.extend(child_gradient);
+                    value += child.impedance_with_gradient(w, p, cursor, gradient);
                 }
-                (value, gradient)
+                value
             }
             Node::Parallel(children) => {
                 // The admittance adds; the chain rule of `1/Z` turns the
                 // branch derivatives into the admittance's.
+                let start = *cursor;
                 let mut admittance = Complex64::new(0.0, 0.0);
-                let mut admittance_gradient = Gradient::new();
                 for child in children {
-                    let (child_value, child_gradient) = child.impedance_with_gradient(w, p, cursor);
+                    let child_start = *cursor;
+                    let child_value = child.impedance_with_gradient(w, p, cursor, gradient);
                     let inverse = 1.0 / child_value;
                     admittance += inverse;
                     // d(1/Z) = -dZ / Z².
                     let factor = -inverse / child_value;
-                    admittance_gradient.extend(child_gradient.iter().map(|value| value * factor));
+                    for entry in &mut gradient[child_start..*cursor] {
+                        *entry = *entry * factor;
+                    }
                 }
                 let value = 1.0 / admittance;
                 // d(1/Y) = -dY / Y².
                 let factor = -value / admittance;
-                let gradient = admittance_gradient
-                    .iter()
-                    .map(|entry| entry * factor)
-                    .collect();
-                (value, gradient)
+                for entry in &mut gradient[start..*cursor] {
+                    *entry = *entry * factor;
+                }
+                value
             }
         }
     }
@@ -108,22 +142,22 @@ impl Node {
 ///
 /// A non-finite value yields a zero gradient: the optimizer must then treat
 /// the coordinate as immobile instead of following a NaN.
-fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradient) {
+fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, [Complex64; 3]) {
     let j = Complex64::new(0.0, 1.0);
     let value = kind.impedance_at(w, p);
     if !value.re.is_finite() || !value.im.is_finite() {
-        return (value, vec![Complex64::new(0.0, 0.0); kind.param_count()]);
+        return (value, [ZERO; 3]);
     }
     let gradient = match kind {
-        ElementKind::R => vec![Complex64::new(1.0, 0.0)],
-        ElementKind::C => vec![-value / p[0]],
-        ElementKind::L => vec![j * w],
+        ElementKind::R => [Complex64::new(1.0, 0.0), ZERO, ZERO],
+        ElementKind::C => [-value / p[0], ZERO, ZERO],
+        ElementKind::L => [j * w, ZERO, ZERO],
         ElementKind::Cpe => {
             // Z = 1 / (Q (j ω)^n): the exponent's logarithm enters the
             // derivative of the power.
-            vec![-value / p[0], -value * (j * w).ln()]
+            [-value / p[0], -value * (j * w).ln(), ZERO]
         }
-        ElementKind::W => vec![value / p[0]],
+        ElementKind::W => [value / p[0], ZERO, ZERO],
         ElementKind::Wo => {
             // Z = R / (x tanh x) with x = √(j ω τ).
             let x = (j * w * p[1]).sqrt();
@@ -132,7 +166,7 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
             let denominator = x * tanh;
             // f(x) = 1/(x tanh x), f'(x) = -(tanh x + x sech² x)/(x tanh x)².
             let f_prime = -(tanh + x * sech2) / (denominator * denominator);
-            vec![value / p[0], p[0] * f_prime * (j * w) / (2.0 * x)]
+            [value / p[0], p[0] * f_prime * (j * w) / (2.0 * x), ZERO]
         }
         ElementKind::Ws => {
             // Z = R tanh(x)/x with x = √(j ω τ).
@@ -141,12 +175,12 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
             let sech2 = Complex64::new(1.0, 0.0) - tanh * tanh;
             // g(x) = tanh x / x, g'(x) = (x sech² x - tanh x)/x².
             let g_prime = (x * sech2 - tanh) / (x * x);
-            vec![value / p[0], p[0] * g_prime * (j * w) / (2.0 * x)]
+            [value / p[0], p[0] * g_prime * (j * w) / (2.0 * x), ZERO]
         }
         ElementKind::Gerischer => {
             // Z = R / √(1 + j ω τ).
             let q = 1.0 + j * w * p[1];
-            vec![value / p[0], -value * (j * w) / (2.0 * q)]
+            [value / p[0], -value * (j * w) / (2.0 * q), ZERO]
         }
         ElementKind::WoGeneral | ElementKind::WsGeneral => {
             // Z = R f(x) with x = (j ω τ)^φ: the chain rule through x.
@@ -156,7 +190,7 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
             } else {
                 transmissive(x)
             };
-            vec![
+            [
                 value / p[0],
                 p[0] * f_prime * dx_dtau,
                 p[0] * f_prime * dx_dphi,
@@ -165,7 +199,7 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
         ElementKind::GerischerFractal => {
             // Z = R q^(-α) with q = 1 + j ω τ.
             let q = 1.0 + j * w * p[1];
-            vec![value / p[0], -value * p[2] * (j * w) / q, -value * q.ln()]
+            [value / p[0], -value * p[2] * (j * w) / q, -value * q.ln()]
         }
         ElementKind::GerischerFinite => {
             // Z = R / D with D = s tanh(φ s) and s = √(1 + j ω τ).
@@ -175,7 +209,7 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
             let denominator = s * tanh;
             let d_ds = tanh + p[2] * s * sech2;
             let ds_dtau = (j * w) / (2.0 * s);
-            vec![
+            [
                 value / p[0],
                 -value / denominator * d_ds * ds_dtau,
                 -value / denominator * s * s * sech2,
@@ -185,7 +219,7 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, Gradien
             // Z = R h(x) with x = √(j ω τ), dx/dτ = x / (2τ).
             let x = (j * w * p[1]).sqrt();
             let (_, h_prime) = spherical(x);
-            vec![value / p[0], p[0] * h_prime * x / (2.0 * p[1])]
+            [value / p[0], p[0] * h_prime * x / (2.0 * p[1]), ZERO]
         }
     };
     (value, gradient)

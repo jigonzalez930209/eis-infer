@@ -34,13 +34,16 @@ pub(super) fn residuals_and_jacobian(
     let scales = transform.scales(u);
     let mut residuals = Vec::with_capacity(2 * frequencies.len());
     let mut jacobian = vec![vec![0.0; u.len()]; 2 * frequencies.len()];
+    // One gradient buffer for every frequency: the evaluation allocates
+    // nothing per point.
+    let mut gradient = vec![Complex64::new(0.0, 0.0); params.len()];
     for (index, ((&frequency, &impedance), &weight)) in frequencies
         .iter()
         .zip(impedances)
         .zip(data_weights)
         .enumerate()
     {
-        let (value, gradient) = circuit.impedance_with_gradient(frequency, &params);
+        let value = circuit.impedance_with_gradient_into(frequency, &params, &mut gradient);
         residuals.push(weight * (impedance.re - value.re));
         residuals.push(weight * (impedance.im - value.im));
         for (column, derivative) in gradient.iter().enumerate() {
