@@ -1,0 +1,13 @@
+population,spectrum,constructed,selected,top1_match,top5_contains,state,resolved,noise_free_flag,lin_kk_status,top1_relative_rmse,canonical_top1_stable_11,raw_top5_stable_11,seconds_primary
+D1,r-10kohm,"R0-p(R1,C1)","R0-p(R1,CPE1)-p(R2,C2)",False,False,parameters_not_identifiable,False,False,pass,0.0008645609130273628,True,True,105.47677786200074
+D1,r-10kohm---c-1microfarad,"R0-p(R1,C1)","L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",False,False,parameters_not_identifiable,False,False,pass,0.0006383966723653442,False,True,188.02364968101028
+D1,r-1kohm,"R0-p(R1,C1)","L0-R0-p(R1,CPE1)-p(R2,CPE2)",False,False,parameters_not_identifiable,False,False,pass,0.0003955878458264049,False,False,153.40365038998425
+D1,r-1kohm---c-1microfarad,"R0-p(R1,C1)","L0-R0-p(R1,CPE1)-p(R2,CPE2)",False,False,parameters_not_identifiable,False,False,pass,0.0003428250788234923,True,True,114.69988149701385
+D1,r-3kohm,"R0-p(R1,C1)","L0-R0-p(R1,CPE1)-p(R2,CPE2)",False,False,parameters_not_identifiable,False,False,pass,0.0005210678113849158,True,False,69.06753946497338
+D1,r-3kohm---c-1microfarad,"R0-p(R1,C1)","L0-R0-p(R1,CPE1)-p(R2,CPE2)",False,False,parameters_not_identifiable,False,False,pass,0.00045399643616493123,False,False,114.5036201570183
+D1,r-47kohm,"R0-p(R1,C1)","L0-R0-p(R1,CPE1)-p(R2,CPE2)",False,False,parameters_not_identifiable,False,False,pass,0.0032310740494226695,False,False,146.7545944849844
+D1,sin-protoboard,"R0-p(R1,C1)","R0-L0-p(R1,CPE1)",False,False,parameters_not_identifiable,False,False,pass,0.0014257363402114804,True,False,124.97378637100337
+D2,hiadac-2-wire,"p(C1,R1-p(R2,C2))","R0-p(R1,CPE1)-p(R2,CPE2)",False,False,predictively_equivalent,False,False,pass,0.010394802096750632,True,False,160.83285039901966
+D2,hiadac-3-wire,"p(C1,R1-p(R2,C2))","R0-p(R1,CPE1)-p(R2,C2)",False,False,parameters_not_identifiable,False,False,pass,0.001522008985407844,True,True,112.10256989800837
+D2,pulse-excitation,"p(C1,R1-p(R2,C2))",,False,False,data_invalid,False,False,conditional_pass,,True,True,122.03835699899355
+D3,diode-0v,"R0-p(R1,C1)","R0-L0-p(R1,C1)",False,False,predictively_equivalent,False,False,pass,0.009760879760753143,True,False,54.80554376397049

@@ -1,0 +1,471 @@
+{
+  "note": "Post-hoc reading written after the opening; not an endpoint of the protocol. Gates P1-P4 are in summary.json and are unchanged.",
+  "rules": {
+    "near_ideal_cpe_n": 0.98,
+    "tolerance": {
+      "R": 0.05,
+      "C": 0.2
+    },
+    "voigt_equivalent": {
+      "p(C1,R1-p(R2,C2))": "R0-p(R1,C1)-p(R2,C2)"
+    }
+  },
+  "d1_all_three_nominal_elements_within_tolerance": {
+    "k": 6,
+    "n": 8
+  },
+  "spectra": [
+    {
+      "population": "D1",
+      "spectrum": "r-10kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0008645609130273628,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 22,
+        "ranked": 25,
+        "delta_aicc": 75.77018416200576,
+        "relative_rmse": 0.0020741689243694186
+      },
+      "rmse_ratio_constructed_over_selected": 2.3991009691919447,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 99.80880483237922,
+          "relative_error": -0.0019119516762077238,
+          "within_tolerance": true
+        },
+        "R1": {
+          "fitted_element": "R1",
+          "nominal": 1000.0,
+          "fitted": 987.6014024995306,
+          "relative_error": -0.012398597500469344,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "C2",
+          "nominal": 1e-06,
+          "fitted": 9.942892011661682e-07,
+          "relative_error": -0.005710798833831743,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "CPE1.Q": 9.942205885330125e-07,
+        "CPE1.n": 0.9977363884920097,
+        "R2": 0.8911809552052526
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-10kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0006383966723653442,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 22,
+        "ranked": 25,
+        "delta_aicc": 269.8444261071909,
+        "relative_rmse": 0.0021202756694981917
+      },
+      "rmse_ratio_constructed_over_selected": 3.321251130025928,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 81.61702455803179,
+          "relative_error": -0.18382975441968208,
+          "within_tolerance": false
+        },
+        "R1": {
+          "fitted_element": "R3",
+          "nominal": 1000.0,
+          "fitted": 986.6977093606324,
+          "relative_error": -0.013302290639367609,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE3",
+          "nominal": 1e-06,
+          "fitted": 9.897449193305015e-07,
+          "relative_error": -0.010255080669498429,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 5.6284603065474655e-06,
+        "R1": 18.880638224676694,
+        "CPE1.Q": 3.892686420336998e-09,
+        "CPE1.n": 1.1148002750162016,
+        "R2": 0.9819759465802465,
+        "CPE2.Q": 0.0008543334966272757,
+        "CPE2.n": 0.7701119466452593
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-1kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0003955878458264049,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 23,
+        "ranked": 26,
+        "delta_aicc": 193.67844153708324,
+        "relative_rmse": 0.0017629942826967876
+      },
+      "rmse_ratio_constructed_over_selected": 4.4566442101217625,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 100.5392283196063,
+          "relative_error": 0.005392283196062886,
+          "within_tolerance": true
+        },
+        "R1": {
+          "fitted_element": "R2",
+          "nominal": 1000.0,
+          "fitted": 986.2529335402317,
+          "relative_error": -0.013747066459768309,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE2",
+          "nominal": 1e-06,
+          "fitted": 9.896835729041538e-07,
+          "relative_error": -0.010316427095846126,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 6.827674636252827e-07,
+        "R1": 1.2402276837838608,
+        "CPE1.Q": 0.0005534144586906128,
+        "CPE1.n": 0.8482343128501344
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-1kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0003428250788234923,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 19,
+        "ranked": 22,
+        "delta_aicc": 69.11820720950766,
+        "relative_rmse": 0.001737748009506895
+      },
+      "rmse_ratio_constructed_over_selected": 5.068905738957318,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 100.52791526565098,
+          "relative_error": 0.005279152656509689,
+          "within_tolerance": true
+        },
+        "R1": {
+          "fitted_element": "R2",
+          "nominal": 1000.0,
+          "fitted": 977.039698323106,
+          "relative_error": -0.022960301676894,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE2",
+          "nominal": 1e-06,
+          "fitted": 9.913120224641795e-07,
+          "relative_error": -0.008687977535820512,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 7.187407029458449e-07,
+        "R1": 10.535828475763696,
+        "CPE1.Q": 0.00021341613327480018,
+        "CPE1.n": 0.843783534325798
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-3kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0005210678113849158,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 22,
+        "ranked": 25,
+        "delta_aicc": 175.17212552470664,
+        "relative_rmse": 0.0016116053608057868
+      },
+      "rmse_ratio_constructed_over_selected": 3.092889880344738,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 100.57908018396624,
+          "relative_error": 0.005790801839662407,
+          "within_tolerance": true
+        },
+        "R1": {
+          "fitted_element": "R2",
+          "nominal": 1000.0,
+          "fitted": 986.9601606910002,
+          "relative_error": -0.013039839308999879,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE2",
+          "nominal": 1e-06,
+          "fitted": 9.89092723360231e-07,
+          "relative_error": -0.010907276639768981,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 2.3802816087548573e-07,
+        "R1": 0.5596733110955152,
+        "CPE1.Q": 0.00015537463441106817,
+        "CPE1.n": 0.9999999985591344
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-3kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.00045399643616493123,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 23,
+        "ranked": 26,
+        "delta_aicc": 202.9813133380892,
+        "relative_rmse": 0.001617340382047962
+      },
+      "rmse_ratio_constructed_over_selected": 3.562451713740771,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 100.55853744146077,
+          "relative_error": 0.005585374414607713,
+          "within_tolerance": true
+        },
+        "R1": {
+          "fitted_element": "R2",
+          "nominal": 1000.0,
+          "fitted": 987.1029587242775,
+          "relative_error": -0.012897041275722443,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE2",
+          "nominal": 1e-06,
+          "fitted": 9.904060742884303e-07,
+          "relative_error": -0.009593925711569695,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 3.170951089396867e-07,
+        "R1": 0.4110741663758738,
+        "CPE1.Q": 0.00017891112348870366,
+        "CPE1.n": 1.0024842584340568
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-47kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0032310740494226695,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 21,
+        "ranked": 26,
+        "delta_aicc": 71.00292353738882,
+        "relative_rmse": 0.007020331446404268
+      },
+      "rmse_ratio_constructed_over_selected": 2.1727547369762896,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 92.42166930866767,
+          "relative_error": -0.07578330691332325,
+          "within_tolerance": false
+        },
+        "R1": {
+          "fitted_element": "R2",
+          "nominal": 1000.0,
+          "fitted": 988.0444350362752,
+          "relative_error": -0.01195556496372474,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE2",
+          "nominal": 1e-06,
+          "fitted": 1.0001007053096198e-06,
+          "relative_error": 0.0001007053096198085,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 5.499910766875327e-06,
+        "R1": 8.186958283628378,
+        "CPE1.Q": 1.4413326698143702e-08,
+        "CPE1.n": 1.1737295490647732
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "sin-protoboard",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "R0-L0-p(R1,CPE1)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.0014257363402114804,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 26,
+        "ranked": 30,
+        "delta_aicc": 48.512344067708,
+        "relative_rmse": 0.001942935620328314
+      },
+      "rmse_ratio_constructed_over_selected": 1.3627594145773945,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 100.0,
+          "fitted": 100.66477055222617,
+          "relative_error": 0.006647705522261793,
+          "within_tolerance": true
+        },
+        "R1": {
+          "fitted_element": "R1",
+          "nominal": 1000.0,
+          "fitted": 988.7343606093401,
+          "relative_error": -0.011265639390659832,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "CPE1",
+          "nominal": 1e-06,
+          "fitted": 9.909428434385663e-07,
+          "relative_error": -0.009057156561433577,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 3.59515466026239e-07
+      }
+    },
+    {
+      "population": "D2",
+      "spectrum": "hiadac-2-wire",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+      "state": "predictively_equivalent",
+      "selected_relative_rmse": 0.010394802096750632,
+      "constructed_in_ranking": null,
+      "rmse_ratio_constructed_over_selected": null,
+      "nominal_elements_in_selection": {},
+      "other_parameters_of_selection": {
+        "R0": 479.5004981439913,
+        "R1": 3497804592.5406604,
+        "CPE1.Q": 1.8386339480897776e-10,
+        "CPE1.n": 1.004555797849551,
+        "R2": 11209619748.41386,
+        "CPE2.Q": 1.0105209828687541e-09,
+        "CPE2.n": 0.9860109855922164
+      }
+    },
+    {
+      "population": "D2",
+      "spectrum": "hiadac-3-wire",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+      "state": "parameters_not_identifiable",
+      "selected_relative_rmse": 0.001522008985407844,
+      "constructed_in_ranking": null,
+      "rmse_ratio_constructed_over_selected": null,
+      "nominal_elements_in_selection": {},
+      "other_parameters_of_selection": {
+        "R0": 338.98530956775596,
+        "R1": 3675286500.9141183,
+        "CPE1.Q": 1.8363993613545459e-10,
+        "CPE1.n": 0.999785819525904,
+        "R2": 11193776921.983381,
+        "C2": 1.0392534933319418e-09
+      }
+    },
+    {
+      "population": "D2",
+      "spectrum": "pulse-excitation",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "selected": null,
+      "state": "data_invalid",
+      "selected_relative_rmse": null,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)-p(R2,C2)",
+        "rank": 3,
+        "ranked": 29,
+        "delta_aicc": 0.8473087650250619,
+        "relative_rmse": 0.20072273022569745
+      },
+      "rmse_ratio_constructed_over_selected": null,
+      "nominal_elements_in_selection": {},
+      "other_parameters_of_selection": {}
+    },
+    {
+      "population": "D3",
+      "spectrum": "diode-0v",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "R0-L0-p(R1,C1)",
+      "state": "predictively_equivalent",
+      "selected_relative_rmse": 0.009760879760753143,
+      "constructed_in_ranking": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 9,
+        "ranked": 34,
+        "delta_aicc": 9.745478754903871,
+        "relative_rmse": 0.019490427203780098
+      },
+      "rmse_ratio_constructed_over_selected": 1.996790010891009,
+      "nominal_elements_in_selection": {
+        "R0": {
+          "fitted_element": "R0",
+          "nominal": 1000.0,
+          "fitted": 1002.528527783049,
+          "relative_error": 0.002528527783048906,
+          "within_tolerance": true
+        },
+        "C1": {
+          "fitted_element": "C1",
+          "nominal": 9.991e-07,
+          "fitted": 9.917456982061965e-07,
+          "relative_error": -0.007360926627768549,
+          "within_tolerance": true
+        }
+      },
+      "other_parameters_of_selection": {
+        "L0": 0.00011065632526814656,
+        "R1": 2924960.9102212037
+      }
+    }
+  ]
+}

@@ -1,0 +1,1023 @@
+{
+  "test": "test-5",
+  "engine_binary_sha256": "79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5",
+  "opened_at": "2026-11-09T14:23:31+00:00",
+  "passed": false,
+  "gates": {
+    "P1_top1_match": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.2588329669680317
+      ],
+      "gate": ">= 75%",
+      "pass": false
+    },
+    "P2_top5_contains": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.2588329669680317
+      ],
+      "gate": "all",
+      "pass": false
+    },
+    "P3_false_certainty": {
+      "count": 0,
+      "n": 11,
+      "gate": "none",
+      "pass": true
+    },
+    "P4_noise_free_flag": {
+      "count": 0,
+      "n": 11,
+      "gate": "none",
+      "pass": true
+    }
+  },
+  "by_population": {
+    "D1": {
+      "spectra": 8,
+      "top1_match": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "top1_match_ignoring_series_inductance": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "top5_contains": {
+        "k": 0,
+        "n": 8,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.32440756488388023
+        ]
+      },
+      "resolved": 0,
+      "states": {
+        "parameters_not_identifiable": 8
+      },
+      "canonical_top1_stable_11": 4,
+      "raw_top5_stable_11": 3
+    },
+    "D2": {
+      "spectra": 3,
+      "top1_match": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "top1_match_ignoring_series_inductance": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "top5_contains": {
+        "k": 0,
+        "n": 3,
+        "rate": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "resolved": 0,
+      "states": {
+        "predictively_equivalent": 1,
+        "parameters_not_identifiable": 1,
+        "data_invalid": 1
+      },
+      "canonical_top1_stable_11": 3,
+      "raw_top5_stable_11": 2
+    },
+    "D3": {
+      "spectra": 1,
+      "top1_match": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "top1_match_ignoring_series_inductance": {
+        "k": 1,
+        "n": 1,
+        "rate": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "top5_contains": {
+        "k": 0,
+        "n": 1,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      },
+      "resolved": 0,
+      "states": {
+        "predictively_equivalent": 1
+      },
+      "canonical_top1_stable_11": 1,
+      "raw_top5_stable_11": 0
+    }
+  },
+  "spectra": [
+    {
+      "population": "D1",
+      "spectrum": "r-10kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+      "top5": [
+        "R0-p(R1,CPE1)-p(R2,C2)",
+        "R0-p(R1,CPE1)-Ws1",
+        "R0-p(R1,CPE1)-G1",
+        "R0-p(R1,CPE1)-p(R2,CPE2)",
+        "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.000509869595759008,
+      "top1_relative_rmse": 0.0008645609130273628,
+      "top1_has_inductance": false,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "C2": {
+          "identifiable": false,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": true,
+      "raw_top5_mean_jaccard": 1.0,
+      "seconds_primary": 105.47677786200074
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-10kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+      "top5": [
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+        "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+        "R0-p(R1,CPE1)-p(R2,C2)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.000529728780516413,
+      "top1_relative_rmse": 0.0006383966723653442,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "L0": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R3": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE3.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE3.n": {
+          "identifiable": false,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": false,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": true,
+      "raw_top5_mean_jaccard": 1.0,
+      "seconds_primary": 188.02364968101028
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-1kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "top5": [
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "L0-R0-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "L0-R0-p(R1,CPE1)",
+        "R0-p(R1,CPE1)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.0002556472083501411,
+      "top1_relative_rmse": 0.0003955878458264049,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "L0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": false,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": false,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(C,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(C,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(C,R)-p(CPE,R)",
+        "L-R-p(C,R)-p(CPE,R)",
+        "L-R-p(C,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.7878787878787878,
+      "seconds_primary": 153.40365038998425
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-1kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "top5": [
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "L0-R0-p(R1,CPE1)",
+        "R0-p(R1,CPE1)",
+        "R0-p(R1,C1)-p(R2,C2)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.00023499716658155148,
+      "top1_relative_rmse": 0.0003428250788234923,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "L0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": false,
+          "at_bound": true
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": true,
+      "raw_top5_mean_jaccard": 1.0,
+      "seconds_primary": 114.69988149701385
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-3kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "top5": [
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "R0-p(CPE1,R1-G1)",
+        "L0-R0-p(R1,CPE1)",
+        "R0-p(R1,CPE1)-p(R2,C2)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.0003060897261283996,
+      "top1_relative_rmse": 0.0005210678113849158,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "L0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": false,
+          "at_bound": true
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": true,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.8181818181818182,
+      "seconds_primary": 69.06753946497338
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-3kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "top5": [
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "L0-R0-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "L0-R0-p(R1,CPE1)",
+        "R0-p(R1,CPE1)-p(R2,C2)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.0002464336761340444,
+      "top1_relative_rmse": 0.00045399643616493123,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "L0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": false,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": false,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,G-R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,G-R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,G-R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.637012987012987,
+      "seconds_primary": 114.5036201570183
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-47kohm",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+      "top5": [
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "R0-p(R1,CPE1)-p(R2,C2)",
+        "R0-p(R1,CPE1)-Ws1"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.0027549671268232963,
+      "top1_relative_rmse": 0.0032310740494226695,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "L0": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": true,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": false,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "L-R-p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.6727272727272727,
+      "seconds_primary": 146.7545944849844
+    },
+    {
+      "population": "D1",
+      "spectrum": "sin-protoboard",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "R0-L0-p(R1,CPE1)",
+      "top5": [
+        "R0-L0-p(R1,CPE1)",
+        "R0-L0-p(R1,C1)-p(R2,C2)",
+        "R0-p(CPE1,R1-G1)",
+        "R0-p(R1,CPE1)-p(R2,C2)",
+        "R0-L0-p(R1,CPE1)-p(R2,C2)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.0009902468628627818,
+      "top1_relative_rmse": 0.0014257363402114804,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "L0": {
+          "identifiable": false,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)",
+        "L-R-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.8545454545454545,
+      "seconds_primary": 124.97378637100337
+    },
+    {
+      "population": "D2",
+      "spectrum": "hiadac-2-wire",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+      "top5": [
+        "R0-p(R1,CPE1)-p(R2,CPE2)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "R0-p(R1,CPE1)-p(R2,C2)",
+        "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+        "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "predictively_equivalent",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.0057508106961454905,
+      "top1_relative_rmse": 0.010394802096750632,
+      "top1_has_inductance": false,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE2.n": {
+          "identifiable": true,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)",
+        "p(CPE,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.8303030303030302,
+      "seconds_primary": 160.83285039901966
+    },
+    {
+      "population": "D2",
+      "spectrum": "hiadac-3-wire",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+      "top5": [
+        "R0-p(R1,CPE1)-p(R2,C2)",
+        "R0-p(R1,CPE1)-p(R2,CPE2)",
+        "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+        "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "parameters_not_identifiable",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.001119544518353761,
+      "top1_relative_rmse": 0.001522008985407844,
+      "top1_has_inductance": false,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.Q": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "CPE1.n": {
+          "identifiable": false,
+          "at_bound": true
+        },
+        "R2": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "C2": {
+          "identifiable": true,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)",
+        "p(C,R)-p(CPE,R)"
+      ],
+      "raw_top5_stable_11": true,
+      "raw_top5_mean_jaccard": 1.0,
+      "seconds_primary": 112.10256989800837
+    },
+    {
+      "population": "D2",
+      "spectrum": "pulse-excitation",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "selected": null,
+      "top5": [
+        "R0-p(R1,C1)",
+        "R0-p(R1,CPE1)",
+        "R0-p(R1,C1)-p(R2,C2)",
+        "R0-p(CPE1,R1-W1)",
+        "R0-p(R1,CPE1)-W1"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": false,
+      "top5_contains": false,
+      "state": "data_invalid",
+      "resolved": false,
+      "answered": false,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "conditional_pass",
+      "lin_kk_relative_rms": 0.13014623784609158,
+      "top1_relative_rmse": null,
+      "top1_has_inductance": false,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {},
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "raw_top5_stable_11": true,
+      "raw_top5_mean_jaccard": 1.0,
+      "seconds_primary": 122.03835699899355
+    },
+    {
+      "population": "D3",
+      "spectrum": "diode-0v",
+      "constructed": "R0-p(R1,C1)",
+      "selected": "R0-L0-p(R1,C1)",
+      "top5": [
+        "R0-L0-p(R1,C1)",
+        "R0-L0-p(R1,CPE1)",
+        "R0-L0-p(R1,C1)-W1",
+        "R0-L0-p(R1,CPE1)-W1",
+        "R0-L0-p(R1,C1)-G1"
+      ],
+      "top1_match": false,
+      "top1_match_ignoring_series_inductance": true,
+      "top5_contains": false,
+      "state": "predictively_equivalent",
+      "resolved": false,
+      "answered": true,
+      "noise_free_flag": false,
+      "false_certainty": false,
+      "lin_kk_status": "pass",
+      "lin_kk_relative_rms": 0.006614597501897177,
+      "top1_relative_rmse": 0.009760879760753143,
+      "top1_has_inductance": true,
+      "extra_series_resistance": {},
+      "parameter_recovery": {},
+      "parameter_states": {
+        "R0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "L0": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "R1": {
+          "identifiable": true,
+          "at_bound": false
+        },
+        "C1": {
+          "identifiable": true,
+          "at_bound": false
+        }
+      },
+      "canonical_top1_stable_11": true,
+      "canonical_top1_by_seed": [
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)",
+        "L-R-p(C,R)"
+      ],
+      "raw_top5_stable_11": false,
+      "raw_top5_mean_jaccard": 0.8303030303030302,
+      "seconds_primary": 54.80554376397049
+    }
+  ]
+}

@@ -27,6 +27,8 @@ SETS = (
     "prospective-test",
     "prospective-test-2",
     "test-3",
+    "test-4",
+    "test-5",
 )
 PIN_KEYS = ("manifest_sha256", "sealed_manifest_sha256", "sealed_sha256")
 
