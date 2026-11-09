@@ -153,8 +153,9 @@ The **certified positive relation (CPR)** is the number of answered spectra whos
 The CPR counts identity, canonical equivalence, indistinguishability or
 certified dominance; only the dominance clause requires both fits to be
 certified. The historical rule adds dominance without that certification
-filter. It is sensitivity A; the certified rate is a secondary reference
-diagnostic under the multimodel scope of this paper. Both are reported together.
+filter and is reported only as a sensitivity analysis. The certified rate is a
+secondary reference diagnostic under the multimodel scope of this paper. Both
+are reported together.
 
 ### Selection/reference 2 × 2
 
@@ -352,7 +353,12 @@ prediction study with six splitting schemes and 1 024 starts:
 ## S12. External tools
 
 The controls use `impedance.py` [@murbach2020], `pyimpspec`
-[@yrjana2022pyimpspec] and AutoEIS [@zhang2023autoeis; @sadeghi2025autoeis].
+[@yrjana2022pyimpspec] and AutoEIS [@zhang2023autoeis; @sadeghi2025autoeis]. They answer
+three questions, and none is a performance ranking: whether the element equations are right
+(`pyimpspec`), whether the fit of a given circuit is right (all three tools, same circuit and
+data), and how much the ranking rule changes the answer (harmonised track). The native-workflow
+and equal-CPU rows test operational compatibility only, because each tool uses its own
+library, rule and budget, and AutoEIS cannot express the W, Wo, Ws and Gerischer families.
 The comparison summaries are in `paper/evidence/external_controls/`.
 `impedance.py` same-topology audit, 48 synthetic spectra: median relative
 RSS 3.111e-5 both sides, median Lin-KK 0.0040 both sides, median parameter
@@ -784,7 +790,13 @@ $$
 where $p$ is the fraction of sign changes of the Lin-KK residuals (`crates/eis-fit/src/kk/mod.rs`,
 `EFFECTIVE_FRACTION_FLOOR`); $f = 1$ on a noise-free spectrum, whose RSS is floored at a relative
 residual of $10^{-5}$ per observation (`NOISE_FREE_RANKING_FLOOR`). The small-sample correction
-keeps the nominal $n$. The drift regressor of Lin-KK is $t_k \hat Z_k$, with $t_k$ the sweep
+keeps the nominal $n$. This is the QAICc of Burnham and Anderson with variance-inflation
+factor $\hat c = 1/f$. The estimator follows from Sheppard's formula for a bivariate normal
+pair [@sheppard1899]: for a stationary Gaussian AR(1) process with lag-one correlation $\rho$,
+two consecutive residuals change sign with probability $p = 1/2 - \arcsin(\rho)/\pi$, so
+$\rho = \cos(\pi p)$, and $(1-\rho)/(1+\rho)$ is the effective fraction of independent
+observations of that process. The Lin-KK residuals are used because they do not depend on the
+candidate, so one $\hat c$ serves every candidate. The drift regressor of Lin-KK is $t_k \hat Z_k$, with $t_k$ the sweep
 position of point $k$; drift is detected when its F statistic exceeds 15 (`SWEEP_DRIFT_F`) and the
 relative change exceeds 2.5 % (`SWEEP_DRIFT_FRACTION`). A spectrum is noise-free when its Lin-KK
 residual is below $10^{-5}$, or when it has at least 20 points, a residual below
@@ -834,9 +846,17 @@ engine. The start budget has no adaptive rule: 512 starts reproduce the 1 024-st
 93.5 % of 1 000 spectrum–seed pairs (`paper/evidence/seed_budget/summary.json`), and the
 engine keeps the fixed budget.
 
-## S20. Neighbourhood search and nesting-consistent fitting
+## S20. Candidate sources, neighbourhood search and nesting-consistent fitting
 
-**Neighbourhood search.** After the library is fitted, a neighbourhood search fits the circuits one edit away from the three best distinct models and from the best model carrying a diffusion element. An edit replaces an element by its in-band limit or by a physically related element (`W`, `Wo`, `Ws` and `G` among themselves, `C` to `CPE`), removes an element, a branch or a whole arc, or adds a series inductance or a Warburg tail. Every neighbour is warm-started from its parent's optimum. A reduction is proposed only when, with the replaced element matched to the parent inside the band, it reproduces the parent within twice the parent's relative RMSE at every frequency. A neighbour must beat its parent by Akaike evidence (ΔAICc ≥ 2), and one that adds a diffusion element must beat it by more than the parsimony window. At the end of the search, a neighbour is kept only if it also beats the best library model by ΔAICc ≥ 2. The search therefore changes the answer only when it finds evidence beyond the library, never inside its tie.
+**Candidate sources.** The literature shapes always include a charge-transfer arc with a Warburg
+or a Gerischer element, both in series (`R0-p(R1,CPE1)-W1`, `R0-p(R1,CPE1)-G1`) and in the
+classical Randles arrangement with the diffusion element in the faradaic branch
+(`R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-G1)`), and the two-arc circuit with a finite-length Warburg
+tail, `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`. When at least two of the lowest-frequency fifth of the
+points are inductive (above 1 % of the largest capacitive $|Z''|$), two adsorption-loop circuits
+are added. An optional machine-learning proposal can add candidates but never remove them.
+
+**Neighbourhood search.** After the library is fitted, a neighbourhood search fits the circuits one edit away from the three best distinct models and from the best model carrying a diffusion element. An edit replaces an element by its in-band limit or by a physically related element (`W`, `Wo`, `Ws` and `G` among themselves, `C` to `CPE`), removes an element, a branch or a whole arc, or adds a series inductance or a Warburg tail. Every neighbour is warm-started from its parent's optimum, with 256 random starts beside the warm start instead of 1 024. A reduction is proposed only when, with the replaced element matched to the parent inside the band, it reproduces the parent within twice the parent's relative RMSE at every frequency. A neighbour must beat its parent by Akaike evidence (ΔAICc ≥ 2), and one that adds a diffusion element must beat it by more than the parsimony window. At the end of the search, a neighbour is kept only if it also beats the best library model by ΔAICc ≥ 2. The search therefore changes the answer only when it finds evidence beyond the library, never inside its tie.
 
 **Nesting-consistent fitting.** A circuit B contains a circuit A when one edit (removing an element or a whole arc and merging the series resistances left behind) turns B into A. At the global optimum B then fits at least as well as A, and the weighted RSS of equation (1) of the main text of two fits of the same points is directly comparable, so
 

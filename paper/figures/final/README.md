@@ -5,12 +5,12 @@
 
 | file | sha256 |
 | --- | --- |
-| `fig01_framework.svg` | `8a31f90833fcef98…` |
-| `fig01_framework.pdf` | `9071f331eed45cee…` |
-| `fig01_framework.png` | `fd3814c5d026b200…` |
-| `fig02_stability.svg` | `b72c3cc2d361feac…` |
-| `fig02_stability.pdf` | `bef554d9ee77fda5…` |
-| `fig02_stability.png` | `6153054be010a045…` |
+| `fig01_framework.svg` | `358dfe88def42944…` |
+| `fig01_framework.pdf` | `1c7e98de88e30d8e…` |
+| `fig01_framework.png` | `c36f6eb939927079…` |
+| `fig02_stability.svg` | `890af503d0863d39…` |
+| `fig02_stability.pdf` | `afc2261778f5d184…` |
+| `fig02_stability.png` | `d995e9c16b967cab…` |
 | `fig03_quadrant.svg` | `14a337d7319499f4…` |
 | `fig03_quadrant.pdf` | `03df57063ad2229e…` |
 | `fig03_quadrant.png` | `4da4a3cdb1be1bf6…` |

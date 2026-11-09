@@ -91,20 +91,21 @@ def fig01_architecture() -> None:
         ("Train sufficiency (structural + warning)", BLUE, "train only"),
         ("DRT and candidate generation", BLUE, "train only"),
         ("Multistart fit (1 024 starts)", BLUE, "train only"),
-        ("Certification and AICc ranking", BLUE, "train only"),
+        ("Certification and effective-AICc ranking", BLUE, "train only"),
         ("Raw Top-5 (canonical unique)", BLUE, "train only"),
         ("Prediction on held-out points", PURPLE, "test only"),
         ("Identifiability, decision state, report", ORANGE, "audit"),
     )
     checks = (
-        ("Does the measurement fail QC or the Lin-KK test?", "DataInvalid"),
+        ("Does the measurement fail QC or Lin-KK, or drift?", "DataInvalid"),
         ("Is the training subset too small or too sparse?", "TrainSubsetInsufficient"),
         ("No certified candidate, or best fit above the limit?", "LibraryInsufficient"),
         ("Did too many seed runs fail to resolve?", "OptimizationUnresolved"),
-        ("Do the Top-5 predictions spread beyond the limit?", "PredictionUnstable"),
+        ("Do supported topologies spread beyond the limit?", "PredictionUnstable"),
         ("Is a parameter of the primary model not identifiable?", "ParametersNotIdentifiable"),
-        ("Within ΔAICc 8, do some models identify and others not?", "TopologyDependent"),
-        ("Do models compete but predict alike in the band?", "PredictivelyEquivalent"),
+        ("In the support set, do some identify and others not?", "TopologyDependent"),
+        ("Do supported topologies predict alike in the band?", "PredictivelyEquivalent"),
+        ("Are the residuals serially correlated?", "NoiseCorrelated"),
     )
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 7.4), gridspec_kw={"width_ratios": [1, 1.25]})
     ax.set_xlim(0, 10)
@@ -135,7 +136,7 @@ def fig01_architecture() -> None:
     box = 0.5
     for index, (question, state) in enumerate(checks):
         y = rows - index - 1 + 0.25
-        color = ORANGE if index < 7 else GREY
+        color = GREY if state == "PredictivelyEquivalent" else ORANGE
         bx.add_patch(FancyBboxPatch((0.1, y), 5.6, box, boxstyle="round,pad=0.04",
                                     linewidth=0.9, edgecolor=GREY, facecolor="white"))
         bx.text(2.9, y + box / 2, f"{index + 1}. {question}", ha="center", va="center", fontsize=6.0)
@@ -151,7 +152,7 @@ def fig01_architecture() -> None:
     y = rows - len(checks) - 1 + 0.25
     bx.add_patch(FancyBboxPatch((0.1, y), 5.6, box, boxstyle="round,pad=0.04",
                                 linewidth=0.9, edgecolor=GREEN, facecolor="white"))
-    bx.text(2.9, y + box / 2, "Passes all eight validity checks", ha="center", va="center", fontsize=6.0)
+    bx.text(2.9, y + box / 2, "Passes all nine validity checks", ha="center", va="center", fontsize=6.0)
     bx.annotate("", xy=(6.55, y + box / 2), xytext=(5.78, y + box / 2),
                 arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=0.8))
     bx.add_patch(FancyBboxPatch((6.6, y), 3.3, box, boxstyle="round,pad=0.04",
@@ -202,7 +203,7 @@ def fig02_stability() -> None:
     counts = [top1, raw_top5, production_top5]
     bars = ax.bar(["Top-1\n(selected model)", "raw Top-5\n(five models)", "production\nTop-5"],
                   [pct(c / n) for c in counts], color=[BLUE, ORANGE, GREEN])
-    ax.set_ylim(0, 60)
+    ax.set_ylim(0, 100)
     ax.set_ylabel(f"spectra, same in all 20 seeds (%, n = {n})")
     for bar, c in zip(bars, counts):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.5, f"{c}/{n}", ha="center", fontsize=6)
