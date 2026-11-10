@@ -314,7 +314,7 @@ fn analyze_pass(
                     max_elements: config.max_elements,
                     disabled_sources: config.disabled_sources.clone(),
                     extended_diffusion: config.extended_diffusion,
-                    ideal_two_arc: config.instrument_accuracy > 0.0,
+                    ideal_two_arc: config.ideal_reserve(),
                 },
             )
         } else {
@@ -340,7 +340,7 @@ fn analyze_pass(
             pool.explore_neighbourhood(&context);
         }
         if config.candidates.is_empty()
-            && accuracy::resolves_below_accuracy(&lin_kk, config.instrument_accuracy)
+            && accuracy::resolves_below_accuracy(&lin_kk, config.accuracy_rule())
         {
             pool.fit_accuracy_submodels(&context);
         }
@@ -360,7 +360,7 @@ fn analyze_pass(
     let candidate_refs = successful_pairs(&candidates, &fits);
     let mut ranked = rank_candidates(&candidate_refs, false, config.decision.parsimony_delta_aicc);
     let accuracy_selection = (config.mode != AnalysisMode::Diagnose)
-        .then(|| accuracy::accuracy_reduction(&mut ranked, &lin_kk, config.instrument_accuracy))
+        .then(|| accuracy::accuracy_reduction(&mut ranked, &lin_kk, config.accuracy_rule()))
         .flatten();
     if let Some(selection) = &accuracy_selection {
         warnings.push(selection.warning());

@@ -30,6 +30,12 @@ With the mode on, the ideal two-arc network `R0-p(R1,C1)-p(R2,C2)` also keeps
 a reserved candidate slot: the DRT does not always resolve two blocks (a GΩ
 coating defeats it).
 
+The mode therefore combines two interventions, the accuracy-aware selection
+rule and the ideal-network reserve candidate. `--accuracy-parts rule` or
+`--accuracy-parts reserve` runs one of them alone (an ablation; the default is
+both). The accuracy is a declared generic floor, not the specification of the
+instrument that made the measurement.
+
 ## What it does
 
 1. **Submodels.** The submodels of the current AICc winner are enumerated:

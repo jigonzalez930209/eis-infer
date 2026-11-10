@@ -184,6 +184,26 @@ pub(crate) enum EffectiveSampleArg {
     Off,
 }
 
+#[derive(Clone, Copy, Debug, ValueEnum)]
+pub(crate) enum AccuracyPartsArg {
+    /// The selection rule and the reserved ideal candidate.
+    Both,
+    /// The accuracy-aware selection rule only.
+    Rule,
+    /// The reserved ideal two-arc candidate only.
+    Reserve,
+}
+
+impl From<AccuracyPartsArg> for eis_pipeline::config::AccuracyParts {
+    fn from(value: AccuracyPartsArg) -> Self {
+        match value {
+            AccuracyPartsArg::Both => Self::Both,
+            AccuracyPartsArg::Rule => Self::Rule,
+            AccuracyPartsArg::Reserve => Self::Reserve,
+        }
+    }
+}
+
 impl From<EffectiveSampleArg> for eis_pipeline::config::EffectiveSample {
     fn from(value: EffectiveSampleArg) -> Self {
         match value {
@@ -380,6 +400,10 @@ pub(crate) enum Cmd {
         /// as `--instrument-accuracy=0.002`.
         #[arg(long, num_args = 0..=1, require_equals = true, default_missing_value = "0.003")]
         instrument_accuracy: Option<f64>,
+        /// Ablation of the instrument-accuracy mode: run only its selection
+        /// rule or only its reserved ideal candidate (default: both).
+        #[arg(long, value_enum)]
+        accuracy_parts: Option<AccuracyPartsArg>,
         /// When the information criteria count only the effective sample
         /// size estimated from the serial correlation of the Lin-KK residuals
         /// (default: always).

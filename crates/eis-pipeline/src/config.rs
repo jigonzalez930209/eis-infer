@@ -134,6 +134,11 @@ pub struct AnalysisConfig {
     /// is not serialised, so the default configuration hash is unchanged.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub instrument_accuracy: f64,
+    /// Which of the mode's two interventions run, for an ablation: the
+    /// accuracy-aware selection rule, the reserved ideal two-arc candidate, or
+    /// both (the default, not serialised).
+    #[serde(default, skip_serializing_if = "AccuracyParts::is_both")]
+    pub accuracy_parts: AccuracyParts,
     /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`): their library tier, their neighbourhood moves, and their use
     /// in the explicit candidate set and the reference circuit. Off by
@@ -226,6 +231,7 @@ impl AnalysisConfig {
             nominal_small_sample: true,
             profile_primary: true,
             instrument_accuracy: 0.0,
+            accuracy_parts: AccuracyParts::Both,
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,
@@ -284,6 +290,41 @@ fn default_neighbour_starts() -> usize {
 
 fn default_effective_fraction_floor() -> f64 {
     eis_fit::kk::EFFECTIVE_FRACTION_FLOOR
+}
+
+/// The interventions of the instrument-accuracy mode.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AccuracyParts {
+    /// The selection rule and the reserved ideal candidate.
+    #[default]
+    Both,
+    /// The accuracy-aware selection rule only.
+    Rule,
+    /// The reserved ideal two-arc candidate only.
+    Reserve,
+}
+
+impl AccuracyParts {
+    fn is_both(&self) -> bool {
+        *self == Self::Both
+    }
+}
+
+impl AnalysisConfig {
+    /// The accuracy the selection rule applies (0 when the rule is off).
+    pub fn accuracy_rule(&self) -> f64 {
+        if self.accuracy_parts == AccuracyParts::Reserve {
+            0.0
+        } else {
+            self.instrument_accuracy
+        }
+    }
+
+    /// Whether the ideal two-arc network keeps a reserved candidate slot.
+    pub fn ideal_reserve(&self) -> bool {
+        self.instrument_accuracy > 0.0 && self.accuracy_parts != AccuracyParts::Rule
+    }
 }
 
 /// When the effective sample size enters the information criteria.
