@@ -1,10 +1,12 @@
 <script setup lang="ts">
 // The decision cascade: the rules are tried in order and the first that
-// matches names the state. Three example spectra fall through it.
+// matches names the state. Rules 1–9 are the validity axis (a run that passes
+// them is Resolved); 10–12 are the consensus axis. Three example spectra fall
+// through it.
 const cycle = 15;
 const at = (t: number) => (t / cycle).toFixed(4);
 const gates = [
-  ["DataInvalid", "QC unusable or Lin-KK fail"],
+  ["DataInvalid", "QC, Lin-KK or drift fails"],
   ["TrainSubsetInsufficient", "split left too little"],
   ["LibraryInsufficient", "no certified fit ≤ 0.10"],
   ["OptimizationUnresolved", "seeds disagree > 5 %"],
@@ -12,15 +14,16 @@ const gates = [
   ["ParametersNotIdentifiable", "primary not identifiable"],
   ["TopologyDependent", "mixed inside ΔAICc ≤ 8"],
   ["PredictivelyEquivalent", "competitors agree"],
+  ["NoiseCorrelated", "residuals correlated"],
   ["NoConsensus", "modal top-1 < 0.50"],
   ["AmbiguousSelection", "modal top-1 < 0.80"],
   ["StableSelection", "modal top-1 ≥ 0.80"],
 ];
 const rowY = (i: number) => 22 + i * 21.5;
 const examples = [
-  { stop: 0, facts: ["Lin-KK: structured residuals", "runs z = −3.9"] },
+  { stop: 0, facts: ["Lin-KK: drift during the sweep", "F = 41 > 15"] },
   { stop: 6, facts: ["Top-1 identifiable", "a supported rival is not"] },
-  { stop: 10, facts: ["every check passed", "modal top-1 = 0.91"] },
+  { stop: 11, facts: ["every check passed", "modal top-1 = 0.91"] },
 ];
 const slot = cycle / examples.length;
 const track = (() => {
@@ -105,7 +108,7 @@ const highlight = (k: number) => {
       />
     </circle>
     <text x="400" y="40" class="small">first matching rule wins;</text>
-    <text x="400" y="54" class="small">rules 9–11 need several seeds</text>
+    <text x="400" y="54" class="small">rules 10–12 need several seeds</text>
     <text x="400" y="68" class="small">
       (the consensus axis, eis multiseed)
     </text>

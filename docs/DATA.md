@@ -109,28 +109,30 @@ The split is a validation device, not a measurement. The quality report is
 always computed on the full ingested spectrum, so removing points on purpose
 cannot be reported as missing frequencies or robust outliers.
 
-## 5. Confirmation and final-test sets
+## 5. Re-evaluation sets and sealed tests
 
-The closed evaluation sets are never reused as confirmation. The decision column
-is the build that opened each set; the last column is the final engine, under
-which the four sets are re-evaluation sets (the first set, A, B and C of the
-manuscript).
+Closed evaluation sets are never reused as confirmation. The values are those of
+the released engine (`paper/results_registry.json`).
 
-| set | n | state | decision when opened | final engine |
+| set | n | opening record | role | report coverage |
 | --- | ---: | --- | --- | --- |
-| First confirmation | 150 | `opened-first-confirmation` | NO-GO, coverage 86.7 % | 97.3 % (146/150) |
-| Diagnostic replay | 150 | diagnostic only | not promotional, coverage 150/150 | – |
-| Corrected set A | 150 | `opened-corrected-1` | NO-GO, coverage 54.7 % | 96.7 % (145/150) |
-| Corrected set B | 150 | `opened-corrected-2` | GO, coverage 96.0 % | 96.7 % (145/150) |
-| Sealed final test (set C) | 100 | `opened-sealed-final-test` | GO, coverage 96.0 % | 96.0 % (96/100) |
-| First prospective sample | 100 | `prospective-test-opened` | NO-GO, coverage 70.0 % | replay 69.0 % (69/100) |
-| Prospective sealed test | 100 | `prospective-test-2-opened` | NO-GO, coverage 72.0 % (final engine) | 72.0 % (72/100) |
+| First re-evaluation set | 150 | `first-confirmation-opened.json` | development estimate | 97.3 % (146/150) |
+| Re-evaluation set A | 150 | `confirmation-set-a-opened.json` | development estimate | 96.7 % (145/150) |
+| Re-evaluation set B | 150 | `confirmation-set-b-opened.json` | development estimate | 96.7 % (145/150) |
+| Re-evaluation set C | 100 | `sealed-final-test-opened.json` | development estimate | 96.0 % (96/100) |
+| Sealed test, part S | 330 synthetic | `test-4-opened.json` | prospective | verdict precision (Table 5) |
+| Sealed test, part M | 150 measured | `test-4-opened.json` | prospective, known banks | 97.3 % (146/150) |
+| Sealed test, part U | 150 measured | `test-4-opened.json` | prospective, known banks | 76.0 % (114/150) |
+| Physical-circuit test | 12 measured | `test-5-opened.json` | prospective stress test | gates P1 and P2 fail |
 
-The manifests and opening records are in `paper/manifests/`. The first
-confirmation, corrected set A, corrected set B and the sealed final test are
-pairwise disjoint; every opened spectrum is excluded from the later sets. The
-summaries and per-spectrum tables are in `paper/evidence/`. The sealed final
-test was opened once, after the second corrected GO, and is not reusable.
+The manifests and opening records are in `paper/manifests/`, with the protocols
+in `paper/protocols/`. The four re-evaluation sets are pairwise disjoint and
+were opened while the engine was developed; 23 of their spectra were used to
+tune it, and they are reported with and without them. The sealed test was
+committed and pushed before the engine was built and opened once. The records of
+the earlier frozen samples (`prospective-test`, `prospective-test-2`, `test-3`)
+stay in the same directory. The summaries and per-spectrum tables are in
+`paper/evidence/`.
 
 ## 6. Leakage rules
 
@@ -142,7 +144,7 @@ test was opened once, after the second corrected GO, and is not reusable.
 - The final test is opened once. A bug creates a new version and a new test;
   the opened set is not re-scored.
 - Every licensed bank participated in the corpus-wide descriptive pass at the
-  aggregate level. The corrected sets exclude every individually opened spectrum,
+  aggregate level. The re-evaluation sets exclude every individually opened spectrum,
   but they do not claim a virgin bank.
 
 ## 7. Manifests and evidence

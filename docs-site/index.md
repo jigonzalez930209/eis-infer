@@ -23,11 +23,11 @@ features:
   - icon:
       src: /icons/layers.svg
     title: A model set, not a single answer
-    details: The raw Top-5 by AICc, the production choice, the parsimony window and a decision state with reason codes — every number with its denominator.
+    details: The raw Top-5 by an effective AICc, the production choice, the support set, and nine validity checks with reason codes — every number with its denominator.
   - icon:
       src: /icons/shield.svg
     title: Data checked before it is fitted
-    details: Quality control and Lin-KK run on the full spectrum; a runs test separates noise from Kramers–Kronig inconsistency.
+    details: Quality control, Lin-KK and a drift test run on the full spectrum; a runs test flags residuals too correlated for the ranking to name one circuit.
   - icon:
       src: /icons/dice.svg
     title: Thorough, reproducible fitting

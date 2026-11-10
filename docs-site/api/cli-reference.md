@@ -159,7 +159,7 @@ eis bench [OPTIONS] --bank <BANK> --runs <RUNS> --out <OUT>
 | `--score-only` | Only score the stored runs (no analysis) |  |
 | `--families <FAMILIES>` | Restrict the bank to these families (comma-separated) |  |
 | `--quick` | Analyse in `quick` mode instead of `full` |  |
-| `--no-neighbours` | Disable the neighbourhood search (the v0.2 candidate pool) |  |
+| `--no-neighbours` | Disable the neighbourhood search (library, data-gated and DRT candidates only) |  |
 | `--candidates <CANDIDATES>` | Fit and rank exactly these circuits (`;`-separated codes) |  |
 | `--extended-diffusion` | Enable the extended distributed elements (Wog, Wsg, Gf, Gs, Wsph) |  |
 | `--no-nesting-repair` | Disable the nesting repair |  |

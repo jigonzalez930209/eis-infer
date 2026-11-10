@@ -267,6 +267,7 @@ Complete analysis configuration.
 | `nominal_small_sample: bool` | AICc small-sample correction on the nominal `n` (QAICc) instead of `n_eff` (`eis_fit::FitConfig::nominal_small_sample`). On by default: the correction on `n_eff` gives an infinite AICc to every model with `k >= n_eff - 1` on short spectra and discards them. |
 | `profile_primary: bool` | Decide the identifiability of the models within 8 AICc units of the best by the profile likelihood instead of the local standard error (`eis_fit::uncertainty::profile_identifiability`). |
 | `instrument_accuracy: f64` | Relative accuracy of the instrument (fraction of \|Z\|). On a measured spectrum whose Lin-KK residual is far below it, structure the data resolve but that changes the impedance by less than this fraction is not attributed to the cell: the simplest submodel of the AICc winner that fits within it is selected (`pipeline::accuracy`), and the ideal two-arc network is always proposed. 0 (the default) disables both and is not serialised, so the default configuration hash is unchanged. |
+| `accuracy_parts: AccuracyParts` | Which of the mode's two interventions run, for an ablation: the accuracy-aware selection rule, the reserved ideal two-arc candidate, or both (the default, not serialised). |
 | `extended_diffusion: bool` | Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`, `Wsph`): their library tier, their neighbourhood moves, and their use in the explicit candidate set and the reference circuit. Off by default: the default engine works with `W`, `Wo`, `Ws` and `G`. |
 | `candidates: Vec<String>` | An explicit candidate set (circuit codes). When non-empty it replaces the library and the neighbourhood search: exactly these circuits are fitted and ranked (`crate::candidates::fixed_candidates`). |
 | `max_elements: usize` | Maximum number of elements in structurally generated circuits. |
@@ -305,7 +306,7 @@ Reproducibility manifest of one run.
 | `reference: Option<String>` | The comparison model the caller supplied, if any. |
 | `candidates: CandidateManifest` | Tally of the candidate pool by source tier. |
 
-<small>`eis_pipeline::config` · `crates/eis-pipeline/src/config.rs:321`</small>
+<small>`eis_pipeline::config` · `crates/eis-pipeline/src/config.rs:362`</small>
 
 ### `SplitConfig`
 

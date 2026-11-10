@@ -1,6 +1,6 @@
 # Release audit
 
-**Status:** **GO**
+**Status:** technical gates **GO** (2026-11-10); submission open items in `paper/submission/checklist.md`
 
 ## Technical gates
 
@@ -8,14 +8,15 @@
 | --- | --- |
 | registry tokens | PASS |
 | registry schema | PASS |
-| reference markers | PASS (36 entries) |
+| reference markers | PASS (45 entries) |
+| sealed chain | PASS (8 opening records match their manifests) |
 | decision-state schemas | PASS (registry sources resolve) |
 | tables current | PASS (12 tables) |
-| figures current | PASS (9 figures) |
+| figures current | PASS (10 figures) |
 | checksums | PASS |
 | smoke capsule | PASS (3/3 spectra) |
 | campaign spot check | PASS (`scripts/reproduce/run_campaign.py`) |
-| workspace tests | PASS |
+| workspace tests | PASS (507 tests) |
 
 ## Scientific checklist
 

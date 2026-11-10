@@ -8,6 +8,7 @@ const guide = [
       { text: "Introduction", link: "/guide/" },
       { text: "Installation", link: "/guide/installation" },
       { text: "Quick start", link: "/guide/quick-start" },
+      { text: "The paper", link: "/guide/paper" },
     ],
   },
   {
@@ -96,14 +97,19 @@ const api = [
   },
 ];
 
+// GitHub Pages serves the project site under /<repository>/; the deploy
+// workflow sets DOCS_BASE, local builds keep the root.
+const base = process.env.DOCS_BASE ?? "/";
+
 export default defineConfig({
+  base,
   title: "EIS-Infer",
   description:
     "Auditable multimodel equivalent-circuit analysis of electrochemical impedance spectra.",
   cleanUrls: true,
   lastUpdated: true,
   head: [
-    ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+    ["link", { rel: "icon", type: "image/svg+xml", href: `${base}favicon.svg` }],
     ["meta", { name: "theme-color", content: "#14b8a6" }],
   ],
   markdown: {
@@ -120,6 +126,7 @@ export default defineConfig({
       { text: "Algorithms", link: "/algorithms/", activeMatch: "/algorithms/" },
       { text: "API", link: "/api/", activeMatch: "/api/" },
       { text: "Playground", link: "/playground/", activeMatch: "/playground/" },
+      { text: "Paper", link: "/guide/paper" },
     ],
     sidebar: {
       "/guide/": guide,

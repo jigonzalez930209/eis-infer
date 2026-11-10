@@ -49,8 +49,8 @@ class PaperPackageTest(unittest.TestCase):
 
     def test_expected_figure_count(self) -> None:
         figures = sorted((ROOT / "paper" / "figures" / "final").glob("fig*.svg"))
-        # fig01–fig08 plus the case-study figure (fig_case_nyquist_bode).
-        self.assertEqual(len(figures), 9)
+        # fig01–fig09 plus the case-study figure (fig_case_nyquist_bode).
+        self.assertEqual(len(figures), 10)
 
     def test_capsule_sources_exist(self) -> None:
         for name in ("spectrum-01", "spectrum-02", "spectrum-03"):

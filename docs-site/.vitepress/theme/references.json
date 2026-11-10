@@ -13,6 +13,13 @@
     "year": "2021",
     "edition": null
   },
+  "orazem2008": {
+    "authors": "M. E. Orazem and B. Tribollet",
+    "title": "Electrochemical Impedance Spectroscopy",
+    "venue": "Wiley, Hoboken",
+    "year": "2008",
+    "edition": null
+  },
   "boukamp1986": {
     "authors": "B. A. Boukamp",
     "title": "A nonlinear least squares fit procedure for analysis of immittance data of electrochemical systems",
@@ -237,6 +244,20 @@
     "year": "2002",
     "edition": "2nd"
   },
+  "sheppard1899": {
+    "authors": "W. F. Sheppard",
+    "title": "On the application of the theory of error to cases of normal distribution and normal correlation",
+    "venue": "Philosophical Transactions of the Royal Society of London, Series A",
+    "year": "1899",
+    "edition": null
+  },
+  "biologic2019an54": {
+    "authors": "BioLogic",
+    "title": "EIS accuracy contour plots (Application Note 54)",
+    "venue": "BioLogic Science Instruments, Seyssinet-Pariset",
+    "year": "2019",
+    "edition": null
+  },
   "raue2009": {
     "authors": "A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmüller, and J. Timmer",
     "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
@@ -249,6 +270,48 @@
     "title": "Bootstrap methods: another look at the jackknife",
     "venue": "The Annals of Statistics",
     "year": "1979",
+    "edition": null
+  },
+  "miranda2026dummy": {
+    "authors": "K. A. Gonzalez, N. H. Toledo, and D. A. Miranda",
+    "title": "Data and code for: Counter-electrode dependence of the working-electrode capacitance in three-electrode TiO2 + rGO cells",
+    "venue": "Zenodo",
+    "year": "2026",
+    "edition": null
+  },
+  "beaunier1976": {
+    "authors": "L. Beaunier, I. Epelboin, J. C. Lestrade, and H. Takenouti",
+    "title": "Etude électrochimique, et par microscopie électronique à balayage, du fer recouvert de peinture",
+    "venue": "Surface Technology",
+    "year": "1976",
+    "edition": null
+  },
+  "lentka2020pulse": {
+    "authors": "G. Lentka",
+    "title": "Impedance spectra of RC model as a result of testing pulse excitation measurement method",
+    "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
+    "year": "2020",
+    "edition": null
+  },
+  "lentka2021hiadac2": {
+    "authors": "G. Lentka and J. Hoja",
+    "title": "Testing HIADAC high impedance analyzer in Trento University laboratory on [Beaunier's] RC model using 2 wire probe",
+    "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
+    "year": "2021",
+    "edition": null
+  },
+  "lentka2021hiadac3": {
+    "authors": "G. Lentka and J. Hoja",
+    "title": "Testing HIADAC high impedance analyzer in Trento University laboratory on [Beaunier's] RC model using 3 wire probe",
+    "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
+    "year": "2021",
+    "edition": null
+  },
+  "lentka2021diode": {
+    "authors": "G. Lentka",
+    "title": "Testing impedance analyzer with potentiostat using RC model with Si diode at 0 V",
+    "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
+    "year": "2021",
     "edition": null
   }
 }
