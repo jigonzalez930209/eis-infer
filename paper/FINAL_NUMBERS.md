@@ -229,6 +229,39 @@ its protocol.
 | R-T5-D1-BUILT-OVER-KK | Physical-circuit test, post hoc: built-network relative RMSE over the Lin-KK residual, same D1 spectra | 2.0–7.4 |
 | R-T5-D1-RESID-HF | Physical-circuit test, post hoc: built-network relative residual (RMS) above 1 kHz, same D1 spectra | 1.8e-3–3.0e-3 |
 | R-T5-D1-RESID-LF | Physical-circuit test, post hoc: built-network relative residual (RMS) below 1 Hz, same D1 spectra | 6.6e-4–8.2e-4 |
+| R-ACC-PHYS-RULE | Instrument-accuracy mode, physical circuits: spectra on which the rule applied (D1 and D2) | 6/11 |
+| R-ACC-PHYS-CLASS | Instrument-accuracy mode, physical circuits: Top-1 is the built network up to equivalence, lead inductance and capacitor loss (D1 and D2) | 8/11 |
+| R-ACC-PHYS-CLASS-DEFAULT | Default engine, physical circuits: Top-1 is the built network up to equivalence, lead inductance and capacitor loss (D1 and D2) | 3/11 |
+| R-ACC-PHYS-EQUIV | Instrument-accuracy mode, physical circuits: Top-1 is the built network up to equivalence and lead inductance (D1 and D2) | 8/11 |
+| R-ACC-PHYS-TOP1 | Instrument-accuracy mode, physical circuits: Top-1 equals the constructed canonical topology (P1 criterion, D1 and D2) | 6/11 |
+| R-ACC-PHYS-TOP5 | Instrument-accuracy mode, physical circuits: constructed topology in the raw Top-5 (P2 criterion, D1 and D2) | 6/11 |
+| R-ACC-PHYS-RESOLVED | Instrument-accuracy mode, physical circuits: Resolved runs (D1 and D2) | 4/11 |
+| R-ACC-PHYS-FALSE | Instrument-accuracy mode, physical circuits: Resolved runs whose Top-1 is not the built network up to equivalence, leads and capacitor loss | 0/11 |
+| R-ACC-PHYS-STABLE | Instrument-accuracy mode, physical circuits: canonical Top-1 stable in 11 seeds (D1 and D2) | 10/11 |
+| R-ACC-PS-MODE | Instrument-accuracy mode, synthetic physical bank: Top-1 is the built network up to equivalence, leads and capacitor loss | 39/40 |
+| R-ACC-PS-DEFAULT | Default engine, synthetic physical bank: Top-1 is the built network up to equivalence, leads and capacitor loss | 14/40 |
+| R-ACC-PS-STRICT-MODE | Instrument-accuracy mode, synthetic physical bank: Top-1 equals the constructed canonical topology | 15/40 |
+| R-ACC-PS-FALSE-MODE | Instrument-accuracy mode, synthetic physical bank: Resolved runs whose Top-1 is not the canonical built topology (equivalence and leads accepted) | 13/40 |
+| R-ACC-PS-FALSE-DEFAULT | Default engine, synthetic physical bank: Resolved runs whose Top-1 is not the canonical built topology (equivalence and leads accepted) | 7/40 |
+| R-ACC-PS-FALSE-CLASS-MODE | Instrument-accuracy mode, synthetic physical bank: Resolved runs whose Top-1 is not the built network up to equivalence, leads and capacitor loss | 1/40 |
+| R-ACC-T4-E1 | Instrument-accuracy mode, sealed-test sets replayed: Top-1 recovery on S | 156/200 |
+| R-ACC-T4-E2 | Instrument-accuracy mode, sealed-test sets replayed: stable selections in 11 seeds | 45/60 |
+| R-ACC-T4-E3 | Instrument-accuracy mode, sealed-test sets replayed: correct Resolved verdicts on S | 59/65 |
+| R-ACC-T4-U-RESOLVED | Instrument-accuracy mode, sealed-test sets replayed: Resolved on U | 13/150 |
+| R-ACC-BATT-APPLIED | Instrument-accuracy mode, clean battery sample: spectra on which the rule applied | 25/80 |
+| R-ACC-BATT-FEWER-ARCS | Instrument-accuracy mode, clean battery sample: applications that removed an arc | 11/25 |
+| R-ACC-BATT-RESOLVED-MODE | Instrument-accuracy mode, clean battery sample: Resolved | 23/80 |
+| R-ACC-BATT-RESOLVED-DEFAULT | Default engine, clean battery sample: Resolved | 13/80 |
+| R-ACC-BATT-RMSE | Instrument-accuracy mode, clean battery sample: median held-out relative RMSE where the rule applied | 2.54e-3 |
+| R-ACC-BATT-RMSE-MAX | Instrument-accuracy mode, clean battery sample: largest held-out relative RMSE where the rule applied | 4.49e-3 |
+| R-ACC-PHYS-ELEMENT-ERR | Instrument-accuracy mode, physical circuits: largest error of a built element in a matching Top-1 (D1 and D2) | 2.4 % |
+| R-ACC-PS-GAINED | Instrument-accuracy mode, synthetic physical bank: spectra gained on the class match against the default engine | 25 |
+| R-ACC-PS-LOST | Instrument-accuracy mode, synthetic physical bank: spectra lost on the class match against the default engine | 0 |
+| R-ACC-T4-E2-DEFAULT | Default engine, sealed-test sets: stable selections in 11 seeds (paired comparator of the replay) | 43/60 |
+| R-ACC-T4-U-RESOLVED-DEFAULT | Default engine, sealed-test sets: Resolved on U (paired comparator of the replay) | 8/150 |
+| R-ACC-BATT-LABEL | Instrument-accuracy mode, clean battery sample: Top-1 agrees with the published label | 10/80 |
+| R-ACC-BATT-LABEL-DEFAULT | Default engine, clean battery sample: Top-1 agrees with the published label | 10/80 |
+| R-ACC-CAMPAIGN | Stored campaign runs of the default engine that meet the instrument-accuracy precondition | 7 089/28 067 |
 | R-T4-E5-DETECTED | Sealed test, drift spectra set DataInvalid | 41/52 |
 | R-T4-E5-FALSE | Sealed test, KK-consistent spectra set DataInvalid | 10/278 |
 | R-T4-E6-COVERAGE | Sealed test, coverage on unseen spectra of two measured banks (M) | 97.3 % (146/150); 95 % CI 93.3–99.0 |
