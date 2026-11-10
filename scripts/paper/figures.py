@@ -686,11 +686,11 @@ def fig09_physical() -> None:
         y = 0.86 - index * 0.3
         text.add_patch(FancyBboxPatch((0.0, y - 0.11), 0.2, 0.2, boxstyle="round,pad=0.01", fc="white", ec=color,
                                       lw=1.0, transform=text.transAxes))
-        text.text(0.1, y, label, ha="center", va="center", fontsize=7, weight="bold", color=color,
+        text.text(0.1, y, label, ha="center", va="center", fontsize=8, weight="bold", color=color,
                   transform=text.transAxes)
-        text.text(0.23, y + 0.045, circuit, ha="left", va="center", fontsize=7, family="monospace",
+        text.text(0.23, y + 0.08, circuit, ha="left", va="center", fontsize=8.5, family="monospace",
                   transform=text.transAxes)
-        text.text(0.23, y - 0.055, values, ha="left", va="center", fontsize=5.5, transform=text.transAxes, wrap=True)
+        text.text(0.23, y - 0.04, values, ha="left", va="center", fontsize=6.5, transform=text.transAxes, wrap=True)
     text.set_title(f"D  Built network and selections ({data['spectrum']})", loc="left", weight="bold", fontsize=8)
     save(fig, "fig09_physical")
 
