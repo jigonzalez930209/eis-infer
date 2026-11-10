@@ -99,6 +99,78 @@ pub fn contains(outer: &Circuit, inner: &Circuit) -> bool {
         .any(|root| commutative_signature(root) == target)
 }
 
+/// Every circuit `outer` [`extends`]: the distinct results (up to commutation)
+/// of chains of reductions and CPE-to-capacitor specialisations, the smallest
+/// first, at most `limit` of them. Element names are renumbered per kind so
+/// each code parses.
+pub fn submodels(outer: &Circuit, limit: usize) -> Vec<Circuit> {
+    let own = commutative_signature(&outer.root);
+    let mut seen = HashSet::from([own]);
+    let mut frontier = vec![outer.root.clone()];
+    let mut found: Vec<Node> = Vec::new();
+    // The lattice of an 11-parameter circuit has a few hundred members; the
+    // cap only guards against a pathological code.
+    const VISIT_CAP: usize = 4096;
+    while let Some(root) = frontier.pop() {
+        let mut next = reductions(&root);
+        next.extend(
+            root.elements()
+                .iter()
+                .enumerate()
+                .filter(|(_, element)| element.kind == ElementKind::Cpe)
+                .filter_map(|(index, element)| {
+                    let capacitor = Node::Element(Element {
+                        kind: ElementKind::C,
+                        name: element.name.clone(),
+                    });
+                    edit_leaf(&root, index, Some(&capacitor))
+                }),
+        );
+        for node in next {
+            if node.param_count() == 0 || !seen.insert(commutative_signature(&node)) {
+                continue;
+            }
+            if seen.len() > VISIT_CAP {
+                break;
+            }
+            found.push(node.clone());
+            frontier.push(node);
+        }
+    }
+    found.sort_by_key(Node::param_count);
+    found
+        .into_iter()
+        .filter_map(|node| renumbered(&node).to_string().parse::<Circuit>().ok())
+        .take(limit)
+        .collect()
+}
+
+/// The tree with its elements renamed `<kind><n>`, numbered per kind in
+/// depth-first order from 0.
+fn renumbered(root: &Node) -> Node {
+    fn walk(node: &Node, counters: &mut HashMap<&'static str, usize>) -> Node {
+        match node {
+            Node::Element(element) => {
+                let token = element.kind.token();
+                let counter = counters.entry(token).or_insert(0);
+                let name = format!("{token}{counter}");
+                *counter += 1;
+                Node::Element(Element {
+                    kind: element.kind,
+                    name,
+                })
+            }
+            Node::Series(children) => {
+                Node::Series(children.iter().map(|child| walk(child, counters)).collect())
+            }
+            Node::Parallel(children) => {
+                Node::Parallel(children.iter().map(|child| walk(child, counters)).collect())
+            }
+        }
+    }
+    walk(root, &mut HashMap::new())
+}
+
 /// True when `outer` is `inner` plus structure: a chain of edits, each one a
 /// reduction or a CPE specialised to an ideal capacitor (`n = 1`), turns
 /// `outer` into a circuit commutatively equal to `inner`. Every edit fixes

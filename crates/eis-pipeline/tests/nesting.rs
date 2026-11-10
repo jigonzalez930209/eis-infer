@@ -170,3 +170,41 @@ fn extends_follows_reductions_and_cpe_specialisation() {
         &parse("p(CPE1,CPE2-R0)-R1")
     ));
 }
+
+#[test]
+fn submodels_are_every_reduction_and_capacitor_specialisation() {
+    use eis_core::commutative_signature;
+    use eis_pipeline::candidates::nesting::submodels;
+    let outer: Circuit = "L0-R0-p(R1,CPE1)-p(R2,CPE2)".parse().unwrap();
+    let found = submodels(&outer, usize::MAX);
+    let signatures = found
+        .iter()
+        .map(|circuit| commutative_signature(&circuit.root))
+        .collect::<Vec<_>>();
+    for expected in [
+        "L0-R0-p(R1,C1)-p(R2,C2)",
+        "R0-p(R1,C1)",
+        "R0-p(R1,CPE1)-p(R2,C2)",
+        "L0-R0-p(R1,C1)",
+    ] {
+        let circuit: Circuit = expected.parse().unwrap();
+        assert!(
+            signatures.contains(&commutative_signature(&circuit.root)),
+            "{expected} missing from the submodels"
+        );
+    }
+    for circuit in &found {
+        assert!(
+            extends(&outer, circuit),
+            "{} is not a submodel",
+            circuit.code
+        );
+        assert!(circuit.param_count() < outer.param_count());
+    }
+    // Smallest first, no duplicates up to commutation.
+    assert!(found
+        .windows(2)
+        .all(|pair| pair[0].param_count() <= pair[1].param_count()));
+    let unique = signatures.iter().collect::<std::collections::HashSet<_>>();
+    assert_eq!(unique.len(), signatures.len());
+}

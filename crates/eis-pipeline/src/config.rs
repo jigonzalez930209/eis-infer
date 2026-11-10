@@ -125,6 +125,15 @@ pub struct AnalysisConfig {
     /// (`eis_fit::uncertainty::profile_identifiability`).
     #[serde(default = "default_true")]
     pub profile_primary: bool,
+    /// Relative accuracy of the instrument (fraction of |Z|). On a measured
+    /// spectrum whose Lin-KK residual is far below it, structure the data
+    /// resolve but that changes the impedance by less than this fraction is
+    /// not attributed to the cell: the simplest submodel of the AICc winner
+    /// that fits within it is selected (`pipeline::accuracy`), and the ideal
+    /// two-arc network is always proposed. 0 (the default) disables both and
+    /// is not serialised, so the default configuration hash is unchanged.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub instrument_accuracy: f64,
     /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`): their library tier, their neighbourhood moves, and their use
     /// in the explicit candidate set and the reference circuit. Off by
@@ -216,6 +225,7 @@ impl AnalysisConfig {
             effective_fraction_floor: default_effective_fraction_floor(),
             nominal_small_sample: true,
             profile_primary: true,
+            instrument_accuracy: 0.0,
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,
@@ -258,6 +268,10 @@ impl AnalysisConfig {
         }
         Ok(())
     }
+}
+
+fn is_zero(value: &f64) -> bool {
+    *value == 0.0
 }
 
 fn is_false(value: &bool) -> bool {

@@ -250,6 +250,7 @@ fn structural_search_adds_topologies() {
         max_elements: 10,
         disabled_sources: Vec::new(),
         extended_diffusion: false,
+        ideal_two_arc: false,
     };
     let with = eis_pipeline::generate_candidates(&spectrum, &drt, None, &options);
     let without = eis_pipeline::generate_candidates(
@@ -383,6 +384,7 @@ fn parallel_first_spectrum_proposes_r0_free_zarcs() {
             max_elements: 10,
             disabled_sources: Vec::new(),
             extended_diffusion: false,
+            ideal_two_arc: false,
         },
     );
     assert!(

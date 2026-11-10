@@ -1,0 +1,206 @@
+//! Instrument-accuracy parsimony.
+//!
+//! The information criteria judge a model against the measurement noise. On a
+//! clean measurement the noise can sit an order of magnitude below the
+//! instrument's accuracy: the AICc then attributes every systematic deviation
+//! of the instrument (lead inductance, gain and phase error, a capacitor's
+//! dielectric loss) to the cell, and a network built from three discrete parts
+//! is reported as a five-element circuit with non-identifiable extras.
+//!
+//! When the Lin-KK residual is far below the accuracy, the selection is the
+//! simplest submodel of the AICc winner (a chain of reductions and CPE-to-C
+//! specialisations, `candidates::nesting::extends`) whose fit stays within the
+//! accuracy. Spectra as noisy as the accuracy, and spectra without measurement
+//! noise, are untouched.
+
+use std::collections::HashSet;
+
+use eis_core::{commutative_signature, series_spine, Circuit, ElementKind};
+use eis_fit::kk::KkReport;
+use eis_fit::stats::{rank_candidates, RankedCandidate};
+use serde::{Deserialize, Serialize};
+
+use super::fit_pool::{FitContext, FitPool};
+use super::helpers::successful_pairs;
+use crate::candidates::nesting::{extends, submodels};
+use crate::candidates::{data_ranges, Candidate};
+
+/// Default relative accuracy of a potentiostat over its mid band (0.3 % of
+/// |Z|), the order of magnitude commercial instruments specify.
+pub const DEFAULT_INSTRUMENT_ACCURACY: f64 = 0.003;
+
+/// The rule applies only when the Lin-KK residual is at most this fraction of
+/// the accuracy: only then can the data resolve structure the instrument
+/// cannot vouch for.
+pub const RESOLUTION_FRACTION: f64 = 0.25;
+
+/// Submodels of the AICc winner fitted for the rule, at most.
+pub const SUBMODEL_LIMIT: usize = 96;
+
+/// True when the measurement resolves structure below the instrument
+/// accuracy: it carries measurement noise, passes Lin-KK, and its Lin-KK
+/// residual is at most [`RESOLUTION_FRACTION`] of the accuracy.
+pub fn resolves_below_accuracy(lin_kk: &KkReport, accuracy: f64) -> bool {
+    accuracy > 0.0
+        && !lin_kk.noise_free
+        && lin_kk.status != "fail"
+        && lin_kk.relative_rms <= RESOLUTION_FRACTION * accuracy
+}
+
+impl FitPool {
+    /// Fits the submodels of the current AICc winner (its reductions and
+    /// CPE-to-capacitor specialisations, `nesting::submodels`) that the pool
+    /// lacks, so the rule can find the simplest one within the accuracy
+    /// whatever the library proposed. Returns the number fitted.
+    pub(super) fn fit_accuracy_submodels(&mut self, context: &FitContext<'_>) -> usize {
+        let winner = {
+            let pairs = successful_pairs(&self.candidates, &self.fits);
+            let ranked =
+                rank_candidates(&pairs, false, context.config.decision.parsimony_delta_aicc);
+            match ranked.first().filter(|entry| entry.discarded.is_none()) {
+                Some(entry) => entry.circuit.clone(),
+                None => return 0,
+            }
+        };
+        let Ok(outer) = winner.parse::<Circuit>() else {
+            return 0;
+        };
+        let present = self
+            .candidates
+            .iter()
+            .map(|candidate| commutative_signature(&candidate.circuit.root))
+            .collect::<HashSet<_>>();
+        let keep_series = has_series_resistance(&outer);
+        let missing = submodels(&outer, usize::MAX)
+            .into_iter()
+            .filter(|circuit| !keep_series || has_series_resistance(circuit))
+            .filter(|circuit| !present.contains(&commutative_signature(&circuit.root)))
+            .take(SUBMODEL_LIMIT)
+            .map(|circuit| Candidate {
+                name: format!("submodel {}", circuit.code),
+                ranges: data_ranges(&circuit, context.spectrum, context.drt),
+                circuit,
+                sources: vec!["accuracy".to_string()],
+            })
+            .collect::<Vec<_>>();
+        let count = missing.len();
+        let warm = vec![Vec::new(); count];
+        self.fit_and_extend(context, missing, warm);
+        count
+    }
+}
+
+/// The selection made at instrument accuracy.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct AccuracySelection {
+    /// The submodel selected (circuit code).
+    pub circuit: String,
+    /// The AICc winner it replaced.
+    pub aicc_winner: String,
+    /// The instrument accuracy applied (fraction of |Z|).
+    pub accuracy: f64,
+    /// Relative RMSE of the selected submodel.
+    pub relative_rmse: f64,
+    /// Its AICc above the winner's.
+    pub delta_aicc: f64,
+}
+
+impl AccuracySelection {
+    /// The report warning that records the selection.
+    pub fn warning(&self) -> String {
+        format!(
+            "structure below the instrument accuracy: '{}' fits within {:.2} % of |Z| \
+             (relative RMSE {:.2e}); the extra structure of the AICc winner '{}' \
+             (ΔAICc {:.1}) is not attributed to the cell",
+            self.circuit,
+            100.0 * self.accuracy,
+            self.relative_rmse,
+            self.aicc_winner,
+            self.delta_aicc,
+        )
+    }
+}
+
+/// Moves the simplest submodel of the AICc winner that fits within the
+/// instrument accuracy to the top of the ranking, when the measurement
+/// resolves structure below the accuracy. Returns the record of the move, or
+/// `None` when the rule does not apply.
+pub fn accuracy_reduction(
+    ranked: &mut Vec<RankedCandidate>,
+    lin_kk: &KkReport,
+    accuracy: f64,
+) -> Option<AccuracySelection> {
+    resolves_below_accuracy(lin_kk, accuracy)
+        .then(|| reduce_within(ranked, accuracy))
+        .flatten()
+}
+
+/// True when a resistor sits on the series spine: the ohmic resistance every
+/// measured cell has (electrolyte, contacts, leads).
+fn has_series_resistance(circuit: &Circuit) -> bool {
+    circuit
+        .elements()
+        .iter()
+        .zip(series_spine(circuit))
+        .any(|(element, on_spine)| on_spine && element.kind == ElementKind::R)
+}
+
+/// Elements other than ideal resistors, capacitors and inductors.
+fn non_ideal_elements(circuit: &Circuit) -> usize {
+    circuit
+        .elements()
+        .iter()
+        .filter(|element| {
+            !matches!(
+                element.kind,
+                ElementKind::R | ElementKind::C | ElementKind::L
+            )
+        })
+        .count()
+}
+
+/// The move itself: among the converged submodels of the leader within
+/// `accuracy`, the one with the fewest parameters, then the fewest non-ideal
+/// elements, then the lowest AICc. A submodel keeps the leader's series
+/// resistance: without it a distributed element degenerates into one (a
+/// Gerischer of vanishing time constant is a resistor) and the "simpler"
+/// model is the same network in disguise.
+pub(super) fn reduce_within(
+    ranked: &mut Vec<RankedCandidate>,
+    accuracy: f64,
+) -> Option<AccuracySelection> {
+    let winner = ranked.first().filter(|entry| entry.discarded.is_none())?;
+    let outer: Circuit = winner.circuit.parse().ok()?;
+    let keep_series = has_series_resistance(&outer);
+    let index = ranked
+        .iter()
+        .enumerate()
+        .skip(1)
+        .filter_map(|(index, entry)| {
+            let inner = entry.circuit.parse::<Circuit>().ok()?;
+            (entry.discarded.is_none()
+                && entry.converged
+                && entry.relative_rmse <= accuracy
+                && (!keep_series || has_series_resistance(&inner))
+                && extends(&outer, &inner))
+            .then(|| (index, non_ideal_elements(&inner), entry))
+        })
+        .min_by(|(_, a_extra, a), (_, b_extra, b)| {
+            a.statistics
+                .parameters
+                .cmp(&b.statistics.parameters)
+                .then(a_extra.cmp(b_extra))
+                .then(a.statistics.aicc.total_cmp(&b.statistics.aicc))
+        })
+        .map(|(index, _, _)| index)?;
+    let chosen = ranked.remove(index);
+    let selection = AccuracySelection {
+        circuit: chosen.circuit.clone(),
+        aicc_winner: ranked[0].circuit.clone(),
+        accuracy,
+        relative_rmse: chosen.relative_rmse,
+        delta_aicc: chosen.statistics.aicc - ranked[0].statistics.aicc,
+    };
+    ranked.insert(0, chosen);
+    Some(selection)
+}

@@ -373,6 +373,13 @@ pub(crate) enum Cmd {
         /// contains).
         #[arg(long, default_value_t = false)]
         no_nesting_repair: bool,
+        /// Select at instrument accuracy: on a measured spectrum far cleaner
+        /// than the instrument's relative accuracy (fraction of |Z|),
+        /// structure that changes the impedance by less is not attributed to
+        /// the cell. Off by default; the bare flag uses 0.003, a value is given
+        /// as `--instrument-accuracy=0.002`.
+        #[arg(long, num_args = 0..=1, require_equals = true, default_missing_value = "0.003")]
+        instrument_accuracy: Option<f64>,
         /// When the information criteria count only the effective sample
         /// size estimated from the serial correlation of the Lin-KK residuals
         /// (default: always).

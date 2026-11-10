@@ -441,3 +441,24 @@ fn a_low_frequency_inductive_loop_adds_the_adsorption_shape() {
         "{codes:?}"
     );
 }
+
+#[test]
+fn the_ideal_two_arc_network_keeps_a_slot_only_at_instrument_accuracy() {
+    // A DRT without peaks (a GOhm coating) leaves the ideal network to the
+    // structural enumeration, which a tight budget cuts; the
+    // instrument-accuracy mode reserves a slot for it.
+    let spectrum = synthetic("R0-p(R1,CPE1)", &[5.0, 100.0, 1e-3, 0.8]);
+    let ideal = "R0-p(R1,C1)-p(R2,C2)";
+    let tight = CandidateOptions {
+        max_candidates: 1,
+        ..CandidateOptions::default()
+    };
+    let default = codes_for_report(&spectrum, &drt_with_peaks(0), &tight);
+    assert!(!default.iter().any(|code| code == ideal), "{default:?}");
+    let accuracy = CandidateOptions {
+        ideal_two_arc: true,
+        ..tight
+    };
+    let codes = codes_for_report(&spectrum, &drt_with_peaks(0), &accuracy);
+    assert!(codes.iter().any(|code| code == ideal), "{codes:?}");
+}
