@@ -60,6 +60,7 @@ fn main() -> anyhow::Result<()> {
             candidates,
             extended_diffusion,
             no_nesting_repair,
+            instrument_accuracy,
             effective_sample,
             effective_fraction_floor,
             effective_small_sample,
@@ -199,6 +200,9 @@ fn main() -> anyhow::Result<()> {
             config.candidates = candidates.unwrap_or_default();
             config.extended_diffusion = extended_diffusion;
             config.nesting_repair = !no_nesting_repair;
+            if let Some(value) = instrument_accuracy {
+                config.instrument_accuracy = value;
+            }
             if let Some(value) = effective_sample {
                 config.effective_sample = value.into();
             }

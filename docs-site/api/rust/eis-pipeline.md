@@ -25,7 +25,7 @@ candidate run is skipped.
 pub fn max_deviation(reference: &AnalysisReport, candidate: &AnalysisReport) -> f64
 ```
 
-<small>`eis_pipeline::artifacts` · `crates/eis-pipeline/src/artifacts.rs:190`</small>
+<small>`eis_pipeline::artifacts` · `crates/eis-pipeline/src/artifacts.rs:201`</small>
 
 ### `write_artifacts`
 
@@ -79,7 +79,7 @@ pub fn generate_candidates(
 ) -> Vec<Candidate>
 ```
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:125`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:141`</small>
 
 ### `consensus_from_evidence`
 
@@ -122,6 +122,14 @@ pub fn run_multiseed(
 
 Runs the analysis pipeline on an already imported spectrum.
 
+With `AnalysisConfig::consensus_passes` above one, the whole analysis
+runs once per pass, each with its own seed (pass 0 keeps the run's seed),
+and the report of the **most frequent selected topology** is returned:
+ties go to the lowest AICc of the selected model. Which basin a
+multistart reaches, and which neighbour the search discovers, depend on
+the seed; the mode of a few independent searches depends on it far less
+than any one of them.
+
 **Errors**
 
 Fails if a sub-analysis (Lin-KK, DRT, fitting setup) cannot run. Fitting
@@ -134,7 +142,7 @@ pub fn analyze(
 ) -> anyhow::Result<AnalysisReport>
 ```
 
-<small>`eis_pipeline::pipeline` · `crates/eis-pipeline/src/pipeline.rs:148`</small>
+<small>`eis_pipeline::pipeline` · `crates/eis-pipeline/src/pipeline.rs:156`</small>
 
 ### `analyze_path`
 
@@ -210,7 +218,7 @@ A candidate circuit with its parameter ranges and origin.
 | `ranges: Vec<(f64, f64)>` | Parameter ranges in the depth-first order of the circuit. |
 | `sources: Vec<String>` | Evidence that proposed this candidate, as a **tier**: `heuristic` (a generic shape), `drt` (the DRT evidence of the spectrum), `literature` (a published equivalent circuit, proposed for every spectrum), `structural` (the DRT-driven enumeration) and `ml` (the classifier's proposal). A candidate can carry several tiers; the run manifest publishes the tally (`docs/LIMITATIONS.md`). |
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:58`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:69`</small>
 
 ### `CandidateOptions`
 
@@ -224,8 +232,9 @@ Candidate generation options.
 | `max_elements: usize` | Maximum number of elements in structurally generated circuits. |
 | `disabled_sources: Vec<String>` | Candidate sources disabled for an evaluation ablation. |
 | `extended_diffusion: bool` | Propose the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`, `Wsph`). |
+| `ideal_two_arc: bool` | Reserve a slot for the ideal-capacitor two-arc network `R0-p(R1,C1)-p(R2,C2)` (on with instrument-accuracy selection). |
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:74`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:85`</small>
 
 ### `AnalysisConfig`
 
@@ -249,8 +258,15 @@ Complete analysis configuration.
 | `max_candidates: usize` | Maximum number of fitted candidates. |
 | `structural_search: bool` | Enumerate additional topologies from the DRT evidence. |
 | `neighbour_search: bool` | Fit the one-edit neighbours of the best-ranked models after the library pass (`crate::candidates::neighbours`). |
+| `neighbour_starts: usize` | Random multistarts of a warm-started fit (a neighbour, a nesting refit), beside its warm starts. The warm start carries a good optimum, so the random starts are a guard against a poor conversion; the library pass keeps the production budget. |
+| `neighbour_rounds: usize` | Rounds of the neighbourhood search; a round after the first runs only when a neighbour took the lead. |
+| `consensus_passes: usize` | Independent analysis passes whose most frequent selected topology is reported (`pipeline::analyze`); 1 runs the analysis once. |
 | `nesting_repair: bool` | Refit every library model that fits worse than a model it contains, from the embedding of the submodel's fit (`pipeline::nesting_repair`). |
+| `effective_sample: EffectiveSample` | When the information criteria count only the observations the serial correlation of the Lin-KK residuals leaves independent (`LinKkReport::effective_sample_fraction`). |
+| `effective_fraction_floor: f64` | Lower bound of the effective fraction the analysis applies (the Lin-KK estimate is already floored at `eis_fit::kk::EFFECTIVE_FRACTION_FLOOR`). |
+| `nominal_small_sample: bool` | AICc small-sample correction on the nominal `n` (QAICc) instead of `n_eff` (`eis_fit::FitConfig::nominal_small_sample`). On by default: the correction on `n_eff` gives an infinite AICc to every model with `k >= n_eff - 1` on short spectra and discards them. |
 | `profile_primary: bool` | Decide the identifiability of the models within 8 AICc units of the best by the profile likelihood instead of the local standard error (`eis_fit::uncertainty::profile_identifiability`). |
+| `instrument_accuracy: f64` | Relative accuracy of the instrument (fraction of \|Z\|). On a measured spectrum whose Lin-KK residual is far below it, structure the data resolve but that changes the impedance by less than this fraction is not attributed to the cell: the simplest submodel of the AICc winner that fits within it is selected (`pipeline::accuracy`), and the ideal two-arc network is always proposed. 0 (the default) disables both and is not serialised, so the default configuration hash is unchanged. |
 | `extended_diffusion: bool` | Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`, `Wsph`): their library tier, their neighbourhood moves, and their use in the explicit candidate set and the reference circuit. Off by default: the default engine works with `W`, `Wo`, `Ws` and `G`. |
 | `candidates: Vec<String>` | An explicit candidate set (circuit codes). When non-empty it replaces the library and the neighbourhood search: exactly these circuits are fitted and ranked (`crate::candidates::fixed_candidates`). |
 | `max_elements: usize` | Maximum number of elements in structurally generated circuits. |
@@ -289,7 +305,7 @@ Reproducibility manifest of one run.
 | `reference: Option<String>` | The comparison model the caller supplied, if any. |
 | `candidates: CandidateManifest` | Tally of the candidate pool by source tier. |
 
-<small>`eis_pipeline::config` · `crates/eis-pipeline/src/config.rs:241`</small>
+<small>`eis_pipeline::config` · `crates/eis-pipeline/src/config.rs:321`</small>
 
 ### `SplitConfig`
 
@@ -462,9 +478,12 @@ Final decision and its abstention metadata.
 | `equivalent_variants: Vec<String>` |  |
 | `active_frequencies: Vec<f64>` |  |
 | `data_valid: Option<bool>` | Whether the spectrum passed the QC and Lin-KK gates. |
+| `residuals_independent: Option<bool>` | Whether the measurement residuals look serially independent (the error model of the information criterion); `None` in older reports. |
 | `effective_max_relative_rmse: Option<f64>` | Effective absolute relative-RMSE limit used by the decision. |
+| `accuracy_primary: Option<String>` | The model selected at instrument accuracy (a submodel of the AICc winner that fits within it) and the accuracy applied; `None` when the rule did not apply. |
+| `instrument_accuracy: Option<f64>` |  |
 
-<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:186`</small>
+<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:192`</small>
 
 ### `FitAttempt`
 
@@ -528,7 +547,7 @@ Ranking result, including the winner at each stage.
 | `entries: Vec<RankingEntry>` |  |
 | `stage_changes: Vec<StageChange>` |  |
 
-<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:159`</small>
+<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:165`</small>
 
 ### `ResultSchema`
 
@@ -557,7 +576,7 @@ Complete the result contract report.
 | `error: Option<super::TypedError>` |  |
 | `migration: MigrationInfo` |  |
 
-<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:297`</small>
+<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:314`</small>
 
 ### `StabilitySummary`
 
@@ -577,7 +596,7 @@ Stability summary over repeated seeds. A single the legacy report run cannot fil
 | `production_seed_matches_modal: Option<bool>` |  |
 | `note: String` |  |
 
-<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:260`</small>
+<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:277`</small>
 
 ### `StageChange`
 
@@ -590,7 +609,7 @@ A recorded change between two ranking stages.
 | `to: Option<String>` |  |
 | `reason: String` |  |
 
-<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:104`</small>
+<small>`eis_pipeline::report::model` · `crates/eis-pipeline/src/report/model/contract.rs:107`</small>
 
 ### `TypedError`
 
@@ -629,8 +648,9 @@ Complete analysis report.
 | `trace: Option<Trace>` | Decision trace, present only when the run was started with `--trace`. |
 | `split: Option<SplitEvidence>` | Frequency-split evidence, present only when the run used a split. |
 | `top5_uncertainty: Option<Top5Uncertainty>` | Per-model uncertainty, present only when requested. |
+| `accuracy_selection: Option<crate::pipeline::accuracy::AccuracySelection>` | The selection made at instrument accuracy, present only when the rule moved a submodel of the AICc winner to the top (`pipeline::accuracy`). |
 
-<small>`eis_pipeline::report` · `crates/eis-pipeline/src/report.rs:151`</small>
+<small>`eis_pipeline::report` · `crates/eis-pipeline/src/report.rs:158`</small>
 
 ### `ModelPredictionMetrics`
 
@@ -642,7 +662,7 @@ Prediction metrics of one raw Top-K model on the held-out frequencies.
 | `canonical: Option<String>` | Commutative canonical signature of the model, when the writer knew it. |
 | `metrics: PredictionMetrics` |  |
 
-<small>`eis_pipeline::report` · `crates/eis-pipeline/src/report.rs:137`</small>
+<small>`eis_pipeline::report` · `crates/eis-pipeline/src/report.rs:144`</small>
 
 ### `SplitEvidence`
 
@@ -661,6 +681,7 @@ enter candidate generation, fitting or selection.
 | `test_evaluated: bool` | The selected model was evaluated on the held-out frequencies. |
 | `test_relative_rmse: Option<f64>` | `sqrt(mean(\|Z_pred - Z_obs\|^2 / \|Z_obs\|^2))` on the test points. |
 | `top5_prediction: Option<Top5PredictionEnvelope>` | Pointwise envelope of the raw Top-K models on the test frequencies. |
+| `support_prediction: Option<Top5PredictionEnvelope>` | Pointwise envelope of the support set only: the raw Top-K models within the support window ([`crate::report::model::analysis::SUPPORT_WINDOW`]) of the best AICc. The decision reads this one; `top5_prediction` stays the descriptive disagreement of the whole Top-K. |
 | `prediction: Option<PredictionMetrics>` | Per-model pointwise metrics on the held-out frequencies. |
 | `top5_metrics: Vec<ModelPredictionMetrics>` | Metrics of each raw Top-K model, when available. |
 | `test_relative_residuals: Vec<f64>` | Pointwise absolute relative residuals of the selected model on the test points, in stored order. |

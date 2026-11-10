@@ -178,7 +178,7 @@ pub fn fit_circuit(
 ) -> anyhow::Result<FitResult>
 ```
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:124`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:156`</small>
 
 ### `lin_kk`
 
@@ -193,7 +193,7 @@ linear system cannot be solved.
 pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport>
 ```
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:242`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:356`</small>
 
 ### `apply_parameter_ratio`
 
@@ -331,7 +331,7 @@ pub fn rank_candidates(
 ) -> Vec<RankedCandidate>
 ```
 
-<small>`eis_fit::stats` · `crates/eis-fit/src/stats.rs:154`</small>
+<small>`eis_fit::stats` · `crates/eis-fit/src/stats.rs:180`</small>
 
 ### `analyze_uncertainty`
 
@@ -555,6 +555,9 @@ Fitting configuration.
 | `start_strategy: StartStrategy` | Multistart generation strategy. The default is omitted from the serialized config so the frozen config hash is preserved. |
 | `weighting: Weighting` | Residual weighting. |
 | `modulus_floor_ohm: Option<f64>` | Additive noise floor (ohm) for `Weighting::Modulus`: each point weighs `1 / sqrt(\|Z\|^2 + floor^2)`, the error model `sigma^2 = a^2 \|Z\|^2 + b^2` with `floor = b / a`. `None` (or zero) keeps the purely proportional model, the default; the Lin-KK report carries an estimate of the floor. |
+| `ranking_floor_relative: f64` | Relative residual below which the information criteria stop telling fits apart: every criterion uses `rss + 2n * floor^2`. Zero, the default, keeps the plain RSS. It is set on a spectrum without measurement noise, where the RSS of an exact fit reflects how far the optimiser converged, not an error model. |
+| `effective_fraction: f64` | Share of the scalar residuals the information criteria count as independent observations (`n_eff / n`, in `(0, 1]`). One, the default, is the classical criterion. It is set from the serial correlation of the Lin-KK residuals (`KkReport::effective_sample_fraction`): with correlated errors `n` independent-error observations overstate the evidence, and the criteria reward parameters that fit the noise. |
+| `nominal_small_sample: bool` | Small-sample correction of AICc on the nominal `n` instead of `n_eff`: the QAICc of Burnham and Anderson, which scales only the likelihood term by `n_eff / n`. With the correction on `n_eff`, a short spectrum with a low fraction gives an infinite AICc to every model with `k ≥ n_eff − 1`, and the ranking discards them. |
 | `robust: RobustLoss` | Robust loss. |
 | `initial_guesses: Vec<ParameterOrder<f64>>` | Extra initial guesses in depth-first [`ParameterOrder`]. |
 | `fixed: ParameterOrder<Option<f64>>` | Optional fixed values per parameter (`None` = free). |
@@ -613,6 +616,9 @@ Result of fitting one circuit candidate.
 | `condition_estimate: Option<f64>` | Approximate condition number of `JᵀJ` at the optimum. |
 | `covariance: Option<Vec<Vec<f64>>>` | Parameter covariance in natural units at the optimum: entry `[i][j]` is `Cov(θ_i, θ_j)` in the units of the DSL parameters. |
 | `warnings: Vec<String>` |  |
+| `ranking_floor_relative: f64` | [`FitConfig::ranking_floor_relative`] of the fit. |
+| `effective_fraction: f64` |  |
+| `nominal_small_sample: bool` | [`FitConfig::nominal_small_sample`] of the fit. |
 
 <small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:72`</small>
 
@@ -685,7 +691,7 @@ Lin-KK validation configuration.
 | `robust_delta: f64` | Huber threshold on the relative residual when `robust` is set. |
 | `robust_iterations: usize` | Maximum IRLS iterations when `robust` is set. |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:29`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:32`</small>
 
 ### `KkPoint`
 
@@ -698,7 +704,7 @@ Residual and fitted impedance of a single point.
 | `z_fit_re: f64` |  |
 | `z_fit_im: f64` |  |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:105`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:108`</small>
 
 ### `KkReport`
 
@@ -722,10 +728,17 @@ Full result of the Lin-KK validation.
 | `schoenleber_mu: Option<f64>` | Schönleber under/over-fitting measure at [`KkReport::schoenleber_m`] (`1 - negative mass / positive mass` of the ladder resistances). |
 | `robust: bool` | The report used the robust IRLS reweighting. |
 | `residual_runs_z: Option<f64>` | Runs-test z-score of the signs of the real and imaginary residuals in frequency order (the more negative of the two). |
+| `effective_sample_fraction: Option<f64>` | Share of the observations an information criterion should count as independent, `n_eff / n = (1 - rho) / (1 + rho)` for the lag-1 correlation `rho` of the residuals (AR(1) errors), floored at [`EFFECTIVE_FRACTION_FLOOR`]. `rho` comes from the signs: for Gaussian AR(1) errors consecutive signs differ with probability `arccos(rho) / pi`, so `rho = cos(pi p)` for the observed share `p` of sign changes (the smaller of the real and imaginary series). The estimate needs no error model and ignores outliers. `None` on a noise-free spectrum or below eight points; one when the residuals do not change sign less often than independent noise. |
 | `noise_dominated: bool` | The residual is above the conditional threshold but its signs are consistent with random noise: the spectrum is noisy, not Kramers–Kronig inconsistent, and is classified `conditional_pass`. |
 | `noise_floor_ohm: Option<f64>` | Additive noise floor (ohm) of the error model `sigma^2 = a^2 \|Z\|^2 + b^2`, estimated from the Lin-KK residuals as `b / a` (`None` when the residuals show no additive component). |
+| `noise_free: bool` | The spectrum carries no measurement noise: the Lin-KK residual is at the level of the ladder approximation, not of a noise floor (see [`without_measurement_noise`]). Such a spectrum is model-generated (a simulation or a published fit), and an information criterion that assumes a noise model cannot rank circuits on it. |
+| `drift_f_statistic: Option<f64>` | F statistic of the sweep-drift regressor (see [`SWEEP_DRIFT_F`]): how much better a spectrum that changes linearly during the sweep explains the data than the Kramers–Kronig measurement model alone. |
+| `drift_fraction: Option<f64>` | Relative change of the impedance over the sweep that the drift test fits (signed; the sign depends on the sweep direction). |
+| `sweep_drift: bool` | The measurement changed during the sweep: the drift regressor is significant (`F > SWEEP_DRIFT_F`) and the change is at least [`SWEEP_DRIFT_FRACTION`]. The data are not stationary; the report marks them invalid but still states the best circuit. |
+| `full_spectrum_status: Option<String>` | Status of the full spectrum when this report describes its Kramers–Kronig-consistent band (`None`: the report is the full one). |
+| `band_cut: Option<BandCut>` | The edge cut that produced the consistent band. |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:114`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:117`</small>
 
 ### `QualityConfig`
 
@@ -818,7 +831,7 @@ A named fit offered to the ranking.
 | `name: &'a str` |  |
 | `fit: &'a FitResult` |  |
 
-<small>`eis_fit::stats` · `crates/eis-fit/src/stats.rs:84`</small>
+<small>`eis_fit::stats` · `crates/eis-fit/src/stats.rs:106`</small>
 
 ### `ModelStatistics`
 
@@ -847,10 +860,11 @@ Ranked candidate; discarded entries have `weight = 0` and a reason.
 | `relative_rmse: f64` |  |
 | `converged: bool` |  |
 | `identifiable: bool` |  |
+| `worst_relative_error: Option<f64>` | Largest relative standard error `se / \|value\|` among the free parameters; `None` without a covariance. |
 | `weight: f64` | Akaike weight from the AICc differences, normalized among valid entries. |
 | `discarded: Option<String>` | Reason the candidate was excluded from the ranking. |
 
-<small>`eis_fit::stats` · `crates/eis-fit/src/stats.rs:91`</small>
+<small>`eis_fit::stats` · `crates/eis-fit/src/stats.rs:113`</small>
 
 ### `BootstrapReport`
 
