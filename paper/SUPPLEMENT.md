@@ -959,6 +959,36 @@ error. The last column is canonical Top-1 stability across the 11 seeds.
 | D2 | `pulse-excitation` | none | `data_invalid` | 3 / 29, +0.8 | — | yes |
 | D3 | `diode-0v` | `R0-L0-p(R1,C1)` | `predictively_equivalent` | 9 / 34, +9.7 | R0 +0.3 %, C1 -0.7 % | yes |
 
+**Stage by stage** (`scripts/test5/stages.py`, `paper/evidence/test-5/stages.json`; written after the
+opening, read from the stored reports, not an endpoint). For each primary run: whether quality control
+keeps the spectrum, the Lin-KK status and relative residual, the DRT peaks, whether the built network
+(for D2 also its Voigt and ladder forms with ideal capacitors) was fitted, its rank among the ranked
+models, its relative RMSE over the Lin-KK residual, the root-mean-square relative residual of its fit
+below 1 Hz and above 1 kHz, and the validity state.
+
+| population | spectrum | QC usable | Lin-KK | DRT peaks (Hz) | built network fitted | built rank | built RMSE / Lin-KK | built residual < 1 Hz / > 1 kHz | validity state |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1 | `r-10kohm` | yes | pass, $5.1 \times 10^{-4}$ | 163 | yes | 22 / 25 | 4.1 | $7.6 \times 10^{-4}$ / $3.0 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D1 | `r-10kohm---c-1microfarad` | yes | pass, $5.3 \times 10^{-4}$ | 163 | yes | 22 / 25 | 4.0 | $7.5 \times 10^{-4}$ / $3.0 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D1 | `r-1kohm` | yes | pass, $2.6 \times 10^{-4}$ | 1796, 159 | yes | 23 / 26 | 6.9 | $7.9 \times 10^{-4}$ / $2.3 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D1 | `r-1kohm---c-1microfarad` | yes | pass, $2.3 \times 10^{-4}$ | 1799, 159 | yes | 19 / 22 | 7.4 | $6.6 \times 10^{-4}$ / $2.3 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D1 | `r-3kohm` | yes | pass, $3.1 \times 10^{-4}$ | 163 | yes | 22 / 25 | 5.3 | $8.2 \times 10^{-4}$ / $2.0 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D1 | `r-3kohm---c-1microfarad` | yes | pass, $2.5 \times 10^{-4}$ | 1801, 159 | yes | 23 / 26 | 6.6 | $8.1 \times 10^{-4}$ / $2.0 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D1 | `r-47kohm` | yes | pass, $2.8 \times 10^{-3}$ | 162 | yes | 21 / 26 | 2.5 | $9.0 \times 10^{-4}$ / $1.2 \times 10^{-2}$ | `parameters_not_identifiable` |
+| D1 | `sin-protoboard` | yes | pass, $9.9 \times 10^{-4}$ | 162 | yes | 26 / 30 | 2.0 | $7.1 \times 10^{-4}$ / $1.8 \times 10^{-3}$ | `parameters_not_identifiable` |
+| D2 | `hiadac-2-wire` | yes | pass, $5.8 \times 10^{-3}$ | none | no | — | — | — | `predictively_equivalent` |
+| D2 | `hiadac-3-wire` | yes | pass, $1.1 \times 10^{-3}$ | none | no | — | — | — | `parameters_not_identifiable` |
+| D2 | `pulse-excitation` | no | conditional pass, $1.3 \times 10^{-1}$ | 0.023 | yes | 3 / 29 | 1.5 | — | `data_invalid` |
+| D3 | `diode-0v` | yes | pass, $6.6 \times 10^{-3}$ | 0.046 | yes | 9 / 34 | 2.9 | $1.3 \times 10^{-2}$ / $3.0 \times 10^{-2}$ | `predictively_equivalent` |
+
+On D1 every check before the ranking passes and the built network is always fitted; it loses in the
+ranking, with a systematic residual that is largest above 1 kHz. On the two analyser spectra the DRT
+resolves no peak and the ideal two-arc network is never fitted, in either of its equivalent forms. The
+pulse measurement fails quality control. The misfit of the built network on the D1 spectra whose Lin-KK
+residual is below $10^{-3}$ ({{R-T5-D1-BUILT-RMSE}}) is below the tightest impedance-accuracy contour that
+instrument makers publish (0.3 % in magnitude, 0.3° in phase [@biologic2019an54]) and {{R-T5-D1-BUILT-OVER-KK}} times the
+Lin-KK residual.
+
 **Post-hoc reading** (`scripts/test5/posthoc.py`, `paper/evidence/test-5/posthoc.json`; written after
 the opening, not an endpoint). In {{R-T5-D1-ELEMENTS}} D1 runs all three built elements are in the
 selection within 5 % (resistors) and 20 % (capacitors); in the other two, the series resistance is 7.6 %

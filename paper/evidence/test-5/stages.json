@@ -1,0 +1,834 @@
+{
+  "note": "Post-hoc stage-by-stage reading of the primary runs (seed 42) of the opening; not an endpoint of the protocol. Gates P1-P4 are in summary.json and are unchanged. 'clean' is a Lin-KK relative residual below 1e-3.",
+  "equivalent_forms": {
+    "p(C1,R1-p(R2,C2))": [
+      "R0-p(R1,C1)-p(R2,C2)"
+    ]
+  },
+  "aggregate": {
+    "d1": {
+      "n": 8,
+      "usable": 8,
+      "lin_kk_pass": 8,
+      "noise_free": 0,
+      "lin_kk_relative_rms": {
+        "min": 0.00023499716658155148,
+        "max": 0.0027549671268232963
+      },
+      "drt_main_peak_hz": {
+        "min": 159.34438070367258,
+        "max": 163.33587519560353
+      },
+      "drt_series_resistance_ohm": {
+        "min": 89.40613786559095,
+        "max": 100.15697122236287
+      },
+      "drt_polarization_resistance_ohm": {
+        "min": 988.3024200327633,
+        "max": 998.9522868274265
+      },
+      "constructed_fitted": 8,
+      "constructed_relative_rmse": {
+        "min": 0.0016116053608057868,
+        "max": 0.007020331446404268
+      },
+      "constructed_relative_rmse_clean": {
+        "min": 0.0016116053608057868,
+        "max": 0.0021202756694981917
+      },
+      "lin_kk_relative_rms_clean": {
+        "min": 0.00023499716658155148,
+        "max": 0.0009902468628627818
+      },
+      "clean_spectra": 7,
+      "constructed_over_lin_kk_clean": {
+        "min": 1.9620719773969593,
+        "max": 7.394761540258151
+      },
+      "constructed_band_rms_clean": {
+        "below 1 Hz": {
+          "min": 0.0006588601510996125,
+          "max": 0.0008229049271989671
+        },
+        "1 Hz-1 kHz": {
+          "min": 0.0015028584108776363,
+          "max": 0.0022696269899065776
+        },
+        "above 1 kHz": {
+          "min": 0.001830158189610977,
+          "max": 0.0030419692315128573
+        }
+      },
+      "constructed_rank": {
+        "min": 19.0,
+        "max": 26.0
+      },
+      "constructed_delta_aicc": {
+        "min": 48.512344067708,
+        "max": 269.8444261071909
+      }
+    },
+    "d2_high_impedance": {
+      "n": 2,
+      "drt_without_peaks": 2,
+      "ideal_voigt_or_ladder_fitted": 0
+    }
+  },
+  "spectra": [
+    {
+      "population": "D1",
+      "spectrum": "r-10kohm",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.000539943264688482,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.000509869595759008,
+        "high_frequency_residual": 0.0007730749376740231,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          163.006841556115
+        ],
+        "series_resistance_ohm": 98.23915150453391,
+        "polarization_resistance_ohm": 989.6890027148083,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 2 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 26,
+        "ranked": 25,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 22,
+        "ranked": 25,
+        "delta_aicc": 75.77018416200576,
+        "relative_rmse": 0.0020741689243694186,
+        "relative_rmse_over_lin_kk": 4.068038066246616,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0007641148944959579,
+          "1 Hz-1 kHz": 0.0015617793994077782,
+          "above 1 kHz": 0.002992634634538989
+        },
+        "parameters": {
+          "R0": 100.77176896654058,
+          "R1": 986.8785090721251,
+          "C1": 9.76078706557595e-07
+        }
+      },
+      "selection": {
+        "circuit": "R0-p(R1,CPE1)-p(R2,C2)",
+        "relative_rmse": 0.0008645609130273628,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-10kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.0006131820615436979,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.000529728780516413,
+        "high_frequency_residual": 0.0008209260999321029,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          163.28355581348953
+        ],
+        "series_resistance_ohm": 98.49964306471955,
+        "polarization_resistance_ohm": 989.6175908558102,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 2 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 26,
+        "ranked": 25,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 22,
+        "ranked": 25,
+        "delta_aicc": 269.8444261071909,
+        "relative_rmse": 0.0021202756694981917,
+        "relative_rmse_over_lin_kk": 4.002568384959589,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0007466063388896709,
+          "1 Hz-1 kHz": 0.0016236624086494432,
+          "above 1 kHz": 0.0030419692315128573
+        },
+        "parameters": {
+          "R0": 100.76169718298178,
+          "R1": 986.8915222824598,
+          "C1": 9.760722914872295e-07
+        }
+      },
+      "selection": {
+        "circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "relative_rmse": 0.0006383966723653442,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-1kohm",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.0003865771945322504,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.0002556472083501411,
+        "high_frequency_residual": 0.0003366300342398846,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          1795.8876146340594,
+          159.35323904177986
+        ],
+        "series_resistance_ohm": 100.14620216550807,
+        "polarization_resistance_ohm": 988.3190581816203,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 1 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 27,
+        "ranked": 26,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 23,
+        "ranked": 26,
+        "delta_aicc": 193.67844153708324,
+        "relative_rmse": 0.0017629942826967876,
+        "relative_rmse_over_lin_kk": 6.896200017494987,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0007928095933220675,
+          "1 Hz-1 kHz": 0.001544612573478466,
+          "above 1 kHz": 0.0023305430683879824
+        },
+        "parameters": {
+          "R0": 100.6811559481901,
+          "R1": 986.8552331139012,
+          "C1": 9.766722135560212e-07
+        }
+      },
+      "selection": {
+        "circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "relative_rmse": 0.0003955878458264049,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-1kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.00041234207011209045,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.00023499716658155148,
+        "high_frequency_residual": 0.00029818594450269965,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          1799.2268462043173,
+          159.34438070367258
+        ],
+        "series_resistance_ohm": 100.14075779926544,
+        "polarization_resistance_ohm": 988.3024200327633,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 1 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 26,
+        "ranked": 22,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 19,
+        "ranked": 22,
+        "delta_aicc": 69.11820720950766,
+        "relative_rmse": 0.001737748009506895,
+        "relative_rmse_over_lin_kk": 7.394761540258151,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0006588601510996125,
+          "1 Hz-1 kHz": 0.0015205459694753469,
+          "above 1 kHz": 0.0023182247553570905
+        },
+        "parameters": {
+          "R0": 100.68887388514112,
+          "R1": 986.9069373994269,
+          "C1": 9.765552796494807e-07
+        }
+      },
+      "selection": {
+        "circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "relative_rmse": 0.0003428250788234923,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-3kohm",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.00043201456154193626,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.0003060897261283996,
+        "high_frequency_residual": 0.0003847631308564024,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          163.33587519560353
+        ],
+        "series_resistance_ohm": 98.46738476004984,
+        "polarization_resistance_ohm": 989.7282980186635,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 2 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 26,
+        "ranked": 25,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 22,
+        "ranked": 25,
+        "delta_aicc": 175.17212552470664,
+        "relative_rmse": 0.0016116053608057868,
+        "relative_rmse_over_lin_kk": 5.265140327283461,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0008229049271989671,
+          "1 Hz-1 kHz": 0.0015028584108776363,
+          "above 1 kHz": 0.0020162723408833445
+        },
+        "parameters": {
+          "R0": 100.69916255048045,
+          "R1": 986.9176947645826,
+          "C1": 9.765654878470558e-07
+        }
+      },
+      "selection": {
+        "circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "relative_rmse": 0.0005210678113849158,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-3kohm---c-1microfarad",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.0004050744632105371,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.0002464336761340444,
+        "high_frequency_residual": 0.00023780938954929648,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          1800.6226500902694,
+          159.42957777751744
+        ],
+        "series_resistance_ohm": 99.95515919846676,
+        "polarization_resistance_ohm": 988.3760092583734,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 1 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 27,
+        "ranked": 26,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 23,
+        "ranked": 26,
+        "delta_aicc": 202.9813133380892,
+        "relative_rmse": 0.001617340382047962,
+        "relative_rmse_over_lin_kk": 6.562984440358023,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0008122790696116412,
+          "1 Hz-1 kHz": 0.0015376155824917523,
+          "above 1 kHz": 0.0019927565258862886
+        },
+        "parameters": {
+          "R0": 100.68261145584589,
+          "R1": 986.8662343682978,
+          "C1": 9.765642376434525e-07
+        }
+      },
+      "selection": {
+        "circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "relative_rmse": 0.00045399643616493123,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "r-47kohm",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.0005420813691904579,
+        "warnings": [
+          "Possible low-frequency drift"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.0027549671268232963,
+        "high_frequency_residual": 0.0046943788446173005,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          162.3895157226253
+        ],
+        "series_resistance_ohm": 89.40613786559095,
+        "polarization_resistance_ohm": 998.9522868274265,
+        "warnings": [
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 2 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 26,
+        "ranked": 26,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 21,
+        "ranked": 26,
+        "delta_aicc": 71.00292353738882,
+        "relative_rmse": 0.007020331446404268,
+        "relative_rmse_over_lin_kk": 2.5482450872287856,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.0009049324859589352,
+          "1 Hz-1 kHz": 0.002277258986408022,
+          "above 1 kHz": 0.011818072884920023
+        },
+        "parameters": {
+          "R0": 100.53713527820473,
+          "R1": 987.1302502140448,
+          "C1": 9.738376275351481e-07
+        }
+      },
+      "selection": {
+        "circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "relative_rmse": 0.0032310740494226695,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D1",
+      "spectrum": "sin-protoboard",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.000757051272452617,
+        "warnings": [
+          "Possible low-frequency drift",
+          "Inductive region present (2% of points)"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.0009902468628627818,
+        "high_frequency_residual": 0.0003063370028311305,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          162.1286331640933
+        ],
+        "series_resistance_ohm": 100.15697122236287,
+        "polarization_resistance_ohm": 988.3580882789681,
+        "warnings": [
+          "Inductive region detected in the data",
+          "Negative DRT regions (non-causal or inductive data)",
+          "Discarded 2 non-persistent DRT peaks (persistence < 0.8)"
+        ]
+      },
+      "candidates": {
+        "fitted": 34,
+        "ranked": 30,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 26,
+        "ranked": 30,
+        "delta_aicc": 48.512344067708,
+        "relative_rmse": 0.001942935620328314,
+        "relative_rmse_over_lin_kk": 1.9620719773969593,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.000705276492239733,
+          "1 Hz-1 kHz": 0.0022696269899065776,
+          "above 1 kHz": 0.001830158189610977
+        },
+        "parameters": {
+          "R0": 100.76082025644261,
+          "R1": 988.0800729107865,
+          "C1": 9.753978094298404e-07
+        }
+      },
+      "selection": {
+        "circuit": "R0-L0-p(R1,CPE1)",
+        "relative_rmse": 0.0014257363402114804,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D2",
+      "spectrum": "hiadac-2-wire",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.01715820179312167,
+        "warnings": []
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.0057508106961454905,
+        "high_frequency_residual": 0.0027167783454311576,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [],
+        "series_resistance_ohm": -1529.9617021370045,
+        "polarization_resistance_ohm": 8369243638.1567135,
+        "warnings": [
+          "Poor DRT fit; the spectrum may be inconsistent",
+          "No significant DRT peaks found"
+        ]
+      },
+      "candidates": {
+        "fitted": 33,
+        "ranked": 29,
+        "constructed_or_equivalent_fitted": false
+      },
+      "constructed_fit": null,
+      "selection": {
+        "circuit": "R0-p(R1,CPE1)-p(R2,CPE2)",
+        "relative_rmse": 0.010394802096750632,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "predictively_equivalent",
+        "reason_codes": [
+          "competing_topologies_without_holdout"
+        ]
+      }
+    },
+    {
+      "population": "D2",
+      "spectrum": "hiadac-3-wire",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.015029132218136834,
+        "warnings": []
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.001119544518353761,
+        "high_frequency_residual": 0.000739929578043536,
+        "noise_free": false,
+        "warnings": [
+          "Residual strongly depends on the number of terms"
+        ]
+      },
+      "drt": {
+        "peaks_hz": [],
+        "series_resistance_ohm": 168.79521775211313,
+        "polarization_resistance_ohm": 8571261885.920076,
+        "warnings": [
+          "Poor DRT fit; the spectrum may be inconsistent",
+          "No significant DRT peaks found"
+        ]
+      },
+      "candidates": {
+        "fitted": 33,
+        "ranked": 31,
+        "constructed_or_equivalent_fitted": false
+      },
+      "constructed_fit": null,
+      "selection": {
+        "circuit": "R0-p(R1,CPE1)-p(R2,C2)",
+        "relative_rmse": 0.001522008985407844,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "parameters_not_identifiable",
+        "reason_codes": [
+          "primary_not_identifiable"
+        ]
+      }
+    },
+    {
+      "population": "D2",
+      "spectrum": "pulse-excitation",
+      "constructed": "p(C1,R1-p(R2,C2))",
+      "quality": {
+        "usable_for_fitting": false,
+        "estimated_noise": 0.034139903452610164,
+        "warnings": [
+          "15 missing frequencies (log gaps)",
+          "2 robust outliers",
+          "Estimated relative noise 0.034 exceeds the training limit",
+          "3 abrupt changes between consecutive points"
+        ]
+      },
+      "lin_kk": {
+        "status": "conditional_pass",
+        "relative_rms": 0.13014623784609158,
+        "high_frequency_residual": 0.24566542217817963,
+        "noise_free": false,
+        "warnings": [
+          "High high-frequency residual (inductance or artifact?)",
+          "Significant Kramers-Kronig inconsistency",
+          "Residual limited by the finite-ladder approximation (still decreasing with terms)"
+        ]
+      },
+      "drt": {
+        "peaks_hz": [
+          0.022884793348106294
+        ],
+        "series_resistance_ohm": 5171740.021969021,
+        "polarization_resistance_ohm": 13354061909.02669,
+        "warnings": [
+          "Poor DRT fit; the spectrum may be inconsistent",
+          "Negative DRT regions (non-causal or inductive data)"
+        ]
+      },
+      "candidates": {
+        "fitted": 29,
+        "ranked": 29,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)-p(R2,C2)",
+        "rank": 3,
+        "ranked": 29,
+        "delta_aicc": 0.8473087650250619,
+        "relative_rmse": 0.20072273022569745,
+        "relative_rmse_over_lin_kk": 1.5422860740935767,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.09865175932054619,
+          "1 Hz-1 kHz": 0.2759735448728542,
+          "above 1 kHz": null
+        },
+        "parameters": {
+          "R0": 9.490889668466195,
+          "R1": 1575124.0236086894,
+          "C1": 5.048354782306366e-11,
+          "R2": 12730254078.326246,
+          "C2": 3.2066926786818397e-10
+        }
+      },
+      "selection": {
+        "circuit": null,
+        "relative_rmse": null,
+        "status": "Rejected",
+        "abstain": true
+      },
+      "state": {
+        "state": "data_invalid",
+        "reason_codes": [
+          "data_invalid"
+        ]
+      }
+    },
+    {
+      "population": "D3",
+      "spectrum": "diode-0v",
+      "constructed": "R0-p(R1,C1)",
+      "quality": {
+        "usable_for_fitting": true,
+        "estimated_noise": 0.04046044268477325,
+        "warnings": [
+          "Estimated relative noise 0.040 exceeds the training limit",
+          "Inductive region present (14% of points)"
+        ]
+      },
+      "lin_kk": {
+        "status": "pass",
+        "relative_rms": 0.006614597501897177,
+        "high_frequency_residual": 0.0010222992470120265,
+        "noise_free": false,
+        "warnings": []
+      },
+      "drt": {
+        "peaks_hz": [
+          0.04635265219194501
+        ],
+        "series_resistance_ohm": 991.9592002566578,
+        "polarization_resistance_ohm": 3201229.022395171,
+        "warnings": [
+          "Inductive region detected in the data",
+          "Negative DRT regions (non-causal or inductive data)"
+        ]
+      },
+      "candidates": {
+        "fitted": 37,
+        "ranked": 34,
+        "constructed_or_equivalent_fitted": true
+      },
+      "constructed_fit": {
+        "circuit": "R0-p(R1,C1)",
+        "rank": 9,
+        "ranked": 34,
+        "delta_aicc": 9.745478754903871,
+        "relative_rmse": 0.019490427203780098,
+        "relative_rmse_over_lin_kk": 2.9465779585515093,
+        "relative_residual_rms_by_band": {
+          "below 1 Hz": 0.013475510371942709,
+          "1 Hz-1 kHz": 0.01056302946663717,
+          "above 1 kHz": 0.029913097834907674
+        },
+        "parameters": {
+          "R0": 1002.5286044181403,
+          "R1": 2924962.9014376285,
+          "C1": 9.918398168982274e-07
+        }
+      },
+      "selection": {
+        "circuit": "R0-L0-p(R1,C1)",
+        "relative_rmse": 0.009760879760753143,
+        "status": "Qualified",
+        "abstain": false
+      },
+      "state": {
+        "state": "predictively_equivalent",
+        "reason_codes": [
+          "competing_topologies_without_holdout"
+        ]
+      }
+    }
+  ]
+}

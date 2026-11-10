@@ -224,6 +224,11 @@ its protocol.
 | R-T5-P2 | Physical-circuit test, constructed topology in the raw Top-5 (D1 and D2) | 0/11 |
 | R-T5-P3 | Physical-circuit test, Resolved verdicts on a wrong network (D1 and D2) | 0/11 |
 | R-T5-D1-ELEMENTS | Physical-circuit test, post hoc: D1 selections containing the three built elements within part tolerance | 6/8 |
+| R-T5-D1-KK | Physical-circuit test, post hoc: Lin-KK relative residual of the D1 spectra below 1e-3 | 2.3e-4–9.9e-4 |
+| R-T5-D1-BUILT-RMSE | Physical-circuit test, post hoc: relative RMSE of the built network on the same D1 spectra | 1.6e-3–2.1e-3 |
+| R-T5-D1-BUILT-OVER-KK | Physical-circuit test, post hoc: built-network relative RMSE over the Lin-KK residual, same D1 spectra | 2.0–7.4 |
+| R-T5-D1-RESID-HF | Physical-circuit test, post hoc: built-network relative residual (RMS) above 1 kHz, same D1 spectra | 1.8e-3–3.0e-3 |
+| R-T5-D1-RESID-LF | Physical-circuit test, post hoc: built-network relative residual (RMS) below 1 Hz, same D1 spectra | 6.6e-4–8.2e-4 |
 | R-T4-E5-DETECTED | Sealed test, drift spectra set DataInvalid | 41/52 |
 | R-T4-E5-FALSE | Sealed test, KK-consistent spectra set DataInvalid | 10/278 |
 | R-T4-E6-COVERAGE | Sealed test, coverage on unseen spectra of two measured banks (M) | 97.3 % (146/150); 95 % CI 93.3–99.0 |
