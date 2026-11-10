@@ -8,10 +8,10 @@
 | --- | --- |
 | repository | `eis-infer-paper` |
 | branch | `main` |
-| HEAD | `693e04ec9cb6a72cf8330a4a07c8e5db87927a5c` |
+| HEAD | `1e1bc2209bcecd6c43c3047c6523f1b027f2300e` |
 | scope | `literal` |
 | documents | 195 |
-| total bytes | 822924 |
+| total bytes | 823961 |
 | generator | `python3 scripts/evaluation/consolidate_docs.py` |
 
 ## Scope
@@ -419,7 +419,7 @@ See `CITATION.cff`. The code is dual-licensed under MIT or Apache-2.0; see
 ### 02. `TEST_REPORT.md`
 
 **Path:** `TEST_REPORT.md`  
-**Size:** 2273 bytes · **Lines:** 41 · **SHA-256:** `9fd0b4aabcde62a6194b5cd8891127b99c69da56f86ac687eab2b6ec26504585`
+**Size:** 2632 bytes · **Lines:** 44 · **SHA-256:** `1a57afdd12e70c753eb0ce9efdf109bda74ed9b5c19dcfa0914e2df93d0aba90`
 
 # Verification evidence
 
@@ -434,16 +434,19 @@ index is `paper/FINAL_NUMBERS.md`.
 
 | gate | command | result |
 | --- | --- | --- |
-| paper gate | `make check` | PASS: 130 registry tokens, 12 tables, 45 references, consistency, schemas, 8 sealed opening records, checksums |
+| paper gate | `make check` | PASS: 130 registry tokens, 12 tables, 45 references (DOIs checked against doi.org, Crossref and DataCite), consistency, schemas, 8 sealed opening records, checksums |
 | smoke capsule | `make smoke` | PASS: 3/3 spectra, report artefacts verified |
 | Rust tests | `cargo test --workspace --release` | 507 passed, 0 failed, 0 ignored |
 | paper-package tests | `python3 -m unittest discover -s scripts/tests -t .` | 11 passed |
 | Python package tests | `make python-test` (native extension rebuilt) | PASS, native and CLI backends agree |
+| cover letter | `python3 scripts/paper/cover_letter.py` (part of `make paper`) | `paper/submission/cover_letter.pdf`, 2 pages |
 | documentation-site tests | `node --test docs-site/tests/lab.test.mjs` | 17 passed |
 | documentation-site build | `DOCS_BASE=/eis-infer/ npx vitepress build` | PASS |
 | formatting | `cargo fmt --all -- --check` | clean |
-| lints | `cargo clippy --workspace --all-targets -- -D warnings` | **2 findings** (`assign_op_pattern` in `crates/eis-core/src/derivative.rs`), left as they are: the engine source of the paper is not changed |
-| file budget | `scripts/check-file-size.sh` | **8 source files over 500 lines** (`eis-fit` fitting, LM and Lin-KK modules, `eis-pipeline` candidates, CLI, main and pipeline); not split for the same reason |
+| lints | `cargo clippy --workspace --all-targets -- -D warnings`, and the `eis-py` crate | clean |
+| file budget | `scripts/check-file-size.sh` | no `.rs` file over 500 lines |
+| refactor equivalence | 58 paired runs of the previous and the refactored binary (smoke spectra in three modes, two spectra of every bank in full mode, the instrument-accuracy and extended-diffusion modes, a multiseed run) | 2 374 output files byte-identical apart from `started_at` and `duration_ms` |
+| WebAssembly module | `cargo build --target wasm32-unknown-unknown -p eis-wasm` | PASS |
 
 The CI workflows in `.github/workflows-disabled/` compile only; they run no
 test suite. The engine-change suite is local (`make fast-suite`, about 80
@@ -458,7 +461,7 @@ minutes).
 | `paper/EIS-INFER-complete.pdf` | both in one file (`make complete`) |
 | `paper/tables/final/` | 12 tables regenerated from evidence |
 | `paper/figures/final/` | 10 figures (9 plus the case study) as SVG, PDF and PNG |
-| `paper/CHECKSUMS.json`, `reproduction/CHECKSUMS.txt` | SHA-256 of the paper artefacts |
+| `paper/CHECKSUMS.json`, `reproduction/CHECKSUMS.txt` | SHA-256 of the paper artefacts, cover letter included |
 
 The abstract has 195 words. The claim boundary is `docs/LIMITATIONS.md` and
 `paper/audits/CLAIM_MATRIX.md`.
@@ -5452,7 +5455,7 @@ pub const MAX_ELEMENTS: usize = 64;
 ### 59. `docs-site/api/rust/eis-fit.md`
 
 **Path:** `docs-site/api/rust/eis-fit.md`  
-**Size:** 44632 bytes · **Lines:** 1058 · **SHA-256:** `e1b728ce3f59648687664485e5409fc1ef98ae11b37504ff1914477c8ce98b4d`
+**Size:** 44645 bytes · **Lines:** 1058 · **SHA-256:** `7f87fc13c488729e51efe297e5db0b8cdbd35385914e74142440ed682f002cc7`
 
 # eis-fit
 
@@ -5634,7 +5637,7 @@ pub fn fit_circuit(
 ) -> anyhow::Result<FitResult>
 ```
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:156`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:58`</small>
 
 ### `lin_kk`
 
@@ -5649,7 +5652,7 @@ linear system cannot be solved.
 pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport>
 ```
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:356`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:169`</small>
 
 ### `apply_parameter_ratio`
 
@@ -6076,7 +6079,7 @@ Result of fitting one circuit candidate.
 | `effective_fraction: f64` |  |
 | `nominal_small_sample: bool` | [`FitConfig::nominal_small_sample`] of the fit. |
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:72`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/result.rs:34`</small>
 
 ### `ParameterEstimate`
 
@@ -6092,7 +6095,7 @@ Estimate of one circuit parameter.
 | `at_bound: bool` | Value within 0.1 % of a bound. |
 | `correlated_with: Vec<String>` | Names of parameters with absolute correlation above the threshold. |
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:45`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/result.rs:7`</small>
 
 ### `ResidualPoint`
 
@@ -6105,7 +6108,7 @@ Residuals of one measured point.
 | `residual_im: f64` |  |
 | `relative: f64` | `\|Z - Ẑ\| / \|Z\|`. |
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:62`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/result.rs:24`</small>
 
 ### `StartSummary`
 
@@ -6147,7 +6150,7 @@ Lin-KK validation configuration.
 | `robust_delta: f64` | Huber threshold on the relative residual when `robust` is set. |
 | `robust_iterations: usize` | Maximum IRLS iterations when `robust` is set. |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:32`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/report.rs:7`</small>
 
 ### `KkPoint`
 
@@ -6160,7 +6163,7 @@ Residual and fitted impedance of a single point.
 | `z_fit_re: f64` |  |
 | `z_fit_im: f64` |  |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:108`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/report.rs:83`</small>
 
 ### `KkReport`
 
@@ -6194,7 +6197,7 @@ Full result of the Lin-KK validation.
 | `full_spectrum_status: Option<String>` | Status of the full spectrum when this report describes its Kramers–Kronig-consistent band (`None`: the report is the full one). |
 | `band_cut: Option<BandCut>` | The edge cut that produced the consistent band. |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:117`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/report.rs:92`</small>
 
 ### `QualityConfig`
 
@@ -6519,7 +6522,7 @@ pub const CRITICAL_SEEDS: [u64; 20] = [
 ### 60. `docs-site/api/rust/eis-pipeline.md`
 
 **Path:** `docs-site/api/rust/eis-pipeline.md`  
-**Size:** 35505 bytes · **Lines:** 896 · **SHA-256:** `662dc7730b5c872142ae872961f20224a9f2cf68d4ec3d8212cb9c9a43cc25ae`
+**Size:** 35504 bytes · **Lines:** 896 · **SHA-256:** `b39f2dbaf12e6987ed65c5bee5800a5e5b7ac29f787de997bd42148310f48cb5`
 
 # eis-pipeline
 
@@ -6602,7 +6605,7 @@ pub fn generate_candidates(
 ) -> Vec<Candidate>
 ```
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:141`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:145`</small>
 
 ### `consensus_from_evidence`
 
@@ -6665,7 +6668,7 @@ pub fn analyze(
 ) -> anyhow::Result<AnalysisReport>
 ```
 
-<small>`eis_pipeline::pipeline` · `crates/eis-pipeline/src/pipeline.rs:156`</small>
+<small>`eis_pipeline::pipeline` · `crates/eis-pipeline/src/pipeline.rs:73`</small>
 
 ### `analyze_path`
 
@@ -6741,7 +6744,7 @@ A candidate circuit with its parameter ranges and origin.
 | `ranges: Vec<(f64, f64)>` | Parameter ranges in the depth-first order of the circuit. |
 | `sources: Vec<String>` | Evidence that proposed this candidate, as a **tier**: `heuristic` (a generic shape), `drt` (the DRT evidence of the spectrum), `literature` (a published equivalent circuit, proposed for every spectrum), `structural` (the DRT-driven enumeration) and `ml` (the classifier's proposal). A candidate can carry several tiers; the run manifest publishes the tally (`docs/LIMITATIONS.md`). |
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:69`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:73`</small>
 
 ### `CandidateOptions`
 
@@ -6757,7 +6760,7 @@ Candidate generation options.
 | `extended_diffusion: bool` | Propose the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`, `Wsph`). |
 | `ideal_two_arc: bool` | Reserve a slot for the ideal-capacitor two-arc network `R0-p(R1,C1)-p(R2,C2)` (on with instrument-accuracy selection). |
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:85`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:89`</small>
 
 ### `AnalysisConfig`
 
@@ -11988,7 +11991,7 @@ recorded against the historical draft.
 ### 115. `paper/audits/RELEASE_AUDIT.md`
 
 **Path:** `paper/audits/RELEASE_AUDIT.md`  
-**Size:** 2583 bytes · **Lines:** 58 · **SHA-256:** `a981048384a985c6f578b2e6ac009458c93244b7168b348a1772859a34af0b69`
+**Size:** 2661 bytes · **Lines:** 59 · **SHA-256:** `9ae226535f93537cead3bd44691a69489f9603eaaad3858ec1e6aaabf4cb9b8b`
 
 # Release audit
 
@@ -12009,6 +12012,7 @@ recorded against the historical draft.
 | smoke capsule | PASS (3/3 spectra) |
 | campaign spot check | PASS (`scripts/reproduce/run_campaign.py`) |
 | workspace tests | PASS (507 tests) |
+| lints and file budget | PASS (clippy clean; no `.rs` file over 500 lines) |
 
 ## Scientific checklist
 
@@ -15950,7 +15954,7 @@ found, with its date, a description and its effect on the endpoints.
 ### 168. `paper/submission/author_contributions.md`
 
 **Path:** `paper/submission/author_contributions.md`  
-**Size:** 1989 bytes · **Lines:** 48 · **SHA-256:** `15350bdfdd6769fbcc1270a67ac50572cf44c9547724d910dcbcaea1f8227949`
+**Size:** 2022 bytes · **Lines:** 49 · **SHA-256:** `82793cf90bad1d3656dc0b1f098869165c0a8a4124c0e2a6b80afa33b9e6c5eb`
 
 # Author statement
 
@@ -15965,7 +15969,9 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 | 2 | Romina Carballo, PhD | 1, 2 | |
 | 3 | María Celina Bonetto | 1, 2 | |
 | 4 | Santiago Sobral | 2 | |
-| 5 | Eduardo Mayo Yanes | *to be completed before submission* | |
+| 5 | Eduardo Mayo Yanes | none listed, at the author's request | |
+
+Eduardo Mayo Yanes is listed without an affiliation at his request.
 
 1. Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina.
 2. Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina.
@@ -15997,7 +16003,6 @@ José Iván González (corresponding author), on behalf of all authors.
 
 ## Open before submission
 
-- Affiliation of Eduardo Mayo Yanes.
 - CRediT roles of the four co-authors, each confirmed by its author.
 - ORCID of every author.
 
@@ -16007,7 +16012,7 @@ José Iván González (corresponding author), on behalf of all authors.
 ### 169. `paper/submission/checklist.md`
 
 **Path:** `paper/submission/checklist.md`  
-**Size:** 2333 bytes · **Lines:** 46 · **SHA-256:** `3e1ae619bc1643da004558cba2f67bb1258ef9557e0b2e0a1e8416c54926b276`
+**Size:** 2404 bytes · **Lines:** 46 · **SHA-256:** `77f7923b0e8d6df9913a4e4671ce67558988fd7427779649dc4aa077f066ffee`
 
 # Submission checklist
 
@@ -16019,14 +16024,14 @@ José Iván González (corresponding author), on behalf of all authors.
 - [x] `paper/SUPPLEMENT.md`
 - [x] `paper/figures/final/` (SVG, PDF, PNG)
 - [x] `paper/tables/final/` (12 tables)
-- [x] `paper/submission/cover_letter.md`
+- [x] `paper/submission/cover_letter.md` and `cover_letter.pdf` (`make paper`)
 - [x] `paper/submission/highlights.md`
 - [x] `paper/submission/graphical_abstract.md`
 - [x] `paper/submission/author_contributions.md` (author statement: authors, affiliations, CRediT, declaration)
 - [x] `paper/submission/code_availability.md`
 - [x] `paper/submission/data_availability.md`
 - [x] `paper/submission/conflict_of_interest.md`
-- [ ] **Blocking:** affiliation of Eduardo Mayo Yanes (blank in the manuscript, the combined PDF and the author statement)
+- [x] Eduardo Mayo Yanes is listed without an affiliation, at his request.
 - [ ] **Blocking:** CRediT roles of the four co-authors, confirmed by each author
 - [ ] ORCID of every author (none invented)
 - [ ] Suggested reviewers completed by the PI
@@ -16042,7 +16047,7 @@ José Iván González (corresponding author), on behalf of all authors.
 - [x] AutoEIS described as executed, not blocked.
 - [x] Identifiability reported per parameter and per topology; the local covariance warning is a screen, not a structural test.
 - [x] Five authors, two affiliations, corresponding author and acknowledgments (UBA, CONICET) added; the PDF metadata name the corresponding author.
-- [x] Numeric reference system and dataset citations added; [ ] DOIs checked by a human.
+- [x] Numeric reference system and dataset citations added; [x] DOIs checked against doi.org, Crossref and DataCite on 2026-11-10 (two wrong DOIs corrected, four added).
 - [x] Single normalized dataset DOI inserted in the manuscript, data availability, datasets README and CITATION.cff.
 - [ ] Optional: ask Zenodo support to remove the seven superseded sector records (`corpus/legacy/DELETION-REQUEST.md`).
 - [ ] Figures inspected at final resolution.
@@ -16095,9 +16100,14 @@ that could have influenced this work.
 ### 172. `paper/submission/cover_letter.md`
 
 **Path:** `paper/submission/cover_letter.md`  
-**Size:** 4490 bytes · **Lines:** 77 · **SHA-256:** `2b96c5392b7d43fda937f2ea2c48fe5dd301277444ab113e0448c509af741e70`
+**Size:** 4974 bytes · **Lines:** 90 · **SHA-256:** `03261193262a0d9db0c9bdd44cb527f4fd519e758b3de68666bd94079543484d`
 
 # Cover letter
+
+Buenos Aires, 10 November 2026
+
+The Editor\
+*Journal of The Electrochemical Society*
 
 Dear Editor,
 
@@ -16161,18 +16171,26 @@ capsule are in the public repository `https://github.com/jigonzalez930209/eis-in
 and every spectrum is archived in a normalised Zenodo corpus
 (doi:10.5281/zenodo.23835930).
 
-All authors have approved the manuscript and its submission. The manuscript is
-not under consideration elsewhere.
+In submitting this manuscript we confirm that:
+
+- it is original, has not been published and is not under consideration
+  elsewhere;
+- all five authors have read and approved it and agree with its submission
+  and with the order of authors;
+- the authors declare no competing financial interest or personal
+  relationship that could have influenced the work;
+- the data, the code and the protocols needed to check every reported number
+  are openly available, as stated in the manuscript.
+
+Thank you for considering our work.
 
 Yours sincerely,
 
-José Iván González (corresponding author), on behalf of all authors:
-José Iván González, Romina Carballo, María Celina Bonetto, Santiago Sobral and
-Eduardo Mayo Yanes
-
-Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina;
-Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina
-
+José Iván González\
+Corresponding author, on behalf of José Iván González, Romina Carballo,
+María Celina Bonetto, Santiago Sobral and Eduardo Mayo Yanes\
+Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina\
+Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina\
 jigonzalez930209@gmail.com
 
 ---

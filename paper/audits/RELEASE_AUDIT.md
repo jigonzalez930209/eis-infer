@@ -17,6 +17,7 @@
 | smoke capsule | PASS (3/3 spectra) |
 | campaign spot check | PASS (`scripts/reproduce/run_campaign.py`) |
 | workspace tests | PASS (507 tests) |
+| lints and file budget | PASS (clippy clean; no `.rs` file over 500 lines) |
 
 ## Scientific checklist
 
