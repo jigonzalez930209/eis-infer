@@ -91,3 +91,20 @@ fn no_submodel_within_the_accuracy_changes_nothing() {
     assert!(reduce_within(&mut ranked, 3.0e-4).is_none());
     assert_eq!(ranked[0].circuit, "L0-R0-p(R1,CPE1)-p(R2,CPE2)");
 }
+
+#[test]
+fn the_mode_parts_switch_the_rule_and_the_reserve_independently() {
+    use crate::config::{AccuracyParts, AnalysisConfig};
+    let mut config = AnalysisConfig::default();
+    assert_eq!(config.accuracy_rule(), 0.0);
+    assert!(!config.ideal_reserve());
+    config.instrument_accuracy = 0.003;
+    assert_eq!(config.accuracy_rule(), 0.003);
+    assert!(config.ideal_reserve());
+    config.accuracy_parts = AccuracyParts::Rule;
+    assert_eq!(config.accuracy_rule(), 0.003);
+    assert!(!config.ideal_reserve());
+    config.accuracy_parts = AccuracyParts::Reserve;
+    assert_eq!(config.accuracy_rule(), 0.0);
+    assert!(config.ideal_reserve());
+}
