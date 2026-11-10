@@ -15,6 +15,8 @@ its results on them are a re-evaluation, not a prospective measurement.
 
     # the clean battery sample: 80 spectra drawn from the stored runs of the released engine
     python3 scripts/test5/accuracy_mode.py battery --mirror <paper mirror> --default <eis> --mode <eis> --out <dir>
+    # data of the physical-circuit figure (one D1 spectrum: default run of the opening and mode run)
+    python3 scripts/test5/accuracy_mode.py figure --opening <opening run dir> --runs <mode run dir>
     # how many stored campaign runs meet the mode's precondition
     python3 scripts/test5/accuracy_mode.py precondition --mirror <paper mirror>
 
@@ -82,7 +84,7 @@ def run(args: argparse.Namespace) -> int:
         if (target / "final_report.json").exists():
             return
         result = subprocess.run([str(args.binary), "analyze", "--input", str(source), "--output", str(target),
-                                 *runs.STABILITY_ARGS, "--seed", str(seed), *MODE],
+                                 *runs.STABILITY_ARGS, "--seed", str(seed), *MODE, *args.flags],
                                 capture_output=True, text=True, env={**os.environ, "RAYON_NUM_THREADS": "2"})
         if result.returncode != 0:
             raise RuntimeError(f"{spectrum} seed {seed}: {result.stderr[-400:]}")
@@ -146,6 +148,7 @@ def physical(runs_dir: Path) -> dict:
             "released": {
                 "selected": old["selected"], "state": old["state"],
                 "top1_class": physical_set.matches(old["selected"], constructed, True, lossy=True),
+                "top1_equiv": physical_set.matches(old["selected"], constructed, True),
                 "canonical_top1_stable_11": old["canonical_top1_stable_11"],
             },
         })
@@ -159,6 +162,7 @@ def physical(runs_dir: Path) -> dict:
                                                     "resolved", "false_certainty_class", "noise_free",
                                                     "canonical_top1_stable_11", "rule_applied")},
         "gated_released_top1_class": {"k": sum(r["released"]["top1_class"] for r in gated), "n": len(gated)},
+        "gated_released_top1_equiv": {"k": sum(r["released"]["top1_equiv"] for r in gated), "n": len(gated)},
         "by_population": {
             population: {key: count(key, [r for r in rows if r["population"] == population])
                          for key in ("top1", "top1_equiv", "top1_class", "rule_applied", "resolved")}
@@ -186,12 +190,12 @@ def synthetic_bank(default: Path, mode: Path) -> dict:
             "top1_class_mcnemar": {"gained": gained, "lost": lost, "p_better": p_better}}
 
 
-def battery(folder: Path) -> dict:
+def battery(folder: Path, arm: str = "mode") -> dict:
     sample = json.loads((folder / "sample.json").read_text())
     rows = []
     for item in sample:
         default = folder / "out" / "default" / item["key"] / "final_report.json"
-        mode = folder / "out" / "mode" / item["key"] / "final_report.json"
+        mode = folder / "out" / arm / item["key"] / "final_report.json"
         a, b = endpoints.read_run(item["key"], default), endpoints.read_run(item["key"], mode)
         selection = json.loads(mode.read_text()).get("accuracy_selection")
         rows.append({"key": item["key"], "bank": item["bank"], "truth": item["truth"],
@@ -261,6 +265,53 @@ def battery_sample(args: argparse.Namespace) -> int:
     return 0
 
 
+FIGURE = OUT.with_name("figure_d1.json")
+FIGURE_SPECTRUM = ("D1", "r-1kohm")
+BUILT = "R0-p(R1,C1)"
+
+
+def curve(fit: dict, frequencies: list[float], observed: list[complex]) -> dict:
+    """A stored fit as model impedance (observed minus residual) and relative residual per frequency."""
+    residuals = {point["frequency_hz"]: point for point in fit["residuals"]}
+    model, relative = [], []
+    for frequency, z in zip(frequencies, observed):
+        point = residuals[frequency]
+        model.append([z.real - point["residual_re"], z.imag - point["residual_im"]])
+        relative.append(point["relative"])
+    return {"circuit": fit["circuit"], "relative_rmse": fit["relative_rmse"],
+            "parameters": {p["name"]: p["value"] for p in fit["parameters"]},
+            "model": model, "relative_residual": relative}
+
+
+def figure(args: argparse.Namespace) -> int:
+    population, spectrum = FIGURE_SPECTRUM
+    bank = ROOT / "datasets" / "banks" / test5.POPULATIONS[population]
+    with (bank / "spectra" / f"{spectrum}.csv").open() as handle:
+        rows = [(float(r["frequency_hz"]), complex(float(r["z_re"]), float(r["z_im"]))) for r in csv.DictReader(handle)]
+    frequencies, observed = [f for f, _ in rows], [z for _, z in rows]
+    default = json.loads((args.opening / population / spectrum / "seed-42" / "final_report.json").read_text())
+    mode = json.loads((args.runs / population / spectrum / "seed-42" / "final_report.json").read_text())
+    default_fits = {fit["circuit"]: fit for fit in default["fits"]}
+    mode_fits = {fit["circuit"]: fit for fit in mode["fits"]}
+    selected = default["decision"]["selected_circuit"]
+    ranked = [e["circuit"] for e in default["ranked"] if e.get("discarded") is None]
+    payload = {
+        "spectrum": f"{test5.POPULATIONS[population]}/{spectrum}",
+        "nominal": json.loads((bank / "manifest.json").read_text())["nominal"][spectrum],
+        "frequency_hz": frequencies, "observed": [[z.real, z.imag] for z in observed],
+        "lin_kk_relative_rms": default["lin_kk"]["relative_rms"],
+        "accuracy_floor": 0.003,
+        "default_top1": curve(default_fits[selected], frequencies, observed),
+        "built_in_default_run": {**curve(default_fits[BUILT], frequencies, observed),
+                                 "rank": ranked.index(BUILT) + 1, "ranked": len(ranked)},
+        "mode_top1": curve(mode_fits[mode["decision"]["selected_circuit"]], frequencies, observed),
+        "mode_state": (mode.get("accuracy_selection") or {}),
+    }
+    FIGURE.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
+    print(selected, payload["mode_top1"]["circuit"], payload["built_in_default_run"]["rank"])
+    return 0
+
+
 def precondition(args: argparse.Namespace) -> int:
     """Stored campaign runs of the released engine whose Lin-KK meets the mode's precondition."""
     by_tree: dict[str, list[int]] = {}
@@ -282,6 +333,34 @@ def precondition(args: argparse.Namespace) -> int:
     return 0
 
 
+ARMS = ("rule", "reserve")
+SENSITIVITY = ("0.001", "0.003", "0.005", "0.01")
+
+
+def ablation(args: argparse.Namespace) -> dict:
+    """The mode's two interventions alone (`--accuracy-parts rule|reserve`) beside both and neither."""
+    arms = {}
+    for arm in ARMS:
+        physical_arm = physical(args.work / f"acc5-{arm}")["totals"]
+        ps = physical_set.score(args.work / "phys" / f"{args.phys_prefix}-{arm}", (PS_BANK,))["totals"]
+        cells = battery(args.work / "battery", arm)
+        arms[arm] = {"physical_gated": physical_arm["gated"], "synthetic_bank": ps,
+                     "clean_battery_sample": {k: v for k, v in cells.items() if k != "rows"}}
+    return arms
+
+
+def sensitivity(args: argparse.Namespace) -> dict:
+    """The rule at several declared accuracy floors: primary runs of the dummy cells and the synthetic bank."""
+    out = {}
+    for value in SENSITIVITY:
+        tag = f"{args.phys_prefix}-acc" if value == "0.003" else f"{args.phys_prefix}-a{value}"
+        runs_dir = args.work / "phys" / tag
+        dummy = physical_set.score(runs_dir)["totals"]
+        ps = physical_set.score(runs_dir, (PS_BANK,))["totals"]
+        out[value] = {"dummy_cells": dummy, "synthetic_bank": ps}
+    return out
+
+
 def evidence(args: argparse.Namespace) -> int:
     # `scripts/fastsuite/replay_test4.py` (REPLAY_SEEDS=all) with the mode on, paired against the stored
     # outputs of the released default engine; pairs are [mode, default].
@@ -301,6 +380,8 @@ def evidence(args: argparse.Namespace) -> int:
         "synthetic_bank": synthetic_bank(args.ps_default, args.ps_mode),
         "sealed_sets_replay": replay,
         "clean_battery_sample": battery(args.battery),
+        "ablation": ablation(args),
+        "accuracy_floor_sensitivity": sensitivity(args),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=1, default=lambda v: None if isinstance(v, float) and math.isnan(v)
@@ -318,6 +399,7 @@ def main() -> int:
     r.add_argument("--binary", type=Path, required=True)
     r.add_argument("--out", type=Path, required=True)
     r.add_argument("--workers", type=int, default=14)
+    r.add_argument("flags", nargs="*", help="extra engine flags after -- (e.g. --accuracy-parts rule)")
     e = sub.add_parser("evidence")
     e.add_argument("--runs", type=Path, required=True)
     e.add_argument("--ps-default", type=Path, required=True)
@@ -325,16 +407,23 @@ def main() -> int:
     e.add_argument("--replay", type=Path, required=True)
     e.add_argument("--battery", type=Path, required=True)
     e.add_argument("--binary", type=Path, required=True, help="the engine that produced the mode runs")
+    e.add_argument("--work", type=Path, default=Path.home() / "eis-dev-work",
+                   help="root of the ablation runs (acc5-rule, acc5-reserve, battery/out/<arm>, phys/<prefix>-*)")
+    e.add_argument("--phys-prefix", default="main3", help="tag prefix of the fast-suite physical runs")
     e.add_argument("--commit", required=True, help="its source commit")
     b = sub.add_parser("battery")
     b.add_argument("--mirror", type=Path, required=True)
     b.add_argument("--default", type=Path, required=True)
     b.add_argument("--mode", type=Path, required=True)
     b.add_argument("--out", type=Path, required=True)
+    f = sub.add_parser("figure")
+    f.add_argument("--opening", type=Path, required=True, help="run directory of the physical-circuit test")
+    f.add_argument("--runs", type=Path, required=True, help="run directory of the mode (the `run` command)")
     c = sub.add_parser("precondition")
     c.add_argument("--mirror", type=Path, required=True)
     args = parser.parse_args()
-    return {"run": run, "evidence": evidence, "battery": battery_sample, "precondition": precondition}[args.command](args)
+    return {"run": run, "evidence": evidence, "battery": battery_sample, "precondition": precondition,
+            "figure": figure}[args.command](args)
 
 
 if __name__ == "__main__":

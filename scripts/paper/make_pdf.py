@@ -279,6 +279,7 @@ FIGURE_LIST = (
 
     ("fig07_drt", "Candidate-source ablation on 304 synthetic spectra. A, the share of spectra whose generating circuit is the top model, or is in the Top-5, with and without DRT candidates. B, median run time per spectrum. DRT adds candidates; it is not a test of mechanism."),
     ("fig08_confirmation", "Coverage and prediction error of the four re-evaluation sets and of the two measured parts of the sealed test. A, report coverage, the share of spectra that receive a model set and a reason code (not the share that is \\texttt{Resolved}); B, the median relative RMSE on held-out points. Grey: the first re-evaluation set and set A (Supporting Information); green: the reported re-evaluation endpoints, sets B and C, opened during development; orange: the sealed test, part M (unseen spectra of two measured banks) and part U (unseen spectra of the development banks), opened once. The dashed lines are the coverage target of 90 \\% and the error gate, a median relative RMSE of at most 8.9e-3, 1.5 times the design median."),
+    ("fig09_physical", "A measured Randles dummy cell of the physical-circuit test (D1, \\texttt{r-1kohm}, primary run). A, Nyquist plot of the measurement with the default engine's Top-1 and the built network, which the instrument-accuracy mode selects; the two curves coincide at this scale. B, relative residual of the two fits by frequency: the built network's residual is systematic and largest above 1 kHz; its root-mean-square value is within the declared relative accuracy floor (0.3 \\%), although single points exceed it, and several times the Lin-KK residual that measures the noise; the default Top-1 fits to the noise level by adding a lead inductance and a small arc. C, the schematic and the two selections with their fitted values (CPE coefficients omitted); the percentages are the errors of the mode's elements from the nominal values."),
 
 
 )
@@ -411,7 +412,19 @@ def main() -> int:
 \newunicodechar{…}{\ldots}
 \newunicodechar{á}{\'a}
 \newunicodechar{é}{\'e}
-\newunicodechar{ö}{\"o}"""
+\newunicodechar{ö}{\"o}
+\newunicodechar{Ω}{\ensuremath{\Omega}}
+\newunicodechar{µ}{\ensuremath{\mu}}
+\newunicodechar{μ}{\ensuremath{\mu}}
+\newunicodechar{°}{\ensuremath{^{\circ}}}
+\newunicodechar{φ}{\ensuremath{\phi}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{í}{\'{\i}}
+\newunicodechar{ä}{\"a}
+\newunicodechar{à}{\`a}
+\newunicodechar{ò}{\`o}
+\newunicodechar{ü}{\"u}
+\newunicodechar{ß}{\ss{}}"""
     preamble = (r"""
 \documentclass[10pt]{article}
 \usepackage[letterpaper,margin=0.85in]{geometry}

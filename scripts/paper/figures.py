@@ -591,6 +591,80 @@ def fig10_quadrant() -> None:
     save(fig, "fig03_quadrant")
 
 
+def unit_value(name: str, value: float) -> str:
+    """One fitted element with its unit (R in ohm, C in microfarad, L in microhenry, CPE Q and n)."""
+    if name.endswith(".n"):
+        return f"{name} = {value:.3f}"
+    if name.endswith(".Q"):
+        return f"{name} = {value:.2e}"
+    kind = re.match(r"[A-Z]+", name).group(0)
+    if kind == "R":
+        return f"{name} = {value / 1e3:.3f} k\u03a9" if value >= 1e3 else f"{name} = {value:.1f} \u03a9"
+    if kind == "C":
+        return f"{name} = {value * 1e6:.3f} \u00b5F"
+    if kind == "L":
+        return f"{name} = {value * 1e6:.2f} \u00b5H"
+    return f"{name} = {value:.3g}"
+
+
+def fig09_physical() -> None:
+    """A measured Randles dummy cell: default Top-1 against the built network the instrument-accuracy mode selects."""
+    data = load(DEV / "accuracy-mode" / "figure_d1.json")
+    frequency = data["frequency_hz"]
+    observed = data["observed"]
+    default, built, mode = data["default_top1"], data["built_in_default_run"], data["mode_top1"]
+    fig = plt.figure(figsize=(8.8, 5.6))
+    grid = fig.add_gridspec(2, 2, height_ratios=(1.15, 1.0), hspace=0.42, wspace=0.28)
+    nyquist = fig.add_subplot(grid[0, 0])
+    nyquist.plot([z[0] for z in observed], [-z[1] for z in observed], "o", ms=2.6, color=GREY, label="measured")
+    nyquist.plot([z[0] for z in default["model"]], [-z[1] for z in default["model"]], color=ORANGE, lw=1.1,
+                 label=f"default Top-1 {default['circuit']}")
+    nyquist.plot([z[0] for z in mode["model"]], [-z[1] for z in mode["model"]], color=BLUE, lw=1.0, ls="--",
+                 label=f"built network {mode['circuit']} (mode Top-1)")
+    nyquist.set_xlabel("Z' (\u03a9)")
+    nyquist.set_ylabel("-Z'' (\u03a9)")
+    nyquist.set_aspect("equal", adjustable="datalim")
+    nyquist.legend(fontsize=5.5, frameon=False, loc="lower center")
+    nyquist.set_title("A  Nyquist plot", loc="left", weight="bold", fontsize=8)
+    residual = fig.add_subplot(grid[0, 1])
+    residual.loglog(frequency, default["relative_residual"], color=ORANGE, lw=1.0, marker="o", ms=2,
+                    label=f"default Top-1 (rel. RMSE {default['relative_rmse']:.1e})")
+    residual.loglog(frequency, built["relative_residual"], color=BLUE, lw=1.0, marker="s", ms=2,
+                    label=f"built network, rank {built['rank']}/{built['ranked']} by default "
+                          f"(rel. RMSE {built['relative_rmse']:.1e})")
+    residual.axhline(data["accuracy_floor"], color=INK, lw=0.8, ls="--",
+                     label="declared relative accuracy floor a = 0.3 %")
+    residual.axhline(data["lin_kk_relative_rms"], color=GREEN, lw=0.8, ls=":",
+                     label="Lin-KK residual (noise level)")
+    residual.set_xlabel("frequency (Hz)")
+    residual.set_ylabel("|residual| / |Z|")
+    residual.set_ylim(top=data["accuracy_floor"] * 4)
+    residual.legend(fontsize=5.5, frameon=False, loc="upper left")
+    residual.set_title("B  Relative residual by frequency", loc="left", weight="bold", fontsize=8)
+    text = fig.add_subplot(grid[1, :])
+    text.axis("off")
+    nominal = data["nominal"]
+    rows = (
+        ("Schematic (built)", "R0-p(R1,C1)", ", ".join(unit_value(k, v) for k, v in nominal.items()), INK),
+        ("Default Top-1", default["circuit"],
+         ", ".join(unit_value(k, v) for k, v in default["parameters"].items() if not k.endswith(".Q")),
+         ORANGE),
+        ("Mode Top-1", mode["circuit"], ", ".join(
+            f"{unit_value(k, v)} ({100 * (v / nominal[k] - 1):+.1f} %)" for k, v in mode["parameters"].items()), BLUE),
+    )
+    for index, (label, circuit, values, color) in enumerate(rows):
+        y = 0.86 - index * 0.3
+        text.add_patch(FancyBboxPatch((0.0, y - 0.11), 0.2, 0.2, boxstyle="round,pad=0.01", fc="white", ec=color,
+                                      lw=1.0, transform=text.transAxes))
+        text.text(0.1, y, label, ha="center", va="center", fontsize=7, weight="bold", color=color,
+                  transform=text.transAxes)
+        text.text(0.23, y + 0.045, circuit, ha="left", va="center", fontsize=7, family="monospace",
+                  transform=text.transAxes)
+        text.text(0.23, y - 0.055, values, ha="left", va="center", fontsize=5.5, transform=text.transAxes, wrap=True)
+    text.set_title(f"C  Built network and selections ({data['spectrum']})", loc="left", weight="bold", fontsize=8)
+    save(fig, "fig09_physical")
+
+
 FIGURES = (
     ("fig01_framework", fig01_architecture),
     ("fig02_stability", fig02_stability),
@@ -600,6 +674,7 @@ FIGURES = (
     ("fig06_external", fig06_external),
     ("fig07_drt", fig08_drt),
     ("fig08_confirmation", fig08_confirmation),
+    ("fig09_physical", fig09_physical),
 )
 
 

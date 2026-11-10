@@ -915,7 +915,7 @@ these spectra. Before the freeze, the D1 files were opened only for format check
 
 **Populations.** D1: eight potentiostat exports of a Randles dummy cell, `R0-p(R1,C1)`, nominal
 R0 = 100 Ω, R1 = 1 kΩ, C1 = 1 µF, 60 points from 100 kHz to 0.1 Hz (Zenodo 10.5281/zenodo.22178264,
-CC BY 4.0). D2: the Beaunier coating model `p(C1,R1-p(R2,C2))`, measured by a square-pulse method
+CC BY 4.0). D2: the Beaunier coating model `p(C1,R1-p(R2,C2))` (spelled "Baunier" in the titles of the analyser datasets, which the references quote as published), measured by a square-pulse method
 (Cc = 314.6 pF, Rp = 9.935 GΩ, Cdl = 2.22 nF, Rct = 4.969 GΩ; 50 points, 1 mHz to 992 Hz; CC BY) and by
 a high-impedance analyser with two- and three-wire probes (41 points, 1 mHz to 100 kHz; no component
 values published; CC BY-NC). D3: R0 = 1 kΩ in series with C1 = 999.1 nF shunted by a 1N4148 diode at
@@ -985,7 +985,8 @@ On D1 every check before the ranking passes and the built network is always fitt
 ranking, with a systematic residual that is largest above 1 kHz. On the two analyser spectra the DRT
 resolves no peak and the ideal two-arc network is never fitted, in either of its equivalent forms. The
 pulse measurement fails quality control. The misfit of the built network on the D1 spectra whose Lin-KK
-residual is below $10^{-3}$ ({{R-T5-D1-BUILT-RMSE}}) is below the tightest impedance-accuracy contour that
+residual is below $10^{-3}$ (residuals {{R-T5-D1-KK}}; built-network residual {{R-T5-D1-RESID-LF}} below 1 Hz and
+{{R-T5-D1-RESID-HF}} above 1 kHz; relative RMSE {{R-T5-D1-BUILT-RMSE}}) is below the tightest impedance-accuracy contour that
 instrument makers publish (0.3 % in magnitude, 0.3° in phase [@biologic2019an54]) and {{R-T5-D1-BUILT-OVER-KK}} times the
 Lin-KK residual.
 
@@ -1002,14 +1003,16 @@ measurement passes Lin-KK only conditionally and is `DataInvalid`. The protocol'
 both a parasitic element and a response-equivalent form as a miss; the post-hoc reading shows that the
 misses are of these two kinds, and it does not change the outcome of the gates.
 
-**Instrument-accuracy mode** (`scripts/test5/accuracy_mode.py`, `paper/evidence/accuracy-mode/summary.json`
-and `precondition.json`; an optional mode of the engine, Section 2.5, not part of the protocol and not
-used anywhere else in the paper). The mode is off in the default engine; the code that implements it
+**Exploratory instrument-accuracy mode** (`scripts/test5/accuracy_mode.py`,
+`paper/evidence/accuracy-mode/summary.json`, `precondition.json` and `figure_d1.json`; an optional mode of
+the engine, Section 2.5, not part of the protocol and not used anywhere else in the paper). It combines
+the accuracy-aware selection rule and the ideal-network reserve candidate. The mode is off in the default engine; the code that implements it
 leaves the default reports byte-identical (checked on the 52 spectra of the dummy cells and the synthetic
 bank below and on 150 measured spectra). It was specified with the D1 and D2 spectra in view, so the
-values below are a re-evaluation. The same 12 spectra were run with the run configuration of the
-protocol, the same 11 seeds and `--instrument-accuracy` (relative accuracy 0.003; the rule applies when
-the Lin-KK residual is at most 0.00075). Columns: whether the rule applied in the primary run, the Top-1
+values below are a re-evaluation that generates a hypothesis, not a prospective test. The same 12 spectra were run with the run configuration of the
+protocol, the same 11 seeds and `--instrument-accuracy` (declared relative accuracy floor 0.003, an assumed generic
+value, not the accuracy of the instruments that made these measurements; the rule applies when the
+Lin-KK residual is at most 0.00075). Columns: whether the rule applied in the primary run, the Top-1
 and validity state, whether the Top-1 is the built network up to a response-equivalent form, a series
 lead inductance and a CPE read as a capacitor, the error of each built element in that Top-1, canonical
 Top-1 stability in 11 seeds, and the default engine's Top-1 (table above).
@@ -1054,6 +1057,41 @@ $5 \times 10^{-4}$ of $|Z|$. One run per spectrum (seed 42, full mode, no split)
 
 The class match is gained on {{R-ACC-PS-GAINED}} spectra and lost on {{R-ACC-PS-LOST}} (exact one-sided
 McNemar $p = 3 \times 10^{-8}$).
+
+**The two interventions** (`--accuracy-parts rule` and `--accuracy-parts reserve`, same runs otherwise).
+Physical columns: D1 and D2, 11 seeds, primary run; "equivalent" accepts a response-equivalent form and a
+series lead inductance with ideal capacitors, "class" also reads a CPE as a capacitor. The synthetic bank
+is scored at the class level; the battery columns are the applications of the rule and those that removed
+an arc on the clean battery sample below.
+
+| arm | equivalent | class | canonical (P1) | `Resolved` | synthetic bank, class | battery: rule applied | battery: arc removed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| default engine | 0/11 | 3/11 | 0/11 | 0/11 | 14/40 | 0/80 | 0/80 |
+| selection rule only | 6/11 | 9/11 | 6/11 | 4/11 | 39/40 | 25/80 | 11/80 |
+| reserve candidate only | 2/11 | 2/11 | 0/11 | 0/11 | 14/40 | 0/80 | 0/80 |
+| both (the mode) | 8/11 | 8/11 | 6/11 | 4/11 | 39/40 | 25/80 | 11/80 |
+
+The selection rule accounts for the D1 spectra and for every change on the synthetic bank and the battery
+spectra; the reserve candidate accounts for the two analyser spectra at the equivalent level. At the class
+level the reserve candidate alone gives {{R-ACC-ABL-RESERVE-CLASS}}, adds nothing to the rule and costs the
+breadboard spectrum, to which it adds an ideal arc. With both, the canonical Top-1 is stable in all 11 seeds
+for {{R-ACC-PHYS-STABLE}} spectra.
+
+**Declared accuracy floor** (primary runs, seed 42, of the 12 dummy-cell spectra, D3 included, and the 40
+spectra of the synthetic bank, the mode at four floors; the fourth column of each set counts `Resolved`
+runs whose Top-1 is not the nominal network at the class level).
+
+| floor $a$ | dummy: canonical | dummy: class | dummy: wrong `Resolved` | bank: canonical | bank: class | bank: wrong `Resolved` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.001 | 0/12 | 4/12 | 0 | 4/40 | 28/40 | 2 |
+| 0.003 | 6/12 | 9/12 | 0 | 15/40 | 39/40 | 1 |
+| 0.005 | 7/12 | 10/12 | 0 | 21/40 | 40/40 | 0 |
+| 0.01 | 7/12 | 10/12 | 0 | 27/40 | 39/40 | 1 |
+
+A floor of 0.001 leaves most of the dummy-cell structure to the information criterion; floors of 0.005 and
+0.01 recover the nominal network on one more dummy-cell spectrum and on more of the synthetic bank; their
+effect on real cells was not measured. The floor was not tuned on these values: 0.003 is the declared generic
+value.
 
 **Sealed-test sets with the mode** (`scripts/fastsuite/replay_test4.py` with the 11 seeds of the sealed
 test, scored with the sealed test's endpoint code and paired against the stored outputs of the default

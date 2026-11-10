@@ -261,6 +261,11 @@ its protocol.
 | R-ACC-T4-U-RESOLVED-DEFAULT | Default engine, sealed-test sets: Resolved on U (paired comparator of the replay) | 8/150 |
 | R-ACC-BATT-LABEL | Instrument-accuracy mode, clean battery sample: Top-1 agrees with the published label | 10/80 |
 | R-ACC-BATT-LABEL-DEFAULT | Default engine, clean battery sample: Top-1 agrees with the published label | 10/80 |
+| R-ACC-ABL-RULE-CLASS | Accuracy-aware selection rule alone, physical circuits: Top-1 is the nominal network up to equivalence, leads and capacitor loss (D1 and D2) | 9/11 |
+| R-ACC-ABL-RESERVE-CLASS | Ideal-network reserve candidate alone, physical circuits: Top-1 is the nominal network up to equivalence, leads and capacitor loss (D1 and D2) | 2/11 |
+| R-ACC-PHYS-EQUIV-DEFAULT | Default engine, physical circuits: Top-1 is the nominal network up to equivalence and lead inductance, ideal capacitors (D1 and D2) | 0/11 |
+| R-ACC-ABL-RULE-EQUIV | Accuracy-aware selection rule alone, physical circuits: Top-1 is the nominal network up to equivalence and lead inductance, ideal capacitors (D1 and D2) | 6/11 |
+| R-ACC-ABL-RESERVE-EQUIV | Ideal-network reserve candidate alone, physical circuits: Top-1 is the nominal network up to equivalence and lead inductance, ideal capacitors (D1 and D2) | 2/11 |
 | R-ACC-CAMPAIGN | Stored campaign runs of the default engine that meet the instrument-accuracy precondition | 7 089/28 067 |
 | R-T4-E5-DETECTED | Sealed test, drift spectra set DataInvalid | 41/52 |
 | R-T4-E5-FALSE | Sealed test, KK-consistent spectra set DataInvalid | 10/278 |

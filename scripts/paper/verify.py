@@ -104,8 +104,8 @@ def main() -> int:
     figures = sorted((PAPER / "figures" / "final").glob("fig*.svg"))
     if len(tables) != 12:
         failures.append(f"expected 12 tables, found {len(tables)}")
-    if len(figures) != 9:
-        failures.append(f"expected 9 figures (8 + the case study), found {len(figures)}")
+    if len(figures) != 10:
+        failures.append(f"expected 10 figures (9 + the case study), found {len(figures)}")
 
     scanned = list(PAPER.glob("*.md")) + list((PAPER / "audits").glob("*.md"))
     scanned += list((PAPER / "tables" / "final").glob("*.md"))
