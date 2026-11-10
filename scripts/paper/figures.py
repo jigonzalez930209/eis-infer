@@ -613,8 +613,8 @@ def fig09_physical() -> None:
     frequency = data["frequency_hz"]
     observed = data["observed"]
     default, built, mode = data["default_top1"], data["built_in_default_run"], data["mode_top1"]
-    fig = plt.figure(figsize=(8.8, 5.6))
-    grid = fig.add_gridspec(2, 2, height_ratios=(1.15, 1.0), hspace=0.42, wspace=0.28)
+    fig = plt.figure(figsize=(8.8, 8.0))
+    grid = fig.add_gridspec(3, 2, height_ratios=(1.15, 0.95, 0.8), hspace=0.5, wspace=0.32)
     nyquist = fig.add_subplot(grid[0, 0])
     nyquist.plot([z[0] for z in observed], [-z[1] for z in observed], "o", ms=2.6, color=GREY, label="measured")
     nyquist.plot([z[0] for z in default["model"]], [-z[1] for z in default["model"]], color=ORANGE, lw=1.1,
@@ -626,7 +626,29 @@ def fig09_physical() -> None:
     nyquist.set_aspect("equal", adjustable="datalim")
     nyquist.legend(fontsize=5.5, frameon=False, loc="lower center")
     nyquist.set_title("A  Nyquist plot", loc="left", weight="bold", fontsize=8)
-    residual = fig.add_subplot(grid[0, 1])
+    bode = fig.add_subplot(grid[0, 1])
+    phase = bode.twinx()
+    phase.spines["right"].set_visible(True)
+
+    def modulus(points):
+        return [abs(complex(*z)) for z in points]
+
+    def angle(points):
+        import math
+        return [-math.degrees(math.atan2(z[1], z[0])) for z in points]
+
+    bode.loglog(frequency, modulus(observed), "o", ms=2.4, color=GREY, label="|Z| measured")
+    bode.loglog(frequency, modulus(default["model"]), color=ORANGE, lw=1.0, label="|Z| default Top-1")
+    bode.loglog(frequency, modulus(mode["model"]), color=BLUE, lw=1.0, ls="--", label="|Z| built network")
+    phase.semilogx(frequency, angle(observed), "s", ms=2.2, color=GREY, mfc="white", label="-phase measured")
+    phase.semilogx(frequency, angle(default["model"]), color=ORANGE, lw=0.8, alpha=0.7)
+    phase.semilogx(frequency, angle(mode["model"]), color=BLUE, lw=0.8, ls="--", alpha=0.7)
+    bode.set_xlabel("frequency (Hz)")
+    bode.set_ylabel("|Z| (\u03a9)")
+    phase.set_ylabel("-phase (\u00b0), open squares")
+    bode.legend(fontsize=5.5, frameon=False, loc="center left")
+    bode.set_title("B  Bode plot", loc="left", weight="bold", fontsize=8)
+    residual = fig.add_subplot(grid[1, :])
     residual.loglog(frequency, default["relative_residual"], color=ORANGE, lw=1.0, marker="o", ms=2,
                     label=f"default Top-1 (rel. RMSE {default['relative_rmse']:.1e})")
     residual.loglog(frequency, built["relative_residual"], color=BLUE, lw=1.0, marker="s", ms=2,
@@ -640,8 +662,8 @@ def fig09_physical() -> None:
     residual.set_ylabel("|residual| / |Z|")
     residual.set_ylim(top=data["accuracy_floor"] * 4)
     residual.legend(fontsize=5.5, frameon=False, loc="upper left")
-    residual.set_title("B  Relative residual by frequency", loc="left", weight="bold", fontsize=8)
-    text = fig.add_subplot(grid[1, :])
+    residual.set_title("C  Relative residual by frequency", loc="left", weight="bold", fontsize=8)
+    text = fig.add_subplot(grid[2, :])
     text.axis("off")
     nominal = data["nominal"]
     rows = (
@@ -652,6 +674,14 @@ def fig09_physical() -> None:
         ("Mode Top-1", mode["circuit"], ", ".join(
             f"{unit_value(k, v)} ({100 * (v / nominal[k] - 1):+.1f} %)" for k, v in mode["parameters"].items()), BLUE),
     )
+    # What the default Top-1 adds to the schematic: series inductances (leads) and arcs whose resistance is
+    # below 5 % of the built charge-transfer resistance.
+    params = default["parameters"]
+    small = [k for k, v in params.items() if re.fullmatch(r"R\d+", k) and k != "R0" and v < 0.05 * nominal["R1"]]
+    additions = [f"{k} {v * 1e6:.2f} \u00b5H (lead inductance)" for k, v in params.items() if re.fullmatch(r"L\d+", k)]
+    additions += [f"{k} {params[k]:.1f} \u03a9 (a small arc, below 5 % of R1)" for k in small]
+    label, circuit, values, color = rows[1]
+    rows = (rows[0], (label, circuit, values + "\nadded to the schematic: " + "; ".join(additions), color), rows[2])
     for index, (label, circuit, values, color) in enumerate(rows):
         y = 0.86 - index * 0.3
         text.add_patch(FancyBboxPatch((0.0, y - 0.11), 0.2, 0.2, boxstyle="round,pad=0.01", fc="white", ec=color,
@@ -661,7 +691,7 @@ def fig09_physical() -> None:
         text.text(0.23, y + 0.045, circuit, ha="left", va="center", fontsize=7, family="monospace",
                   transform=text.transAxes)
         text.text(0.23, y - 0.055, values, ha="left", va="center", fontsize=5.5, transform=text.transAxes, wrap=True)
-    text.set_title(f"C  Built network and selections ({data['spectrum']})", loc="left", weight="bold", fontsize=8)
+    text.set_title(f"D  Built network and selections ({data['spectrum']})", loc="left", weight="bold", fontsize=8)
     save(fig, "fig09_physical")
 
 
