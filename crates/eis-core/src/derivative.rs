@@ -117,14 +117,14 @@ impl Node {
                     // d(1/Z) = -dZ / Z².
                     let factor = -inverse / child_value;
                     for entry in &mut gradient[child_start..*cursor] {
-                        *entry = *entry * factor;
+                        *entry *= factor;
                     }
                 }
                 let value = 1.0 / admittance;
                 // d(1/Y) = -dY / Y².
                 let factor = -value / admittance;
                 for entry in &mut gradient[start..*cursor] {
-                    *entry = *entry * factor;
+                    *entry *= factor;
                 }
                 value
             }

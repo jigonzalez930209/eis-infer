@@ -79,7 +79,7 @@ pub fn generate_candidates(
 ) -> Vec<Candidate>
 ```
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:141`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:145`</small>
 
 ### `consensus_from_evidence`
 
@@ -142,7 +142,7 @@ pub fn analyze(
 ) -> anyhow::Result<AnalysisReport>
 ```
 
-<small>`eis_pipeline::pipeline` · `crates/eis-pipeline/src/pipeline.rs:156`</small>
+<small>`eis_pipeline::pipeline` · `crates/eis-pipeline/src/pipeline.rs:73`</small>
 
 ### `analyze_path`
 
@@ -218,7 +218,7 @@ A candidate circuit with its parameter ranges and origin.
 | `ranges: Vec<(f64, f64)>` | Parameter ranges in the depth-first order of the circuit. |
 | `sources: Vec<String>` | Evidence that proposed this candidate, as a **tier**: `heuristic` (a generic shape), `drt` (the DRT evidence of the spectrum), `literature` (a published equivalent circuit, proposed for every spectrum), `structural` (the DRT-driven enumeration) and `ml` (the classifier's proposal). A candidate can carry several tiers; the run manifest publishes the tally (`docs/LIMITATIONS.md`). |
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:69`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:73`</small>
 
 ### `CandidateOptions`
 
@@ -234,7 +234,7 @@ Candidate generation options.
 | `extended_diffusion: bool` | Propose the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`, `Wsph`). |
 | `ideal_two_arc: bool` | Reserve a slot for the ideal-capacitor two-arc network `R0-p(R1,C1)-p(R2,C2)` (on with instrument-accuracy selection). |
 
-<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:85`</small>
+<small>`eis_pipeline::candidates` · `crates/eis-pipeline/src/candidates.rs:89`</small>
 
 ### `AnalysisConfig`
 

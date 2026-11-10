@@ -178,7 +178,7 @@ pub fn fit_circuit(
 ) -> anyhow::Result<FitResult>
 ```
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:156`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:58`</small>
 
 ### `lin_kk`
 
@@ -193,7 +193,7 @@ linear system cannot be solved.
 pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport>
 ```
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:356`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:169`</small>
 
 ### `apply_parameter_ratio`
 
@@ -620,7 +620,7 @@ Result of fitting one circuit candidate.
 | `effective_fraction: f64` |  |
 | `nominal_small_sample: bool` | [`FitConfig::nominal_small_sample`] of the fit. |
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:72`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/result.rs:34`</small>
 
 ### `ParameterEstimate`
 
@@ -636,7 +636,7 @@ Estimate of one circuit parameter.
 | `at_bound: bool` | Value within 0.1 % of a bound. |
 | `correlated_with: Vec<String>` | Names of parameters with absolute correlation above the threshold. |
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:45`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/result.rs:7`</small>
 
 ### `ResidualPoint`
 
@@ -649,7 +649,7 @@ Residuals of one measured point.
 | `residual_im: f64` |  |
 | `relative: f64` | `\|Z - Ẑ\| / \|Z\|`. |
 
-<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/mod.rs:62`</small>
+<small>`eis_fit::fitting` · `crates/eis-fit/src/fitting/result.rs:24`</small>
 
 ### `StartSummary`
 
@@ -691,7 +691,7 @@ Lin-KK validation configuration.
 | `robust_delta: f64` | Huber threshold on the relative residual when `robust` is set. |
 | `robust_iterations: usize` | Maximum IRLS iterations when `robust` is set. |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:32`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/report.rs:7`</small>
 
 ### `KkPoint`
 
@@ -704,7 +704,7 @@ Residual and fitted impedance of a single point.
 | `z_fit_re: f64` |  |
 | `z_fit_im: f64` |  |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:108`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/report.rs:83`</small>
 
 ### `KkReport`
 
@@ -738,7 +738,7 @@ Full result of the Lin-KK validation.
 | `full_spectrum_status: Option<String>` | Status of the full spectrum when this report describes its Kramers–Kronig-consistent band (`None`: the report is the full one). |
 | `band_cut: Option<BandCut>` | The edge cut that produced the consistent band. |
 
-<small>`eis_fit::kk` · `crates/eis-fit/src/kk/mod.rs:117`</small>
+<small>`eis_fit::kk` · `crates/eis-fit/src/kk/report.rs:92`</small>
 
 ### `QualityConfig`
 
