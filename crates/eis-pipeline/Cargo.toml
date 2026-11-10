@@ -3,6 +3,14 @@ name = "eis-pipeline"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Auditable multimodel equivalent-circuit analysis of impedance spectra: the EIS-Infer engine and the `eis` CLI"
+readme = "README.md"
 
 [dev-dependencies]
 csv.workspace = true
@@ -17,9 +25,9 @@ gpu = ["eis-ml/gpu"]
 anyhow.workspace = true
 clap.workspace = true
 csv.workspace = true
-eis-core = { path = "../eis-core" }
-eis-fit = { path = "../eis-fit" }
-eis-ml = { path = "../eis-ml" }
+eis-core = { path = "../eis-core", version = "0.2.0" }
+eis-fit = { path = "../eis-fit", version = "0.2.0" }
+eis-ml = { path = "../eis-ml", version = "0.2.0" }
 rayon.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -28,3 +36,27 @@ sha2.workspace = true
 [[bin]]
 name = "eis"
 path = "src/main.rs"
+
+# Linux packages of the `eis` binary (cargo-deb, cargo-generate-rpm), built by
+# the release workflow. The package is named after the project, not the crate.
+[package.metadata.deb]
+name = "eis-infer"
+maintainer = "José Iván González <jigonzalez930209@gmail.com>"
+section = "science"
+priority = "optional"
+extended-description = "Auditable multimodel equivalent-circuit analysis of electrochemical impedance spectra: a Top-5 model set, seed stability, held-out disagreement, parameter identifiability and a reason for every abstention."
+assets = [
+  ["target/release/eis", "usr/bin/", "755"],
+  ["../../packaging/linux/eis-infer.desktop", "usr/share/applications/", "644"],
+  ["../../packaging/icons/eis-infer.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+  ["README.md", "usr/share/doc/eis-infer/README.md", "644"],
+]
+
+[package.metadata.generate-rpm]
+name = "eis-infer"
+summary = "Auditable multimodel equivalent-circuit analysis of impedance spectra"
+assets = [
+  { source = "target/release/eis", dest = "/usr/bin/eis", mode = "755" },
+  { source = "../../packaging/linux/eis-infer.desktop", dest = "/usr/share/applications/eis-infer.desktop", mode = "644" },
+  { source = "../../packaging/icons/eis-infer.svg", dest = "/usr/share/icons/hicolor/scalable/apps/eis-infer.svg", mode = "644" },
+]

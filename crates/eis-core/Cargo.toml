@@ -3,6 +3,14 @@ name="eis-core"
 version.workspace=true
 edition.workspace=true
 license.workspace=true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Impedance spectra, the circuit language and its canonical forms, and element impedances for EIS-Infer"
+readme = "README.md"
 [dependencies]
 anyhow.workspace=true
 csv.workspace=true

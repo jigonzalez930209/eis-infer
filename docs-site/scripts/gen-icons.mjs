@@ -30,6 +30,16 @@ writeFileSync(
     `<rect width="32" height="32" rx="8" fill="url(#g)"/>` +
     `<g transform="translate(4 4)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${mark}</g></svg>\n`,
 );
+// Application icon of the release packages (AppImage, .deb, .rpm): the same
+// tile as the favicon, drawn on a 256 grid so the rasterised sizes stay crisp.
+const appIcon = join(root, "..", "..", "packaging", "icons", "eis-infer.svg");
+mkdirSync(dirname(appIcon), { recursive: true });
+writeFileSync(
+  appIcon,
+  `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 32 32">${gradient}` +
+    `<rect width="32" height="32" rx="7" fill="url(#g)"/>` +
+    `<g transform="translate(4 4)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${mark}</g></svg>\n`,
+);
 writeFileSync(
   join(root, "logo.svg"),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${gradient}` +

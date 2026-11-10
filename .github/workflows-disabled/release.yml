@@ -1,0 +1,233 @@
+# Release on a version tag (v0.2.0, ...): the `eis` CLI for Linux, macOS and
+# Windows, the Linux packages (.deb, .rpm, .AppImage), the Python wheels, the
+# WebAssembly module, and the crates. No tests run here.
+#
+# Publishing to crates.io and PyPI is irreversible, so those jobs use the
+# `release` environment: configure it with required reviewers to approve each
+# upload. The GitHub release is created as a draft.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  # Recorded in every report as the engine commit (RunManifest.engine_commit).
+  EIS_GIT_COMMIT: ${{ github.sha }}
+
+jobs:
+  version:
+    runs-on: ubuntu-22.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        name: Tag, workspace, Python and extension versions agree
+        run: |
+          cargo_v=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -1)
+          py_v=$(sed -n 's/^version *= *"\(.*\)"/\1/p' python/pyproject.toml | head -1)
+          ext_v=$(sed -n 's/^version *= *"\(.*\)"/\1/p' crates/eis-py/Cargo.toml | head -1)
+          tag="${GITHUB_REF_NAME#v}"
+          echo "workspace=$cargo_v python=$py_v extension=$ext_v tag=$tag"
+          [ "$cargo_v" = "$py_v" ] && [ "$cargo_v" = "$ext_v" ] || { echo "version mismatch"; exit 1; }
+          if [ "${GITHUB_REF_TYPE}" = tag ] && [ "$tag" != "$cargo_v" ]; then echo "tag does not match"; exit 1; fi
+          echo "version=$cargo_v" >> "$GITHUB_OUTPUT"
+
+  cli:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, archive: tar.gz }
+          - { os: ubuntu-22.04, target: aarch64-unknown-linux-gnu, archive: tar.gz, cross: true }
+          - { os: macos-14, target: aarch64-apple-darwin, archive: tar.gz }
+          - { os: macos-14, target: x86_64-apple-darwin, archive: tar.gz }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, archive: zip }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        shell: bash
+        run: rustup show && rustup target add ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - name: Cross linker
+        if: matrix.cross
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+      - name: Build
+        shell: bash
+        run: cargo build --release --locked -p eis-pipeline --bin eis --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        run: |
+          name="eis-infer-${{ needs.version.outputs.version }}-${{ matrix.target }}"
+          mkdir -p "dist/$name"
+          exe=eis; [ "${{ matrix.archive }}" = zip ] && exe=eis.exe
+          cp "target/${{ matrix.target }}/release/$exe" "dist/$name/"
+          cp README.md CITATION.cff LICENSE LICENSE-MIT LICENSE-APACHE "dist/$name/"
+          cd dist
+          if [ "${{ matrix.archive }}" = zip ]; then 7z a "$name.zip" "$name" >/dev/null; else tar czf "$name.tar.gz" "$name"; fi
+          rm -rf "$name"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cli-${{ matrix.target }}
+          path: dist/*
+
+  linux-packages:
+    needs: version
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deb,cargo-generate-rpm
+      - name: Build
+        run: cargo build --release --locked -p eis-pipeline --bin eis
+      - name: .deb
+        run: cargo deb -p eis-pipeline --no-build --output dist/
+      - name: .rpm
+        run: cargo generate-rpm -p crates/eis-pipeline --output dist/
+      - name: .AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+          APPIMAGETOOL_VERSION: "1.9.0"
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          curl -fsSL -o appimagetool \
+            "https://github.com/AppImage/appimagetool/releases/download/${APPIMAGETOOL_VERSION}/appimagetool-x86_64.AppImage"
+          chmod +x appimagetool
+          APPIMAGETOOL="$PWD/appimagetool" packaging/linux/build-appimage.sh \
+            target/release/eis "${{ needs.version.outputs.version }}" dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: dist/*
+
+  wheels:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: x86_64, manylinux: auto }
+          - { os: ubuntu-22.04, target: aarch64, manylinux: auto }
+          - { os: macos-14, target: aarch64 }
+          - { os: macos-14, target: x86_64 }
+          - { os: windows-latest, target: x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: python
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}-${{ matrix.target }}
+          path: python/dist/*
+
+  sdist:
+    needs: version
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: python
+          command: sdist
+          args: --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-sdist
+          path: python/dist/*
+
+  wasm:
+    needs: version
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup show && rustup target add wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: wasm-bindgen-cli at the Cargo.lock version
+        run: echo "WASM_BINDGEN=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"/\1/p')" >> "$GITHUB_ENV"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN }}
+      - name: Build and bind
+        run: |
+          cargo build --release --locked --target wasm32-unknown-unknown -p eis-wasm
+          mkdir -p dist
+          for t in web bundler nodejs; do
+            wasm-bindgen --target "$t" --out-dir "pkg/$t" target/wasm32-unknown-unknown/release/eis_wasm.wasm
+            tar czf "dist/eis-wasm-$t-${{ needs.version.outputs.version }}.tar.gz" -C pkg "$t"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wasm
+          path: dist/*
+
+  github-release:
+    needs: [version, cli, linux-packages, wheels, sdist, wasm]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          name: EIS-Infer ${{ needs.version.outputs.version }}
+          files: dist/*
+
+  crates-io:
+    needs: [version, github-release]
+    runs-on: ubuntu-22.04
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup show
+      - name: Publish in dependency order
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          for crate in eis-core eis-fit eis-ml eis-pipeline; do
+            cargo publish --locked -p "$crate" --no-verify
+          done
+
+  pypi:
+    needs: [version, github-release]
+    runs-on: ubuntu-22.04
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

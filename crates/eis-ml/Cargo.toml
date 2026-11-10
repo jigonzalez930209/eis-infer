@@ -3,6 +3,14 @@ name="eis-ml"
 version.workspace=true
 edition.workspace=true
 license.workspace=true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Synthetic spectra, features and the candidate-proposal network of EIS-Infer"
+readme = "README.md"
 [features]
 default=[]
 gpu=["dep:burn","dep:tch"]
@@ -14,7 +22,7 @@ burn={version="0.21",features=["tch","autodiff"],optional=true}
 # weight initialization unseeded (see `gpu::fit`).
 tch={version="0.22",optional=true}
 clap.workspace=true
-eis-core={path="../eis-core"}
+eis-core = { path = "../eis-core", version = "0.2.0" }
 rand.workspace=true
 rand_chacha.workspace=true
 rayon.workspace=true

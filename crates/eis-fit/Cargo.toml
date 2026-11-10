@@ -3,10 +3,18 @@ name = "eis-fit"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Quality control, Lin-KK, DRT, multistart CNLS fitting, ranking and decisions for EIS-Infer"
+readme = "README.md"
 
 [dependencies]
 anyhow.workspace = true
-eis-core = { path = "../eis-core" }
+eis-core = { path = "../eis-core", version = "0.2.0" }
 num-complex.workspace = true
 rand.workspace = true
 rand_chacha.workspace = true

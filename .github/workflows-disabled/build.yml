@@ -1,0 +1,31 @@
+# Build check on every push and pull request: compilation only, no tests.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain (rust-toolchain.toml)
+        run: rustup show && rustup target add wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatting
+        run: cargo fmt --all -- --check
+      - name: Workspace
+        run: cargo build --release --locked --workspace
+      - name: WebAssembly module
+        run: cargo build --release --locked --target wasm32-unknown-unknown -p eis-wasm
+      - name: Python extension
+        run: cargo build --release --manifest-path crates/eis-py/Cargo.toml

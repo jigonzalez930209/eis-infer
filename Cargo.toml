@@ -34,6 +34,12 @@ debug = 0
 edition="2021"
 version="0.2.0"
 license="MIT OR Apache-2.0"
+authors=["José Iván González <jigonzalez930209@gmail.com>"]
+repository="https://github.com/jigonzalez930209/eis-infer"
+homepage="https://jigonzalez930209.github.io/eis-infer/"
+rust-version="1.97"
+keywords=["electrochemistry","impedance","eis","equivalent-circuit","spectroscopy"]
+categories=["science"]
 [workspace.dependencies]
 anyhow="1"
 clap={version="4",features=["derive"]}

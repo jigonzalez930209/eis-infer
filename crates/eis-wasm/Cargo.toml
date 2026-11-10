@@ -3,14 +3,22 @@ name = "eis-wasm"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "WebAssembly surface of the D4.2 annotator: DSL verdict and production fit"
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "WebAssembly interface of the EIS-Infer engine (JSON in, JSON out)"
+readme = "README.md"
+publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-eis-core = { path = "../eis-core" }
-eis-fit = { path = "../eis-fit" }
+eis-core = { path = "../eis-core", version = "0.2.0" }
+eis-fit = { path = "../eis-fit", version = "0.2.0" }
 serde.workspace = true
 serde_json.workspace = true
 wasm-bindgen = "0.2"
