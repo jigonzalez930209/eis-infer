@@ -4944,6 +4944,168 @@
       ]
     },
     {
+      "id": "R-T5-D1-KK",
+      "label": "Physical-circuit test, post hoc: Lin-KK relative residual of the D1 spectra below 1e-3",
+      "kind": "text",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2.3e-4–9.9e-4",
+      "display_ci": null,
+      "unit": "relative residual",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "post hoc stage reading, not a protocol endpoint (scripts/test5/stages.py)",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/stages.json"
+        ],
+        "json_pointers": [
+          "/aggregate/d1/lin_kk_relative_rms_clean/min",
+          "/aggregate/d1/lin_kk_relative_rms_clean/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-D1-BUILT-RMSE",
+      "label": "Physical-circuit test, post hoc: relative RMSE of the built network on the same D1 spectra",
+      "kind": "text",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "1.6e-3–2.1e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "post hoc stage reading, not a protocol endpoint (scripts/test5/stages.py)",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/stages.json"
+        ],
+        "json_pointers": [
+          "/aggregate/d1/constructed_relative_rmse_clean/min",
+          "/aggregate/d1/constructed_relative_rmse_clean/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-D1-BUILT-OVER-KK",
+      "label": "Physical-circuit test, post hoc: built-network relative RMSE over the Lin-KK residual, same D1 spectra",
+      "kind": "text",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2.0–7.4",
+      "display_ci": null,
+      "unit": "ratio",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "post hoc stage reading, not a protocol endpoint (scripts/test5/stages.py)",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/stages.json"
+        ],
+        "json_pointers": [
+          "/aggregate/d1/constructed_over_lin_kk_clean/min",
+          "/aggregate/d1/constructed_over_lin_kk_clean/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-D1-RESID-HF",
+      "label": "Physical-circuit test, post hoc: built-network relative residual (RMS) above 1 kHz, same D1 spectra",
+      "kind": "text",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "1.8e-3–3.0e-3",
+      "display_ci": null,
+      "unit": "relative residual",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "post hoc stage reading, not a protocol endpoint (scripts/test5/stages.py)",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/stages.json"
+        ],
+        "json_pointers": [
+          "/aggregate/d1/constructed_band_rms_clean/above 1 kHz/min",
+          "/aggregate/d1/constructed_band_rms_clean/above 1 kHz/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T5-D1-RESID-LF",
+      "label": "Physical-circuit test, post hoc: built-network relative residual (RMS) below 1 Hz, same D1 spectra",
+      "kind": "text",
+      "value": null,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "6.6e-4–8.2e-4",
+      "display_ci": null,
+      "unit": "relative residual",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "post hoc stage reading, not a protocol endpoint (scripts/test5/stages.py)",
+      "source": {
+        "files": [
+          "paper/evidence/test-5/stages.json"
+        ],
+        "json_pointers": [
+          "/aggregate/d1/constructed_band_rms_clean/below 1 Hz/min",
+          "/aggregate/d1/constructed_band_rms_clean/below 1 Hz/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
       "id": "R-T4-E5-DETECTED",
       "label": "Sealed test, drift spectra set DataInvalid",
       "kind": "count",
