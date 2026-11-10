@@ -1002,4 +1002,86 @@ measurement passes Lin-KK only conditionally and is `DataInvalid`. The protocol'
 both a parasitic element and a response-equivalent form as a miss; the post-hoc reading shows that the
 misses are of these two kinds, and it does not change the outcome of the gates.
 
+**Instrument-accuracy mode** (`scripts/test5/accuracy_mode.py`, `paper/evidence/accuracy-mode/summary.json`
+and `precondition.json`; an optional mode of the engine, Section 2.5, not part of the protocol and not
+used anywhere else in the paper). The mode is off in the default engine; the code that implements it
+leaves the default reports byte-identical (checked on the 52 spectra of the dummy cells and the synthetic
+bank below and on 150 measured spectra). It was specified with the D1 and D2 spectra in view, so the
+values below are a re-evaluation. The same 12 spectra were run with the run configuration of the
+protocol, the same 11 seeds and `--instrument-accuracy` (relative accuracy 0.003; the rule applies when
+the Lin-KK residual is at most 0.00075). Columns: whether the rule applied in the primary run, the Top-1
+and validity state, whether the Top-1 is the built network up to a response-equivalent form, a series
+lead inductance and a CPE read as a capacitor, the error of each built element in that Top-1, canonical
+Top-1 stability in 11 seeds, and the default engine's Top-1 (table above).
+
+| population | spectrum | rule applied | Top-1 (mode) | validity state | built network (equivalence, leads, loss) | built elements | stable in 11 seeds | Top-1 (default) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| D1 | `r-10kohm---c-1microfarad` | yes | `R0-p(R1,C1)` | `Resolved` | yes | R0 +0.8 %, R1 -1.3 %, C1 -2.4 % | yes | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` |
+| D1 | `r-10kohm` | yes | `R0-p(R1,C1)` | `noise_correlated` | yes | R0 +0.8 %, R1 -1.3 %, C1 -2.4 % | yes | `R0-p(R1,CPE1)-p(R2,C2)` |
+| D1 | `r-1kohm---c-1microfarad` | yes | `R0-p(R1,C1)` | `noise_correlated` | yes | R0 +0.7 %, R1 -1.3 %, C1 -2.3 % | yes | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` |
+| D1 | `r-1kohm` | yes | `R0-p(R1,C1)` | `Resolved` | yes | R0 +0.7 %, R1 -1.3 %, C1 -2.3 % | yes | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` |
+| D1 | `r-3kohm---c-1microfarad` | yes | `R0-p(R1,C1)` | `Resolved` | yes | R0 +0.7 %, R1 -1.3 %, C1 -2.3 % | yes | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` |
+| D1 | `r-3kohm` | yes | `R0-p(R1,C1)` | `Resolved` | yes | R0 +0.7 %, R1 -1.3 %, C1 -2.3 % | yes | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` |
+| D1 | `r-47kohm` | no | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | no | — | no | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` |
+| D1 | `sin-protoboard` | no | `R0-p(R1,C1)-p(R2,C2)` | `parameters_not_identifiable` | no | — | yes | `R0-L0-p(R1,CPE1)` |
+| D2 | `pulse-excitation` | no | none | `data_invalid` | no | — | yes | none |
+| D2 | `hiadac-2-wire` | no | `R0-p(R1,C1)-p(R2,C2)` | `predictively_equivalent` | yes | — | yes | `R0-p(R1,CPE1)-p(R2,CPE2)` |
+| D2 | `hiadac-3-wire` | no | `R0-p(R1,C1)-p(R2,C2)` | `parameters_not_identifiable` | yes | — | yes | `R0-p(R1,CPE1)-p(R2,C2)` |
+| D3 | `diode-0v` | no | `R0-L0-p(R1,C1)` | `predictively_equivalent` | yes | — | yes | `R0-L0-p(R1,C1)` |
+
+On D1 and D2, the built network up to these equivalences is the Top-1 of {{R-ACC-PHYS-CLASS}} spectra
+with the mode and {{R-ACC-PHYS-CLASS-DEFAULT}} without; the protocol's gates would read P1
+{{R-ACC-PHYS-TOP1}}, P2 {{R-ACC-PHYS-TOP5}}, P3 {{R-ACC-PHYS-FALSE}} wrong `Resolved` runs and P4 0/11.
+The rule applies to the six D1 spectra whose Lin-KK residual is $2.3 \times 10^{-4}$ to
+$5.3 \times 10^{-4}$; at $9.9 \times 10^{-4}$ (breadboard) and $2.8 \times 10^{-3}$ (47 kΩ range) it does not.
+The two analyser spectra are selected in the Voigt form because the mode reserves a slot for the ideal
+two-arc network, not because of the rule; the breadboard spectrum gains an ideal arc for the same reason.
+
+**Synthetic instrument-like bank** (`scripts/fastsuite/physical_synth.py`, seed 20261109, ten networks of
+each of `R0-p(R1,C1)`, `R0-p(R1,C1)-p(R2,C2)`, `R0-p(C1,R1-p(R2,C2))` and `R0-p(R1,C1)-C2`, with element
+equations written independently of the engine). Each network is seen through a modelled instrument: a
+series lead inductance of 0.05 to 2 µH, a dielectric loss of every capacitor (a CPE with
+$0.995 \le n \le 1$ and the same admittance magnitude at the corner frequency), a gain error up to
+$10^{-3}$ and a single-pole phase lag at 5 to 50 MHz, and proportional Gaussian noise of $10^{-4}$ to
+$5 \times 10^{-4}$ of $|Z|$. One run per spectrum (seed 42, full mode, no split).
+
+| endpoint (40 spectra) | default engine | instrument-accuracy mode |
+| --- | --- | --- |
+| Top-1 is the built network up to equivalence, leads and loss | {{R-ACC-PS-DEFAULT}} | {{R-ACC-PS-MODE}} |
+| Top-1 equals the canonical built topology | 0/40 | {{R-ACC-PS-STRICT-MODE}} |
+| `Resolved` with a Top-1 other than the schematic (equivalence and leads accepted) | {{R-ACC-PS-FALSE-DEFAULT}} | {{R-ACC-PS-FALSE-MODE}} |
+| the same, a CPE also read as a capacitor | 2/40 | {{R-ACC-PS-FALSE-CLASS-MODE}} |
+
+The class match is gained on {{R-ACC-PS-GAINED}} spectra and lost on {{R-ACC-PS-LOST}} (exact one-sided
+McNemar $p = 3 \times 10^{-8}$).
+
+**Sealed-test sets with the mode** (`scripts/fastsuite/replay_test4.py` with the 11 seeds of the sealed
+test, scored with the sealed test's endpoint code and paired against the stored outputs of the default
+engine).
+
+| endpoint | default engine | instrument-accuracy mode |
+| --- | --- | --- |
+| E1, Top-1 recovery on S | 156/200 | {{R-ACC-T4-E1}} |
+| raw Top-5 recovery on S | 184/200 | 184/200 |
+| E2, stable selections (11 seeds) | {{R-ACC-T4-E2-DEFAULT}} | {{R-ACC-T4-E2}} (2 gained, 0 lost) |
+| E3, correct `Resolved` on S | 59/65 | {{R-ACC-T4-E3}} |
+| M, answered / median held-out RMSE | 146/150 / $5.66 \times 10^{-3}$ | 146/150 / $5.66 \times 10^{-3}$ |
+| U, answered / median held-out RMSE | 114/150 / $6.11 \times 10^{-3}$ | 114/150 / $6.11 \times 10^{-3}$ |
+| U, `Resolved` | {{R-ACC-T4-U-RESOLVED-DEFAULT}} | {{R-ACC-T4-U-RESOLVED}} |
+
+**Clean battery spectra.** The precondition of the rule holds for {{R-ACC-CAMPAIGN}} stored runs of the
+default engine in the paper's campaigns (`precondition.json`, per tree). From the stored bank runs whose
+Lin-KK residual is at most 0.00075, 80 spectra were drawn (seed 7): 30 `batterydev500`, 15 `mustafa-lfp`,
+10 `galeotti-lipo`, 10 `batterydev-all`, 10 `buchicchio` and 5 `single-dispersion`. Each was run once with
+the default engine and once with the mode, with the held-out split of the paper's single runs. The rule
+applied to {{R-ACC-BATT-APPLIED}} (10 `galeotti-lipo`, 8 `buchicchio`, 4 `single-dispersion`, 3
+`mustafa-lfp`). Label agreement was
+{{R-ACC-BATT-LABEL-DEFAULT}} and {{R-ACC-BATT-LABEL}}, answered spectra 69 and 69, `Resolved`
+{{R-ACC-BATT-RESOLVED-DEFAULT}} and {{R-ACC-BATT-RESOLVED-MODE}}. {{R-ACC-BATT-FEWER-ARCS}} applications
+removed an arc (6 `galeotti-lipo`, 3 `single-dispersion`, 2 `mustafa-lfp`); for example, two ZARC arcs of
+a lithium-polymer cell become one. Where the rule applied, the held-out relative RMSE had a median of
+{{R-ACC-BATT-RMSE}} and a maximum of {{R-ACC-BATT-RMSE-MAX}}, above the accuracy in 3 of 17 spectra with a
+held-out subset.
+
+
 [[REFERENCES]]

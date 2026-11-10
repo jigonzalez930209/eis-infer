@@ -5106,6 +5106,1083 @@
       ]
     },
     {
+      "id": "R-ACC-PHYS-RULE",
+      "label": "Instrument-accuracy mode, physical circuits: spectra on which the rule applied (D1 and D2)",
+      "kind": "count",
+      "value": 6,
+      "numerator": 6,
+      "denominator": 11,
+      "rate": 0.5454545454545454,
+      "ci95": null,
+      "display": "6/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/rule_applied/k",
+          "/physical/totals/gated/rule_applied/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-CLASS",
+      "label": "Instrument-accuracy mode, physical circuits: Top-1 is the built network up to equivalence, lead inductance and capacitor loss (D1 and D2)",
+      "kind": "count",
+      "value": 8,
+      "numerator": 8,
+      "denominator": 11,
+      "rate": 0.7272727272727273,
+      "ci95": null,
+      "display": "8/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/top1_class/k",
+          "/physical/totals/gated/top1_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-CLASS-DEFAULT",
+      "label": "Default engine, physical circuits: Top-1 is the built network up to equivalence, lead inductance and capacitor loss (D1 and D2)",
+      "kind": "count",
+      "value": 3,
+      "numerator": 3,
+      "denominator": 11,
+      "rate": 0.2727272727272727,
+      "ci95": null,
+      "display": "3/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated_released_top1_class/k",
+          "/physical/totals/gated_released_top1_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-EQUIV",
+      "label": "Instrument-accuracy mode, physical circuits: Top-1 is the built network up to equivalence and lead inductance (D1 and D2)",
+      "kind": "count",
+      "value": 8,
+      "numerator": 8,
+      "denominator": 11,
+      "rate": 0.7272727272727273,
+      "ci95": null,
+      "display": "8/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/top1_equiv/k",
+          "/physical/totals/gated/top1_equiv/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-TOP1",
+      "label": "Instrument-accuracy mode, physical circuits: Top-1 equals the constructed canonical topology (P1 criterion, D1 and D2)",
+      "kind": "count",
+      "value": 6,
+      "numerator": 6,
+      "denominator": 11,
+      "rate": 0.5454545454545454,
+      "ci95": null,
+      "display": "6/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/top1/k",
+          "/physical/totals/gated/top1/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-TOP5",
+      "label": "Instrument-accuracy mode, physical circuits: constructed topology in the raw Top-5 (P2 criterion, D1 and D2)",
+      "kind": "count",
+      "value": 6,
+      "numerator": 6,
+      "denominator": 11,
+      "rate": 0.5454545454545454,
+      "ci95": null,
+      "display": "6/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/top5/k",
+          "/physical/totals/gated/top5/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-RESOLVED",
+      "label": "Instrument-accuracy mode, physical circuits: Resolved runs (D1 and D2)",
+      "kind": "count",
+      "value": 4,
+      "numerator": 4,
+      "denominator": 11,
+      "rate": 0.36363636363636365,
+      "ci95": null,
+      "display": "4/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/resolved/k",
+          "/physical/totals/gated/resolved/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-FALSE",
+      "label": "Instrument-accuracy mode, physical circuits: Resolved runs whose Top-1 is not the built network up to equivalence, leads and capacitor loss",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 11,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/false_certainty_class/k",
+          "/physical/totals/gated/false_certainty_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-STABLE",
+      "label": "Instrument-accuracy mode, physical circuits: canonical Top-1 stable in 11 seeds (D1 and D2)",
+      "kind": "count",
+      "value": 10,
+      "numerator": 10,
+      "denominator": 11,
+      "rate": 0.9090909090909091,
+      "ci95": null,
+      "display": "10/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated/canonical_top1_stable_11/k",
+          "/physical/totals/gated/canonical_top1_stable_11/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-MODE",
+      "label": "Instrument-accuracy mode, synthetic physical bank: Top-1 is the built network up to equivalence, leads and capacitor loss",
+      "kind": "count",
+      "value": 39,
+      "numerator": 39,
+      "denominator": 40,
+      "rate": 0.975,
+      "ci95": null,
+      "display": "39/40",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/mode/top1_class",
+          "/synthetic_bank/mode/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-DEFAULT",
+      "label": "Default engine, synthetic physical bank: Top-1 is the built network up to equivalence, leads and capacitor loss",
+      "kind": "count",
+      "value": 14,
+      "numerator": 14,
+      "denominator": 40,
+      "rate": 0.35,
+      "ci95": null,
+      "display": "14/40",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/default/top1_class",
+          "/synthetic_bank/default/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-STRICT-MODE",
+      "label": "Instrument-accuracy mode, synthetic physical bank: Top-1 equals the constructed canonical topology",
+      "kind": "count",
+      "value": 15,
+      "numerator": 15,
+      "denominator": 40,
+      "rate": 0.375,
+      "ci95": null,
+      "display": "15/40",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/mode/top1",
+          "/synthetic_bank/mode/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-FALSE-MODE",
+      "label": "Instrument-accuracy mode, synthetic physical bank: Resolved runs whose Top-1 is not the canonical built topology (equivalence and leads accepted)",
+      "kind": "count",
+      "value": 13,
+      "numerator": 13,
+      "denominator": 40,
+      "rate": 0.325,
+      "ci95": null,
+      "display": "13/40",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/mode/false_certainty",
+          "/synthetic_bank/mode/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-FALSE-DEFAULT",
+      "label": "Default engine, synthetic physical bank: Resolved runs whose Top-1 is not the canonical built topology (equivalence and leads accepted)",
+      "kind": "count",
+      "value": 7,
+      "numerator": 7,
+      "denominator": 40,
+      "rate": 0.175,
+      "ci95": null,
+      "display": "7/40",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/default/false_certainty",
+          "/synthetic_bank/default/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-FALSE-CLASS-MODE",
+      "label": "Instrument-accuracy mode, synthetic physical bank: Resolved runs whose Top-1 is not the built network up to equivalence, leads and capacitor loss",
+      "kind": "count",
+      "value": 1,
+      "numerator": 1,
+      "denominator": 40,
+      "rate": 0.025,
+      "ci95": null,
+      "display": "1/40",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/mode/false_certainty_class",
+          "/synthetic_bank/mode/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-T4-E1",
+      "label": "Instrument-accuracy mode, sealed-test sets replayed: Top-1 recovery on S",
+      "kind": "count",
+      "value": 156,
+      "numerator": 156,
+      "denominator": 200,
+      "rate": 0.78,
+      "ci95": null,
+      "display": "156/200",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/sealed_sets_replay/E1/candidate_top1_truth",
+          "/sealed_sets_replay/E1/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-T4-E2",
+      "label": "Instrument-accuracy mode, sealed-test sets replayed: stable selections in 11 seeds",
+      "kind": "count",
+      "value": 45,
+      "numerator": 45,
+      "denominator": 60,
+      "rate": 0.75,
+      "ci95": null,
+      "display": "45/60",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/sealed_sets_replay/E2/stable/0",
+          "/sealed_sets_replay/E2/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-T4-E3",
+      "label": "Instrument-accuracy mode, sealed-test sets replayed: correct Resolved verdicts on S",
+      "kind": "count",
+      "value": 59,
+      "numerator": 59,
+      "denominator": 65,
+      "rate": 0.9076923076923077,
+      "ci95": null,
+      "display": "59/65",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/sealed_sets_replay/E3/correct",
+          "/sealed_sets_replay/E3/resolved"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-T4-U-RESOLVED",
+      "label": "Instrument-accuracy mode, sealed-test sets replayed: Resolved on U",
+      "kind": "count",
+      "value": 13,
+      "numerator": 13,
+      "denominator": 150,
+      "rate": 0.08666666666666667,
+      "ci95": null,
+      "display": "13/150",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/sealed_sets_replay/U/resolved/0",
+          "/sealed_sets_replay/U/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-APPLIED",
+      "label": "Instrument-accuracy mode, clean battery sample: spectra on which the rule applied",
+      "kind": "count",
+      "value": 25,
+      "numerator": 25,
+      "denominator": 80,
+      "rate": 0.3125,
+      "ci95": null,
+      "display": "25/80",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/applied",
+          "/clean_battery_sample/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-FEWER-ARCS",
+      "label": "Instrument-accuracy mode, clean battery sample: applications that removed an arc",
+      "kind": "count",
+      "value": 11,
+      "numerator": 11,
+      "denominator": 25,
+      "rate": 0.44,
+      "ci95": null,
+      "display": "11/25",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/applied_fewer_arcs",
+          "/clean_battery_sample/applied"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-RESOLVED-MODE",
+      "label": "Instrument-accuracy mode, clean battery sample: Resolved",
+      "kind": "count",
+      "value": 23,
+      "numerator": 23,
+      "denominator": 80,
+      "rate": 0.2875,
+      "ci95": null,
+      "display": "23/80",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/resolved/mode",
+          "/clean_battery_sample/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-RESOLVED-DEFAULT",
+      "label": "Default engine, clean battery sample: Resolved",
+      "kind": "count",
+      "value": 13,
+      "numerator": 13,
+      "denominator": 80,
+      "rate": 0.1625,
+      "ci95": null,
+      "display": "13/80",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/resolved/default",
+          "/clean_battery_sample/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-RMSE",
+      "label": "Instrument-accuracy mode, clean battery sample: median held-out relative RMSE where the rule applied",
+      "kind": "scalar",
+      "value": 0.002539549487869361,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2.54e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/applied_held_out_rmse/median"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-RMSE-MAX",
+      "label": "Instrument-accuracy mode, clean battery sample: largest held-out relative RMSE where the rule applied",
+      "kind": "scalar",
+      "value": 0.0044911000794360875,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "4.49e-3",
+      "display_ci": null,
+      "unit": "relative RMSE",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/applied_held_out_rmse/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-ELEMENT-ERR",
+      "label": "Instrument-accuracy mode, physical circuits: largest error of a built element in a matching Top-1 (D1 and D2)",
+      "kind": "scalar",
+      "value": 2.3927708512770485,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "2.4 %",
+      "display_ci": null,
+      "unit": "percent",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/built_element_abs_error_max_percent"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-GAINED",
+      "label": "Instrument-accuracy mode, synthetic physical bank: spectra gained on the class match against the default engine",
+      "kind": "count",
+      "value": 25,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "25",
+      "display_ci": null,
+      "unit": null,
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/top1_class_mcnemar/gained"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PS-LOST",
+      "label": "Instrument-accuracy mode, synthetic physical bank: spectra lost on the class match against the default engine",
+      "kind": "count",
+      "value": 0,
+      "numerator": null,
+      "denominator": null,
+      "rate": null,
+      "ci95": null,
+      "display": "0",
+      "display_ci": null,
+      "unit": null,
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/synthetic_bank/top1_class_mcnemar/lost"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-T4-E2-DEFAULT",
+      "label": "Default engine, sealed-test sets: stable selections in 11 seeds (paired comparator of the replay)",
+      "kind": "count",
+      "value": 43,
+      "numerator": 43,
+      "denominator": 60,
+      "rate": 0.7166666666666667,
+      "ci95": null,
+      "display": "43/60",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/sealed_sets_replay/E2/stable/1",
+          "/sealed_sets_replay/E2/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-T4-U-RESOLVED-DEFAULT",
+      "label": "Default engine, sealed-test sets: Resolved on U (paired comparator of the replay)",
+      "kind": "count",
+      "value": 8,
+      "numerator": 8,
+      "denominator": 150,
+      "rate": 0.05333333333333334,
+      "ci95": null,
+      "display": "8/150",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/sealed_sets_replay/U/resolved/1",
+          "/sealed_sets_replay/U/population"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-LABEL",
+      "label": "Instrument-accuracy mode, clean battery sample: Top-1 agrees with the published label",
+      "kind": "count",
+      "value": 10,
+      "numerator": 10,
+      "denominator": 80,
+      "rate": 0.125,
+      "ci95": null,
+      "display": "10/80",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/label_agreement/mode",
+          "/clean_battery_sample/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-BATT-LABEL-DEFAULT",
+      "label": "Default engine, clean battery sample: Top-1 agrees with the published label",
+      "kind": "count",
+      "value": 10,
+      "numerator": 10,
+      "denominator": 80,
+      "rate": 0.125,
+      "ci95": null,
+      "display": "10/80",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/clean_battery_sample/label_agreement/default",
+          "/clean_battery_sample/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-CAMPAIGN",
+      "label": "Stored campaign runs of the default engine that meet the instrument-accuracy precondition",
+      "kind": "count",
+      "value": 7089,
+      "numerator": 7089,
+      "denominator": 28067,
+      "rate": 0.2525741974560872,
+      "ci95": null,
+      "display": "7 089/28 067",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/precondition.json"
+        ],
+        "json_pointers": [
+          "/runs_meeting",
+          "/runs"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
       "id": "R-T4-E5-DETECTED",
       "label": "Sealed test, drift spectra set DataInvalid",
       "kind": "count",

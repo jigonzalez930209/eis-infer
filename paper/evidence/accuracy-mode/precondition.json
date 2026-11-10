@@ -1,0 +1,87 @@
+{
+ "criterion": "Lin-KK not failed, not noise-free, relative residual <= 0.00075",
+ "runs_meeting": 7089,
+ "runs": 28067,
+ "by_tree": {
+  "benchmarks/batterydev-all": {
+   "meeting": 79,
+   "runs": 160
+  },
+  "benchmarks/batterydev500": {
+   "meeting": 503,
+   "runs": 1008
+  },
+  "benchmarks/bronze-conservation": {
+   "meeting": 0,
+   "runs": 80
+  },
+  "benchmarks/buchicchio": {
+   "meeting": 108,
+   "runs": 160
+  },
+  "benchmarks/cobalt-corrosion": {
+   "meeting": 0,
+   "runs": 26
+  },
+  "benchmarks/corrosion-bayesian-sets": {
+   "meeting": 0,
+   "runs": 600
+  },
+  "benchmarks/frozen500": {
+   "meeting": 0,
+   "runs": 1024
+  },
+  "benchmarks/galeotti-lipo": {
+   "meeting": 1044,
+   "runs": 1098
+  },
+  "benchmarks/leonardi-18650q": {
+   "meeting": 26,
+   "runs": 1000
+  },
+  "benchmarks/mustafa-lfp": {
+   "meeting": 784,
+   "runs": 880
+  },
+  "benchmarks/nrel-capacity-eis": {
+   "meeting": 0,
+   "runs": 804
+  },
+  "benchmarks/realhyfc-pem": {
+   "meeting": 0,
+   "runs": 60
+  },
+  "benchmarks/single-dispersion": {
+   "meeting": 176,
+   "runs": 404
+  },
+  "benchmarks/siox-pdms": {
+   "meeting": 0,
+   "runs": 26
+  },
+  "benchmarks/wisconsin-panasonic": {
+   "meeting": 2,
+   "runs": 40
+  },
+  "paper-evaluation/development": {
+   "meeting": 4176,
+   "runs": 18108
+  },
+  "paper-evaluation/external_tools": {
+   "meeting": 0,
+   "runs": 13
+  },
+  "paper-evaluation/identifiability": {
+   "meeting": 2,
+   "runs": 100
+  },
+  "paper-evaluation/internal_baselines": {
+   "meeting": 127,
+   "runs": 960
+  },
+  "paper-evaluation/robustness": {
+   "meeting": 62,
+   "runs": 1516
+  }
+ }
+}
