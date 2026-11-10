@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT/'scripts'/'test3')); sys.path.insert(0, str(ROOT/'sc
 import analyse, endpoints, runs, score
 MIRROR = Path(os.environ.get('EIS_MIRROR', Path.home()/'github'/'eis-infer-final-eval')); T4 = MIRROR/'paper-evaluation'/'test-4'
 OUT = Path.home()/'eis-dev-work'/'replay4'
-SEEDS = (42, 1, 2, 3, 4, 5)
+# The suite's six seeds by default; REPLAY_SEEDS=all gives the sealed test's eleven.
+SEEDS = runs.STABILITY_SEEDS if os.environ.get('REPLAY_SEEDS') == 'all' else (42, 1, 2, 3, 4, 5)
 binary, tag = Path(sys.argv[1]), sys.argv[2]
 manifest = json.loads(analyse.manifest_path('test-4').read_text())
 items = {f"{i['bank']}__{i['spectrum_id']}": i for i in manifest['spectra']}
@@ -54,6 +55,6 @@ for p in ('M', 'U'):
 canon = endpoints.reports.canonical
 res['E2'] = score.mcnemar([(len({canon(r.selected or '') for r in cs[k]}) == 1, len({canon(r.selected or '') for r in bs[k]}) == 1) for k in sorted(cs)])
 res['E2']['stable'] = [sum(len({canon(r.selected or '') for r in v[k]}) == 1 for k in v) for v in (cs, bs)]
-(OUT/f'{tag}-vs-c7r.json').write_text(json.dumps(res, indent=1, default=str))
+(OUT/f'{tag}-vs-c7r-{len(SEEDS)}seeds.json').write_text(json.dumps(res, indent=1, default=str))
 print(json.dumps({k: res[k] for k in ('E1', 'E3', 'E4', 'E5', 'E8', 'top5_in_kk', 'E2')}, default=str)[:2500])
 for p in ('M', 'U'): print(p, {x: res[p].get(x) for x in ('answered', 'baseline_answered', 'median_test_relative_rmse', 'mcnemar_answered', 'resolved')})
