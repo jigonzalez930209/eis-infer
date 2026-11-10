@@ -1,0 +1,102 @@
+# old_commit	new_commit	subject
+d216aecb7b1d1e2c12f2b2f5d47e0bb6cfa72b15	587b2d15c897ce5d3e15493197a6275a0c37ea54	feat(eis-wasm): export simulate and parameter names
+acfa2f68306f5bf3592e016d58b6a9a5fee34f29	8ff3531ed6b5222676897340e5d17d156ef45efb	build(docs-site): add velo-circuit and generate the bibliography
+c5237b5fdb53a9ba96c3f7a27a7f956145c9b835	b210d6c27dcb6540faebc684b4eeb94fa0d819c4	feat(docs-site): add the playground and citation components
+3be60bd31cdd37df1c8f2494d13cd02b157e96ec	54b53514801379d511df1601ddb47710b403fe75	chore(docs-site): clean up package.json by removing unused packageManager field
+2fa2558cac82f67cb704fe1b1080d24730f1a6b5	adadec5e170beec7eab24d25de2f2574a535c119	fix: resolve merge conflicts in state_analysis.json, fig08_confirmation.svg, prospective-test-2-manifest.json, and README.md files
+412621c20ef7ccb732f674789c78eb37a96d6dbf	a76e71e773e4c3955cd986f82763e28675da86c0	Merge commit 'd1796b2d6b0a3c7a2b0468d0f2370b63b0aa6f9b'
+2bab4ae632e982f831b1d09508d649a9823237f3	95d6dfea5157985d0be84894b868726b1e418577	fix(paper): restore the files the merge resolved to their pre-rewrite versions
+cc4a315bdb2a6f4cc0e0c86f1eae8504b4797da2	70c7d11d6ddc5ef8d10f7040d800de8a38cdbeb5	fix(paper): record the final engine's provenance in the results registry
+de46465516fcadefa5d70363a3c6320707cdded1	fb3e9d5a40fff121ea5b01fb7bbd6f4c701c3902	fix(paper): align figures, captions and counts with the final evidence
+d2bf9f5fcfdc32e3c868c3f1b8b38e83d2e07f2e	fbd95c2d55ce016f89c599966b5f2d4a2e0b6b6f	feat(paper): verify the sealed chain of every opened test set
+11521fa7a5a89a3af617730ab19cd753c432462a	138b73e8fd0c5a8326ca20e1de6e7554a62207d2	fix(evaluation): classify single-dispersion as a measured bank
+9e38ddfb39b23b19511f11e2a1d98d57dad9cbb3	5c1cb3d737e9870ea7254f59a60677bf51f706a7	fix(paper): align every paper document with the final engine
+b47f35e7d554283e3a55bf4651bbce3a0ae4af12	bb6be828b3d4b5ed272fb7cee7040cab1a54e949	build(paper): build the PDFs without tectonic and rebuild them
+5b507929a9732896634e18b511c52fd9750a5afb	54b878328255719a4fd6ba1fee5700ed5ce8ca9d	docs: report the final-engine values
+79e483d2698600c7bf85d06a40cc892f62ce7075	d38a75dcb45af5be8144c031c83401ff3c378784	fix(paper): state what the evidence supports after the audit
+2cf5b0cc29bc288d40767ff0b998e383b7591ae4	9dd77b3eef48081364a858da67dec883307c8bdc	docs(submission): align the cover letter and highlights with the audited claims
+6496a33a34e53725eb1bb4cf9912be1c5636fb7d	1e8fa752d03332567bdb17d2fa64f05ffce96230	docs(audits): record the disclosed and untested claims
+45eb25c5a0d87242b2fcbf3d0a9bb8517a74d94c	db9fd80aae4f4888da68ae42550080470ce432f7	docs: describe the tuning set and the cascade changes accurately
+c327efb790a88299eb4c620a5a57581409cec16f	076c732b241c7e89e59837dee502ee020734b3c0	build: regenerate the consolidated Markdown documentation and the checksums
+0418f17e4c35675862a2af5e58dcde440ae83ff9	c1b4bbff37d2079c5f328e02c67a96c0dbfd0f08	feat(test3): pre-register sealed test 3 before revising the engine
+d2ac27e9c2531963ae048d2667687ab69cf68b51	91bac2fbb7c62b7344f2a2d0634668ea96609880	data(test3): freeze the sample of sealed test 3 (phase 1 of the seal)
+10bb29f9c19cc863a59b9e8bd0b0be778783bb1e	e5fda08e784f0c600d770274d14f79e14a0e00e4	build: record the test-3 files in the checksums
+da99f29211235c9370e633e1cecb665d69976a42	bb39f07e08b1f16a419d565d6132f143b2c02e58	feat(engine): recognise spectra without measurement noise
+00159d2695204a8f5bb9b6852bea9e61bccfbf17	72d73efa6eb3d5c5ce5ef9ecc9ea7658dfeab045	feat(decision): judge competing circuits on the support set
+d6e748771fb321a986a14f40191b4a256457e48b	578274a03a21a8916c1ca0bb62b4e3530bec699a	feat(pipeline): analyse the Kramers-Kronig-consistent band and add the classical Randles circuits
+7db30611959737f706f48e13f5f1ad43e525e30d	44363c111ff9a3295969c5919432fe3daeda3958	feat(test3): development harness and shared endpoint code
+1ca9a396d1c1b54e0db7dbe91de2b8dd05a2d8f3	616d880a26a66903e4d5a4a40347f8d2a6cd0036	feat(test3): add development log and spectra files for sealed test 3
+08d44f453de1f365980305bca96531baab755bb0	c9b97e33bc8d4c0b3b23440eddaf3953cfaa3993	docs(test3): document the engine revision and hand it off
+4d1d370ec5cb3d6e7013ef281b4c82d15cbbfc83	cc4f03d465dbc743bf8c56b7f834e68c39b920e0	build: regenerate the consolidated Markdown documentation and the checksums
+f7ef84e062da842b19764eac0d1d01d1f1de1f92	2623bce779d17f93d03612e894b2b295ad370704	docs(test3): record the second synthetic draw, dev-B and the end of the revision
+c7a38cffd6ecc391f30c3518ec1f3d25f9086565	f16b19438aae1b535a6c615d11135b70a47eeb00	feat(test3): add the binding and the analysis of sealed test 3
+79f869134f46aa9f707feaeb83a536926799aa87	38171c85c2613f52a179a7447ed612de8a80f785	data(test3): bind the candidate engine and the analysis code (phase 2 of the seal)
+6b0b16552b6b9d5e63805d277d9326f4bd49f56c	9a0c640562ca7a648d0c7d088544bc6da16a51fd	data(test3): open sealed test 3 once; the candidate is not adopted
+88b1225cd34f3a6c6b74f4028d5b08884734a005	d727dc9ff7bf4173017fff91ca2cabd0ef823be2	fix(paper): describe the always-included diffusion circuits accurately
+0ec9d06255cc17289909e5284c68a0f976e6f416	6a0488580b862d2eacdbcbad191f7f35ebf1d68e	data(test4): pre-register and freeze sealed test 4 (phase 1 of the seal)
+eca57129b78da5d2d48c32f8ec47e686582d4a06	6d55636c44c99100ba56e83e3cb0bf687ef52f0d	feat(kk): detect a measurement that drifts during the sweep
+b20b16b2215b3a1fa6aad7851ea0f818e72d5e8d	7317b1383ddd9760d763ab5f3850db8448653405	feat(decision): withhold the selection on drifting or correlated data
+842e27cfd0fde1069482676d8247e44477fd7597	c8daa0ca7d2a61766c7d47dc8113352ea56ddfe7	feat(test4): development scorecard and log
+eb611a76daf331531152727855a689fa6dd2815a	eb34193acfcfe4bdc63bf0be1a29f3112b8d98c1	docs(test4): record the rejected stability experiments S2 and S3
+972db6afbd5bc05a61b55744163ecf05edb4ac9c	da998f4323192176687a2439c5ddee841b98e9c7	fix(fit): solve the damped LM step in scaled coordinates
+8ed2b611bd93978430f88e3f027bbec70677b2cf	6951647f690399b4baddd0859652c74ac81501e7	feat(engine): effective sample size in AICc and determined-primary extensions
+9dca87fcbe581f9f1ddf8e8368106f4468dba235	ab5e7054bc7d62a6053fab77934ce77fb0055f36	docs(test4): log c7-c7e, scorecards and the handoff for another machine
+2b87d6b76d909b1fd5fb82f22bdcddcf1e1a9553	994915556e1cd68c4d81783ad3574c0eaf03c763	docs(test4): c7e tier-1 result and guidelines for continuing
+ab409d3ef8b7a62d928b36dc2beb25c4ba279cac	322f4cbf07cbf7b9a1095254ff500962bcad82a7	feat(engine): scope and floor of the effective sample size as options
+702a080256b652ab9329a84d56026f5743438cd6	54c0531594b34b8cfe01e21ea145982430a303ee	docs(test4): P1 and P2 variants of n_eff on S3
+0b94e0f28aac242e37bb6ca1dd7d3b3b4d98f5ba	e4f22b29e19e94131d9bf0f005c812ea16ae7dfe	style(engine): rustfmt the effective-sample options
+8354e72efb268724fa8fcc7ac357d8b8fcec4638	24656923bff2aa3d42dcbbe924b0ce6ff643d8b9	docs(test4): record the commit of the S3 scorecard binary
+c3d029083e1c252f88d223f16b2e99073d4bb20a	c077d5ccccef503a5a39af32fafc964834518576	feat(test4): V1/V2 draws in the repo and a one-command P1/P2 run
+093ad865ac18b72162177fc513aa23df46c6db17	4dbeee3651e8e58ff1c336d411165c37c40a1e12	feat(engine): QAICc small-sample correction as an option
+84b0b652f61ad62eb7ab2b956a42b96a9efc3358	d5b4e5b388f182ec1ca07e8a947e88a72c79382a	docs(test4): n_eff diagnosis, engine strategy and U3 from the corpus
+cf5e863fe629b698438d12d2f3fe6769fa0958bb	0f534b2735889c075798806c0ace805c6f3fc4f8	fix(engine): a short spectrum is rejected with a reason, not an engine error
+1f90609548720d4d6632275a5e7f32c081343ccc	d3a1b5ba17a1a6deb641d431ba6bac232c955871	docs(test4): tier 1 of the n_eff variants on the mirror machine
+3cd41bd2a440d50ae8cff7355d58c28519f20cc7	dd9dbf15e9b54b700847b49d6ba26a525575b0f8	fix(decision): an inadequate preferred model yields to an identifiable one that fits
+09c82219718d566619b1000f918f836d1bb0f706	54d3f648ad28764a9484f30f98d5a01171fc7130	docs(test4): tier 2 confirms c7q; diagnosis of the unanswered U3 runs
+10148fc97ac088836ac47c0733443644cd99597b	4c64d9ddf229d0f04ea3016d8267cdfece155f14	docs(test4): tier 1 of c7r (U3 118/150, S3 and M3 unchanged)
+7588bc477085dab41ab8d5098ac044848210acf8	21759ca304c1235315fddc2491836aeb0ba3f940	docs(test4): tier 2 of c7r, identical to c7q2
+e253f83cdb0c36b1b1341be18ce81f6d39a840b1	c0c16175838a899ad00bbe0e196bc17e9ce2088b	docs(test4): correct the count of non-identifiable U3 runs (32 unanswered in total)
+c489496d4476df79092dd9c7dc1a07787d56d1d5	b38814bdc2f1d189e949c5559e59adb2c10e8bee	test4: E7 coverage gate amended to superiority over the baseline (DEVIATIONS 2026-11-07)
+79e0b4b2ae96d276e9e2a24c7dbbc3237c551c45	a499c5e86789a4294a6c7622fa4c23ccbea2f1b9	docs(test4): tier 3 of c7r passes (dev-A 44 vs 33, dev-B 39 vs 25)
+997f430ed7d47c767e867c2b9212cef280069f1e	9841efe2c61e5305fe8270d1cac56d571510ecf9	feat(engine): QAICc is the default small-sample correction
+f848220fba10a885f65289bc1351c39797758da9	039367461a54ad229dd05546c8abd12711f773e0	test4: bind.py and analyse.py take --test (test-3 or test-4)
+4002ac0a3f90845caa8e57679f274b10fd644e3b	6bb7b62f1c04de4191e869b0725cf4bdfd48ad50	test4: phase 2 of the seal, bind the candidate (79d228d6, from f848220) and the analysis code
+6ad8704524651ee7b2fe9773744fda92d86a27c2	d5730bc7607b1532391f8e460cb0a9fc9d890b1c	docs(test4): the bound candidate, identity check and pre-opening format check
+108f8f13aa1e68c3c6384a9f277513c361f46a0d	8d1626e915d6e5ecc8835cb688302c65c2eb6d18	test4: opened once (2026-11-07 13:04-15:57 UTC), candidate adopted, every gate passes
+521adcddb15174258fd955a32c018303883ddd4d	48969272c71d98f06a026a9e68bbf8a2d4b2b54c	docs(test4): the opening, candidate adopted, gate-by-gate table and what remains
+3101657c4737778c77cad076196d53d14c930ee3	c271dcc18e73474d16985df484c54ae27e67dc13	docs(test4): paper re-run with the adopted engine started (mirror eis-infer-c7r-eval)
+9bcd82fbaffe293c42f497d62135b1962596164f	e6a37913e5619f611b8b12f712f630fefb344ca1	docs(test4): paper re-run uses the whole machine (thread-count determinism checked)
+3bc485f21d7de1d8d3678887b33245753f320ed0	77c78b08a61e2c02a02165b5f149faecb2895f2e	docs(strategy): measured run time of the adopted engine; proposal for batched GPU multistart
+4190acee9e65d3c4400525b0a58cd64908baad04	066f9e2419e4d79ed019de850bc9b88ac96302ee	data(evidence): adopted-engine results for every paper campaign
+839027623aacd6defbd13cf67dff4cc23e111fb1	4c36b21322199050b7e5d9847942c08e4974d49f	docs: move the test-4 development notes next to DEVELOPMENT.md
+b7054a183a241c47bd8ae15c86ec0c7183dfc526	f940dc185d294434acbacdcf46e9ad1b407070bf	data(paper): registry, tables and figures from the adopted-engine evidence
+92f0a06539a7c93ca8702cbe62e391a471fb58b2	596527a9041903c62634289e5290ac6ee4a0ad36	fix(evidence): validity states read from the engine; Lin-KK scope with the drift test
+46f4111c56e42aeeb15045065c1fb6e1388b91dc	d148762fbbf0d1c1beb85c89058394bb21f0b410	docs(paper): manuscript as a snapshot of the released engine
+d30f062bc35450b44cfa509e25204717b92caa55	5d3bdfdf195da69fd842c3209e4f76179a4a8e9f	docs(paper): rebuild every PDF from the snapshot manuscript
+ac325ffad7d0b781a356ac0d73fa3261c701f945	8b5e68b74a74bb243d0b8a2fce13d93291d86670	data(paper): harmonised AutoEIS track on the released engine's reports
+51faeda18a11921d6e757f7c3958f4d083ee1822	0f7c50d34c74fbd2bec83271e39cc23ac9d46ed1	docs(paper): answer the pre-submission reviews by rewriting
+27e24c5ebb46367c925109f26ff5dd17c2f6b529	e88370944f8f678043e04aa2d8b2ec095f7ec477	docs(paper): resolve the second review round by rewriting
+78ff016548bde10731375e1354d244522b99822a	ecd04842e62dd5e00bdb937830003b8204858db1	docs(paper): third review round, wording and presentation
+7c1dcc22be8fa9089812c49e11f01ef08cfbaf7b	c50268e7bb3987ada531841cdb54d8a80156e6e3	test(paper): freeze sealed test 5 on physical circuits of known topology
+5f39b34fd825465dbccb9cfb6982fa6b061a50fa	9a8ea39700bb1232db3c7696aadadc31d0b2f2d7	data(test-5): import D1, the measured Randles dummy cell
+8a1b7f570f0739520cb8cbbd437a25ce402edbd9	526ae56df1b5053077ca4e3838f4bf337170dae4	test(paper): bind sealed test 5 (phase 2)
+4ada9c08b801139beba3cef735a03357aeb2c3bd	8db24882340ec669633a9a55237b61d474d91a47	test(paper): open sealed test 5 once; the test fails
+23191417888e33deadf4ddfda38dbd93d3d0922d	98fc9b00e9544cc0bff618005651835befdc0b00	docs(paper): report the failed physical-circuit test (sealed test 5)
+bbda16b330efc2ccb1bfe1fd9e087189752b0ce1	78ac0773949d52262cf335a0aeee4b4c56d6059c	perf(eis-core): evaluate the impedance gradient without allocating
+9facefec26f7b7c0ba627168ad653b33f53a8789	6a82a6e54647ed02859a11fd0343ef1da1f8d237	perf(eis-fit): skip the identity row scaling of the LM normal equations
+d167e54c5c23a21d66dc07065e3dba245f8d3a76	528bf26be93846df4eb8e700116d3e3562845627	perf(eis-fit): store the Jacobian in one buffer
+5b0d977f7da786fb30072cef96f85cb7abeb7fae	958bb5bea26bf61c7771adc05e1cf68937a8570d	test(fastsuite): one-command development suite under two hours
+2677d9ea72a9a3310a5d500f683b2088f620062f	f09bb7d7c27723e5765a12651b090d5265d62275	feat(eis-pipeline): select at instrument accuracy on clean measurements
+7bb46083c3331dd6a624350d61a8cc1bbbfbc062	7e7fadd6f1fff277d5857e55c14395f1d6bb3b66	test(fastsuite): six stability seeds and mergeable partial runs
+2ef98b595e4aa1d1d4d6a58f5825bf40c44530df	e43eccda7fce1d431a8d3f9304c975653bc11688	docs(fastsuite): measured step times (80 minutes in all)
+bfaf370a57ee09a41ff7e095646902755e858d22	aee5a9651bc62a72528bfd321765e5cb837c6b33	revert: keep the paper's engine on main
+1742359ad889cbe6757ec08a29514fca5bca3e17	7e4a38d30e69f1be69aa8d2a572dc0c5cfc80c62	docs(paper): stage-by-stage reading of the physical-circuit test
+ec0a91c790008edcaa35b966064dec511569e5fc	107c363de1a02f094fa49ff905656cad5de176b3	test(fastsuite): replay of the sealed test-4 sets for one build
+8b6f989c7a5ee8a74e214b84cba766b179bf2df0	67326daca70994a9cd32b20c2312e6beb7e6d480	test(fastsuite): replay test 4 with the sealed test's eleven seeds on request
+b6b289eca29b9d459bed001b8a5e7a9ab49d5de2	df9f1ee3f74666c1d1e3245289bd72c1427c15b4	feat(eis-pipeline): optional instrument-accuracy mode
+ec1e3f7137ac1c0156bda505670101260f9fd59c	098fdbeed1ae81942813fdfbdd51a3883b6f4f61	docs(paper): instrument-accuracy mode on physical circuits and its cost
+fec2c6fcf8df99c260e6013f1b8c3a8d74ae0318	e7e6566d2c00a117424bd7c92e059298dff18da5	feat(eis-pipeline): ablate the two parts of the instrument-accuracy mode
+6cf1bcc25d2a1804fea855ca1a436e693f30f2f3	dadcff28861100250cc5fd751b955a876c837759	docs(paper): physical test framed as schematic vs effective network; mode ablation and figure
+f826ce4569d69792cf3993753aa2d4825abdf8f8	ec97025d6a4e38d3bbe2a270bae87b19e8236bf7	docs(paper): Bode panel and schematic additions in Figure 8; Beaunier spelling with its 1976 source
+8237fb91b0a95c7485edcc8119c29e8135dc63c3	04eea1abf5291d236d181cf21618f56fa23cad7e	docs(paper): one spelling, Beaunier, also in the dataset titles (corrected in brackets)
+1087dd0521d59da267c67cb278a79cf8d00a26db	cf186b06b019923c31a9d5a087b60cbdd5efc43e	docs(paper): editorial pass before submission

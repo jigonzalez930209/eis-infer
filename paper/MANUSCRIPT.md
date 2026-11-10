@@ -81,7 +81,7 @@ A report carries three separate objects, never mixed here (Section 2.10, Table 3
 
 ## 2. Methods
 
-**Software.** Every result of the default engine comes from one build, the version released with the paper (repository commit `f848220`, binary SHA-256 `79d228d6…`; Data and code availability). The exploratory accuracy-aware re-evaluation (Section 3.9) uses a later build of the same engine (commit `fec2c6f`; its binary hash is recorded with the evidence), whose default reports are byte-identical to the released build on the 202 spectra checked (Supporting Information, S21). The equation-equivalence and `pyimpspec` same-topology controls (Section 3.1) do not run the engine: they compare the element equations and fixed-circuit fits with an independent implementation. The sealed test (Section 2.9) also runs a comparator build named in its protocol.
+**Software.** Every result of the default engine comes from one build, the version released with the paper (repository commit `0393674`, binary SHA-256 `79d228d6…`; Data and code availability). The exploratory accuracy-aware re-evaluation (Section 3.9) uses a later build of the same engine (commit `e7e6566`; its binary hash is recorded with the evidence), whose default reports are byte-identical to the released build on the 202 spectra checked (Supporting Information, S21). The equation-equivalence and `pyimpspec` same-topology controls (Section 3.1) do not run the engine: they compare the element equations and fixed-circuit fits with an independent implementation. The sealed test (Section 2.9) also runs a comparator build named in its protocol.
 
 ### 2.1 Data partitions and governance
 

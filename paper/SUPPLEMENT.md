@@ -8,6 +8,7 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 | item | value |
 | --- | --- |
 | toolchain | `rust-toolchain.toml` |
+| commit identifiers | the history was rewritten once on 2026-11-10 to edit commit messages, with every tree unchanged; `paper/manifests/COMMIT_MAP.md` maps the identifiers recorded in the protocols and manifests (released engine `f848220`, now `0393674`) and explains how to rebuild a recorded binary hash |
 | Cargo lock | `Cargo.lock` |
 | scientific build | `scripts/build-eval.sh` |
 | method | `docs/METHOD.md` |
