@@ -78,7 +78,7 @@ pub struct BenchArgs {
     /// Analyse in `quick` mode instead of `full`.
     #[arg(long, default_value_t = false)]
     pub quick: bool,
-    /// Disable the neighbourhood search (the v0.2 candidate pool).
+    /// Disable the neighbourhood search (library, data-gated and DRT candidates only).
     #[arg(long, default_value_t = false)]
     pub no_neighbours: bool,
     /// Fit and rank exactly these circuits (`;`-separated codes).
