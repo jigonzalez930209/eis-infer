@@ -17,6 +17,7 @@ figures:
 paper:
 	$(PYTHON) scripts/paper/make_pdf.py --input paper/MANUSCRIPT.md --output paper/MANUSCRIPT.pdf
 	$(PYTHON) scripts/paper/make_pdf.py --input paper/SUPPLEMENT.md --output paper/SUPPLEMENT.pdf --supplement
+	$(PYTHON) scripts/paper/cover_letter.py --input paper/submission/cover_letter.md --output paper/submission/cover_letter.pdf
 
 complete: paper
 	cd paper && if command -v tectonic >/dev/null; then tectonic complete.tex; \

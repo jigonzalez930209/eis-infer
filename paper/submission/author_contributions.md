@@ -11,7 +11,9 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 | 2 | Romina Carballo, PhD | 1, 2 | |
 | 3 | María Celina Bonetto | 1, 2 | |
 | 4 | Santiago Sobral | 2 | |
-| 5 | Eduardo Mayo Yanes | *to be completed before submission* | |
+| 5 | Eduardo Mayo Yanes | none listed, at the author's request | |
+
+Eduardo Mayo Yanes is listed without an affiliation at his request.
 
 1. Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina.
 2. Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina.
@@ -43,6 +45,5 @@ José Iván González (corresponding author), on behalf of all authors.
 
 ## Open before submission
 
-- Affiliation of Eduardo Mayo Yanes.
 - CRediT roles of the four co-authors, each confirmed by its author.
 - ORCID of every author.
