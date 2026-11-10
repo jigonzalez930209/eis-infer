@@ -2,8 +2,8 @@
  "note": "The instrument-accuracy mode is off in the default engine. Its results on the dummy cells are a re-evaluation: the mode was designed with these spectra in view. The sealed test-4 sets are replayed with the mode against the released default outputs. The replay and the battery runs come from a build of the same source in which the mode was the default; on the 52 spectra of the physical step its reports are byte-identical to `--instrument-accuracy`.",
  "flag": "--instrument-accuracy (relative accuracy 0.003, rule when the Lin-KK residual <= 0.25 x accuracy)",
  "engine": {
-  "commit": "b6b289e",
-  "binary_sha256": "ad996056bcadff1efe5783f4f8251bba2a061f30b4c1255d18c8a191dd5cb8ac",
+  "commit": "fec2c6f",
+  "binary_sha256": "56eabe5b33875e015371aa867cc6b7e096a60853b9a0e5a96b4fa5e03482cbf9",
   "default_byte_identical_to_released": "52 physical-set and 150 measured (M3) spectra"
  },
  "physical": {
@@ -52,6 +52,10 @@
    },
    "gated_released_top1_class": {
     "k": 3,
+    "n": 11
+   },
+   "gated_released_top1_equiv": {
+    "k": 0,
     "n": 11
    },
    "by_population": {
@@ -174,6 +178,7 @@
      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": false
     }
    },
@@ -205,6 +210,7 @@
      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -236,6 +242,7 @@
      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -267,6 +274,7 @@
      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": false
     }
    },
@@ -298,6 +306,7 @@
      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": false
     }
    },
@@ -329,6 +338,7 @@
      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -356,6 +366,7 @@
      "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
      "state": "parameters_not_identifiable",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": false
     }
    },
@@ -383,6 +394,7 @@
      "selected": "R0-L0-p(R1,CPE1)",
      "state": "parameters_not_identifiable",
      "top1_class": true,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -410,6 +422,7 @@
      "selected": null,
      "state": "data_invalid",
      "top1_class": false,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -437,6 +450,7 @@
      "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
      "state": "predictively_equivalent",
      "top1_class": true,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -464,6 +478,7 @@
      "selected": "R0-p(R1,CPE1)-p(R2,C2)",
      "state": "parameters_not_identifiable",
      "top1_class": true,
+     "top1_equiv": false,
      "canonical_top1_stable_11": true
     }
    },
@@ -491,6 +506,7 @@
      "selected": "R0-L0-p(R1,C1)",
      "state": "predictively_equivalent",
      "top1_class": true,
+     "top1_equiv": true,
      "canonical_top1_stable_11": true
     }
    }
@@ -1941,5 +1957,277 @@
     "arcs_removed": false
    }
   ]
+ },
+ "ablation": {
+  "rule": {
+   "physical_gated": {
+    "top1": {
+     "k": 6,
+     "n": 11
+    },
+    "top1_equiv": {
+     "k": 6,
+     "n": 11
+    },
+    "top1_class": {
+     "k": 9,
+     "n": 11
+    },
+    "top5": {
+     "k": 6,
+     "n": 11
+    },
+    "top5_equiv": {
+     "k": 7,
+     "n": 11
+    },
+    "resolved": {
+     "k": 4,
+     "n": 11
+    },
+    "false_certainty_class": {
+     "k": 0,
+     "n": 11
+    },
+    "noise_free": {
+     "k": 0,
+     "n": 11
+    },
+    "canonical_top1_stable_11": {
+     "k": 10,
+     "n": 11
+    },
+    "rule_applied": {
+     "k": 6,
+     "n": 11
+    }
+   },
+   "synthetic_bank": {
+    "top1": 15,
+    "top1_equiv": 26,
+    "top1_class": 39,
+    "top5": 28,
+    "false_certainty": 13,
+    "false_certainty_class": 1,
+    "noise_free": 0,
+    "n": 40,
+    "missing": 0
+   },
+   "clean_battery_sample": {
+    "n": 80,
+    "banks": [
+     "batterydev-all",
+     "batterydev500",
+     "buchicchio",
+     "galeotti-lipo",
+     "mustafa-lfp",
+     "single-dispersion"
+    ],
+    "applied": 25,
+    "label_agreement": {
+     "default": 10,
+     "mode": 10
+    },
+    "answered": {
+     "default": 69,
+     "mode": 69
+    },
+    "resolved": {
+     "default": 13,
+     "mode": 23
+    },
+    "applied_held_out_rmse": {
+     "n": 17,
+     "median": 0.002539549487869361,
+     "max": 0.0044911000794360875,
+     "above_accuracy": 3
+    },
+    "applied_fewer_arcs": 11
+   }
+  },
+  "reserve": {
+   "physical_gated": {
+    "top1": {
+     "k": 0,
+     "n": 11
+    },
+    "top1_equiv": {
+     "k": 2,
+     "n": 11
+    },
+    "top1_class": {
+     "k": 2,
+     "n": 11
+    },
+    "top5": {
+     "k": 0,
+     "n": 11
+    },
+    "top5_equiv": {
+     "k": 3,
+     "n": 11
+    },
+    "resolved": {
+     "k": 0,
+     "n": 11
+    },
+    "false_certainty_class": {
+     "k": 0,
+     "n": 11
+    },
+    "noise_free": {
+     "k": 0,
+     "n": 11
+    },
+    "canonical_top1_stable_11": {
+     "k": 7,
+     "n": 11
+    },
+    "rule_applied": {
+     "k": 0,
+     "n": 11
+    }
+   },
+   "synthetic_bank": {
+    "top1": 0,
+    "top1_equiv": 0,
+    "top1_class": 14,
+    "top5": 1,
+    "false_certainty": 7,
+    "false_certainty_class": 2,
+    "noise_free": 0,
+    "n": 40,
+    "missing": 0
+   },
+   "clean_battery_sample": {
+    "n": 80,
+    "banks": [
+     "batterydev-all",
+     "batterydev500",
+     "buchicchio",
+     "galeotti-lipo",
+     "mustafa-lfp",
+     "single-dispersion"
+    ],
+    "applied": 0,
+    "label_agreement": {
+     "default": 10,
+     "mode": 10
+    },
+    "answered": {
+     "default": 69,
+     "mode": 69
+    },
+    "resolved": {
+     "default": 13,
+     "mode": 13
+    },
+    "applied_held_out_rmse": {
+     "n": 0,
+     "median": null,
+     "max": null,
+     "above_accuracy": 0
+    },
+    "applied_fewer_arcs": 0
+   }
+  }
+ },
+ "accuracy_floor_sensitivity": {
+  "0.001": {
+   "dummy_cells": {
+    "top1": 0,
+    "top1_equiv": 3,
+    "top1_class": 4,
+    "top5": 4,
+    "false_certainty": 1,
+    "false_certainty_class": 0,
+    "noise_free": 0,
+    "n": 12,
+    "missing": 0
+   },
+   "synthetic_bank": {
+    "top1": 4,
+    "top1_equiv": 7,
+    "top1_class": 28,
+    "top5": 9,
+    "false_certainty": 15,
+    "false_certainty_class": 2,
+    "noise_free": 0,
+    "n": 40,
+    "missing": 0
+   }
+  },
+  "0.003": {
+   "dummy_cells": {
+    "top1": 6,
+    "top1_equiv": 9,
+    "top1_class": 9,
+    "top5": 10,
+    "false_certainty": 0,
+    "false_certainty_class": 0,
+    "noise_free": 0,
+    "n": 12,
+    "missing": 0
+   },
+   "synthetic_bank": {
+    "top1": 15,
+    "top1_equiv": 26,
+    "top1_class": 39,
+    "top5": 28,
+    "false_certainty": 13,
+    "false_certainty_class": 1,
+    "noise_free": 0,
+    "n": 40,
+    "missing": 0
+   }
+  },
+  "0.005": {
+   "dummy_cells": {
+    "top1": 7,
+    "top1_equiv": 10,
+    "top1_class": 10,
+    "top5": 11,
+    "false_certainty": 0,
+    "false_certainty_class": 0,
+    "noise_free": 0,
+    "n": 12,
+    "missing": 0
+   },
+   "synthetic_bank": {
+    "top1": 21,
+    "top1_equiv": 33,
+    "top1_class": 40,
+    "top5": 33,
+    "false_certainty": 7,
+    "false_certainty_class": 0,
+    "noise_free": 0,
+    "n": 40,
+    "missing": 0
+   }
+  },
+  "0.01": {
+   "dummy_cells": {
+    "top1": 7,
+    "top1_equiv": 10,
+    "top1_class": 10,
+    "top5": 11,
+    "false_certainty": 0,
+    "false_certainty_class": 0,
+    "noise_free": 0,
+    "n": 12,
+    "missing": 0
+   },
+   "synthetic_bank": {
+    "top1": 27,
+    "top1_equiv": 39,
+    "top1_class": 39,
+    "top5": 39,
+    "false_certainty": 1,
+    "false_certainty_class": 1,
+    "noise_free": 0,
+    "n": 40,
+    "missing": 0
+   }
+  }
  }
 }

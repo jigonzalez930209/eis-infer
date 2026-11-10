@@ -4971,7 +4971,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -5070,6 +5070,7 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -5101,7 +5102,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -5231,6 +5232,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -5393,6 +5395,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
@@ -5490,7 +5493,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5523,7 +5525,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5556,7 +5557,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5589,7 +5589,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5622,7 +5621,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5655,7 +5653,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5688,7 +5685,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5721,7 +5717,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5820,7 +5815,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5853,7 +5847,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5980,7 +5973,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -6012,7 +6004,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -6045,7 +6036,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -6078,7 +6068,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -6111,7 +6100,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -6144,8 +6132,167 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-ABL-RULE-CLASS",
+      "label": "Accuracy-aware selection rule alone, physical circuits: Top-1 is the nominal network up to equivalence, leads and capacitor loss (D1 and D2)",
+      "kind": "count",
+      "value": 9,
+      "numerator": 9,
+      "denominator": 11,
+      "rate": 0.8181818181818182,
+      "ci95": null,
+      "display": "9/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "ablation of the optional mode (--accuracy-parts); re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/ablation/rule/physical_gated/top1_class/k",
+          "/ablation/rule/physical_gated/top1_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-ABL-RESERVE-CLASS",
+      "label": "Ideal-network reserve candidate alone, physical circuits: Top-1 is the nominal network up to equivalence, leads and capacitor loss (D1 and D2)",
+      "kind": "count",
+      "value": 2,
+      "numerator": 2,
+      "denominator": 11,
+      "rate": 0.18181818181818182,
+      "ci95": null,
+      "display": "2/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "ablation of the optional mode (--accuracy-parts); re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/ablation/reserve/physical_gated/top1_class/k",
+          "/ablation/reserve/physical_gated/top1_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/SUPPLEMENT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-PHYS-EQUIV-DEFAULT",
+      "label": "Default engine, physical circuits: Top-1 is the nominal network up to equivalence and lead inductance, ideal capacitors (D1 and D2)",
+      "kind": "count",
+      "value": 0,
+      "numerator": 0,
+      "denominator": 11,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/physical/totals/gated_released_top1_equiv/k",
+          "/physical/totals/gated_released_top1_equiv/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-ABL-RULE-EQUIV",
+      "label": "Accuracy-aware selection rule alone, physical circuits: Top-1 is the nominal network up to equivalence and lead inductance, ideal capacitors (D1 and D2)",
+      "kind": "count",
+      "value": 6,
+      "numerator": 6,
+      "denominator": 11,
+      "rate": 0.5454545454545454,
+      "ci95": null,
+      "display": "6/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/ablation/rule/physical_gated/top1_equiv/k",
+          "/ablation/rule/physical_gated/top1_equiv/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-ACC-ABL-RESERVE-EQUIV",
+      "label": "Ideal-network reserve candidate alone, physical circuits: Top-1 is the nominal network up to equivalence and lead inductance, ideal capacitors (D1 and D2)",
+      "kind": "count",
+      "value": 2,
+      "numerator": 2,
+      "denominator": 11,
+      "rate": 0.18181818181818182,
+      "ci95": null,
+      "display": "2/11",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "instrument-accuracy-mode",
+      "status": "certified",
+      "notes": "optional mode, off in the default engine; re-evaluation, not a sealed test (scripts/test5/accuracy_mode.py)",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-mode/summary.json"
+        ],
+        "json_pointers": [
+          "/ablation/reserve/physical_gated/top1_equiv/k",
+          "/ablation/reserve/physical_gated/top1_equiv/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/FINAL_NUMBERS.md"
       ]
     },
