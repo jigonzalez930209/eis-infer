@@ -1,10 +1,12 @@
 # Topological instability, predictive disagreement and parameter identifiability in automated equivalent-circuit analysis of impedance spectra
 
-**José Iván González**
+**José Iván González^1,2,\*^, Romina Carballo^1,2^, María Celina Bonetto^1,2^, Santiago Sobral^2^, Eduardo Mayo Yanes**
 
-*Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina*
+*^1^ Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina*
 
-*Corresponding author: jigonzalez930209@gmail.com*
+*^2^ Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina*
+
+*^\*^ Corresponding author: jigonzalez930209@gmail.com*
 
 ---
 
@@ -360,6 +362,10 @@ The engine, schemas, evaluation and paper scripts, exact evaluated spectra, labe
 All spectra are published as a single normalised dataset [@gonzalez2026corpus] (doi:10.5281/zenodo.23835930): 142 691 engine-ready spectra in 48 banks and seven sectors, with the source reference, adapter and transformation recorded for every bank. The raw source archives are not redistributed; the source datasets are cited in the reference list.
 
 ---
+
+## Acknowledgments
+
+The authors thank the Universidad de Buenos Aires and the Consejo Nacional de Investigaciones Científicas y Técnicas (CONICET).
 
 ## Supporting information
 

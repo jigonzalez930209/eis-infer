@@ -80,6 +80,19 @@ def inline(text: str) -> str:
     return text
 
 
+def affiliated(text: str) -> str:
+    """Escape a front-matter line, turning ``^1,2^`` marks into superscripts."""
+    parts = re.split(r"\^([^^]+)\^", text)
+    return "".join(
+        r"\textsuperscript{" + part.replace("\\*", "*") + "}" if index % 2 else escape(part)
+        for index, part in enumerate(parts)
+    )
+
+
+# The PDF metadata name the corresponding author.
+PDF_AUTHOR = "José Iván González"
+
+
 def table(lines: list[str], caption: str = "") -> str:
     rows = []
     for line in lines:
@@ -155,7 +168,7 @@ def convert(markdown: str) -> tuple[str, str, str]:
             index += 1
             continue
         if stripped.startswith("*") and stripped.endswith("*") and not stripped.startswith("**"):
-            value = stripped[1:-1].strip()
+            value = affiliated(stripped[1:-1].strip())
             note = value if not note else note + r"\\" + "\n" + value
             index += 1
             continue
@@ -388,8 +401,12 @@ def main() -> int:
         )
     body = body.replace("[[FIGCASE]]", case_block + f"\\caption{{{case_caption}}}\n\\end{{figure}}")
     center = [r"{\Large\bfseries %s}" % escape(title)]
+    pdf_title = title
+    if args.supplement:
+        manuscript = (ROOT / "paper" / "MANUSCRIPT.md").read_text(encoding="utf-8")
+        pdf_title = f"{title}: {manuscript.splitlines()[0].lstrip('# ').strip()}"
     if author:
-        center.append(r"{\large %s}" % escape(author))
+        center.append(r"{\large %s}" % affiliated(author))
     engine = "tectonic" if shutil.which("tectonic") else "pdflatex"
     font_preamble = r"""\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -436,6 +453,7 @@ __FONT_PREAMBLE__
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={__PDF_TITLE__},pdfauthor={__PDF_AUTHOR__}}
 \usepackage{microtype}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
@@ -446,7 +464,9 @@ __FONT_PREAMBLE__
 """ + r"\\[6pt]".join(center) + r"""
 \end{center}
 \vspace{1em}
-""").replace("__FONT_PREAMBLE__", font_preamble)
+""").replace("__FONT_PREAMBLE__", font_preamble).replace("__PDF_TITLE__", pdf_title).replace(
+        "__PDF_AUTHOR__", PDF_AUTHOR
+    )
     # Supporting-information figures are numbered S1, S2, ...
     prefix = "\\renewcommand{\\thefigure}{S\\arabic{figure}}\n" if args.supplement else ""
     document = preamble + prefix + body

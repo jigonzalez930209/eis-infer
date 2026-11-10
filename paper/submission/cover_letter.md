@@ -62,10 +62,16 @@ capsule are in the public repository `https://github.com/jigonzalez930209/eis-in
 and every spectrum is archived in a normalised Zenodo corpus
 (doi:10.5281/zenodo.23835930).
 
-The manuscript is not under consideration elsewhere.
+All authors have approved the manuscript and its submission. The manuscript is
+not under consideration elsewhere.
 
 Yours sincerely,
 
-José Iván González
-Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina
+José Iván González (corresponding author), on behalf of all authors:
+José Iván González, Romina Carballo, María Celina Bonetto, Santiago Sobral and
+Eduardo Mayo Yanes
+
+Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina;
+Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina
+
 jigonzalez930209@gmail.com

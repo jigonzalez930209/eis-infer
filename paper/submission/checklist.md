@@ -11,11 +11,13 @@
 - [x] `paper/submission/cover_letter.md`
 - [x] `paper/submission/highlights.md`
 - [x] `paper/submission/graphical_abstract.md`
-- [x] `paper/submission/author_contributions.md`
+- [x] `paper/submission/author_contributions.md` (author statement: authors, affiliations, CRediT, declaration)
 - [x] `paper/submission/code_availability.md`
 - [x] `paper/submission/data_availability.md`
 - [x] `paper/submission/conflict_of_interest.md`
-- [ ] ORCID completed by the corresponding author (placeholder; no ORCID invented)
+- [ ] **Blocking:** affiliation of Eduardo Mayo Yanes (blank in the manuscript, the combined PDF and the author statement)
+- [ ] **Blocking:** CRediT roles of the four co-authors, confirmed by each author
+- [ ] ORCID of every author (none invented)
 - [ ] Suggested reviewers completed by the PI
 - [ ] Journal-specific LaTeX class, if required (JES/ECS template)
 
@@ -28,7 +30,7 @@
 - [x] Uncertified references do not support primary dominance.
 - [x] AutoEIS described as executed, not blocked.
 - [x] Identifiability reported per parameter and per topology; the local covariance warning is a screen, not a structural test.
-- [x] Authors, affiliation and corresponding author added (PI confirmation pending).
+- [x] Five authors, two affiliations, corresponding author and acknowledgments (UBA, CONICET) added; the PDF metadata name the corresponding author.
 - [x] Numeric reference system and dataset citations added; [ ] DOIs checked by a human.
 - [x] Single normalized dataset DOI inserted in the manuscript, data availability, datasets README and CITATION.cff.
 - [ ] Optional: ask Zenodo support to remove the seven superseded sector records (`corpus/legacy/DELETION-REQUEST.md`).
