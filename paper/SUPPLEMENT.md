@@ -915,7 +915,7 @@ these spectra. Before the freeze, the D1 files were opened only for format check
 
 **Populations.** D1: eight potentiostat exports of a Randles dummy cell, `R0-p(R1,C1)`, nominal
 R0 = 100 Ω, R1 = 1 kΩ, C1 = 1 µF, 60 points from 100 kHz to 0.1 Hz (Zenodo 10.5281/zenodo.22178264,
-CC BY 4.0). D2: the Beaunier coating model `p(C1,R1-p(R2,C2))` (spelled "Baunier" in the titles of the analyser datasets, which the references quote as published), measured by a square-pulse method
+CC BY 4.0). D2: the Beaunier coating model `p(C1,R1-p(R2,C2))` (after Beaunier et al. [@beaunier1976]; the titles of the analyser datasets, quoted as published, misspell it, marked [sic]), measured by a square-pulse method
 (Cc = 314.6 pF, Rp = 9.935 GΩ, Cdl = 2.22 nF, Rct = 4.969 GΩ; 50 points, 1 mHz to 992 Hz; CC BY) and by
 a high-impedance analyser with two- and three-wire probes (41 points, 1 mHz to 100 kHz; no component
 values published; CC BY-NC). D3: R0 = 1 kΩ in series with C1 = 999.1 nF shunted by a 1N4148 diode at
