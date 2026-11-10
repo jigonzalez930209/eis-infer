@@ -238,6 +238,9 @@ campaign at 128 starts, 20 bootstrap samples and 11 profile points (main text, S
 the 100-spectrum pilot above uses 50 samples and 21 points. The two campaigns
 are not pooled.
 
+
+The cross-topology flag compares parameters by positional name. Because the name is a label, two such parameters may describe different processes, and the flag can overstate the disagreement; matching parameters by time constant was not attempted.
+
 ## S9. Internal baselines
 
 | baseline | split | coverage | canonical | CPR |
@@ -581,8 +584,19 @@ second deviation, recorded before the freeze, concerns only how the sealed gener
 | summed run time, S / M / U / stability (s) | 27 633 / 33 916 / 20 050 / 165 820 | 5 042 / 5 189 / 3 393 / 26 345 |
 
 The engine takes about six times the comparator's wall time, mostly because each damped
-Levenberg–Marquardt step is solved in scaled coordinates and failed solves are retried
-(main text, Section 2.4).
+Levenberg–Marquardt step is solved in column-scaled coordinates and a failed linear solve counts
+as a rejected step, so that a start on a deep circuit is not abandoned after its first iteration.
+
+**Computational cost.** On a 28-thread workstation running 28 spectra in parallel, about one core each, a
+single-seed full-mode run took a median of 80 s per spectrum on S, 107 s on U and 130 s on M (90th
+percentiles 121, 235 and 485 s), against 15 to 23 s for the comparator; a seed of the stability subset took
+251 s on average. A multiseed report multiplies this by the number of seeds, and the profile-likelihood and
+bootstrap analyses of the identifiability campaign add to it.
+
+**`Resolved` by partition.** `Resolved` is reached by 47.9 % of the noisy synthetic development runs (245 of 512), 20.0 % of the held-out runs (16 of 80), 15.6 % of the runs on the additional measured banks (99 of 636), 13.2 % of the design runs (437 of 3,300), 10.0 % of the re-evaluation runs (40 of 400) and 7.9 % of the measured development runs (193 of 2,457). On a synthetic development draw, floors of the effective fraction between 0.15 and 0.25 gave the same selections.
+
+**Public corpus.** In a descriptive pass over the 142,691 spectra of the public corpus, 8.38 % of the
+measured spectra and 0.02 % of the synthetic ones were not answered.
 
 **States.**
 
@@ -726,6 +740,10 @@ not keep the structural class of the modal circuit or their Top-5 set (mean Jacc
 
 ## S18. Equations and implementation anchors
 
+**Quick mode.** The critical 20-seed campaign of the main text runs in the engine's quick mode: 1,024 starts per candidate, but a library budget of four base candidates (plus the reserved and evidence-gated circuits) instead of sixteen, no structural enumeration and no uncertainty analysis; the neighbourhood search and nesting-consistent fitting stay on. Of its 100 spectra, 83 have a modal Top-1 frequency of at least 0.80, and three of them change their structural class or their Top-5 set across seeds.
+
+**Profile-likelihood sides at a bound.** A side that would leave the parameter's box is evaluated at the box edge: a CPE exponent, whose box is [0.4, 1], fitted at 0.62 is tested at 0.40 and at 1. A side that the box clamps onto the fitted value, as for a parameter fitted at its bound, and a failed refit count as not determined.
+
 Frequencies are in Hz and the angular frequency is $\omega = 2\pi f$; the
 capacitive convention is $Z'' < 0$.
 
@@ -853,6 +871,8 @@ used for candidate generation only. The external Wo/Ws mapping applied in the
 comparator is $Y = \tau/R^2$ and $B = \tau$.
 
 ## S19. Scope of the report
+
+For compatibility with the released report schema, a single-seed run that passes all nine checks keeps the engine's aggregate label (`StableSelection`, `AmbiguousSelection` or `NoConsensus`), which for one seed is not a consensus. In this paper, consensus states are assigned only to multiseed analyses, and a run that passes all validity checks is reported as `Resolved`.
 
 The report offers no calibrated probabilistic interval, no universal abstention threshold and
 no calibrated probability of a topology. The prediction output is the disagreement of the Top-5
@@ -1006,7 +1026,9 @@ misses are of these two kinds, and it does not change the outcome of the gates.
 **Exploratory instrument-accuracy mode** (`scripts/test5/accuracy_mode.py`,
 `paper/evidence/accuracy-mode/summary.json`, `precondition.json` and `figure_d1.json`; an optional mode of
 the engine, Section 2.5, not part of the protocol and not used anywhere else in the paper). It combines
-the accuracy-aware selection rule and the ideal-network reserve candidate. The mode is off in the default engine; the code that implements it
+the accuracy-aware selection rule and the ideal-network reserve candidate. Ties between submodels of equal size go to fewer
+non-ideal elements, then to the lower AICc; the validity cascade takes the selected submodel as its
+primary model, with the models that fit within $a$ and have no more parameters as its support set. The mode is off in the default engine; the code that implements it
 leaves the default reports byte-identical (checked on the 52 spectra of the dummy cells and the synthetic
 bank below and on 150 measured spectra). It was specified with the D1 and D2 spectra in view, so the
 values below are a re-evaluation that generates a hypothesis, not a prospective test. The same 12 spectra were run with the run configuration of the
@@ -1057,6 +1079,16 @@ $5 \times 10^{-4}$ of $|Z|$. One run per spectrum (seed 42, full mode, no split)
 
 The class match is gained on {{R-ACC-PS-GAINED}} spectra and lost on {{R-ACC-PS-LOST}} (exact one-sided
 McNemar $p = 3 \times 10^{-8}$).
+
+**Fits of Figure 8** (`paper/evidence/accuracy-mode/figure_d1.json`, D1 `r-1kohm`, seed 42; SI units: Ω, F,
+H; a CPE is $Z = 1/(Q (j\omega)^n)$). The JSON file also holds the model impedance and the relative
+residual at every measured frequency, so the curves of the figure can be redrawn without the engine.
+
+| fit | circuit | parameters | relative RMSE |
+| --- | --- | --- | --- |
+| default Top-1 | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | L0 = 6.828e-07; R0 = 100.5; R1 = 1.24; CPE1.Q = 0.0005534; CPE1.n = 0.8482; R2 = 986.3; CPE2.Q = 9.897e-07; CPE2.n = 0.9988 | 3.956e-04 |
+| built network, default run | `R0-p(R1,C1)` | R0 = 100.7; R1 = 986.9; C1 = 9.767e-07 | 1.763e-03 |
+| mode Top-1 | `R0-p(R1,C1)` | R0 = 100.7; R1 = 986.9; C1 = 9.767e-07 | 1.763e-03 |
 
 **The two interventions** (`--accuracy-parts rule` and `--accuracy-parts reserve`, same runs otherwise).
 Physical columns: D1 and D2, 11 seeds, primary run; "equivalent" accepts a response-equivalent form and a
