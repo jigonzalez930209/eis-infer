@@ -1,0 +1,7 @@
+{
+  "fig01_framework": {"lead": "In short: the engine checks the measurement, fits and ranks candidate circuits, tests the competitors, and gives a verdict with its reason."},
+  "fig_case_nyquist_bode": {"lead": "In short: several circuits fit this spectrum equally well inside the measured band, part outside it, and their parameters differ in how well the data determine them."},
+  "fig02_stability": {"lead": "In short: the best-ranked circuit is the same in every seed far more often than the set of five best circuits, and most changes come from the search."},
+  "fig05_identifiability": {"lead": "In short: about half of the parameters are well determined within their circuit; the others depend on the circuit, sit at a bound or are not determined."},
+  "fig09_physical": {"lead": "In short: the built network alone leaves a systematic residual at high frequency, so the default engine adds a small inductance and arc to it."}
+}
