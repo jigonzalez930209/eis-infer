@@ -30,6 +30,13 @@ If `support_set` changes, regenerate the GA (`scripts/paper/graphical_abstract.p
 and update the abstract, Results, Conclusion-free text and `graphical_abstract.md`.
 Then `make tables figures paper check checksums`.
 
+The proposals under `proposals/` (concise, accessible) follow production
+automatically where they include it verbatim. After the values are filled, run
+`python3 scripts/paper/proposals.py check`: every block flagged STALE was
+rewritten in a proposal from text that has now changed. Show the change with
+`proposals.py diff <variant>`, carry it into `proposals/<variant>/src/`, then
+`proposals.py stamp <variant>` and `make proposals`.
+
 ## 2. Authors
 
 - CRediT roles of Romina Carballo, María Celina Bonetto, Santiago Sobral and
@@ -43,6 +50,7 @@ Then `make tables figures paper check checksums`.
   "[to be inserted on deposit]" in Data and code availability and `submission/code_availability.md`.
 - Suggested reviewers in the cover letter: verify affiliations, add emails.
 - D1: send `submission/d1_query_email.md`; update SUPPLEMENT S21 with the answer.
-- Length: the main text is about 12 200 words; decide what moves to the supplementary material.
+- Length: the main text is about 12 200 words. Two alternatives are built under `proposals/`
+  (concise: body about 9 800 words; accessible: about 10 200); decide which, if any, replaces production.
 - Cover letter PDF: `scripts/paper/cover_letter.py` needs `xelatex` (not installed on this machine);
   `paper/submission/cover_letter.pdf` still has the old text. Rebuild it, then `make checksums`.
