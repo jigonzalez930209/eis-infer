@@ -64,26 +64,60 @@ def unresolved(text: str, catalogue: dict | None = None) -> list[str]:
     return missing
 
 
+# CAS (Chemical Abstracts Service) abbreviations of the cited journals.
+CAS = {
+    "Nature Reviews Methods Primers": "Nat. Rev. Methods Primers",
+    "Solid State Ionics": "Solid State Ionics",
+    "Journal of Open Source Software": "J. Open Source Software",
+    "Journal of The Electrochemical Society": "J. Electrochem. Soc.",
+    "Journal of the American Statistical Association": "J. Am. Stat. Assoc.",
+    "Data in Brief": "Data Brief",
+    "Cell Reports Physical Science": "Cell Rep. Phys. Sci.",
+    "ACS Omega": "ACS Omega",
+    "Electrochimica Acta": "Electrochim. Acta",
+    "Current Opinion in Electrochemistry": "Curr. Opin. Electrochem.",
+    "Journal of the Society for Industrial and Applied Mathematics": "J. Soc. Ind. Appl. Math.",
+    "IEEE Transactions on Automatic Control": "IEEE Trans. Autom. Control",
+    "Biometrika": "Biometrika",
+    "Philosophical Transactions of the Royal Society of London, Series A": "Philos. Trans. R. Soc. London, Ser. A",
+    "Bioinformatics": "Bioinformatics",
+    "The Annals of Statistics": "Ann. Stat.",
+    "Surface Technology": "Surf. Technol.",
+}
+# Book publishers ("publisher, city" in the venue field).
+PUBLISHERS = ("Wiley", "Springer")
+
+
 def _format(entry: dict, number: int) -> str:
-    parts = [f"{number}. {entry['authors']}, *{entry['title']}*"]
-    venue = entry.get("venue")
-    if venue:
+    """One reference in ECS style: the year in parentheses at the end.
+
+    A journal article gives the CAS abbreviation, the volume and the first
+    page, without its title. A book gives its title, edition and publisher.
+    A dataset, a software record or a technical note gives its title, its
+    repository and its DOI or address, because it has no other locator.
+    """
+    authors, venue, year = entry["authors"], entry.get("venue", ""), entry["year"]
+    if venue in CAS:
+        parts = [authors, f"*{CAS[venue]}*"]
+        if entry.get("volume"):
+            parts.append(f"**{entry['volume']}**")
+        if entry.get("pages"):
+            parts.append(entry["pages"].split("-")[0])
+        return f"{number}. " + ", ".join(parts) + f" ({year})."
+    if venue.startswith(PUBLISHERS):
+        parts = [authors, f"*{entry['title']}*"]
+        if entry.get("edition"):
+            parts.append(f"{entry['edition']} ed.")
         parts.append(venue)
-    if entry.get("volume"):
-        parts.append(entry["volume"])
-    if entry.get("pages"):
-        parts.append(entry["pages"])
-    if entry.get("edition"):
-        parts.append(f"{entry['edition']} ed.")
-    parts.append(entry["year"])
-    line = ", ".join(parts) + "."
+        return f"{number}. " + ", ".join(parts) + f" ({year})."
+    line = f"{number}. {authors}, “{entry['title']},” {venue} ({year})"
     if entry.get("doi"):
-        line += f" doi:{entry['doi']}."
+        line += f", doi:{entry['doi']}"
     elif entry.get("url"):
-        line += f" {entry['url']}."
+        line += f", {entry['url']}"
     if entry.get("dataset_doi"):
-        line += f" Dataset: doi:{entry['dataset_doi']}."
-    return line
+        line += f"; dataset doi:{entry['dataset_doi']}"
+    return line + "."
 
 
 def bibliography(catalogue: dict | None = None) -> str:

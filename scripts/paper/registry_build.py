@@ -372,6 +372,13 @@ def scalar_like(old: str, value: float) -> str:
     return f"{round(value, decimals) + 0.0:.{decimals}f}{suffix}"
 
 
+def percent(rate: float, digits: int = 1) -> str:
+    """A rate as a percentage, ties rounded half up (45/80 is 56.3, not 56.2)."""
+    from decimal import ROUND_HALF_UP, Decimal
+
+    return str((Decimal(repr(rate)) * 100).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP))
+
+
 def percent_decimals(old: str) -> int:
     match = re.match(r"^\s*[0-9]+\.?([0-9]*)\s*%", old)
     return len(match.group(1)) if match else 1
@@ -399,7 +406,7 @@ def rewrite(entry: dict, numerator, denominator, files, pointers, derivation=Non
         else:
             digits = percent_decimals(old)
             ci = wilson(numerator, denominator)
-            display = f"{100 * rate:.{digits}f} % ({fraction})"
+            display = f"{percent(rate, digits)} % ({fraction})"
             fresh.update(value=rate, numerator=numerator, denominator=denominator, rate=rate, ci95=ci,
                          display=display,
                          display_ci=f"{display}; 95 % CI {100 * ci['low']:.1f}–{100 * ci['high']:.1f}")

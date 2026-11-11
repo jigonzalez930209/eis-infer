@@ -30,6 +30,15 @@ def load(path: Path = REGISTRY) -> dict[str, dict]:
     return {entry["id"]: entry for entry in payload["entries"]}
 
 
+SCIENTIFIC = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)e([-+]?)0*(\d+)(?!\w)")
+
+
+def power_of_ten(match: re.Match) -> str:
+    """`1.53e-15` as `$1.53 \times 10^{-15}$`, the one notation of the paper."""
+    sign = "-" if match.group(2) == "-" else ""
+    return f"${match.group(1)} \\times 10^{{{sign}{match.group(3)}}}$"
+
+
 def render(text: str, entries: dict[str, dict]) -> str:
     """Replace every token with its registered display."""
     def replacement(match: re.Match) -> str:
@@ -41,7 +50,7 @@ def render(text: str, entries: dict[str, dict]) -> str:
             value = entry.get("display_ci") or entry["display"]
         else:
             value = entry["display"]
-        return value
+        return SCIENTIFIC.sub(power_of_ten, value)
 
     return TOKEN.sub(replacement, text)
 

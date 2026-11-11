@@ -239,7 +239,7 @@ def figure() -> None:
     case = json.loads((EVIDENCE / "case.json").read_text(encoding="utf-8"))
     colours = (figures.BLUE, figures.ORANGE, figures.GREEN)
     low, high = case["band_hz"]
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.0))
+    fig, axes = plt.subplots(2, 2, figsize=(6.8, 6.0))
     nyquist, bode, extra, table = axes.flat
     f_meas = [row[0] for row in case["measured"]]
     z_meas = [complex(row[1], row[2]) for row in case["measured"]]
@@ -257,7 +257,7 @@ def figure() -> None:
                        color=colour, lw=1)
     nyquist.set(xlabel="Z' (Ω)", ylabel="−Z'' (Ω)", title="A  Nyquist (measured band)")
     nyquist.set_aspect("equal", adjustable="datalim")
-    nyquist.legend(fontsize=6, frameon=False)
+    nyquist.legend(fontsize=6.5, frameon=False)
     bode.set(xlabel="frequency (Hz)", ylabel=r"$|Z_\mathrm{obs} - Z_\mathrm{model}| \,/\, |Z_\mathrm{obs}|$ (%)", title="B  Residuals in the measured band")
     extra.axvspan(low, high, color=figures.GREY, alpha=0.15, lw=0)
     extra.axhline(0.0, color=figures.GREY, lw=0.6, ls="--")
@@ -272,7 +272,7 @@ def figure() -> None:
     cell = table.table(cellText=rows, colLabels=["parameter", "value", "state"], loc="center", cellLoc="left",
                        colWidths=[0.22, 0.22, 0.56])
     cell.auto_set_font_size(False)
-    cell.set_fontsize(7)
+    cell.set_fontsize(7.5)
     table.set_title(f"D  Primary model {primary['circuit']}")
     fig.tight_layout()
     figures.save(fig, NAME)

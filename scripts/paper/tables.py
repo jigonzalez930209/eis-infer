@@ -60,7 +60,7 @@ def table_datasets() -> str:
             *[f"| `{bank}` | {role} | {count} |" for bank, _, role, count in rows],
             "",
             "The bank composition of re-evaluation sets B and C;",
-            "the development banks are listed in Supporting Information S2.",
+            "the development banks are listed in supplementary material S2.",
         ]
     )
 
@@ -326,8 +326,6 @@ def table_external() -> str:
     equation = load(EXT / "equation_equivalence" / "summary.json")
     pyimpspec = load(EXT / "pyimpspec_same_topology" / "summary.json")
     harmonized = load(EXT / "harmonized_150" / "summary.json")
-    native = load(EXT / "autoeis_native_147" / "summary.json")
-    engine = load(EXT / "autoeis_native_147" / "engine_summary.json")
     return "\n".join(
         [
             "# Table 10 — external comparison by track",
@@ -341,12 +339,9 @@ def table_external() -> str:
             f"| harmonized ranking | AutoEIS 0.0.44 | {harmonized['spectra']} | "
             f"top-1 agreement {harmonized['top1_agreement']}/{harmonized['spectra']}; "
             f"truth {harmonized['engine_truth']} vs {harmonized['autoeis_truth']} |",
-            f"| native workflow | AutoEIS 0.0.44 | {native['attempted']} | "
-            f"answered {engine['answered']} vs {native['successful']}; "
-            f"canonical truth {engine['canonical_matches']} vs {native['canonical_matches']} |",
             "",
-            "The comparison is descriptive: unsupported families, reduced budgets and",
-            "equal-CPU subsets are documented in `paper/MANUSCRIPT.md`.",
+            "The comparison is descriptive and is not a performance ranking; each tool's",
+            "own workflow, budget and speed are not compared.",
         ]
     )
 

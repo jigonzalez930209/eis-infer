@@ -399,9 +399,16 @@ def format_int(value: int) -> str:
     return f"{int(value):,}".replace(",", " ")
 
 
+def percent(rate: float, digits: int = 1) -> str:
+    """A rate as a percentage, ties rounded half up (45/80 is 56.3, not 56.2)."""
+    from decimal import ROUND_HALF_UP, Decimal
+
+    return str((Decimal(repr(rate)) * 100).quantize(Decimal(1).scaleb(-digits), ROUND_HALF_UP))
+
+
 def format_rate(numerator: int, denominator: int, rate: float) -> str:
     """Render ``xx.x % (num/den)``."""
-    return f"{100.0 * rate:.1f} % ({format_int(numerator)}/{format_int(denominator)})"
+    return f"{percent(rate)} % ({format_int(numerator)}/{format_int(denominator)})"
 
 
 def scientific(value: float, digits: int) -> str:
@@ -1327,7 +1334,7 @@ def manuscript_tokens(payload: dict) -> set[str]:
         if entry.get("numerator") is not None:
             allowed.add(f"{entry['numerator']}/{entry['denominator']}")
         if entry["kind"] == "rate" and entry.get("rate") is not None:
-            allowed.add(normalise(f"{100.0 * entry['rate']:.1f}%"))
+            allowed.add(normalise(f"{percent(entry['rate'])}%"))
             allowed.add(normalise(f"{round(100.0 * entry['rate']):.0f}%"))
         if entry["kind"] == "scalar":
             collect(str(entry["value"]))

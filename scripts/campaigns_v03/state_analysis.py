@@ -29,6 +29,9 @@ OUT = REPO / "paper" / "evidence" / "state_analysis.json"
 ENGINE_RESOLVED = {"stable_selection", "ambiguous_selection", "no_consensus"}
 # `single-dispersion` is measured bioimpedance (Zenodo 15795175), not synthetic.
 SYNTHETIC = {"frozen500"}
+# Not measurements: BatteryDEV curves without measurement noise and the
+# published corrosion set generated from three circuits with 2 % noise.
+NOT_MEASURED = {"batterydev500", "corrosion-bayesian-sets"}
 HELD_OUT = {"batterydev-all"}
 EXTERNAL = {"mustafa-lfp", "buchicchio", "bronze-conservation", "realhyfc-pem", "siox-pdms",
             "cobalt-corrosion", "wisconsin-panasonic"}
@@ -46,7 +49,9 @@ def datasets() -> dict[str, list[Path]]:
     groups: dict[str, list[Path]] = collections.defaultdict(list)
     for path in sorted(MIRROR.glob("benchmarks/*/pipeline*_v03/results/*/report.json")):
         bank = path.parts[-5]
-        name = ("synthetic development" if bank in SYNTHETIC else "held-out" if bank in HELD_OUT
+        name = ("synthetic development" if bank in SYNTHETIC
+                else "noise-free and generated development" if bank in NOT_MEASURED
+                else "held-out" if bank in HELD_OUT
                 else "external" if bank in EXTERNAL else "measured development")
         groups[name].append(path)
     dev = MIRROR / "paper-evaluation" / "development"

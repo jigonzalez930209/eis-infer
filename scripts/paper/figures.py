@@ -23,6 +23,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.text  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -36,6 +37,9 @@ ORANGE = "#d55e00"
 GREEN = "#009e73"
 PURPLE = "#cc79a7"
 GREY = "#7f7f7f"
+# Two-column print width (17.2 cm) and the smallest font at that width.
+PRINT_WIDTH_IN = 6.8
+MIN_PRINT_PT = 6.5
 
 plt.rcParams.update(
     {
@@ -63,6 +67,12 @@ def pct(value: float) -> float:
 
 def save(fig, name: str) -> None:
     """Writes SVG, PDF and PNG with deterministic metadata."""
+    # Journal legibility: a figure is printed at most two columns wide, and no
+    # letter may be smaller than 1.6 mm there (a 6.5 pt font).
+    floor = MIN_PRINT_PT * max(1.0, fig.get_figwidth() / PRINT_WIDTH_IN)
+    for item in fig.findobj(matplotlib.text.Text):
+        if item.get_text() and item.get_fontsize() < floor:
+            item.set_fontsize(floor)
     svg_path = OUT / f"{name}.svg"
     fig.savefig(svg_path, metadata={"Date": None})
     # Keep the SVG free of tool-version metadata and project version labels.
@@ -107,7 +117,7 @@ def fig01_architecture() -> None:
         ("Do supported topologies predict alike in the band?", "PredictivelyEquivalent"),
         ("Are the residuals serially correlated?", "NoiseCorrelated"),
     )
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.4, 7.4), gridspec_kw={"width_ratios": [1, 1.25]})
+    fig, (ax, bx) = plt.subplots(2, 1, figsize=(6.8, 9.0), gridspec_kw={"height_ratios": [1, 1.3]})
     ax.set_xlim(0, 10)
     ax.set_ylim(0, len(steps) + 0.6)
     ax.axis("off")
@@ -174,7 +184,7 @@ def fig01_architecture() -> None:
         bx.text(3.6, yy, rule, ha="left", va="center", fontsize=5.8, color=INK)
     bx.set_title("B  Validity cascade and consensus axis", loc="left", weight="bold", fontsize=8)
     fig.text(0.5, 0.01,
-             "Orange: reasons not to trust a single circuit. Grey: competing circuits that predict alike. "
+             "Orange: reasons not to trust a single circuit. Grey: competing circuits that predict alike.\n"
              "Green: no validity objection. Blue: agreement across seeds, reported apart.",
              ha="center", fontsize=6.2, color=GREY)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
@@ -280,7 +290,7 @@ def fig04_top5() -> None:
     }
     colors = [BLUE, GREEN, ORANGE, PURPLE, INK, GREY]
     counts = {scheme: sum(1 for name, _, _ in rows if name == scheme) for scheme in schemes}
-    fig, axes = plt.subplots(1, 2, figsize=(8.4, 4.0), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, axes = plt.subplots(2, 1, figsize=(6.8, 7.6))
     for scheme, color in zip(schemes, colors):
         subset = [(spread, rmse) for name, spread, rmse in rows if name == scheme]
         if not subset:
@@ -292,25 +302,20 @@ def fig04_top5() -> None:
     axes[0].set_xlabel("spread of the five models on held-out points (max, relative)")
     axes[0].set_ylabel("error on held-out points (relative RMSE)")
     axes[0].set_title("A  Each point is one train/test split", loc="left", weight="bold", fontsize=8)
-    axes[0].legend(frameon=False, fontsize=5.5, markerscale=1.8, loc="lower right", title="split scheme (n)", title_fontsize=6)
+    axes[0].legend(frameon=False, fontsize=6.5, markerscale=1.8, loc="center left", bbox_to_anchor=(1.0, 0.5),
+                   title="split scheme (n)", title_fontsize=6.5)
     data = [[spread for name, spread, _ in rows if name == scheme] for scheme in schemes]
-    axes[1].boxplot(data, tick_labels=[f"{labels[s]}\n(n = {counts[s]})" for s in schemes],
+    axes[1].boxplot(data, tick_labels=[labels[s].replace(" ", "\n", 1) for s in schemes],
                     showfliers=False, patch_artist=True,
                     boxprops=dict(facecolor=BLUE, alpha=0.25), medianprops=dict(color=ORANGE))
     axes[1].set_yscale("log")
     axes[1].set_ylabel("spread of the five models (max, relative)")
     axes[1].set_title("B  Spread by split scheme", loc="left", weight="bold", fontsize=8)
-    axes[1].tick_params(axis="x", labelrotation=40, labelsize=5.5)
     for ax in axes:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.tick_params(labelsize=6.5)
-    fig.suptitle(f"Predictive spread versus held-out error: {thousands(len(rows))} splits with a valid envelope (of 1 800 = 300 design spectra x 6 schemes)", fontsize=9)
-    fig.text(0.5, 0.01,
-             "Spread is a descriptive disagreement of the five models, not a confidence interval. "
-             "In B the boxes show median and quartiles; outliers are not drawn.",
-             ha="center", fontsize=6, color=GREY)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout()
     save(fig, "fig04_top5")
 
 
@@ -324,45 +329,41 @@ def sealed_part(endpoint: str) -> dict:
 def fig08_confirmation() -> None:
     """Coverage and held-out error of the re-evaluation sets and the sealed test against their gates."""
     sets = (
-        ("first\nre-evaluation", load(DEV / "first-confirmation" / "summary.json"), GREY),
+        ("first\nset", load(DEV / "first-confirmation" / "summary.json"), GREY),
         ("set A", load(DEV / "confirmation-set-a" / "summary.json"), GREY),
         ("set B", load(DEV / "confirmation-set-b" / "summary.json"), GREEN),
         ("set C", load(DEV / "sealed-final-test" / "summary.json"), GREEN),
-        ("sealed test\nM", sealed_part("E6"), ORANGE),
-        ("sealed test\nU", sealed_part("E7"), ORANGE),
+        ("sealed\nM", sealed_part("E6"), ORANGE),
+        ("sealed\nU", sealed_part("E7"), ORANGE),
     )
     labels = [name for name, _, _ in sets]
     values = [value for _, value, _ in sets]
     colors = [color for _, _, color in sets]
     coverage = [pct(v["coverage"]) for v in values]
     rmse = [v["median_test_rmse"] * 1e3 for v in values]
-    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.7))
+    fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.4))
     bars = axes[0].bar(labels, coverage, color=colors)
     for bar, value in zip(bars, coverage):
         axes[0].text(bar.get_x() + bar.get_width() / 2, value + 2, f"{value:.0f} %", ha="center", fontsize=6)
     axes[0].axhline(90, color=INK, lw=0.8, ls="--")
-    axes[0].text(5.45, 86.0, "target 90 %", ha="right", va="top", fontsize=5.5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+    axes[0].text(-0.45, 103.5, "target 90 % (dashed)", ha="left", va="bottom", fontsize=6.5)
     axes[0].set_ylabel("report coverage (%)")
     axes[0].set_ylim(0, 112)
     axes[0].set_title("A  Report coverage", loc="left", weight="bold", fontsize=8)
     axes[0].tick_params(axis="x", labelsize=6)
     bars = axes[1].bar(labels, rmse, color=colors)
     for bar, value in zip(bars, rmse):
-        axes[1].text(bar.get_x() + bar.get_width() / 2, value + 0.15, f"{value:.2f}e-3", ha="center", fontsize=6)
+        axes[1].text(bar.get_x() + bar.get_width() / 2, value + 0.15, f"{value:.2f}", ha="center", fontsize=6)
     axes[1].axhline(8.9, color=INK, lw=0.8, ls="--")
-    axes[1].text(-0.45, 9.1, "gate 8.9e-3 = 1.5 x design median", ha="left", fontsize=5.5)
+    axes[1].text(-0.45, 9.1, "gate 8.9 (dashed)", ha="left", fontsize=5.5)
     axes[1].set_ylim(0, 11)
-    axes[1].set_ylabel("median relative RMSE on held-out points (x 1e-3)")
+    axes[1].set_ylabel("median held-out relative RMSE ($\\times 10^{-3}$)")
     axes[1].set_title("B  Prediction error", loc="left", weight="bold", fontsize=8)
     axes[1].tick_params(axis="x", labelsize=6)
     for ax in axes:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-    fig.text(0.5, 0.01,
-             "Grey: re-evaluation sets (Supporting Information). Green: reported re-evaluation endpoints, opened during "
-             "development. Orange: the measured parts of the sealed test, opened once.",
-             ha="center", fontsize=6, color=GREY)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout()
     save(fig, "fig08_confirmation")
 
 
@@ -490,7 +491,10 @@ def fig06_external() -> None:
     impedance = impedancepy_same_topology()
     autoeis_same = load(EXT / "external_controls" / "autoeis_same_topology" / "summary.json")
     harmonized = load(EXT / "harmonized_150" / "summary.json")
-    fig, axes = plt.subplots(1, 3, figsize=(10.2, 3.6))
+    # Two columns wide: A and B above, C across the whole width below.
+    fig = plt.figure(figsize=(6.8, 5.6))
+    grid = fig.add_gridspec(2, 2)
+    axes = [fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1]), fig.add_subplot(grid[1, :])]
 
     # A: equation equivalence, every element far below the 1e-6 tolerance.
     ax = axes[0]
@@ -499,12 +503,10 @@ def fig06_external() -> None:
     ax.bar(elements, errors, color=BLUE)
     ax.set_yscale("log")
     ax.axhline(equation["tolerance"], color=ORANGE, linestyle="--", linewidth=1)
-    ax.text(len(elements) - 0.5, equation["tolerance"] * 1.6, "tolerance 1e-6", color=ORANGE, ha="right", fontsize=6)
+    ax.text(len(elements) - 0.5, equation["tolerance"] * 1.6, "tolerance $10^{-6}$", color=ORANGE, ha="right", fontsize=6)
     ax.set_ylim(1e-18, 1e-5)
     ax.set_ylabel("max relative complex error (log)")
     ax.set_title("A  Element equations vs pyimpspec", loc="left", weight="bold", fontsize=8)
-    ax.text(0.0, -0.22, f"{equation['successful']}/{equation['attempted']} vectors agree; every bar is below the dashed tolerance",
-            transform=ax.transAxes, fontsize=6, color=GREY)
 
     # B: same-topology fitting, success rate per tool (all fit).
     ax = axes[1]
@@ -520,14 +522,12 @@ def fig06_external() -> None:
     for bar, (_, ok, n) in zip(bars, rows):
         ax.text(bar.get_x() + bar.get_width() / 2, 103, f"{ok}/{n}", ha="center", fontsize=6)
     ax.set_title("B  Same circuit, same data: fitting", loc="left", weight="bold", fontsize=8)
-    ax.text(0.0, -0.22, f"median relative RMSE: pyimpspec {pyimpspec['median_relative_rmse']:.1e}, AutoEIS {autoeis_same['median_auto_relative_rmse']:.1e}",
-            transform=ax.transAxes, fontsize=6, color=GREY)
 
     # C: harmonized ranking, same seven candidates, same RMSE rule.
     ax = axes[2]
     n = harmonized["spectra"]
     aicc = load(EXT / "harmonized_150" / "aicc_rescore.json")["exact"]["aicc_shared"]
-    labels = ["EIS-Infer\nrecovery\n(min-RMSE)", "AutoEIS\nrecovery\n(min-RMSE)", "EIS-Infer\nrecovery\n(AICc)", "tools agree\non top-1"]
+    labels = ["EIS-Infer,\nminimum RMSE", "AutoEIS,\nminimum RMSE", "EIS-Infer,\nAICc", "tools agree\non Top-1"]
     values = [harmonized["engine_truth"], harmonized["autoeis_truth"], aicc, harmonized["top1_agreement"]]
     pcts = [100.0 * v / n for v in values]
     bars = ax.bar(labels, pcts, color=[BLUE, ORANGE, GREEN, GREY])
@@ -536,15 +536,12 @@ def fig06_external() -> None:
     ax.set_ylabel(f"spectra (%, n = {n})")
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{v}/{n}", ha="center", fontsize=6)
-    ax.set_title("C  Harmonized ranking: selection rule ablation", loc="left", weight="bold", fontsize=8)
-    ax.text(0.0, -0.3, "same 7 candidates and the same stored fits; only the ranking rule changes",
-            transform=ax.transAxes, fontsize=6, color=GREY)
+    ax.set_title("C  Same candidates and fits: generating circuit recovered, by ranking rule", loc="left", weight="bold", fontsize=8)
 
-    for ax in axes.flat:
+    for ax in axes:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.tick_params(labelsize=6)
-    fig.suptitle("External controls: fitting agrees across tools; the choice of circuit depends on the rule", fontsize=9)
     fig.tight_layout()
     save(fig, "fig06_external")
 
@@ -613,85 +610,57 @@ def fig09_physical() -> None:
     frequency = data["frequency_hz"]
     observed = data["observed"]
     default, built, mode = data["default_top1"], data["built_in_default_run"], data["mode_top1"]
-    fig = plt.figure(figsize=(8.8, 8.0))
-    grid = fig.add_gridspec(3, 2, height_ratios=(1.15, 0.95, 0.8), hspace=0.5, wspace=0.32)
+    # One column wide (8.2 cm). The Nyquist plot alone: the journal does not
+    # print Nyquist and Bode plots of the same data.
+    fig = plt.figure(figsize=(3.3, 7.4))
+    grid = fig.add_gridspec(3, 1, height_ratios=(1.0, 1.0, 1.15), hspace=0.55)
     nyquist = fig.add_subplot(grid[0, 0])
     nyquist.plot([z[0] for z in observed], [-z[1] for z in observed], "o", ms=2.6, color=GREY, label="measured")
     nyquist.plot([z[0] for z in default["model"]], [-z[1] for z in default["model"]], color=ORANGE, lw=1.1,
-                 label=f"default Top-1 {default['circuit']}")
+                 label="default Top-1")
     nyquist.plot([z[0] for z in mode["model"]], [-z[1] for z in mode["model"]], color=BLUE, lw=1.0, ls="--",
-                 label=f"built network {mode['circuit']} (mode Top-1)")
+                 label="built network")
     nyquist.set_xlabel("Z' (\u03a9)")
     nyquist.set_ylabel("-Z'' (\u03a9)")
     nyquist.set_aspect("equal", adjustable="datalim")
-    nyquist.legend(fontsize=5.5, frameon=False, loc="lower center")
+    nyquist.legend(fontsize=6.5, frameon=False, loc="lower center")
     nyquist.set_title("A  Nyquist plot", loc="left", weight="bold", fontsize=8)
-    bode = fig.add_subplot(grid[0, 1])
-    phase = bode.twinx()
-    phase.spines["right"].set_visible(True)
-
-    def modulus(points):
-        return [abs(complex(*z)) for z in points]
-
-    def angle(points):
-        import math
-        return [-math.degrees(math.atan2(z[1], z[0])) for z in points]
-
-    bode.loglog(frequency, modulus(observed), "o", ms=2.4, color=GREY, label="|Z| measured")
-    bode.loglog(frequency, modulus(default["model"]), color=ORANGE, lw=1.0, label="|Z| default Top-1")
-    bode.loglog(frequency, modulus(mode["model"]), color=BLUE, lw=1.0, ls="--", label="|Z| built network")
-    phase.semilogx(frequency, angle(observed), "s", ms=2.2, color=GREY, mfc="white", label="-phase measured")
-    phase.semilogx(frequency, angle(default["model"]), color=ORANGE, lw=0.8, alpha=0.7)
-    phase.semilogx(frequency, angle(mode["model"]), color=BLUE, lw=0.8, ls="--", alpha=0.7)
-    bode.set_xlabel("frequency (Hz)")
-    bode.set_ylabel("|Z| (\u03a9)")
-    phase.set_ylabel("-phase (\u00b0), open squares")
-    bode.legend(fontsize=5.5, frameon=False, loc="center left")
-    bode.set_title("B  Bode plot", loc="left", weight="bold", fontsize=8)
-    residual = fig.add_subplot(grid[1, :])
+    residual = fig.add_subplot(grid[1, 0])
     residual.loglog(frequency, default["relative_residual"], color=ORANGE, lw=1.0, marker="o", ms=2,
-                    label=f"default Top-1 (rel. RMSE {default['relative_rmse']:.1e})")
+                    label="default Top-1")
     residual.loglog(frequency, built["relative_residual"], color=BLUE, lw=1.0, marker="s", ms=2,
-                    label=f"built network, rank {built['rank']}/{built['ranked']} by default "
-                          f"(rel. RMSE {built['relative_rmse']:.1e})")
+                    label=f"built network (rank {built['rank']}/{built['ranked']})")
     residual.axhline(data["accuracy_floor"], color=INK, lw=0.8, ls="--",
-                     label="declared relative accuracy floor a = 0.3 %")
+                     label="accuracy floor")
     residual.axhline(data["lin_kk_relative_rms"], color=GREEN, lw=0.8, ls=":",
-                     label="Lin-KK residual (noise level)")
+                     label="Lin-KK residual")
     residual.set_xlabel("frequency (Hz)")
     residual.set_ylabel("|residual| / |Z|")
-    residual.set_ylim(top=data["accuracy_floor"] * 4)
-    residual.legend(fontsize=5.5, frameon=False, loc="upper left")
-    residual.set_title("C  Relative residual by frequency", loc="left", weight="bold", fontsize=8)
-    text = fig.add_subplot(grid[2, :])
+    residual.set_ylim(top=data["accuracy_floor"] * 12)
+    residual.legend(fontsize=6.5, frameon=False, loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.4)
+    residual.set_title("B  Relative residual", loc="left", weight="bold", fontsize=8)
+    text = fig.add_subplot(grid[2, 0])
     text.axis("off")
     nominal = data["nominal"]
-    rows = (
-        ("Schematic (built)", "R0-p(R1,C1)", ", ".join(unit_value(k, v) for k, v in nominal.items()), INK),
-        ("Default Top-1", default["circuit"],
-         ", ".join(unit_value(k, v) for k, v in default["parameters"].items() if not k.endswith(".Q")),
-         ORANGE),
-        ("Mode Top-1", mode["circuit"], ", ".join(
-            f"{unit_value(k, v)} ({100 * (v / nominal[k] - 1):+.1f} %)" for k, v in mode["parameters"].items()), BLUE),
-    )
-    # What the default Top-1 adds to the schematic: series inductances (leads) and arcs whose resistance is
-    # below 5 % of the built charge-transfer resistance.
     params = default["parameters"]
-    small = [k for k, v in params.items() if re.fullmatch(r"R\d+", k) and k != "R0" and v < 0.05 * nominal["R1"]]
-    additions = [f"{k} {v * 1e6:.2f} \u00b5H (lead inductance)" for k, v in params.items() if re.fullmatch(r"L\d+", k)]
-    additions += [f"{k} {params[k]:.1f} \u03a9 (a small arc, below 5 % of R1)" for k in small]
-    label, circuit, values, color = rows[1]
-    rows = (rows[0], (label, circuit, values + "\nadded to the schematic: " + "; ".join(additions), color), rows[2])
-    for index, (label, circuit, values, color) in enumerate(rows):
-        y = 0.86 - index * 0.3
-        text.add_patch(FancyBboxPatch((0.0, y - 0.11), 0.2, 0.2, boxstyle="round,pad=0.01", fc="white", ec=color,
-                                      lw=1.0, transform=text.transAxes))
-        text.text(0.1, y, label, ha="center", va="center", fontsize=8, weight="bold", color=color,
+    rows = (
+        ("Schematic (built)", "R0-p(R1,C1)", [unit_value(k, v) for k, v in nominal.items()], INK),
+        ("Default Top-1", default["circuit"],
+         [unit_value(k, v) for k, v in params.items() if not k.endswith(".Q")], ORANGE),
+        ("Mode Top-1", mode["circuit"],
+         [f"{unit_value(k, v)} ({100 * (v / nominal[k] - 1):+.1f} %)" for k, v in mode["parameters"].items()], BLUE),
+    )
+    y = 0.97
+    for label, circuit, values, color in rows:
+        text.text(0.0, y, label, ha="left", va="top", fontsize=7, weight="bold", color=color,
                   transform=text.transAxes)
-        text.text(0.23, y + 0.08, circuit, ha="left", va="center", fontsize=8.5, family="monospace",
+        text.text(0.0, y - 0.07, circuit, ha="left", va="top", fontsize=6.5, family="monospace",
                   transform=text.transAxes)
-        text.text(0.23, y - 0.04, values, ha="left", va="center", fontsize=6.5, transform=text.transAxes, wrap=True)
-    text.set_title(f"D  Built network and selections ({data['spectrum']})", loc="left", weight="bold", fontsize=8)
+        lines = ["; ".join(values[k:k + 2]) for k in range(0, len(values), 2)]
+        text.text(0.0, y - 0.14, "\n".join(lines), ha="left", va="top", fontsize=6.5, linespacing=1.25,
+                  transform=text.transAxes)
+        y -= 0.17 + 0.075 * len(lines)
+    text.set_title("C  Built network and selections", loc="left", weight="bold", fontsize=8)
     save(fig, "fig09_physical")
 
 
