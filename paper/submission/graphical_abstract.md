@@ -8,13 +8,13 @@ survive a change of the search?** Three horizontal layers are shown, each with
 two bars: one when every seed searches its own candidates (orange) and one when
 all seeds share the same candidate pool (blue).
 
-- *Selected circuit* — 79/100 spectra keep the same Top-1 with seed-specific
+- *Best-ranked circuit* — 79/100 spectra keep the same Top-1 with seed-specific
   candidates; 94/100 with the shared pool.
-- *Supported set* (all circuits within ΔAICc 8) — 58/100 and 75/100.
+- *Support set* (the circuits within ΔAICc 8) — 58/100 and 75/100.
 - *Five best circuits* — 53/100 and 66/100.
 
-The title reads *Automated equivalent-circuit selection: the winner is stable,
-the alternatives are not*. The visual message is that the single selected
-circuit is much more reproducible than the set of alternatives that the same
-data support, and that the search, not the ranking criterion, causes most of
-the change. No software logo appears.
+The title reads *Automated equivalent-circuit selection: the winner is more
+stable than the alternatives*. The visual message is that the best-ranked circuit
+is more reproducible than the set of alternatives that the same data support, and
+that fixing the candidate pool removes most of the change. No software logo
+appears.

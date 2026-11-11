@@ -8,7 +8,7 @@
 | `table01_datasets.md` | `5ed98d74344aa1f8…` | 1325 |
 | `table02_configuration.md` | `c43803fa150fa590…` | 769 |
 | `table03_evaluation_sets.md` | `8ba089ef0f342ccb…` | 910 |
-| `table04_stability.md` | `9fca87835c7568ab…` | 596 |
+| `table04_stability.md` | `ced35d3c11345767…` | 588 |
 | `table05_starts.md` | `403d5c307fe3b8ee…` | 376 |
 | `table06_prediction.md` | `b7959259235afb8d…` | 615 |
 | `table07_confirmations.md` | `a6a56b701147d582…` | 920 |

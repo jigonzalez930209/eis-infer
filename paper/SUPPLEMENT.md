@@ -125,7 +125,7 @@ the same bank and split, so every stored spectrum is in the counts.
 | internal held-out | 80 | 0.0 % (0/80) | 20.0 % (16/80) | 23.8 % (19/80) | 32.5 % (26/80) | 23.8 % (19/80) | 9 |
 | additional measured, unlabelled | 631 | NA | NA | NA | NA | NA | 0 |
 
-The internal held-out front is BatteryDEV data without measurement noise (S2): the selected
+The internal held-out set is BatteryDEV data without measurement noise (S2): the selected
 circuit fits 53 of its 80 spectra with a relative RMSE below $10^{-6}$. On such spectra the engine ranks
 on a residual floor (main text), because the AICc differences would otherwise be set by the
 convergence of the optimiser, not by an error model. The held-out labels are also partly degenerate: 68 % of the three-arc
@@ -137,7 +137,7 @@ exact/canonical rates are conservative lower bounds on topological agreement.
 
 The reference circuit is fitted with the same protocol but outside the ranking, so it audits the answer without changing it. A reference is certified when its fit converged, carries a finite ΔAICc and relative RMSE, and has a positive parameter count. A dominance claim is certified only when both sides are certified, the selected relative RMSE is inside the acceptance band, and the selected AICc is at least eight units better than the reference.
 
-The **certified positive relation (CPR)** is the number of answered spectra whose reference is the selection (identical, canonically equivalent, indistinguishable, or certified-dominated by the selection), divided by the answered spectra that have a reference. The historical rule, which omits the certification filter, is reported only as a sensitivity analysis. An abstention never enters the numerator. In this paper the CPR is a secondary reference diagnostic; the main evidence is stability, prediction and identifiability. On development material the CPR is {{R-DEV-CPR}}; on the held-out front it is {{R-HELD-CPR}}, with {{R-HELD-INCONCLUSIVE}} comparisons inconclusive because the reference fit is not certified, and the historical rule would report {{R-HELD-HISTORICAL}}. On the held-out front most reference fits are certified (63 of 80), so most comparisons are conclusive; the 35 that are not positive are mostly circuits that neither reproduce nor dominate the reference.
+The **certified positive relation (CPR)** is the number of answered spectra whose reference is the selection (identical, canonically equivalent, indistinguishable, or certified-dominated by the selection), divided by the answered spectra that have a reference. The historical rule, which omits the certification filter, is reported only as a sensitivity analysis. An abstention never enters the numerator. In this paper the CPR is a secondary reference diagnostic; the main evidence is stability, prediction and identifiability. On development material the CPR is {{R-DEV-CPR}}; on the held-out set it is {{R-HELD-CPR}}, with {{R-HELD-INCONCLUSIVE}} comparisons inconclusive because the reference fit is not certified, and the historical rule would report {{R-HELD-HISTORICAL}}. On the held-out set most reference fits are certified (63 of 80), so most comparisons are conclusive; the 35 that are not positive are mostly circuits that neither reproduce nor dominate the reference.
 
 | quantity | count |
 | --- | ---: |
@@ -327,13 +327,13 @@ the separate candidate-pool audit counts 91 aliases. Seed 42 is the best objecti
 entropy is 0 and median modal margin is 1.0.
 
 Two further samples separate the multi-bank estimate from the stress test.
-The 300-spectrum, 11-seed, 15-bank design gives {{R-DESIGN-300-CANONICAL}} canonical Top-1
-stability, {{R-DESIGN-300-TOP5}} raw Top-5 stability and median Jaccard {{R-DESIGN-300-JACCARD}};
+In the registry definitions (selected circuit after the parsimony window; first five distinct circuits of the full ranking; see "Stability by rank" below for the raw definitions of the main text), the 300-spectrum, 11-seed, 15-bank design gives {{R-DESIGN-300-CANONICAL}} selected-circuit
+stability, {{R-DESIGN-300-TOP5}} ranked Top-5 stability and median Jaccard {{R-DESIGN-300-JACCARD}};
 the 150-spectrum replication gives {{R-REPLICATION-150-CANONICAL}}, {{R-REPLICATION-150-TOP5}}
 and {{R-REPLICATION-150-JACCARD}}. The 100-spectrum × 20-seed battery campaign gives
 {{R-STAB-20-TOP1}} raw Top-1 stability, {{R-STAB-20-RAW-TOP5}} raw Top-5 stability,
-{{R-STAB-20-PROD-TOP5}} production Top-5 stability, median raw Jaccard {{R-STAB-20-JACCARD-RAW}}
-and median production Jaccard {{R-STAB-20-JACCARD-PROD}}. The three samples are not pooled:
+{{R-STAB-20-PROD-TOP5}} policy Top-5 stability, median raw Jaccard {{R-STAB-20-JACCARD-RAW}}
+and median policy Jaccard {{R-STAB-20-JACCARD-PROD}}. The three samples are not pooled:
 the design sample is the multi-bank estimate, the 100 × 20 campaign is a two-source battery
 stress test, and the `batterydev500` panel is deliberately enriched in hard cases. The 100 × 20
 campaign ran in quick mode (`paper/evidence/stability_100x20_full/README.md`): 1 024 starts per
@@ -355,48 +355,83 @@ and {{R-PARSIMONY-DIFFUSION-OFF}}. The window is a declared policy trade, not an
 
 Number of spectra whose circuit at each layer is the same in every seed
 (`scripts/review/stability_layers.py`, `paper/evidence/review/stability_layers.json`).
+Every topology is compared by the canonical signature of the results registry.
 The fixed-pool column re-runs the critical campaign with every seed fitting the
 union of the candidates generated by the 20 original seeds
 (`scripts/review/union_rerun.py`; 2 000 runs, no failure).
 
-| layer | critical 100 × 20 | fixed pool 100 × 20 | design 300 × 11 |
-| --- | --- | --- | --- |
-| rank 1 | 79 | 94 | 215 |
-| rank 2 | 74 | 90 | 184 |
-| rank 3 | 71 | 83 | 166 |
-| rank 4 | 51 | 62 | 156 |
-| rank 5 | 46 | 53 | 139 |
-| Top-5 as a set | 53 | 66 | 143 |
-| support set (ΔAICc ≤ 8) | 58 | 75 | 158 |
+Two definitions of the Top-1 and the Top-5 appear in the paper, and they are not
+interchangeable. The **raw** definitions, used for every sample in the main text,
+take the circuit at rank 1 of the raw AICc order, before the parsimony window, and
+the engine's admissible raw Top-5. The **registry** counts of the design and
+replication samples ({{R-DESIGN-300-CANONICAL}} and {{R-DESIGN-300-TOP5}} for the
+design sample) take the selected circuit after the parsimony window and the first
+five distinct circuits of the full stored ranking, which can include circuits that
+are not admissible. In the design sample the selected circuit is stable more often
+than the raw rank 1 (226 against 215), as expected when the parsimony window
+promotes the same smaller circuit from different raw orders, and the ranked Top-5
+more often than the raw Top-5 (160 against 143), as expected when a fit that
+crosses the admissibility limit leaves the raw Top-5 but not the ranking. In the critical campaign both
+the main text and the registry use the raw definitions.
 
-Cause of each change, over ordered seed pairs and the five ranks: the circuit of
-the first seed was not generated by the second, generated but not certified, or
-certified and ranked lower.
+| layer | critical 100 × 20 | fixed pool 100 × 20 | design 300 × 11 | replication 150 × 11 |
+| --- | --- | --- | --- | --- |
+| raw rank 1 (raw Top-1) | 79 | 94 | 215 | [TBD] |
+| raw rank 2 | 74 | 90 | 184 | [TBD] |
+| raw rank 3 | 71 | 83 | 166 | [TBD] |
+| raw rank 4 | 51 | 62 | 156 | [TBD] |
+| raw rank 5 | 46 | 53 | 139 | [TBD] |
+| raw Top-5 as a set | 53 | 66 | 143 | [TBD] |
+| selected circuit, after the parsimony window | [TBD] | [TBD] | 226 | 109 |
+| first five distinct circuits of the full ranking | [TBD] | [TBD] | 160 | 83 |
+| support set (ΔAICc ≤ 8, as the validity cascade reads it) | 58 [TBD: verify] | 75 [TBD: verify] | 158 [TBD: verify] | [TBD] |
 
-| sample | not generated | not certified | ranked lower |
-| --- | --- | --- | --- |
-| critical 100 × 20 | 1 920 | 349 | 819 |
-| fixed pool 100 × 20 | 0 | 484 | 286 |
-| design 300 × 11 | 1 623 | 1 607 | 764 |
+Cause of each change of the **selected circuit** (not of every rank), over ordered
+pairs of seeds: each unordered pair with a different selection counts twice, so the
+critical campaign's 3 088 ordered pairs are the 1 544 pairs that Table 4 classifies
+as candidate-set (1 524) or AICc-order (20) changes. Table 4 asks only whether each
+seed's selection is in the other seed's raw Top-5; this decomposition looks into the
+whole fitted pool. With $w_a$ the selection of seed $a$: $w_a$ was not generated by
+seed $b$; it was generated but not certified there; or it was certified in $b$ and
+ranked lower. Because the criterion is the same deterministic function of the fits
+in every seed, a "ranked lower" change has one of two sources, both in the search:
+$b$ certified a candidate that $a$ did not (new candidate), or both selections were
+certified in both seeds and their fitted values differ (same candidates).
+
+| sample | ordered pairs | not generated | not certified | ranked lower: new candidate | ranked lower: same candidates |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| critical 100 × 20 | 3 088 | 1 920 (62 %) | 349 (11 %) | 819 (27 %) in all: [TBD] | [TBD] |
+| fixed pool 100 × 20 | 770 | 0 | 484 (63 %) | 286 (37 %) in all: [TBD] | [TBD] |
+| design 300 × 11 | 3 994 | 1 623 (41 %) | 1 607 (40 %) | 764 (19 %) in all: [TBD] | [TBD] |
 
 Ranking criterion (`scripts/review/criteria_states.py`,
-`paper/evidence/review/criteria_states.json`): over the 3 300 design runs the
-effective-AICc winner is also the winner under nominal AICc in 2 874, under
-effective BIC in 2 993 and under nominal BIC in 2 902.
+`paper/evidence/review/criteria_states.json`). The criterion does not vary between
+seeds, so its effect is measured by replacing it on the same stored fits. Over the
+3 300 design runs, the effective-AICc winner is also the winner under nominal AICc in
+2 874 (it changes in 426, 13 %), under effective BIC in 2 993 (307, 9 %) and under
+nominal BIC in 2 902 (398, 12 %). In the unit of the fixed-pool result, the winner
+changes in at least one of the 20 seeds for [TBD] of the 100 critical spectra under
+nominal AICc, [TBD] under effective BIC and [TBD] under nominal BIC.
 
-Validity conditions co-occur; the cascade records only the first that holds. On
-the 2 912 valid design runs (`scripts/review/criteria_states.py`,
-`paper/evidence/review/criteria_states.json`), the conditions are present as
-follows. "Alone" counts the runs in which that condition is the only one
-recorded.
+Validity conditions co-occur; the cascade records only the first that holds. The
+engine's offline `reclassify` command evaluates every condition on its own, on the
+same support set as the cascade (`scripts/review/criteria_states.py`). On the
+[TBD] design runs that reach the competition checks (not `DataInvalid`,
+`TrainSubsetInsufficient` or `LibraryInsufficient`), the conditions are present as
+follows; "alone" counts the runs in which that condition is the only one. Runs with
+none of the conditions are exactly the 437 `Resolved` runs, which the script checks.
+An earlier version of this table read a different object of the report (the
+descriptive confidence set, without the rule that sets aside unsupported extensions
+of the primary) and did not reconcile with the `Resolved` count; it is replaced.
 
 | condition | runs where present | alone |
 | --- | ---: | ---: |
-| undetermined parameter of the primary model | 1 329 | 122 |
-| several supported topologies | 2 681 | 42 |
-| mixed identifiability among the supported topologies | 1 800 | 0 |
-| correlated residuals | 1 001 | 3 |
-| none of the four | 58 | 58 |
+| held-out spread above the limit among several supported topologies | [TBD] | [TBD] |
+| undetermined parameter of the primary model | [TBD] | [TBD] |
+| several supported topologies | [TBD] | [TBD] |
+| mixed identifiability among the supported topologies | [TBD] | 0 (implies the previous row) |
+| correlated residuals | [TBD] | [TBD] |
+| none of them (`Resolved`) | 437 | 437 |
 
 
 [[FIG03]]
@@ -510,7 +545,7 @@ python3 scripts/reproduce/run_campaign.py --campaign datasets/banks/batterydev50
 | Lin-KK on the full spectra versus the stored states | `scripts/campaigns_v03/linkk_scope.py` | `paper/evidence/linkk_scope.json` |
 | validity states of every stored run | `scripts/campaigns_v03/state_analysis.py` | `paper/evidence/state_analysis.json` |
 | sealed test | `scripts/test4/freeze.py`, `scripts/test3/bind.py`, `scripts/test3/analyse.py` | `paper/manifests/test-4-*.json`, `paper/evidence/test-4/` |
-| raw and production Top-5 stability, 100 × 20 | `scripts/reproduce/stability_100x20_summary.py` | `paper/evidence/stability_100x20_full/summary.json` |
+| raw and policy Top-5 stability, 100 × 20 | `scripts/reproduce/stability_100x20_summary.py` | `paper/evidence/stability_100x20_full/summary.json` |
 | campaign re-runs | `scripts/campaigns_v03/` | `evidence/v0.3/campaigns/` |
 
 The public paper audit is `make check`; the capsule writes the twelve
@@ -717,27 +752,27 @@ each bank were available during development (main text).
 
 | bank | source |
 | --- | --- |
-| `metsupercap-edlc` | Zenodo MetSuperCap open database (INRIM and WE EDLC supercapacitors) |
-| `soec-graz-stack` | Mendeley Data 10.17632/n78tkm784n.1 |
-| `ammonia-gas-sensor` | Zenodo 10.5281/zenodo.20341379 |
-| `bronze-conservation` | Mendeley Data 10.17632/tkdg8wvw4h.1 |
-| `buchicchio` | Mendeley Data 10.17632/mbv3bx847g.3 |
-| `candida-aptasensor` | Figshare 10.6084/m9.figshare.30986587 |
-| `cavallaro-pathogens` | Zenodo 10.5281/zenodo.10719208 |
-| `flexum-soec` | Figshare 10.11583/DTU.32852171 |
-| `graphene-epoxy-corrosion` | Zenodo 10.5281/zenodo.4985780 |
-| `jaric-mmp2` | Zenodo 10.5281/zenodo.13857064 |
-| `liion-100kcycles` | Figshare 10.6084/m9.figshare.32787192 |
-| `multistage-aging` | Mendeley Data 10.17632/mn9fb7xdx6.3 |
-| `nasa-pcoe` | NASA Ames Prognostics Data Repository, Battery Data Set |
-| `neural-electrode-eis` | Zenodo 10.5281/zenodo.11624656 |
-| `organ-on-chip` | Zenodo 10.5281/zenodo.17085953 |
-| `single-dispersion` | Zenodo 10.5281/zenodo.15795175 |
-| `skin-contact-impedance` | Zenodo 10.5281/zenodo.17691766 |
-| `tissue-bioimpedance` | Zenodo 10.5281/zenodo.20408128 |
-| `wisconsin-panasonic` | Mendeley Data 10.17632/wykht8y7tg.1 |
-| `zenodo-21700-eis` | Zenodo 10.5281/zenodo.15422339 |
-| `zhu-zenodo` | Zenodo 10.5281/zenodo.3633835 |
+| `metsupercap-edlc` | Zenodo MetSuperCap open database (INRIM and WE EDLC supercapacitors) [@zucca2025metsupercap] |
+| `soec-graz-stack` | Mendeley Data 10.17632/n78tkm784n.1 [@subotic2023soec] |
+| `ammonia-gas-sensor` | Zenodo 10.5281/zenodo.20341379 [@selim2026ammonia] |
+| `bronze-conservation` | Mendeley Data 10.17632/tkdg8wvw4h.1 [@bera2026bronze] |
+| `buchicchio` | Mendeley Data 10.17632/mbv3bx847g.3 [@buchicchio2022] |
+| `candida-aptasensor` | Figshare 10.6084/m9.figshare.30986587 [@monrealtrigo2026candida] |
+| `cavallaro-pathogens` | Zenodo 10.5281/zenodo.10719208 [@mclamore2024cavallaro] |
+| `flexum-soec` | Figshare 10.11583/DTU.32852171 [@taubmann2026flexum] |
+| `graphene-epoxy-corrosion` | Zenodo 10.5281/zenodo.4985780 [@xu2020graphene] |
+| `jaric-mmp2` | Zenodo 10.5281/zenodo.13857064 [@jaric2024mmp2] |
+| `liion-100kcycles` | Figshare 10.6084/m9.figshare.32787192 [@roy2026lic] |
+| `multistage-aging` | Mendeley Data 10.17632/mn9fb7xdx6.3 [@rashid2023aging] |
+| `nasa-pcoe` | NASA Ames Prognostics Data Repository, Battery Data Set [@saha2007nasa] |
+| `neural-electrode-eis` | Zenodo 10.5281/zenodo.11624656 [@osullivan2024neural] |
+| `organ-on-chip` | Zenodo 10.5281/zenodo.17085953 [@marrero2025organ] |
+| `single-dispersion` | Zenodo 10.5281/zenodo.15795175 [@dellosa2025single] |
+| `skin-contact-impedance` | Zenodo 10.5281/zenodo.17691766 [@wang2025skin] |
+| `tissue-bioimpedance` | Zenodo 10.5281/zenodo.20408128 [@falagario2026tissue] |
+| `wisconsin-panasonic` | Mendeley Data 10.17632/wykht8y7tg.1 [@kollmeyer2018] |
+| `zenodo-21700-eis` | Zenodo 10.5281/zenodo.15422339 [@moertelmaier2025cells21700] |
+| `zhu-zenodo` | Zenodo 10.5281/zenodo.3633835 [@zhang2020zhu] |
 
 Of the 36 unanswered U spectra, 23 are `DataInvalid` (nine `nasa-pcoe`, seven `zhu-zenodo`,
 three skin-contact, two `ammonia-gas-sensor`, one coating and one lithium-ion spectrum), 8 are
