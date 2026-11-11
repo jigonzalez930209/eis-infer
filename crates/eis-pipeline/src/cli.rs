@@ -250,6 +250,29 @@ pub(crate) enum Cmd {
         #[arg(long, default_value_t = 5)]
         k: usize,
     },
+    /// Recomputes the stored model-set decision under alternate thresholds.
+    ///
+    /// The command is offline: it deserialises one `report.json`, rebuilds the
+    /// one-seed aggregate from the stored ranking and reruns only the
+    /// descriptive decision. It never refits, reranks or touches the default
+    /// production path.
+    Reclassify {
+        /// Stored `report.json`.
+        #[arg(long)]
+        input: PathBuf,
+        /// Output JSON file; stdout when omitted.
+        #[arg(long)]
+        output: Option<PathBuf>,
+        /// ΔAICc window of the support set (default: 8, the production value).
+        #[arg(long, default_value_t = 8.0)]
+        support_window: f64,
+        /// Absolute relative-RMSE limit of the library-insufficiency gate.
+        /// When omitted, the effective limit stored in the report is reused.
+        /// A noise-free spectrum used 1e-8; the contract report does not carry
+        /// that flag, so pass `--fit-limit 1e-8` for it.
+        #[arg(long)]
+        fit_limit: Option<f64>,
+    },
     /// Fits a frozen seed panel and writes the deterministic consensus.
     ///
     /// The command is the scientific entry point for DMCF: 11 seeds by

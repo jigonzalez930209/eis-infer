@@ -8,7 +8,7 @@
 | `table01_datasets.md` | `5ed98d74344aa1f8…` | 1325 |
 | `table02_configuration.md` | `c43803fa150fa590…` | 769 |
 | `table03_evaluation_sets.md` | `8ba089ef0f342ccb…` | 910 |
-| `table04_stability.md` | `0bfbcbfb504b23bf…` | 596 |
+| `table04_stability.md` | `9fca87835c7568ab…` | 596 |
 | `table05_starts.md` | `403d5c307fe3b8ee…` | 376 |
 | `table06_prediction.md` | `b7959259235afb8d…` | 615 |
 | `table07_confirmations.md` | `a6a56b701147d582…` | 920 |
@@ -16,4 +16,4 @@
 | `table09_drt.md` | `0e544d6ddb28d44f…` | 456 |
 | `table10_external.md` | `ba2b00659e49efc0…` | 509 |
 | `table11_sensitivity.md` | `bf29985f8cae200b…` | 894 |
-| `table12_claims.md` | `4c074d5cc9907342…` | 2272 |
+| `table12_claims.md` | `6fd99ca8f1c060d9…` | 2272 |

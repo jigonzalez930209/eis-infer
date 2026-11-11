@@ -37,9 +37,10 @@ ORANGE = "#d55e00"
 GREEN = "#009e73"
 PURPLE = "#cc79a7"
 GREY = "#7f7f7f"
-# Two-column print width (17.2 cm) and the smallest font at that width.
-PRINT_WIDTH_IN = 6.8
-MIN_PRINT_PT = 6.5
+# Final print width and the smallest letter the journal accepts (1.6 mm).
+PRINT_WIDTH_CM = 8.2
+MIN_PRINT_MM = 1.6
+PT_PER_MM = 72.0 / 25.4
 
 plt.rcParams.update(
     {
@@ -67,9 +68,10 @@ def pct(value: float) -> float:
 
 def save(fig, name: str) -> None:
     """Writes SVG, PDF and PNG with deterministic metadata."""
-    # Journal legibility: a figure is printed at most two columns wide, and no
-    # letter may be smaller than 1.6 mm there (a 6.5 pt font).
-    floor = MIN_PRINT_PT * max(1.0, fig.get_figwidth() / PRINT_WIDTH_IN)
+    # Journal legibility: at the final 8.2 cm width no letter may be smaller
+    # than 1.6 mm. The floor scales with the figure's own width.
+    width_cm = fig.get_figwidth() * 2.54
+    floor = MIN_PRINT_MM * PT_PER_MM * width_cm / PRINT_WIDTH_CM
     for item in fig.findobj(matplotlib.text.Text):
         if item.get_text() and item.get_fontsize() < floor:
             item.set_fontsize(floor)
@@ -101,7 +103,7 @@ def fig01_architecture() -> None:
         ("Train sufficiency (structural + warning)", BLUE, "train only"),
         ("DRT and candidate generation", BLUE, "train only"),
         ("Multistart fit (1 024 starts)", BLUE, "train only"),
-        ("Certification and effective-AICc ranking", BLUE, "train only"),
+        ("Admissibility and effective-AICc ranking", BLUE, "train only"),
         ("Raw Top-5 (canonical unique)", BLUE, "train only"),
         ("Prediction on held-out points", PURPLE, "test only"),
         ("Identifiability, decision state, report", ORANGE, "audit"),
@@ -131,12 +133,6 @@ def fig01_architecture() -> None:
         if index < len(steps) - 1:
             ax.annotate("", xy=(5.0, y - 0.14), xytext=(5.0, y),
                         arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0.8))
-    for label, color, y in (
-        ("measurement QC", GREEN, 9.0),
-        ("train-only modelling", BLUE, 4.7),
-        ("test-only evaluation", PURPLE, 1.48),
-    ):
-        ax.text(0.1, y, label, rotation=90, va="center", fontsize=6.5, color=color)
     ax.set_title("A  Pipeline and data scopes", loc="left", weight="bold", fontsize=8)
 
     rows = len(checks) + 4
@@ -200,7 +196,7 @@ def thousands(value: int) -> str:
 def fig02_stability() -> None:
     """Multiseed stability over 100 spectra and 20 seeds, with the cause of each change."""
     data = load(DEV / "stability_100x20_full" / "summary.json")["detail"]
-    causal = load(DEV / "stability_causal" / "summary.json")["taxonomy"]["causes"]
+    causal = load(ROOT / "paper" / "evidence" / "review" / "stability_layers.json")["critical_100x20"]["change_causes"]
     n = len(data)
     top1 = sum(1 for row in data if row["top1_stable"])
     raw_top5 = sum(1 for row in data if row["raw_top5_stable"])
@@ -211,7 +207,7 @@ def fig02_stability() -> None:
     # A: how many spectra keep the same answer in every seed.
     ax = axes[0, 0]
     counts = [top1, raw_top5, production_top5]
-    bars = ax.bar(["Top-1\n(selected model)", "raw Top-5\n(five models)", "production\nTop-5"],
+    bars = ax.bar(["raw Top-1", "raw Top-5", "production\nTop-5"],
                   [pct(c / n) for c in counts], color=[BLUE, ORANGE, GREEN])
     ax.set_ylim(0, 100)
     ax.set_ylabel(f"spectra, same in all 20 seeds (%, n = {n})")
@@ -231,31 +227,27 @@ def fig02_stability() -> None:
     # C: how concentrated the top-1 choice is across seeds.
     ax = axes[1, 0]
     ax.hist([row["entropy"] for row in data], bins=20, color=ORANGE, edgecolor="white")
-    ax.set_xlabel("seed entropy (nats; 0 = same top-1 in every seed)")
+    ax.set_xlabel("seed entropy (nats)")
     ax.set_ylabel("spectra")
     ax.set_title("C  How spread the top-1 choice is", loc="left", weight="bold", fontsize=8)
 
     # D: why the seed pairs differ.
     ax = axes[1, 1]
-    names = ["unchanged", "same models,\nreordered (AICc)", "different\ncandidates", "alias\nonly"]
-    values = [causal["stable"], causal["aicc_order_change"], causal["candidate_set_change"], causal.get("alias_only", 0)]
-    bars = ax.bar(names, [100.0 * v / pairs for v in values], color=[GREEN, ORANGE, PURPLE, GREY])
+    names = ["not\ngenerated", "not\ncertified", "ranked\nlower"]
+    values = [causal["not_generated"], causal["not_certified"], causal["ranked_lower"]]
+    bars = ax.bar(names, [100.0 * v / pairs for v in values], color=[PURPLE, ORANGE, BLUE])
     ax.set_ylim(0, 110)
     ax.set_ylabel(f"seed pairs (%, n = {thousands(pairs)})")
     for bar, v in zip(bars, values):
         ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, thousands(v), ha="center", fontsize=6)
-    ax.set_title("D  Primary source of disagreement between seed pairs", loc="left", weight="bold", fontsize=8)
+    ax.set_title("D  Cause of each change of selected circuit", loc="left", weight="bold", fontsize=8)
 
     for ax in axes.flat:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.tick_params(labelsize=6.5)
     fig.suptitle("Multiseed stability: 100 battery spectra, 20 seeds, 1 024 starts per seed", fontsize=9)
-    fig.text(0.5, 0.005,
-             "A seed is a different random start of the optimiser. Top-5 = the five best-ranked models. "
-             "Each seed pair is one comparison of two seeds on one spectrum.",
-             ha="center", fontsize=6, color=GREY)
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.tight_layout()
     save(fig, "fig02_stability")
 
 
@@ -283,10 +275,10 @@ def fig04_top5() -> None:
     labels = {
         "interleaved": "interleaved",
         "block": "block",
-        "random-log-frequency": "random log-freq.",
-        "leave-one-decade-out": "leave one decade out",
-        "high-tail": "high-frequency tail",
-        "low-tail": "low-frequency tail",
+        "random-log-frequency": "random",
+        "leave-one-decade-out": "leave decade",
+        "high-tail": "high tail",
+        "low-tail": "low tail",
     }
     colors = [BLUE, GREEN, ORANGE, PURPLE, INK, GREY]
     counts = {scheme: sum(1 for name, _, _ in rows if name == scheme) for scheme in schemes}
@@ -305,7 +297,7 @@ def fig04_top5() -> None:
     axes[0].legend(frameon=False, fontsize=6.5, markerscale=1.8, loc="center left", bbox_to_anchor=(1.0, 0.5),
                    title="split scheme (n)", title_fontsize=6.5)
     data = [[spread for name, spread, _ in rows if name == scheme] for scheme in schemes]
-    axes[1].boxplot(data, tick_labels=[labels[s].replace(" ", "\n", 1) for s in schemes],
+    axes[1].boxplot(data, tick_labels=[labels[s] for s in schemes],
                     showfliers=False, patch_artist=True,
                     boxprops=dict(facecolor=BLUE, alpha=0.25), medianprops=dict(color=ORANGE))
     axes[1].set_yscale("log")
@@ -329,12 +321,12 @@ def sealed_part(endpoint: str) -> dict:
 def fig08_confirmation() -> None:
     """Coverage and held-out error of the re-evaluation sets and the sealed test against their gates."""
     sets = (
-        ("first\nset", load(DEV / "first-confirmation" / "summary.json"), GREY),
-        ("set A", load(DEV / "confirmation-set-a" / "summary.json"), GREY),
-        ("set B", load(DEV / "confirmation-set-b" / "summary.json"), GREEN),
-        ("set C", load(DEV / "sealed-final-test" / "summary.json"), GREEN),
-        ("sealed\nM", sealed_part("E6"), ORANGE),
-        ("sealed\nU", sealed_part("E7"), ORANGE),
+        ("first", load(DEV / "first-confirmation" / "summary.json"), GREY),
+        ("A", load(DEV / "confirmation-set-a" / "summary.json"), GREY),
+        ("B", load(DEV / "confirmation-set-b" / "summary.json"), GREEN),
+        ("C", load(DEV / "sealed-final-test" / "summary.json"), GREEN),
+        ("M", sealed_part("E6"), ORANGE),
+        ("U", sealed_part("E7"), ORANGE),
     )
     labels = [name for name, _, _ in sets]
     values = [value for _, value, _ in sets]
@@ -383,7 +375,7 @@ def fig07_identifiability() -> None:
     ]
     total = states["parameters"]
     counts = [states["by_state"][name] for name in names]
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6), gridspec_kw={"width_ratios": [1.1, 1]})
+    fig, axes = plt.subplots(2, 1, figsize=(5.0, 7.2), gridspec_kw={"height_ratios": [1.1, 1]})
     labels = {
         "within_model_stable": "within-model stable",
         "topology_dependent": "cross-topology flag",
@@ -410,7 +402,7 @@ def fig07_identifiability() -> None:
     axes[1].set_xlabel("rank in the AICc order (1 = best model)")
     axes[1].set_ylabel("success (%)")
     axes[1].set_ylim(0, 118)
-    axes[1].legend(frameon=False, fontsize=5.5, loc="upper center", ncol=1)
+    axes[1].legend(frameon=False, fontsize=6.5, loc="upper center", ncol=1)
     axes[1].set_title("B  Did the uncertainty checks succeed?", loc="left", weight="bold", fontsize=8)
     for ax in axes:
         ax.spines["top"].set_visible(False)
@@ -418,10 +410,11 @@ def fig07_identifiability() -> None:
         ax.tick_params(labelsize=6.5)
     fig.suptitle("Parameter identifiability depends on the topology", fontsize=9)
     fig.text(0.5, 0.01,
-             "A parameter is within-model stable when its interval is well defined in its own model; it carries the "
-             "cross-topology flag when the same positional parameter has non-overlapping intervals across Top-5 models.",
+             "A parameter is within-model stable when its interval is well defined in its own model.\n"
+             "It carries the cross-topology flag when the same positional parameter has non-overlapping\n"
+             "intervals across Top-5 models.",
              ha="center", fontsize=5.5, color=GREY)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "fig05_identifiability")
 
 
@@ -435,7 +428,7 @@ def fig08_drt() -> None:
     top1 = [100.0 * data[arm]["top1_truth"] / n for arm in arms]
     top5 = [100.0 * data[arm]["top5_recall"] / n for arm in arms]
     duration = [data[arm]["median_duration_ms"] for arm in arms]
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6))
+    fig, axes = plt.subplots(1, 2, figsize=(6.0, 3.6))
     width = 0.38
     xs = range(len(arms))
     b1 = axes[0].bar([x - width / 2 for x in xs], top1, width, color=BLUE, label="generating circuit is the top model")
@@ -460,10 +453,7 @@ def fig08_drt() -> None:
         ax.spines["right"].set_visible(False)
         ax.tick_params(labelsize=6.5)
     fig.suptitle("Candidate source ablation on 304 synthetic spectra (frozen500, 128 starts)", fontsize=9)
-    fig.text(0.5, 0.01,
-             "DRT adds candidates; it is not a mechanism test. Both arms use the same pipeline; only the candidate source differs.",
-             ha="center", fontsize=6, color=GREY)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout()
     save(fig, "fig07_drt")
 
 
@@ -581,7 +571,7 @@ def fig10_quadrant() -> None:
         spine.set_visible(False)
     ax.set_title(f"Topology versus parameter stability (n = {total} spectra, 11 seeds)", fontsize=8)
     fig.text(0.5, 0.01,
-             "Topology stable = the same selected circuit in every seed. Parameters stable = the median "
+             "Topology stable = the same selected circuit in every seed. Parameters stable = the median\n"
              "coefficient of variation of the selected circuit's parameters across seeds is at most 0.5.",
              ha="center", fontsize=6, color=GREY)
     fig.tight_layout(rect=(0, 0.04, 1, 1))

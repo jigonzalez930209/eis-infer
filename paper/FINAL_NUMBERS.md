@@ -51,7 +51,7 @@ the primary evidence.
 
 | ID | quantity | value |
 | --- | --- | --- |
-| R-STAB-20-TOP1 | Critical 100x20 production Top-1 stable | 79/100 |
+| R-STAB-20-TOP1 | Critical 100x20 raw Top-1 stable | 79/100 |
 | R-STAB-20-RAW-TOP5 | Critical 100x20 raw Top-5 stable | 53/100 |
 | R-STAB-20-PROD-TOP5 | Critical 100x20 production Top-5 stable | 53/100 |
 | R-STAB-20-JACCARD-RAW | Critical 100x20 median raw Top-5 Jaccard | 1.000 |
@@ -176,12 +176,6 @@ re-evaluation sets or the sealed test.
 | R-HARMONIZED-147-TOP1 | Harmonized 147 top-1 agreement | 35.4 % (52/147); 95 % CI 28.1–43.4 |
 | R-HARMONIZED-147-ENGINE | Harmonized 147 workspace truth | 19.0 % (28/147); 95 % CI 13.5–26.2 |
 | R-HARMONIZED-147-AUTOEIS | Harmonized 147 AutoEIS truth | 40.1 % (59/147); 95 % CI 32.6–48.2 |
-| R-NATIVE-147-ENGINE | Native 147 workspace answered | 100.0 % (147/147); 95 % CI 97.5–100.0 |
-| R-NATIVE-147-AUTOEIS | Native 147 AutoEIS answered | 74.1 % (109/147) |
-| R-NATIVE-147-ENGINE-TRUTH | Native 147 workspace canonical truth | 87.8 % (129/147); 95 % CI 81.5–92.1 |
-| R-NATIVE-147-AUTOEIS-TRUTH | Native 147 AutoEIS canonical truth | 7.5 % (11/147) |
-| R-EQUALCPU-14-ENGINE | Equal-CPU 14 workspace answered | 92.9 % (13/14); 95 % CI 68.5–98.7 |
-| R-EQUALCPU-14-AUTOEIS | Equal-CPU 14 AutoEIS answered | 0.0 % (0/14); 95 % CI 0.0–21.5 |
 
 ## Certification 2 × 2 (answered spectra)
 

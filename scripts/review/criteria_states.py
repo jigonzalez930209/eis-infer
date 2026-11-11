@@ -7,9 +7,9 @@
 2. Co-occurrence of the validity conditions that the cascade records only once
    (first that holds): undetermined primary, several supported topologies,
    mixed identifiability among them, correlated residuals.
-3. `Resolved` as a function of the support window (ΔAICc 2 to 16), recomputed
-   from the stored ranking; at the production window 8 it is compared with the
-   state the engine recorded.
+3. The exact `Resolved` rate under alternate thresholds is recomputed separately
+   by `scripts/review/resolved_thresholds.py`, which uses the engine's offline
+   `reclassify` command; it is not approximated here.
 
     EIS_MIRROR=<mirror> python3 scripts/review/criteria_states.py
 """
@@ -24,7 +24,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "paper" / "evidence" / "review" / "criteria_states.json"
-WINDOWS = (2.0, 4.0, 8.0, 12.0, 16.0)
 
 
 def nominal(stat: dict) -> tuple[float, float]:
@@ -38,18 +37,14 @@ def main() -> int:
     runs = Path(os.environ["EIS_MIRROR"]) / "paper-evaluation" / "development" / "representative300" / "runs"
     winners = collections.Counter()
     cooc = collections.Counter()
-    by_window = {w: 0 for w in WINDOWS}
-    agree8 = collections.Counter()
     total = 0
     for report_path in sorted(runs.glob("seed-*/*/report.json")):
         report = json.loads(report_path.read_text())
         final = json.loads((report_path.parent / "final_report.json").read_text())
         state = report["model_set_decision"]["state"]
-        engine_resolved = state in {"stable_selection", "ambiguous_selection", "no_consensus"}
         total += 1
         ranked = [e for e in final["ranked"] if not e.get("discarded") and e["statistics"]["observations"] - e["statistics"]["parameters"] - 1 > 0]
         if not ranked:
-            agree8[(engine_resolved, False)] += 1
             continue
         pick = lambda key: min(ranked, key=key)["circuit"]
         effective_aicc = pick(lambda e: e["statistics"]["aicc"])
@@ -75,23 +70,11 @@ def main() -> int:
                      "mixed_identifiability": mixed, "correlated_residuals": correlated}
             key = "+".join(sorted(k for k, v in flags.items() if v)) or "none"
             cooc[key] += 1
-        # Resolved by window, from the stored ranking.
-        best = min(e["statistics"]["aicc"] for e in ranked)
-        for window in WINDOWS:
-            support = [e for e in ranked if e["statistics"]["aicc"] - best <= window]
-            canon = {e["circuit"] for e in support}
-            lead = min(support, key=lambda e: e["statistics"]["aicc"])
-            resolved = (valid and len(canon) == 1 and lead.get("identifiable", False) and not correlated)
-            by_window[window] += resolved
-            if window == 8.0:
-                agree8[(engine_resolved, resolved)] += 1
     result = {
         "runs": total,
         "ranking_criterion_agreement_with_effective_aicc": dict(winners),
         "validity_condition_cooccurrence_on_valid_runs": dict(cooc.most_common()),
-        "resolved_by_support_window": {str(w): c for w, c in by_window.items()},
-        "window8_recomputed_vs_engine": {f"engine={a},recomputed={b}": c for (a, b), c in agree8.items()},
-        "note": "Conditions and windows recomputed from stored fields; the support set of the engine also sets aside unsupported extensions of a determined primary, which this recomputation does not.",
+        "note": "Conditions recomputed from stored fields (the cascade records only the first). Exact `Resolved` threshold curves are in resolved_thresholds.json.",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2) + "\n")

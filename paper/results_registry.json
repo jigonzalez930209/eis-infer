@@ -2837,37 +2837,6 @@
       ]
     },
     {
-      "id": "R-NATIVE-147-AUTOEIS",
-      "label": "Native 147 AutoEIS answered",
-      "kind": "rate",
-      "value": 0.7414965986394558,
-      "numerator": 109,
-      "denominator": 147,
-      "rate": 0.7414965986394558,
-      "ci95": null,
-      "display": "74.1 % (109/147)",
-      "display_ci": null,
-      "unit": "fraction",
-      "scope": "external_controls",
-      "status": "certified",
-      "notes": "AutoEIS answered on the native 147-spectrum set.",
-      "source": {
-        "files": [
-          "paper/evidence/autoeis_native_147/summary.json"
-        ],
-        "json_pointers": [
-          "/"
-        ],
-        "script": "scripts/paper/tables.py",
-        "commit": "public-release",
-        "generated_at": "2026-10-30"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
       "id": "R-NATIVE-147-ENGINE-TRUTH",
       "label": "Native 147 workspace canonical truth",
       "kind": "rate",
@@ -2892,107 +2861,6 @@
         "json_pointers": [
           "/canonical_matches",
           "/spectra"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-NATIVE-147-AUTOEIS-TRUTH",
-      "label": "Native 147 AutoEIS canonical truth",
-      "kind": "rate",
-      "value": 0.07482993197278912,
-      "numerator": 11,
-      "denominator": 147,
-      "rate": 0.07482993197278912,
-      "ci95": null,
-      "display": "7.5 % (11/147)",
-      "display_ci": null,
-      "unit": "fraction",
-      "scope": "external_controls",
-      "status": "certified",
-      "notes": "AutoEIS canonical truth on the native set.",
-      "source": {
-        "files": [
-          "paper/evidence/autoeis_native_147/summary.json"
-        ],
-        "json_pointers": [
-          "/"
-        ],
-        "script": "scripts/paper/tables.py",
-        "commit": "public-release",
-        "generated_at": "2026-10-30"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-EQUALCPU-14-ENGINE",
-      "label": "Equal-CPU 14 workspace answered",
-      "kind": "rate",
-      "value": 0.9285714285714286,
-      "numerator": 13,
-      "denominator": 14,
-      "rate": 0.9285714285714286,
-      "ci95": {
-        "low": 0.6853129557584889,
-        "high": 0.9872777847521093
-      },
-      "display": "92.9 % (13/14)",
-      "display_ci": "92.9 % (13/14); 95 % CI 68.5–98.7",
-      "unit": "fraction",
-      "scope": "external_controls",
-      "status": "certified",
-      "notes": "Workspace answered in the 14-spectrum equal-CPU subset.",
-      "source": {
-        "files": [
-          "paper/evidence/external_controls/equal_compute_14/summary.json"
-        ],
-        "json_pointers": [
-          "/workspace_answered",
-          "/sample"
-        ],
-        "script": "scripts/paper/registry_build.py",
-        "commit": "public-release",
-        "generated_at": "2026-11-09"
-      },
-      "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
-      ]
-    },
-    {
-      "id": "R-EQUALCPU-14-AUTOEIS",
-      "label": "Equal-CPU 14 AutoEIS answered",
-      "kind": "rate",
-      "value": 0.0,
-      "numerator": 0,
-      "denominator": 14,
-      "rate": 0.0,
-      "ci95": {
-        "low": 1.3877787807814457e-17,
-        "high": 0.2153108027376358
-      },
-      "display": "0.0 % (0/14)",
-      "display_ci": "0.0 % (0/14); 95 % CI 0.0–21.5",
-      "unit": "fraction",
-      "scope": "external_controls",
-      "status": "certified",
-      "notes": "AutoEIS answered in the equal-CPU subset.",
-      "source": {
-        "files": [
-          "paper/evidence/external_controls/equal_compute_14/summary.json"
-        ],
-        "json_pointers": [
-          "/autoeis_answered",
-          "/sample"
         ],
         "script": "scripts/paper/registry_build.py",
         "commit": "public-release",
@@ -3139,7 +3007,7 @@
     },
     {
       "id": "R-STAB-20-TOP1",
-      "label": "Critical 100x20 production Top-1 stable",
+      "label": "Critical 100x20 raw Top-1 stable",
       "kind": "count",
       "value": 79,
       "numerator": 79,

@@ -23,22 +23,39 @@ pub(crate) fn decision_for_spectrum(
     train_sufficient: bool,
     absolute_fit_limit: f64,
 ) -> (ConfidenceSet, ModelSetDecision) {
-    let confidence =
-        ConfidenceSet::from_report(report, Some(aggregate), ConfidenceCriteria::default());
+    let criteria = DecisionCriteria {
+        absolute_fit_limit: Some(absolute_fit_limit),
+        ..DecisionCriteria::default()
+    };
+    decision_for_spectrum_with(report, aggregate, data_valid, train_sufficient, criteria)
+}
+
+/// Recomputes the descriptive decision from a stored report under explicit
+/// criteria. It never refits and never reranks.
+pub fn decision_for_spectrum_with(
+    report: &ResultSchema,
+    aggregate: &AggregatedTop5,
+    data_valid: bool,
+    train_sufficient: bool,
+    mut criteria: DecisionCriteria,
+) -> (ConfidenceSet, ModelSetDecision) {
+    let confidence_criteria = ConfidenceCriteria {
+        delta_aicc_window: criteria
+            .topology_support_window
+            .unwrap_or(ConfidenceCriteria::default().delta_aicc_window),
+        ..ConfidenceCriteria::default()
+    };
+    let confidence = ConfidenceSet::from_report(report, Some(aggregate), confidence_criteria);
     let prediction = report
         .split
         .as_ref()
         .and_then(|split| split.support_prediction.as_ref());
-    let criteria = DecisionCriteria {
-        absolute_fit_limit: Some(absolute_fit_limit),
-        residuals_independent: report.decision.residuals_independent.unwrap_or(true),
-        accuracy_primary: report
-            .decision
-            .accuracy_primary
-            .clone()
-            .zip(report.decision.instrument_accuracy),
-        ..DecisionCriteria::default()
-    };
+    criteria.residuals_independent = report.decision.residuals_independent.unwrap_or(true);
+    criteria.accuracy_primary = report
+        .decision
+        .accuracy_primary
+        .clone()
+        .zip(report.decision.instrument_accuracy);
     let decision = ModelSetDecision::from_aggregate(
         aggregate,
         Some(&confidence),

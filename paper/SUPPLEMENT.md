@@ -1,7 +1,7 @@
 # Supplementary material
 
-**Manuscript:** Topological instability, predictive disagreement and parameter
-identifiability in automated equivalent-circuit analysis of impedance spectra.
+**Manuscript:** Topological instability and parameter identifiability in an
+automated equivalent-circuit analysis engine.
 
 ## S1. Reproducibility
 
@@ -14,6 +14,7 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 | method | `docs/METHOD.md` |
 | data | `docs/DATA.md` |
 | reproducibility | `docs/REPRODUCIBILITY.md` |
+| threshold reclassification | `eis reclassify --support-window/--fit-limit`, offline from stored `report.json`; no refit, no rerank |
 
 **Table S1. Frozen configuration.**
 
@@ -29,7 +30,7 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 | modelling scope | training indices only |
 | ranking | AICc with the likelihood term scaled to the effective sample size (Lin-KK residual correlation, floor 0.2); raw Top-5 and production policy reported separately |
 | parsimony window | ΔAICc 8 (production policy; raw AICc reported separately) |
-| Top-5 | canonical unique certified models; raw and production views |
+| Top-5 | canonical unique admissible models; raw and production views |
 | confidence set | ΔAICc 8, descriptive, `calibrated = false` |
 | probabilistic intervals | disabled |
 | universal abstention | disabled |
@@ -80,6 +81,8 @@ NREL/DENSO [@gasper2022nrel], single-dispersion [@dellosa2025single], Mustafa
 RealHyFC [@fensterle2026realhyfc], SiOx-PDMS [@prussner2026siox], cobalt
 [@yang2026cobalt], Wisconsin/Panasonic [@kollmeyer2018] EIS-GPT
 [@eisgpt2026], LG3500 [@kuhn2025lg3500] and Zenodo 21700 [@moertelmaier2025cells21700].
+
+The 300-spectrum design sample of S10 draws from 15 banks: `batterydev-all`, `batterydev500`, `bronze-conservation`, `buchicchio`, `cobalt-corrosion`, `corrosion-bayesian-sets`, `frozen500`, `galeotti-lipo`, `leonardi-18650q`, `mustafa-lfp`, `nrel-capacity-eis`, `realhyfc-pem`, `single-dispersion`, `siox-pdms` and `wisconsin-panasonic`.
 
 ## S3. Outcome schema
 
@@ -209,6 +212,36 @@ reproduction test of the main text instead, so the window-8 row is not identical
 | 10 | 88.7 % | 49.2 % | 51.4 % | 98.8 % |
 | 16 | 83.3 % | 49.5 % | 51.9 % | 93.8 % |
 
+**`Resolved` against the decision thresholds.** Reclassification of the 3 300
+stored design runs with the engine's offline `reclassify` command (no refit;
+`scripts/review/resolved_thresholds.py`,
+`paper/evidence/review/resolved_thresholds.json`). The support-window curve
+uses each run's stored effective fit limit. The fit-limit curve excludes the 594
+noise-free runs, which keep the exact-fit limit $10^{-8}$.
+
+| support window (ΔAICc) | `Resolved` | rate |
+| ---: | ---: | ---: |
+| 2 | 866/3 300 | 26.2 % |
+| 4 | 515/3 300 | 15.6 % |
+| 6 | 459/3 300 | 13.9 % |
+| 8 (production) | 437/3 300 | 13.2 % |
+| 10 | 424/3 300 | 12.8 % |
+| 12 | 408/3 300 | 12.4 % |
+| 16 | 355/3 300 | 10.8 % |
+
+| relative-RMSE limit | `Resolved` (non-noise-free) | rate |
+| ---: | ---: | ---: |
+| 0.05 | 278/2 706 | 10.3 % |
+| 0.075 | 300/2 706 | 11.1 % |
+| 0.1 (production) | 300/2 706 | 11.1 % |
+| 0.15 | 300/2 706 | 11.1 % |
+| 0.2 | 300/2 706 | 11.1 % |
+
+The support window, not the fit limit above 0.075, is the threshold that changes
+the rate materially. The two offline options are `reclassify --support-window`
+and `reclassify --fit-limit`; neither touches the default reports.
+
+
 ## S8. Identifiability pilot
 
 100 spectra, 50 bootstrap samples, 21 profile points (`paper/evidence/identifiability_pilot/summary.json`).
@@ -298,7 +331,7 @@ The 300-spectrum, 11-seed, 15-bank design gives {{R-DESIGN-300-CANONICAL}} canon
 stability, {{R-DESIGN-300-TOP5}} raw Top-5 stability and median Jaccard {{R-DESIGN-300-JACCARD}};
 the 150-spectrum replication gives {{R-REPLICATION-150-CANONICAL}}, {{R-REPLICATION-150-TOP5}}
 and {{R-REPLICATION-150-JACCARD}}. The 100-spectrum × 20-seed battery campaign gives
-{{R-STAB-20-TOP1}} production Top-1 stability, {{R-STAB-20-RAW-TOP5}} raw Top-5 stability,
+{{R-STAB-20-TOP1}} raw Top-1 stability, {{R-STAB-20-RAW-TOP5}} raw Top-5 stability,
 {{R-STAB-20-PROD-TOP5}} production Top-5 stability, median raw Jaccard {{R-STAB-20-JACCARD-RAW}}
 and median production Jaccard {{R-STAB-20-JACCARD-PROD}}. The three samples are not pooled:
 the design sample is the multi-bank estimate, the 100 × 20 campaign is a two-source battery
@@ -350,6 +383,21 @@ Ranking criterion (`scripts/review/criteria_states.py`,
 `paper/evidence/review/criteria_states.json`): over the 3 300 design runs the
 effective-AICc winner is also the winner under nominal AICc in 2 874, under
 effective BIC in 2 993 and under nominal BIC in 2 902.
+
+Validity conditions co-occur; the cascade records only the first that holds. On
+the 2 912 valid design runs (`scripts/review/criteria_states.py`,
+`paper/evidence/review/criteria_states.json`), the conditions are present as
+follows. "Alone" counts the runs in which that condition is the only one
+recorded.
+
+| condition | runs where present | alone |
+| --- | ---: | ---: |
+| undetermined parameter of the primary model | 1 329 | 122 |
+| several supported topologies | 2 681 | 42 |
+| mixed identifiability among the supported topologies | 1 800 | 0 |
+| correlated residuals | 1 001 | 3 |
+| none of the four | 58 | 58 |
+
 
 [[FIG03]]
 
@@ -415,7 +463,7 @@ only seven simple topologies (blocking, one-arc and two-arc) drawn from the same
 that the EIS-Infer library contains, so this track tests ranking among given
 candidates and not circuit discovery.
 
-In AutoEIS 0.0.44 the one-call workflow `perform_full_analysis` raises `NotImplementedError` ("This function has some issues and is not yet ready to use"), although the package documentation shows it; the controls use the step-by-step functions on given circuits.
+In AutoEIS 0.0.44 the one-call workflow `perform_full_analysis` raises `NotImplementedError` ("This function has some issues and is not yet ready to use"). The API reference lists the function, but the README and the example notebooks of that release do not use it; the controls use the step-by-step functions on given circuits.
 
 ## S13. Expert panel
 
@@ -924,7 +972,7 @@ against the model RSS plus the configured threshold.
 
 The DRT representation is
 $Z(\omega) = R_\infty + \int \gamma(\ln\tau)/(1+j\omega\tau)\,d\ln\tau$ with
-$R_p = \int \gamma(\ln\tau)\,d\ln\tau$; TR-NNLS with L-curve regularisation is
+$R_p = \int \gamma(\ln\tau)\,d\ln\tau$; trust-region non-negative least squares (TR-NNLS) with L-curve regularisation is
 used for candidate generation only. The external Wo/Ws mapping applied in the
 comparator is $Y = \tau/R^2$ and $B = \tau$.
 
@@ -1217,8 +1265,6 @@ a lithium-polymer cell become one. Where the rule applied, the held-out relative
 held-out subset.
 
 
-[[REFERENCES]]
-
 ## S22. Analyses reported outside the main text
 
 The main text reports three experiments. The analyses below support them and are reported here in full.
@@ -1242,3 +1288,5 @@ The spread of the five models tracks the held-out error without bounding it (mai
 ### Candidate sources and what the report does not offer
 
 DRT is kept only as a source of candidates: removing it lowers the Top-1 generating-topology recovery on 304 synthetic spectra from {{R-DRT-TOP1-DEFAULT}} to {{R-DRT-TOP1-NODRT}} (Figure S2). The start budget, the error weighting, the ranking rule and the parsimony window change the answer by the amounts in Table S4 (S19). The report offers no calibrated probabilistic interval, no universal abstention threshold and no calibrated probability of a topology: the prediction output is a disagreement, abstention is reasoned per spectrum, and the support set is descriptive (S19).
+
+[[REFERENCES]]

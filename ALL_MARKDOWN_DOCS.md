@@ -10300,7 +10300,7 @@ Registry values not listed in the sections above, so that every registry row has
 **Path:** `paper/MANUSCRIPT.md`  
 **Size:** 72237 bytes · **Lines:** 374 · **SHA-256:** `2532f9183fa5f9b11c5d65714e3ae3050186b9fd540b9e96bf8d650093ebfaf3`
 
-# Topological instability, predictive disagreement and parameter identifiability in automated equivalent-circuit analysis of impedance spectra
+# Topological instability and parameter identifiability in automated equivalent-circuit analysis of impedance spectra
 
 **José Iván González^1,2,\*^, Romina Carballo^1,2^, María Celina Bonetto^1,2^, Santiago Sobral^2^, Eduardo Mayo Yanes**
 
@@ -16111,7 +16111,7 @@ The Editor\
 
 Dear Editor,
 
-Please consider the enclosed manuscript, **“Topological instability, predictive
+Please consider the enclosed manuscript, **“Topological instability and
 disagreement and parameter identifiability in automated equivalent-circuit
 analysis of impedance spectra”**, for publication in the *Journal of The
 Electrochemical Society*.

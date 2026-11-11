@@ -1,6 +1,10 @@
 //! The `eis` subcommands other than `analyze` and the benchmarks.
 
 use crate::cli::Cmd;
+use eis_pipeline::report::model::{
+    analysis::{AggregatedTop5, SeedEvidence},
+    decision_for_spectrum_with, DecisionCriteria, DecisionState, ResultSchema,
+};
 use eis_pipeline::{
     analyze, analyze_path, AnalysisConfig, AnalysisMode, DirectorySource, SpectrumSource,
     SplitConfig,
@@ -10,6 +14,68 @@ use eis_pipeline::{
 /// `watch`; `main` runs the others.
 pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
     match command {
+        Cmd::Reclassify {
+            input,
+            output,
+            support_window,
+            fit_limit,
+        } => {
+            anyhow::ensure!(
+                support_window.is_finite() && support_window >= 0.0,
+                "the support window must be finite and non-negative"
+            );
+            if let Some(value) = fit_limit {
+                anyhow::ensure!(
+                    value.is_finite() && value > 0.0,
+                    "the fit limit must be finite and positive"
+                );
+            }
+            let report: ResultSchema = serde_json::from_slice(&std::fs::read(&input)?)?;
+            let fit_limit = fit_limit
+                .or(report.decision.effective_max_relative_rmse)
+                .unwrap_or(0.1);
+            let stored = report.model_set_decision.as_ref();
+            let state = stored.map(|decision| decision.state);
+            let data_valid = !matches!(state, Some(DecisionState::DataInvalid));
+            let train_sufficient = !matches!(state, Some(DecisionState::TrainSubsetInsufficient));
+            let k = report.ranking.raw_top5.k.max(1) as usize;
+            let evidence = SeedEvidence::from_report(&report);
+            let aggregate = AggregatedTop5::from_evidence(
+                report.spectrum_id.clone(),
+                report.dataset_hash.clone(),
+                &[evidence],
+                k,
+            );
+            let criteria = DecisionCriteria {
+                topology_support_window: Some(support_window),
+                absolute_fit_limit: Some(fit_limit),
+                ..DecisionCriteria::default()
+            };
+            let (confidence, decision) = decision_for_spectrum_with(
+                &report,
+                &aggregate,
+                data_valid,
+                train_sufficient,
+                criteria,
+            );
+            let payload = serde_json::json!({
+                "spectrum_id": report.spectrum_id,
+                "seed": report.seed,
+                "stored_state": state,
+                "state": decision.state,
+                "reason_codes": decision.reason_codes,
+                "primary_model": decision.primary_model,
+                "support_size": confidence.members.len(),
+                "support_window": support_window,
+                "fit_limit": fit_limit,
+            });
+            let text = serde_json::to_string_pretty(&payload)?;
+            match output {
+                Some(path) => std::fs::write(path, text + "\n")?,
+                None => println!("{text}"),
+            }
+            Ok(())
+        }
         Cmd::Multiseed {
             input,
             output,

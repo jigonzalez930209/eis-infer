@@ -46,7 +46,6 @@ FINAL_STAB = "robustness/seeds/final_stability.json"
 QUAD = "robustness/seeds/quadrants.json"
 FH = "frequency_holdout/summary.json"
 CORPUS = "corpus_survey/summary.json"
-EQUAL = "external_controls/equal_compute_14/summary.json"
 
 
 def split(name: str, metric: str) -> tuple:
@@ -85,6 +84,8 @@ POINTERS: dict[str, tuple] = {
     "R-ALIAS-ONLY": (FINAL_STAB, "/alias_only_transitions"),
     "R-ALIAS-SELECTED": (FINAL_STAB, "/selected_aliases"),
     "R-ALIAS-CANDIDATES": ("robustness/candidates/summary.json", "/aliases"),
+    "R-NATIVE-147-ENGINE": ("autoeis_native_147/engine_summary.json", "/answered", "/spectra"),
+    "R-NATIVE-147-ENGINE-TRUTH": ("autoeis_native_147/engine_summary.json", "/canonical_matches", "/spectra"),
     "R-PARSIMONY-CHANGES": None,  # derived
     "R-FH-PROD-RMSE": (FH, "/production/median_relative_rmse"),
     "R-FH-AICC-RMSE": (FH, "/aicc_winner/median_relative_rmse"),
@@ -117,8 +118,6 @@ POINTERS: dict[str, tuple] = {
     "R-FINAL-TOP5": ("sealed-final-test/summary.json", "/top5_truth", "/labelled"),
     "R-FINAL-TRAIN": ("sealed-final-test/summary.json", "/train_subset_insufficient", "/sample"),
     "R-FINAL-RMSE": ("sealed-final-test/summary.json", "/median_test_rmse"),
-    "R-EQUALCPU-14-ENGINE": (EQUAL, "/workspace_answered", "/sample"),
-    "R-EQUALCPU-14-AUTOEIS": (EQUAL, "/autoeis_answered", "/sample"),
     "R-STAB-20-TOP1": (STAB, "/aggregate/top1_stable", "/aggregate/spectra"),
     "R-STAB-20-RAW-TOP5": (STAB, "/aggregate/raw_top5_stable", "/aggregate/spectra"),
     "R-STAB-20-PROD-TOP5": (STAB, "/aggregate/production_top5_stable", "/aggregate/spectra"),
@@ -160,8 +159,6 @@ POINTERS: dict[str, tuple] = {
     "R-HARMONIZED-147-TOP1": ("harmonized_150/summary.json", "/top1_agreement", "/spectra"),
     "R-HARMONIZED-147-ENGINE": ("harmonized_150/summary.json", "/engine_truth", "/spectra"),
     "R-HARMONIZED-147-AUTOEIS": ("harmonized_150/summary.json", "/autoeis_truth", "/spectra"),
-    "R-NATIVE-147-ENGINE": ("autoeis_native_147/engine_summary.json", "/answered", "/spectra"),
-    "R-NATIVE-147-ENGINE-TRUTH": ("autoeis_native_147/engine_summary.json", "/canonical_matches", "/spectra"),
     "R-T4-E1-ENGINE": ("test-4/summary.json", "/primary/E1/candidate_top1_truth", "/primary/E1/population"),
     "R-T4-E1-COMPARATOR": ("test-4/summary.json", "/primary/E1/baseline_top1_truth", "/primary/E1/population"),
     "R-T4-E2-ENGINE": ("test-4/summary.json", "/primary/E2/candidate_stable", "/primary/E2/population"),

@@ -1,7 +1,7 @@
 # Author statement
 
-**Manuscript:** Topological instability, predictive disagreement and parameter
-identifiability in automated equivalent-circuit analysis of impedance spectra.
+**Manuscript:** Topological instability and parameter identifiability in an
+automated equivalent-circuit analysis engine.
 
 ## Authors and affiliations
 

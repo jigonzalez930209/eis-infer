@@ -19,17 +19,5 @@
     "competing_topologies+correlated_residuals": 21,
     "correlated_residuals": 3
   },
-  "resolved_by_support_window": {
-    "2.0": 786,
-    "4.0": 195,
-    "8.0": 58,
-    "12.0": 43,
-    "16.0": 41
-  },
-  "window8_recomputed_vs_engine": {
-    "engine=False,recomputed=False": 2863,
-    "engine=True,recomputed=False": 379,
-    "engine=True,recomputed=True": 58
-  },
-  "note": "Conditions and windows recomputed from stored fields; the support set of the engine also sets aside unsupported extensions of a determined primary, which this recomputation does not."
+  "note": "Conditions recomputed from stored fields (the cascade records only the first). Exact `Resolved` threshold curves are in resolved_thresholds.json."
 }

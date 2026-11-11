@@ -1,16 +1,15 @@
 # Cover letter
 
-Buenos Aires, 10 November 2026
+Buenos Aires, 11 November 2026
 
 The Editor\
 *Journal of The Electrochemical Society*
 
 Dear Editor,
 
-Please consider the enclosed manuscript, **“Topological instability, predictive
-disagreement and parameter identifiability in automated equivalent-circuit
-analysis of impedance spectra”**, for publication in the *Journal of The
-Electrochemical Society*.
+Please consider the enclosed manuscript, **“Topological instability and
+parameter identifiability in an automated equivalent-circuit analysis engine”**,
+for publication in the *Journal of The Electrochemical Society*.
 
 Equivalent circuits are how most electrochemists turn an impedance spectrum into
 a physical interpretation, and the circuit is usually reported as if it were
