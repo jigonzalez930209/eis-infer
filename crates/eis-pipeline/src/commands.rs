@@ -3,7 +3,8 @@
 use crate::cli::Cmd;
 use eis_pipeline::report::model::{
     analysis::{AggregatedTop5, SeedEvidence},
-    decision_for_spectrum_with, DecisionCriteria, DecisionState, ResultSchema,
+    competition_conditions_with, decision_for_spectrum_with, DecisionCriteria, DecisionState,
+    ResultSchema,
 };
 use eis_pipeline::{
     analyze, analyze_path, AnalysisConfig, AnalysisMode, DirectorySource, SpectrumSource,
@@ -51,6 +52,7 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                 absolute_fit_limit: Some(fit_limit),
                 ..DecisionCriteria::default()
             };
+            let conditions = competition_conditions_with(&report, &aggregate, criteria.clone());
             let (confidence, decision) = decision_for_spectrum_with(
                 &report,
                 &aggregate,
@@ -66,6 +68,7 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                 "reason_codes": decision.reason_codes,
                 "primary_model": decision.primary_model,
                 "support_size": confidence.members.len(),
+                "conditions": conditions,
                 "support_window": support_window,
                 "fit_limit": fit_limit,
             });

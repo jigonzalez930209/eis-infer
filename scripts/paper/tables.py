@@ -169,7 +169,7 @@ def table_stability() -> str:
         [
             "# Table 4 — multiseed stability",
             "",
-            "| campaign | spectra | seeds | starts | raw Top-1 | raw Top-5 | production Top-5 | median Jaccard raw | median Jaccard production | median entropy |",
+            "| campaign | spectra | seeds | starts | raw Top-1 | raw Top-5 | policy Top-5 | median Jaccard raw | median Jaccard production | median entropy |",
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
             f"| 100 × 20 full budget | {aggregate['spectra']} | "
             f"{aggregate['seeds']} | {data['starts']} | "
@@ -179,7 +179,7 @@ def table_stability() -> str:
             f"{jaccard_raw:.3f} | {jaccard_production:.3f} | {entropy:.3f} |",
             "",
             "`raw Top-1` is the first model in the AICc order; `raw Top-5` is the AICc",
-            "order before the parsimony policy; `production Top-5` applies the frozen",
+            "order before the parsimony policy; `policy Top-5` applies the frozen",
             "window-8 policy. Stability is exact canonical stability in all seeds.",
         ]
     )

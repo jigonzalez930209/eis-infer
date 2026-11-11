@@ -4,6 +4,7 @@ use super::{AggregatedModel, AggregatedTop5, ConfidenceSet, Top5PredictionEnvelo
 use crate::candidates::nesting::extends;
 use eis_core::Circuit;
 use serde::{Deserialize, Serialize};
+use std::borrow::Cow;
 
 /// Largest relative standard error of the primary's parameters at which the
 /// data determine it (see the unsupported-extension rule).
@@ -143,25 +144,8 @@ impl ModelSetDecision {
         criteria: DecisionCriteria,
     ) -> Self {
         let confidence_set_size = confidence.map_or(0, |set| set.members.len());
-        // The model selected at instrument accuracy leads the aggregate.
-        let accuracy_index = criteria.accuracy_primary.as_ref().and_then(|(circuit, _)| {
-            aggregate
-                .models
-                .iter()
-                .position(|model| model.circuit == *circuit)
-        });
-        let accuracy = accuracy_index.and(criteria.accuracy_primary.as_ref().map(|(_, a)| *a));
-        let reordered;
-        let aggregate = match accuracy_index {
-            Some(index) if index > 0 => {
-                let mut copy = aggregate.clone();
-                let model = copy.models.remove(index);
-                copy.models.insert(0, model);
-                reordered = copy;
-                &reordered
-            }
-            _ => aggregate,
-        };
+        let (aggregate, accuracy) = accuracy_ordered(aggregate, &criteria);
+        let aggregate = aggregate.as_ref();
         let mut reasons = Vec::new();
         let modal = aggregate.stability.modal_top1_frequency.unwrap_or(0.0);
         if !data_valid {
@@ -234,68 +218,9 @@ impl ModelSetDecision {
                 confidence_set_size,
             );
         }
-        // Every competition check below reads the support set: the
-        // certified models within the support window of the best AICc. A
-        // model with essentially no support (a weak fifth model of the
-        // Top-5) neither vetoes the selection nor makes it look ambiguous.
-        let best_aicc = aggregate
-            .models
-            .iter()
-            .filter(|model| model.seed_count > 0)
-            .filter_map(|model| model.median_aicc)
-            .reduce(f64::min);
-        let window = criteria.topology_support_window.unwrap_or(f64::INFINITY);
+        // Every competition check below reads the support set (`support_set`).
         let primary = &aggregate.models[0];
-        // A model that extends the primary (`R0-p(R1,C1)` or `R0-CPE1`
-        // beside `R0-C1`), fits worse and whose parameters the data do not
-        // identify is the primary plus unsupported structure. It offers no
-        // other explanation of the data, so it is not a competing topology.
-        // A non-nested model is one, whatever its parameter count. This
-        // holds only when the data determine the primary itself: a library
-        // circuit that approximates a process outside the library (a
-        // distributed or fractal element) fits as well, but loosely, and
-        // then its extensions are not safely set aside.
-        let primary_circuit = primary
-            .median_worst_relative_error
-            .is_some_and(|error| error <= DETERMINED_RELATIVE_ERROR)
-            .then(|| primary.circuit.parse::<Circuit>().ok())
-            .flatten();
-        let unsupported_extension = |model: &&AggregatedModel| {
-            model.identifiable_count == 0
-                && match (model.median_aicc, primary.median_aicc) {
-                    (Some(aicc), Some(primary)) => aicc > primary,
-                    _ => false,
-                }
-                && match (model.circuit.parse::<Circuit>(), &primary_circuit) {
-                    (Ok(outer), Some(inner)) => extends(&outer, inner),
-                    _ => false,
-                }
-        };
-        let support = aggregate
-            .models
-            .iter()
-            .enumerate()
-            .filter(|(index, model)| {
-                *index == 0
-                    || accuracy.is_some_and(|accuracy| {
-                        model.seed_count > 0
-                            && model.certified_count > 0
-                            && model.parameters <= primary.parameters
-                            && model
-                                .best_fit_relative_rmse
-                                .is_some_and(|rmse| rmse <= accuracy)
-                    })
-                    || (accuracy.is_none()
-                        && model.seed_count > 0
-                        && model.certified_count > 0
-                        && !unsupported_extension(model)
-                        && match (model.median_aicc, best_aicc) {
-                            (Some(aicc), Some(best)) => aicc - best <= window,
-                            _ => false,
-                        })
-            })
-            .map(|(_, model)| model)
-            .collect::<Vec<_>>();
+        let support = support_set(aggregate, &criteria, accuracy);
         let topologies = support
             .iter()
             .map(|model| model.canonical.as_str())
@@ -448,5 +373,166 @@ impl ModelSetDecision {
             calibrated: false,
             note: "Descriptive state with explicit thresholds; no calibrated abstention operating point is frozen.".to_string(),
         }
+    }
+}
+
+/// The aggregate with the model selected at instrument accuracy, when there is
+/// one, moved to the front, and the accuracy that applies.
+fn accuracy_ordered<'a>(
+    aggregate: &'a AggregatedTop5,
+    criteria: &DecisionCriteria,
+) -> (Cow<'a, AggregatedTop5>, Option<f64>) {
+    let accuracy_index = criteria.accuracy_primary.as_ref().and_then(|(circuit, _)| {
+        aggregate
+            .models
+            .iter()
+            .position(|model| model.circuit == *circuit)
+    });
+    let accuracy = accuracy_index.and(criteria.accuracy_primary.as_ref().map(|(_, a)| *a));
+    match accuracy_index {
+        Some(index) if index > 0 => {
+            let mut copy = aggregate.clone();
+            let model = copy.models.remove(index);
+            copy.models.insert(0, model);
+            (Cow::Owned(copy), accuracy)
+        }
+        _ => (Cow::Borrowed(aggregate), accuracy),
+    }
+}
+
+/// The support set that every competition check reads: the primary (the
+/// first aggregated model) and the certified models within the support
+/// window of the best AICc, without the unsupported extensions of a
+/// determined primary. A model with essentially no support (a weak fifth
+/// model of the Top-5) neither vetoes the selection nor makes it look
+/// ambiguous. The aggregate must not be empty.
+fn support_set<'a>(
+    aggregate: &'a AggregatedTop5,
+    criteria: &DecisionCriteria,
+    accuracy: Option<f64>,
+) -> Vec<&'a AggregatedModel> {
+    let best_aicc = aggregate
+        .models
+        .iter()
+        .filter(|model| model.seed_count > 0)
+        .filter_map(|model| model.median_aicc)
+        .reduce(f64::min);
+    let window = criteria.topology_support_window.unwrap_or(f64::INFINITY);
+    let primary = &aggregate.models[0];
+    // A model that extends the primary (`R0-p(R1,C1)` or `R0-CPE1`
+    // beside `R0-C1`), fits worse and whose parameters the data do not
+    // identify is the primary plus unsupported structure. It offers no
+    // other explanation of the data, so it is not a competing topology.
+    // A non-nested model is one, whatever its parameter count. This
+    // holds only when the data determine the primary itself: a library
+    // circuit that approximates a process outside the library (a
+    // distributed or fractal element) fits as well, but loosely, and
+    // then its extensions are not safely set aside.
+    let primary_circuit = primary
+        .median_worst_relative_error
+        .is_some_and(|error| error <= DETERMINED_RELATIVE_ERROR)
+        .then(|| primary.circuit.parse::<Circuit>().ok())
+        .flatten();
+    let unsupported_extension = |model: &&AggregatedModel| {
+        model.identifiable_count == 0
+            && match (model.median_aicc, primary.median_aicc) {
+                (Some(aicc), Some(primary)) => aicc > primary,
+                _ => false,
+            }
+            && match (model.circuit.parse::<Circuit>(), &primary_circuit) {
+                (Ok(outer), Some(inner)) => extends(&outer, inner),
+                _ => false,
+            }
+    };
+    aggregate
+        .models
+        .iter()
+        .enumerate()
+        .filter(|(index, model)| {
+            *index == 0
+                || accuracy.is_some_and(|accuracy| {
+                    model.seed_count > 0
+                        && model.certified_count > 0
+                        && model.parameters <= primary.parameters
+                        && model
+                            .best_fit_relative_rmse
+                            .is_some_and(|rmse| rmse <= accuracy)
+                })
+                || (accuracy.is_none()
+                    && model.seed_count > 0
+                    && model.certified_count > 0
+                    && !unsupported_extension(model)
+                    && match (model.median_aicc, best_aicc) {
+                        (Some(aicc), Some(best)) => aicc - best <= window,
+                        _ => false,
+                    })
+        })
+        .map(|(_, model)| model)
+        .collect()
+}
+
+/// The competition conditions of the cascade, each evaluated on its own.
+///
+/// The cascade records only the first condition that holds; this block
+/// evaluates every one on the same support set, so that their co-occurrence
+/// can be counted. Reading it never changes the state.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CompetitionConditions {
+    /// Circuits of the support set, the primary first.
+    pub support_members: Vec<String>,
+    /// Distinct canonical topologies in the support set.
+    pub support_topologies: usize,
+    /// More than one supported topology.
+    pub competing_topologies: bool,
+    /// Several supported topologies whose held-out spread exceeds the limit
+    /// (`PredictionUnstable`).
+    pub prediction_spread_above_limit: bool,
+    /// The primary model is not identifiable (`ParametersNotIdentifiable`).
+    pub undetermined_primary: bool,
+    /// Several supported topologies, some identifiable and some not
+    /// (`TopologyDependent`).
+    pub mixed_identifiability: bool,
+    /// The residuals are serially correlated (`NoiseCorrelated`).
+    pub correlated_residuals: bool,
+}
+
+impl ModelSetDecision {
+    /// Evaluates every competition condition of the cascade on the same
+    /// support set. `None` for an empty aggregate, which the cascade stops
+    /// at `LibraryInsufficient` before any competition check.
+    pub fn competition_conditions(
+        aggregate: &AggregatedTop5,
+        support_prediction: Option<&Top5PredictionEnvelope>,
+        criteria: &DecisionCriteria,
+    ) -> Option<CompetitionConditions> {
+        let (aggregate, accuracy) = accuracy_ordered(aggregate, criteria);
+        let aggregate = aggregate.as_ref();
+        let primary = aggregate.models.first()?;
+        let support = support_set(aggregate, criteria, accuracy);
+        let support_topologies = support
+            .iter()
+            .map(|model| model.canonical.as_str())
+            .collect::<std::collections::BTreeSet<_>>()
+            .len();
+        let competing = support_topologies > 1;
+        let spread_above_limit = match (criteria.prediction_spread_limit, support_prediction) {
+            (Some(limit), Some(envelope)) => envelope
+                .max_relative_spread()
+                .is_some_and(|spread| spread > limit),
+            _ => false,
+        };
+        let identifiable_models = support
+            .iter()
+            .filter(|model| model.identifiable_count > 0)
+            .count();
+        Some(CompetitionConditions {
+            support_members: support.iter().map(|model| model.circuit.clone()).collect(),
+            support_topologies,
+            competing_topologies: competing,
+            prediction_spread_above_limit: competing && spread_above_limit,
+            undetermined_primary: primary.identifiable_count == 0,
+            mixed_identifiability: competing && identifiable_models < support.len(),
+            correlated_residuals: !criteria.residuals_independent,
+        })
     }
 }

@@ -27,7 +27,7 @@ pub use contract::{
     SCHEMA_VERSION,
 };
 pub use error::{ErrorCode, ErrorContext, TypedError};
-pub use model_set::decision_for_spectrum_with;
+pub use model_set::{competition_conditions_with, decision_for_spectrum_with};
 
 use crate::report::AnalysisReport;
 use eis_core::{commutative_signature, Circuit};

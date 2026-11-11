@@ -5,8 +5,8 @@
 //! budget of `report/model/mod.rs`.
 
 use super::analysis::{
-    AggregatedTop5, ConfidenceCriteria, ConfidenceSet, DecisionCriteria, ModelSetDecision,
-    SeedEvidence,
+    AggregatedTop5, CompetitionConditions, ConfidenceCriteria, ConfidenceSet, DecisionCriteria,
+    ModelSetDecision, SeedEvidence,
 };
 use super::ResultSchema;
 
@@ -65,6 +65,27 @@ pub fn decision_for_spectrum_with(
         criteria,
     );
     (confidence, decision)
+}
+
+/// Evaluates every competition condition of the cascade on a stored report,
+/// with the same support set, error-model flag and instrument-accuracy primary
+/// as `decision_for_spectrum_with`. It never refits and never reranks.
+pub fn competition_conditions_with(
+    report: &ResultSchema,
+    aggregate: &AggregatedTop5,
+    mut criteria: DecisionCriteria,
+) -> Option<CompetitionConditions> {
+    let prediction = report
+        .split
+        .as_ref()
+        .and_then(|split| split.support_prediction.as_ref());
+    criteria.residuals_independent = report.decision.residuals_independent.unwrap_or(true);
+    criteria.accuracy_primary = report
+        .decision
+        .accuracy_primary
+        .clone()
+        .zip(report.decision.instrument_accuracy);
+    ModelSetDecision::competition_conditions(aggregate, prediction, &criteria)
 }
 
 /// Adds the optional decision block to a the result contract report in place.

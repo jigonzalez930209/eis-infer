@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LAYERS = ROOT / "paper" / "evidence" / "review" / "stability_layers.json"
 OUT = ROOT / "paper" / "submission" / "GA_eis_infer.png"
 BLUE, ORANGE, INK, GREY = "#0072b2", "#d55e00", "#1b1b1b", "#7f7f7f"
-ROWS = (("selected circuit", "raw_rank_1"), ("supported set\n($\\Delta$AICc $\\leq$ 8)", "support_set"),
+ROWS = (("best-ranked circuit", "raw_rank_1"), ("support set\n($\\Delta$AICc $\\leq$ 8)", "support_set"),
         ("five best circuits", "raw_top5_set"))
 
 
@@ -48,7 +48,7 @@ def main() -> int:
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=1)
-    ax.set_title("Automated equivalent-circuit selection:\nthe winner is stable, the alternatives are not",
+    ax.set_title("Automated equivalent-circuit selection:\nthe winner is more stable than the alternatives",
                  fontsize=10, weight="bold", loc="left", pad=10)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=600, bbox_inches="tight", metadata={"Software": None})
