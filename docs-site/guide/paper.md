@@ -31,7 +31,7 @@ measurements the default ranking did not recover the schematic network
 
 | item | location in the repository |
 | --- | --- |
-| manuscript and supporting information | `paper/MANUSCRIPT.pdf`, `paper/SUPPLEMENT.pdf` |
+| manuscript and supplementary material | `paper/MANUSCRIPT.pdf`, `paper/SUPPLEMENT.pdf` |
 | every published number | `paper/results_registry.json` (index: `paper/FINAL_NUMBERS.md`) |
 | tables and figures, regenerated from evidence | `paper/tables/final/`, `paper/figures/final/` |
 | sealed-test protocols and opening records | `paper/protocols/`, `paper/manifests/` |
