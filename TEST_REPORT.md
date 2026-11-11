@@ -34,7 +34,7 @@ minutes).
 | path | content |
 | --- | --- |
 | `paper/MANUSCRIPT.pdf` | manuscript, five authors, PDF metadata naming the corresponding author |
-| `paper/SUPPLEMENT.pdf` | supporting information |
+| `paper/SUPPLEMENT.pdf` | supplementary material |
 | `paper/EIS-INFER-complete.pdf` | both in one file (`make complete`) |
 | `paper/tables/final/` | 12 tables regenerated from evidence |
 | `paper/figures/final/` | 10 figures (9 plus the case study) as SVG, PDF and PNG |

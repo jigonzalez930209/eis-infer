@@ -6,7 +6,7 @@ reproduction capsule.
 
 This repository is the paper release. It contains the Rust engine, the
 result and decision schemas, the method and data documentation, the
-manuscript, the supporting information, the canonical result registry and the
+manuscript, the supplementary material, the canonical result registry and the
 small artefacts needed to audit a published number.
 
 ## Dataset
@@ -90,7 +90,7 @@ elements are in `docs/DIFFUSION_ENGINE.md`.
 | --- | --- |
 | `paper/MANUSCRIPT.md` | manuscript source |
 | `paper/MANUSCRIPT.pdf` | compiled manuscript |
-| `paper/SUPPLEMENT.md` | supporting information |
+| `paper/SUPPLEMENT.md` | supplementary material |
 | `paper/SUPPLEMENT.pdf` | compiled supplement |
 | `paper/EIS-INFER-complete.pdf` | manuscript and supplement in one PDF (`make complete`) |
 | `paper/FINAL_NUMBERS.md` | human index of the published numbers |
