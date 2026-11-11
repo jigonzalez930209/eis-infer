@@ -17,9 +17,9 @@ the primary evidence.
 | R-DEV-CPR | Development certified positive relation | 86.5 % (2 551/2 950); 95 % CI 85.2–87.7 |
 | R-DEV-INCONCLUSIVE | Development inconclusive comparisons | 3.4 % (101/2 950); 95 % CI 2.8–4.1 |
 | R-HELD-COVERAGE | Held-out coverage | 100.0 % (80/80); 95 % CI 95.4–100.0 |
-| R-HELD-HISTORICAL | Held-out historical functional rule | 66.2 % (53/80); 95 % CI 55.4–75.7 |
-| R-HELD-CPR | Held-out certified positive relation | 56.2 % (45/80); 95 % CI 45.3–66.6 |
-| R-HELD-INCONCLUSIVE | Held-out inconclusive comparisons | 11.2 % (9/80); 95 % CI 6.0–20.0 |
+| R-HELD-HISTORICAL | Held-out historical functional rule | 66.3 % (53/80); 95 % CI 55.4–75.7 |
+| R-HELD-CPR | Held-out certified positive relation | 56.3 % (45/80); 95 % CI 45.3–66.6 |
+| R-HELD-INCONCLUSIVE | Held-out inconclusive comparisons | 11.3 % (9/80); 95 % CI 6.0–20.0 |
 | R-EXT-COVERAGE | External unlabeled coverage | 99.2 % (631/636); 95 % CI 98.2–99.7 |
 
 ## Identifiability
