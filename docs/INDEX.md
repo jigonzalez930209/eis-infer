@@ -70,7 +70,7 @@ CLI binary: `eis` (crate `eis-pipeline`, `src/main.rs`); subcommands `analyze`,
 | path | content |
 | --- | --- |
 | `paper/MANUSCRIPT.md` / `.pdf` | manuscript source and compiled PDF |
-| `paper/SUPPLEMENT.md` / `.pdf` | supporting information |
+| `paper/SUPPLEMENT.md` / `.pdf` | supplementary material |
 | `paper/complete.tex` | single-file LaTeX build (manuscript + supplement) |
 | `paper/tables/final/`, `paper/figures/final/` | final tables and figures, regenerated from evidence |
 | `paper/evidence/<study>/` | frozen evidence per study (`summary.json`, CSVs, READMEs) |

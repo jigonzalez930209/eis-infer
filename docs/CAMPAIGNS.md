@@ -43,7 +43,7 @@ summary is in `paper/evidence/`.
 disjoint sample. The four re-evaluation sets are pairwise disjoint. The sealed
 test and the physical-circuit test are the only prospective evaluations; their
 protocols are in `paper/protocols/test-4/` and `paper/protocols/test-5/`. The
-table and figure of each campaign are mapped in the Supporting Information
+table and figure of each campaign are mapped in the supplementary material
 (S14). The 100 × 20 stress test, the
 100 × 11 hard-case panel and the 300 × 11 design are different samples and are
 never pooled.

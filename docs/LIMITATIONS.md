@@ -21,9 +21,12 @@ evidence under `paper/evidence/`. The manuscript sections named are those of
   79/100 spectra and the raw Top-5 for 53/100; on the 300 × 11 design the
   canonical Top-1 is stable for 75.3 % (226/300) and the raw Top-5 for 53.3 %
   (160/300); on the 150 × 11 replication, 72.7 % (109/150) and 55.3 % (83/150).
-- Nearly every change between seeds is a candidate that one seed finds and
-  another does not; with the same candidate set the ranking almost never changes
-  (Section 3.3).
+- The instability is caused by the search (candidate generation and fitting),
+  not by the ranking criterion: with every seed fitting the union of candidates
+  the stable Top-1 rises from 79/100 to 94/100 and the support set from 58/100
+  to 75/100; the effective-AICc winner equals the nominal-AICc, effective-BIC
+  and nominal-BIC winners in 2 874, 2 993 and 2 902 of 3 300 runs
+  (`paper/evidence/review/`).
 - A stable selection is not an identifiable one: of the 80 `StableSelection`
   spectra of the 20-seed sample, 56 have a primary model with an undetermined
   parameter and 22 are topology-dependent (Section 3.7).
@@ -35,9 +38,9 @@ evidence under `paper/evidence/`. The manuscript sections named are those of
 - The external tools are controls, not a leaderboard. The element equations
   agree with `pyimpspec` on 160/160 vectors (maximum relative error 1.53e-15)
   and the same-topology fits agree with `pyimpspec`, `impedance.py` and AutoEIS.
-  The native-workflow row (129/147 against 11/147 canonical) covers a sample in
-  which AutoEIS cannot express the W, Wo, Ws and Gerischer families; it is not a
-  comparison of accuracy.
+  Each tool's own workflow, budget and speed are not compared: the tools search
+  different libraries and AutoEIS cannot express the W, Wo, Ws and Gerischer
+  families.
 - Sealed test (protocol, sample, gates and analysis code committed before the
   engine was built; opened once): on 200 in-library, KK-consistent synthetic
   spectra the Top-1 is the generating circuit for 78.0 % (156/200); `Resolved`
@@ -67,7 +70,7 @@ evidence under `paper/evidence/`. The manuscript sections named are those of
 - Any claim that an expert panel, multi-institutional validation or independent
   reproduction was completed.
 - "Equivalent-circuit selection is unstable in general": the instability was
-  measured with one engine and is mainly seed-dependent candidate discovery.
+  measured with one engine and is mainly seed-dependent search.
 - "The sealed test passed its original gates": the coverage gate for part U was
   amended before the opening, and under the original 90 % gate it fails.
 - "The sealed test covers a new measurement domain": every bank of M and U had
@@ -94,7 +97,7 @@ evidence under `paper/evidence/`. The manuscript sections named are those of
 | Minimum-RMSE ranking recovers fewer generating circuits | harmonised 147: 28/147 against 117/147 under AICc | the AICc reanalysis is post hoc and is reported as such |
 | Smaller start budgets change the answer | 512 / 128 / 32 starts: same Top-1 as 1 024 in 93.5 % / 84.0 % / 77.0 % of pairs | the fixed budget of 1 024 starts is kept; no adaptive rule |
 | Accuracy-aware policy removes real arcs | 80 clean battery spectra: applied to 25, removed an arc in 11 | the mode is off by default |
-| Calibrated intervals, universal abstention threshold, calibrated topology probability | not offered | the report states it (Supporting Information, S19) |
+| Calibrated intervals, universal abstention threshold, calibrated topology probability | not offered | the report states it (supplementary material, S19) |
 
 ## 4. Evaluation sets
 
@@ -152,4 +155,4 @@ Closed sets are never reused as confirmation.
 - a claim of journal acceptance or peer review.
 
 The campaign trees are regenerable from the committed inputs with the released
-engine; the reproduction map is in the Supporting Information (S14).
+engine; the reproduction map is in the supplementary material (S14).
