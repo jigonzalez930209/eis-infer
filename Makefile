@@ -3,7 +3,7 @@ PYTHON ?= python3
 # Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
 FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 
-.PHONY: smoke verify tables figures paper complete check checksums python-test python-develop docs docs-dev fast-suite
+.PHONY: smoke verify tables figures paper complete proposals check checksums python-test python-develop docs docs-dev fast-suite
 
 smoke:
 	$(PYTHON) scripts/paper/capsule.py
@@ -23,6 +23,11 @@ complete: paper
 	cd paper && if command -v tectonic >/dev/null; then tectonic complete.tex; \
 	else pdflatex -interaction=nonstopmode complete.tex >/dev/null && pdflatex -interaction=nonstopmode complete.tex >/dev/null \
 	&& rm -f complete.aux complete.log complete.out; fi && mv -f complete.pdf EIS-INFER-complete.pdf
+
+# Alternative versions of the paper under proposals/ (paper/ is never modified):
+# manuscript, supplement and a combined PDF for each, plus the sync check.
+proposals:
+	$(PYTHON) scripts/paper/proposals.py all
 
 check:
 	$(PYTHON) scripts/paper/verify.py

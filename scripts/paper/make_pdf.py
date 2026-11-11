@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -356,6 +357,24 @@ def main() -> int:
     parser.add_argument("--with-appendices", action="store_true")
     parser.add_argument("--supplement", action="store_true", help="number figures S1, S2, ...")
     parser.add_argument(
+        "--references",
+        type=Path,
+        default=None,
+        help="reference catalogue to number from (default paper/references.json)",
+    )
+    parser.add_argument(
+        "--captions",
+        type=Path,
+        default=None,
+        help="JSON {figure name: caption} replacing the default captions",
+    )
+    parser.add_argument(
+        "--title-source",
+        type=Path,
+        default=None,
+        help="manuscript whose title a supplement carries (default paper/MANUSCRIPT.md)",
+    )
+    parser.add_argument(
         "--tex",
         type=Path,
         default=None,
@@ -365,12 +384,15 @@ def main() -> int:
     source = registry_tokens.render(
         args.input.read_text(encoding="utf-8"), registry_tokens.load()
     )
-    source = references.render(source)
+    catalogue = references.load(args.references) if args.references else None
+    source = references.render(source, catalogue)
     title, author, body = convert(source)
     if "[[REFERENCES]]" in body:
-        reference_body = convert(references.bibliography())[2]
+        reference_body = convert(references.bibliography(catalogue))[2]
         body = body.replace("[[REFERENCES]]", reference_body)
-    for index, (name, caption) in enumerate(FIGURE_LIST, 1):
+    overrides = json.loads(args.captions.read_text(encoding="utf-8")) if args.captions else {}
+    figure_list = [(name, overrides.get(name, caption)) for name, caption in FIGURE_LIST]
+    for index, (name, caption) in enumerate(figure_list, 1):
         path = FIGURES / f"{name}.png"
         if not path.exists():
             continue
@@ -387,6 +409,7 @@ def main() -> int:
     # part of FIGURE_LIST. Until its image exists, a placeholder keeps the
     # numbering and the caption in place.
     case_name, case_caption = CASE_FIGURE
+    case_caption = overrides.get(case_name, case_caption)
     case_path = FIGURES / f"{case_name}.png"
     if case_path.exists():
         case_block = (
@@ -403,7 +426,7 @@ def main() -> int:
     center = [r"{\Large\bfseries %s}" % escape(title)]
     pdf_title = title
     if args.supplement:
-        manuscript = (ROOT / "paper" / "MANUSCRIPT.md").read_text(encoding="utf-8")
+        manuscript = (args.title_source or ROOT / "paper" / "MANUSCRIPT.md").read_text(encoding="utf-8")
         pdf_title = f"{title}: {manuscript.splitlines()[0].lstrip('# ').strip()}"
     if author:
         center.append(r"{\large %s}" % affiliated(author))
