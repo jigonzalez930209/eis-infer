@@ -45,9 +45,9 @@ identifiability of their parameters, with a reason for every abstention.
 We report the limits as results. The engine was judged in a sealed test whose
 protocol, sample, gates and analysis code were committed to the public repository
 before the engine was built, and which was opened once. Its measured parts come
-from banks already known in development, so it is a within-domain test. All decision
-gates passed, with one gate amended before the opening; under the original absolute
-coverage gate the test fails, and we say so: a model-set report was issued for
+from banks already known in development, so it is a within-domain test. Seven of its eight
+endpoints passed their gates as frozen; the eighth, report coverage on unseen
+measured spectra, failed its absolute gate, and we say so: a model-set report was issued for
 76 % of the unseen spectra of the banks used in development, below a 90 % target,
 and most of the rest were abstentions with a stated reason. A second sealed test,
 a prospective negative stress test rather than a performance validation, ran the
