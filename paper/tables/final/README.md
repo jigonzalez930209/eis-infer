@@ -5,7 +5,7 @@
 
 | table | sha256 | bytes |
 | --- | --- | ---: |
-| `table01_datasets.md` | `177e1b817f23884f…` | 1325 |
+| `table01_datasets.md` | `5ed98d74344aa1f8…` | 1325 |
 | `table02_configuration.md` | `c43803fa150fa590…` | 769 |
 | `table03_evaluation_sets.md` | `8ba089ef0f342ccb…` | 910 |
 | `table04_stability.md` | `0bfbcbfb504b23bf…` | 596 |
@@ -14,6 +14,6 @@
 | `table07_confirmations.md` | `a6a56b701147d582…` | 920 |
 | `table08_identifiability.md` | `6aaf2425fbad35cd…` | 462 |
 | `table09_drt.md` | `0e544d6ddb28d44f…` | 456 |
-| `table10_external.md` | `ca088fd0e4568b79…` | 608 |
+| `table10_external.md` | `ba2b00659e49efc0…` | 509 |
 | `table11_sensitivity.md` | `bf29985f8cae200b…` | 894 |
 | `table12_claims.md` | `4c074d5cc9907342…` | 2272 |

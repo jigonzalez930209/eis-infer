@@ -32,4 +32,4 @@
 | `wisconsin-panasonic` | final_test | 2 |
 
 The bank composition of re-evaluation sets B and C;
-the development banks are listed in Supporting Information S2.
+the development banks are listed in supplementary material S2.

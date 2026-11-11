@@ -13,7 +13,7 @@
 | Seed-stable canonical topology | `R-SEED-CANONICAL` | 75.0 % (75/100) | seed_stability | certified |
 | Seed-stable canonical top-1 | `R-SEED-TOP1` | 70.0 % (70/100) | seed_stability | certified |
 | Development certified positive relation | `R-DEV-CPR` | 86.5 % (2 551/2 950) | development | certified |
-| Held-out certified positive relation | `R-HELD-CPR` | 56.2 % (45/80) | internal_held_out | certified |
+| Held-out certified positive relation | `R-HELD-CPR` | 56.3 % (45/80) | internal_held_out | certified |
 | Sealed test, Top-1 truth, in-library KK-consistent synthetic spectra | `R-T4-E1-ENGINE` | 78.0 % (156/200) | sealed-test | certified |
 | Sealed test, canonical Top-1 identical in 11 seeds | `R-T4-E2-ENGINE` | 43/60 | sealed-test | certified |
 | Sealed test, precision of Resolved on in-library KK-consistent synthetic spectra | `R-T4-E3` | 90.8 % (59/65) | sealed-test | certified |
