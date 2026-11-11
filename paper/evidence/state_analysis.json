@@ -10,16 +10,16 @@
         "resolved": 16
       }
     },
-    "measured development": {
-      "runs": 2457,
+    "noise-free and generated development": {
+      "runs": 804,
       "engine_states": {
-        "data_invalid": 53,
-        "library_insufficient": 276,
-        "parameters_not_identifiable": 945,
-        "topology_dependent": 881,
-        "predictively_equivalent": 76,
-        "noise_correlated": 33,
-        "resolved": 193
+        "data_invalid": 6,
+        "library_insufficient": 275,
+        "parameters_not_identifiable": 283,
+        "topology_dependent": 48,
+        "predictively_equivalent": 41,
+        "noise_correlated": 2,
+        "resolved": 149
       }
     },
     "external": {
@@ -42,6 +42,18 @@
         "predictively_equivalent": 18,
         "noise_correlated": 2,
         "resolved": 245
+      }
+    },
+    "measured development": {
+      "runs": 1653,
+      "engine_states": {
+        "data_invalid": 47,
+        "library_insufficient": 1,
+        "parameters_not_identifiable": 662,
+        "topology_dependent": 833,
+        "predictively_equivalent": 35,
+        "noise_correlated": 31,
+        "resolved": 44
       }
     },
     "re-evaluation sets": {

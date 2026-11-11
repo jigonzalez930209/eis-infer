@@ -1,0 +1,58 @@
+{
+  "critical_100x20": {
+    "change_causes": {
+      "not_certified": 349,
+      "not_generated": 1920,
+      "ranked_lower": 819
+    },
+    "ordered_pairs_with_a_change": 3088,
+    "spectra": 100,
+    "stable": {
+      "raw_rank_1": 79,
+      "raw_rank_2": 74,
+      "raw_rank_3": 71,
+      "raw_rank_4": 51,
+      "raw_rank_5": 46,
+      "raw_top5_set": 53,
+      "selected": 83,
+      "support_set": 58
+    }
+  },
+  "critical_100x20_fixed_union_pool": {
+    "change_causes": {
+      "not_certified": 484,
+      "ranked_lower": 286
+    },
+    "ordered_pairs_with_a_change": 770,
+    "spectra": 100,
+    "stable": {
+      "raw_rank_1": 94,
+      "raw_rank_2": 90,
+      "raw_rank_3": 83,
+      "raw_rank_4": 62,
+      "raw_rank_5": 53,
+      "raw_top5_set": 66,
+      "selected": 95,
+      "support_set": 75
+    }
+  },
+  "design_300x11": {
+    "change_causes": {
+      "not_certified": 1607,
+      "not_generated": 1623,
+      "ranked_lower": 764
+    },
+    "ordered_pairs_with_a_change": 3994,
+    "spectra": 300,
+    "stable": {
+      "raw_rank_1": 215,
+      "raw_rank_2": 184,
+      "raw_rank_3": 166,
+      "raw_rank_4": 156,
+      "raw_rank_5": 139,
+      "raw_top5_set": 143,
+      "selected": 222,
+      "support_set": 158
+    }
+  }
+}

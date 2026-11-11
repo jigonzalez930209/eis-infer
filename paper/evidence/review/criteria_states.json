@@ -1,0 +1,35 @@
+{
+  "runs": 3300,
+  "ranking_criterion_agreement_with_effective_aicc": {
+    "nominal_aicc_same_winner": 2874,
+    "effective_bic_same_winner": 2993,
+    "nominal_bic_same_winner": 2902
+  },
+  "validity_condition_cooccurrence_on_valid_runs": {
+    "competing_topologies+mixed_identifiability": 882,
+    "competing_topologies+undetermined_primary": 582,
+    "competing_topologies+correlated_residuals+mixed_identifiability": 577,
+    "competing_topologies+correlated_residuals+undetermined_primary": 236,
+    "competing_topologies+mixed_identifiability+undetermined_primary": 225,
+    "undetermined_primary": 122,
+    "competing_topologies+correlated_residuals+mixed_identifiability+undetermined_primary": 116,
+    "none": 58,
+    "correlated_residuals+undetermined_primary": 48,
+    "competing_topologies": 42,
+    "competing_topologies+correlated_residuals": 21,
+    "correlated_residuals": 3
+  },
+  "resolved_by_support_window": {
+    "2.0": 786,
+    "4.0": 195,
+    "8.0": 58,
+    "12.0": 43,
+    "16.0": 41
+  },
+  "window8_recomputed_vs_engine": {
+    "engine=False,recomputed=False": 2863,
+    "engine=True,recomputed=False": 379,
+    "engine=True,recomputed=True": 58
+  },
+  "note": "Conditions and windows recomputed from stored fields; the support set of the engine also sets aside unsupported extensions of a determined primary, which this recomputation does not."
+}
