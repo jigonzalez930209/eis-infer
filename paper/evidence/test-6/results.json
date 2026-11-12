@@ -1,0 +1,4972 @@
+{
+  "test": "test-6",
+  "opened_at": "2026-11-12T01:36:02+00:00",
+  "closed_at": "2026-11-12T02:07:20+00:00",
+  "wall_seconds": {
+    "engine": 759.4,
+    "comparator": 1110.6
+  },
+  "passes": false,
+  "engine": {
+    "gates": {
+      "Q1_top1_class": {
+        "value": {
+          "k": 4,
+          "n": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.16818032970623614,
+            0.6873262302663417
+          ]
+        },
+        "gate": ">= 0.75",
+        "pass": false
+      },
+      "Q2_top5_class": {
+        "value": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9,
+          "wilson95": [
+            0.5958499732047615,
+            0.9821237869049271
+          ]
+        },
+        "gate": ">= 0.9",
+        "pass": true
+      },
+      "Q3_false_certainty": {
+        "value": 1,
+        "gate": "0",
+        "pass": false
+      },
+      "Q4_noise_free": {
+        "value": 0,
+        "gate": "0",
+        "pass": true
+      }
+    },
+    "passes": false,
+    "secondary": {
+      "top1_canonical_gated": {
+        "k": 2,
+        "n": 10,
+        "rate": 0.2,
+        "wilson95": [
+          0.05668215145437519,
+          0.5098375284633583
+        ]
+      },
+      "by_population": {
+        "L1": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_class": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson95": [
+              0.15003898915214947,
+              0.8499610108478506
+            ]
+          },
+          "top5_class": {
+            "k": 3,
+            "n": 4,
+            "rate": 0.75,
+            "wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          }
+        },
+        "L2": {
+          "top1_canonical": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "top1_class": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "top5_class": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "resolved": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson95": [
+              0.15003898915214947,
+              0.8499610108478506
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 3,
+            "n": 4,
+            "rate": 0.75,
+            "wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson95": [
+              0.15003898915214947,
+              0.8499610108478506
+            ]
+          }
+        },
+        "L3": {
+          "top1_canonical": {
+            "k": 1,
+            "n": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "top1_class": {
+            "k": 1,
+            "n": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "top5_class": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          }
+        },
+        "L4": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_class": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top5_class": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          }
+        },
+        "L5": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "top1_class": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "top5_class": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 1,
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          }
+        },
+        "L6": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "top1_class": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "top5_class": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          }
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "p_r1_c1",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "R0-L0",
+        "state": "stable_selection",
+        "resolved": true,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-L0",
+          "R0-L0-p(R1,CPE1)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+        ],
+        "false_certainty": true,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0005079990895686873,
+          "residual_runs_z": 1.3858881481819407
+        },
+        "accuracy_rule_applied": true,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 23.287894914867227,
+            "std_error": 0.0036566739492705216,
+            "ci95": [
+              23.280727833926658,
+              23.295061995807796
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "L0": {
+            "name": "L0",
+            "value": 8.139610359056495e-07,
+            "std_error": 2.5267303129906857e-08,
+            "ci95": [
+              7.644371217710321e-07,
+              8.634849500402669e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "p_r1_c2",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "R0-p(R1,C1)",
+        "state": "stable_selection",
+        "resolved": true,
+        "top1_canonical": true,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "R0-p(R1,C1)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.000695567360663373,
+          "residual_runs_z": -0.3733010715877043
+        },
+        "accuracy_rule_applied": true,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 14.979096375852588,
+            "std_error": 0.6519427589532966,
+            "ci95": [
+              13.701288568304127,
+              16.25690418340105
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "C1"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 8.450280525869797,
+            "std_error": 0.6509048027681122,
+            "ci95": [
+              7.174507112444297,
+              9.726053939295296
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "C1"
+            ]
+          },
+          "C1": {
+            "name": "C1",
+            "value": 3.307440063022968e-08,
+            "std_error": 5.1143914076306065e-09,
+            "ci95": [
+              2.305019347127369e-08,
+              4.309860778918567e-08
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "R1"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 11
+      },
+      {
+        "id": "p_r1_c3",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "R0-L0-p(R1,C1)-p(R2,C2)",
+        "state": "topology_dependent",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-L0-p(R1,C1)-p(R2,C2)",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)",
+          "R0-L0-p(R1,CPE1)",
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+          "R0-L0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0023445632648422953,
+          "residual_runs_z": -4.213833958576429
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 2.166335714229996,
+            "std_error": 0.09457260811848063,
+            "ci95": [
+              1.980973402317774,
+              2.351698026142218
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "C1"
+            ]
+          },
+          "L0": {
+            "name": "L0",
+            "value": 2.8929924625086107e-06,
+            "std_error": 9.636671648471735e-08,
+            "ci95": [
+              2.704113698198565e-06,
+              3.0818712268186566e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 21.015724563854704,
+            "std_error": 0.09297163277903162,
+            "ci95": [
+              20.833500163607802,
+              21.197948964101606
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "C1"
+            ]
+          },
+          "C1": {
+            "name": "C1",
+            "value": 1.0382428940971338e-07,
+            "std_error": 9.419499604309486e-10,
+            "ci95": [
+              1.0197806748726872e-07,
+              1.0567051133215803e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "R1"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 0.19742523864910097,
+            "std_error": 0.015403967044302162,
+            "ci95": [
+              0.16723346324226873,
+              0.2276170140559332
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C2": {
+            "name": "C2",
+            "value": 0.0013640151420956416,
+            "std_error": 0.0002990565731417897,
+            "ci95": [
+              0.0007778642587377338,
+              0.0019501660254535493
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "p_r1_c4",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+          "R0-L0-p(R1,C1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0024364338880807812,
+          "residual_runs_z": 0.7377393321668565
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 2.8500457568041356e-06,
+            "std_error": 4.270589206449078e-08,
+            "ci95": [
+              2.7663422083577337e-06,
+              2.9337493052505375e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 3.265374281434949,
+            "std_error": 0.05690010500593139,
+            "ci95": [
+              3.1538500756233234,
+              3.376898487246575
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 0.4317103034435422,
+            "std_error": 0.6394094554377773,
+            "ci95": [
+              -0.8215322292145012,
+              1.6849528361015857
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "CPE1.n",
+              "CPE2.Q"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.410656830359964e-07,
+            "std_error": 4.7364865528159203e-07,
+            "ci95": [
+              -5.872856813159239e-07,
+              1.2694170473879167e-06
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.292468521817921,
+            "std_error": 0.21806258606848264,
+            "ci95": [
+              0.8650658531236951,
+              1.7198711905121469
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "CPE1.Q",
+              "CPE2.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 13.508648814516635,
+            "std_error": 9.423384464185139,
+            "ci95": [
+              -4.961184735286237,
+              31.978482364319504
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.n",
+              "R3",
+              "CPE3.Q"
+            ]
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 6.765547889406489e-07,
+            "std_error": 1.791995697254197e-07,
+            "ci95": [
+              3.2532363227882636e-07,
+              1.0277859456024715e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "R1",
+              "CPE1.n"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.0636856984588494,
+            "std_error": 0.07117018057037529,
+            "ci95": [
+              0.9241921445409138,
+              1.203179252376785
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "R3"
+            ]
+          },
+          "R3": {
+            "name": "R3",
+            "value": 6.361916617322419,
+            "std_error": 8.918232522467235,
+            "ci95": [
+              -11.117819126713364,
+              23.8416523613582
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "CPE2.n",
+              "CPE3.Q"
+            ]
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 6.7072821750058915e-06,
+            "std_error": 1.263655138121079e-05,
+            "ci95": [
+              -1.8060358532167256e-05,
+              3.147492288217904e-05
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "R3"
+            ]
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 0.9752317484989012,
+            "std_error": 0.011954266581452985,
+            "ci95": [
+              0.9518013859992533,
+              0.998662110998549
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330",
+        "population": "L3",
+        "constructed": "R0-p(R1,C1)-p(R2,C2)",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": true,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "R0-p(R1,C1)-p(R2,C2)",
+          "R0-p(R1,CPE1)-p(R2,C2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.01913758476513543,
+          "residual_runs_z": 0.6844881834038513
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 323.92832573524197,
+            "std_error": 2.901479070473816,
+            "ci95": [
+              318.2414267571133,
+              329.61522471337065
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 3267.1765248308634,
+            "std_error": 14.881141458376241,
+            "ci95": [
+              3238.009487572446,
+              3296.343562089281
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C1": {
+            "name": "C1",
+            "value": 9.079531779094417e-09,
+            "std_error": 5.27744727741851e-11,
+            "ci95": [
+              8.976093812457015e-09,
+              9.182969745731819e-09
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 3255.6872447173587,
+            "std_error": 29.202745925712296,
+            "ci95": [
+              3198.4498627029625,
+              3312.924626731755
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C2": {
+            "name": "C2",
+            "value": 9.906506107831619e-07,
+            "std_error": 1.9687498241931932e-08,
+            "ci95": [
+              9.520631142289753e-07,
+              1.0292381073373485e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 11
+      },
+      {
+        "id": "r1-c1",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "R0-CPE1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "R0-CPE1",
+          "R0-p(R1,CPE1)",
+          "R0-p(R1,C1)-p(R2,C2)",
+          "R0-p(CPE1,R1-W1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.04326957864283755,
+          "residual_runs_z": 1.6550155659032773
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 15.336115890395742,
+            "std_error": 12.220824898886347,
+            "ci95": [
+              -8.616700911421496,
+              39.28893269221298
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.2065001198223685e-09,
+            "std_error": 3.8679697935027744e-11,
+            "ci95": [
+              3.130687911869714e-09,
+              3.282312327775023e-09
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9946842001920954,
+            "std_error": 0.0014235111022541803,
+            "ci95": [
+              0.9918941184316772,
+              0.9974742819525135
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 10
+      },
+      {
+        "id": "r1-c2",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+          "R0-p(R1,C1)",
+          "R0-p(R1,CPE1)",
+          "R0-p(CPE1,R1-W1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.031049718814760447,
+          "residual_runs_z": -0.9032824167538737
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.43434948175754,
+            "std_error": 36.828053254649035,
+            "ci95": [
+              -47.74863489735458,
+              96.61733386086965
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "Wo1.R",
+              "Wo1.tau"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 327.07640213545307,
+            "std_error": 469.93259650203584,
+            "ci95": [
+              -593.9914870085372,
+              1248.1442912794432
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 2.833116985756593e-07,
+            "std_error": 2.4908531682537857e-07,
+            "ci95": [
+              -2.0489552240208267e-07,
+              7.715189195534012e-07
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9999999970042674,
+            "std_error": 2.7227136240396823e-07,
+            "ci95": [
+              0.9999994633523971,
+              1.0000005306561377
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 3963249.5955914496,
+            "std_error": 926489441.7537497,
+            "ci95": [
+              -1811956056.2417579,
+              1819882555.432941
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE3.Q",
+              "CPE3.n"
+            ]
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 2.6609184961618578e-08,
+            "std_error": 9.23829762226747e-08,
+            "ci95": [
+              -1.5446144843482381e-07,
+              2.07679818358061e-07
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.n"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.4751292397520617,
+            "std_error": 0.8399590021954182,
+            "ci95": [
+              -0.17119040455095802,
+              3.1214488840550816
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "R3": {
+            "name": "R3",
+            "value": 184261632495455.34,
+            "std_error": 1707679381.6402578,
+            "ci95": [
+              184258285443867.34,
+              184264979547043.34
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 1.0734572112929793e-11,
+            "std_error": 3.940830141619293e-11,
+            "ci95": [
+              -6.650569866280834e-11,
+              8.797484288866794e-11
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "CPE3.n"
+            ]
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 3.427435630761329,
+            "std_error": 2.1388734654024657,
+            "ci95": [
+              -0.7647563614275037,
+              7.619627622950162
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "CPE3.Q"
+            ]
+          },
+          "Wo1.R": {
+            "name": "Wo1.R",
+            "value": 0.44735029310018704,
+            "std_error": 109.97146212543342,
+            "ci95": [
+              -215.0967154727493,
+              215.99141605894968
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "Wo1.tau"
+            ]
+          },
+          "Wo1.tau": {
+            "name": "Wo1.tau",
+            "value": 4.562911744660911e-09,
+            "std_error": 1.1216939802705766e-06,
+            "ci95": [
+              -2.1939572895856695e-06,
+              2.203083113074991e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "Wo1.R"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-c3",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+          "R0-CPE1",
+          "R0-p(R1,CPE1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.02984690694869877,
+          "residual_runs_z": -1.279409196336576
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 23.941607751899145,
+            "std_error": 0.33539756010801497,
+            "ci95": [
+              23.284228534087436,
+              24.598986969710854
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 6903.665072060523,
+            "std_error": 1820.4956626175792,
+            "ci95": [
+              3335.4935733300676,
+              10471.836570790978
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.0625776597716598e-11,
+            "std_error": 1.4866997894704136e-11,
+            "ci95": [
+              -1.8513539275903505e-11,
+              3.97650924713367e-11
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 3.319522490011152,
+            "std_error": 0.27617699040228527,
+            "ci95": [
+              2.778215588822673,
+              3.860829391199631
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 10773.787585054255,
+            "std_error": 2187.7941547542464,
+            "ci95": [
+              6485.711041735932,
+              15061.864128372577
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.3740391841622982e-07,
+            "std_error": 2.661445275697737e-08,
+            "ci95": [
+              8.523959101255418e-08,
+              1.8956824581990546e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.7279864176018738,
+            "std_error": 0.06318835088735247,
+            "ci95": [
+              1.604137249862663,
+              1.8518355853410846
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R3": {
+            "name": "R3",
+            "value": 1852918025056438.2,
+            "std_error": 8361894379.386819,
+            "ci95": [
+              1852901635743454.8,
+              1852934414369421.8
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 1.0150958417349142e-07,
+            "std_error": 9.53119180410979e-10,
+            "ci95": [
+              9.96414705798859e-08,
+              1.0337769776709694e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 0.9954968295805924,
+            "std_error": 0.0010588253898169923,
+            "ci95": [
+              0.9934215318165511,
+              0.9975721273446336
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "W1": {
+            "name": "W1",
+            "value": 6.272071776771146e-12,
+            "std_error": 6.556242627664313e-13,
+            "ci95": [
+              4.98704822174894e-12,
+              7.55709533179335e-12
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-c4",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "L0-R0-CPE1",
+        "state": "topology_dependent",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "L0-R0-CPE1",
+          "L0-R0-p(R1,CPE1)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+          "R0-CPE1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.016810296546821483,
+          "residual_runs_z": 1.1564149772047425
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 2.692299255055468e-06,
+            "std_error": 3.895339300527083e-07,
+            "ci95": [
+              1.92881275215216e-06,
+              3.455785757958776e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 23.84960953863381,
+            "std_error": 0.11527442022854541,
+            "ci95": [
+              23.62367167498586,
+              24.07554740228176
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 9.550216410719413e-07,
+            "std_error": 5.734669716267225e-09,
+            "ci95": [
+              9.437816884280576e-07,
+              9.66261593715825e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9944716755555096,
+            "std_error": 0.000865556234744965,
+            "ci95": [
+              0.9927751853354095,
+              0.9961681657756097
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 11
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5",
+        "population": "L5",
+        "constructed": "R0-p(C1,L1)-p(R2,C2)",
+        "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.011915800422829009,
+          "residual_runs_z": 1.7146428199482247
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 223.31127747655523,
+            "std_error": 0.9136649565295003,
+            "ci95": [
+              221.52049416175743,
+              225.10206079135304
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 4.7114779136942,
+            "std_error": 0.9860447102680615,
+            "ci95": [
+              2.7788302815687995,
+              6.6441255458196
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.68948396595942e-10,
+            "std_error": 1.3787476606714562e-10,
+            "ci95": [
+              -1.012861448956634e-10,
+              4.3918293808754735e-10
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.7119525439833903,
+            "std_error": 0.0768595720266039,
+            "ci95": [
+              1.5613077828112467,
+              1.8625973051555338
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 6794.051884995608,
+            "std_error": 22.774237260427633,
+            "ci95": [
+              6749.41437996517,
+              6838.689390026046
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.0045235740235794e-07,
+            "std_error": 1.7204524293932333e-09,
+            "ci95": [
+              9.70802706407472e-08,
+              1.0382444416396868e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.n"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 0.9965165930529124,
+            "std_error": 0.0019384553446859481,
+            "ci95": [
+              0.9927172205773279,
+              1.0003159655284968
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "W1": {
+            "name": "W1",
+            "value": 79.82760438178535,
+            "std_error": 85.03924326949432,
+            "ci95": [
+              -86.84931242642351,
+              246.5045211899942
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5_250KHza5000",
+        "population": "L5",
+        "constructed": "R0-p(C1,L1)-p(R2,C2)",
+        "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,C1)-p(R2,C2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.004651944552525058,
+          "residual_runs_z": -3.172470389643939
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 3.004021051858525e-06,
+            "std_error": 2.3647931105040428e-07,
+            "ci95": [
+              2.5405216021997324e-06,
+              3.4675205015173173e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 223.39701864009976,
+            "std_error": 0.21374518815984908,
+            "ci95": [
+              222.97807807130644,
+              223.81595920889308
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 6.896821290672247,
+            "std_error": 1.5345272219669202,
+            "ci95": [
+              3.8891479356170837,
+              9.90449464572741
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 4.156345823967955e-09,
+            "std_error": 3.0151944230480667e-09,
+            "ci95": [
+              -1.7534352452062557e-09,
+              1.0066126893142165e-08
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.3722342130037948,
+            "std_error": 0.0652084312579521,
+            "ci95": [
+              1.2444256877382087,
+              1.5000427382693808
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 4.30230272227712,
+            "std_error": 0.781985482165361,
+            "ci95": [
+              2.7696111772330125,
+              5.834994267321227
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.16001848661742e-10,
+            "std_error": 1.6302778138193813e-11,
+            "ci95": [
+              8.404840351088213e-11,
+              1.4795529381260188e-10
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.7659841500446818,
+            "std_error": 0.02476602854737886,
+            "ci95": [
+              1.7174427340918192,
+              1.8145255659975443
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R3": {
+            "name": "R3",
+            "value": 3912.724753932558,
+            "std_error": 275.63004220283887,
+            "ci95": [
+              3372.489871214994,
+              4452.959636650122
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 6.541702563468297e-08,
+            "std_error": 3.2281802769109026e-09,
+            "ci95": [
+              5.90897922919376e-08,
+              7.174425897742834e-08
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE3.n"
+            ]
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 1.0366035789585981,
+            "std_error": 0.004694016829045378,
+            "ci95": [
+              1.0274033059736691,
+              1.045803851943527
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE3.Q"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5_500KHz",
+        "population": "L5",
+        "constructed": "R0-p(C1,L1)-p(R2,C2)",
+        "selected": "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+          "R0-L0-p(R1,C1)-p(R2,C2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.01395677510492324,
+          "residual_runs_z": -0.603053454834441
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 220.06431872387705,
+            "std_error": 0.8428362987452981,
+            "ci95": [
+              218.41235957833626,
+              221.71627786941784
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "L0": {
+            "name": "L0",
+            "value": 4.773945103741202e-06,
+            "std_error": 4.943773531847506e-07,
+            "ci95": [
+              3.8049654914990907e-06,
+              5.7429247159833134e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 10.568982244268007,
+            "std_error": 1.145436609029075,
+            "ci95": [
+              8.323926490571019,
+              12.814037997964995
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C1": {
+            "name": "C1",
+            "value": 3.2172111786386304e-07,
+            "std_error": 7.620669669808433e-08,
+            "ci95": [
+              1.7235599233561776e-07,
+              4.7108624339210833e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 4877.281880075719,
+            "std_error": 3008.004266131414,
+            "ci95": [
+              -1018.4064815418533,
+              10772.97024169329
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "C2",
+              "R3",
+              "C3"
+            ]
+          },
+          "C2": {
+            "name": "C2",
+            "value": 1.2107108974528234e-07,
+            "std_error": 5.996838729992489e-08,
+            "ci95": [
+              3.5330506374295543e-09,
+              2.3860912885313514e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "R3",
+              "C3"
+            ]
+          },
+          "R3": {
+            "name": "R3",
+            "value": 1877.1445532361302,
+            "std_error": 3003.798894006901,
+            "ci95": [
+              -4010.3012790173952,
+              7764.590385489656
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "C2",
+              "C3"
+            ]
+          },
+          "C3": {
+            "name": "C3",
+            "value": 4.816315405169387e-07,
+            "std_error": 9.523899178276649e-07,
+            "ci95": [
+              -1.3850526984252845e-06,
+              2.348315779459162e-06
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "C2",
+              "R3"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l1",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(R1,C1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(R1,C1)",
+          "R0-Ws1",
+          "R0-G1",
+          "R0-p(R1,W1)",
+          "R0-L0-p(R1,C1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.020556629622259095,
+          "residual_runs_z": -0.5610330087428953
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 0.0002459838037156145,
+            "std_error": 4.286216141266552e-06,
+            "ci95": [
+              0.00023758282007873204,
+              0.0002543847873524969
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 25.009859450917844,
+            "std_error": 0.20481325534950276,
+            "ci95": [
+              24.60842547043282,
+              25.411293431402868
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C1": {
+            "name": "C1",
+            "value": 1.705275889223787e-09,
+            "std_error": 2.3087750828967583e-09,
+            "ci95": [
+              -2.8199232732538595e-09,
+              6.230475051701433e-09
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l4_1kHz_-_500KHz",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(CPE1,R1-p(R2,L1))",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(CPE1,R1-p(R2,L1))",
+          "R0-L0-p(R1,CPE1)",
+          "R0-L0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.022892373152838957,
+          "residual_runs_z": -1.705998332707987
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.70255452786387,
+            "std_error": 0.3129845835943353,
+            "ci95": [
+              24.089104744018975,
+              25.316004311708767
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.1031056344356422e-08,
+            "std_error": 1.147191996361731e-08,
+            "ci95": [
+              -1.1453906784333507e-08,
+              3.351601947304635e-08
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n",
+              "R2"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.3640173399618785,
+            "std_error": 0.08687738330560071,
+            "ci95": [
+              1.193737668682901,
+              1.5342970112408558
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "R2"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 1.7636696340612423,
+            "std_error": 0.47940518192147646,
+            "ci95": [
+              0.8240354774951485,
+              2.703303790627336
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 7.139899176863555,
+            "std_error": 1.6945038818304943,
+            "ci95": [
+              3.818671568475786,
+              10.461126785251324
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "CPE1.n"
+            ]
+          },
+          "L1": {
+            "name": "L1",
+            "value": 4.527512135161715e-05,
+            "std_error": 7.737518983018518e-06,
+            "ci95": [
+              3.010958414490086e-05,
+              6.044065855833345e-05
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l4_5kHz_-_100KHz_100pts",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(CPE1,R1-p(R2,L1))",
+        "state": "topology_dependent",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(CPE1,R1-p(R2,L1))",
+          "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)",
+          "R0-p(R1,CPE1)-W1",
+          "R0-p(CPE1,R1-W1)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.028402846781790763,
+          "residual_runs_z": -7.77836097105034
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.747149548888547,
+            "std_error": 0.04616495440589774,
+            "ci95": [
+              24.65666623825299,
+              24.837632859524106
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.0647519557156805e-08,
+            "std_error": 4.01108530825608e-09,
+            "ci95": [
+              2.278579235297489e-08,
+              3.850924676133872e-08
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n",
+              "R2"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.2786206893699672,
+            "std_error": 0.010963116816015467,
+            "ci95": [
+              1.2571329804105769,
+              1.3001083983293575
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "R2"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 1.7244803647364466,
+            "std_error": 0.06571846713503555,
+            "ci95": [
+              1.595672169151777,
+              1.8532885603211162
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 9.061496165729887,
+            "std_error": 0.341139818431409,
+            "ci95": [
+              8.392862121604326,
+              9.730130209855448
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "CPE1.n"
+            ]
+          },
+          "L1": {
+            "name": "L1",
+            "value": 4.4983822387055115e-05,
+            "std_error": 6.876481185993901e-07,
+            "ci95": [
+              4.3636032074600314e-05,
+              4.6331612699509916e-05
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l4",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(CPE1,R1-W1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(CPE1,R1-W1)",
+          "R0-L0-p(R1,CPE1)",
+          "R0-p(R1,CPE1)-W1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.017608311202828797,
+          "residual_runs_z": 0.13359602173960197
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.13911260671128,
+            "std_error": 0.38474415501607945,
+            "ci95": [
+              23.385014062879762,
+              24.893211150542797
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.1776909964209388e-10,
+            "std_error": 5.4518790423321125e-11,
+            "ci95": [
+              1.091227041238448e-11,
+              2.246259288718033e-10
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.7729682565502374,
+            "std_error": 0.04244382567764474,
+            "ci95": [
+              1.6897783582220536,
+              1.8561581548784212
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 3.1562896527205386,
+            "std_error": 0.3801402093314075,
+            "ci95": [
+              2.41121484243098,
+              3.9013644630100974
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "W1": {
+            "name": "W1",
+            "value": 1.699284212538174e-12,
+            "std_error": 1.7535654521429331e-12,
+            "ci95": [
+              -1.7377040736619749e-12,
+              5.136272498738323e-12
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r23-22+-10",
+        "population": "L6",
+        "constructed": null,
+        "selected": "L0-R0",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "L0-R0",
+          "L0-R0-p(R1,CPE1)",
+          "L0-R0-C0",
+          "L0-R0-p(R1,C0)",
+          "L0-R0-CPE0"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0005769641972948934,
+          "residual_runs_z": -1.8457541070779382
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 2.2001204680849096e-06,
+            "std_error": 2.689776888049554e-08,
+            "ci95": [
+              2.1474008410791382e-06,
+              2.252840095090681e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 23.11949972730487,
+            "std_error": 0.0038883419822397388,
+            "ci95": [
+              23.11187857701968,
+              23.12712087759006
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r3-p_r5_c4_-p_r2_c3",
+        "population": "L3",
+        "constructed": "R0-p(R1,C1)-p(R2,C2)",
+        "selected": "R0-L0-p(R1,CPE1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-L0-p(R1,CPE1)",
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0031963509914903943,
+          "residual_runs_z": 1.7719433408277736
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 221.4688728211011,
+            "std_error": 0.5107600024473266,
+            "ci95": [
+              220.46778321630433,
+              222.46996242589785
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1"
+            ]
+          },
+          "L0": {
+            "name": "L0",
+            "value": 3.1845257133333195e-06,
+            "std_error": 9.007810946162865e-07,
+            "ci95": [
+              1.4189947678853979e-06,
+              4.950056658781241e-06
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 99.71624679529616,
+            "std_error": 0.5627949220757332,
+            "ci95": [
+              98.61316874802772,
+              100.8193248425646
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.0527543822372466e-07,
+            "std_error": 5.264167702217167e-09,
+            "ci95": [
+              9.495766952737902e-08,
+              1.1559320692007031e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9921392740745697,
+            "std_error": 0.004999767878480279,
+            "ci95": [
+              0.9823397290327484,
+              1.0019388191163912
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      }
+    ]
+  },
+  "comparator": {
+    "gates": {
+      "Q1_top1_class": {
+        "value": {
+          "k": 4,
+          "n": 10,
+          "rate": 0.4,
+          "wilson95": [
+            0.16818032970623614,
+            0.6873262302663417
+          ]
+        },
+        "gate": ">= 0.75",
+        "pass": false
+      },
+      "Q2_top5_class": {
+        "value": {
+          "k": 8,
+          "n": 10,
+          "rate": 0.8,
+          "wilson95": [
+            0.49016247153664183,
+            0.9433178485456247
+          ]
+        },
+        "gate": ">= 0.9",
+        "pass": false
+      },
+      "Q3_false_certainty": {
+        "value": 0,
+        "gate": "0",
+        "pass": true
+      },
+      "Q4_noise_free": {
+        "value": 0,
+        "gate": "0",
+        "pass": true
+      }
+    },
+    "passes": false,
+    "secondary": {
+      "top1_canonical_gated": {
+        "k": 0,
+        "n": 10,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.2775327998628892
+        ]
+      },
+      "by_population": {
+        "L1": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_class": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson95": [
+              0.15003898915214947,
+              0.8499610108478506
+            ]
+          },
+          "top5_class": {
+            "k": 3,
+            "n": 4,
+            "rate": 0.75,
+            "wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          }
+        },
+        "L2": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_class": {
+            "k": 1,
+            "n": 4,
+            "rate": 0.25,
+            "wilson95": [
+              0.04558726080970055,
+              0.6993581574175981
+            ]
+          },
+          "top5_class": {
+            "k": 3,
+            "n": 4,
+            "rate": 0.75,
+            "wilson95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 2,
+            "n": 4,
+            "rate": 0.5,
+            "wilson95": [
+              0.15003898915214947,
+              0.8499610108478506
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          }
+        },
+        "L3": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "top1_class": {
+            "k": 1,
+            "n": 2,
+            "rate": 0.5,
+            "wilson95": [
+              0.09453120573423074,
+              0.9054687942657693
+            ]
+          },
+          "top5_class": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 2,
+            "n": 2,
+            "rate": 1.0,
+            "wilson95": [
+              0.34238022750665303,
+              1.0
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.6576197724933469
+            ]
+          }
+        },
+        "L4": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_class": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top5_class": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 4,
+            "n": 4,
+            "rate": 1.0,
+            "wilson95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.4898908364545973
+            ]
+          }
+        },
+        "L5": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "top1_class": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "top5_class": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 1,
+            "n": 3,
+            "rate": 0.3333333333333333,
+            "wilson95": [
+              0.06149194472039621,
+              0.7923403991979522
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "wilson95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ]
+          }
+        },
+        "L6": {
+          "top1_canonical": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "top1_class": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "top5_class": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "resolved": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "top1_stable_11_seeds": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "wilson95": [
+              0.20654931437723745,
+              1.0
+            ]
+          },
+          "accuracy_rule_applied": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.7934506856227626
+            ]
+          }
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "p_r1_c1",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "R0-L0-p(R1,CPE1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "R0-L0-p(R1,CPE1)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0005079990895686873,
+          "residual_runs_z": 1.3858881481819407
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 23.285155215506105,
+            "std_error": 0.002585437070357517,
+            "ci95": [
+              23.280087758848204,
+              23.290222672164006
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "L0": {
+            "name": "L0",
+            "value": 8.13961095615467e-07,
+            "std_error": 1.723335661066487e-08,
+            "ci95": [
+              7.801837166585639e-07,
+              8.477384745723702e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 0.013584968205224444,
+            "std_error": 0.006635568362894022,
+            "ci95": [
+              0.0005792542139521611,
+              0.026590682196496726
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.739017547703534,
+            "std_error": 0.9109438725547051,
+            "ci95": [
+              -0.046432442503688165,
+              3.524467537910756
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R1"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.9975661977008567,
+            "std_error": 0.004768863671645177,
+            "ci95": [
+              1.9882192249044321,
+              2.006913170497281
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 11
+      },
+      {
+        "id": "p_r1_c2",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.000695567360663373,
+          "residual_runs_z": -0.3733010715877043
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 1.9520110048972548e-20,
+            "std_error": 7.332491135848776e-20,
+            "ci95": [
+              -1.2419671621366346e-19,
+              1.6323693631160854e-19
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 17.81265227113559,
+            "std_error": 0.31257543067533994,
+            "ci95": [
+              17.200004427011923,
+              18.425300115259258
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 5.610087684649917,
+            "std_error": 0.3128375336606978,
+            "ci95": [
+              4.996926118674949,
+              6.223249250624885
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R0"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.861820118068971e-08,
+            "std_error": 1.9734538594792926e-09,
+            "ci95": [
+              3.475023161611029e-08,
+              4.248617074526912e-08
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.0509595301157235,
+            "std_error": 0.007397911898232519,
+            "ci95": [
+              1.0364596227951879,
+              1.0654594374362591
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 0.015379918111895019,
+            "std_error": 0.004390333627915752,
+            "ci95": [
+              0.006774864201180144,
+              0.023984972022609893
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.5241338418493762,
+            "std_error": 0.4702623307085336,
+            "ci95": [
+              0.6024196736606503,
+              2.445848010038102
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.9964434256628059,
+            "std_error": 0.003809142320653714,
+            "ci95": [
+              1.9889775067143245,
+              2.0039093446112872
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "p_r1_c3",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "R0-L0-p(R1,C1)-p(R2,C2)",
+        "state": "topology_dependent",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-L0-p(R1,C1)-p(R2,C2)",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)",
+          "R0-L0-p(R1,CPE1)",
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+          "R0-L0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0023445632648422953,
+          "residual_runs_z": -4.213833958576429
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 2.166335714229996,
+            "std_error": 0.09457260811848063,
+            "ci95": [
+              1.980973402317774,
+              2.351698026142218
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "C1"
+            ]
+          },
+          "L0": {
+            "name": "L0",
+            "value": 2.8929924625086107e-06,
+            "std_error": 9.636671648471735e-08,
+            "ci95": [
+              2.704113698198565e-06,
+              3.0818712268186566e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 21.015724563854704,
+            "std_error": 0.09297163277903162,
+            "ci95": [
+              20.833500163607802,
+              21.197948964101606
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "C1"
+            ]
+          },
+          "C1": {
+            "name": "C1",
+            "value": 1.0382428940971338e-07,
+            "std_error": 9.419499604309486e-10,
+            "ci95": [
+              1.0197806748726872e-07,
+              1.0567051133215803e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "R1"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 0.19742523864910097,
+            "std_error": 0.015403967044302162,
+            "ci95": [
+              0.16723346324226873,
+              0.2276170140559332
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C2": {
+            "name": "C2",
+            "value": 0.0013640151420956416,
+            "std_error": 0.0002990565731417897,
+            "ci95": [
+              0.0007778642587377338,
+              0.0019501660254535493
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "p_r1_c4",
+        "population": "L2",
+        "constructed": "p(R1,C1)",
+        "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+          "R0-L0-p(R1,C1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0024364338880807812,
+          "residual_runs_z": 0.7377393321668565
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 2.8500457568041356e-06,
+            "std_error": 4.270589206449078e-08,
+            "ci95": [
+              2.7663422083577337e-06,
+              2.9337493052505375e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 3.265374281434949,
+            "std_error": 0.05690010500593139,
+            "ci95": [
+              3.1538500756233234,
+              3.376898487246575
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 0.4317103034435422,
+            "std_error": 0.6394094554377773,
+            "ci95": [
+              -0.8215322292145012,
+              1.6849528361015857
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "CPE1.n",
+              "CPE2.Q"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.410656830359964e-07,
+            "std_error": 4.7364865528159203e-07,
+            "ci95": [
+              -5.872856813159239e-07,
+              1.2694170473879167e-06
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.292468521817921,
+            "std_error": 0.21806258606848264,
+            "ci95": [
+              0.8650658531236951,
+              1.7198711905121469
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1",
+              "CPE1.Q",
+              "CPE2.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 13.508648814516635,
+            "std_error": 9.423384464185139,
+            "ci95": [
+              -4.961184735286237,
+              31.978482364319504
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.n",
+              "R3",
+              "CPE3.Q"
+            ]
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 6.765547889406489e-07,
+            "std_error": 1.791995697254197e-07,
+            "ci95": [
+              3.2532363227882636e-07,
+              1.0277859456024715e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "R1",
+              "CPE1.n"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.0636856984588494,
+            "std_error": 0.07117018057037529,
+            "ci95": [
+              0.9241921445409138,
+              1.203179252376785
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "R3"
+            ]
+          },
+          "R3": {
+            "name": "R3",
+            "value": 6.361916617322419,
+            "std_error": 8.918232522467235,
+            "ci95": [
+              -11.117819126713364,
+              23.8416523613582
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "CPE2.n",
+              "CPE3.Q"
+            ]
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 6.7072821750058915e-06,
+            "std_error": 1.263655138121079e-05,
+            "ci95": [
+              -1.8060358532167256e-05,
+              3.147492288217904e-05
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "R3"
+            ]
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 0.9752317484989012,
+            "std_error": 0.011954266581452985,
+            "ci95": [
+              0.9518013859992533,
+              0.998662110998549
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330",
+        "population": "L3",
+        "constructed": "R0-p(R1,C1)-p(R2,C2)",
+        "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,C2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.01913758476513543,
+          "residual_runs_z": 0.6844881834038513
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 323.5990886399331,
+            "std_error": 2.8910824509526876,
+            "ci95": [
+              317.9325670360658,
+              329.2656102438004
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 3295.9429536926905,
+            "std_error": 39.70399167793841,
+            "ci95": [
+              3218.1231300039312,
+              3373.7627773814497
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.1030082030704042e-06,
+            "std_error": 8.099889043130029e-08,
+            "ci95": [
+              9.442503778250556e-07,
+              1.2617660283157526e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9804738050728118,
+            "std_error": 0.012884602282185902,
+            "ci95": [
+              0.9552199845997275,
+              1.0057276255458962
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 3251.436033362361,
+            "std_error": 18.281363405522228,
+            "ci95": [
+              3215.604561087537,
+              3287.2675056371845
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C2": {
+            "name": "C2",
+            "value": 9.084325720023143e-09,
+            "std_error": 5.269771965680436e-11,
+            "ci95": [
+              8.981038189495806e-09,
+              9.18761325055048e-09
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 11
+      },
+      {
+        "id": "r1-c1",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "R0-CPE1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "R0-CPE1",
+          "R0-p(R1,CPE1)",
+          "R0-p(CPE1,R1-W1)",
+          "L0-R0-p(R1,CPE1)",
+          "R0-p(R1,CPE1)-W1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.04326957864283755,
+          "residual_runs_z": 1.6550155659032773
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 15.336115890395742,
+            "std_error": 12.220824898886347,
+            "ci95": [
+              -8.616700911421496,
+              39.28893269221298
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.2065001198223685e-09,
+            "std_error": 3.8679697935027744e-11,
+            "ci95": [
+              3.130687911869714e-09,
+              3.282312327775023e-09
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9946842001920954,
+            "std_error": 0.0014235111022541803,
+            "ci95": [
+              0.9918941184316772,
+              0.9974742819525135
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 10
+      },
+      {
+        "id": "r1-c2",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+          "R0-p(R1,C1)",
+          "R0-p(R1,CPE1)",
+          "R0-p(CPE1,R1-W1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.031049718814760447,
+          "residual_runs_z": -0.9032824167538737
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.43434948175754,
+            "std_error": 36.828053254649035,
+            "ci95": [
+              -47.74863489735458,
+              96.61733386086965
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "Wo1.R",
+              "Wo1.tau"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 327.07640213545307,
+            "std_error": 469.93259650203584,
+            "ci95": [
+              -593.9914870085372,
+              1248.1442912794432
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 2.833116985756593e-07,
+            "std_error": 2.4908531682537857e-07,
+            "ci95": [
+              -2.0489552240208267e-07,
+              7.715189195534012e-07
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9999999970042674,
+            "std_error": 2.7227136240396823e-07,
+            "ci95": [
+              0.9999994633523971,
+              1.0000005306561377
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 3963249.5955914496,
+            "std_error": 926489441.7537497,
+            "ci95": [
+              -1811956056.2417579,
+              1819882555.432941
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE3.Q",
+              "CPE3.n"
+            ]
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 2.6609184961618578e-08,
+            "std_error": 9.23829762226747e-08,
+            "ci95": [
+              -1.5446144843482381e-07,
+              2.07679818358061e-07
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.n"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.4751292397520617,
+            "std_error": 0.8399590021954182,
+            "ci95": [
+              -0.17119040455095802,
+              3.1214488840550816
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "R3": {
+            "name": "R3",
+            "value": 184261632495455.34,
+            "std_error": 1707679381.6402578,
+            "ci95": [
+              184258285443867.34,
+              184264979547043.34
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 1.0734572112929793e-11,
+            "std_error": 3.940830141619293e-11,
+            "ci95": [
+              -6.650569866280834e-11,
+              8.797484288866794e-11
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "CPE3.n"
+            ]
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 3.427435630761329,
+            "std_error": 2.1388734654024657,
+            "ci95": [
+              -0.7647563614275037,
+              7.619627622950162
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "CPE3.Q"
+            ]
+          },
+          "Wo1.R": {
+            "name": "Wo1.R",
+            "value": 0.44735029310018704,
+            "std_error": 109.97146212543342,
+            "ci95": [
+              -215.0967154727493,
+              215.99141605894968
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "Wo1.tau"
+            ]
+          },
+          "Wo1.tau": {
+            "name": "Wo1.tau",
+            "value": 4.562911744660911e-09,
+            "std_error": 1.1216939802705766e-06,
+            "ci95": [
+              -2.1939572895856695e-06,
+              2.203083113074991e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0",
+              "Wo1.R"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-c3",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+          "R0-CPE1",
+          "R0-p(R1,CPE1)",
+          "L0-R0-p(R1,CPE1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.02984690694869877,
+          "residual_runs_z": -1.279409196336576
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 23.941607751899145,
+            "std_error": 0.33539756010801497,
+            "ci95": [
+              23.284228534087436,
+              24.598986969710854
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 6903.665072060523,
+            "std_error": 1820.4956626175792,
+            "ci95": [
+              3335.4935733300676,
+              10471.836570790978
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.0625776597716598e-11,
+            "std_error": 1.4866997894704136e-11,
+            "ci95": [
+              -1.8513539275903505e-11,
+              3.97650924713367e-11
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 3.319522490011152,
+            "std_error": 0.27617699040228527,
+            "ci95": [
+              2.778215588822673,
+              3.860829391199631
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 10773.787585054255,
+            "std_error": 2187.7941547542464,
+            "ci95": [
+              6485.711041735932,
+              15061.864128372577
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.3740391841622982e-07,
+            "std_error": 2.661445275697737e-08,
+            "ci95": [
+              8.523959101255418e-08,
+              1.8956824581990546e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.7279864176018738,
+            "std_error": 0.06318835088735247,
+            "ci95": [
+              1.604137249862663,
+              1.8518355853410846
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R3": {
+            "name": "R3",
+            "value": 1852918025056438.2,
+            "std_error": 8361894379.386819,
+            "ci95": [
+              1852901635743454.8,
+              1852934414369421.8
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 1.0150958417349142e-07,
+            "std_error": 9.53119180410979e-10,
+            "ci95": [
+              9.96414705798859e-08,
+              1.0337769776709694e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 0.9954968295805924,
+            "std_error": 0.0010588253898169923,
+            "ci95": [
+              0.9934215318165511,
+              0.9975721273446336
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "W1": {
+            "name": "W1",
+            "value": 6.272071776771146e-12,
+            "std_error": 6.556242627664313e-13,
+            "ci95": [
+              4.98704822174894e-12,
+              7.55709533179335e-12
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-c4",
+        "population": "L1",
+        "constructed": "R0-C1",
+        "selected": "L0-R0-CPE1",
+        "state": "topology_dependent",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": true,
+        "top5_class": true,
+        "top5": [
+          "L0-R0-CPE1",
+          "L0-R0-p(R1,CPE1)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+          "R0-CPE1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.016810296546821483,
+          "residual_runs_z": 1.1564149772047425
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 2.692299255055468e-06,
+            "std_error": 3.895339300527083e-07,
+            "ci95": [
+              1.92881275215216e-06,
+              3.455785757958776e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 23.84960953863381,
+            "std_error": 0.11527442022854541,
+            "ci95": [
+              23.62367167498586,
+              24.07554740228176
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 9.550216410719413e-07,
+            "std_error": 5.734669716267225e-09,
+            "ci95": [
+              9.437816884280576e-07,
+              9.66261593715825e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9944716755555096,
+            "std_error": 0.000865556234744965,
+            "ci95": [
+              0.9927751853354095,
+              0.9961681657756097
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 11
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5",
+        "population": "L5",
+        "constructed": "R0-p(C1,L1)-p(R2,C2)",
+        "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.011915800422829009,
+          "residual_runs_z": 1.7146428199482247
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 223.31127747655523,
+            "std_error": 0.9136649565295003,
+            "ci95": [
+              221.52049416175743,
+              225.10206079135304
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 4.7114779136942,
+            "std_error": 0.9860447102680615,
+            "ci95": [
+              2.7788302815687995,
+              6.6441255458196
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.68948396595942e-10,
+            "std_error": 1.3787476606714562e-10,
+            "ci95": [
+              -1.012861448956634e-10,
+              4.3918293808754735e-10
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.7119525439833903,
+            "std_error": 0.0768595720266039,
+            "ci95": [
+              1.5613077828112467,
+              1.8625973051555338
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 6794.051884995608,
+            "std_error": 22.774237260427633,
+            "ci95": [
+              6749.41437996517,
+              6838.689390026046
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.0045235740235794e-07,
+            "std_error": 1.7204524293932333e-09,
+            "ci95": [
+              9.70802706407472e-08,
+              1.0382444416396868e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.n"
+            ]
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 0.9965165930529124,
+            "std_error": 0.0019384553446859481,
+            "ci95": [
+              0.9927172205773279,
+              1.0003159655284968
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE2.Q"
+            ]
+          },
+          "W1": {
+            "name": "W1",
+            "value": 79.82760438178535,
+            "std_error": 85.03924326949432,
+            "ci95": [
+              -86.84931242642351,
+              246.5045211899942
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5_250KHza5000",
+        "population": "L5",
+        "constructed": "R0-p(C1,L1)-p(R2,C2)",
+        "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(R1,C1)-p(R2,C2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.004651944552525058,
+          "residual_runs_z": -3.172470389643939
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 3.004021051858525e-06,
+            "std_error": 2.3647931105040428e-07,
+            "ci95": [
+              2.5405216021997324e-06,
+              3.4675205015173173e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 223.39701864009976,
+            "std_error": 0.21374518815984908,
+            "ci95": [
+              222.97807807130644,
+              223.81595920889308
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 6.896821290672247,
+            "std_error": 1.5345272219669202,
+            "ci95": [
+              3.8891479356170837,
+              9.90449464572741
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 4.156345823967955e-09,
+            "std_error": 3.0151944230480667e-09,
+            "ci95": [
+              -1.7534352452062557e-09,
+              1.0066126893142165e-08
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.3722342130037948,
+            "std_error": 0.0652084312579521,
+            "ci95": [
+              1.2444256877382087,
+              1.5000427382693808
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R2": {
+            "name": "R2",
+            "value": 4.30230272227712,
+            "std_error": 0.781985482165361,
+            "ci95": [
+              2.7696111772330125,
+              5.834994267321227
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.Q": {
+            "name": "CPE2.Q",
+            "value": 1.16001848661742e-10,
+            "std_error": 1.6302778138193813e-11,
+            "ci95": [
+              8.404840351088213e-11,
+              1.4795529381260188e-10
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE2.n": {
+            "name": "CPE2.n",
+            "value": 1.7659841500446818,
+            "std_error": 0.02476602854737886,
+            "ci95": [
+              1.7174427340918192,
+              1.8145255659975443
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R3": {
+            "name": "R3",
+            "value": 3912.724753932558,
+            "std_error": 275.63004220283887,
+            "ci95": [
+              3372.489871214994,
+              4452.959636650122
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE3.Q": {
+            "name": "CPE3.Q",
+            "value": 6.541702563468297e-08,
+            "std_error": 3.2281802769109026e-09,
+            "ci95": [
+              5.90897922919376e-08,
+              7.174425897742834e-08
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE3.n"
+            ]
+          },
+          "CPE3.n": {
+            "name": "CPE3.n",
+            "value": 1.0366035789585981,
+            "std_error": 0.004694016829045378,
+            "ci95": [
+              1.0274033059736691,
+              1.045803851943527
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE3.Q"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5_500KHz",
+        "population": "L5",
+        "constructed": "R0-p(C1,L1)-p(R2,C2)",
+        "selected": "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+          "R0-L0-p(R1,C1)-p(R2,C2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.01395677510492324,
+          "residual_runs_z": -0.603053454834441
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 220.06431872387705,
+            "std_error": 0.8428362987452981,
+            "ci95": [
+              218.41235957833626,
+              221.71627786941784
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "L0": {
+            "name": "L0",
+            "value": 4.773945103741202e-06,
+            "std_error": 4.943773531847506e-07,
+            "ci95": [
+              3.8049654914990907e-06,
+              5.7429247159833134e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 10.568982244268007,
+            "std_error": 1.145436609029075,
+            "ci95": [
+              8.323926490571019,
+              12.814037997964995
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C1": {
+            "name": "C1",
+            "value": 3.2172111786386304e-07,
+            "std_error": 7.620669669808433e-08,
+            "ci95": [
+              1.7235599233561776e-07,
+              4.7108624339210833e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 4877.281880075719,
+            "std_error": 3008.004266131414,
+            "ci95": [
+              -1018.4064815418533,
+              10772.97024169329
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "C2",
+              "R3",
+              "C3"
+            ]
+          },
+          "C2": {
+            "name": "C2",
+            "value": 1.2107108974528234e-07,
+            "std_error": 5.996838729992489e-08,
+            "ci95": [
+              3.5330506374295543e-09,
+              2.3860912885313514e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "R3",
+              "C3"
+            ]
+          },
+          "R3": {
+            "name": "R3",
+            "value": 1877.1445532361302,
+            "std_error": 3003.798894006901,
+            "ci95": [
+              -4010.3012790173952,
+              7764.590385489656
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "C2",
+              "C3"
+            ]
+          },
+          "C3": {
+            "name": "C3",
+            "value": 4.816315405169387e-07,
+            "std_error": 9.523899178276649e-07,
+            "ci95": [
+              -1.3850526984252845e-06,
+              2.348315779459162e-06
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R2",
+              "C2",
+              "R3"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": false,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l1",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(R1,C1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(R1,C1)",
+          "R0-Ws1",
+          "R0-G1",
+          "R0-p(R1,W1)",
+          "R0-L0-p(R1,C1)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.020556629622259095,
+          "residual_runs_z": -0.5610330087428953
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 0.0002459838037156145,
+            "std_error": 4.286216141266552e-06,
+            "ci95": [
+              0.00023758282007873204,
+              0.0002543847873524969
+            ],
+            "identifiable": false,
+            "at_bound": true,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 25.009859450917844,
+            "std_error": 0.20481325534950276,
+            "ci95": [
+              24.60842547043282,
+              25.411293431402868
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "C1": {
+            "name": "C1",
+            "value": 1.705275889223787e-09,
+            "std_error": 2.3087750828967583e-09,
+            "ci95": [
+              -2.8199232732538595e-09,
+              6.230475051701433e-09
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l4_1kHz_-_500KHz",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(CPE1,R1-p(R2,L1))",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(CPE1,R1-p(R2,L1))",
+          "R0-L0-p(R1,CPE1)",
+          "R0-L0-p(R1,CPE1)-p(R2,CPE2)",
+          "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.022892373152838957,
+          "residual_runs_z": -1.705998332707987
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.70255452786387,
+            "std_error": 0.3129845835943353,
+            "ci95": [
+              24.089104744018975,
+              25.316004311708767
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.1031056344356422e-08,
+            "std_error": 1.147191996361731e-08,
+            "ci95": [
+              -1.1453906784333507e-08,
+              3.351601947304635e-08
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n",
+              "R2"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.3640173399618785,
+            "std_error": 0.08687738330560071,
+            "ci95": [
+              1.193737668682901,
+              1.5342970112408558
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "R2"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 1.7636696340612423,
+            "std_error": 0.47940518192147646,
+            "ci95": [
+              0.8240354774951485,
+              2.703303790627336
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 7.139899176863555,
+            "std_error": 1.6945038818304943,
+            "ci95": [
+              3.818671568475786,
+              10.461126785251324
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "CPE1.n"
+            ]
+          },
+          "L1": {
+            "name": "L1",
+            "value": 4.527512135161715e-05,
+            "std_error": 7.737518983018518e-06,
+            "ci95": [
+              3.010958414490086e-05,
+              6.044065855833345e-05
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l4_5kHz_-_100KHz_100pts",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(CPE1,R1-p(R2,L1))",
+        "state": "topology_dependent",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(CPE1,R1-p(R2,L1))",
+          "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)",
+          "R0-p(R1,CPE1)-W1",
+          "R0-p(CPE1,R1-W1)",
+          "R0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "conditional_pass",
+          "relative_rms": 0.028402846781790763,
+          "residual_runs_z": -7.77836097105034
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.747149548888547,
+            "std_error": 0.04616495440589774,
+            "ci95": [
+              24.65666623825299,
+              24.837632859524106
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 3.0647519557156805e-08,
+            "std_error": 4.01108530825608e-09,
+            "ci95": [
+              2.278579235297489e-08,
+              3.850924676133872e-08
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n",
+              "R2"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.2786206893699672,
+            "std_error": 0.010963116816015467,
+            "ci95": [
+              1.2571329804105769,
+              1.3001083983293575
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "R2"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 1.7244803647364466,
+            "std_error": 0.06571846713503555,
+            "ci95": [
+              1.595672169151777,
+              1.8532885603211162
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R2": {
+            "name": "R2",
+            "value": 9.061496165729887,
+            "std_error": 0.341139818431409,
+            "ci95": [
+              8.392862121604326,
+              9.730130209855448
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q",
+              "CPE1.n"
+            ]
+          },
+          "L1": {
+            "name": "L1",
+            "value": 4.4983822387055115e-05,
+            "std_error": 6.876481185993901e-07,
+            "ci95": [
+              4.3636032074600314e-05,
+              4.6331612699509916e-05
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r1-p_c4_l4",
+        "population": "L4",
+        "constructed": "R0-p(C1,L1)",
+        "selected": "R0-p(CPE1,R1-W1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "R0-p(CPE1,R1-W1)",
+          "R0-L0-p(R1,CPE1)",
+          "R0-p(R1,CPE1)-W1",
+          "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-L0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.017608311202828797,
+          "residual_runs_z": 0.13359602173960197
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 24.13911260671128,
+            "std_error": 0.38474415501607945,
+            "ci95": [
+              23.385014062879762,
+              24.893211150542797
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.1776909964209388e-10,
+            "std_error": 5.4518790423321125e-11,
+            "ci95": [
+              1.091227041238448e-11,
+              2.246259288718033e-10
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.7729682565502374,
+            "std_error": 0.04244382567764474,
+            "ci95": [
+              1.6897783582220536,
+              1.8561581548784212
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "R1": {
+            "name": "R1",
+            "value": 3.1562896527205386,
+            "std_error": 0.3801402093314075,
+            "ci95": [
+              2.41121484243098,
+              3.9013644630100974
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "W1": {
+            "name": "W1",
+            "value": 1.699284212538174e-12,
+            "std_error": 1.7535654521429331e-12,
+            "ci95": [
+              -1.7377040736619749e-12,
+              5.136272498738323e-12
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r23-22+-10",
+        "population": "L6",
+        "constructed": null,
+        "selected": "L0-R0-p(R1,CPE1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": false,
+        "top5": [
+          "L0-R0-p(R1,CPE1)",
+          "R0-p(CPE1,R1-p(R2,L1))",
+          "R0-L0-p(R1,CPE1)-p(R2,C2)",
+          "R0-L0-p(R1,C1)-p(R2,C2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0005769641972948934,
+          "residual_runs_z": -1.8457541070779382
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "L0": {
+            "name": "L0",
+            "value": 2.2001209641945657e-06,
+            "std_error": 1.955995266280825e-08,
+            "ci95": [
+              2.1617834569754617e-06,
+              2.2384584714136698e-06
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R0": {
+            "name": "R0",
+            "value": 23.117116516340065,
+            "std_error": 0.0029306026432117413,
+            "ci95": [
+              23.11137253515937,
+              23.12286049752076
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 0.014080720324472638,
+            "std_error": 0.007559981786989621,
+            "ci95": [
+              -0.0007368439780270197,
+              0.028898284626972297
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.7430138165816342,
+            "std_error": 0.9643360665693306,
+            "ci95": [
+              -0.14708487389425362,
+              3.633112507057522
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": [
+              "R1"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 1.979270112360396,
+            "std_error": 0.01318712631391977,
+            "ci95": [
+              1.9534233447851133,
+              2.0051168799356787
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": []
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      },
+      {
+        "id": "r3-p_r5_c4_-p_r2_c3",
+        "population": "L3",
+        "constructed": "R0-p(R1,C1)-p(R2,C2)",
+        "selected": "R0-L0-p(R1,CPE1)",
+        "state": "parameters_not_identifiable",
+        "resolved": false,
+        "top1_canonical": false,
+        "top1_class": false,
+        "top5_class": true,
+        "top5": [
+          "R0-L0-p(R1,CPE1)",
+          "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+          "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+          "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"
+        ],
+        "false_certainty": false,
+        "noise_free": false,
+        "lin_kk": {
+          "status": "pass",
+          "relative_rms": 0.0031963509914903943,
+          "residual_runs_z": 1.7719433408277736
+        },
+        "accuracy_rule_applied": false,
+        "fitted_top1": {
+          "R0": {
+            "name": "R0",
+            "value": 221.4688728211011,
+            "std_error": 0.5107600024473266,
+            "ci95": [
+              220.46778321630433,
+              222.46996242589785
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R1"
+            ]
+          },
+          "L0": {
+            "name": "L0",
+            "value": 3.1845257133333195e-06,
+            "std_error": 9.007810946162865e-07,
+            "ci95": [
+              1.4189947678853979e-06,
+              4.950056658781241e-06
+            ],
+            "identifiable": false,
+            "at_bound": false,
+            "correlated_with": []
+          },
+          "R1": {
+            "name": "R1",
+            "value": 99.71624679529616,
+            "std_error": 0.5627949220757332,
+            "ci95": [
+              98.61316874802772,
+              100.8193248425646
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "R0"
+            ]
+          },
+          "CPE1.Q": {
+            "name": "CPE1.Q",
+            "value": 1.0527543822372466e-07,
+            "std_error": 5.264167702217167e-09,
+            "ci95": [
+              9.495766952737902e-08,
+              1.1559320692007031e-07
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.n"
+            ]
+          },
+          "CPE1.n": {
+            "name": "CPE1.n",
+            "value": 0.9921392740745697,
+            "std_error": 0.004999767878480279,
+            "ci95": [
+              0.9823397290327484,
+              1.0019388191163912
+            ],
+            "identifiable": true,
+            "at_bound": false,
+            "correlated_with": [
+              "CPE1.Q"
+            ]
+          }
+        },
+        "top1_stable_11_seeds": true,
+        "top1_class_seeds": 0
+      }
+    ]
+  },
+  "q1_paired": {
+    "engine_only": 1,
+    "comparator_only": 1,
+    "mcnemar_exact_p": 1.0
+  }
+}
