@@ -389,9 +389,13 @@ Supplementary material & {first_supplement}\\
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "complete.tex"
         path.write_text(tex, encoding="utf-8")
-        for _ in range(2):
-            result = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", path.name],
-                                    cwd=directory, capture_output=True, text=True, errors="replace")
+        # Same engine choice as make_pdf.py; tectonic reruns by itself.
+        if shutil.which("tectonic"):
+            commands = [["tectonic", path.name]]
+        else:
+            commands = [["pdflatex", "-interaction=nonstopmode", "-halt-on-error", path.name]] * 2
+        for command in commands:
+            result = subprocess.run(command, cwd=directory, capture_output=True, text=True, errors="replace")
             if result.returncode:
                 print(result.stdout[-3000:])
                 raise SystemExit("complete PDF failed")

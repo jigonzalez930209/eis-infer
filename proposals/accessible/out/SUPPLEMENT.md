@@ -393,15 +393,15 @@ the main text and the registry use the raw definitions.
 
 | layer | critical 100 × 20 | fixed pool 100 × 20 | design 300 × 11 | replication 150 × 11 |
 | --- | --- | --- | --- | --- |
-| raw rank 1 (raw Top-1) | 79 | 94 | 215 | [TBD] |
-| raw rank 2 | 74 | 90 | 184 | [TBD] |
-| raw rank 3 | 71 | 83 | 166 | [TBD] |
-| raw rank 4 | 51 | 62 | 156 | [TBD] |
-| raw rank 5 | 46 | 53 | 139 | [TBD] |
-| raw Top-5 as a set | 53 | 66 | 143 | [TBD] |
-| selected circuit, after the parsimony window | [TBD] | [TBD] | 226 | 109 |
-| first five distinct circuits of the full ranking | [TBD] | [TBD] | 160 | 83 |
-| support set (ΔAICc ≤ 8, as the validity cascade reads it) | 58 [TBD: verify] | 75 [TBD: verify] | 158 [TBD: verify] | [TBD] |
+| raw rank 1 (raw Top-1) | 79 | 94 | 215 | 108 |
+| raw rank 2 | 74 | 90 | 184 | 86 |
+| raw rank 3 | 71 | 83 | 166 | 78 |
+| raw rank 4 | 51 | 62 | 156 | 76 |
+| raw rank 5 | 46 | 53 | 139 | 72 |
+| raw Top-5 as a set | 53 | 66 | 143 | 78 |
+| selected circuit, after the parsimony window | 83 | 95 | 226 | 109 |
+| first five distinct circuits of the full ranking | 50 | 64 | 160 | 83 |
+| support set (ΔAICc ≤ 8, as the validity cascade reads it) | 58 | 75 | 169 | 89 |
 
 Cause of each change of the **selected circuit** (not of every rank), over ordered
 pairs of seeds: each unordered pair with a different selection counts twice, so the
@@ -417,9 +417,10 @@ certified in both seeds and their fitted values differ (same candidates).
 
 | sample | ordered pairs | not generated | not certified | ranked lower: new candidate | ranked lower: same candidates |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| critical 100 × 20 | 3 088 | 1 920 (62 %) | 349 (11 %) | 819 (27 %) in all: [TBD] | [TBD] |
-| fixed pool 100 × 20 | 770 | 0 | 484 (63 %) | 286 (37 %) in all: [TBD] | [TBD] |
-| design 300 × 11 | 3 994 | 1 623 (41 %) | 1 607 (40 %) | 764 (19 %) in all: [TBD] | [TBD] |
+| critical 100 × 20 | 3 088 | 1 920 (62 %) | 349 (11 %) | 707 (23 %) | 112 (4 %) |
+| fixed pool 100 × 20 | 770 | 0 | 484 (63 %) | 126 (16 %) | 160 (21 %) |
+| design 300 × 11 | 3 600 | 1 585 (44 %) | 1 268 (35 %) | 687 (19 %) | 60 (2 %) |
+| replication 150 × 11 | 1 806 | 680 (38 %) | 476 (26 %) | 404 (22 %) | 246 (14 %) |
 
 Ranking criterion (`scripts/review/criteria_states.py`,
 `paper/evidence/review/criteria_states.json`). The criterion does not vary between
@@ -427,27 +428,29 @@ seeds, so its effect is measured by replacing it on the same stored fits. Over t
 3 300 design runs, the effective-AICc winner is also the winner under nominal AICc in
 2 874 (it changes in 426, 13 %), under effective BIC in 2 993 (307, 9 %) and under
 nominal BIC in 2 902 (398, 12 %). In the unit of the fixed-pool result, the winner
-changes in at least one of the 20 seeds for [TBD] of the 100 critical spectra under
-nominal AICc, [TBD] under effective BIC and [TBD] under nominal BIC.
+changes in at least one of the 20 seeds for 19 of the 100 critical spectra under
+nominal AICc, 14 under effective BIC and 4 under nominal BIC.
 
 Validity conditions co-occur; the cascade records only the first that holds. The
 engine's offline `reclassify` command evaluates every condition on its own, on the
 same support set as the cascade (`scripts/review/criteria_states.py`). On the
-[TBD] design runs that reach the competition checks (not `DataInvalid`,
+2 912 design runs that reach the competition checks (not `DataInvalid`,
 `TrainSubsetInsufficient` or `LibraryInsufficient`), the conditions are present as
 follows; "alone" counts the runs in which that condition is the only one. Runs with
-none of the conditions are exactly the 437 `Resolved` runs, which the script checks.
+none of the conditions are exactly the 437 `Resolved` runs, and every reclassified state equals the
+stored one; the script checks both. The design runs have no held-out frequencies, so the
+held-out spread condition cannot hold there.
 An earlier version of this table read a different object of the report (the
 descriptive confidence set, without the rule that sets aside unsupported extensions
 of the primary) and did not reconcile with the `Resolved` count; it is replaced.
 
 | condition | runs where present | alone |
 | --- | ---: | ---: |
-| held-out spread above the limit among several supported topologies | [TBD] | [TBD] |
-| undetermined parameter of the primary model | [TBD] | [TBD] |
-| several supported topologies | [TBD] | [TBD] |
-| mixed identifiability among the supported topologies | [TBD] | 0 (implies the previous row) |
-| correlated residuals | [TBD] | [TBD] |
+| held-out spread above the limit among several supported topologies | 0 | 0 |
+| undetermined parameter of the primary model | 1 329 | 146 |
+| several supported topologies | 2 194 | 126 |
+| mixed identifiability among the supported topologies | 2 047 | 0 (implies the previous row) |
+| correlated residuals | 1 001 | 87 |
 | none of them (`Resolved`) | 437 | 437 |
 
 [[FIG03]]

@@ -2,7 +2,7 @@
 
 The version under review by the authors is `paper/MANUSCRIPT.md` and
 `paper/SUPPLEMENT.md`. Nothing in this directory modifies it, and its build
-(`make paper`) is unchanged. Two alternatives are kept here so that the authors
+(`make paper`) is unchanged. Three alternatives are kept here so that the authors
 can compare them before deciding:
 
 | proposal | main text | what changes |
@@ -10,6 +10,7 @@ can compare them before deciding:
 | production (`paper/`) | body ≈ 11 600 words | — |
 | `concise/` | body ≈ 9 800 words | Same structure, claims and numbers. Detail that does not carry the five propositions moves, verbatim, to the supplement: the derivation and approximations of the effective AICc and the full measurement-quality rules (S18), the full description and results of the exploratory instrument-accuracy mode (S21), and smaller passages (S10, S17). Duplicated explanations are removed. |
 | `accessible/` | body ≈ 10 200 words | The content of `concise/`, rewritten for readers outside the specialty without lowering the rigour: each section states its point first ("In short"), sentences are shorter, terms are defined once (Box 1), Methods follow the six steps of the engine, Results follow the five findings, lists replace long enumerations, and the figure captions open with a plain-language sentence. The supplement adds a reader's guide. |
+| `essential/` | body ≈ 7 400 words | Concise and accessible at once, built from `accessible/`: same structure, claims, numbers, tables and figures, with every explanation given once and each section opening with its point. Detail not needed to follow the argument (build hashes, secondary definitions, campaign settings, the instrument-accuracy mode, the long form of the limitations) moves verbatim to a new supplement section, S23. |
 
 Word counts: `python3 scripts/paper/proposals.py words` (body = Introduction to
 Conclusion, tables included, registry values and citations rendered as printed).
