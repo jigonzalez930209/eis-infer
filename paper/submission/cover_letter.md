@@ -27,9 +27,11 @@ abstention.
 
 The verdicts were judged in a sealed test whose protocol was committed before the
 engine was built. It passed at the fourth attempt, after three earlier versions
-failed, and missed its original coverage target on unseen measured spectra; a
-second sealed test on public dummy-cell measurements failed. The manuscript reports
-these outcomes in full. Code, evaluated spectra and protocols are public
+failed, and missed its original coverage target on unseen measured spectra. Two
+further sealed tests on dummy cells, public and from our laboratory, failed their
+topology gates: the engine named the built elements with lead and instrument
+structure, and certified no wrong network. The manuscript reports these outcomes
+in full. Code, evaluated spectra and protocols are public
 (`https://github.com/jigonzalez930209/eis-infer`; corpus doi:10.5281/zenodo.23835930).
 
 **Suggested reviewers** (no conflict of interest with the authors):

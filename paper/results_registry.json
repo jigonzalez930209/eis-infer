@@ -2796,7 +2796,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -2832,8 +2831,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -2867,8 +2865,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/SUPPLEMENT.md",
-        "paper/FINAL_NUMBERS.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -4270,7 +4267,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -4306,7 +4302,6 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -4706,6 +4701,262 @@
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
+      ]
+    },
+    {
+      "id": "R-T6-CLASS",
+      "label": "Laboratory dummy-cell test, Top-1 is the constructed network as an effective network (in-library networks)",
+      "kind": "count",
+      "value": 0.4,
+      "numerator": 4,
+      "denominator": 10,
+      "rate": 0.4,
+      "ci95": null,
+      "display": "4/10",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/released/gated/top1_class/k",
+          "/arms/released/gated/top1_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-CANON",
+      "label": "Laboratory dummy-cell test, Top-1 is the constructed topology (in-library networks)",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 10,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/10",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/released/gated/top1_canonical/k",
+          "/arms/released/gated/top1_canonical/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-TOP5",
+      "label": "Laboratory dummy-cell test, constructed network in the raw Top-5 (in-library networks)",
+      "kind": "count",
+      "value": 0.8,
+      "numerator": 8,
+      "denominator": 10,
+      "rate": 0.8,
+      "ci95": null,
+      "display": "8/10",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/released/gated/top5_class/k",
+          "/arms/released/gated/top5_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-FALSE",
+      "label": "Laboratory dummy-cell test, Resolved verdicts on a wrong network",
+      "kind": "count",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0,
+      "ci95": null,
+      "display": "0/17",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/released/known_network/false_certainty/k",
+          "/arms/released/known_network/false_certainty/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-ACC-CLASS",
+      "label": "Laboratory dummy-cell test, accuracy mode, Top-1 is the constructed network as an effective network",
+      "kind": "count",
+      "value": 0.4,
+      "numerator": 4,
+      "denominator": 10,
+      "rate": 0.4,
+      "ci95": null,
+      "display": "4/10",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/accuracy_mode/gated/top1_class/k",
+          "/arms/accuracy_mode/gated/top1_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-ACC-CANON",
+      "label": "Laboratory dummy-cell test, accuracy mode, Top-1 is the constructed topology",
+      "kind": "count",
+      "value": 0.2,
+      "numerator": 2,
+      "denominator": 10,
+      "rate": 0.2,
+      "ci95": null,
+      "display": "2/10",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/accuracy_mode/gated/top1_canonical/k",
+          "/arms/accuracy_mode/gated/top1_canonical/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-ACC-TOP5",
+      "label": "Laboratory dummy-cell test, accuracy mode, constructed network in the raw Top-5",
+      "kind": "count",
+      "value": 0.9,
+      "numerator": 9,
+      "denominator": 10,
+      "rate": 0.9,
+      "ci95": null,
+      "display": "9/10",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/accuracy_mode/gated/top5_class/k",
+          "/arms/accuracy_mode/gated/top5_class/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T6-ACC-FALSE",
+      "label": "Laboratory dummy-cell test, accuracy mode, Resolved verdicts on a wrong network",
+      "kind": "count",
+      "value": 0.058823529411764705,
+      "numerator": 1,
+      "denominator": 17,
+      "rate": 0.058823529411764705,
+      "ci95": null,
+      "display": "1/17",
+      "display_ci": null,
+      "unit": "fraction",
+      "scope": "sealed-test",
+      "status": "certified",
+      "notes": "",
+      "source": {
+        "files": [
+          "paper/evidence/test-6/summary.json"
+        ],
+        "json_pointers": [
+          "/arms/accuracy_mode/known_network/false_certainty/k",
+          "/arms/accuracy_mode/known_network/false_certainty/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "commit": "public-release",
+        "generated_at": "2026-11-09"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -5389,6 +5640,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5421,6 +5673,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]
@@ -5453,6 +5706,7 @@
         "generated_at": "2026-11-09"
       },
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md",
         "paper/FINAL_NUMBERS.md"
       ]

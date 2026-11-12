@@ -29,7 +29,7 @@ Automation sharpens the problem. Fitting is non-convex, so the answer can change
 
 Existing tools fit circuits well, and some generate candidates automatically: `impedance.py` implements the complex nonlinear least-squares fit [@murbach2020], `pyimpspec` independently implements the standard elements [@yrjana2022pyimpspec], and AutoEIS generates and ranks candidates [@zhang2023autoeis; @sadeghi2025autoeis]. Here they serve as controls of the fitting, not as competitors.
 
-<!-- derived block MANUSCRIPT "Thesis and findings" sha=d23d2bf9a38b -->
+<!-- derived block MANUSCRIPT "Thesis and findings" sha=3da27c26668a -->
 ### What we did and what we found
 
 We studied these questions with one automated engine, EIS-Infer, released as open-source software with this paper. Our thesis is that automated circuit selection is a multimodel inference, conditioned on the library, the search, the error model and the measured band, and should be reported as such, not as the identification of a mechanism. The contribution is methodological, not a better selector. The individual tools are established (Table 1); what is new is the evidence for five findings that a single-circuit report hides:
@@ -40,7 +40,7 @@ We studied these questions with one automated engine, EIS-Infer, released as ope
 4. **Disagreement between circuits is not prediction error.** Competing circuits can disagree where none is wrong, and agree where all are.
 5. **Declining to name one circuit is part of the answer.** When the engine names a single circuit it is precise where this can be checked, but measured spectra rarely support one.
 
-Two design elements make the findings checkable. **Nesting-consistent fitting** guarantees that a circuit never fits worse than a smaller circuit it contains, so a violation exposes a missed optimum. The **sealed test** fixed its protocol, sample, pass criteria and analysis code before the engine was built, so its verdicts are prospective. A second sealed test, on dummy cells of known construction, failed: on measurements far more precise than accurate, the ranking preferred a larger circuit describing the measured assembly to the nominal schematic.
+Two design elements make the findings checkable. **Nesting-consistent fitting** guarantees that a circuit never fits worse than a smaller circuit it contains, so a violation exposes a missed optimum. The **sealed test** fixed its protocol, sample, pass criteria and analysis code before the engine was built, so its verdicts are prospective. Two further sealed tests, on dummy cells from the literature and from our laboratory, failed their topology gates: on measurements far more precise than accurate, the ranking preferred a larger circuit describing the measured assembly to the nominal schematic, and it never certified a wrong network.
 
 **Table 1. What existing practice reports, and what the multimodel report adds.**
 
@@ -126,7 +126,7 @@ $$
 
 summarised by the relative RMSE $\sqrt{RSS/N}$. A fit is **admissible**, and may be ranked, when it converged with finite residuals and a relative RMSE of at most 0.1. It is **certified** when, in addition, its parameters are finite and none sits at a bound. A parameter at a bound keeps a fit in the ranking but counts as undetermined. Certification is an internal check, not a physical validation; results that depend on the 0.1 limit are reported over a range of limits (S7).
 
-<!-- derived block MANUSCRIPT "Ranking and its assumptions" sha=2fd01625d376 -->
+<!-- derived block MANUSCRIPT "Ranking and its assumptions" sha=f14ae757c4dc -->
 <!-- derived block MANUSCRIPT "Refining the pool" sha=a0b55ad2b3ef -->
 ### Step 4: ranking the candidates
 
@@ -193,7 +193,7 @@ Every report carries three separate verdicts.
 | consensus | – | `NoConsensus` | no circuit appears in at least half of the seeds |
 
 <!-- derived block MANUSCRIPT "External controls" sha=59d7b12ce6af -->
-<!-- derived block MANUSCRIPT "Re-evaluation sets and the sealed tests" sha=bc73bd0eee15 -->
+<!-- derived block MANUSCRIPT "Re-evaluation sets and the sealed tests" sha=5e60f8fe5f7f -->
 ### Evaluating the engine: controls and sealed tests
 
 **External controls** answer three questions, none of them a performance ranking. Are the equations right? An independent implementation (`pyimpspec`) evaluates them. Is the fit right? Each tool fits the same circuit to the same data (`pyimpspec`, `impedance.py`, AutoEIS). Does the rule matter? The same candidates and fits are ranked by one rule (harmonised ranking). Tools' own workflows are not compared, because they search different libraries (S6, S12). Four **re-evaluation sets** were frozen apart from development but opened during it; their values are development estimates (S17).
@@ -208,9 +208,11 @@ Other spectra of every M and U dataset were available during development, so the
 
 **The dummy-cell test** is a second sealed test, a prospective stress test on public measurements of networks built from discrete components, whose topology is known and whose noise and parasitics are those of a real instrument. D1 is a Randles cell, `R0-p(R1,C1)` (100 Ω, 1 kΩ, 1 µF), measured eight times from 100 kHz to 0.1 Hz [@miranda2026dummy]; D2 is the Beaunier coating model [@beaunier1976], `p(C1,R1-p(R2,C2))` with gigaohm resistances, measured by pulse and high-impedance methods [@lentka2020pulse; @lentka2021hiadac2; @lentka2021hiadac3]; D3, without gate, adds a diode to a series RC [@lentka2021diode]. It passes when, on the 11 spectra of D1 and D2, the Top-1 is the constructed topology for at least 75 % (P1), that topology is in every raw Top-5 (P2), no `Resolved` verdict names a wrong network (P3) and no spectrum is flagged as noise-free (P4). Two deviations were recorded before the opening (S21).
 
+**The laboratory dummy-cell test.** A third sealed test was frozen and pushed before any engine had seen its spectra: 18 spectra of networks built from discrete components and measured in our laboratory, whose nominal values were not recorded. Ten are networks the library can name (series RC, parallel RC, two RC arcs; L1–L3); seven place an inductor in parallel with a capacitor, which the library cannot express; one network was not recorded. The protocol's candidate is the instrument-accuracy mode and its comparator the released engine, both with 11 seeds, full mode and no split. The yardstick is the effective network: the constructed network up to a response-equivalent form, a lead inductance and a lossy capacitor. The test passes when the Top-1 is that network for at least 75 % of L1–L3 (Q1), it is in the raw Top-5 of at least 90 % (Q2), no `Resolved` verdict names a wrong network (Q3) and no spectrum is flagged as noise-free (Q4) (S21).
+
 ---
 
-<!-- derived block MANUSCRIPT "Results" sha=e39d65964bed -->
+<!-- derived block MANUSCRIPT "Results" sha=b263c7c9e55e -->
 ## Results
 
 We first check the fitting and walk through one real report, then present the five findings and the two sealed tests. Table 4 collects the headline numbers; ablations of the ranking rule, weighting, start budget and candidate sources are in S22 and Table S4.
@@ -229,6 +231,7 @@ We first check the fitting and walk through one real report, then present the fi
 | Re-evaluation sets B and C, report coverage | {{R-CORR2-COVERAGE}} and {{R-FINAL-COVERAGE}} |
 | Sealed test: synthetic-topology precision of `Resolved` / report coverage on M / on U | {{R-T4-E3}} / {{R-T4-E6-COVERAGE}} / {{R-T4-E7-COVERAGE}} |
 | Physical-circuit test: Top-1 is the schematic topology / wrong `Resolved` | {{R-T5-P1}} / {{R-T5-P3}} |
+| Laboratory dummy cells (sealed): effective network is the Top-1 / in the Top-5 / wrong `Resolved` | {{R-T6-CLASS}} / {{R-T6-TOP5}} / {{R-T6-FALSE}} |
 
 <!-- derived block MANUSCRIPT "Fitting agrees with independent tools" sha=3876aa618c80 -->
 ### The fitting agrees with independent tools
@@ -319,7 +322,7 @@ The engine passed seven of the eight frozen gates and missed the original covera
 
 The re-evaluation sets agree with these values (S17, Figure S5). A single-seed full-mode run took a median of 80 to 130 s per spectrum on one core, about six times the comparator; the full multiseed report is an offline analysis.
 
-<!-- derived block MANUSCRIPT "Physical circuits of known topology" sha=78cc5f658475 -->
+<!-- derived block MANUSCRIPT "Physical circuits of known topology" sha=dca10fc72598 -->
 ### Dummy cells of known construction
 
 On measured dummy cells the engine never selected the schematic circuit. It selected the built elements plus extra structure that the leads and the instrument can explain, and named no single circuit. Three references must be kept apart: the **schematic topology**, as drawn; the **effective electrical network**, the schematic plus measurable parasitics (lead inductance, capacitor dielectric loss, instrument response); and a **response-equivalent representation**, another syntax with the same impedance, such as the Voigt and ladder forms of a two-arc network. The frozen gates accept only the first.
@@ -332,26 +335,28 @@ On measured dummy cells the engine never selected the schematic circuit. It sele
 
 **Exploratory re-evaluation.** An instrument-accuracy mode, off by default and specified with these spectra in view, judges models against a declared accuracy floor of 0.003 of $|Z|$; its results generate a hypothesis, not a prospective test. Its rule applies to {{R-ACC-PHYS-RULE}} spectra of D1, and on each the Top-1 is the built network in all 11 seeds, with elements within {{R-ACC-PHYS-ELEMENT-ERR}} of nominal (Figure 5). Accepting response-equivalent forms and parasitics, the nominal network is the Top-1 for {{R-ACC-PHYS-CLASS}} spectra of D1 and D2 with the mode, against {{R-ACC-PHYS-CLASS-DEFAULT}} by default; under the frozen gates P1 and P2 would still fail. On clean battery spectra the mode removes real arcs smaller than the floor, which is why it stays off (S21).
 
+**The laboratory dummy-cell test.** The prospective test of the accuracy mode did not support it, and it confirms the reading of the public dummy cells (S21). Neither engine passes. On the ten in-library networks the released engine's Top-1 is the effective network for {{R-T6-CLASS}} and never the exact schematic ({{R-T6-CANON}}), the built network is in its raw Top-5 for {{R-T6-TOP5}}, and it certified no network on any of the 18 spectra ({{R-T6-FALSE}} wrong `Resolved`). The mode gives the same {{R-T6-ACC-CLASS}}, places the built network in the Top-5 for {{R-T6-ACC-TOP5}}, and certified one wrong network ({{R-T6-ACC-FALSE}}): a parallel RC whose arc lies above the measured band reads as a flat 23 Ω, and the rule reduced it to a resistor and a lead inductance. On the seven networks the library cannot express, neither engine certified anything. The mode therefore stays off.
+
 ---
 
 <!-- include block MANUSCRIPT "Discussion" -->
 
 <!-- derived block MANUSCRIPT "Reproducible is not unique" sha=f3530b6ca52a -->
 <!-- derived block MANUSCRIPT "Why a single circuit is rarely supported on measured spectra" sha=4d2c89c8d771 -->
-<!-- derived block MANUSCRIPT "What the controls and the sealed tests establish" sha=e38a673dc6b3 -->
+<!-- derived block MANUSCRIPT "What the controls and the sealed tests establish" sha=865602051e7b -->
 ### What the results mean
 
 **Reproducible is not unique.** The same binary and seed reproduce a decision trace, yet the selected circuit changes across seeds and with the ranking rule on the same fits. Exact reproducibility is not inferential robustness. Instability and predictive disagreement are also different axes: several circuits can each be well determined and predict alike inside the band (S10, Figure S1).
 
 **A single circuit is rarely supported, and that is informative.** On measured spectra `Resolved` is rare: none of 150 in M, 8 of 150 in U, 2.7 % of the measured development runs. This is not a failure to answer: every answered spectrum received its model set, its support set and the reason no single circuit was named, most often an undetermined parameter or competing circuits that disagree on what they can determine. The factor-of-two criterion and the ΔAICc 8 window are declared, conservative choices; the report names the check that stopped each spectrum, so a reader can apply another. With a finite band and real noise, a measurement seldom supports one circuit with every parameter determined.
 
-**What the tests establish.** The controls show that the fitting agrees with independent tools, not that one tool ranks better. The sealed test shows, on unseen data, that the single-circuit verdict recovers synthetic generating topologies with high precision, that the abstention states fire on the defects they name, and that the engine answers more measured spectra than its comparator. It does not show that the verdict is correct on measured spectra or in a new domain; the precision of `Resolved` is known on synthetic spectra only. The dummy-cell test is a negative result: on real measurements the engine selected the built elements inside a larger circuit and withheld a single verdict. Parameter values must be read inside their circuit.
+**What the tests establish.** The controls show that the fitting agrees with independent tools, not that one tool ranks better. The sealed test shows, on unseen data, that the single-circuit verdict recovers synthetic generating topologies with high precision, that the abstention states fire on the defects they name, and that the engine answers more measured spectra than its comparator. It does not show that the verdict is correct on measured spectra or in a new domain; the precision of `Resolved` is known on synthetic spectra only. The two dummy-cell tests are negative results with one constant: on 29 real measurements the engine selected the built elements inside a larger circuit, named the effective network in four of ten laboratory cases, and never certified a wrong network. Parameter values must be read inside their circuit.
 
-<!-- derived block MANUSCRIPT "Limitations" sha=175dbe7f8cc8 -->
+<!-- derived block MANUSCRIPT "Limitations" sha=a9fc4c5328bc -->
 ### Limitations
 
 - **Pre-registration.** The evidence that protocols preceded runs is the authors' own repository history, with protocol, binding and opening as separate commits; no third party timestamped them, commit identifiers were rewritten once with every tree unchanged (S1), and the DOI dates from submission. The sealed test was the fourth sealed sample: three earlier ones failed between 3 and 5 November 2026, the engine was revised after each, and the fourth was opened on 7 November. The pass is prospective for the released engine only, the last of four attempts within one week.
-- **Physical validation.** The physical check is 12 public spectra of three dummy networks, and the engine failed its gates on them. No distributed-element dummy cell, mechanism-controlled experiment or third-party reproduction was performed. The precision of `Resolved` was measured on spectra generated from the engine's own element equations. The accuracy-aware mode was evaluated on the spectra it was specified with and needs a prospective test on unseen dummy cells.
+- **Physical validation.** The physical check is 12 public spectra of three dummy networks, and the engine failed its gates on them. No distributed-element dummy cell, mechanism-controlled experiment or third-party reproduction was performed. The precision of `Resolved` was measured on spectra generated from the engine's own element equations. The accuracy-aware mode, specified with the public dummy cells, did not reproduce its gain prospectively on laboratory dummy cells.
 - **Statistics of the ranking.** The ranking assumes proportional, independent errors and a one-lag correlation estimated from Lin-KK residual signs, with thresholds applied without re-calibration. Equation (2) was compared with nominal AICc and BIC on stored fits, not with generalised least squares under an explicit covariance. The harmonised minimum-RMSE rule favours larger circuits by construction, and its AICc reanalysis is post hoc.
 - **Scope of the evidence.** Every partition but the sealed test was available during development, and the sealed test covers known domains only; coverage on U missed the original 90 % gate. The stability results come from one engine. The critical campaign ran in quick mode on development data. Of the development spectra, 44 % are synthetic or noise-free, and the labelled measured re-evaluation denominators are small (10 and 6).
 - **Diagnostics and design.** The parameter states are uncalibrated screens, and the cross-topology flag compares parameters by name. Every parameter, parasitic ones included, has the same veto in the identifiability check. The `Resolved` rate was measured against the support window and the fit limit, not against the profile factor, the spread limit or the order of the checks. The library and several policies are domain rules, ablated only for the factors that bear on the five findings.
@@ -363,10 +368,10 @@ An automated EIS report can be issued at three levels of cost: a **minimum per-s
 
 ---
 
-<!-- derived block MANUSCRIPT "Conclusion" sha=a75c31826623 -->
+<!-- derived block MANUSCRIPT "Conclusion" sha=61370ee7e049 -->
 ## Conclusion
 
-The evidence from this engine supports five findings. The best-ranked circuit is far more stable across seeds than the set of competing circuits. Most of the instability comes from the search: fixing the candidate pool reduced the spectra with an unstable Top-1 from 21 to 6 of 100, while replacing the deterministic criterion on the same fits, a separate sensitivity, changes the winner of 13 % of the design runs. A stable topology can carry parameters that the data do not determine. Predictive disagreement is a divergence between hypotheses, related to but not a measure of error. And abstention is part of the inference: a single supported circuit is precise on synthetic spectra, but measured spectra rarely support one, coverage on unseen measured spectra stayed below its original target, and on measured dummy cells the engine selected the built elements inside larger circuits and certified none of them.
+The evidence from this engine supports five findings. The best-ranked circuit is far more stable across seeds than the set of competing circuits. Most of the instability comes from the search: fixing the candidate pool reduced the spectra with an unstable Top-1 from 21 to 6 of 100, while replacing the deterministic criterion on the same fits, a separate sensitivity, changes the winner of 13 % of the design runs. A stable topology can carry parameters that the data do not determine. Predictive disagreement is a divergence between hypotheses, related to but not a measure of error. And abstention is part of the inference: a single supported circuit is precise on synthetic spectra, but measured spectra rarely support one, coverage on unseen measured spectra stayed below its original target, and on 29 measured dummy cells in two sealed tests the engine selected the built elements inside larger circuits and certified none of them.
 
 A single circuit reported without its competitors and its validity evidence is not an auditable inference. The defensible output is a multimodel report: the competing circuits, their stability across seeds, their disagreement on held-out frequencies, the identifiability of their parameters read inside each circuit, and a reason for every abstention. It offers no calibrated interval or topology probability, and its verdicts still need validation on measurements of known mechanism and on an independent corpus.
 

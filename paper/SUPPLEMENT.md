@@ -1303,6 +1303,60 @@ a lithium-polymer cell become one. Where the rule applied, the held-out relative
 held-out subset.
 
 
+### The laboratory dummy-cell test (sealed)
+
+Protocol `paper/protocols/test-6/PROTOCOL.md`; freeze, binding and opening are
+separate pushed commits (`paper/manifests/test-6-manifest.json`,
+`test-6-opened.json`); analysis `scripts/test6/lab.py`, counts
+`scripts/test6/summary.py`, evidence `paper/evidence/test-6/`. The 18 spectra
+were measured on 5 May 2026 with the laboratory potentiostat and imported from
+its `.teq4Z` exports (frequency, |Z|, phase) without re-gridding
+(`scripts/test6/import_teq4z.py`). The nominal component values were not
+recorded, so no element value is compared with a nominal one. The protocol's
+candidate is the instrument-accuracy mode; the released engine, the paper's
+engine, is its comparator. Gates on the ten in-library networks (L1–L3), with
+the effective-network match of S21 (response-equivalent form, series lead
+inductance and every CPE read as a capacitor accepted): Q1 Top-1 match ≥ 75 %,
+Q2 constructed network in the raw Top-5 ≥ 90 %, Q3 no `Resolved` on a wrong
+network (L1–L5), Q4 no noise-free flag.
+
+| endpoint | released engine | accuracy mode | gate |
+| --- | --- | --- | --- |
+| Q1 Top-1 is the effective network | {{R-T6-CLASS}} | {{R-T6-ACC-CLASS}} | ≥ 75 % (both fail) |
+| Q2 constructed network in the raw Top-5 | {{R-T6-TOP5}} | {{R-T6-ACC-TOP5}} | ≥ 90 % (released fails, mode passes) |
+| Q3 `Resolved` on a wrong network | {{R-T6-FALSE}} | {{R-T6-ACC-FALSE}} | none (released passes, mode fails) |
+| Q4 noise-free flag | 0/18 | 0/18 | none (both pass) |
+| Top-1 is the exact schematic (no gate) | {{R-T6-CANON}} | {{R-T6-ACC-CANON}} | — |
+
+Q1 is paired: each engine is right on one spectrum where the other is not
+(exact McNemar $p$ = 1). The accuracy rule applied to two spectra. Its wrong
+`Resolved` is `p(r1,c1)`, whose measured impedance is flat at about 23 Ω from
+1 Hz to 100 kHz: the arc of the parallel RC lies above the band, and the rule
+reduced the selection to `R0-L0`. The released engine selected
+`R0-L0-p(R1,CPE1)` there and did not certify it. Per spectrum, primary run
+(seed 42; "match" = effective-network match):
+
+| population | spectrum | constructed | released engine: Top-1 | state | accuracy mode: Top-1 | state |
+| --- | --- | --- | --- | --- | --- | --- |
+| L1 | `r1-c1` | `R0-C1` | `R0-CPE1` (match) | `parameters_not_identifiable` | `R0-CPE1` (match) | `parameters_not_identifiable` |
+| L1 | `r1-c2` | `R0-C1` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1` | `parameters_not_identifiable` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1` | `parameters_not_identifiable` |
+| L1 | `r1-c3` | `R0-C1` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1` | `parameters_not_identifiable` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1` | `parameters_not_identifiable` |
+| L1 | `r1-c4` | `R0-C1` | `L0-R0-CPE1` (match) | `topology_dependent` | `L0-R0-CPE1` (match) | `topology_dependent` |
+| L2 | `p_r1_c1` | `p(R1,C1)` | `R0-L0-p(R1,CPE1)` (match) | `parameters_not_identifiable` | `R0-L0` | `stable_selection` |
+| L2 | `p_r1_c2` | `p(R1,C1)` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | `R0-p(R1,C1)` (match) | `stable_selection` |
+| L2 | `p_r1_c3` | `p(R1,C1)` | `R0-L0-p(R1,C1)-p(R2,C2)` | `topology_dependent` | `R0-L0-p(R1,C1)-p(R2,C2)` | `topology_dependent` |
+| L2 | `p_r1_c4` | `p(R1,C1)` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` |
+| L3 | `p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330` | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,CPE1)-p(R2,C2)` (match) | `parameters_not_identifiable` | `R0-p(R1,C1)-p(R2,C2)` (match) | `parameters_not_identifiable` |
+| L3 | `r3-p_r5_c4_-p_r2_c3` | `R0-p(R1,C1)-p(R2,C2)` | `R0-L0-p(R1,CPE1)` | `parameters_not_identifiable` | `R0-L0-p(R1,CPE1)` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l1` | `R0-p(C1,L1)` | `R0-p(R1,C1)` | `parameters_not_identifiable` | `R0-p(R1,C1)` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l4` | `R0-p(C1,L1)` | `R0-p(CPE1,R1-W1)` | `parameters_not_identifiable` | `R0-p(CPE1,R1-W1)` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l4_1kHz_-_500KHz` | `R0-p(C1,L1)` | `R0-p(CPE1,R1-p(R2,L1))` | `parameters_not_identifiable` | `R0-p(CPE1,R1-p(R2,L1))` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l4_5kHz_-_100KHz_100pts` | `R0-p(C1,L1)` | `R0-p(CPE1,R1-p(R2,L1))` | `topology_dependent` | `R0-p(CPE1,R1-p(R2,L1))` | `topology_dependent` |
+| L5 | `r1-p_L3_C4_-p_c3_r5` | `R0-p(C1,L1)-p(R2,C2)` | `R0-p(R1,CPE1)-p(R2,CPE2)-W1` | `parameters_not_identifiable` | `R0-p(R1,CPE1)-p(R2,CPE2)-W1` | `parameters_not_identifiable` |
+| L5 | `r1-p_L3_C4_-p_c3_r5_250KHza5000` | `R0-p(C1,L1)-p(R2,C2)` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` |
+| L5 | `r1-p_L3_C4_-p_c3_r5_500KHz` | `R0-p(C1,L1)-p(R2,C2)` | `R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)` | `parameters_not_identifiable` | `R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)` | `parameters_not_identifiable` |
+| L6 | `r23-22+-10` | not recorded | `L0-R0-p(R1,CPE1)` | `parameters_not_identifiable` | `L0-R0` | `parameters_not_identifiable` |
+
 ## S22. Analyses reported outside the main text
 
 The main text reports three experiments. The analyses below support them and are reported here in full.

@@ -1,0 +1,126 @@
+{
+  "source": "results.json",
+  "arms": {
+    "released": {
+      "protocol_arm": "comparator",
+      "passes": false,
+      "gates": {
+        "Q1_top1_class": false,
+        "Q2_top5_class": false,
+        "Q3_false_certainty": true,
+        "Q4_noise_free": true
+      },
+      "gated": {
+        "top1_canonical": {
+          "k": 0,
+          "n": 10
+        },
+        "top1_class": {
+          "k": 4,
+          "n": 10
+        },
+        "top5_class": {
+          "k": 8,
+          "n": 10
+        },
+        "resolved": {
+          "k": 0,
+          "n": 10
+        }
+      },
+      "known_network": {
+        "false_certainty": {
+          "k": 0,
+          "n": 17
+        },
+        "resolved": {
+          "k": 0,
+          "n": 17
+        }
+      },
+      "out_of_library": {
+        "resolved": {
+          "k": 0,
+          "n": 7
+        },
+        "top5_class": {
+          "k": 0,
+          "n": 7
+        }
+      },
+      "all": {
+        "noise_free": {
+          "k": 0,
+          "n": 18
+        },
+        "resolved": {
+          "k": 0,
+          "n": 18
+        }
+      }
+    },
+    "accuracy_mode": {
+      "protocol_arm": "engine",
+      "passes": false,
+      "gates": {
+        "Q1_top1_class": false,
+        "Q2_top5_class": true,
+        "Q3_false_certainty": false,
+        "Q4_noise_free": true
+      },
+      "gated": {
+        "top1_canonical": {
+          "k": 2,
+          "n": 10
+        },
+        "top1_class": {
+          "k": 4,
+          "n": 10
+        },
+        "top5_class": {
+          "k": 9,
+          "n": 10
+        },
+        "resolved": {
+          "k": 2,
+          "n": 10
+        }
+      },
+      "known_network": {
+        "false_certainty": {
+          "k": 1,
+          "n": 17
+        },
+        "resolved": {
+          "k": 2,
+          "n": 17
+        }
+      },
+      "out_of_library": {
+        "resolved": {
+          "k": 0,
+          "n": 7
+        },
+        "top5_class": {
+          "k": 0,
+          "n": 7
+        }
+      },
+      "all": {
+        "noise_free": {
+          "k": 0,
+          "n": 18
+        },
+        "resolved": {
+          "k": 2,
+          "n": 18
+        }
+      }
+    }
+  },
+  "q1_paired": {
+    "engine_only": 1,
+    "comparator_only": 1,
+    "mcnemar_exact_p": 1.0
+  }
+}

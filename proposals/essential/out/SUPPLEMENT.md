@@ -1352,13 +1352,67 @@ held-out subset.
 
 This is the full text that the main text (Methods; Results, physical circuits) summarises.
 
-**Definition.** Equation (2) judges a model against the measurement noise only; it has no term for the accuracy of the measurement. An optional, exploratory mode (`--instrument-accuracy`) adds one; it is off by default, every result outside the physical-circuit analysis and this section is from the default engine, and the mode's code leaves the default reports byte-identical. It uses a **declared relative accuracy floor** $a$, by default 0.003 of $|Z|$: an assumed generic floor of the order of the tightest contours that instrument makers publish [@biologic2019an54], neither a vendor contour, which varies with frequency, impedance and current range, nor the accuracy of the experiment; a deployed version would take $a(f, |Z|, \text{range})$. The mode combines two interventions. The **accuracy-aware selection rule** applies to a measured spectrum that passes Lin-KK with a relative residual of at most $a/4$: among the submodels of the AICc winner (the reductions and CPE-to-capacitor specialisations that keep its series resistance), the one with the fewest parameters whose relative RMSE is at most $a$ becomes the primary model; the raw Top-5 is kept and the replaced winner is named in a warning. The **ideal-network reserve candidate** keeps a slot for the ideal two-arc network `R0-p(R1,C1)-p(R2,C2)`, which the DRT does not always resolve. Structure that changes the impedance by less than $a$ is then not attributed to the cell, whether it comes from the measurement chain or from the cell itself.
+**Definition.** Equation (2) judges a model against the measurement noise only; it has no term for the accuracy of the measurement. An optional, exploratory mode (`--instrument-accuracy`) adds one; it is off by default, its prospective test on laboratory dummy cells did not support it, every result outside the physical-circuit analysis and this section is from the default engine, and the mode's code leaves the default reports byte-identical. It uses a **declared relative accuracy floor** $a$, by default 0.003 of $|Z|$: an assumed generic floor of the order of the tightest contours that instrument makers publish [@biologic2019an54], neither a vendor contour, which varies with frequency, impedance and current range, nor the accuracy of the experiment; a deployed version would take $a(f, |Z|, \text{range})$. The mode combines two interventions. The **accuracy-aware selection rule** applies to a measured spectrum that passes Lin-KK with a relative residual of at most $a/4$: among the submodels of the AICc winner (the reductions and CPE-to-capacitor specialisations that keep its series resistance), the one with the fewest parameters whose relative RMSE is at most $a$ becomes the primary model; the raw Top-5 is kept and the replaced winner is named in a warning. The **ideal-network reserve candidate** keeps a slot for the ideal two-arc network `R0-p(R1,C1)-p(R2,C2)`, which the DRT does not always resolve. Structure that changes the impedance by less than $a$ is then not attributed to the cell, whether it comes from the measurement chain or from the cell itself.
 
 **The built network under the default engine.** On the seven D1 spectra whose Lin-KK residual is below $10^{-3}$, the built network fits with a relative RMSE of {{R-T5-D1-BUILT-RMSE}}, {{R-T5-D1-BUILT-OVER-KK}} times the Lin-KK residual, and its residual is systematic and largest above 1 kHz ({{R-T5-D1-RESID-HF}}; Figure 5B of the main text). The built network alone ranks far behind the selection. On the two high-impedance analyser spectra of D2 the ideal two-arc network enters the pool in neither of its response-equivalent forms, only in CPE versions.
 
 **Exploratory re-evaluation.** The mode was specified with these spectra in view, so its results on them generate a hypothesis; they are not a prospective test. With the protocol's configuration and seeds, its selection rule applies to {{R-ACC-PHYS-RULE}} spectra, the D1 spectra whose Lin-KK residual is below a quarter of the declared accuracy floor, and on each of them the Top-1 is the built network in all 11 seeds, with its elements within {{R-ACC-PHYS-ELEMENT-ERR}} of their nominal values. With ideal capacitors, and a response-equivalent form and a lead inductance accepted, the nominal network is the Top-1 for {{R-ACC-PHYS-EQUIV-DEFAULT}} spectra of D1 and D2 by default, {{R-ACC-ABL-RULE-EQUIV}} with the accuracy-aware selection rule alone (the D1 spectra), {{R-ACC-ABL-RESERVE-EQUIV}} with the ideal-network reserve candidate alone (the two analyser spectra) and {{R-ACC-PHYS-EQUIV}} with both. Accepting a capacitor's loss as well, it is the Top-1 for {{R-ACC-PHYS-CLASS}} with both against {{R-ACC-PHYS-CLASS-DEFAULT}} by default, and for {{R-ACC-ABL-RULE-CLASS}} with the rule alone, because the reserve candidate gives the breadboard spectrum an extra ideal arc. Under the frozen canonical gates, P1 and P2 would still fail ({{R-ACC-PHYS-TOP1}} and {{R-ACC-PHYS-TOP5}}), with {{R-ACC-PHYS-RESOLVED}} `Resolved` runs, {{R-ACC-PHYS-FALSE}} of them on a wrong network. The re-evaluation with an instrument-accuracy-aware policy indicates that the error model is an important contributor to the departure. On the analyser spectra, the reserved ideal two-arc candidate also shows that candidate availability contributes. On a synthetic dataset of 40 instrument-like networks, a regime that the paper's synthetic draws never reach, the nominal network is the Top-1 for {{R-ACC-PS-MODE}} with the policy and {{R-ACC-PS-DEFAULT}} without it. On the same dataset, `Resolved` was issued with a Top-1 that is not the canonical built topology on {{R-ACC-PS-FALSE-DEFAULT}} spectra by default and on {{R-ACC-PS-FALSE-MODE}} with the policy ({{R-ACC-PS-FALSE-CLASS-MODE}} when a CPE in place of a capacitor is accepted): on precise spectra of ideal networks the verdict certifies over-parameterised relatives of the built circuit. Finally, the registered numerical endpoints of the sealed test were not degraded when its sets were replayed with the policy.
 
 **Cost on real cells.** The policy has a cost on clean measurements of real cells, which is why it is off by default. Its precondition holds for {{R-ACC-CAMPAIGN}} stored runs of the paper's campaigns. On 80 clean battery spectra the rule applied to {{R-ACC-BATT-APPLIED}}, removed an arc in {{R-ACC-BATT-FEWER-ARCS}} of these applications, and left a held-out relative RMSE of up to {{R-ACC-BATT-RMSE-MAX}}: a process of the cell whose contribution is smaller than the accuracy floor cannot be told from the instrument's.
+
+### The laboratory dummy-cell test (sealed)
+
+Protocol `paper/protocols/test-6/PROTOCOL.md`; freeze, binding and opening are
+separate pushed commits (`paper/manifests/test-6-manifest.json`,
+`test-6-opened.json`); analysis `scripts/test6/lab.py`, counts
+`scripts/test6/summary.py`, evidence `paper/evidence/test-6/`. The 18 spectra
+were measured on 5 May 2026 with the laboratory potentiostat and imported from
+its `.teq4Z` exports (frequency, |Z|, phase) without re-gridding
+(`scripts/test6/import_teq4z.py`). The nominal component values were not
+recorded, so no element value is compared with a nominal one. The protocol's
+candidate is the instrument-accuracy mode; the released engine, the paper's
+engine, is its comparator. Gates on the ten in-library networks (L1–L3), with
+the effective-network match of S21 (response-equivalent form, series lead
+inductance and every CPE read as a capacitor accepted): Q1 Top-1 match ≥ 75 %,
+Q2 constructed network in the raw Top-5 ≥ 90 %, Q3 no `Resolved` on a wrong
+network (L1–L5), Q4 no noise-free flag.
+
+| endpoint | released engine | accuracy mode | gate |
+| --- | --- | --- | --- |
+| Q1 Top-1 is the effective network | {{R-T6-CLASS}} | {{R-T6-ACC-CLASS}} | ≥ 75 % (both fail) |
+| Q2 constructed network in the raw Top-5 | {{R-T6-TOP5}} | {{R-T6-ACC-TOP5}} | ≥ 90 % (released fails, mode passes) |
+| Q3 `Resolved` on a wrong network | {{R-T6-FALSE}} | {{R-T6-ACC-FALSE}} | none (released passes, mode fails) |
+| Q4 noise-free flag | 0/18 | 0/18 | none (both pass) |
+| Top-1 is the exact schematic (no gate) | {{R-T6-CANON}} | {{R-T6-ACC-CANON}} | — |
+
+Q1 is paired: each engine is right on one spectrum where the other is not
+(exact McNemar $p$ = 1). The accuracy rule applied to two spectra. Its wrong
+`Resolved` is `p(r1,c1)`, whose measured impedance is flat at about 23 Ω from
+1 Hz to 100 kHz: the arc of the parallel RC lies above the band, and the rule
+reduced the selection to `R0-L0`. The released engine selected
+`R0-L0-p(R1,CPE1)` there and did not certify it. Per spectrum, primary run
+(seed 42; "match" = effective-network match):
+
+| population | spectrum | constructed | released engine: Top-1 | state | accuracy mode: Top-1 | state |
+| --- | --- | --- | --- | --- | --- | --- |
+| L1 | `r1-c1` | `R0-C1` | `R0-CPE1` (match) | `parameters_not_identifiable` | `R0-CPE1` (match) | `parameters_not_identifiable` |
+| L1 | `r1-c2` | `R0-C1` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1` | `parameters_not_identifiable` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1` | `parameters_not_identifiable` |
+| L1 | `r1-c3` | `R0-C1` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1` | `parameters_not_identifiable` | `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1` | `parameters_not_identifiable` |
+| L1 | `r1-c4` | `R0-C1` | `L0-R0-CPE1` (match) | `topology_dependent` | `L0-R0-CPE1` (match) | `topology_dependent` |
+| L2 | `p_r1_c1` | `p(R1,C1)` | `R0-L0-p(R1,CPE1)` (match) | `parameters_not_identifiable` | `R0-L0` | `stable_selection` |
+| L2 | `p_r1_c2` | `p(R1,C1)` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` | `parameters_not_identifiable` | `R0-p(R1,C1)` (match) | `stable_selection` |
+| L2 | `p_r1_c3` | `p(R1,C1)` | `R0-L0-p(R1,C1)-p(R2,C2)` | `topology_dependent` | `R0-L0-p(R1,C1)-p(R2,C2)` | `topology_dependent` |
+| L2 | `p_r1_c4` | `p(R1,C1)` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` |
+| L3 | `p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330` | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,CPE1)-p(R2,C2)` (match) | `parameters_not_identifiable` | `R0-p(R1,C1)-p(R2,C2)` (match) | `parameters_not_identifiable` |
+| L3 | `r3-p_r5_c4_-p_r2_c3` | `R0-p(R1,C1)-p(R2,C2)` | `R0-L0-p(R1,CPE1)` | `parameters_not_identifiable` | `R0-L0-p(R1,CPE1)` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l1` | `R0-p(C1,L1)` | `R0-p(R1,C1)` | `parameters_not_identifiable` | `R0-p(R1,C1)` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l4` | `R0-p(C1,L1)` | `R0-p(CPE1,R1-W1)` | `parameters_not_identifiable` | `R0-p(CPE1,R1-W1)` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l4_1kHz_-_500KHz` | `R0-p(C1,L1)` | `R0-p(CPE1,R1-p(R2,L1))` | `parameters_not_identifiable` | `R0-p(CPE1,R1-p(R2,L1))` | `parameters_not_identifiable` |
+| L4 | `r1-p_c4_l4_5kHz_-_100KHz_100pts` | `R0-p(C1,L1)` | `R0-p(CPE1,R1-p(R2,L1))` | `topology_dependent` | `R0-p(CPE1,R1-p(R2,L1))` | `topology_dependent` |
+| L5 | `r1-p_L3_C4_-p_c3_r5` | `R0-p(C1,L1)-p(R2,C2)` | `R0-p(R1,CPE1)-p(R2,CPE2)-W1` | `parameters_not_identifiable` | `R0-p(R1,CPE1)-p(R2,CPE2)-W1` | `parameters_not_identifiable` |
+| L5 | `r1-p_L3_C4_-p_c3_r5_250KHza5000` | `R0-p(C1,L1)-p(R2,C2)` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` | `parameters_not_identifiable` |
+| L5 | `r1-p_L3_C4_-p_c3_r5_500KHz` | `R0-p(C1,L1)-p(R2,C2)` | `R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)` | `parameters_not_identifiable` | `R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)` | `parameters_not_identifiable` |
+| L6 | `r23-22+-10` | not recorded | `L0-R0-p(R1,CPE1)` | `parameters_not_identifiable` | `L0-R0` | `parameters_not_identifiable` |
 
 ## S22. Analyses reported outside the main text
 
