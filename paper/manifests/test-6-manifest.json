@@ -1,0 +1,17 @@
+{
+  "manifest": "test-6",
+  "status": "frozen_unbound",
+  "frozen_at": "2026-11-12T01:35:40+00:00",
+  "repository_commit_before_freeze": "4ad9d14412e517158cd8526a6405ee572f2e3819",
+  "protocol_sha256": "48db6ec18fb01c5a2a09f4f0284666f43946b2268ae54be06e91074989d06cea",
+  "sources_sha256": "d032c448d1925865cb57ceeee53fc56f6451406e9ecc8fbc479c3cc59b1fc1b0",
+  "importer_sha256": "de8e0c2346587ecc10fba3b823d03645d65cb50cee35381376f4a2460d606d22",
+  "analysis_sha256": {
+    "scripts/test6/lab.py": "238f856ac2f33d03d5d494cde6d341bb4638eda346ef6d9fff082f8a36acab48",
+    "scripts/fastsuite/physical_set.py": "2724200d6591cb129277e9b1801447c17994e44d260f5224a4f6174a4526f378",
+    "scripts/test5/physical.py": "65edd8806b5892f1be51452e126857f48a67f3da23f8e0c08344c5a281746078",
+    "scripts/test3/endpoints.py": "6b9838b44c09a80ce4f022855fe6bf1cf74548d212b94bbe889fa4ae9a8b548b",
+    "scripts/test3/runs.py": "0796ce635bdc8104d07bec125fee50e112d8957b2d3474ca066dd1c06b75fcae",
+    "scripts/evaluation/reports.py": "7ab35f9d300c173fba0c3885cffe1ebfe59f927c3bb991a14fd65f9fb9df9b3b"
+  }
+}
