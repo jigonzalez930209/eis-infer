@@ -1,6 +1,6 @@
 {
   "manifest": "test-6",
-  "status": "frozen_unbound",
+  "status": "bound_unopened",
   "frozen_at": "2026-11-12T01:35:40+00:00",
   "repository_commit_before_freeze": "4ad9d14412e517158cd8526a6405ee572f2e3819",
   "protocol_sha256": "48db6ec18fb01c5a2a09f4f0284666f43946b2268ae54be06e91074989d06cea",
@@ -13,5 +13,42 @@
     "scripts/test3/endpoints.py": "6b9838b44c09a80ce4f022855fe6bf1cf74548d212b94bbe889fa4ae9a8b548b",
     "scripts/test3/runs.py": "0796ce635bdc8104d07bec125fee50e112d8957b2d3474ca066dd1c06b75fcae",
     "scripts/evaluation/reports.py": "7ab35f9d300c173fba0c3885cffe1ebfe59f927c3bb991a14fd65f9fb9df9b3b"
+  },
+  "bound_at": "2026-11-12T01:35:53+00:00",
+  "repository_commit_before_binding": "4730abc736f8da3e23482eadf98d5345b7897f2a",
+  "engine": {
+    "binary": "/home/alukard/eis-dev-work/bin/eis-acc-default",
+    "binary_sha256": "361ca2005b9e7b95949701de9ec1ab581f732aa1ce5260f54eba8223b069f671",
+    "source_commit": "4730abc736f8da3e23482eadf98d5345b7897f2a"
+  },
+  "comparator": {
+    "binary": "/home/alukard/eis-dev-work/bin/eis-c7r",
+    "binary_sha256": "79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5"
+  },
+  "bank": {
+    "name": "dummy-lab-20260505",
+    "spectra": 18,
+    "files_sha256": {
+      "datasets/banks/dummy-lab-20260505/manifest.json": "41b620c1f2687dbbdb6022220f5e1ae9339ed74fb3045b188bba0033636c073a",
+      "datasets/banks/dummy-lab-20260505/spectra/p_r1_c1.csv": "d9728aaf00c2728468478e6d681198eb589ca63d7f4c2f80498c97cef83fb107",
+      "datasets/banks/dummy-lab-20260505/spectra/p_r1_c2.csv": "de09b043835cfd089c31d81ba91001be8b8f33c2759c138246e77af9d40eaf80",
+      "datasets/banks/dummy-lab-20260505/spectra/p_r1_c3.csv": "dd4b116632d2846b3fbbcf0998c54926ef20bd44c36d6f9bfc934ae7c2f31af1",
+      "datasets/banks/dummy-lab-20260505/spectra/p_r1_c4.csv": "a03b4cc13917ef226081140e842003e46854a8a4c75be8dc7a408b69c3128f7c",
+      "datasets/banks/dummy-lab-20260505/spectra/p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330.csv": "857fd2a031d8cb650c87678a0c86aabe61d5bf483429e13cd405966ee5f5c5a0",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-c1.csv": "3b98034ccb4b9399a89fa1b112b0e8430115baa9b1e98d70a2bdf340e39e264b",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-c2.csv": "c305cbf597e376929525e31b8a9d51f1c458fb818e40adbe4ed5c0758b531c5a",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-c3.csv": "8a4b142af88d6209a706b2f50d852fdb007f35dbd02a83c71d4bb9611c3650ee",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-c4.csv": "c040105bcb0ffb35d105ea2431bc76643fe752fc3b9422348297399ec443d9b4",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_L3_C4_-p_c3_r5.csv": "bfe37e543b39d5ab492e25e14990e6b8d01a8f4d261202e2f8ee7795e7b33106",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_L3_C4_-p_c3_r5_250KHza5000.csv": "0b7cd36f61ec2b2d65faefd5e80ee9f75c7963b81e9cd9b4274451dfb618ce36",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_L3_C4_-p_c3_r5_500KHz.csv": "188e1ce15a64b2873c1aa1439c5ecbaea39a852db91fd35c30c882959935bc92",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_c4_l1.csv": "98bc234e4717ea58cbaf9c442a38f337b069096554f5cdf6c1ec35d4b053c598",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_c4_l4.csv": "ebe4131f4d7b1da1ad35446bfc065ce681eeb3be01e02511a1bc7ea9da6fb773",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_c4_l4_1kHz_-_500KHz.csv": "c030ff508eb95b22cb5acf20f110c0c171f68e9516b8c34301d5e698dc7e2a23",
+      "datasets/banks/dummy-lab-20260505/spectra/r1-p_c4_l4_5kHz_-_100KHz_100pts.csv": "d937d8343952bf3667db4ad2524e1a3a50b0d7e08eba4afbdca42adce4461b52",
+      "datasets/banks/dummy-lab-20260505/spectra/r23-22+-10.csv": "888db8a2c7ba5ac667dbf42a423a281d5d638d45c3404d206ca53e7bd44842f3",
+      "datasets/banks/dummy-lab-20260505/spectra/r3-p_r5_c4_-p_r2_c3.csv": "b561aef7cbe3e840afec05a1611bb39da7c52ae00ae30f67640f45004fc40059",
+      "datasets/banks/dummy-lab-20260505/truth.csv": "94d8b5718666ddfa714372daa994c0e3ef7833388386cc680cb893b642f8be44"
+    }
   }
 }

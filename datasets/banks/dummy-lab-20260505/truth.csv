@@ -1,0 +1,19 @@
+id,population,expression,source
+p_r1_c1,L2,"p(R1,C1)","p(r1,c1).teq4Z"
+p_r1_c2,L2,"p(R1,C1)","p(r1,c2).teq4Z"
+p_r1_c3,L2,"p(R1,C1)","p(r1,c3).teq4Z"
+p_r1_c4,L2,"p(R1,C1)","p(r1,c4).teq4Z"
+p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330,L3,"R0-p(R1,C1)-p(R2,C2)","p(r3.3k,c0.1uF)-p(3.3k,c1uF)-r330.teq4Z"
+r1-c1,L1,R0-C1,r1-c1.teq4Z
+r1-c2,L1,R0-C1,r1-c2.teq4Z
+r1-c3,L1,R0-C1,r1-c3.teq4Z
+r1-c4,L1,R0-C1,r1-c4.teq4Z
+r1-p_L3_C4_-p_c3_r5,L5,"R0-p(C1,L1)-p(R2,C2)","r1-p(L3,C4)-p(c3,r5).teq4Z"
+r1-p_L3_C4_-p_c3_r5_250KHza5000,L5,"R0-p(C1,L1)-p(R2,C2)","r1-p(L3,C4)-p(c3,r5)250KHza5000.teq4Z"
+r1-p_L3_C4_-p_c3_r5_500KHz,L5,"R0-p(C1,L1)-p(R2,C2)","r1-p(L3,C4)-p(c3,r5)500KHz.teq4Z"
+r1-p_c4_l1,L4,"R0-p(C1,L1)","r1-p(c4,l1).teq4Z"
+r1-p_c4_l4_1kHz_-_500KHz,L4,"R0-p(C1,L1)","r1-p(c4,l4) 1kHz - 500KHz.teq4Z"
+r1-p_c4_l4_5kHz_-_100KHz_100pts,L4,"R0-p(C1,L1)","r1-p(c4,l4) 5kHz - 100KHz 100pts.teq4Z"
+r1-p_c4_l4,L4,"R0-p(C1,L1)","r1-p(c4,l4).teq4Z"
+r23-22+-10,L6,,r23-22+-10.teq4Z
+r3-p_r5_c4_-p_r2_c3,L3,"R0-p(R1,C1)-p(R2,C2)","r3-p(r5,c4)-p(r2,c3).teq4Z"
