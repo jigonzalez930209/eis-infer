@@ -13,9 +13,10 @@
    (certified models of the raw Top-5 aggregate within ΔAICc 8, without the
    unsupported extensions of a determined primary). An earlier version of
    this script read `confidence_set.members`, a different object, and its
-   table did not reconcile with the `Resolved` count; the check below makes
-   that impossible: on the valid runs, "none of the conditions" must equal
-   the number of `Resolved` runs.
+   table did not reconcile with the `Resolved` count. Two checks make that
+   impossible: every reclassified state must equal the state stored by the
+   pipeline, and on the valid runs "none of the conditions" must equal the
+   number of `Resolved` runs.
 3. The exact `Resolved` rate under alternate thresholds is recomputed by
    `scripts/review/resolved_thresholds.py`.
 
@@ -28,11 +29,14 @@ import collections
 import json
 import math
 import os
-import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "review"))
+from stored_decision import reclassify  # noqa: E402
+
 OUT = ROOT / "paper" / "evidence" / "review" / "criteria_states.json"
 RESOLVED = {"stable_selection", "ambiguous_selection", "no_consensus"}
 STOPPED_BEFORE_COMPETITION = {"data_invalid", "train_subset_insufficient", "library_insufficient",
@@ -63,14 +67,6 @@ def winners(final: dict) -> dict[str, str] | None:
     }
 
 
-def reclassify(binary: Path, report: Path) -> dict:
-    result = subprocess.run([str(binary), "reclassify", "--input", str(report)],
-                            capture_output=True, text=True)
-    if result.returncode:
-        raise RuntimeError(f"{report}: {result.stderr.strip()}")
-    return json.loads(result.stdout)
-
-
 def design(binary: Path, runs: Path) -> dict:
     paths = sorted(runs.glob("seed-*/*/report.json"))
     same = collections.Counter()
@@ -81,6 +77,11 @@ def design(binary: Path, runs: Path) -> dict:
                 same[f"{name}_same_winner"] += chosen[name] == chosen["effective_aicc"]
     with ThreadPoolExecutor(max(1, (os.cpu_count() or 4) - 4)) as pool:
         payloads = list(pool.map(lambda path: reclassify(binary, path), paths))
+    mismatched = [str(path) for path, payload in zip(paths, payloads)
+                  if payload["state"] != json.loads(path.read_text())["model_set_decision"]["state"]]
+    if mismatched:
+        raise SystemExit(f"reclassify does not reproduce the stored state in {len(mismatched)} runs, "
+                         f"e.g. {mismatched[0]}")
     cooc = collections.Counter()
     present = collections.Counter()
     alone = collections.Counter()

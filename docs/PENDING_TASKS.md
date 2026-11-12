@@ -18,7 +18,7 @@ not in the repository), **done** (kept for the record).
 | 3 | Share of the 115/147 → 126/147 gap due to candidates outside the seven shared circuits, and to the parsimony window | Results 3.4 | done | full-pool AICc 100/147 (outside candidates −15), parsimony window +26 → 126/147 | a table with the two contributions summing to the gap |
 | 4 | Count of spectra that pass every earlier gate and reach `StableSelection` in the 20-seed critical sample | Results 3.7 | done | 7/100 reach the last check (88 PNI, 5 TD); `scripts/evaluation/aggregate_decisions.py`, `paper/evidence/stability_100x20_full/decision_states.json` | count from the stored decisions, or re-run the decision with `from_aggregate` |
 | 5 | Source of the RMSE limit (8.9 × 10⁻³) in Figure 7B | Figure 7 | done | 1.5 × design median 5.93e-3 in the archived `v3_1_confirmation.py` GATES; `paper/evidence/confirmation-set-b/gates.json` | a file under `paper/manifests/` with the value and its date |
-| 6 | Meaning of "rank" in Figure 6B (assumed: position in the AICc order) | Results 3.5 | open | the code of `top5_uncertainty_150` | a line in `paper/evidence/top5_uncertainty_150/README` or a code reference |
+| 6 | Meaning of "rank" in Figure 6B: position in the effective-AICc order of the admissible models, one per topology | Results 3.5 | done | `rank_raw` in `crates/eis-pipeline/src/pipeline/top5_uncertainty.rs` | stated in `paper/evidence/top5_uncertainty_150/README.md` |
 
 ## Decisions
 

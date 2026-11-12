@@ -1,23 +1,45 @@
 {
-  "runs": 3300,
-  "ranking_criterion_agreement_with_effective_aicc": {
-    "nominal_aicc_same_winner": 2874,
-    "effective_bic_same_winner": 2993,
-    "nominal_bic_same_winner": 2902
+  "design_300x11": {
+    "runs": 3300,
+    "ranking_criterion_agreement_with_effective_aicc": {
+      "nominal_aicc_same_winner": 2874,
+      "effective_bic_same_winner": 2993,
+      "nominal_bic_same_winner": 2902
+    },
+    "valid_runs": 2912,
+    "resolved_runs": 437,
+    "conditions_present": {
+      "prediction_spread_above_limit": 0,
+      "undetermined_primary": 1329,
+      "competing_topologies": 2194,
+      "mixed_identifiability": 2047,
+      "correlated_residuals": 1001
+    },
+    "conditions_alone": {
+      "prediction_spread_above_limit": 0,
+      "undetermined_primary": 146,
+      "competing_topologies": 126,
+      "mixed_identifiability": 0,
+      "correlated_residuals": 87
+    },
+    "validity_condition_cooccurrence_on_valid_runs": {
+      "undetermined_primary+competing_topologies+mixed_identifiability": 783,
+      "competing_topologies+mixed_identifiability+correlated_residuals": 493,
+      "none": 437,
+      "competing_topologies+mixed_identifiability": 419,
+      "undetermined_primary+competing_topologies+mixed_identifiability+correlated_residuals": 352,
+      "undetermined_primary": 146,
+      "competing_topologies": 126,
+      "correlated_residuals": 87,
+      "undetermined_primary+correlated_residuals": 48,
+      "competing_topologies+correlated_residuals": 21
+    }
   },
-  "validity_condition_cooccurrence_on_valid_runs": {
-    "competing_topologies+mixed_identifiability": 882,
-    "competing_topologies+undetermined_primary": 582,
-    "competing_topologies+correlated_residuals+mixed_identifiability": 577,
-    "competing_topologies+correlated_residuals+undetermined_primary": 236,
-    "competing_topologies+mixed_identifiability+undetermined_primary": 225,
-    "undetermined_primary": 122,
-    "competing_topologies+correlated_residuals+mixed_identifiability+undetermined_primary": 116,
-    "none": 58,
-    "correlated_residuals+undetermined_primary": 48,
-    "competing_topologies": 42,
-    "competing_topologies+correlated_residuals": 21,
-    "correlated_residuals": 3
+  "critical_100x20": {
+    "spectra": 100,
+    "nominal_aicc_changes_winner_in_some_seed": 19,
+    "effective_bic_changes_winner_in_some_seed": 14,
+    "nominal_bic_changes_winner_in_some_seed": 4
   },
-  "note": "Conditions recomputed from stored fields (the cascade records only the first). Exact `Resolved` threshold curves are in resolved_thresholds.json."
+  "note": "Conditions from `eis reclassify` (the cascade's own support set); `none` equals the Resolved count on the valid runs by construction and is checked. Criterion winners recomputed from stored RSS, n and k; no refit."
 }

@@ -234,7 +234,8 @@ def fig02_stability() -> None:
     # D: why the seed pairs differ.
     ax = axes[1, 1]
     names = ["not\ngenerated", "not\ncertified", "ranked\nlower"]
-    values = [causal["not_generated"], causal["not_certified"], causal["ranked_lower"]]
+    values = [causal["not_generated"], causal["not_certified"],
+              causal["ranked_lower_new_candidate"] + causal["ranked_lower_same_candidates"]]
     bars = ax.bar(names, [100.0 * v / pairs for v in values], color=[PURPLE, ORANGE, BLUE])
     ax.set_ylim(0, 110)
     ax.set_ylabel(f"seed pairs (%, n = {thousands(pairs)})")
