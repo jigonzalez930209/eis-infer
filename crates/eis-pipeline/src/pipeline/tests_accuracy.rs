@@ -96,6 +96,9 @@ fn no_submodel_within_the_accuracy_changes_nothing() {
 fn the_mode_parts_switch_the_rule_and_the_reserve_independently() {
     use crate::config::{AccuracyParts, AnalysisConfig};
     let mut config = AnalysisConfig::default();
+    assert_eq!(config.accuracy_rule(), 0.003);
+    assert!(config.ideal_reserve());
+    config.instrument_accuracy = 0.0;
     assert_eq!(config.accuracy_rule(), 0.0);
     assert!(!config.ideal_reserve());
     config.instrument_accuracy = 0.003;
