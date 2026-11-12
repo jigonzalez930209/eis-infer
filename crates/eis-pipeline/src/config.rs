@@ -130,10 +130,8 @@ pub struct AnalysisConfig {
     /// resolve but that changes the impedance by less than this fraction is
     /// not attributed to the cell: the simplest submodel of the AICc winner
     /// that fits within it is selected (`pipeline::accuracy`), and the ideal
-    /// two-arc network is always proposed. The default is
-    /// `pipeline::accuracy::DEFAULT_INSTRUMENT_ACCURACY`; 0 disables both and
-    /// is not serialised, so a configuration stored without the field reads
-    /// back as disabled, as it was written.
+    /// two-arc network is always proposed. 0 (the default) disables both and
+    /// is not serialised, so the default configuration hash is unchanged.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub instrument_accuracy: f64,
     /// Which of the mode's two interventions run, for an ablation: the
@@ -232,7 +230,7 @@ impl AnalysisConfig {
             effective_fraction_floor: default_effective_fraction_floor(),
             nominal_small_sample: true,
             profile_primary: true,
-            instrument_accuracy: crate::pipeline::accuracy::DEFAULT_INSTRUMENT_ACCURACY,
+            instrument_accuracy: 0.0,
             accuracy_parts: AccuracyParts::Both,
             max_elements: 10,
             disabled_sources: Vec::new(),

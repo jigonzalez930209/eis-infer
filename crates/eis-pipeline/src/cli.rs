@@ -198,9 +198,8 @@ pub(crate) enum Cmd {
         /// Select at instrument accuracy: on a measured spectrum far cleaner
         /// than the instrument's relative accuracy (fraction of |Z|),
         /// structure that changes the impedance by less is not attributed to
-        /// the cell. On by default at 0.003; another value is given as
-        /// `--instrument-accuracy=0.002`, and `--instrument-accuracy=0`
-        /// disables the mode.
+        /// the cell. Off by default; the bare flag uses 0.003, a value is given
+        /// as `--instrument-accuracy=0.002`.
         #[arg(long, num_args = 0..=1, require_equals = true, default_missing_value = "0.003")]
         instrument_accuracy: Option<f64>,
         /// Ablation of the instrument-accuracy mode: run only its selection
