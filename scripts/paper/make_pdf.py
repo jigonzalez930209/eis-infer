@@ -149,6 +149,41 @@ def heading_space(lines: list[str], index: int, base: int) -> int:
     return min(base + rows + 4, 34) if rows else base
 
 
+# JES: one column is 8.2 cm wide; every figure is generated at its final width.
+COLUMN = "8.2cm"
+# Height of the placeholder used while a figure file does not exist yet.
+PLACEHOLDER_HEIGHT = {"figure1": "6.5cm", "figure2": "11cm", "figure3": "8cm", "figure4": "9cm"}
+
+
+def figure_block(name: str, caption: str, width: str | None = None, wrap: bool = False) -> str:
+    """The figure at its final width, or a sized placeholder.
+
+    A one-column figure marked ``wrap`` carries its caption beside it, so the
+    text block's width beyond one journal column is not left empty.
+    """
+    width = width or COLUMN
+    for suffix in (".pdf", ".png"):
+        path = FIGURES / f"{name}{suffix}"
+        if path.exists():
+            graphic = rf"\includegraphics[width={width}]{{{path}}}"
+            break
+    else:
+        height = PLACEHOLDER_HEIGHT.get(name, "7cm")
+        graphic = rf"\fbox{{\parbox[c][{height}][c]{{{width}}}{{\centering\itshape {escape(name)}}}}}"
+    if wrap:
+        # Caption beside the one-column figure: the text block is wider than
+        # two journal columns, so the space next to the figure holds its caption.
+        return (
+            "\\begin{figure}[tbp]\n\\begin{minipage}[t]{" + width + "}\\vspace{0pt}\n" + graphic
+            + "\n\\end{minipage}\\hfill\n\\begin{minipage}[t]{\\dimexpr\\linewidth-" + width + "-0.5cm\\relax}"
+            + "\\vspace{0pt}\n\\caption{" + inline(caption) + "}\n\\end{minipage}\n\\end{figure}"
+        )
+    return (
+        "\\begin{figure}[tbp]\n\\centering\n" + graphic + "\n"
+        + "\\caption{" + inline(caption) + "}\n\\end{figure}"
+    )
+
+
 def convert(markdown: str) -> tuple[str, str, str]:
     lines = markdown.splitlines()
     title = "Manuscript"
@@ -182,11 +217,17 @@ def convert(markdown: str) -> tuple[str, str, str]:
             body.append(r"\end{abstract}")
             in_abstract = False
         if stripped.startswith("### "):
-            body.append(rf"\needspace{{{heading_space(lines, index, 8)}\baselineskip}}\subsection{{" + inline(stripped[4:].strip()) + "}")
+            body.append(rf"\needspace{{{heading_space(lines, index, 4)}\baselineskip}}\subsection{{" + inline(stripped[4:].strip()) + "}")
             index += 1
             continue
         if stripped.startswith("## "):
-            body.append(rf"\needspace{{{heading_space(lines, index, 14)}\baselineskip}}\section{{" + inline(stripped[3:].strip()) + "}")
+            body.append(rf"\needspace{{{heading_space(lines, index, 5)}\baselineskip}}\section{{" + inline(stripped[3:].strip()) + "}")
+            index += 1
+            continue
+        figure_match = re.fullmatch(r"\[\[FIGURE (\S+)( wrap)?(?: width=(\S+))? \| (.*)\]\]", stripped)
+        if figure_match:
+            body.append(figure_block(figure_match.group(1), figure_match.group(4), figure_match.group(3),
+                                     wrap=bool(figure_match.group(2))))
             index += 1
             continue
         caption_match = re.fullmatch(r"\*\*(Table [0-9S]+\..*)\*\*", stripped)
@@ -385,6 +426,7 @@ def main() -> int:
         args.input.read_text(encoding="utf-8"), registry_tokens.load()
     )
     catalogue = references.load(args.references) if args.references else None
+    catalogue = references.local(source, catalogue)
     source = references.render(source, catalogue)
     title, author, body = convert(source)
     if "[[REFERENCES]]" in body:
@@ -475,6 +517,7 @@ __FONT_PREAMBLE__
 \usepackage{needspace}
 \usepackage{array}
 \usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={__PDF_TITLE__},pdfauthor={__PDF_AUTHOR__}}
 \usepackage{microtype}

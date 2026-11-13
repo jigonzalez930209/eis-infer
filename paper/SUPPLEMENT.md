@@ -244,7 +244,7 @@ and `reclassify --fit-limit`; neither touches the default reports.
 
 ## S8. Identifiability pilot
 
-100 spectra, 50 bootstrap samples, 21 profile points (`paper/evidence/identifiability_pilot/summary.json`).
+100 spectra, 50 bootstrap samples [@efron1979], 21 profile points [@raue2009] (`paper/evidence/identifiability_pilot/summary.json`).
 
 | criterion | local warns / criterion positive | local silent / positive | local warns / negative | local silent / negative |
 | --- | ---: | ---: | ---: | ---: |
@@ -583,7 +583,7 @@ consensus thresholds remain provisional.
 
 The four re-evaluation sets are pairwise disjoint by construction; the manifests in
 `paper/manifests/` record the exclusions. The opening record of each set pins the SHA-256 of its sealed manifest; for sets A, B and C these are the byte-exact originals in `paper/manifests/sealed-originals/`, whose relabelled copies sample the same spectra (`scripts/paper/seal_check.py`, run by `make check`). Every set was opened while the engine was developed, so its values are development estimates. The gates
-(`paper/evidence/confirmation-set-b/gates.json`) are coverage of at least 90 %,
+(`paper/evidence/confirmation-set-b/gates.json`) are coverage of at least 90 % (every rate carries a Wilson 95 % interval [@wilson1927]),
 a median held-out relative RMSE of at most $8.9 \times 10^{-3}$ (1.5 times the design
 median, $5.93 \times 10^{-3}$) and a reason code on at least 99 % of the answers.
 

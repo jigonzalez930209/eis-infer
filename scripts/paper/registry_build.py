@@ -38,6 +38,7 @@ Z95 = 1.959963984540054
 
 REEVAL = "reevaluation/summary.json"
 STAB = "stability_100x20_full/summary.json"
+LAYERS = "review/stability_layers.json"
 CAUSAL = "stability_causal/summary.json"
 DRT = "drt_ablation_frozen500_300/summary.json"
 IDENT = "identifiability_states/summary.json"
@@ -242,6 +243,29 @@ POINTERS: dict[str, tuple] = {
     "R-CONSENSUS-AMBIGUOUS": ("stability_100x20_full/decision_states.json", "/consensus_axis/ambiguous_selection", "/spectra"),
     "R-CONSENSUS-NONE": ("stability_100x20_full/decision_states.json", "/consensus_axis/no_consensus", "/spectra"),
 }
+POINTERS.update({
+    # Stability layers, fixed candidate pool and causes of change
+    # (scripts/review/stability_layers.py, scripts/review/union_rerun.py).
+    "R-STAB-20-SUPPORT": (LAYERS, "/critical_100x20/stable/support_set", "/critical_100x20/spectra"),
+    "R-FIXED-TOP1": (LAYERS, "/critical_100x20_fixed_union_pool/stable/raw_rank_1", "/critical_100x20_fixed_union_pool/spectra"),
+    "R-FIXED-SUPPORT": (LAYERS, "/critical_100x20_fixed_union_pool/stable/support_set", "/critical_100x20_fixed_union_pool/spectra"),
+    "R-FIXED-TOP5": (LAYERS, "/critical_100x20_fixed_union_pool/stable/raw_top5_set", "/critical_100x20_fixed_union_pool/spectra"),
+    "R-DESIGN-RAW-TOP1": (LAYERS, "/design_300x11/stable/raw_rank_1", "/design_300x11/spectra"),
+    "R-DESIGN-RAW-TOP5": (LAYERS, "/design_300x11/stable/raw_top5_set", "/design_300x11/spectra"),
+    "R-DESIGN-SUPPORT": (LAYERS, "/design_300x11/stable/support_set", "/design_300x11/spectra"),
+    "R-REPLICATION-RAW-TOP1": (LAYERS, "/replication_150x11/stable/raw_rank_1", "/replication_150x11/spectra"),
+    "R-REPLICATION-RAW-TOP5": (LAYERS, "/replication_150x11/stable/raw_top5_set", "/replication_150x11/spectra"),
+    "R-REPLICATION-SUPPORT": (LAYERS, "/replication_150x11/stable/support_set", "/replication_150x11/spectra"),
+    "R-CAUSE-ORDERED": (LAYERS, "/critical_100x20/ordered_pairs_with_a_change"),
+    "R-CAUSE-NOT-GENERATED": (LAYERS, "/critical_100x20/change_causes/not_generated", "/critical_100x20/ordered_pairs_with_a_change"),
+    "R-CAUSE-NOT-CERTIFIED": (LAYERS, "/critical_100x20/change_causes/not_certified", "/critical_100x20/ordered_pairs_with_a_change"),
+    "R-DESIGN-CAUSE-ORDERED": (LAYERS, "/design_300x11/ordered_pairs_with_a_change"),
+    "R-DESIGN-CAUSE-NOT-GENERATED": (LAYERS, "/design_300x11/change_causes/not_generated", "/design_300x11/ordered_pairs_with_a_change"),
+    "R-DESIGN-CAUSE-NOT-CERTIFIED": (LAYERS, "/design_300x11/change_causes/not_certified", "/design_300x11/ordered_pairs_with_a_change"),
+    "R-FIXED-CAUSE-ORDERED": (LAYERS, "/critical_100x20_fixed_union_pool/ordered_pairs_with_a_change"),
+    "R-FIXED-CAUSE-NOT-CERTIFIED": (LAYERS, "/critical_100x20_fixed_union_pool/change_causes/not_certified", "/critical_100x20_fixed_union_pool/ordered_pairs_with_a_change"),
+
+})
 POINTERS = {key: value for key, value in POINTERS.items() if value is not None}
 
 
@@ -333,7 +357,21 @@ def random_range():
     return (min(values), max(values), [FH], ["/by_scheme"], "Range over the five repeated missing-at-random splits.")
 
 
+def ranked_lower(sample: str):
+    """Changes whose selection was certified but ranked lower: new plus same candidates."""
+    document = load(LAYERS)
+    causes = document[sample]["change_causes"]
+    numerator = causes["ranked_lower_new_candidate"] + causes["ranked_lower_same_candidates"]
+    pointers = [f"/{sample}/change_causes/ranked_lower_new_candidate",
+                f"/{sample}/change_causes/ranked_lower_same_candidates",
+                f"/{sample}/ordered_pairs_with_a_change"]
+    return (numerator, document[sample]["ordered_pairs_with_a_change"], [LAYERS], pointers,
+            "sum of ranked_lower_new_candidate and ranked_lower_same_candidates")
+
+
 DERIVED = {
+    "R-CAUSE-RANKED-LOWER": lambda: ranked_lower("critical_100x20"),
+    "R-DESIGN-CAUSE-RANKED-LOWER": lambda: ranked_lower("design_300x11"),
     "R-DEV-INCONCLUSIVE": lambda: inconclusive("development"),
     "R-HELD-INCONCLUSIVE": lambda: inconclusive("internal_held_out"),
     "R-PARSIMONY-CHANGES": parsimony_changes,

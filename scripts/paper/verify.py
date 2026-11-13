@@ -97,8 +97,9 @@ def main() -> int:
         if len(abstract_numbers) > 5:
             failures.append(f"abstract has {len(abstract_numbers)} numeric results")
     body_tables = len(_re.findall(r"\*\*Table [1-9]\.", text))
-    if body_tables != 5:
-        failures.append(f"expected 5 body tables, found {body_tables}")
+    # JES submission: at most three tables in the manuscript.
+    if body_tables > 3:
+        failures.append(f"expected at most 3 body tables, found {body_tables}")
 
     tables = sorted((PAPER / "tables" / "final").glob("table*.md"))
     figures = sorted((PAPER / "figures" / "final").glob("fig*.svg"))
