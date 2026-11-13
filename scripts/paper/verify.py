@@ -107,6 +107,12 @@ def main() -> int:
         failures.append(f"expected 12 tables, found {len(tables)}")
     if len(figures) != 10:
         failures.append(f"expected 10 figures (9 + the case study), found {len(figures)}")
+    # JES figures: one TIFF (journal) and one PDF (build) per figure.
+    jes = PAPER / "figures" / "jes"
+    expected = [f"figure{n}" for n in ("1", "2", "3", "4", "S1", "S2", "S3", "S4")]
+    missing_jes = [name for name in expected for suffix in (".tif", ".pdf") if not (jes / f"{name}{suffix}").is_file()]
+    if missing_jes:
+        failures.append(f"missing JES figure files: {missing_jes}")
 
     scanned = list(PAPER.glob("*.md")) + list((PAPER / "audits").glob("*.md"))
     scanned += list((PAPER / "tables" / "final").glob("*.md"))

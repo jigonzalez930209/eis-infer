@@ -163,14 +163,7 @@ def figure_block(name: str, caption: str, width: str | None = None, wrap: bool =
     text block's width beyond one journal column is not left empty.
     """
     width = width or COLUMN
-    for suffix in (".pdf", ".png"):
-        path = FIGURES / f"{name}{suffix}"
-        if path.exists():
-            graphic = rf"\includegraphics[width={width}]{{{path}}}"
-            break
-    else:
-        height = PLACEHOLDER_HEIGHT.get(name, "7cm")
-        graphic = rf"\fbox{{\parbox[c][{height}][c]{{{width}}}{{\centering\itshape {escape(name)}}}}}"
+    graphic = graphic_for(name, width)
     if wrap:
         # Caption beside the one-column figure: the text block is wider than
         # two journal columns, so the space next to the figure holds its caption.
@@ -186,8 +179,9 @@ def figure_block(name: str, caption: str, width: str | None = None, wrap: bool =
 
 
 def graphic_for(name: str, width: str) -> str:
-    for suffix in (".pdf", ".png"):
-        path = FIGURES / f"{name}{suffix}"
+    """The figure file (JES figures first), or a placeholder of the planned size."""
+    for folder, suffix in ((FIGURES.parent / "jes", ".pdf"), (FIGURES, ".pdf"), (FIGURES, ".png")):
+        path = folder / f"{name}{suffix}"
         if path.exists():
             return rf"\includegraphics[width={width}]{{{path}}}"
     height = PLACEHOLDER_HEIGHT.get(name, "7cm")

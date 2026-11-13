@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -655,6 +656,428 @@ def fig09_physical() -> None:
     save(fig, "fig09_physical")
 
 
+
+# --- JES figures --------------------------------------------------------------
+# Every figure of the manuscript and the supplementary material is drawn at its
+# final one-column width (8.2 cm), in one sans-serif family at 7-8 pt, with the
+# Okabe-Ito palette; the default engine is blue in every figure. Each figure is
+# written as figureN.tif (600 dpi, LZW) for the journal and figureN.pdf for the
+# PDF build, in paper/figures/jes/.
+
+JES = ROOT / "paper" / "figures" / "jes"
+COLUMN_IN = 8.2 / 2.54
+SKY = "#56b4e9"
+YELLOW = "#e69f00"
+VERMILION = ORANGE
+DEFAULT = BLUE
+JES_STYLE = {
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Liberation Sans", "Arial", "Nimbus Sans", "DejaVu Sans"],
+    "font.size": 7,
+    "axes.labelsize": 7,
+    "axes.titlesize": 7,
+    "xtick.labelsize": 7,
+    "ytick.labelsize": 7,
+    "legend.fontsize": 7,
+    "axes.linewidth": 0.6,
+    "xtick.major.width": 0.6,
+    "ytick.major.width": 0.6,
+    "xtick.major.size": 2.5,
+    "ytick.major.size": 2.5,
+    "lines.linewidth": 1.0,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "axes.grid": False,
+    "legend.frameon": False,
+    "hatch.linewidth": 0.6,
+    "svg.hashsalt": "eis-release",
+}
+MIN_PT = 7.0
+
+
+def jes_figure(height_cm: float):
+    """A figure at the final column width and the given height."""
+    with plt.rc_context(JES_STYLE):
+        fig = plt.figure(figsize=(COLUMN_IN, height_cm / 2.54))
+    return fig
+
+
+def letter(fig, ax, text: str, x: float = 0.015) -> None:
+    """Panel letter, bold 8 pt, at the left edge above the axes; a second panel in a row passes its own x."""
+    box = ax.get_position()
+    fig.text(x, box.y1 + 0.008, text, fontsize=8, weight="bold", ha="left", va="bottom")
+
+
+def jes_save(fig, name: str) -> None:
+    """TIFF (600 dpi, LZW) and PDF at the exact final size; no letter below 7 pt."""
+    small = [item.get_text() for item in fig.findobj(matplotlib.text.Text)
+             if item.get_text().strip() and item.get_fontsize() < MIN_PT - 1e-6]
+    if small:
+        raise SystemExit(f"{name}: text below {MIN_PT} pt: {small[:5]}")
+    JES.mkdir(parents=True, exist_ok=True)
+    # The exact canvas (no tight crop), so the file is 8.2 cm wide.
+    with plt.rc_context({"savefig.bbox": "standard"}):
+        fig.savefig(JES / f"{name}.pdf", metadata={"CreationDate": None})
+        fig.savefig(JES / f"{name}.tif", dpi=600, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
+    plt.close(fig)
+
+
+def figure1_steps() -> None:
+    """The six steps from a spectrum to a report, with the data each step uses."""
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(6.5)
+        ax = fig.add_axes((0, 0, 1, 1))
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 6.5)
+        ax.axis("off")
+        steps = (
+            ("1  Check the measurement", "quality score, Lin-KK, drift", "full spectrum", GREEN),
+            ("2  Generate candidates", "library, DRT, enumeration", "training points", DEFAULT),
+            ("3  Fit and certify", "1 024 starts, eq. 1", "training points", DEFAULT),
+            ("4  Rank", "effective AICc, eq. 2; support set", "training points", DEFAULT),
+            ("5  Test the competitors", "seeds, held-out spread, identifiability", "held-out points", PURPLE),
+            ("6  Verdict", "status, validity state, reasons", "report", VERMILION),
+        )
+        height, gap, top = 0.78, 0.25, 6.3
+        for index, (title, detail, scope, color) in enumerate(steps):
+            y = top - index * (height + gap) - height
+            ax.add_patch(FancyBboxPatch((0.15, y), 6.7, height, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                        linewidth=0.8, edgecolor=color, facecolor="white"))
+            ax.text(0.35, y + height * 0.66, title, fontsize=7.5, weight="bold", va="center")
+            ax.text(0.35, y + height * 0.27, detail, fontsize=7, va="center", color=INK)
+            ax.text(7.05, y + height / 2, scope, fontsize=7, va="center", color=color, style="italic")
+            if index < len(steps) - 1:
+                ax.annotate("", xy=(3.5, y - gap + 0.02), xytext=(3.5, y - 0.02),
+                            arrowprops=dict(arrowstyle="-|>", lw=0.7, color=GREY, mutation_scale=7))
+        jes_save(fig, "figure1")
+
+
+def stability_layers() -> dict:
+    return load(ROOT / "paper" / "evidence" / "review" / "stability_layers.json")
+
+
+def figure2_stability() -> None:
+    """Stability by layer in three samples, the shared-pool rerun and the cause of each change."""
+    layers = stability_layers()
+    keys = (("raw_rank_1", "best-ranked\ncircuit"), ("support_set", "support\nset"), ("raw_top5_set", "five best\ncircuits"))
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(11.0)
+        a = fig.add_axes((0.17, 0.745, 0.79, 0.215))
+        b = fig.add_axes((0.17, 0.425, 0.79, 0.215))
+        c = fig.add_axes((0.36, 0.085, 0.60, 0.215))
+        samples = (("critical_100x20", "100 × 20", DEFAULT, "o", "-"),
+                   ("design_300x11", "300 × 11", SKY, "s", "--"),
+                   ("replication_150x11", "150 × 11", GREEN, "^", ":"))
+        xs = range(len(keys))
+        for key, label, color, marker, style in samples:
+            sample = layers[key]
+            values = [100.0 * sample["stable"][k] / sample["spectra"] for k, _ in keys]
+            a.plot(list(xs), values, marker=marker, ms=4, ls=style, color=color, label=label)
+        a.set_xticks(list(xs), [name for _, name in keys])
+        a.set_xlim(-0.3, 2.3)
+        a.set_ylim(0, 100)
+        a.set_ylabel("stable in all seeds (%)")
+        a.legend(loc="lower left", handlelength=2.2, borderaxespad=0.2, ncol=3, columnspacing=1.0)
+        own = layers["critical_100x20"]["stable"]
+        shared = layers["critical_100x20_fixed_union_pool"]["stable"]
+        width = 0.36
+        bars_own = b.bar([x - width / 2 for x in xs], [own[k] for k, _ in keys], width, color=DEFAULT,
+                         label="seed-specific candidates")
+        bars_shared = b.bar([x + width / 2 for x in xs], [shared[k] for k, _ in keys], width, color="white",
+                            edgecolor=VERMILION, hatch="////", lw=0.8, label="shared candidate pool")
+        for bar in list(bars_own) + list(bars_shared):
+            b.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.5, f"{bar.get_height():.0f}",
+                   ha="center", va="bottom", fontsize=7)
+        b.set_xticks(list(xs), [name for _, name in keys])
+        b.set_ylim(0, 150)
+        b.set_yticks([0, 25, 50, 75, 100])
+        b.set_ylabel("stable spectra (of 100)")
+        b.legend(loc="upper right", ncol=1, borderaxespad=0.2)
+        causes = (("not generated", ("not_generated",)), ("not certified", ("not_certified",)),
+                  ("certified, ranked lower", ("ranked_lower_new_candidate", "ranked_lower_same_candidates")))
+        rows = (("critical_100x20", "100 × 20", DEFAULT, None), ("design_300x11", "300 × 11", "white", "////"))
+        # pair counts are given in the caption
+        height = 0.36
+        for offset, (key, label, color, hatch) in zip((-height / 2, height / 2), rows):
+            sample = layers[key]
+            total = sample["ordered_pairs_with_a_change"]
+            values = [100.0 * sum(sample["change_causes"][k] for k in parts) / total for _, parts in causes]
+            bars = c.barh([i + offset for i in range(len(causes))], values, height, color=color,
+                          edgecolor=DEFAULT, hatch=hatch, lw=0.8,
+                          label=label)
+            for bar, value in zip(bars, values):
+                c.text(value + 1.2, bar.get_y() + bar.get_height() / 2, f"{value:.0f} %", va="center", fontsize=7)
+        c.set_yticks(range(len(causes)), [name for name, _ in causes])
+        c.invert_yaxis()
+        c.set_xlim(0, 100)
+        c.set_xlabel("ordered seed pairs with a change (%)")
+        c.legend(loc="lower right", borderaxespad=0.1)
+        for ax, text in ((a, "A"), (b, "B"), (c, "C")):
+            letter(fig, ax, text)
+        jes_save(fig, "figure2")
+
+
+def figure3_identifiability() -> None:
+    """Validity state of the 100 spectra by consensus state, and the states of 6 439 parameters."""
+    decisions = load(DEV / "stability_100x20_full" / "decision_states.json")["validity_by_consensus"]
+    states = load(DEV / "identifiability_states" / "summary.json")
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(8.0)
+        a = fig.add_axes((0.25, 0.625, 0.70, 0.32))
+        b = fig.add_axes((0.36, 0.13, 0.59, 0.32))
+        consensus = (("stable_selection", "stable"), ("ambiguous_selection", "ambiguous"), ("no_consensus", "no consensus"))
+        validity = (("parameters_not_identifiable", "parameter not determined", VERMILION, None),
+                    ("topology_dependent", "topology-dependent", SKY, "////"),
+                    ("noise_correlated", "noise-correlated", GREY, "...."))
+        left = [0.0] * len(consensus)
+        for key, label, color, hatch in validity:
+            values = [decisions.get(f"{key} / {c}", 0) for c, _ in consensus]
+            a.barh(range(len(consensus)), values, left=left, color=color, hatch=hatch, edgecolor="white",
+                   lw=0.4, label=label)
+            for i, (value, start) in enumerate(zip(values, left)):
+                if value >= 5:
+                    a.text(start + value / 2, i, f"{value}", ha="center", va="center", fontsize=7,
+                           color="white" if color != SKY else INK)
+            left = [l + v for l, v in zip(left, values)]
+        a.set_yticks(range(len(consensus)), [name for _, name in consensus])
+        a.invert_yaxis()
+        a.set_xlim(0, 100)
+        a.set_xlabel("spectra (100 battery spectra, 20 seeds); none is Resolved")
+        a.legend(loc="lower right", ncol=1, handlelength=1.2)
+        names = (("within_model_stable", "determined in\nits circuit"), ("topology_dependent", "differs across\ncircuits"),
+                 ("bound_limited", "at a bound"), ("not_identifiable", "not identifiable"))
+        total = states["parameters"]
+        counts = [states["by_state"][key] for key, _ in names]
+        bars = b.barh(range(len(names)), counts, color=[DEFAULT, SKY, YELLOW, VERMILION])
+        for bar, count in zip(bars, counts):
+            b.text(count + 60, bar.get_y() + bar.get_height() / 2,
+                   f"{thousands(count)} ({100.0 * count / total:.0f} %)", va="center", fontsize=7)
+        b.set_yticks(range(len(names)), [name for _, name in names])
+        b.invert_yaxis()
+        b.set_xlim(0, max(counts) * 1.55)
+        b.set_xlabel(f"parameters ({thousands(total)}, 750 models)")
+        for ax, text in ((a, "A"), (b, "B")):
+            letter(fig, ax, text)
+        jes_save(fig, "figure3")
+
+
+def frequency_labels(ax, frequency, z, marks, dx, dy) -> None:
+    for target in marks:
+        index = min(range(len(frequency)), key=lambda i: abs(math.log10(frequency[i] / target)))
+        x, y = z[index][0], -z[index][1]
+        ax.plot([x], [y], marker="o", ms=3.2, mfc="white", mec=INK, mew=0.7, zorder=5)
+        label = f"{target / 1e3:g} kHz" if target >= 1e3 else f"{target:g} Hz"
+        ax.annotate(label, (x, y), xytext=(dx, dy), textcoords="offset points", fontsize=7, ha="center")
+
+
+def figure4_dummy_cell() -> None:
+    """D1 r-1kohm: Nyquist plot and relative residual of the best-ranked circuit and the built network."""
+    data = load(DEV / "accuracy-mode" / "figure_d1.json")
+    frequency = data["frequency_hz"]
+    observed = data["observed"]
+    default, built = data["default_top1"], data["built_in_default_run"]
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(9.0)
+        a = fig.add_axes((0.17, 0.57, 0.80, 0.39))
+        b = fig.add_axes((0.17, 0.10, 0.80, 0.33))
+        a.plot([z[0] for z in observed], [-z[1] for z in observed], "o", ms=2.6, mfc="none", mec=GREY, mew=0.6,
+               label="measured")
+        a.plot([z[0] for z in default["model"]], [-z[1] for z in default["model"]], color=DEFAULT,
+               label="best-ranked circuit")
+        a.plot([z[0] for z in built["model"]], [-z[1] for z in built["model"]], color=VERMILION, ls="--",
+               label="built network")
+        for target, dx, dy, ha in ((10e3, 8, -3, "left"), (1e3, 8, -3, "left"), (159, 0, 6, "center"),
+                                   (10, -8, -3, "right")):
+            index = min(range(len(frequency)), key=lambda i: abs(math.log10(frequency[i] / target)))
+            x, y = observed[index][0], -observed[index][1]
+            a.plot([x], [y], marker="o", ms=3.2, mfc="white", mec=INK, mew=0.7, zorder=5)
+            a.annotate(f"{target / 1e3:g} kHz" if target >= 1e3 else f"{target:g} Hz", (x, y), xytext=(dx, dy),
+                       textcoords="offset points", fontsize=7, ha=ha, va="center" if dy < 0 else "bottom")
+        a.set_xlim(40, 1160)
+        a.set_ylim(-30, 560)
+        a.set_aspect("equal", adjustable="box")
+        a.set_xlabel("Z′ (Ω)")
+        a.set_ylabel("−Z″ (Ω)")
+        a.legend(loc="lower center", bbox_to_anchor=(0.52, 0.02), handlelength=2.0)
+        b.loglog(frequency, default["relative_residual"], color=DEFAULT, marker="o", ms=2.2, lw=0.8,
+                 label="best-ranked circuit")
+        b.loglog(frequency, built["relative_residual"], color=VERMILION, marker="s", ms=2.2, lw=0.8, ls="--",
+                 label="built network")
+        b.axhline(data["accuracy_floor"], color=INK, lw=0.7, ls=(0, (4, 2)), label="0.3 % accuracy contour")
+        b.axhline(data["lin_kk_relative_rms"], color=GREEN, lw=0.8, ls=":", label="Lin-KK residual")
+        b.set_xlabel("frequency (Hz)")
+        b.set_ylabel("|residual| / |Z|")
+        b.set_ylim(4e-6, 2e-2)
+        b.legend(loc="lower left", ncol=2, columnspacing=0.8, handlelength=2.0)
+        for ax, text in ((a, "A"), (b, "B")):
+            letter(fig, ax, text)
+        jes_save(fig, "figure4")
+
+
+def figureS1_cascade() -> None:
+    """The nine validity checks in order and the consensus axis."""
+    checks = (
+        ("DataInvalid", "the measurement fails QC or Lin-KK, or drifts"),
+        ("TrainSubsetInsufficient", "the training subset is too small or too sparse"),
+        ("LibraryInsufficient", "no candidate fits acceptably"),
+        ("OptimizationUnresolved", "too many seed runs failed"),
+        ("PredictionUnstable", "supported circuits differ by > 20 % at held-out points"),
+        ("ParametersNotIdentifiable", "a parameter of the primary model is not determined"),
+        ("TopologyDependent", "supported circuits differ in identifiability"),
+        ("PredictivelyEquivalent", "supported circuits predict alike"),
+        ("NoiseCorrelated", "the residuals are serially correlated"),
+    )
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(7.5)
+        ax = fig.add_axes((0, 0, 1, 1))
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 7.5)
+        ax.axis("off")
+        step, top = 0.655, 7.2
+        for index, (state, question) in enumerate(checks):
+            y = top - index * step
+            ax.text(0.25, y + 0.13, f"{index + 1}", fontsize=7.5, weight="bold", va="center", color=VERMILION)
+            ax.text(0.65, y + 0.13, state, fontsize=7.5, weight="bold", va="center", color=VERMILION)
+            ax.text(0.65, y - 0.17, f"holds if {question}", fontsize=7, va="center", color=INK)
+        y = top - len(checks) * step
+        ax.text(0.65, y + 0.13, "Resolved", fontsize=7.5, weight="bold", va="center", color=DEFAULT)
+        ax.text(0.65, y - 0.17, "no check holds: one circuit survives", fontsize=7, va="center", color=INK)
+        ax.annotate("", xy=(0.1, y + 0.13), xytext=(0.1, top + 0.13),
+                    arrowprops=dict(arrowstyle="-|>", lw=0.6, color=GREY, mutation_scale=7))
+        ax.text(0.2, 0.25, "Across seeds, separately: StableSelection,\nAmbiguousSelection or NoConsensus",
+                fontsize=7, va="center", color=GREY)
+        jes_save(fig, "figureS1")
+
+
+def figureS2_case() -> None:
+    """The worked example: fits of the three best circuits, their residuals and their extrapolation."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import case_study
+    case = load(DEV / "case_study" / "case.json")
+    low, high = case["band_hz"]
+    f_meas = [row[0] for row in case["measured"]]
+    z_meas = [complex(row[1], row[2]) for row in case["measured"]]
+    styles = ((DEFAULT, "-"), (VERMILION, "--"), (GREEN, ":"))
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(9.0)
+        a = fig.add_axes((0.19, 0.655, 0.78, 0.31))
+        b = fig.add_axes((0.19, 0.375, 0.78, 0.15))
+        c = fig.add_axes((0.19, 0.10, 0.78, 0.15))
+        a.plot([z.real for z in z_meas], [-z.imag for z in z_meas], "o", ms=2.4, mfc="none", mec=GREY, mew=0.6,
+               label="measured")
+        primary = [abs(complex(row[1], row[2])) for row in case["models"][0]["curve"]]
+        for rank, ((color, style), model) in enumerate(zip(styles, case["models"]), 1):
+            inside = [row for row in model["curve"] if low <= row[0] <= high]
+            a.plot([row[1] for row in inside], [-row[2] for row in inside], color=color, ls=style, label=f"rank {rank}")
+            fitted = case_study.curve(model["circuit"], model["parameters"], f_meas)
+            b.semilogx(f_meas, [100 * abs(z - m) / abs(z) for z, m in zip(z_meas, fitted)], color=color, ls=style)
+            c.semilogx([row[0] for row in model["curve"]],
+                       [100 * (abs(complex(row[1], row[2])) - p) / p for row, p in zip(model["curve"], primary)],
+                       color=color, ls=style)
+        frequency_labels(a, f_meas, [(z.real, z.imag) for z in z_meas], (1000, 10, 1), 0, 6)
+        a.set_aspect("equal", adjustable="datalim")
+        a.set_xlabel("Z′ (Ω)")
+        a.set_ylabel("−Z″ (Ω)")
+        a.legend(loc="lower right", handlelength=2.0, ncol=2, columnspacing=0.8)
+        b.set_ylabel("residual (%)")
+        b.set_xlabel("frequency (Hz)")
+        c.axvspan(low, high, color=GREY, alpha=0.15, lw=0)
+        c.axhline(0.0, color=GREY, lw=0.5)
+        c.set_xlabel("frequency (Hz); measured band shaded")
+        c.set_xlim(1e-2, 1e5)
+        c.set_ylabel("Δ|Z| vs rank 1 (%)")
+        for ax, text in ((a, "A"), (b, "B"), (c, "C")):
+            letter(fig, ax, text)
+        jes_save(fig, "figureS2")
+
+
+def figureS3_spread() -> None:
+    """Spread of the five best circuits against held-out error, by hold-out scheme."""
+    import csv
+
+    rows = []
+    with (DEV / "split_envelope_design" / "results.csv").open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("status") != "ok" or row.get("abstain") != "false":
+                continue
+            try:
+                spread, rmse = float(row["max_relative_spread"]), float(row["test_relative_rmse"])
+            except (TypeError, ValueError):
+                continue
+            if spread > 0 and rmse > 0:
+                rows.append((row["scheme"], spread, rmse))
+    schemes = (("interleaved", "interleaved", DEFAULT, "o"), ("block", "block", GREEN, "s"),
+               ("random-log-frequency", "random", SKY, "^"), ("leave-one-decade-out", "one decade", YELLOW, "D"),
+               ("high-tail", "high tail", VERMILION, "v"), ("low-tail", "low tail", PURPLE, "x"))
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(6.0)
+        ax = fig.add_axes((0.17, 0.33, 0.79, 0.62))
+        for key, label, color, marker in schemes:
+            subset = [(s, r) for name, s, r in rows if name == key]
+            ax.scatter([s for s, _ in subset], [r for _, r in subset], s=3, marker=marker, color=color,
+                       alpha=0.55, lw=0.4, label=label)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("largest relative spread of the five best circuits")
+        ax.set_ylabel("held-out relative RMSE")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=3, markerscale=2.5, handletextpad=0.2,
+                  columnspacing=0.8)
+        jes_save(fig, "figureS3")
+
+
+def figureS4_external() -> None:
+    """Equation check, same-circuit fits and the harmonised ranking."""
+    equation = load(EXT / "equation_equivalence" / "summary.json")
+    pyimpspec = load(EXT / "pyimpspec_same_topology" / "summary.json")
+    impedance = impedancepy_same_topology()
+    autoeis_same = load(EXT / "external_controls" / "autoeis_same_topology" / "summary.json")
+    harmonized = load(EXT / "harmonized_150" / "summary.json")
+    aicc = load(EXT / "harmonized_150" / "aicc_rescore.json")["exact"]["aicc_shared"]
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(7.5)
+        a = fig.add_axes((0.17, 0.61, 0.33, 0.34))
+        b = fig.add_axes((0.74, 0.66, 0.23, 0.29))
+        c = fig.add_axes((0.17, 0.10, 0.80, 0.30))
+        elements = list(equation["by_element"])
+        errors = [max(equation["by_element"][name]["max_relative_complex"], 1e-17) for name in elements]
+        a.bar(range(len(elements)), errors, color=DEFAULT)
+        a.set_xticks(range(len(elements)), elements, rotation=90)
+        a.set_yscale("log")
+        a.set_ylim(1e-18, 1e-4)
+        a.set_yticks([1e-16, 1e-11, 1e-6])
+        a.axhline(equation["tolerance"], color=INK, ls=(0, (4, 2)), lw=0.7)
+        a.set_ylabel("max relative error")
+        tools = [("pyimpspec", pyimpspec["successful"], pyimpspec["attempted"]),
+                 ("impedance.py", impedance["successful"], impedance["attempted"]),
+                 ("AutoEIS", autoeis_same["successful"], autoeis_same["attempted"])]
+        b.barh(range(3), [100.0 * ok / n for _, ok, n in tools], color="white", edgecolor=GREY, hatch="////", lw=0.8)
+        for i, (_, ok, n) in enumerate(tools):
+            b.text(50, i, f"{ok}/{n}", ha="center", va="center", fontsize=7,
+                   bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+        b.set_yticks(range(3), [name for name, _, _ in tools])
+        b.invert_yaxis()
+        b.set_xlim(0, 100)
+        b.set_xticks([0, 50, 100])
+        b.set_xlabel("fitted (%)")
+        n = harmonized["spectra"]
+        labels = ["engine,\nminimum RMSE", "AutoEIS,\nminimum RMSE", "engine,\nAICc"]
+        values = [harmonized["engine_truth"], harmonized["autoeis_truth"], aicc]
+        bars = c.bar(range(3), [100.0 * v / n for v in values], color=[DEFAULT, "white", DEFAULT],
+                     edgecolor=[DEFAULT, GREY, DEFAULT], hatch=[None, "////", None], lw=0.8)
+        for bar, v in zip(bars, values):
+            c.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{v}/{n}", ha="center", fontsize=7)
+        c.set_xticks(range(3), labels)
+        c.set_ylim(0, 100)
+        c.set_ylabel("generating circuit\nrecovered (%)")
+        letter(fig, a, "A")
+        letter(fig, b, "B", x=0.53)
+        letter(fig, c, "C")
+        jes_save(fig, "figureS4")
+
+
+JES_FIGURES = (figure1_steps, figure2_stability, figure3_identifiability, figure4_dummy_cell,
+               figureS1_cascade, figureS2_case, figureS3_spread, figureS4_external)
+
 FIGURES = (
     ("fig01_framework", fig01_architecture),
     ("fig02_stability", fig02_stability),
@@ -676,6 +1099,8 @@ def hashes() -> dict[str, str]:
             path = OUT / f"{name}.{suffix}"
             if path.is_file():
                 result[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for path in sorted(JES.glob("figure*.*")):
+        result[f"jes/{path.name}"] = hashlib.sha256(path.read_bytes()).hexdigest()
     return result
 
 
@@ -706,6 +1131,8 @@ def main() -> int:
     if args.write:
         OUT.mkdir(parents=True, exist_ok=True)
         for name, function in FIGURES:
+            function()
+        for function in JES_FIGURES:
             function()
     payload = hashes()
     index = render_index(payload)
