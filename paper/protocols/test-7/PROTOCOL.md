@@ -1,0 +1,170 @@
+# Sealed test 7 — laboratory dummy cells with a characterised measurement chain
+
+**Status:** draft until the freeze. At the freeze, `scripts/test7/lab.py freeze`
+records the SHA-256 of this file in `paper/manifests/test-7-manifest.json`; a
+change of this file after the freeze invalidates the test.
+
+## 1. Purpose
+
+Tests 5 and 6 ran the engine on dummy cells and failed their topology gates.
+Test 5 used public measurements whose instrument and component tolerances are
+undocumented; test 6 used laboratory networks whose nominal values were
+recorded only in one file name, with no tolerances, no measured component
+values and no characterisation of the leads or the instrument, and its
+spectra were measured six months before its protocol was frozen. Test 7
+repeats the question on networks whose components are measured before
+assembly and whose measurement chain (leads and instrument) is measured
+separately, so that the effective network can be judged element by element:
+
+* does the released engine name the effective network that the potentiostat
+  measures (built components, leads and instrument)?
+* does it certify any wrong network?
+* where it names the effective network, do the fitted values agree with the
+  independently measured component values?
+
+## 2. Engine
+
+The released engine of the paper, unchanged: binary SHA-256
+`79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5` (source
+commit `0393674`, recorded before the history rewrite as `f848220`; see
+`paper/manifests/COMMIT_MAP.md`). It is run without any flag, so the optional
+instrument-accuracy mode is off. No other engine and no comparator is run.
+`scripts/test7/lab.py bind` refuses any other binary.
+
+## 3. Sample
+
+The sample is every file listed in `metadata.csv` in the source folder
+`datasets/<YYYYMMDD>/` named at the freeze. The source folder holds the
+potentiostat exports, unedited, plus `metadata.csv` and `components.csv`
+(templates and field definitions in this folder). The SHA-256 of every file
+is written to `paper/protocols/test-7/source-sha256.txt` at the freeze.
+
+**Networks.** The constructed topology of each spectrum is the topology of its
+network identifier in `metadata.csv`:
+
+| network | constructed topology | role |
+| --- | --- | --- |
+| N1 | `R0-C1` | gated |
+| N2 | `p(R1,C1)` | gated |
+| N3 | `R0-p(R1,C1)` | gated |
+| N4 | `R0-p(R1,C1)-p(R2,C2)` (time constants at least a decade apart) | gated |
+| N5 | `p(C1,R1-p(R2,C2))` | gated |
+| N6 | `R0-p(R1,C1)-p(R2,C2)` (time constants one decade apart) | secondary, no gate |
+
+**Measurement chain.** Files whose network is `short`, `open` or `Rprec`
+(precision resistors) characterise the leads and the instrument. They are
+imported and hashed with the sample but are not run through the engine and
+enter no gate.
+
+Replicates of one network (disconnected and reconnected between sweeps) are
+distinct measurements but not independent samples; endpoints are reported
+per spectrum and per network.
+
+## 4. Data to record for every network
+
+The freeze refuses to run if a required field is empty or an example row is
+still present.
+
+**Per component** (`components.csv`, one row per physical part, labelled on
+the part and never moved to another network):
+
+* label (for example `R1a`, `C2b`) and kind (`R`, `C` or `L`);
+* nominal value and its unit, and the manufacturer's tolerance in percent;
+* part type (for example metal-film resistor, polypropylene film capacitor);
+* value measured before assembly, its unit, the instrument used (LCR meter or
+  multimeter, make and model) and the test frequency; for capacitors, the
+  dissipation factor D at that frequency.
+
+**Per sweep** (`metadata.csv`, one row per exported file):
+
+* file name, network identifier, replicate number, and the components in
+  each position of the topology (for example `R0=R0a;R1=R1a;C1=C1a`);
+* date and start time of the sweep;
+* potentiostat make, model and serial number, and the acquisition software
+  with its version;
+* excitation amplitude (mV rms), DC potential (V), frequency range (start and
+  end, Hz), points per decade, integration (cycles or seconds per point) and
+  current range (fixed, with its value, or automatic);
+* terminal configuration (2, 3 or 4 terminals and how the working, counter,
+  reference and sense leads are connected), cable type and length, and
+  mounting (soldered, breadboard, clips, fixture);
+* Faraday cage (yes or no) and room temperature (°C);
+* free-text notes, including any deviation from the plan.
+
+## 5. Data governance
+
+Before the freeze the files are copied unedited into the source folder,
+listed and hashed; `metadata.csv` and `components.csv` are completed by hand.
+No impedance value is plotted, fitted or analysed, and no engine runs, with
+any software, on any spectrum or chain measurement. The importer runs at the
+freeze: it converts each export to the bank format without re-gridding or
+smoothing, and fits nothing.
+
+## 6. Run configuration
+
+As tests 5 and 6: every network spectrum is run with 11 seeds (42 and 1–10),
+full mode, 1 024 starts, report artefacts and no split; the run with seed 42
+is the primary run.
+
+## 7. Endpoints and gates
+
+Definitions unchanged from test 6 (`scripts/fastsuite/physical_set.py`):
+
+* **canonical match:** canonical equality with the constructed topology;
+* **class match (effective network):** canonical match after accepting a
+  response-equivalent form, a top-level series inductance (leads) and a lossy
+  capacitor (every CPE read as a capacitor) —
+  `physical_set.matches(selected, constructed, True, lossy=True)`;
+* **`Resolved`, noise-free flag:** as in tests 4, 5 and 6.
+
+Gated population G: every spectrum of N1–N5. Primary runs.
+
+| id | endpoint | population | gate |
+| --- | --- | --- | --- |
+| Q1 | Top-1 class match | G | at least 75 % |
+| Q2 | constructed class in the raw Top-5 | G | at least 90 % |
+| Q3 | false certainty: a `Resolved` run whose Top-1 is not a class match | N1–N6 | none |
+| Q4 | noise-free flag on a physical measurement | N1–N6 | none |
+
+The test **passes** when Q1–Q4 all pass.
+
+**Secondary endpoints, no gate:** Q1 and Q2 under canonical match; Q1 per
+network (class match in the majority of its replicates); N6 Top-1, validity
+state and false certainty; canonical Top-1 stability across 11 seeds; Lin-KK
+status and residual; run time. **Element values:** where the Top-1 is a class
+match, each measured component is paired with the fitted element of the same
+kind closest to it in log value (a CPE coefficient counts as a capacitance),
+and its relative error is reported; the share of resistors within 2 % and of
+capacitors within 5 % of the measured value is reported. **Leads:** the series
+inductance of each Top-1, where present, is compared with the inductance of
+the short-circuit measurement (ratio). **Chain:** the short-circuit
+resistance and inductance, the open-circuit capacitance, and the
+precision-resistor errors in |Z| and phase by frequency are reported as
+references.
+
+## 8. Seal
+
+1. **Freeze:** `scripts/test7/lab.py freeze --source datasets/<YYYYMMDD>`
+   validates `metadata.csv` and `components.csv`, writes `source-sha256.txt`,
+   imports the bank (`datasets/banks/dummy-lab-test7/`) and records this
+   protocol, the source hashes, the importer, the analysis code and the bank
+   in the manifest. The freeze is committed and pushed. No engine runs before
+   the binding.
+2. **Deposit:** the frozen commit is archived at Zenodo, so that a third
+   party timestamps the protocol and the sample before any engine run.
+3. **Bind:** `scripts/test7/lab.py bind --binary <released engine> --zenodo-doi <doi>`
+   checks the frozen hashes, refuses any binary other than the released
+   engine, records the binary and the Zenodo DOI, and is committed and pushed
+   separately.
+4. **Open:** `scripts/test7/lab.py open --out <run directory>` refuses to run
+   unless every bound hash matches, runs the engine once, writes
+   `paper/evidence/test-7/` and records the opening in
+   `paper/manifests/test-7-opened.json`.
+
+## 9. Decision and reporting commitments
+
+The outcome is reported whether the test passes or fails, with every primary
+and secondary endpoint. After the freeze no endpoint, population, gate or
+analysis is added, removed or redefined, and the test is opened once.
+Deviations are recorded in `paper/protocols/test-7/DEVIATIONS.md` with date,
+description and effect.
