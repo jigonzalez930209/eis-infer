@@ -272,6 +272,8 @@ its protocol.
 | R-T4-E8-FLAGGED | Sealed test, noise-free synthetic spectra flagged as noise-free | 51/52 |
 | R-T4-E8-FALSE | Sealed test, noisy synthetic spectra flagged as noise-free | 0/278 |
 | R-HARMONIZED-147-AICC | Harmonised set: EIS-Infer truth under the AICc rule | 79.6 % (117/147); 95 % CI 72.4–85.3 |
+| R-NATIVE-147-ENGINE | Native 147 workspace answered | 100.0 % (147/147); 95 % CI 97.5–100.0 |
+| R-NATIVE-147-ENGINE-TRUTH | Native 147 workspace canonical truth | 87.8 % (129/147); 95 % CI 81.5–92.1 |
 | R-CONSENSUS-STABLE | Critical 100x20 consensus axis: StableSelection | 80/100 |
 | R-CONSENSUS-AMBIGUOUS | Critical 100x20 consensus axis: AmbiguousSelection | 15/100 |
 | R-CONSENSUS-NONE | Critical 100x20 consensus axis: NoConsensus | 5/100 |

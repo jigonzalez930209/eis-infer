@@ -120,7 +120,7 @@ def table(lines: list[str], caption: str = "") -> str:
     )
     size = r"\footnotesize" if columns >= 4 or max(lengths) > 30 else r"\small"
     # Short tables move to the next page whole instead of splitting after the header.
-    keep = min(len(rows) + (6 if caption else 4), 30)
+    keep = min(len(rows) + (6 if caption else 4), 12)
     output = [
         rf"\needspace{{{keep}\baselineskip}}",
         r"\begin{center}" + size + r"\setlength{\tabcolsep}{3pt}",
@@ -152,7 +152,8 @@ def heading_space(lines: list[str], index: int, base: int) -> int:
 # JES: one column is 8.2 cm wide; every figure is generated at its final width.
 COLUMN = "8.2cm"
 # Height of the placeholder used while a figure file does not exist yet.
-PLACEHOLDER_HEIGHT = {"figure1": "6.5cm", "figure2": "11cm", "figure3": "8cm", "figure4": "9cm"}
+PLACEHOLDER_HEIGHT = {"figure1": "6.5cm", "figure2": "11cm", "figure3": "8cm", "figure4": "9cm",
+                      "figureS1": "7.5cm", "figureS2": "9cm", "figureS3": "6cm", "figureS4": "7.5cm"}
 
 
 def figure_block(name: str, caption: str, width: str | None = None, wrap: bool = False) -> str:
@@ -182,6 +183,26 @@ def figure_block(name: str, caption: str, width: str | None = None, wrap: bool =
         "\\begin{figure}[tbp]\n\\centering\n" + graphic + "\n"
         + "\\caption{" + inline(caption) + "}\n\\end{figure}"
     )
+
+
+def graphic_for(name: str, width: str) -> str:
+    for suffix in (".pdf", ".png"):
+        path = FIGURES / f"{name}{suffix}"
+        if path.exists():
+            return rf"\includegraphics[width={width}]{{{path}}}"
+    height = PLACEHOLDER_HEIGHT.get(name, "7cm")
+    return rf"\fbox{{\parbox[c][{height}][c]{{{width}}}{{\centering\itshape {escape(name)}}}}}"
+
+
+def figure_pair(first: tuple[str, str], second: tuple[str, str]) -> str:
+    """Two one-column figures side by side in one float, each with its caption below."""
+    halves = []
+    for name, caption in (first, second):
+        halves.append(
+            "\\begin{minipage}[t]{" + COLUMN + "}\\vspace{0pt}\\centering\n" + graphic_for(name, COLUMN)
+            + "\n\\caption{" + inline(caption) + "}\n\\end{minipage}"
+        )
+    return "\\begin{figure}[tbp]\n" + "\\hfill\n".join(halves) + "\n\\end{figure}"
 
 
 def convert(markdown: str) -> tuple[str, str, str]:
@@ -223,6 +244,17 @@ def convert(markdown: str) -> tuple[str, str, str]:
         if stripped.startswith("## "):
             body.append(rf"\needspace{{{heading_space(lines, index, 5)}\baselineskip}}\section{{" + inline(stripped[3:].strip()) + "}")
             index += 1
+            continue
+        pair_match = re.fullmatch(r"\[\[FIGURE (\S+) pair \| (.*)\]\]", stripped)
+        if pair_match:
+            ahead = index + 1
+            while ahead < len(lines) and not lines[ahead].strip():
+                ahead += 1
+            second = re.fullmatch(r"\[\[FIGURE (\S+) pair \| (.*)\]\]", lines[ahead].strip()) if ahead < len(lines) else None
+            if not second:
+                raise SystemExit(f"figure {pair_match.group(1)}: a 'pair' figure needs a second one right after it")
+            body.append(figure_pair((pair_match.group(1), pair_match.group(2)), (second.group(1), second.group(2))))
+            index = ahead + 1
             continue
         figure_match = re.fullmatch(r"\[\[FIGURE (\S+)( wrap)?(?: width=(\S+))? \| (.*)\]\]", stripped)
         if figure_match:
