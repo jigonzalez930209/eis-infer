@@ -51,6 +51,11 @@ network identifier in `metadata.csv`:
 | N5 | `p(C1,R1-p(R2,C2))` | gated |
 | N6 | `R0-p(R1,C1)-p(R2,C2)` (time constants one decade apart) | secondary, no gate |
 
+**Pilot.** Nine sweeps measured on 2026-11-18 were run through the released
+engine before the freeze (`paper/protocols/test-7/pilot/`). They, and any
+re-export of them, are excluded from the sample; the sample consists only of
+sweeps measured after the pilot.
+
 **Measurement chain.** Files whose network is `short`, `open` or `Rprec`
 (precision resistors) characterise the leads and the instrument. They are
 imported and hashed with the sample but are not run through the engine and

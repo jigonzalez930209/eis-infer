@@ -1,0 +1,320 @@
+[
+ {
+  "file": "1k-1uF serie.teq4Z",
+  "pop": "N1",
+  "built": "R0-C1",
+  "nominal": "R0=1k C1=1u",
+  "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": false,
+  "class": false,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "R0-p(R1,CPE1)-W1",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+   "R0-C1",
+   "R0-CPE1"
+  ],
+  "noise_free": false,
+  "class_seeds": 0,
+  "distinct_top1": [
+   "W-p(CPE,R)-p(CPE,R)",
+   "W-p(CPE,R)-p(CPE,R)-p(CPE,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.008086977618812155
+  },
+  "params": {
+   "R0": 987.6319809470318,
+   "R1": 4.89235930360714,
+   "CPE1.Q": 3.729892686750823e-06,
+   "CPE1.n": 1.9810549188482083,
+   "R2": 245745851.71462226,
+   "CPE2.Q": 1.0358863899959002e-06,
+   "CPE2.n": 1.001373081314444,
+   "W1": 305.70421603324985
+  }
+ },
+ {
+  "file": "p(10k,100nF).teq4Z",
+  "pop": "N2",
+  "built": "p(R1,C1)",
+  "nominal": "R1=10k C1=100n",
+  "selected": "R0-p(R1,C1)",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": true,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,C1)",
+   "R0-p(R1,CPE1)",
+   "R0-p(CPE1,R1-W1)",
+   "R0-p(R1,CPE1)-W1",
+   "L0-R0-p(R1,CPE1)"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(C,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.014449017785163438
+  },
+  "params": {
+   "R0": 0.3310274879998625,
+   "R1": 9851.695816377127,
+   "C1": 9.515527931156269e-08
+  }
+ },
+ {
+  "file": "p(100,100nF).teq4Z",
+  "pop": "N2*",
+  "built": "p(R1,C1)",
+  "nominal": "R1=100 C1=100n",
+  "selected": "R0-p(R1,C1)",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": true,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,C1)",
+   "R0-p(R1,CPE1)",
+   "L0-R0-p(R1,CPE1)",
+   "R0-p(R1,C1)-p(R2,C2)",
+   "R0-p(CPE1,R1-W1)"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(C,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.00826892905231435
+  },
+  "params": {
+   "R0": 1.0333495660426568,
+   "R1": 9867.355896412128,
+   "C1": 9.530246508801982e-08
+  }
+ },
+ {
+  "file": "100-p(1k,1uF).teq4Z",
+  "pop": "N3",
+  "built": "R0-p(R1,C1)",
+  "nominal": "R0=100 R1=1k C1=1u",
+  "selected": "R0-p(R1,CPE1)",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": false,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,CPE1)",
+   "R0-p(CPE1,R1-W1)",
+   "R0-p(R1,CPE1)-W1",
+   "R0-p(R1,C1)-p(R2,C2)",
+   "L0-R0-p(R1,CPE1)"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(CPE,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.004029566481631585
+  },
+  "params": {
+   "R0": 99.55294131720883,
+   "R1": 990.1235753899381,
+   "CPE1.Q": 1.095900964112758e-06,
+   "CPE1.n": 0.9978211362179524
+  }
+ },
+ {
+  "file": "100-p(1k,100nF).teq4Z",
+  "pop": "N3*",
+  "built": "R0-p(R1,C1)",
+  "nominal": "R0=100 R1=1k C1=100n",
+  "selected": "R0-p(R1,CPE1)",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": false,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,CPE1)",
+   "R0-p(CPE1,R1-W1)",
+   "R0-p(R1,CPE1)-W1",
+   "R0-L0-p(R1,CPE1)",
+   "R0-p(R1,CPE1)-G1"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(CPE,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.003794815022615381
+  },
+  "params": {
+   "R0": 98.47564135368297,
+   "R1": 990.0455637062694,
+   "CPE1.Q": 7.986771284509321e-08,
+   "CPE1.n": 0.9934752017423794
+  }
+ },
+ {
+  "file": "100-p(1k,100nF)-p(10k,1uF).teq4Z",
+  "pop": "N4",
+  "built": "R0-p(R1,C1)-p(R2,C2)",
+  "nominal": "R0=100 R1=1k C1=100n R2=10k C2=1u",
+  "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+  "state": "predictively_equivalent",
+  "resolved": false,
+  "canon": false,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,CPE1)-p(R2,C2)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(C,R)-p(CPE,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.004890649716323326
+  },
+  "params": {
+   "R0": 98.54876629596271,
+   "R1": 994.960755243258,
+   "CPE1.Q": 8.137463503548429e-08,
+   "CPE1.n": 0.9898616576217217,
+   "R2": 9894.163003221127,
+   "C2": 1.0523230716952074e-06
+  }
+ },
+ {
+  "file": "100-p(1k,100nF)-p(100k,1uF).teq4Z",
+  "pop": "N4*",
+  "built": "R0-p(R1,C1)-p(R2,C2)",
+  "nominal": "R0=100 R1=1k C1=100n R2=100k C2=1u",
+  "selected": "R0-p(R1,C1)-p(R2,C2)",
+  "state": "predictively_equivalent",
+  "resolved": false,
+  "canon": true,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,C1)-p(R2,C2)",
+   "R0-p(R1,CPE1)-p(R2,C2)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(C,R)-p(C,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.006474731708349832
+  },
+  "params": {
+   "R0": 100.21389155876987,
+   "R1": 983.4516896282469,
+   "C1": 7.386436867156198e-08,
+   "R2": 9919.666059848021,
+   "C2": 1.0426466193104626e-06
+  }
+ },
+ {
+  "file": "p(10nF, 1k -p(1uF, 10k)).teq4Z",
+  "pop": "N5",
+  "built": "p(C1,R1-p(R2,C2))",
+  "nominal": "C1=10n R1=1k R2=10k C2=1u",
+  "selected": "R0-p(R1,C1)-p(R2,C2)",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": false,
+  "class": true,
+  "top5_class": true,
+  "top5": [
+   "R0-p(R1,C1)-p(R2,C2)",
+   "R0-p(R1,CPE1)-p(R2,C2)",
+   "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+  ],
+  "noise_free": false,
+  "class_seeds": 11,
+  "distinct_top1": [
+   "p(C,R)-p(C,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.006174513615345996
+  },
+  "params": {
+   "R0": 0.9214563756649933,
+   "R1": 969.8959766943993,
+   "C1": 8.981224436594528e-09,
+   "R2": 9920.258163061078,
+   "C2": 1.0544587190508746e-06
+  }
+ },
+ {
+  "file": "1k.teq4Z",
+  "pop": "Rprec",
+  "built": "R0",
+  "nominal": "R0=1k",
+  "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+  "state": "parameters_not_identifiable",
+  "resolved": false,
+  "canon": false,
+  "class": false,
+  "top5_class": false,
+  "top5": [
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+  ],
+  "noise_free": false,
+  "class_seeds": 0,
+  "distinct_top1": [
+   "L-R-p(CPE,R)-p(CPE,R)",
+   "W-p(CPE,R)-p(CPE,R)"
+  ],
+  "lin_kk": {
+   "status": "pass",
+   "relative_rms": 0.0022299557905414765
+  },
+  "params": {
+   "L0": 7.2495915283150046e-06,
+   "R0": 993.43391640237,
+   "R1": 0.5151026070149073,
+   "CPE1.Q": 1.4143859244769877e-05,
+   "CPE1.n": 2.060682844036676,
+   "R2": 5.827543458522834,
+   "CPE2.Q": 7.97172911018724e-05,
+   "CPE2.n": 3.999999999999999
+  }
+ }
+]
