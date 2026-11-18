@@ -97,8 +97,9 @@ def main() -> int:
         if len(abstract_numbers) > 5:
             failures.append(f"abstract has {len(abstract_numbers)} numeric results")
     body_tables = len(_re.findall(r"\*\*Table [1-9]\.", text))
-    if body_tables != 5:
-        failures.append(f"expected 5 body tables, found {body_tables}")
+    # JES submission: at most three tables in the manuscript.
+    if body_tables > 3:
+        failures.append(f"expected at most 3 body tables, found {body_tables}")
 
     tables = sorted((PAPER / "tables" / "final").glob("table*.md"))
     figures = sorted((PAPER / "figures" / "final").glob("fig*.svg"))
@@ -106,6 +107,12 @@ def main() -> int:
         failures.append(f"expected 12 tables, found {len(tables)}")
     if len(figures) != 10:
         failures.append(f"expected 10 figures (9 + the case study), found {len(figures)}")
+    # JES figures: one TIFF (journal) and one PDF (build) per figure.
+    jes = PAPER / "figures" / "jes"
+    expected = [f"figure{n}" for n in ("1", "2", "3", "4", "S1", "S2", "S3", "S4")]
+    missing_jes = [name for name in expected for suffix in (".tif", ".pdf") if not (jes / f"{name}{suffix}").is_file()]
+    if missing_jes:
+        failures.append(f"missing JES figure files: {missing_jes}")
 
     scanned = list(PAPER.glob("*.md")) + list((PAPER / "audits").glob("*.md"))
     scanned += list((PAPER / "tables" / "final").glob("*.md"))

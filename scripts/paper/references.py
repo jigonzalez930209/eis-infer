@@ -52,6 +52,26 @@ def render(text: str, catalogue: dict | None = None) -> str:
     return MARKER.sub(replacement, text)
 
 
+def local(text: str, catalogue: dict | None = None) -> dict:
+    """The catalogue restricted to the keys cited in ``text``, numbered by first citation.
+
+    JES numbers the references of the manuscript and of the supplementary
+    material separately, each list holding only what that document cites.
+    """
+    catalogue = catalogue or load()
+    by_key = {entry["key"]: entry for entry in catalogue["entries"]}
+    order: list[str] = []
+    for match in MARKER.finditer(text):
+        for part in match.group(1).split(";"):
+            key = part.strip().lstrip("@").strip()
+            if key not in by_key:
+                raise KeyError(f"unknown reference key: {key}")
+            if key not in order:
+                order.append(key)
+    entries = [by_key[key] for key in order]
+    return {"entries": entries, "numbers": {key: index + 1 for index, key in enumerate(order)}}
+
+
 def unresolved(text: str, catalogue: dict | None = None) -> list[str]:
     """Return markers whose keys are not in the catalogue."""
     catalogue = catalogue or load()
@@ -68,7 +88,7 @@ def unresolved(text: str, catalogue: dict | None = None) -> list[str]:
 CAS = {
     "Nature Reviews Methods Primers": "Nat. Rev. Methods Primers",
     "Solid State Ionics": "Solid State Ionics",
-    "Journal of Open Source Software": "J. Open Source Software",
+    "Journal of Open Source Software": "J. Open Source Softw.",
     "Journal of The Electrochemical Society": "J. Electrochem. Soc.",
     "Journal of the American Statistical Association": "J. Am. Stat. Assoc.",
     "Data in Brief": "Data Brief",
