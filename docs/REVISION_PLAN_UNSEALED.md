@@ -64,3 +64,60 @@ Ordenado por impacto esperado sobre los resultados principales.
 6. E1 (comparación con AutoEIS y pyimpspec).
 7. Congelar el motor → E3 (test 7 + partición reservada).
 8. Reescribir el paper (P1–P3).
+
+## 5. Registro de resultados (rama `engine-improvements`)
+
+Datos de desarrollo: `frozen500` (512 sintéticos, 1 % de ruido) y la campaña
+`stability_100x20` (baterías LG 3500). Ninguno es prospectivo.
+
+### Piso de exactitud (M3)
+
+| frozen500 | piso 0 | piso 0.003 |
+| --- | --- | --- |
+| top-1 | 444 | 451 |
+| top-5 | 465 | 485 |
+| verdad en la ventana ΔAICc 8 | 495 | 504 |
+
+9 ganados y 2 perdidos en top-1; las dos pérdidas (debye2-04, zarc2_w-21) son
+un arco chico o un Warburg absorbido, con la verdad aún dentro de la ventana.
+Arregla las 8 celdas D1. Falta medir el costo en baterías medidas con
+frecuencias retenidas antes de fijarlo por defecto.
+
+### Regla de selección (negativo)
+
+Re-ranking fuera de línea de los ajustes guardados: ventana de parsimonia
+0/1/2/4/6/8/10 → top-1 406/428/435/445/452/451/445; variante por parámetro
+(c = 1…6) 442–452. La regla está en meseta; los errores restantes son
+ambigüedad real con 1 % de ruido. No se cambia.
+
+### Candidatos (M5) — commit 6b64b01
+
+`L0-R0-p(R1,C1)` y el par `R0-C1`/`R0-CPE1` propuestos siempre. frozen500:
+verdad en el pool 505 → 512, en la ventana 504 → 511, top-1 451 → 457,
+top-5 485 → 492; una pérdida (randles_no_c-07 → `R0-CPE1`). Tiempo +6 %.
+
+### Estabilidad entre semillas (M1, M2)
+
+30 espectros × 5 semillas (`scripts/revision/stability_eval.py`), piso 0.003:
+
+| configuración | elegido igual | soporte igual | top-5 igual | s/corrida |
+| --- | --- | --- | --- | --- |
+| actual (log-uniforme) | 27 | 24 | 23 | 15.9 |
+| Sobol con desplazamiento por semilla | 26 | 21 | 20 | 17.1 |
+| semillas derivadas por arranque | 28 | 22 | 21 | 16.5 |
+
+Sin diferencia fuera del ruido. La inestabilidad se concentra en los mismos
+espectros (08i …0004, …0007, …0009) y está en variantes de 10–13 parámetros:
+la cola (`-G1`/`-Ws1`/`-Wo1`) o un CPE → C del vecindario.
+
+Presupuesto de evaluaciones: con 50 000, un modelo de 13 parámetros llega a
+618 de 1024 arranques (1024 con 400 000) y su AICc varía 1 unidad entre
+semillas; con más presupuesto `-G1` converge igual en dos semillas, pero
+`-Wo1` sigue variando 6 unidades. En los 5 espectros inestables, 200 000
+evaluaciones no cambiaron ninguna cuenta de estabilidad (negativo).
+
+### Deriva (M6) — commit 7535022
+
+La heurística de pendiente marcaba deriva en 122/512 sintéticos sin deriva;
+Lin-KK en 0. Ahora solo corre en espectros de 8–19 puntos: 0/512. No afecta
+la decisión (puntaje de calidad, avisos y elegibilidad para entrenamiento).
