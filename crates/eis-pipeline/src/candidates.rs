@@ -212,7 +212,17 @@ pub fn generate_candidates(
             "drt".to_string(),
         ));
     }
-    let blocking = blocking_suspected(spectrum);
+    // The blocking pair is proposed for every spectrum when the ideal
+    // variants are on: the shape gate misses a blocking CPE of low exponent
+    // (n ≈ 0.7, `frozen500` blocking_cpe-20), whose pool then holds only the
+    // forms with a parallel or series extra element. Two- and three-parameter
+    // fits cost nothing, and the reserved slots keep them through the cut.
+    let blocking = options.ideal_variants || blocking_suspected(spectrum);
+    if options.ideal_variants {
+        protected.insert("R0-C1".to_string());
+        protected.insert("R0-CPE1".to_string());
+        extra_budget += 2;
+    }
     if blocking {
         entries.push((
             "blocking".to_string(),
@@ -384,8 +394,16 @@ pub fn generate_candidates(
         ("zarc2_inductive", "L0-R0-p(R1,CPE1)-p(R2,CPE2)"),
         ("zarc3_inductive", "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"),
     ];
-    extra_budget += inductive_plain.len();
-    for (name, code) in inductive_plain {
+    // The ideal-capacitor form of the one-arc inductive cell: without it the
+    // pool held only the CPE form, and an ideal arc behind a lead inductance
+    // (`frozen500` inductive_rc, 6 of 32) never reached the ranking.
+    let inductive_ideal: &[(&str, &str)] = if options.ideal_variants {
+        &[("rc_inductive", "L0-R0-p(R1,C1)")]
+    } else {
+        &[]
+    };
+    extra_budget += inductive_plain.len() + inductive_ideal.len();
+    for &(name, code) in inductive_plain.iter().chain(inductive_ideal.iter()) {
         protected.insert(code.to_string());
         entries.push((name.to_string(), code.to_string(), "literature".to_string()));
     }
