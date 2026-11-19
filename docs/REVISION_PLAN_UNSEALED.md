@@ -121,3 +121,8 @@ evaluaciones no cambiaron ninguna cuenta de estabilidad (negativo).
 La heurística de pendiente marcaba deriva en 122/512 sintéticos sin deriva;
 Lin-KK en 0. Ahora solo corre en espectros de 8–19 puntos: 0/512. No afecta
 la decisión (puntaje de calidad, avisos y elegibilidad para entrenamiento).
+
+Consenso de 3 pasadas (`--consensus-passes 3`) en los 5 espectros inestables:
+elegido igual 2/5 (actual 2/5: gana …0009, pierde …0029), soporte 1/5,
+top-5 0/5, 54 s por corrida (3.4×). Negativo: votar entre pasadas no
+estabiliza; la variación está en qué variantes llegan al pool.

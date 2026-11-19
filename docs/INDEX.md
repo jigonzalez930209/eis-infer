@@ -9,6 +9,7 @@ only points to them and does not restate their numbers.
 | need | start here |
 | --- | --- |
 | what the project is and how to run it | `README.md` |
+| continue the unsealed revision (branch `engine-improvements`) | `docs/HANDOFF_UNSEALED_REVISION.md`, `docs/REVISION_PLAN_UNSEALED.md` |
 | run the engine on a spectrum | `docs/RUNBOOK.md` section 1 |
 | method and frozen defaults | `docs/METHOD.md` |
 | data, banks and splits | `docs/DATA.md`, `datasets/README.md` |
