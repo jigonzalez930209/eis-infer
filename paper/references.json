@@ -30,16 +30,6 @@
       "edition": "2nd"
     },
     {
-      "key": "boukamp1986",
-      "authors": "B. A. Boukamp",
-      "title": "A nonlinear least squares fit procedure for analysis of immittance data of electrochemical systems",
-      "venue": "Solid State Ionics",
-      "volume": "20",
-      "pages": "31-44",
-      "year": "1986",
-      "doi": "10.1016/0167-2738(86)90031-7"
-    },
-    {
       "key": "fletcher1994",
       "authors": "S. Fletcher",
       "title": "Tables of degenerate electrical networks for use in the equivalent-circuit analysis of electrochemical systems",
@@ -48,6 +38,16 @@
       "pages": "1823-1826",
       "year": "1994",
       "doi": "10.1149/1.2055011"
+    },
+    {
+      "key": "berthier2001",
+      "authors": "F. Berthier, J.-P. Diard, and R. Michel",
+      "title": "Distinguishability of equivalent circuits containing CPEs: Part I. Theoretical part",
+      "venue": "Journal of Electroanalytical Chemistry",
+      "volume": "510",
+      "pages": "1-11",
+      "year": "2001",
+      "doi": "10.1016/S0022-0728(01)00554-X"
     },
     {
       "key": "murbach2020",
@@ -67,34 +67,6 @@
       "year": "2022",
       "doi": "10.5281/zenodo.7436137",
       "url": "https://github.com/pyimpspec/pyimpspec"
-    },
-    {
-      "key": "zhang2023autoeis",
-      "authors": "R. Zhang, R. Black, D. Sur, P. Karimi, K. Li, B. DeCost, J. R. Scully, and J. Hattrick-Simpers",
-      "title": "AutoEIS: automated Bayesian model selection and analysis for electrochemical impedance spectroscopy",
-      "venue": "Journal of The Electrochemical Society",
-      "volume": "170",
-      "pages": "086502",
-      "year": "2023",
-      "doi": "10.1149/1945-7111/aceab2"
-    },
-    {
-      "key": "sadeghi2025autoeis",
-      "authors": "M. A. Sadeghi, R. Zhang, and J. Hattrick-Simpers",
-      "title": "AutoEIS: automated equivalent circuit modeling from electrochemical impedance spectroscopy data using statistical machine learning",
-      "venue": "Journal of Open Source Software",
-      "volume": "10",
-      "pages": "6256",
-      "year": "2025",
-      "doi": "10.21105/joss.06256"
-    },
-    {
-      "key": "gonzalez2026corpus",
-      "authors": "J. I. González",
-      "title": "EIS corpus — normalized engine-ready spectra (v1)",
-      "venue": "Zenodo",
-      "year": "2026",
-      "doi": "10.5281/zenodo.23835930"
     },
     {
       "key": "boukamp1995",
@@ -125,6 +97,122 @@
       "pages": "1917-1927",
       "year": "1992",
       "doi": "10.1149/1.2069522"
+    },
+    {
+      "key": "boukamp1986",
+      "authors": "B. A. Boukamp",
+      "title": "A nonlinear least squares fit procedure for analysis of immittance data of electrochemical systems",
+      "venue": "Solid State Ionics",
+      "volume": "20",
+      "pages": "31-44",
+      "year": "1986",
+      "doi": "10.1016/0167-2738(86)90031-7"
+    },
+    {
+      "key": "ingdal2019",
+      "authors": "M. Ingdal, R. Johnsen, and D. A. Harrington",
+      "title": "The Akaike information criterion in weighted regression of immittance data",
+      "venue": "Electrochimica Acta",
+      "volume": "317",
+      "pages": "648-653",
+      "year": "2019",
+      "doi": "10.1016/j.electacta.2019.06.030"
+    },
+    {
+      "key": "zhang2023autoeis",
+      "authors": "R. Zhang, R. Black, D. Sur, P. Karimi, K. Li, B. DeCost, J. R. Scully, and J. Hattrick-Simpers",
+      "title": "AutoEIS: automated Bayesian model selection and analysis for electrochemical impedance spectroscopy",
+      "venue": "Journal of The Electrochemical Society",
+      "volume": "170",
+      "pages": "086502",
+      "year": "2023",
+      "doi": "10.1149/1945-7111/aceab2"
+    },
+    {
+      "key": "sadeghi2025autoeis",
+      "authors": "M. A. Sadeghi, R. Zhang, and J. Hattrick-Simpers",
+      "title": "AutoEIS: automated equivalent circuit modeling from electrochemical impedance spectroscopy data using statistical machine learning",
+      "venue": "Journal of Open Source Software",
+      "volume": "10",
+      "pages": "6256",
+      "year": "2025",
+      "doi": "10.21105/joss.06256"
+    },
+    {
+      "key": "schaeffer2023",
+      "authors": "J. Schaeffer, P. Gasper, E. Garcia-Tamayo, R. Gasper, M. Adachi, J. P. Gaviria-Cardona, S. Montoya-Bedoya, A. Bhutani, A. Schiek, R. Goodall, R. Findeisen, R. D. Braatz, and S. Engelke",
+      "title": "Machine learning benchmarks for the classification of equivalent circuit models from electrochemical impedance spectra",
+      "venue": "Journal of The Electrochemical Society",
+      "volume": "170",
+      "pages": "060512",
+      "year": "2023",
+      "doi": "10.1149/1945-7111/acd8fb"
+    },
+    {
+      "key": "eisgpt2026",
+      "authors": "J. Sun, W. Zhang, Q. Zhao, Q. Gu, and C. Liu",
+      "title": "EIS-GPT: Transformer-based generation of equivalent circuit for electrochemical impedance spectroscopy",
+      "venue": "Zenodo",
+      "year": "2026",
+      "doi": "10.5281/zenodo.19994257",
+      "url": "https://github.com/Jingwen730/EIS-GPT"
+    },
+    {
+      "key": "raue2009",
+      "authors": "A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmüller, and J. Timmer",
+      "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
+      "venue": "Bioinformatics",
+      "volume": "25",
+      "pages": "1923-1929",
+      "year": "2009",
+      "doi": "10.1093/bioinformatics/btp358"
+    },
+    {
+      "key": "akaike1974",
+      "authors": "H. Akaike",
+      "title": "A new look at the statistical model identification",
+      "venue": "IEEE Transactions on Automatic Control",
+      "volume": "19",
+      "pages": "716-723",
+      "year": "1974",
+      "doi": "10.1109/TAC.1974.1100705"
+    },
+    {
+      "key": "hurvich1989",
+      "authors": "C. M. Hurvich and C.-L. Tsai",
+      "title": "Regression and time series model selection in small samples",
+      "venue": "Biometrika",
+      "volume": "76",
+      "pages": "297-307",
+      "year": "1989",
+      "doi": "10.1093/biomet/76.2.297"
+    },
+    {
+      "key": "burnham2002",
+      "authors": "K. P. Burnham and D. R. Anderson",
+      "title": "Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach",
+      "venue": "Springer, New York",
+      "year": "2002",
+      "edition": "2nd",
+      "doi": "10.1007/b97636"
+    },
+    {
+      "key": "chow1970",
+      "authors": "C. K. Chow",
+      "title": "On optimum recognition error and reject tradeoff",
+      "venue": "IEEE Transactions on Information Theory",
+      "volume": "16",
+      "pages": "41-46",
+      "year": "1970",
+      "doi": "10.1109/TIT.1970.1054406"
+    },
+    {
+      "key": "gonzalez2026corpus",
+      "authors": "J. I. González",
+      "title": "EIS corpus — normalized engine-ready spectra (v1)",
+      "venue": "Zenodo",
+      "year": "2026",
+      "doi": "10.5281/zenodo.23835930"
     },
     {
       "key": "saccoccio2014",
@@ -165,45 +253,6 @@
       "pages": "431-441",
       "year": "1963",
       "doi": "10.1137/0111030"
-    },
-    {
-      "key": "akaike1974",
-      "authors": "H. Akaike",
-      "title": "A new look at the statistical model identification",
-      "venue": "IEEE Transactions on Automatic Control",
-      "volume": "19",
-      "pages": "716-723",
-      "year": "1974",
-      "doi": "10.1109/TAC.1974.1100705"
-    },
-    {
-      "key": "hurvich1989",
-      "authors": "C. M. Hurvich and C.-L. Tsai",
-      "title": "Regression and time series model selection in small samples",
-      "venue": "Biometrika",
-      "volume": "76",
-      "pages": "297-307",
-      "year": "1989",
-      "doi": "10.1093/biomet/76.2.297"
-    },
-    {
-      "key": "burnham2002",
-      "authors": "K. P. Burnham and D. R. Anderson",
-      "title": "Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach",
-      "venue": "Springer, New York",
-      "year": "2002",
-      "edition": "2nd",
-      "doi": "10.1007/b97636"
-    },
-    {
-      "key": "ingdal2019",
-      "authors": "M. Ingdal, R. Johnsen, and D. A. Harrington",
-      "title": "The Akaike information criterion in weighted regression of immittance data",
-      "venue": "Electrochimica Acta",
-      "volume": "317",
-      "pages": "648-653",
-      "year": "2019",
-      "doi": "10.1016/j.electacta.2019.06.030"
     },
     {
       "key": "sheppard1899",
@@ -298,16 +347,6 @@
       "pages": "209-212",
       "year": "1927",
       "doi": "10.1080/01621459.1927.10502953"
-    },
-    {
-      "key": "schaeffer2023",
-      "authors": "J. Schaeffer, P. Gasper, E. Garcia-Tamayo, R. Gasper, M. Adachi, J. P. Gaviria-Cardona, S. Montoya-Bedoya, A. Bhutani, A. Schiek, R. Goodall, R. Findeisen, R. D. Braatz, and S. Engelke",
-      "title": "Machine learning benchmarks for the classification of equivalent circuit models from electrochemical impedance spectra",
-      "venue": "Journal of The Electrochemical Society",
-      "volume": "170",
-      "pages": "060512",
-      "year": "2023",
-      "doi": "10.1149/1945-7111/acd8fb"
     },
     {
       "key": "zhang2024corrosion",
@@ -436,15 +475,6 @@
       "doi": "10.5281/zenodo.15422339"
     },
     {
-      "key": "eisgpt2026",
-      "authors": "J. Sun, W. Zhang, Q. Zhao, Q. Gu, and C. Liu",
-      "title": "EIS-GPT: Transformer-based generation of equivalent circuit for electrochemical impedance spectroscopy",
-      "venue": "Zenodo",
-      "year": "2026",
-      "doi": "10.5281/zenodo.19994257",
-      "url": "https://github.com/Jingwen730/EIS-GPT"
-    },
-    {
       "key": "efron1979",
       "authors": "B. Efron",
       "title": "Bootstrap methods: another look at the jackknife",
@@ -453,16 +483,6 @@
       "pages": "1-26",
       "year": "1979",
       "doi": "10.1214/aos/1176344552"
-    },
-    {
-      "key": "raue2009",
-      "authors": "A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmüller, and J. Timmer",
-      "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
-      "venue": "Bioinformatics",
-      "volume": "25",
-      "pages": "1923-1929",
-      "year": "2009",
-      "doi": "10.1093/bioinformatics/btp358"
     },
     {
       "key": "selim2026ammonia",
