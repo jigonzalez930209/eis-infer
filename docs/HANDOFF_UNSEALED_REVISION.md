@@ -136,3 +136,13 @@ actual, 3.4× más lento; plan §5).
 - Test 7 reservado; hacer todos los ítems de motor M1–M6; sí al benchmark E1.
 - Introducción: (i)–(iv) en prosa; ML en Methodology; software comercial como
   "instrument software"; novedad sin comparar con otros.
+- **Los valores de consenso se toman con pinzas** (2026-11-19). Cada
+  investigador ajusta el circuito que más le conviene, así que el acuerdo con
+  el circuito publicado, las etiquetas de los datasets o el consenso entre
+  autores no es verdad física. No se usa para calibrar ni para elegir
+  cambios del motor, y en el paper se reporta como acuerdo con una elección,
+  no como acierto. Las referencias con verdad conocida son los sintéticos
+  (idealmente de un simulador independiente, M9) y las dummy cells de
+  construcción conocida; para datos medidos, la discrepancia en frecuencias
+  retenidas. Esto vale también para E1: comparar contra AutoEIS y pyimpspec
+  en sintéticos y dummy cells, no contra etiquetas.
