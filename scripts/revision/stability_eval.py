@@ -128,10 +128,13 @@ def main() -> int:
     parser.add_argument("--spectra", type=int, default=20)
     parser.add_argument("--seeds", default="1,2,3,4,5")
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--only", default="", help="comma-separated substrings; keep matching spectra of the sample")
     parser.add_argument("extra", nargs="*")
     args = parser.parse_args()
     seeds = [int(s) for s in args.seeds.split(",")]
     files = sample(args.spectra)
+    if args.only:
+        files = [f for f in files if any(part in f.name for part in args.only.split(","))]
     jobs = [(f, s) for f in files for s in seeds]
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(pool.map(

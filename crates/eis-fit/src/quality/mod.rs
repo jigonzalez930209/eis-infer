@@ -300,7 +300,11 @@ fn assess_with_duplicates(
         .map(|point| point.z().norm())
         .fold(0.0, f64::max)
         .max(1e-300);
-    let slope_drift = if n >= 8 {
+    // The slope heuristic is the fallback only: on spectra long enough for
+    // the Lin-KK check it fired on 122 of the 512 drift-free `frozen500`
+    // spectra (the low-frequency flank of an arc flattens without drift),
+    // while the Lin-KK low-band residual fired on none.
+    let slope_drift = if (8..20).contains(&n) {
         let quarter = n / 4;
         let low = slope(
             &log_f[..quarter],
