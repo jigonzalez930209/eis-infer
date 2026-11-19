@@ -145,6 +145,21 @@ pub struct AnalysisConfig {
     /// default: the default engine works with `W`, `Wo`, `Ws` and `G`.
     #[serde(default, skip_serializing_if = "is_false")]
     pub extended_diffusion: bool,
+    /// Propose the ideal-capacitor networks beside their CPE forms
+    /// (`crate::candidates::CandidateOptions::ideal_variants`). On by default
+    /// since the unsealed revision; off reproduces the released engine.
+    #[serde(default = "default_true")]
+    pub ideal_variants: bool,
+    /// Declared relative accuracy of the measurement (fraction of |Z|),
+    /// entered in the error model of the ranking: the information criteria
+    /// rank on `rss + 2n * floor^2`, i.e. the variance of each residual is
+    /// the measurement noise plus the instrument's accuracy, so structure
+    /// that changes the impedance by less than the instrument's accuracy
+    /// earns no likelihood. Zero keeps the noise-only model of the released
+    /// engine. Unlike the instrument-accuracy selection rule, it applies to
+    /// every candidate through the likelihood, with no gate.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub accuracy_floor: f64,
     /// An explicit candidate set (circuit codes). When non-empty it replaces
     /// the library and the neighbourhood search: exactly these circuits are
     /// fitted and ranked (`crate::candidates::fixed_candidates`).
@@ -225,6 +240,8 @@ impl AnalysisConfig {
             consensus_passes: default_consensus_passes(),
             candidates: Vec::new(),
             extended_diffusion: false,
+            ideal_variants: true,
+            accuracy_floor: 0.0,
             nesting_repair: true,
             effective_sample: EffectiveSample::default(),
             effective_fraction_floor: default_effective_fraction_floor(),

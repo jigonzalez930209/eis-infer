@@ -451,6 +451,7 @@ fn the_ideal_two_arc_network_keeps_a_slot_only_at_instrument_accuracy() {
     let ideal = "R0-p(R1,C1)-p(R2,C2)";
     let tight = CandidateOptions {
         max_candidates: 1,
+        ideal_variants: false,
         ..CandidateOptions::default()
     };
     let default = codes_for_report(&spectrum, &drt_with_peaks(0), &tight);
@@ -461,4 +462,36 @@ fn the_ideal_two_arc_network_keeps_a_slot_only_at_instrument_accuracy() {
     };
     let codes = codes_for_report(&spectrum, &drt_with_peaks(0), &accuracy);
     assert!(codes.iter().any(|code| code == ideal), "{codes:?}");
+}
+
+#[test]
+fn a_parallel_resonance_proposes_the_coil_networks() {
+    // A coil (winding resistance 50 Ohm, 0.1 H) in parallel with 1 uF:
+    // inductive below the 503 Hz resonance, capacitive above it. The
+    // lowest-frequency fifth of the grid is almost resistive, so only the
+    // resonance gate fires.
+    let spectrum = synthetic("R0-p(C1,R1-L1)", &[25.0, 1e-6, 50.0, 0.1]);
+    let codes = codes_for(&spectrum);
+    for code in ["R0-p(C1,R1-L1)", "R0-p(C1,R1-L1,R2)", "R0-p(C1,R1-L1)-p(R2,C2)"] {
+        assert!(codes.iter().any(|item| item == code), "{code} missing: {codes:?}");
+    }
+    // A cable inductance gives the opposite order (capacitive below,
+    // inductive above) and does not get the coil networks.
+    let cable = synthetic("L0-R0-p(R1,C1)", &[1e-5, 5.0, 100.0, 1e-4]);
+    let codes = codes_for(&cable);
+    assert!(!codes.iter().any(|code| code.contains("R1-L1")), "{codes:?}");
+}
+
+#[test]
+fn the_ideal_networks_are_proposed_beside_their_cpe_forms() {
+    let spectrum = synthetic("p(R1,C1)-p(R2,C2)", &[1e3, 1e-6, 1e4, 1e-5]);
+    let codes = codes_for(&spectrum);
+    assert!(codes.iter().any(|code| code == "p(R1,C1)-p(R2,C2)"), "{codes:?}");
+    assert!(codes.iter().any(|code| code == "R0-p(R1,C1)-p(R2,C2)"), "{codes:?}");
+    let off = CandidateOptions {
+        ideal_variants: false,
+        ..CandidateOptions::default()
+    };
+    let codes = codes_for_report(&spectrum, &drt_with_peaks(0), &off);
+    assert!(!codes.iter().any(|code| code == "p(R1,C1)-p(R2,C2)"), "{codes:?}");
 }

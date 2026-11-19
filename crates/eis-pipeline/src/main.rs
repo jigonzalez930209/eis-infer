@@ -57,6 +57,8 @@ fn main() -> anyhow::Result<()> {
             no_neighbours,
             candidates,
             extended_diffusion,
+            no_ideal_variants,
+            accuracy_floor,
             no_nesting_repair,
             instrument_accuracy,
             accuracy_parts,
@@ -198,6 +200,10 @@ fn main() -> anyhow::Result<()> {
             config.neighbour_search = !no_neighbours;
             config.candidates = candidates.unwrap_or_default();
             config.extended_diffusion = extended_diffusion;
+            config.ideal_variants = !no_ideal_variants;
+            if let Some(value) = accuracy_floor {
+                config.accuracy_floor = value;
+            }
             config.nesting_repair = !no_nesting_repair;
             if let Some(value) = instrument_accuracy {
                 config.instrument_accuracy = value;

@@ -60,11 +60,15 @@ pub(super) fn analyze_pass(
         fraction.max(config.effective_fraction_floor).min(1.0)
     });
     let adjusted_config;
-    let config = if lin_kk.noise_free || effective_fraction < 1.0 {
+    let config = if lin_kk.noise_free || effective_fraction < 1.0 || config.accuracy_floor > 0.0 {
         let mut adjusted = config.clone();
         if lin_kk.noise_free {
             adjusted.fitting.ranking_floor_relative = eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
         }
+        // The declared accuracy is a floor on the per-component relative
+        // residual (the RSS sums both components of each point).
+        let accuracy = config.accuracy_floor / std::f64::consts::SQRT_2;
+        adjusted.fitting.ranking_floor_relative = adjusted.fitting.ranking_floor_relative.max(accuracy);
         adjusted.fitting.effective_fraction = effective_fraction;
         adjusted.fitting.nominal_small_sample = config.nominal_small_sample;
         adjusted_config = adjusted;
@@ -105,6 +109,7 @@ pub(super) fn analyze_pass(
                     disabled_sources: config.disabled_sources.clone(),
                     extended_diffusion: config.extended_diffusion,
                     ideal_two_arc: config.ideal_reserve(),
+                    ideal_variants: config.ideal_variants,
                 },
             )
         } else {

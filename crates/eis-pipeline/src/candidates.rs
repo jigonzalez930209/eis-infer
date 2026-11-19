@@ -16,7 +16,7 @@ use std::collections::{HashMap, HashSet};
 pub use fixed::fixed_candidates;
 pub use shape::data_ranges;
 use shape::{blocking_suspected, diffusion_suspected};
-pub(crate) use shape::{low_frequency_inductive, parallel_first_suspected};
+pub(crate) use shape::{low_frequency_inductive, parallel_first_suspected, resonance_suspected};
 use structural::{structural_entries, STRUCTURAL_BUDGET};
 
 /// Fitting configuration of the production baseline.
@@ -111,6 +111,15 @@ pub struct CandidateOptions {
     /// `R0-p(R1,C1)-p(R2,C2)` (on with instrument-accuracy selection).
     #[serde(default)]
     pub ideal_two_arc: bool,
+    /// Propose the ideal-capacitor networks beside their CPE forms
+    /// (`R0-p(R1,C1)-p(R2,C2)` always, `p(R1,C1)-p(R2,C2)` with the
+    /// parallel-first shape). On by default since the unsealed revision.
+    #[serde(default = "default_true")]
+    pub ideal_variants: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 impl Default for CandidateOptions {
@@ -123,6 +132,7 @@ impl Default for CandidateOptions {
             disabled_sources: Vec::new(),
             extended_diffusion: false,
             ideal_two_arc: false,
+            ideal_variants: true,
         }
     }
 }
@@ -172,6 +182,15 @@ pub fn generate_candidates(
     // that duplicates an earlier generic entry still keeps its reservation.
     let mut protected: HashSet<String> = HashSet::new();
     if parallel_first_suspected(spectrum) {
+        // The ideal-capacitor form of the two-arc parallel-first network is
+        // the Foster form of the coating ladder `p(C1,R1-p(R2,C2))` (the
+        // Beaunier dummy cell). Its CPE version alone reached the pool when
+        // the DRT resolved no peak, so the ideal network could not win.
+        let ideal: &[(&str, &str)] = if options.ideal_variants {
+            &[("rc2_parallel", "p(R1,C1)-p(R2,C2)")]
+        } else {
+            &[]
+        };
         let parallel = [
             ("zarc2_parallel", "p(R1,CPE1)-p(R2,CPE2)"),
             ("zarc3_parallel", "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"),
@@ -180,8 +199,8 @@ pub fn generate_candidates(
                 "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
             ),
         ];
-        extra_budget = parallel.len();
-        for (name, code) in parallel {
+        extra_budget = ideal.len() + parallel.len();
+        for &(name, code) in ideal.iter().chain(parallel.iter()) {
             protected.insert(code.to_string());
             entries.push((name.to_string(), code.to_string(), "literature".to_string()));
         }
@@ -274,7 +293,11 @@ pub fn generate_candidates(
     // coating ladder `R0-p(C1,R1-p(R2,C2))` is not proposed beside it: it has
     // the same impedance for every parameter set (the Cauer and Foster forms
     // of one network), so it would only add a tie.
-    if options.ideal_two_arc {
+    // Proposed for every spectrum since the unsealed revision: before, it
+    // was reserved only with instrument-accuracy selection, and on the
+    // public dummy cells the ideal network entered the pool only in CPE
+    // forms. `ideal_two_arc` is kept for configuration compatibility.
+    if options.ideal_two_arc || options.ideal_variants {
         protected.insert("R0-p(R1,C1)-p(R2,C2)".to_string());
         extra_budget += 1;
         entries.push((
@@ -308,6 +331,25 @@ pub fn generate_candidates(
         for (name, code) in [
             ("adsorption_loop", "R0-p(CPE1,R1-p(R2,L1))"),
             ("adsorption_loop_rl", "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"),
+        ] {
+            protected.insert(code.to_string());
+            extra_budget += 1;
+            entries.push((name.to_string(), code.to_string(), "literature".to_string()));
+        }
+    }
+    // A coil in parallel with a capacitor (a resonant network): a real coil
+    // carries its winding resistance in series with L, and core losses as a
+    // parallel resistance. Without this family 7 of the 17 laboratory
+    // dummy-cell spectra of known construction had no candidate that could
+    // express them (relative RMSE 0.080 for the best candidate against
+    // 0.028 for `R0-p(C1,R1-L1)` on `r1-p_c4_l1`).
+    if resonance_suspected(spectrum) || low_frequency_inductive(spectrum) {
+        for (name, code) in [
+            ("lc_resonant", "R0-p(C1,R1-L1)"),
+            ("lc_resonant_cpe", "R0-p(CPE1,R1-L1)"),
+            ("lc_resonant_loss", "R0-p(C1,R1-L1,R2)"),
+            ("lc_resonant_rc", "R0-p(C1,R1-L1)-p(R2,C2)"),
+            ("lc_resonant_zarc", "R0-p(C1,R1-L1)-p(R2,CPE2)"),
         ] {
             protected.insert(code.to_string());
             extra_budget += 1;

@@ -56,6 +56,34 @@ pub(crate) fn low_frequency_inductive(spectrum: &Spectrum) -> bool {
         >= 2
 }
 
+/// A parallel resonance: as the frequency rises, `z_im` turns from clearly
+/// inductive to clearly capacitive (both beyond 5 % of the largest `|z_im|`).
+/// A coil in parallel with a capacitor does this around its resonance, which
+/// need not be near the lowest measured frequency. The series lead
+/// inductance gives the opposite order (capacitive below, inductive above)
+/// and does not fire it.
+pub(crate) fn resonance_suspected(spectrum: &Spectrum) -> bool {
+    let mut points = spectrum.points.clone();
+    points.sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));
+    if points.len() < 6 {
+        return false;
+    }
+    let largest = points.iter().map(|point| point.z_im.abs()).fold(0.0, f64::max);
+    if largest <= 0.0 {
+        return false;
+    }
+    let threshold = 0.05 * largest;
+    let mut seen_inductive = false;
+    for point in &points {
+        if point.z_im > threshold {
+            seen_inductive = true;
+        } else if seen_inductive && point.z_im < -threshold {
+            return true;
+        }
+    }
+    false
+}
+
 pub(super) fn diffusion_suspected(spectrum: &Spectrum) -> bool {
     let mut points = spectrum.points.clone();
     points.sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));

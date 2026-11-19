@@ -191,6 +191,14 @@ pub(crate) enum Cmd {
         /// Enable the extended distributed elements (Wog, Wsg, Gf, Gs, Wsph).
         #[arg(long, default_value_t = false)]
         extended_diffusion: bool,
+        /// Do not propose the ideal-capacitor networks beside their CPE forms
+        /// (reproduces the released engine's library).
+        #[arg(long, default_value_t = false)]
+        no_ideal_variants: bool,
+        /// Declared relative accuracy of the measurement (fraction of |Z|)
+        /// entered in the ranking's error model; 0 keeps the noise-only model.
+        #[arg(long)]
+        accuracy_floor: Option<f64>,
         /// Disable the nesting repair (no model may fit worse than a model it
         /// contains).
         #[arg(long, default_value_t = false)]

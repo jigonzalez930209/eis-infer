@@ -90,6 +90,12 @@ pub struct BenchArgs {
     /// Disable the nesting repair.
     #[arg(long, default_value_t = false)]
     pub no_nesting_repair: bool,
+    /// Do not propose the ideal-capacitor networks beside their CPE forms.
+    #[arg(long, default_value_t = false)]
+    pub no_ideal_variants: bool,
+    /// Declared relative accuracy entered in the ranking's error model.
+    #[arg(long)]
+    pub accuracy_floor: Option<f64>,
     /// Root seed of the multistart (default: the production seed).
     #[arg(long)]
     pub seed: Option<u64>,
@@ -122,6 +128,10 @@ pub fn command(args: &BenchArgs) -> anyhow::Result<()> {
         config.candidates = args.candidates.clone().unwrap_or_default();
         config.extended_diffusion = args.extended_diffusion;
         config.nesting_repair = !args.no_nesting_repair;
+        config.ideal_variants = !args.no_ideal_variants;
+        if let Some(value) = args.accuracy_floor {
+            config.accuracy_floor = value;
+        }
         if let Some(seed) = args.seed {
             config.fitting.seed = seed;
         }
