@@ -126,3 +126,92 @@ Consenso de 3 pasadas (`--consensus-passes 3`) en los 5 espectros inestables:
 elegido igual 2/5 (actual 2/5: gana …0009, pierde …0029), soporte 1/5,
 top-5 0/5, 54 s por corrida (3.4×). Negativo: votar entre pasadas no
 estabiliza; la variación está en qué variantes llegan al pool.
+
+Unión de pools (`--search-passes 3`, `pipeline/pool_union.rs`): 3 búsquedas
+(biblioteca, reparación, vecindario) con semillas distintas; cada topología
+compite con su mejor ajuste entre pasadas y el filtro de evidencia sobre la
+biblioteca se aplica una vez, sobre el pool unido. Con 1 pasada (default) el
+resultado es idéntico al anterior.
+
+| configuración | elegido igual | soporte igual | top-5 igual | s/corrida |
+| --- | --- | --- | --- | --- |
+| actual, 6 inestables | 3 | 3 | 2 | 18.2 |
+| unión ×3, 6 inestables | 4 | 4 | 3 | 30.9 |
+| actual, 30 | 27 | 24 | 23 | 15.9 |
+| unión ×3, 30 | 28 | 26 | 25 | 27.3 |
+
+Positivo, a 1.7× (el consenso costaba 3.4× sin mejora). Arregla 08i …0007 y
+colapsa el AICc del elegido en …0004 (−228.6…−239.3 → −239.3…−239.5). Quedan
+dos: …0004 es un empate real `-G1`/`-Ws1` (0.2 AICc); en …0009 la variante
+CPE→C queda a 1.8 del modelo de biblioteca (umbral 2) y gana solo cuando
+ninguna pasada lleva el modelo de biblioteca a su mejor óptimo. Sin
+espectros nuevos inestables.
+
+frozen500 (piso 0, motor actual vs unión ×3): top-1 450 → 450, en el pool
+512 → 512, en la ventana 502 → 502, top-5 471 → 467, tiempo 3163 s → 7531 s
+(2.4×). Las 4 bajas de top-5 (debye, inductive, randles_w, zarc2) son modelos
+más grandes que, con el mejor ajuste de 3 pasadas, bajan su AICc y empujan a
+la verdad al puesto 6; el elegido no cambia. Veredicto: queda como opción
+(`--search-passes`, default 1); la ganancia de estabilidad (+1/+2/+2 de 30)
+no paga 1.7–2.4× ni la baja de top-5 como default.
+
+### Resolved en bancos medidos (M7) — 2026-11-20
+
+Objetivo pedido: ≥ 50 % `Resolved` en 2–3 bancos medidos. Muestra
+determinista de 30 espectros por banco (100 en mustafa), una semilla.
+batterydev500 **no es medido**: Lin-KK `noise_free`, ajustes a RMSE ~1e-8
+(simulado; el manifest dice "real").
+
+Dos cambios adoptados:
+1. Perfil de verosimilitud, exponentes CPE (`profile_identifiability`): la
+   caja de n es [0.4, 1]; n/2 o 2n caen fuera y el lado se probaba en el
+   borde (pedía ±0.04 en vez del factor 2). Un lado de un exponente que la
+   caja recorta cuenta como determinado.
+2. Soluciones de borde (`decision.rs::support_set`): un competidor no
+   identificable solo por parámetros en el borde de su caja, que ajusta
+   peor que un primario identificable, no compite (es el modelo con un
+   elemento degenerado).
+
+| banco | actual | con 1+2 |
+| --- | --- | --- |
+| mustafa-lfp (100) | 25 | 37 |
+| mustafa-lfp (30) | 10 | 17 |
+| galeotti-lipo (30) | 2 | 5 |
+| nrel-capacity-eis (30) | 0 | 4 |
+| bronze-conservation (30) | 2 | 3 |
+| leonardi-18650q, buchicchio (30) | 0 | 0 |
+
+Ningún banco medido llega a 50 % con una muestra suficiente (mustafa: 57 %
+en 30, 37 % en 100). Test 4 replay (S, U): E3 54/56 correctos (c7r 59/65),
+E4 2/78 (igual), U 9 (c7r 8). El cambio 1 cuesta 5 Resolved correctos en S.
+
+Negativos (no repetir sin idea nueva):
+- Guarda "primario determinado" de la extensión no soportada (0.10): a 0.25
+  E4 sube 2 → 7/78; sin guarda 9/78 (falla el gate). Queda en 0.10.
+- Recorte del perfil para todos los parámetros: igual que solo exponentes.
+- Primario solución de borde tratado como determinado: +1 en galeotti.
+- Lo que queda es no identificabilidad real: el mejor modelo tiene
+  parámetros que los datos no fijan y no hay un submodelo identificable a
+  ΔAICc ≤ 2 (0/10 galeotti, 1/20 nrel).
+
+Modo de exactitud del instrumento (`--instrument-accuracy`, 0.003, opt-in)
+con los dos cambios de arriba y uno más:
+3. Un espectro que Lin-KK llama `noise_free` solo porque su residuo pequeño
+   sigue bajando con la escalera (no por estar bajo 1e-5, que ningún
+   instrumento alcanza) se trata como medido cuando se declara la exactitud
+   del instrumento (`accuracy::measured_at_declared_accuracy`). Antes se le
+   pedía ajuste exacto (1e-8) y caía en `LibraryInsufficient`: 9 de 100
+   espectros de mustafa (Hioki, residuo Lin-KK 0.02–0.03 %).
+
+| banco (100 espectros) | motor actual | 1+2 | 1+2 + modo | 1+2+3 + modo |
+| --- | --- | --- | --- | --- |
+| mustafa-lfp | 25 | 37 | 46 | **54** |
+| galeotti-lipo | — | — | 13/30 | **53** |
+
+`--accuracy-floor 0.003` solo o junto al modo empeora (mustafa 33 y 27/100).
+nrel, bronze, leonardi no cambian con el modo (4, 3, 0 de 30).
+
+Falsa certeza en modo instrumento (1+2+3): test 4 replay E3 50/52
+correctos (paper, modo: 59/65), E4 3/78 (gate pasa), U 13 (paper: 13/150).
+Dummy cells: los mismos veredictos Resolved que el modo con el motor
+publicado (incluido el falso conocido de test 6, `p_r1_c1` → `R0-L0`).

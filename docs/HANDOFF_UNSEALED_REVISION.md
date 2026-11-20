@@ -107,10 +107,15 @@ actual, 3.4× más lento; plan §5).
 
 ## 6. Qué sigue (en orden)
 
-1. **M1, siguiente idea** (el consenso, los arranques y el presupuesto ya
-   fallaron): unión de pools entre pasadas/semillas (todos los
-   vecinos admitidos en alguna pasada se reajustan en todas), o vecinos con
-   arranques deterministas desde el padre. Medir con `stability_eval.py`.
+1. **M1 hecho (2026-11-20)**: unión de pools (`--search-passes N`,
+   `pipeline/pool_union.rs`) estabiliza algo (+1/+2/+2 de 30) a 1.7–2.4× y
+   baja top-5 en frozen500 (471 → 467): queda opcional, default 1. **M7
+   hecho (2026-11-20)**: exponentes CPE en el perfil, soluciones de borde
+   fuera del soporte y `noise_free` por decaimiento tratado como medido con
+   `--instrument-accuracy`. Resolved: mustafa 25 → 37/100 (default), 54/100
+   y galeotti 53/100 en modo instrumento; E4 3/78. El modo sigue opcional
+   (falso `p_r1_c1 → R0-L0` del test 6 sin resolver). Detalle en el plan §5.
+   **Pendiente**: corrida del corpus completo con el motor actual (no hecha).
 2. **M3, decidir el piso por defecto**: correr baterías medidas con
    frecuencias retenidas (`--split-scheme`) con piso 0 y 0.003 y ver si el
    piso borra arcos reales chicos; si no, 0.003 por defecto (configurable por
