@@ -247,7 +247,7 @@ frozen500 (piso 0.003): top-1 457 → 457, top-5 492 → 492, en el pool
 512 → 512, en la ventana 511 → 511, ningún espectro gana ni pierde top-1;
 tiempo 3076 s → 2745 s (−11 %). Adoptado como default (`neighbour_starts = 1`).
 
-### Perfil de error de Lin-KK (sin commit)
+### Perfil de error de Lin-KK — commit 5fa49cc
 
 σ estocástica por punto a partir de las primeras diferencias de los
 residuos de Lin-KK con la escalera completa (MAD/√2, corregida por grados
@@ -271,3 +271,34 @@ estimador. Este banco no puede mostrar el beneficio esperado (ruido
 heterocedástico real); eso solo se puede medir en datos reales con
 frecuencias retenidas o en las celdas dummy. El modo por defecto sigue
 siendo `proportional`.
+
+Con la escalera corta de Schönleber el estimador no sirve: el residuo es
+error de modelo, no ruido (σ estimada / σ real hasta 9.5 en el p90). Por
+eso el perfil usa siempre la escalera completa (términos = puntos).
+
+### Estado de Lin-KK en la rama (2026-11-20)
+
+El test Lin-KK no cambió respecto de `main`: la escalera, la elección de
+M, los residuos y los veredictos de `crates/eis-fit/src/kk` son los mismos.
+Lo que cambió está encima de Lin-KK o en cómo se usa su resultado:
+
+1. Perfil de error (commit 5fa49cc): separa σ estocástica y σ estructurada.
+   Mide bien el ruido (mediana 1.11 en frozen500, 1.12 en eisbench-d), con
+   ~11 % de sobreestimación, en parte porque el generador usa ruido
+   uniforme y la constante de la MAD supone ruido normal.
+2. Usar el perfil para elegir el circuito (`--error-model`) es negativo en
+   sintéticos (tabla de arriba), sin desmentir la idea: el ruido de
+   frozen500 ya es el que supone el modelo proporcional. Queda opt-in.
+3. Deriva (M6, commit 7535022): la heurística de pendiente solo corre en
+   espectros de 8–19 puntos; falsas derivas 122/512 → 0/512.
+4. `noise_free` con `--instrument-accuracy` (commit 94f4b5f): un espectro
+   que Lin-KK llama `noise_free` solo porque el residuo sigue bajando con
+   la escalera se trata como medido (9/100 espectros de mustafa).
+
+Pendiente del perfil de error:
+- Capa de calidad: comparar σ estructurada con la exactitud declarada del
+  instrumento, en lugar del RMS total, en deriva (M6) y `noise_correlated`.
+- Agregar el perfil al reporte de Lin-KK (`KkReport`, `final_report.json`).
+- Medir el beneficio en datos reales con frecuencias retenidas (fuera de la
+  partición reservada). Las celdas dummy solo después de sellar.
+- Verosimilitud de perfil con σ conocida (no implementado).
