@@ -228,3 +228,44 @@ batterydev-all +7/−5 con peor coincidencia con etiquetas; el resto no cambia.
 pero los Resolved casi no cambian (nrel 4 → 5): el bloqueo pasa a
 `noise_correlated` (runs test de Lin-KK, propiedad de los datos) y a R de
 arco no determinadas.
+
+### Arranques explícitos de vecinos (M1) — 2026-11-20
+
+`--neighbour-starts 1` (solo las conjeturas explícitas del padre), mismos
+30 × 5, frente a una reimplementación independiente de la unión de pools
+(`--pool-passes 3`, descartada al integrar `--search-passes`; da la misma
+cuenta 28/26/25):
+
+| configuración | elegido igual | soporte igual | top-5 igual | s/corrida |
+| --- | --- | --- | --- | --- |
+| actual | 27 | 24 | 23 | 16.2 |
+| `--neighbour-starts 1` | 28 | 27 | 24 | 16.0 |
+| `--pool-passes 3` | 28 | 26 | 25 | 48.8 |
+
+`--neighbour-starts 1` iguala la estabilidad de la unión sin costo extra;
+falta comprobar en frozen500 que no pierde exactitud.
+
+### Perfil de error de Lin-KK (sin commit)
+
+σ estocástica por punto a partir de las primeras diferencias de los
+residuos de Lin-KK con la escalera completa (MAD/√2, corregida por grados
+de libertad); σ estructurada = exceso del RMS. En frozen500 la mediana de
+σ estimada / σ real es 1.11 (p10 0.89, p90 1.35); en eisbench-d, 1.12.
+
+frozen500, piso 0.003 (top-1 / top-5 / en ventana; ganados/perdidos en top-1
+frente a proporcional):
+
+| `--error-model` | top-1 | top-5 | en ventana | gana / pierde | s |
+| --- | --- | --- | --- | --- | --- |
+| `proportional` (actual) | 457 | 492 | 511 | — | 3076 |
+| `kk-shape` (pesos σ(f)/σ, varianza libre) | 440 | 470 | 490 | 6 / 23 | 2917 |
+| `kk-known` (pesos σ(f), AICc con varianza conocida) | 421 | 455 | 472 | 5 / 41 | 2835 |
+| `kk-known-global` (σ global, varianza conocida) | 452 | 487 | 510 | 2 / 7 | 2795 |
+
+Negativo en sintéticos. El generador usa ruido proporcional homocedástico,
+que es exactamente el modelo actual: estimar σ(f) solo añade ruido de
+estimación a los pesos, y la varianza conocida hereda el sesgo de +11 % del
+estimador. Este banco no puede mostrar el beneficio esperado (ruido
+heterocedástico real); eso solo se puede medir en datos reales con
+frecuencias retenidas o en las celdas dummy. El modo por defecto sigue
+siendo `proportional`.
