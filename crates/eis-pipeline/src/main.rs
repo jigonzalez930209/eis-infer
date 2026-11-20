@@ -64,6 +64,7 @@ fn main() -> anyhow::Result<()> {
             instrument_accuracy,
             accuracy_parts,
             effective_sample,
+            error_model,
             effective_fraction_floor,
             effective_small_sample,
             max_elements,
@@ -218,6 +219,9 @@ fn main() -> anyhow::Result<()> {
             }
             if let Some(value) = effective_sample {
                 config.effective_sample = value.into();
+            }
+            if let Some(value) = error_model {
+                config.error_model = value.into();
             }
             if let Some(value) = effective_fraction_floor {
                 anyhow::ensure!(

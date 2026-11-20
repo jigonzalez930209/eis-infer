@@ -179,6 +179,29 @@ pub(crate) enum EffectiveSampleArg {
 }
 
 #[derive(Clone, Copy, Debug, ValueEnum)]
+pub(crate) enum ErrorModelArg {
+    /// Errors proportional to |Z|, one unknown scale per model.
+    Proportional,
+    /// Lin-KK stochastic error shape over frequency, unknown scale.
+    KkShape,
+    /// Lin-KK stochastic error over frequency as the known deviation.
+    KkKnown,
+    /// Global Lin-KK stochastic error as the known deviation.
+    KkKnownGlobal,
+}
+
+impl From<ErrorModelArg> for eis_pipeline::config::ErrorModel {
+    fn from(value: ErrorModelArg) -> Self {
+        match value {
+            ErrorModelArg::Proportional => Self::Proportional,
+            ErrorModelArg::KkShape => Self::KkShape,
+            ErrorModelArg::KkKnown => Self::KkKnown,
+            ErrorModelArg::KkKnownGlobal => Self::KkKnownGlobal,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, ValueEnum)]
 pub(crate) enum AccuracyPartsArg {
     /// The selection rule and the reserved ideal candidate.
     Both,

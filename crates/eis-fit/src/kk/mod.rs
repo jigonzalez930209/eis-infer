@@ -13,6 +13,7 @@
 //! includes residuals per frequency band, sensitivity to the number of terms
 //! and drift suspicion.
 
+mod error_profile;
 mod model;
 mod report;
 
@@ -27,6 +28,7 @@ use model::{
 use serde::{Deserialize, Serialize};
 
 pub use crate::weighting::Weighting;
+pub use error_profile::{error_profile, interpolate_log, ErrorBand, ErrorProfile, SIGMA_FLOOR};
 pub use report::{BandCut, KkConfig, KkPoint, KkReport};
 
 /// Lin-KK residual below which a spectrum is exact to the ladder: no
@@ -54,6 +56,35 @@ pub const NOISE_FREE_RANKING_FLOOR: f64 = NOISE_FREE_RMS;
 /// noise-free spectrum that no candidate reproduces exactly was not generated
 /// by a library circuit.
 pub const NOISE_FREE_EXACT_FIT: f64 = 1e-8;
+
+/// The error profile ([`ErrorProfile`]) from a measurement model of `terms`
+/// RC terms (`None`: the Schönleber ladder, or half the points when the scan
+/// is disabled).
+///
+/// # Errors
+///
+/// Fails when the measurement model cannot be solved.
+pub fn kk_error_profile(
+    spectrum: &Spectrum,
+    config: &KkConfig,
+    terms: Option<usize>,
+) -> anyhow::Result<Option<ErrorProfile>> {
+    let mut points = spectrum.points.clone();
+    points.sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));
+    let frequencies = points.iter().map(|p| p.frequency_hz).collect::<Vec<_>>();
+    let impedances = points.iter().map(Point::z).collect::<Vec<_>>();
+    let n = points.len();
+    let terms = match terms {
+        Some(terms) => terms,
+        None if config.schoenleber_max_terms > 0 => schoenleber(&frequencies, &impedances, config)?.0,
+        None => n / 2,
+    }
+    .clamp(1, n.max(1));
+    let fitted = fit(&frequencies, &impedances, terms, config)?;
+    let parameters =
+        1 + terms + usize::from(config.with_inductance) + usize::from(config.with_capacitance);
+    Ok(error_profile(&frequencies, &impedances, &fitted, parameters))
+}
 
 /// True when the spectrum carries no measurement noise.
 ///

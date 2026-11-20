@@ -110,6 +110,18 @@ pub struct FitConfig {
     /// model with `k ≥ n_eff − 1`, and the ranking discards them.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub nominal_small_sample: bool,
+    /// Relative standard deviation of each scalar residual component as a
+    /// function of frequency, an ascending `(frequency_hz, sigma)` table
+    /// (`eis_fit::kk::ErrorProfile`). Empty, the default, keeps the
+    /// proportional model with one unknown scale. With a table, each point
+    /// of `Weighting::Modulus` weighs `1 / (sigma(f) |Z|)`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub point_sigma: Vec<(f64, f64)>,
+    /// The weights are the inverse standard deviations of the errors, not a
+    /// shape with an unknown scale: the information criteria use the
+    /// chi-square (`AIC = chi2 + 2k`) instead of `n ln(RSS / n)`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub known_variance: bool,
     /// Robust loss.
     pub robust: RobustLoss,
     /// Extra initial guesses in depth-first [`ParameterOrder`].
@@ -158,6 +170,8 @@ impl Default for FitConfig {
             ranking_floor_relative: 0.0,
             effective_fraction: 1.0,
             nominal_small_sample: false,
+            point_sigma: Vec::new(),
+            known_variance: false,
             robust: RobustLoss::LeastSquares,
             initial_guesses: Vec::new(),
             start_strategy: StartStrategy::LogUniform,

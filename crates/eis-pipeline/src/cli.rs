@@ -3,7 +3,7 @@
 mod options;
 
 pub(crate) use options::{
-    AccuracyPartsArg, ArtifactMode, DrtMethodArg, EffectiveSampleArg, Mode, SeedPanelArg,
+    AccuracyPartsArg, ArtifactMode, DrtMethodArg, EffectiveSampleArg, ErrorModelArg, Mode, SeedPanelArg,
     SplitSchemeArg, StartStrategyArg, WeightingArg,
 };
 
@@ -223,6 +223,10 @@ pub(crate) enum Cmd {
         /// (default: always).
         #[arg(long, value_enum)]
         effective_sample: Option<EffectiveSampleArg>,
+        /// Error model of the fits and the information criteria, from the
+        /// Lin-KK error profile (default: proportional). Experimental.
+        #[arg(long, value_enum)]
+        error_model: Option<ErrorModelArg>,
         /// Lower bound of the effective sample fraction (default: 0.2).
         #[arg(long)]
         effective_fraction_floor: Option<f64>,

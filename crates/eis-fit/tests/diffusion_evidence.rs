@@ -44,6 +44,8 @@ fn fit(circuit: &str, values: &[f64], rss: f64) -> FitResult {
         ranking_floor_relative: 0.0,
         effective_fraction: 1.0,
         nominal_small_sample: false,
+        known_variance: false,
+        floor_weight: 1.0,
     }
 }
 

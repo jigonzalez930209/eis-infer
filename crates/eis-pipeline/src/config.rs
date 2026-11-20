@@ -115,6 +115,11 @@ pub struct AnalysisConfig {
     /// (`LinKkReport::effective_sample_fraction`).
     #[serde(default)]
     pub effective_sample: EffectiveSample,
+    /// The error model of the fits and the information criteria
+    /// (`eis_fit::kk::ErrorProfile`). The default, proportional, is not
+    /// serialised, so the default configuration hash is unchanged.
+    #[serde(default, skip_serializing_if = "ErrorModel::is_proportional")]
+    pub error_model: ErrorModel,
     /// Lower bound of the effective fraction the analysis applies (the
     /// Lin-KK estimate is already floored at
     /// `eis_fit::kk::EFFECTIVE_FRACTION_FLOOR`).
@@ -251,6 +256,7 @@ impl AnalysisConfig {
             accuracy_floor: 0.0,
             nesting_repair: true,
             effective_sample: EffectiveSample::default(),
+            error_model: ErrorModel::default(),
             effective_fraction_floor: default_effective_fraction_floor(),
             nominal_small_sample: true,
             profile_primary: true,
@@ -348,6 +354,32 @@ impl AnalysisConfig {
     /// Whether the ideal two-arc network keeps a reserved candidate slot.
     pub fn ideal_reserve(&self) -> bool {
         self.instrument_accuracy > 0.0 && self.accuracy_parts != AccuracyParts::Rule
+    }
+}
+
+/// The error model of the fits and of the information criteria.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ErrorModel {
+    /// Errors proportional to `|Z|` with one unknown scale per model: the
+    /// criteria use `n ln(RSS / n)`.
+    #[default]
+    Proportional,
+    /// The shape of the Lin-KK stochastic error over frequency weighs the
+    /// points; the scale stays unknown (`n ln(RSS / n)`).
+    KkShape,
+    /// The Lin-KK stochastic error over frequency is the known standard
+    /// deviation of every point: the criteria use the chi-square.
+    KkKnown,
+    /// The global Lin-KK stochastic error is the known standard deviation of
+    /// every point (no frequency dependence): the criteria use the
+    /// chi-square.
+    KkKnownGlobal,
+}
+
+impl ErrorModel {
+    fn is_proportional(&self) -> bool {
+        *self == Self::Proportional
     }
 }
 

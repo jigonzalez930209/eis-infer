@@ -139,7 +139,13 @@ pub fn fit_circuit_with_diagnostics(
             let floor = config.modulus_floor_ohm.unwrap_or(0.0).max(0.0);
             impedances
                 .iter()
-                .map(|z| 1.0 / z.norm().hypot(floor).max(1e-300))
+                .zip(&frequencies)
+                .map(|(z, &frequency)| {
+                    let sigma = crate::kk::interpolate_log(&config.point_sigma, frequency)
+                        .filter(|sigma| sigma.is_finite() && *sigma > 0.0)
+                        .unwrap_or(1.0);
+                    1.0 / (z.norm().hypot(floor).max(1e-300) * sigma)
+                })
                 .collect()
         }
     };

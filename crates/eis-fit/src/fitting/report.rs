@@ -258,6 +258,10 @@ pub(super) fn assemble(input: ReportInputs<'_, '_>) -> FitResult {
         warnings.push(format!("{correlated} parameters are strongly correlated"));
     }
 
+    let frequencies_of_residuals = residuals
+        .iter()
+        .map(|point| point.frequency_hz)
+        .collect::<Vec<_>>();
     FitResult {
         circuit: circuit.code.clone(),
         parameters: estimates,
@@ -275,7 +279,25 @@ pub(super) fn assemble(input: ReportInputs<'_, '_>) -> FitResult {
         ranking_floor_relative: config.ranking_floor_relative,
         effective_fraction: config.effective_fraction,
         nominal_small_sample: config.nominal_small_sample,
+        known_variance: config.known_variance,
+        floor_weight: floor_weight(&config.point_sigma, &frequencies_of_residuals),
     }
+}
+
+/// Mean of `1 / sigma(f)²` over `frequencies` (one without a table).
+fn floor_weight(table: &[(f64, f64)], frequencies: &[f64]) -> f64 {
+    if table.is_empty() || frequencies.is_empty() {
+        return 1.0;
+    }
+    frequencies
+        .iter()
+        .map(|&frequency| {
+            crate::kk::interpolate_log(table, frequency)
+                .filter(|sigma| sigma.is_finite() && *sigma > 0.0)
+                .map_or(1.0, |sigma| sigma.powi(-2))
+        })
+        .sum::<f64>()
+        / frequencies.len() as f64
 }
 
 fn correlated_names(

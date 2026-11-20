@@ -60,8 +60,34 @@ pub(super) fn analyze_pass(
     .map_or(1.0, |fraction| {
         fraction.max(config.effective_fraction_floor).min(1.0)
     });
+    // The error model from the Lin-KK error profile (never on a spectrum
+    // without measurement noise: its residual measures the ladder).
+    let error_profile = if config.error_model == crate::config::ErrorModel::Proportional
+        || lin_kk.noise_free
+    {
+        None
+    } else {
+        eis_fit::kk::kk_error_profile(&imported.spectrum, &config.kk, Some(lin_kk.terms))?
+    };
+    let profile_warning = error_profile.as_ref().map(|profile| {
+        format!(
+            "error profile: stochastic {:.3} % (high {:.3}, mid {:.3}, low {:.3}), structured {:.3} % (high {:.3}, mid {:.3}, low {:.3}), per component of |Z|",
+            100.0 * profile.stochastic,
+            100.0 * profile.high.stochastic,
+            100.0 * profile.mid.stochastic,
+            100.0 * profile.low.stochastic,
+            100.0 * profile.structured,
+            100.0 * profile.high.structured,
+            100.0 * profile.mid.structured,
+            100.0 * profile.low.structured,
+        )
+    });
     let adjusted_config;
-    let config = if lin_kk.noise_free || effective_fraction < 1.0 || config.accuracy_floor > 0.0 {
+    let config = if lin_kk.noise_free
+        || effective_fraction < 1.0
+        || config.accuracy_floor > 0.0
+        || error_profile.is_some()
+    {
         let mut adjusted = config.clone();
         if lin_kk.noise_free {
             adjusted.fitting.ranking_floor_relative = eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
@@ -73,6 +99,27 @@ pub(super) fn analyze_pass(
             adjusted.fitting.ranking_floor_relative.max(accuracy);
         adjusted.fitting.effective_fraction = effective_fraction;
         adjusted.fitting.nominal_small_sample = config.nominal_small_sample;
+        if let Some(profile) = &error_profile {
+            use crate::config::ErrorModel;
+            match config.error_model {
+                ErrorModel::Proportional => {}
+                ErrorModel::KkShape => {
+                    adjusted.fitting.point_sigma = profile
+                        .points
+                        .iter()
+                        .map(|&(frequency, sigma)| (frequency, sigma / profile.stochastic))
+                        .collect();
+                }
+                ErrorModel::KkKnown => {
+                    adjusted.fitting.point_sigma = profile.points.clone();
+                    adjusted.fitting.known_variance = true;
+                }
+                ErrorModel::KkKnownGlobal => {
+                    adjusted.fitting.point_sigma = vec![(1.0, profile.stochastic)];
+                    adjusted.fitting.known_variance = true;
+                }
+            }
+        }
         adjusted_config = adjusted;
         &adjusted_config
     } else {
@@ -334,6 +381,7 @@ pub(super) fn analyze_pass(
 
     warnings.extend(quality.warnings.iter().cloned());
     warnings.extend(lin_kk.warnings.iter().cloned());
+    warnings.extend(profile_warning);
     warnings.extend(drt_report.warnings.iter().cloned());
     for fit in fits.iter().flatten() {
         warnings.extend(

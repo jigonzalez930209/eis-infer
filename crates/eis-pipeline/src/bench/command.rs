@@ -99,6 +99,14 @@ pub struct BenchArgs {
     /// Independent search passes merged before the decision (default: 1).
     #[arg(long)]
     pub search_passes: Option<usize>,
+    /// Error model (`proportional`, `kk-shape`, `kk-known`,
+    /// `kk-known-global`; default: proportional). Experimental.
+    #[arg(long)]
+    pub error_model: Option<String>,
+    /// Starts of each neighbour fit, explicit guesses included (default:
+    /// the production value).
+    #[arg(long)]
+    pub neighbour_starts: Option<usize>,
     /// Root seed of the multistart (default: the production seed).
     #[arg(long)]
     pub seed: Option<u64>,
@@ -138,6 +146,20 @@ pub fn command(args: &BenchArgs) -> anyhow::Result<()> {
         if let Some(value) = args.search_passes {
             anyhow::ensure!(value > 0, "search-passes must be greater than zero");
             config.search_passes = value;
+        }
+        if let Some(model) = &args.error_model {
+            use crate::config::ErrorModel;
+            config.error_model = match model.as_str() {
+                "proportional" => ErrorModel::Proportional,
+                "kk-shape" => ErrorModel::KkShape,
+                "kk-known" => ErrorModel::KkKnown,
+                "kk-known-global" => ErrorModel::KkKnownGlobal,
+                other => anyhow::bail!("unknown error model '{other}'"),
+            };
+        }
+        if let Some(value) = args.neighbour_starts {
+            anyhow::ensure!(value > 0, "neighbour-starts must be greater than zero");
+            config.neighbour_starts = value;
         }
         if let Some(seed) = args.seed {
             config.fitting.seed = seed;

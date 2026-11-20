@@ -40,5 +40,7 @@ pub fn fit(circuit: &str, values: &[f64], relative_rmse: f64, converged: bool) -
         ranking_floor_relative: 0.0,
         effective_fraction: 1.0,
         nominal_small_sample: false,
+        known_variance: false,
+        floor_weight: 1.0,
     }
 }

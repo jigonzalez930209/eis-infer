@@ -134,6 +134,7 @@ fn run_config_yaml(config: &AnalysisConfig) -> String {
     let _ = writeln!(yaml, "neighbour_search: {}", config.neighbour_search);
     let _ = writeln!(yaml, "nesting_repair: {}", config.nesting_repair);
     let _ = writeln!(yaml, "effective_sample: {:?}", config.effective_sample);
+    let _ = writeln!(yaml, "error_model: {:?}", config.error_model);
     let _ = writeln!(
         yaml,
         "effective_fraction_floor: {}",

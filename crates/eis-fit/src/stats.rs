@@ -102,6 +102,42 @@ pub fn statistics_effective(
     }
 }
 
+/// [`statistics_effective`] when the weights are the inverse standard
+/// deviations of the errors (`rss` is the chi-square): the log-likelihood is
+/// `-chi2 / 2` up to a constant, so `AIC = f chi2 + 2k` and
+/// `BIC = f chi2 + k ln n_eff` with `f = n_eff / n`. The small-sample
+/// correction is the same as for an unknown variance.
+pub fn statistics_known_variance(
+    points: usize,
+    parameters: usize,
+    chi2: f64,
+    fraction: f64,
+    nominal_small_sample: bool,
+) -> ModelStatistics {
+    let observations = 2 * points;
+    let n = observations as f64;
+    let fraction = fraction.clamp(f64::MIN_POSITIVE, 1.0);
+    let effective = n * fraction;
+    let correction_sample = if nominal_small_sample { n } else { effective };
+    let k = parameters as f64;
+    let aic = fraction * chi2 + 2.0 * k;
+    let bic = fraction * chi2 + k * effective.ln();
+    let denominator = correction_sample - k - 1.0;
+    let aicc = if denominator > 0.0 {
+        aic + 2.0 * k * (k + 1.0) / denominator
+    } else {
+        f64::INFINITY
+    };
+    ModelStatistics {
+        observations,
+        parameters,
+        rss: chi2,
+        aic,
+        aicc,
+        bic,
+    }
+}
+
 /// A named fit offered to the ranking.
 pub struct Candidate<'a> {
     pub name: &'a str,
@@ -331,7 +367,17 @@ pub fn rank_candidates(
 
 #[cfg(test)]
 mod nominal_small_sample_tests {
-    use super::statistics_effective;
+    use super::{statistics_effective, statistics_known_variance};
+
+    #[test]
+    fn known_variance_criterion_is_chi_square_plus_penalty() {
+        let s = statistics_known_variance(20, 4, 37.0, 1.0, false);
+        assert!((s.aic - (37.0 + 8.0)).abs() < 1e-12);
+        assert!((s.aicc - (45.0 + 2.0 * 4.0 * 5.0 / 35.0)).abs() < 1e-12);
+        // Half the observations independent: half the evidence.
+        let h = statistics_known_variance(20, 4, 37.0, 0.5, true);
+        assert!((h.aic - (18.5 + 8.0)).abs() < 1e-12);
+    }
 
     #[test]
     fn the_nominal_correction_keeps_a_model_the_effective_one_discards() {

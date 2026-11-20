@@ -81,18 +81,42 @@ pub struct FitResult {
     /// [`FitConfig::nominal_small_sample`] of the fit.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub nominal_small_sample: bool,
+    /// [`FitConfig::known_variance`] of the fit.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub known_variance: bool,
+    /// Mean of `1 / sigma(f)²` over the points ([`FitConfig::point_sigma`]):
+    /// the ranking floor, relative to `|Z|`, in the units of the weighted
+    /// residuals. One without a sigma table.
+    #[serde(
+        default = "config::unit_fraction",
+        skip_serializing_if = "config::is_unit"
+    )]
+    pub floor_weight: f64,
 }
 
 impl FitResult {
     /// The RSS the information criteria rank on: the fit's RSS plus the
     /// ranking floor over its `2n` scalar residuals.
     pub fn ranking_rss(&self) -> f64 {
-        self.rss + 2.0 * self.residuals.len() as f64 * self.ranking_floor_relative.powi(2)
+        self.rss
+            + 2.0
+                * self.residuals.len() as f64
+                * self.ranking_floor_relative.powi(2)
+                * self.floor_weight
     }
 
     /// The information criteria the ranking uses: those of the ranking RSS,
     /// counting [`Self::effective_fraction`] of the observations.
     pub fn ranking_statistics(&self) -> crate::stats::ModelStatistics {
+        if self.known_variance {
+            return crate::stats::statistics_known_variance(
+                self.residuals.len(),
+                self.parameters.len(),
+                self.ranking_rss(),
+                self.effective_fraction,
+                self.nominal_small_sample,
+            );
+        }
         crate::stats::statistics_effective(
             self.residuals.len(),
             self.parameters.len(),
