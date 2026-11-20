@@ -200,18 +200,24 @@ def element_errors(row: dict, fitted: dict[str, dict], parts: dict[str, dict]) -
     return out
 
 
+def read_points(kind: str, key: str) -> list[tuple[float, complex]]:
+    with (BANK / kind / f"{key}.csv").open(encoding="utf-8") as data:
+        return [(float(r["frequency_hz"]), complex(float(r["z_re"]), float(r["z_im"])))
+                for r in csv.DictReader(data)]
+
+
 def chain_summary() -> dict:
-    """Short-circuit R and L, open-circuit C and precision-resistor errors (protocol §7)."""
+    """Short-circuit R and L, open-circuit C, precision-resistor errors, the
+    components measured alone and the repeat-sweep noise (protocol §7)."""
     path = BANK / "chain.csv"
     if not path.exists():
         return {}
     parts = measured_values()
-    summary: dict[str, list] = {"short": [], "open": [], "Rprec": []}
+    summary: dict[str, list] = {"short": [], "open": [], "Rprec": [], "comp": [], "repeat": []}
     with path.open(encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            with (BANK / "chain" / f"{row['id']}.csv").open(encoding="utf-8") as data:
-                points = [(float(r["frequency_hz"]), complex(float(r["z_re"]), float(r["z_im"])))
-                          for r in csv.DictReader(data)]
+            points = read_points("chain", row["id"])
+            label = row["components"].partition("=")[2].strip() or row["components"].strip()
             if row["kind"] == "short":
                 high = [(f, z) for f, z in points if f >= 1e3] or points
                 summary["short"].append({"id": row["id"], "R_ohm": statistics.median(z.real for _, z in high),
@@ -219,20 +225,45 @@ def chain_summary() -> dict:
             elif row["kind"] == "open":
                 summary["open"].append({"id": row["id"], "C_F": statistics.median(
                     -1 / (2 * math.pi * f * z.imag) for f, z in points if z.imag < 0)})
-            else:
-                label = row["components"].partition("=")[2].strip() or row["components"].strip()
+            elif row["kind"] == "Rprec":
                 nominal = parts[label]["value"]
                 errors = [(f, abs(z) / nominal - 1, math.degrees(math.atan2(z.imag, z.real))) for f, z in points]
                 summary["Rprec"].append({"id": row["id"], "measured_R_ohm": nominal,
                                          "abs_error_max": max(abs(e) for _, e, _ in errors),
                                          "phase_deg_max": max(abs(p) for _, _, p in errors),
                                          "by_frequency": errors})
+            elif row["kind"] == "comp":
+                # The value at the point closest to 1 kHz: R = Re Z; C = -1/(w Im Z), D = Re Z / -Im Z.
+                f, z = min(points, key=lambda point: abs(math.log10(point[0] / 1e3)))
+                part = parts[label]
+                entry = {"id": row["id"], "label": label, "kind": part["kind"], "frequency_hz": f,
+                         "meter_value": part["value"]}
+                if part["kind"] == "C" and z.imag < 0:
+                    entry.update(value=-1 / (2 * math.pi * f * z.imag), D=z.real / -z.imag)
+                else:
+                    entry.update(value=z.real)
+                entry["relative_to_meter"] = entry["value"] / part["value"] - 1
+                summary["comp"].append(entry)
+            elif row["kind"] == "repeat":
+                # Per-component relative difference of two consecutive sweeps,
+                # over sqrt(2): the stochastic error of one sweep.
+                paired = row["id"].removesuffix("_repeat")
+                kind = "spectra" if (BANK / "spectra" / f"{paired}.csv").exists() else "chain"
+                first = dict(read_points(kind, paired))
+                noise = [(f, abs((z - first[f]).real) / abs(first[f]) / math.sqrt(2),
+                          abs((z - first[f]).imag) / abs(first[f]) / math.sqrt(2))
+                         for f, z in points if f in first]
+                summary["repeat"].append({"id": row["id"], "paired": paired, "by_frequency": noise})
     return summary
 
 
 def score(out: Path) -> dict:
     parts = measured_values()
     chain = chain_summary()
+    # The components measured alone with the potentiostat (`comp`), where present.
+    by_potentiostat = {label: dict(part) for label, part in parts.items()}
+    for entry in chain.get("comp", []):
+        by_potentiostat[entry["label"]]["value"] = entry["value"]
     short_l = statistics.median(s["L_H"] for s in chain["short"]) if chain.get("short") else None
     rows = []
     for row in truth():
@@ -258,6 +289,7 @@ def score(out: Path) -> dict:
             "lin_kk": {k: final["lin_kk"].get(k) for k in ("status", "relative_rms", "residual_runs_z")},
             "fitted_top1": fitted,
             "element_errors": element_errors(row, fitted, parts) if top1_class else [],
+            "element_errors_vs_comp": element_errors(row, fitted, by_potentiostat) if top1_class and chain.get("comp") else [],
             "lead_inductance_over_short": (lead / short_l) if lead and short_l else None,
             "top1_stable_11_seeds": len({physical_set.reports.canonical(r.selected or "") for r in seeds.values()}) == 1,
         })

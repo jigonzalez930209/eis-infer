@@ -10,7 +10,7 @@ quoted key-value lines, then one row per frequency `index,frequency_hz,|Z|_ohm,p
 (the format of test 6); rows with zero frequency are padding and are dropped.
 Nothing is re-gridded or smoothed and nothing is fitted. Network sweeps go to
 `<bank>/spectra/<id>.csv` with `truth.csv`; chain measurements (`short`, `open`,
-`Rprec`) go to `<bank>/chain/<id>.csv`. Both use `frequency_hz,z_re,z_im`.
+`Rprec`, `comp`, `repeat`) go to `<bank>/chain/<id>.csv`. Both use `frequency_hz,z_re,z_im`.
 """
 
 from __future__ import annotations
@@ -30,9 +30,12 @@ NETWORKS = {
     "N3": "R0-p(R1,C1)",
     "N4": "R0-p(R1,C1)-p(R2,C2)",
     "N5": "p(C1,R1-p(R2,C2))",
-    "N6": "R0-p(R1,C1)-p(R2,C2)",
+    "N6": "R0-p(R1,C1)",
+    "N7": "R0-p(R1,C1)-p(R2,C2)",
 }
-CHAIN = ("short", "open", "Rprec")
+# `comp`: one component alone; `repeat`: a second sweep of a network right
+# after `<file>` without reconnecting, named `<file stem>_repeat.<ext>`.
+CHAIN = ("short", "open", "Rprec", "comp", "repeat")
 GATED = ("N1", "N2", "N3", "N4", "N5")
 
 META_FIELDS = (
@@ -87,8 +90,6 @@ def validate(source: Path) -> tuple[list[dict], list[dict]]:
                 problems.append(f"components.csv {part['label'] or '?'}: empty {name}")
         if part["kind"] not in ("R", "C", "L"):
             problems.append(f"components.csv {part['label']}: kind must be R, C or L")
-        if part["kind"] == "C" and not part["dissipation_D"]:
-            problems.append(f"components.csv {part['label']}: a capacitor needs its dissipation factor D")
         for name in ("nominal", "tolerance_percent", "measured"):
             try:
                 number(part[name])
@@ -104,13 +105,22 @@ def validate(source: Path) -> tuple[list[dict], list[dict]]:
             problems.append(f"metadata.csv: {name} is not in {source}")
         network = row["network"]
         if network not in NETWORKS and network not in CHAIN:
-            problems.append(f"metadata.csv {name}: network {network!r} is not N1-N6, short, open or Rprec")
+            problems.append(f"metadata.csv {name}: network {network!r} is not N1-N7, short, open, Rprec, comp or repeat")
         for field in META_FIELDS:
             if field in META_OPTIONAL or (field == "components" and network in ("short", "open")):
                 continue
             if not row[field]:
                 problems.append(f"metadata.csv {name}: empty {field}")
-        if network in NETWORKS or network == "Rprec":
+        if network == "comp" and len(list(filter(None, row["components"].split(";")))) != 1:
+            problems.append(f"metadata.csv {name}: a comp sweep names exactly one component")
+        if network == "repeat":
+            stem, suffix = Path(name).stem, Path(name).suffix
+            paired = stem.removesuffix("_repeat") + suffix
+            if not stem.endswith("_repeat"):
+                problems.append(f"metadata.csv {name}: a repeat sweep is named <file stem>_repeat{suffix}")
+            elif paired not in {other["file"] for other in meta}:
+                problems.append(f"metadata.csv {name}: the repeated sweep {paired} is not listed")
+        if network in NETWORKS or network in ("Rprec", "comp", "repeat"):
             for assignment in filter(None, row["components"].split(";")):
                 position, _, label = assignment.partition("=")
                 if label.strip() not in labels:

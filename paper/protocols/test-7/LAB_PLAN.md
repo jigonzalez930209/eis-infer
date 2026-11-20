@@ -18,7 +18,11 @@ de la banda medida.
   cerámicos X7R: tienen pérdidas y dependencia de tensión y el motor los ve
   como CPE.
 * Medir **cada componente antes de montar**: con LCR a 100 Hz y 1 kHz (R, C y
-  factor de pérdidas D); si no hay LCR, multímetro (R y modo capacitancia).
+  factor de pérdidas D); si no hay LCR, multímetro (R y modo capacitancia),
+  anotando en `notes` la exactitud del multímetro en ese rango (del manual:
+  ±(x % + n dígitos), no solo el último dígito) y dejando D vacío.
+* Medir además **cada componente solo con el potenciostato** (§3), con la misma
+  configuración: da R, C y las pérdidas con el mismo instrumento que las redes.
 * Etiquetar cada pieza (R1a, C2b, …) y no cambiarla de red.
 
 ## 2. Redes
@@ -28,12 +32,13 @@ de la banda por cada lado.
 
 | red | circuito | valores | arco(s) | gate |
 | --- | --- | --- | --- | --- |
-| N1 RC serie | `R0-C1` | 1 kΩ, 10 µF | 16 Hz | sí |
+| N1 RC serie | `R0-C1` | 10 kΩ, 1 µF (no hubo 10 µF; misma constante de tiempo que 1 kΩ, 10 µF) | 16 Hz | sí |
 | N2 RC paralelo | `p(R1,C1)` | 10 kΩ, 100 nF | 159 Hz | sí |
 | N3 Randles | `R0-p(R1,C1)` | 100 Ω; 1 kΩ, 1 µF | 159 Hz (= D1 de la literatura) | sí |
 | N4 dos arcos separados | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω; 1 kΩ, 100 nF; 10 kΩ, 1 µF | 1,6 kHz y 16 Hz | sí |
 | N5 Beaunier | `p(C1,R1-p(R2,C2))` | 10 nF; 1 kΩ; 10 kΩ, 1 µF | ~16 kHz y ~16 Hz | sí |
-| N6 caso difícil | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω; 1 kΩ, 1 µF; 1 kΩ, 10 µF | 159 Hz y 16 Hz (una década) | no (secundario) |
+| N6 Randles alto | `R0-p(R1,C1)` | 100 Ω; 1 kΩ, 100 nF (el primer arco de N4) | 1,6 kHz | no (secundario) |
+| N7 caso difícil | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω; 10 kΩ, 1 µF; 10 kΩ, 100 nF | 16 Hz y 159 Hz (una década, arcos iguales) | no (secundario) |
 
 ## 3. Caracterización de la cadena de medida
 
@@ -41,7 +46,15 @@ de la banda por cada lado.
   inductancia de los cables.
 * **Abierto:** cables sin carga → capacitancia parásita.
 * **Resistencias de precisión** 100 Ω, 1 kΩ, 10 kΩ y 100 kΩ (0,1 %) → error del
-  instrumento en |Z| y fase según frecuencia y rango.
+  instrumento en |Z| y fase según frecuencia y rango. Si no hay de 0,1 %, usar
+  las de film metálico medidas y anotarlo.
+* **Componentes solos** (`comp`): un barrido de cada R y cada C de las redes,
+  solo, con la configuración de §4 → valor de referencia con el mismo
+  instrumento (C y D a 1 kHz), mejor que el multímetro para el gate T4.
+* **Repetición sin desconectar** (`repeat`): en cada red, un segundo barrido
+  inmediatamente después de la réplica 1, sin tocar nada → ruido aleatorio
+  real del equipo en cada frecuencia (se compara con el perfil de error que
+  estima el motor, sin ajustar nada).
 
 ## 4. Configuración (fija para todas las mediciones)
 
@@ -51,13 +64,15 @@ de la banda por cada lado.
   posible; jaula de Faraday si hay.
 * Rango de corriente fijo o automático, anotado.
 
-**Réplicas:** 3 por red (N1–N6), desconectando y reconectando entre réplicas;
-1 por cada medición de la cadena. Total ≈ 25 barridos, 3–4 h.
+**Réplicas:** 3 por red (N1–N7), desconectando y reconectando entre réplicas,
+más 1 repetición sin desconectar por red; 1 por cada medición de la cadena y
+por cada componente solo. Total ≈ 45 barridos.
 
 ## 5. Registro
 
-* Nombre de archivo: `N3_rep1.teq4Z`, `short_rep1.teq4Z`, `open_rep1.teq4Z`,
-  `Rprec_1k_rep1.teq4Z`, …
+* Nombre de archivo: `N3_rep1.teq4Z`, `N3_rep1_repeat.teq4Z` (red `repeat`),
+  `short_rep1.teq4Z`, `open_rep1.teq4Z`, `Rprec_1k_rep1.teq4Z`,
+  `comp_C1a.teq4Z` (red `comp`, `components` = `C1a`), …
 * Completar `metadata.csv` (plantilla en esta carpeta), una fila por archivo.
 * Copiar los archivos exportados sin editar a `datasets/<fecha>/` junto con
   `metadata.csv`.

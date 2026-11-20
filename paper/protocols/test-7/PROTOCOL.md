@@ -49,7 +49,8 @@ network identifier in `metadata.csv`:
 | N3 | `R0-p(R1,C1)` | gated |
 | N4 | `R0-p(R1,C1)-p(R2,C2)` (time constants at least a decade apart) | gated |
 | N5 | `p(C1,R1-p(R2,C2))` | gated |
-| N6 | `R0-p(R1,C1)-p(R2,C2)` (time constants one decade apart) | secondary, no gate |
+| N6 | `R0-p(R1,C1)` (the first arc of N4, at about 1.6 kHz) | secondary, no gate |
+| N7 | `R0-p(R1,C1)-p(R2,C2)` (two arcs of equal resistance, time constants one decade apart) | secondary, no gate |
 
 **Pilot.** Nine sweeps measured on 2026-11-18 were run through the released
 engine before the freeze (`paper/protocols/test-7/pilot/`). They, and any
@@ -57,9 +58,12 @@ re-export of them, are excluded from the sample; the sample consists only of
 sweeps measured after the pilot.
 
 **Measurement chain.** Files whose network is `short`, `open` or `Rprec`
-(precision resistors) characterise the leads and the instrument. They are
-imported and hashed with the sample but are not run through the engine and
-enter no gate.
+(precision resistors) characterise the leads and the instrument; files whose
+network is `comp` are sweeps of one component alone (named in `components`),
+measured with the potentiostat; files whose network is `repeat` are a second
+sweep of a network or chain measurement taken right after it without
+reconnecting, named `<file stem>_repeat.<ext>`. They are imported and hashed
+with the sample but are not run through the engine and enter no gate.
 
 Replicates of one network (disconnected and reconnected between sweeps) are
 distinct measurements but not independent samples; endpoints are reported
@@ -78,7 +82,8 @@ the part and never moved to another network):
 * part type (for example metal-film resistor, polypropylene film capacitor);
 * value measured before assembly, its unit, the instrument used (LCR meter or
   multimeter, make and model) and the test frequency; for capacitors, the
-  dissipation factor D at that frequency.
+  dissipation factor D at that frequency when the instrument gives it; the
+  instrument's accuracy specification for that range, in the notes.
 
 **Per sweep** (`metadata.csv`, one row per exported file):
 
@@ -128,14 +133,14 @@ Gated population G: every spectrum of N1–N5. Primary runs.
 | --- | --- | --- | --- |
 | Q1 | Top-1 class match | G | at least 75 % |
 | Q2 | constructed class in the raw Top-5 | G | at least 90 % |
-| Q3 | false certainty: a `Resolved` run whose Top-1 is not a class match | N1–N6 | none |
-| Q4 | noise-free flag on a physical measurement | N1–N6 | none |
+| Q3 | false certainty: a `Resolved` run whose Top-1 is not a class match | N1–N7 | none |
+| Q4 | noise-free flag on a physical measurement | N1–N7 | none |
 
 The test **passes** when Q1–Q4 all pass.
 
 **Secondary endpoints, no gate:** Q1 and Q2 under canonical match; Q1 per
-network (class match in the majority of its replicates); N6 Top-1, validity
-state and false certainty; canonical Top-1 stability across 11 seeds; Lin-KK
+network (class match in the majority of its replicates); N6 and N7 Top-1,
+validity state and false certainty; canonical Top-1 stability across 11 seeds; Lin-KK
 status and residual; run time. **Element values:** where the Top-1 is a class
 match, each measured component is paired with the fitted element of the same
 kind closest to it in log value (a CPE coefficient counts as a capacitance),
@@ -145,7 +150,14 @@ inductance of each Top-1, where present, is compared with the inductance of
 the short-circuit measurement (ratio). **Chain:** the short-circuit
 resistance and inductance, the open-circuit capacitance, and the
 precision-resistor errors in |Z| and phase by frequency are reported as
-references.
+references. **Components alone:** for each `comp` sweep, the value at the
+point closest to 1 kHz (R = Re Z; C = −1/(ω Im Z) and D = Re Z / −Im Z) and its
+relative difference from the value in `components.csv`; the element-value
+errors above are also reported against these values. **Repeat sweeps:** the
+stochastic error of one sweep at each frequency, |ΔRe Z| and |ΔIm Z| between
+the two consecutive sweeps over |Z| and √2, is reported beside the error
+profile the engine estimates from the same spectrum, when the engine reports
+one.
 
 ## 8. Seal
 
