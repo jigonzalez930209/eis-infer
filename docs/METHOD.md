@@ -70,7 +70,7 @@ with a reason code and remains in the denominator.
 | distributed elements | W, Wo, Ws, G (default); Wog, Wsg, Gf, Gs, Wsph opt-in |
 | nesting-consistent fitting | on: no model fits worse than a model it contains |
 | neighbourhood search | on: 3 best + best diffusion model; ΔAICc ≥ 2 over parent and library |
-| neighbour / continuation starts | 256 random + warm / warm only |
+| neighbour / continuation starts | warm only (default `--neighbour-starts 1`; 256 random + warm before 2026-11-20) / warm only |
 | identifiability | topology-conditioned |
 | decision states | 11 |
 

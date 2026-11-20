@@ -245,7 +245,7 @@ cuenta 28/26/25):
 `--neighbour-starts 1` iguala la estabilidad de la unión sin costo extra.
 frozen500 (piso 0.003): top-1 457 → 457, top-5 492 → 492, en el pool
 512 → 512, en la ventana 511 → 511, ningún espectro gana ni pierde top-1;
-tiempo 3076 s → 2745 s (−11 %). Candidato a default (sin cambiar aún).
+tiempo 3076 s → 2745 s (−11 %). Adoptado como default (`neighbour_starts = 1`).
 
 ### Perfil de error de Lin-KK (sin commit)
 

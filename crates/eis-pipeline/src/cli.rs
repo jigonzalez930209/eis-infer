@@ -144,7 +144,7 @@ pub(crate) enum Cmd {
         #[arg(long)]
         max_evaluations: Option<usize>,
         /// Random multistarts of a warm-started fit, a neighbour or a nesting
-        /// refit (default: 256). Exposed for the seed-stability experiments.
+        /// refit (default: 1, the explicit starts only). Exposed for the seed-stability experiments.
         #[arg(long)]
         neighbour_starts: Option<usize>,
         /// Rounds of the neighbourhood search (default: 2). Exposed for the
