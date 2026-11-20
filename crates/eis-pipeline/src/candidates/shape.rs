@@ -68,7 +68,10 @@ pub(crate) fn resonance_suspected(spectrum: &Spectrum) -> bool {
     if points.len() < 6 {
         return false;
     }
-    let largest = points.iter().map(|point| point.z_im.abs()).fold(0.0, f64::max);
+    let largest = points
+        .iter()
+        .map(|point| point.z_im.abs())
+        .fold(0.0, f64::max);
     if largest <= 0.0 {
         return false;
     }
