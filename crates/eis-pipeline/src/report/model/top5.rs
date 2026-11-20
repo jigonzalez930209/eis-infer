@@ -27,7 +27,7 @@ fn candidate_features(code: &str) -> (String, String, usize, usize, usize) {
     for element in circuit.elements() {
         match element.kind {
             kind if kind.is_diffusion() => diffusion += 1,
-            ElementKind::L => inductance += 1,
+            ElementKind::L | ElementKind::InductorAnomalous => inductance += 1,
             ElementKind::Cpe => cpe += 1,
             ElementKind::R | ElementKind::C => {}
             _ => {}

@@ -157,6 +157,10 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, [Comple
             // derivative of the power.
             [-value / p[0], -value * (j * w).ln(), ZERO]
         }
+        ElementKind::InductorAnomalous => {
+            // Z = L (j ω)^n.
+            [value / p[0], value * (j * w).ln(), ZERO]
+        }
         ElementKind::W => [value / p[0], ZERO, ZERO],
         ElementKind::Wo => {
             // Z = R / (x tanh x) with x = √(j ω τ).

@@ -15,6 +15,11 @@ pub enum ElementKind {
     C,
     /// Ideal inductance: `Z = j ω L`.
     L,
+    /// Non-ideal (constant-phase) inductance: `Z = L (j ω)^n`, `n ≤ 1`. The
+    /// inductive counterpart of the CPE: cable and current-collector
+    /// inductance with skin and proximity effects, whose resistance rises
+    /// with frequency. `n = 1` is `L`. Token `La`; parameters `L`, `n`.
+    InductorAnomalous,
     /// Constant phase element: `Z = 1 / (Q (j ω)^n)`.
     Cpe,
     /// Semi-infinite Warburg: `Z = (1 - j) σ / √ω`.
@@ -51,10 +56,11 @@ pub enum ElementKind {
 }
 
 /// Element kinds with their DSL tokens, in the order the parser tries them.
-const TOKENS: [(&str, ElementKind); 13] = [
+const TOKENS: [(&str, ElementKind); 14] = [
     ("R", ElementKind::R),
     ("C", ElementKind::C),
     ("L", ElementKind::L),
+    ("La", ElementKind::InductorAnomalous),
     ("CPE", ElementKind::Cpe),
     ("W", ElementKind::W),
     ("Wo", ElementKind::Wo),
@@ -73,6 +79,7 @@ impl ElementKind {
     pub fn param_count(self) -> usize {
         match self {
             ElementKind::Cpe
+            | ElementKind::InductorAnomalous
             | ElementKind::Wo
             | ElementKind::Ws
             | ElementKind::Gerischer
@@ -98,7 +105,11 @@ impl ElementKind {
     pub fn is_diffusion(self) -> bool {
         !matches!(
             self,
-            ElementKind::R | ElementKind::C | ElementKind::L | ElementKind::Cpe
+            ElementKind::R
+                | ElementKind::C
+                | ElementKind::L
+                | ElementKind::InductorAnomalous
+                | ElementKind::Cpe
         )
     }
 
@@ -122,6 +133,7 @@ impl ElementKind {
         match self {
             ElementKind::R | ElementKind::C | ElementKind::L | ElementKind::W => &[""],
             ElementKind::Cpe => &["Q", "n"],
+            ElementKind::InductorAnomalous => &["L", "n"],
             ElementKind::Wo
             | ElementKind::Ws
             | ElementKind::Gerischer
@@ -151,6 +163,7 @@ impl ElementKind {
             ElementKind::C => 1.0 / (j * w * p[0]),
             ElementKind::L => j * w * p[0],
             ElementKind::Cpe => 1.0 / (p[0] * (j * w).powf(p[1])),
+            ElementKind::InductorAnomalous => p[0] * (j * w).powf(p[1]),
             ElementKind::W => Complex64::new(1.0, -1.0) * p[0] / w.sqrt(),
             ElementKind::Wo => {
                 let x = (j * w * p[1]).sqrt();

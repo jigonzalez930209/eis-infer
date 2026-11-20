@@ -60,6 +60,7 @@ fn every_element_matches_the_central_difference() {
         ("R0", vec![12.0]),
         ("R0-C1", vec![12.0, 4e-5]),
         ("R0-L1", vec![12.0, 3e-4]),
+        ("R0-La1", vec![12.0, 2e-3, 0.88]),
         ("R0-p(R1,CPE1)", vec![12.0, 90.0, 7e-4, 0.82]),
         ("R0-W1", vec![12.0, 40.0]),
         ("R0-Wo1", vec![12.0, 90.0, 0.4]),

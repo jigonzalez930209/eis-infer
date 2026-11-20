@@ -83,6 +83,8 @@ fn element_impedance_matches_closed_forms() {
     assert!((ElementKind::R.impedance_at(w, &[7.0]) - Complex64::new(7.0, 0.0)).norm() < 1e-12);
     assert!((ElementKind::C.impedance_at(w, &[1e-3]) - 1.0 / (j * w * 1e-3)).norm() < 1e-12);
     assert!((ElementKind::L.impedance_at(w, &[2e-6]) - j * w * 2e-6).norm() < 1e-12);
+    let la = ElementKind::InductorAnomalous.impedance_at(w, &[2e-6, 0.9]);
+    assert!((la - 2e-6 * (j * w).powf(0.9)).norm() < 1e-12);
     let cpe = ElementKind::Cpe.impedance_at(w, &[3e-3, 0.85]);
     assert!((cpe - 1.0 / (3e-3 * (j * w).powf(0.85))).norm() < 1e-12);
     let w_diff = ElementKind::W.impedance_at(w, &[0.5]);
@@ -279,4 +281,19 @@ fn parser_enforces_limits() {
         too_many.parse::<Circuit>().is_err(),
         "unbounded element count"
     );
+}
+
+#[test]
+fn a_constant_phase_inductance_parses_and_is_an_inductance_at_unit_exponent() {
+    let circuit: Circuit = "R0-La0-p(R1,CPE1)".parse().expect("La parses");
+    assert_eq!(circuit.param_count(), 6);
+    let w = std::f64::consts::TAU * 1e4;
+    let j = Complex64::new(0.0, 1.0);
+    let la = ElementKind::InductorAnomalous.impedance_at(w, &[3e-7, 1.0]);
+    assert!((la - j * w * 3e-7).norm() < 1e-15);
+    // Below unit exponent the element dissipates: its resistance rises with
+    // frequency, which an ideal inductance cannot do.
+    let low = ElementKind::InductorAnomalous.impedance_at(w, &[3e-7, 0.9]);
+    let high = ElementKind::InductorAnomalous.impedance_at(10.0 * w, &[3e-7, 0.9]);
+    assert!(low.re > 0.0 && high.re > low.re && high.im > 0.0);
 }

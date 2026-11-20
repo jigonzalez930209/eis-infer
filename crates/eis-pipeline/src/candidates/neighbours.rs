@@ -141,7 +141,7 @@ pub fn neighbours(
     // Removals: a series inductance or diffusion element, one branch of a
     // parallel group (`p(R1,C1)` → `C1`, the blocking limit) or a whole arc.
     for (index, element) in elements.iter().enumerate() {
-        let removable = element.kind == ElementKind::L
+        let removable = matches!(element.kind, ElementKind::L | ElementKind::InductorAnomalous)
             || element.kind.is_diffusion()
             || leaf_in_parallel(&parent.root, index);
         if removable {
@@ -177,7 +177,10 @@ pub fn neighbours(
         other => vec![other.clone()],
     };
     // Add a series inductance at the high-frequency end.
-    if !elements.iter().any(|e| e.kind == ElementKind::L) {
+    if !elements
+        .iter()
+        .any(|e| matches!(e.kind, ElementKind::L | ElementKind::InductorAnomalous))
+    {
         let mut children = vec![fresh_element(ElementKind::L, parent)];
         children.extend(series.iter().cloned());
         emit(Some(Node::Series(children)), "+L".to_string(), None);
@@ -199,7 +202,10 @@ fn replacements(kind: ElementKind) -> Vec<ElementKind> {
         R, W,
     };
     match kind {
-        ElementKind::R | ElementKind::L => Vec::new(),
+        ElementKind::R => Vec::new(),
+        // The ideal inductance and its constant-phase form, as C and CPE.
+        ElementKind::L => vec![ElementKind::InductorAnomalous],
+        ElementKind::InductorAnomalous => vec![ElementKind::L],
         C => vec![Cpe],
         Cpe => vec![C, W],
         W => vec![Wo, Ws, ElementKind::Gerischer],
@@ -329,6 +335,8 @@ fn convert(from: ElementKind, own: &[f64], to: ElementKind) -> Option<Vec<f64>> 
         (ElementKind::Cpe, ElementKind::C) => vec![own[0]],
         (ElementKind::Cpe, ElementKind::W) => vec![1.0 / (own[0] * std::f64::consts::SQRT_2)],
         (ElementKind::C, ElementKind::Cpe) => vec![own[0], 0.98],
+        (ElementKind::L, ElementKind::InductorAnomalous) => vec![own[0], 0.98],
+        (ElementKind::InductorAnomalous, ElementKind::L) => vec![own[0]],
         (ElementKind::W, ElementKind::Cpe) => vec![1.0 / (own[0] * std::f64::consts::SQRT_2), 0.5],
         (ElementKind::W, _) => return None,
         // The high-frequency asymptote R / √(j ω τ) = σ (1 - j) / √ω.

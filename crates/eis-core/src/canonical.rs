@@ -86,7 +86,7 @@ pub fn commutative_signature(node: &Node) -> String {
 fn class_token(kind: ElementKind) -> &'static str {
     match kind {
         ElementKind::R => "R",
-        ElementKind::L => "L",
+        ElementKind::L | ElementKind::InductorAnomalous => "L",
         ElementKind::C | ElementKind::Cpe => "C",
         _ => "D",
     }

@@ -206,7 +206,14 @@ fn models_outside_the_aicc_support_window_do_not_trigger_topology_dependence() {
 
 fn boundary_seed(seed: u64, alternative_aicc: f64, boundary: bool) -> SeedEvidence {
     let first = model("R1-p(R2,C1)", "s(R-p(C,R))", "R-p(R,C)", 1, 1, 100.0);
-    let mut second = model("R3-p(R4,CPE2)", "s(R-p(CPE,R))", "R-p(R,C)", 2, 2, alternative_aicc);
+    let mut second = model(
+        "R3-p(R4,CPE2)",
+        "s(R-p(CPE,R))",
+        "R-p(R,C)",
+        2,
+        2,
+        alternative_aicc,
+    );
     second.identifiable = false;
     second.boundary_only = boundary;
     evidence(seed, vec![first, second], Vec::new())
@@ -231,7 +238,10 @@ fn an_interior_undetermined_alternative_still_competes() {
     let aggregate = AggregatedTop5::from_evidence(
         "s",
         "d",
-        &[boundary_seed(1, 102.5, false), boundary_seed(2, 102.5, false)],
+        &[
+            boundary_seed(1, 102.5, false),
+            boundary_seed(2, 102.5, false),
+        ],
         5,
     );
     assert_eq!(state(&aggregate), DecisionState::TopologyDependent);
@@ -242,7 +252,10 @@ fn a_boundary_solution_in_one_seed_only_still_competes() {
     let aggregate = AggregatedTop5::from_evidence(
         "s",
         "d",
-        &[boundary_seed(1, 102.5, true), boundary_seed(2, 102.5, false)],
+        &[
+            boundary_seed(1, 102.5, true),
+            boundary_seed(2, 102.5, false),
+        ],
         5,
     );
     assert_eq!(state(&aggregate), DecisionState::TopologyDependent);

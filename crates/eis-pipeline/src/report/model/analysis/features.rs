@@ -223,7 +223,7 @@ fn walk(
                 *gerischer = true;
             }
             kind if kind.is_diffusion() => *diffusion = true,
-            ElementKind::L => *inductance = true,
+            ElementKind::L | ElementKind::InductorAnomalous => *inductance = true,
             _ => {}
         },
         Node::Series(children) => {

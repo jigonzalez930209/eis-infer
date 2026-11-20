@@ -191,6 +191,17 @@ impl DataScale {
                 ElementKind::L => {
                     ranges.push((self.inductance / 1e4, self.inductance * 1e4));
                 }
+                ElementKind::InductorAnomalous => {
+                    // L (j ω)^n matches an ideal inductance at the top of the
+                    // band when L = L_ideal ω_max^(1 - n): the box spans
+                    // n down to ½.
+                    let omega_max = 1.0 / self.tau_min.max(f64::MIN_POSITIVE);
+                    ranges.push((
+                        self.inductance / 1e4,
+                        self.inductance * 1e4 * omega_max.sqrt(),
+                    ));
+                    ranges.push((0.5, 1.0));
+                }
                 ElementKind::W => {
                     ranges.push((self.sigma / 1e4, self.sigma * 1e4));
                 }
