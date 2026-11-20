@@ -1,0 +1,41 @@
+{
+ "extra": [],
+ "banks": {
+  "mustafa-lfp": {
+   "n": 30,
+   "resolved": 17,
+   "states": {
+    "topology_dependent": 1,
+    "ambiguous_selection": 17,
+    "library_insufficient": 2,
+    "predictively_equivalent": 4,
+    "parameters_not_identifiable": 4,
+    "noise_correlated": 2
+   },
+   "blocking": {
+    "competing_topologies_without_holdout": 4,
+    "primary_not_identifiable": 4,
+    "best_fit_above_absolute_limit": 2,
+    "correlated_residuals": 2,
+    "topology_dependent_identifiability": 1
+   }
+  },
+  "galeotti-lipo": {
+   "n": 30,
+   "resolved": 5,
+   "states": {
+    "parameters_not_identifiable": 10,
+    "noise_correlated": 3,
+    "topology_dependent": 8,
+    "ambiguous_selection": 5,
+    "predictively_equivalent": 4
+   },
+   "blocking": {
+    "primary_not_identifiable": 10,
+    "topology_dependent_identifiability": 8,
+    "competing_topologies_without_holdout": 4,
+    "correlated_residuals": 3
+   }
+  }
+ }
+}

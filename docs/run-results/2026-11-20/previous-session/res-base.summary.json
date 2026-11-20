@@ -1,0 +1,134 @@
+{
+ "extra": [],
+ "banks": {
+  "batterydev500": {
+   "n": 30,
+   "resolved": 7,
+   "states": {
+    "library_insufficient": 16,
+    "ambiguous_selection": 7,
+    "parameters_not_identifiable": 4,
+    "predictively_equivalent": 2,
+    "topology_dependent": 1
+   },
+   "blocking": {
+    "best_fit_above_absolute_limit": 16,
+    "primary_not_identifiable": 4,
+    "competing_topologies_without_holdout": 2,
+    "topology_dependent_identifiability": 1
+   }
+  },
+  "leonardi-18650q": {
+   "n": 30,
+   "resolved": 0,
+   "states": {
+    "topology_dependent": 18,
+    "noise_correlated": 1,
+    "parameters_not_identifiable": 10,
+    "predictively_equivalent": 1
+   },
+   "blocking": {
+    "topology_dependent_identifiability": 18,
+    "primary_not_identifiable": 10,
+    "correlated_residuals": 1,
+    "competing_topologies_without_holdout": 1
+   }
+  },
+  "galeotti-lipo": {
+   "n": 30,
+   "resolved": 2,
+   "states": {
+    "parameters_not_identifiable": 12,
+    "topology_dependent": 13,
+    "ambiguous_selection": 2,
+    "noise_correlated": 1,
+    "predictively_equivalent": 2
+   },
+   "blocking": {
+    "topology_dependent_identifiability": 13,
+    "primary_not_identifiable": 12,
+    "competing_topologies_without_holdout": 2,
+    "correlated_residuals": 1
+   }
+  },
+  "mustafa-lfp": {
+   "n": 30,
+   "resolved": 10,
+   "states": {
+    "parameters_not_identifiable": 10,
+    "ambiguous_selection": 10,
+    "library_insufficient": 2,
+    "topology_dependent": 5,
+    "noise_correlated": 2,
+    "predictively_equivalent": 1
+   },
+   "blocking": {
+    "primary_not_identifiable": 10,
+    "topology_dependent_identifiability": 5,
+    "best_fit_above_absolute_limit": 2,
+    "correlated_residuals": 2,
+    "competing_topologies_without_holdout": 1
+   }
+  },
+  "nrel-capacity-eis": {
+   "n": 30,
+   "resolved": 0,
+   "states": {
+    "topology_dependent": 10,
+    "parameters_not_identifiable": 20
+   },
+   "blocking": {
+    "primary_not_identifiable": 20,
+    "topology_dependent_identifiability": 10
+   }
+  },
+  "buchicchio": {
+   "n": 30,
+   "resolved": 0,
+   "states": {
+    "topology_dependent": 8,
+    "parameters_not_identifiable": 20,
+    "predictively_equivalent": 2
+   },
+   "blocking": {
+    "primary_not_identifiable": 20,
+    "topology_dependent_identifiability": 8,
+    "competing_topologies_without_holdout": 2
+   }
+  },
+  "single-dispersion": {
+   "n": 30,
+   "resolved": 1,
+   "states": {
+    "parameters_not_identifiable": 16,
+    "topology_dependent": 5,
+    "noise_correlated": 1,
+    "ambiguous_selection": 1,
+    "data_invalid": 7
+   },
+   "blocking": {
+    "primary_not_identifiable": 16,
+    "data_invalid": 7,
+    "topology_dependent_identifiability": 5,
+    "correlated_residuals": 1
+   }
+  },
+  "bronze-conservation": {
+   "n": 30,
+   "resolved": 2,
+   "states": {
+    "topology_dependent": 5,
+    "parameters_not_identifiable": 20,
+    "data_invalid": 2,
+    "ambiguous_selection": 2,
+    "noise_correlated": 1
+   },
+   "blocking": {
+    "primary_not_identifiable": 20,
+    "topology_dependent_identifiability": 5,
+    "data_invalid": 2,
+    "correlated_residuals": 1
+   }
+  }
+ }
+}

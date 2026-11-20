@@ -215,3 +215,16 @@ Falsa certeza en modo instrumento (1+2+3): test 4 replay E3 50/52
 correctos (paper, modo: 59/65), E4 3/78 (gate pasa), U 13 (paper: 13/150).
 Dummy cells: los mismos veredictos Resolved que el modo con el motor
 publicado (incluido el falso conocido de test 6, `p_r1_c1` → `R0-L0`).
+
+### Modo instrumento por banco y elemento `La` — 2026-11-20 (tarde)
+
+Comparación pareada normal vs `--instrument-accuracy` en 14 bancos (30 por
+banco) y prueba del inductor de fase constante `La` en los bancos
+estancados. Tablas, diagnóstico y próximos pasos: handover §8; datos por
+espectro: `docs/run-results/2026-11-20/runs.csv`. Resumen: el modo sube buchicchio
+0 → 15/30, galeotti 5 → 13, single-dispersion 2 → 8, mustafa 17 → 19;
+batterydev-all +7/−5 con peor coincidencia con etiquetas; el resto no cambia.
+`La` baja el error de ajuste de nrel 3.85 → 1.36 % y de leonardi 0.63 → 0.22 %
+pero los Resolved casi no cambian (nrel 4 → 5): el bloqueo pasa a
+`noise_correlated` (runs test de Lin-KK, propiedad de los datos) y a R de
+arco no determinadas.

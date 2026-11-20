@@ -1,0 +1,989 @@
+[mem-guard] cargo jobs: 2 (2000 MiB/job, 5861 MiB headroom)
+   Compiling eis-pipeline v0.2.0 (/home/alukard/github/eis-infer-paper/crates/eis-pipeline)
+    Finished `release` profile [optimized] target(s) in 7m 45s
+     Running unittests src/lib.rs (target/release/deps/eis_core-68d8da1527d48f1a)
+
+running 13 tests
+test ingest::tests::canonical_expands_units_and_strips_separators ... ok
+test ingest::tests::detects_positive_capacitive_convention ... ok
+test ingest::tests::hash_and_civil_date_are_stable ... ok
+test ingest::tests::match_token_reads_aliases_units_and_signs ... ok
+test ingest::tests::match_token_distinguishes_millihertz_from_megahertz ... ok
+test ingest::tests::parse_table_applies_units_row_after_the_header ... ok
+test ingest::tests::parse_table_handles_headerless_numeric_tables ... ok
+test ingest::tests::parse_table_handles_preamble_and_quoted_header ... ok
+test ingest::tests::parse_table_rejects_missing_frequency_column ... ok
+test ingest::tests::parse_table_skips_dc_rows_and_records_them ... ok
+test ingest::tests::parse_table_skips_nan_rows_without_truncating ... ok
+test ingest::tests::select_roles_prefers_impedance_over_magnitude_phase ... ok
+test ingest::tests::select_roles_rejects_missing_frequency ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/canonical_signature.rs (target/release/deps/canonical_signature-7692717629a0cce8)
+
+running 3 tests
+test different_element_kinds_keep_different_signatures ... ok
+test series_order_does_not_change_the_signature ... ok
+test parallel_branch_order_does_not_change_the_signature ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/canonicalization.rs (target/release/deps/canonicalization-c9a5f25981418ff0)
+
+running 5 tests
+test parallel_permutations_share_one_signature ... ok
+test physically_distinct_elements_do_not_collide ... ok
+test series_permutations_share_one_signature ... ok
+test the_equivalence_signature_groups_capacitive_variants ... ok
+test the_signature_is_stable_across_repeated_calls ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/circuit.rs (target/release/deps/circuit-7c2688bb05d33b2d)
+
+running 13 tests
+test display_round_trips ... ok
+test element_impedance_matches_closed_forms ... ok
+test finite_warburg_stays_finite_at_high_frequency ... ok
+test gerischer_parses_and_matches_the_closed_form ... ok
+test nested_parallel_matches_manual_formula ... ok
+test parse_parallel_topology ... ok
+test parser_enforces_max_depth_boundary ... ok
+test parser_enforces_limits ... ok
+test parser_rejects_duplicate_ids ... ok
+test parser_rejects_invalid_codes ... ok
+test series_inside_parallel ... ok
+test sim ... ok
+test taxonomy_codes_match_explicit_formulas ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/derivative.rs (target/release/deps/derivative-a586cc97143ac3c0)
+
+running 4 tests
+test the_gradient_survives_a_non_finite_value ... ok
+test the_gradient_is_zero_for_a_fixed_parameter_free_of_influence ... ok
+test a_composite_circuit_matches_the_central_difference ... ok
+test every_element_matches_the_central_difference ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/diffusion.rs (target/release/deps/diffusion-9299ade8ece360d2)
+
+running 6 tests
+test every_diffusion_element_is_a_warburg_far_above_its_corner ... ok
+test fractal_gerischer_with_unit_exponent_is_a_parallel_rc ... ok
+test spherical_series_branch_is_continuous ... ok
+test low_frequency_limits ... ok
+test generalised_elements_reduce_to_the_classical_ones ... ok
+test tokens_round_trip_and_classify ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/discrepancy.rs (target/release/deps/discrepancy-4d71d063f2f0cce9)
+
+running 8 tests
+test a_parameter_mismatch_yields_no_discrepancy ... ok
+test a_degenerate_reference_yields_no_discrepancy ... ok
+test a_different_model_departs_from_the_reference ... ok
+test an_empty_window_yields_no_discrepancy ... ok
+test identical_circuits_have_no_discrepancy ... ok
+test responses_of_different_lengths_yield_no_discrepancy ... ok
+test the_discrepancy_is_invariant_under_a_global_scaling ... ok
+test indistinguishability_is_decided_by_the_tolerance ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ingest.rs (target/release/deps/ingest-50470ebd79c434f4)
+
+running 18 tests
+test converts_magnitude_phase_tables ... ok
+test converts_units_and_flips_positive_capacitive_sign ... ok
+test duplicate_policy_error_rejects_the_file ... ok
+test explicit_positive_capacitive_logs_a_configured_reason ... ok
+test explicit_sign_convention_overrides_detection ... ok
+test from_csv_path_rejects_oversized_files_before_reading ... ok
+test impedance_alias_preamble_falls_back_to_headerless ... ok
+test imports_biologic_style_tables_with_negated_imaginary_column ... ok
+test imports_gamry_style_tables_with_metadata ... ok
+test imports_standard_headers_with_provenance ... ok
+test non_utf8_bytes_are_replaced_and_recorded ... ok
+test skips_dc_rows_and_reports_them ... ok
+test sorts_and_consolidates_duplicates ... ok
+test rejects_invalid_inputs ... ok
+test unit_override_keeps_the_declared_imaginary_sign ... ok
+test unit_overrides_replace_the_header_scale ... ok
+test versastudio_section_tags_terminate_the_data_block ... ok
+test json_round_trip_preserves_everything ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/limits.rs (target/release/deps/limits-5ce0ce5a5ded56d5)
+
+running 8 tests
+test a_half_order_cpe_is_a_warburg ... ok
+test a_reflective_element_above_the_band_is_a_capacitor ... ok
+test a_transmissive_element_above_the_band_is_a_resistor ... ok
+test an_element_with_its_corner_in_band_is_kept ... ok
+test a_finite_element_below_the_band_is_a_warburg_or_a_cpe ... ok
+test elements_are_matched_across_spellings ... ok
+test every_new_element_reaches_its_limits ... ok
+test invalid_input_is_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parameters.rs (target/release/deps/parameters-cf6998366ffe4a7c)
+
+running 9 tests
+test bind_rejects_the_wrong_length ... ok
+test blocking_cpe_uses_the_low_frequency_estimate ... ok
+test data_scale_seed_matches_param_count ... ok
+test debye2_swapped_arcs_sort_by_tau ... ok
+test parallel_first_does_not_use_series_r0_bounds ... ok
+test series_blocking_capacitor_uses_the_low_frequency_estimate ... ok
+test series_spine_flags_series_elements_only ... ok
+test equivalence_signature_groups_physical_classes ... ok
+test small_series_resistor_stays_inside_its_range ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/scale_blocks.rs (target/release/deps/scale_blocks-f7f05d4d890bd205)
+
+running 3 tests
+test a_block_may_be_negligible ... ok
+test an_unresolved_block_gets_a_block_seed_and_not_the_blocking_fallback ... ok
+test the_resolved_blocks_keep_their_drt_ranges ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/spectrum.rs (target/release/deps/spectrum-0eb8cedb6a4bdc32)
+
+running 4 tests
+test rejects_non_finite_frequency ... ok
+test rejects_non_positive_or_non_finite_values ... ok
+test rejects_too_few_points ... ok
+test csv_round_trip ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/split_plan.rs (target/release/deps/split_plan-4a58bab9130cdf7a)
+
+running 10 tests
+test a_short_spectrum_still_gets_a_plan ... ok
+test every_scheme_is_disjoint_and_non_empty ... ok
+test frequency_aware_construction_delegates_for_the_other_schemes ... ok
+test invalid_plans_are_rejected ... ok
+test leave_one_decade_out_rejects_invalid_frequencies ... ok
+test leave_one_decade_out_holds_a_single_populated_decade ... ok
+test random_log_frequency_is_seeded_and_deterministic ... ok
+test serialization_round_trips ... ok
+test the_hash_is_deterministic ... ok
+test the_seed_is_ignored_by_the_geometric_schemes ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/eis_fit-721f267ede4ebf67)
+
+running 46 tests
+test drt::tests::find_peaks_ignores_numerical_noise ... ok
+test drt::tests::a_monotone_ramp_is_one_block ... ok
+test drt::tests::find_peaks_locates_gaussian_in_log_tau ... ok
+test drt::tests::a_single_bump_is_one_block ... ok
+test drt::tests::the_negative_part_carries_no_mass ... ok
+test drt::tests::select_lambda_picks_l_curve_corner ... ok
+test drt::tests::select_lambda_handles_short_grids ... ok
+test drt::tests_grid::a_negative_extension_is_rejected ... ok
+test drt::tests_grid::the_boundary_mass_is_reported ... ok
+test drt::tests_grid::the_in_band_peaks_exclude_the_tail ... ok
+test fitting::starts::tests::empty_requests_return_empty_vectors ... ok
+test fitting::starts::tests::dimensions_above_the_table_fall_back_without_panicking ... ok
+test fitting::starts::tests::golden_first_points_match_the_reference_sequence ... ok
+test drt::tests::two_separated_bumps_are_two_blocks ... ok
+test fitting::starts::tests::the_first_sixteen_points_stratify_each_dimension ... ok
+test fitting::starts::tests::the_sequence_is_deterministic_and_seed_sensitive ... ok
+test drt::tests::a_negligible_bump_is_merged ... ok
+test fitting::tests::basin_clustering_ignores_non_finite_solutions ... ok
+test fitting::tests::basin_threshold_controls_the_cluster_count ... ok
+test fitting::tests::basin_clustering_merges_near_solutions_and_keeps_the_mass ... ok
+test fitting::tests::basin_sweep_shrinks_with_the_threshold ... ok
+test fitting::tests::transform_clamps_out_of_range_guesses ... ok
+test fitting::tests::transform_rejects_invalid_ranges ... ok
+test fitting::tests::the_analytic_jacobian_matches_the_finite_difference ... ok
+test fitting::tests::transform_round_trips ... ok
+test fitting::tests::unsupported_clusters_still_count_as_multimodal ... ok
+test kk::tests::approximation_limited_residuals_downgrade_fail_to_conditional ... ok
+test kk::tests::exact_and_noisy_residuals_separate_by_level_and_decay ... ok
+test kk::tests::noise_dominated_residuals_downgrade_fail_to_conditional ... ok
+test kk::tests::fit_recovers_known_rc_sum ... ok
+test kk::tests::runs_test_separates_noise_from_systematic_residuals ... ok
+test kk::tests::noise_floor_recovers_the_additive_component ... ok
+test kk::tests::still_improving_with_terms_needs_a_clear_decrease ... ok
+test fitting::tests::cost_stagnation_marks_convergence ... ok
+test quality::tests::median_handles_odd_and_even_lengths ... ok
+test quality::tests::slope_matches_known_lines ... ok
+test stats::nominal_small_sample_tests::at_unit_fraction_the_corrections_coincide ... ok
+test fitting::tests::saturated_start_keeps_the_free_coordinates_optimizing ... ok
+test stats::nominal_small_sample_tests::the_nominal_correction_keeps_a_model_the_effective_one_discards ... ok
+test kk::tests::drift_test_flags_a_measurement_that_changes_during_the_sweep ... ok
+test kk::tests::drift_test_leaves_a_stationary_measurement_alone ... ok
+test fitting::tests::iteration_cap_still_flags_meaningful_progress ... ok
+test kk::tests::drift_test_does_not_depend_on_the_sweep_direction ... ok
+test drt::tests_grid::the_grid_stops_at_the_measured_band_by_default ... ok
+test fitting::tests::jacobian_error_distribution ... ok
+test drt::tests_grid::the_extension_widens_the_grid_on_both_sides ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/basins.rs (target/release/deps/basins-7739e2be29bb0eab)
+
+running 3 tests
+test basin_diagnostics_include_the_threshold_sweep ... ok
+test multistart_diagnostics_expose_stable_basins ... ok
+test basin_diagnostics_are_deterministic ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/certification.rs (target/release/deps/certification-64e776db5c166f25)
+
+running 6 tests
+test a_bound_stuck_fit_is_uncertified ... ok
+test a_clean_converged_fit_is_certified ... ok
+test a_missing_covariance_is_uncertified_only_when_required ... ok
+test a_non_finite_objective_fails ... ok
+test a_poor_fit_is_uncertified ... ok
+test an_iteration_cap_with_a_good_objective_is_uncertified ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cmaes_starts.rs (target/release/deps/cmaes_starts-36eff4c4f6dbddba)
+
+running 3 tests
+test cmaes_respects_fixed_coordinates_and_the_budget ... ok
+test cmaes_recovers_the_synthetic_circuit ... ok
+test cmaes_is_deterministic_and_serializes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/covariance.rs (target/release/deps/covariance-d156ea63e16cbefa)
+
+running 8 tests
+test a_malformed_matrix_is_rejected ... ok
+test the_propagation_matches_the_finite_difference_gradient ... ok
+test the_psd_check_rejects_negative_curvature ... ok
+test fixed_parameters_keep_zero_columns_in_the_relative_covariance ... ok
+test a_fixed_parameter_keeps_a_zero_row_and_the_band_still_propagates ... ok
+test the_rebuilt_covariance_reproduces_the_exported_matrix ... ok
+test the_exported_covariance_matches_the_standard_errors ... ok
+test the_fit_exposes_the_jacobian_rank_and_relative_covariance ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/decision_identifiability.rs (target/release/deps/decision_identifiability-f23aad80a2678d03)
+
+running 2 tests
+test a_correlated_winner_with_a_poor_fit_keeps_the_identifiable_candidate ... ok
+test the_winner_topology_is_reported_when_its_parameters_are_correlated ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/decision_selection.rs (target/release/deps/decision_selection-b4ee051f53b146df)
+
+running 2 tests
+test an_inadequate_preferred_model_yields_to_an_identifiable_one_that_fits ... ok
+test parsimony_promotion_never_drops_diffusion ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/decision_status.rs (target/release/deps/decision_status-42972995083caf9f)
+
+running 12 tests
+test a_lone_candidate_reports_no_equivalents ... ok
+test active_frequencies_pick_the_largest_difference ... ok
+test evidence_bands_follow_the_gate_thresholds ... ok
+test marginal_fit_is_qualified ... ok
+test equivalent_variants_are_reported_next_to_the_winner ... ok
+test noise_aware_threshold_accepts_fits_at_the_measurement_noise ... ok
+test frequency_directive_is_silent_when_evidence_is_resolved ... ok
+test non_identifiable_topology_is_reported_when_the_fit_is_at_the_noise ... ok
+test parsimony_promotes_the_simpler_model_within_the_tie_window ... ok
+test frequency_directive_detects_a_low_frequency_discrepancy ... ok
+test non_converged_candidates_are_rejected ... ok
+test poor_fit_is_rejected ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/diffusion_evidence.rs (target/release/deps/diffusion_evidence-07c4b575a6d0dfe8)
+
+running 6 tests
+test a_fractal_gerischer_at_unit_order_is_an_rc_arc ... ok
+test a_negligible_tail_is_indistinguishable ... ok
+test a_warburg_may_replace_a_half_order_cpe ... ok
+test diffusion_elements_are_counted_by_kind ... ok
+test parsimony_drops_an_unevidenced_tail_but_keeps_an_evidenced_one ... ok
+test unusable_values_keep_the_structural_rule ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/drt.rs (target/release/deps/drt-d88c6bc293fa87eb)
+
+running 8 tests
+test empty_regularization_grid_is_rejected ... ok
+test non_positive_regularization_grid_is_rejected ... ok
+test pure_resistor_has_no_peaks ... ok
+test inductance_is_detected ... ok
+test single_rc_recovers_relaxation_time ... ok
+test small_max_terms_caps_the_grid_without_panicking ... ok
+test two_arcs_give_two_peaks ... ok
+test deterministic_and_serializable ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/drt_rbf.rs (target/release/deps/drt_rbf-5946c7a81bac40fc)
+
+running 2 tests
+test the_method_round_trips_through_serde ... ok
+test the_rbf_solver_recovers_the_rc_time_constant ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/equivalence_collapse.rs (target/release/deps/equivalence_collapse-930f651711213e05)
+
+running 3 tests
+test a_single_candidate_is_untouched ... ok
+test equivalent_spellings_are_collapsed_and_the_next_distinct_is_promoted ... ok
+test the_weights_are_renormalised_after_the_collapse ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fitting.rs (target/release/deps/fitting-13e7913b14cc3a05)
+
+running 10 tests
+test rejects_initial_guess_with_wrong_length ... ok
+test rejects_mismatched_or_invalid_ranges ... ok
+test fixed_parameters_have_no_interval_and_are_not_identifiable ... ok
+test parameter_at_bound_is_flagged ... ok
+test adaptive_widening_recovers_parameter_outside_the_box ... ok
+test recovers_rc_parameters ... ok
+test deterministic_with_fixed_seed ... ok
+test robust_loss_beats_least_squares_with_outlier ... ok
+test fit_canonicalizes_swapped_debye_arcs ... ok
+test warburg_fits_report_convergence ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/hypotheses.rs (target/release/deps/hypotheses-ce8ddffa09682f9a)
+
+running 11 tests
+test a_different_model_is_flagged_as_distinguishable ... ok
+test an_equivalent_spelling_is_collapsed_into_one_hypothesis ... ok
+test the_decision_config_is_untouched_by_the_table ... ok
+test a_negligible_branch_leaves_the_model_indistinguishable ... ok
+test a_comparison_already_in_the_ranking_flags_that_row_instead ... ok
+test the_class_of_a_row_is_the_physical_equivalence_signature ... ok
+test the_comparison_model_joins_the_table_as_its_own_row ... ok
+test an_unknown_reference_falls_back_to_the_first_valid_entry ... ok
+test the_reference_row_is_never_marked_indistinguishable ... ok
+test an_empty_ranking_yields_an_empty_table ... ok
+test the_table_covers_every_ranked_candidate ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kk.rs (target/release/deps/kk-829ae000be076adf)
+
+running 8 tests
+test works_without_extra_terms_and_with_few_points ... ok
+test schoenleber_ladder_reaches_the_cutoff ... ok
+test schoenleber_scan_can_be_disabled ... ok
+test deterministic_and_serializable ... ok
+test low_frequency_drift_is_detected ... ok
+test rc_spectrum_passes ... ok
+test single_point_artifact_is_localized ... ok
+test robust_reweighting_protects_the_clean_points ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/linalg.rs (target/release/deps/linalg-f06b50820109f415)
+
+running 8 tests
+test matrix_rank_counts_pivots_after_column_scaling ... ok
+test rejects_near_singular_collinear_system ... ok
+test matrix_rank_handles_empty_zero_and_invalid_input ... ok
+test solves_exact_overdetermined_system ... ok
+test rejects_underdetermined_and_empty_systems ... ok
+test solves_least_squares_and_orthogonalizes_residual ... ok
+test rejects_non_finite_entries ... ok
+test solves_well_conditioned_scaled_system ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/non_inferiority.rs (target/release/deps/non_inferiority-fa88a6d7390601a9)
+
+running 6 tests
+test a_reference_already_in_the_ranking_is_judged_by_the_same_rule ... ok
+test a_fit_stopped_by_the_iteration_cap_still_dominates ... ok
+test a_reference_the_selection_dominates_is_flagged ... ok
+test a_selection_that_fits_worse_never_dominates ... ok
+test a_selection_outside_the_noise_threshold_never_dominates ... ok
+test a_reference_within_the_parsimony_window_is_not_dominated ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/profile_identifiability.rs (target/release/deps/profile_identifiability-e892d48b5a7a9019)
+
+running 4 tests
+test a_well_determined_rc_is_identifiable ... ok
+test two_resistors_in_series_are_not_identifiable ... ok
+test an_undetermined_cpe_exponent_stays_non_identifiable ... ok
+test a_determined_cpe_exponent_near_its_box_edge_is_identifiable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/quality.rs (target/release/deps/quality-9dc2dfd6317b638a)
+
+running 9 tests
+test empty_spectrum_returns_a_minimal_report ... ok
+test imported_duplicates_are_reported_and_block_training ... ok
+test repeated_values_are_flagged_as_saturation ... ok
+test assessment_is_deterministic ... ok
+test noisy_spectrum_estimates_noise_and_blocks_training ... ok
+test clean_spectrum_is_usable_for_fitting_and_training ... ok
+test low_frequency_drift_is_suspected ... ok
+test shuffled_spectrum_reports_a_single_outlier_index ... ok
+test outlier_is_detected_and_blocks_training ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/ranking.rs (target/release/deps/ranking-d7685acbbb14a7ae)
+
+running 9 tests
+test decision_accepts_clear_winner ... ok
+test decision_qualifies_without_separation ... ok
+test rank_discards_non_converged_and_non_identifiable ... ok
+test rank_keeps_a_stalled_fit_that_is_the_only_evidence ... ok
+test rank_keeps_a_non_converged_fit_better_than_every_converged_one ... ok
+test infinite_aicc_round_trips_through_json_null ... ok
+test statistics_penalize_complexity ... ok
+test rank_orders_by_aicc_and_weights_sum_to_one ... ok
+test the_parsimony_window_decides_which_candidate_wins ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/rng_policy.rs (target/release/deps/rng_policy-1a86632b8bf3d45a)
+
+running 3 tests
+test derivation_is_pure_and_context_sensitive ... ok
+test official_seed_sets_are_ordered_and_unique ... ok
+test root_stream_preserves_the_frozen_seed ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/start_strategy.rs (target/release/deps/start_strategy-674fa6892e353ccb)
+
+running 7 tests
+test the_default_configuration_omits_the_strategy ... ok
+test differential_evolution_recovers_the_synthetic_circuit ... ok
+test the_strategies_produce_different_start_sequences ... ok
+test basin_hopping_recovers_the_synthetic_circuit_and_serializes ... ok
+test quasi_random_strategies_recover_the_synthetic_circuit ... ok
+test differential_evolution_is_deterministic_and_serializes ... ok
+test the_same_strategy_is_deterministic ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/topology_bootstrap.rs (target/release/deps/topology_bootstrap-dbec63f1f9a9f7fd)
+
+running 3 tests
+test empty_candidates_are_rejected ... ok
+test the_true_topology_wins_the_bootstrap_majority ... ok
+test the_bootstrap_is_deterministic_and_serializes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/train_sufficiency.rs (target/release/deps/train_sufficiency-969deeea3fc8ce93)
+
+running 7 tests
+test a_dense_split_leaves_a_sufficient_subset ... ok
+test a_non_disjoint_plan_is_rejected ... ok
+test a_narrow_training_band_is_insufficient ... ok
+test a_sparse_training_subset_is_insufficient ... ok
+test ten_points_are_enough_and_nine_are_not ... ok
+test the_parameter_ratio_only_downgrades ... ok
+test the_report_round_trips_through_json ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/uncertainty.rs (target/release/deps/uncertainty-a4eaff0f8ad0a53c)
+
+running 8 tests
+test legacy_uncertainty_config_json_uses_refit_defaults ... ok
+test mismatched_lengths_are_rejected_before_indexing ... ok
+test sensitivity_reports_weighting_and_truncation_variants ... ok
+test bootstrap_recovers_parameter_distributions ... ok
+test bootstrap_is_deterministic ... ok
+test profile_likelihood_brackets_the_nominal ... ok
+test unit_weighting_refits_yield_finite_intervals ... ok
+test stability_is_deterministic_and_bounded ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/release/deps/eis_ml-064b9981589ac6b4)
+
+running 2 tests
+test model::tests::validate_rejects_non_finite_mean ... ok
+test model::tests::validate_rejects_single_bin_and_empty_taxonomy ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/deps/eis_ml-772884ad7c6411aa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/dataset.rs (target/release/deps/dataset-097419b934ca4ca4)
+
+running 9 tests
+test generate_with_rejects_empty_taxonomy ... ok
+test generate_with_rejects_non_finite_noise ... ok
+test generate_with_rejects_degenerate_class_ranges ... ok
+test negatives_append_the_artifact_class ... ok
+test augmented_examples_stay_finite ... ok
+test split_keeps_groups_disjoint_with_negatives ... ok
+test leave_one_group_out_folds_are_disjoint ... ok
+test generation_is_deterministic ... ok
+test load_validates_schema_versions_and_dimensions ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/features.rs (target/release/deps/features-10c14b91ead0209f)
+
+running 3 tests
+test derivative_matches_a_power_law ... ok
+test mask_is_zero_inside_a_missing_band ... ok
+test dimension_and_channels_are_consistent ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/metrics.rs (target/release/deps/metrics-8ecbc83a4856d260)
+
+running 5 tests
+test confusion_matrix_drives_per_class_metrics ... ok
+test empty_class_names_return_a_zeroed_report ... ok
+test ood_score_separates_shifted_samples ... ok
+test perfect_predictions_give_unit_metrics ... ok
+test temperature_scaling_softens_overconfident_logits ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ml.rs (target/release/deps/ml-79fa65d67095e781)
+
+running 7 tests
+test rejects_inconsistent_dimensions ... ok
+test rejects_feature_version_mismatch ... ok
+test split_keeps_groups_disjoint ... ok
+test rejects_validation_bins_mismatch ... ok
+test train_smoke ... ok
+test soft_labels_train_with_soft_targets ... ok
+test can_overfit_training_data ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/model.rs (target/release/deps/model-e6259b2923342ff5)
+
+running 8 tests
+test detailed_prediction_reports_entropy_and_ood ... ok
+test model_comparison_reports_improvements ... ok
+test checkpoint_is_written_and_resumed ... ok
+test load_rejects_non_finite_mean_and_degenerate_bins ... ok
+test checkpoint_resume_uses_stored_normalization ... ok
+test checkpoint_shape_and_version_mismatch_error ... ok
+test artifact_round_trips_and_rejects_tampering ... ok
+test old_format_and_feature_versions_are_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/release/deps/eis_pipeline-a22fa3ebfa885eee)
+
+running 42 tests
+test multiseed::tests::candidate_set_stability_is_pairwise ... ok
+test multiseed::tests::failures_are_not_hidden ... ok
+test multiseed::tests::boundary_at_eighty_percent_is_stable ... ok
+test multiseed::tests::stable_panel_returns_a_primary_model ... ok
+test multiseed::tests::order_does_not_change_the_consensus ... ok
+test pipeline::tests::initial_guesses_start_with_the_data_guess ... ok
+test pipeline::tests::ml_veto_preserves_physics_evidence ... ok
+test multiseed::tests::split_vote_is_ambiguous ... ok
+test pipeline::tests::pairing_is_empty_when_every_fit_fails ... ok
+test pipeline::tests::pairing_stays_aligned_after_a_failed_fit ... ok
+test multiseed::tests::low_modal_frequency_returns_no_primary_model ... ok
+test pipeline::tests::selected_candidate_index_disambiguates_duplicate_names ... ok
+test pipeline::tests::selected_ranked_entry_prefers_the_identifiable_candidate ... ok
+test pipeline::tests::selected_ranked_entry_prefers_the_selected_circuit ... ok
+test pipeline::tests::the_ml_veto_keeps_the_hypothesis_table ... ok
+test pipeline::tests_accuracy::a_submodel_without_the_series_resistance_is_never_selected ... ok
+test pipeline::tests_accuracy::no_submodel_within_the_accuracy_changes_nothing ... ok
+test pipeline::tests_accuracy::a_non_nested_model_is_never_selected ... ok
+test pipeline::tests_accuracy::the_mode_parts_switch_the_rule_and_the_reserve_independently ... ok
+test pipeline::tests_accuracy::ideal_elements_break_a_tie_in_parameters ... ok
+test pipeline::tests_neighbourhood::a_non_finite_criterion_is_never_admitted ... ok
+test pipeline::tests::a_declared_instrument_accuracy_keeps_a_clean_measurement_measured ... ok
+test pipeline::tests_accuracy::a_tighter_accuracy_keeps_more_structure ... ok
+test pipeline::tests_neighbourhood::a_reduction_must_beat_its_parent_by_akaike_evidence ... ok
+test pipeline::tests_neighbourhood::an_added_diffusion_element_must_clear_the_window ... ok
+test pipeline::tests_neighbourhood::an_exchange_must_beat_its_parent_by_akaike_evidence ... ok
+test pipeline::tests_neighbourhood::only_neighbours_with_evidence_over_the_library_are_kept ... ok
+test pipeline::tests_accuracy::the_simplest_submodel_within_the_accuracy_leads ... ok
+test pipeline::tests_neighbourhood::the_union_keeps_every_model_with_its_best_fit_over_the_passes ... ok
+test pipeline::tests_nesting::levels_are_order_independent ... ok
+test pipeline::tests_nesting::levels_follow_the_longest_chain_of_submodels ... ok
+test pipeline::tests_ranges::multi_arc_bulk_resistance_uses_its_own_peak ... ok
+test report::model::analysis::tests::missing_canonical_falls_back_to_the_stored_model_name ... ok
+test report::model::analysis::tests::no_split_yields_no_metrics ... ok
+test report::model::analysis::tests::stored_canonical_wins_over_the_candidate_name ... ok
+test report::model::analysis::tests::unresolvable_rows_are_dropped_instead_of_guessed ... ok
+test pipeline::tests::apply_evidence_rejects_unusable_quality ... ok
+test pipeline::tests::a_residual_no_instrument_reaches_stays_noise_free ... ok
+test pipeline::tests::apply_evidence_rejects_failed_lin_kk ... ok
+test pipeline::tests::apply_evidence_keeps_a_decision_without_failures ... ok
+test pipeline::kk_band::tests::an_inconsistent_low_edge_is_cut_and_the_rest_kept ... ok
+test pipeline::kk_band::tests::an_inconsistency_at_both_edges_is_not_cut ... ok
+
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/main.rs (target/release/deps/eis-470334a130fd8178)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/artifacts.rs (target/release/deps/artifacts-0f0deae69f198a2c)
+
+running 2 tests
+test a_physics_rejection_exports_only_the_residual_and_the_diagnosis ... ok
+test artifacts_are_written_and_the_run_reproduces ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+     Running tests/bench.rs (target/release/deps/bench-c55f349860915ba0)
+
+running 9 tests
+test a_labelled_real_row_is_scored_without_parameters ... ok
+test an_abstention_is_unanswered ... ok
+test an_unlabelled_row_counts_for_answered_only ... ok
+test stability_counts_seeds_that_agree ... ok
+test the_in_band_form_is_identifiable_but_not_exact ... ok
+test a_malformed_truth_is_an_error ... ok
+test summaries_count_by_family_and_compare ... ok
+test an_exact_hit_counts_in_every_metric ... ok
+test a_small_bank_runs_and_scores_end_to_end ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+     Running tests/calibration.rs (target/release/deps/calibration-c27bdfdc79bb9ab6)
+
+running 4 tests
+test reversed_and_misaligned_intervals_are_rejected ... ok
+test interval_metrics_count_coverage_width_and_score ... ok
+test a_too_small_sample_cannot_reach_the_requested_coverage ... ok
+test the_quantile_uses_the_finite_sample_rank ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/candidates.rs (target/release/deps/candidates-d726cea60c34037e)
+
+running 18 tests
+test the_generic_tier_survives_a_tight_budget_where_the_drt_is_blind ... ok
+test the_generic_tier_is_reserved_where_the_drt_resolved_peaks_too ... ok
+test the_structural_entries_are_pre_ranked_by_the_drt_evidence ... ok
+test the_ideal_two_arc_network_keeps_a_slot_only_at_instrument_accuracy ... ok
+test the_enumeration_covers_one_more_arc_only_where_the_drt_is_blind ... ok
+test a_series_finite_warburg_adds_ws_and_gerischer ... ok
+test a_corrosion_spectrum_proposes_the_canonical_corrosion_ecms ... ok
+test a_batterydev_l_family_proposes_the_plain_inductive_variants ... ok
+test a_clean_arc_keeps_its_family_first ... ok
+test a_series_gerischer_adds_both_bounded_families ... ok
+test the_ideal_networks_are_proposed_beside_their_cpe_forms ... ok
+test the_quick_budget_keeps_the_specific_researcher_circuits ... ok
+test the_batterydev_rc_g_g_is_generated_when_blocking ... ok
+test an_inductive_two_arc_spectrum_proposes_the_researcher_variants ... ok
+test disabling_the_heuristic_source_removes_the_generic_zarc ... ok
+test a_low_frequency_inductive_loop_adds_the_adsorption_shape ... ok
+test a_parallel_resonance_proposes_the_coil_networks ... ok
+test arc_bounded_diffusion_families_are_generated ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/covariance.rs (target/release/deps/covariance-7542a143a3af638b)
+
+running 1 test
+test the_report_exports_the_covariance_behind_the_standard_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+     Running tests/fixed_candidates.rs (target/release/deps/fixed_candidates-54a3c303e4977182)
+
+running 5 tests
+test an_invalid_candidate_is_an_error ... ok
+test exactly_the_given_circuits_are_fitted_and_ranked ... ok
+test the_extended_elements_need_the_flag ... ok
+test consensus_passes_report_the_most_frequent_topology ... ok
+test the_default_library_proposes_no_extended_element ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/neighbours.rs (target/release/deps/neighbours-e1b12c1e84105364)
+
+running 9 tests
+test removing_a_parallel_branch_merges_the_series_resistors ... ok
+test a_half_order_cpe_becomes_an_identical_warburg ... ok
+test a_reduction_the_data_reject_is_not_proposed ... ok
+test the_full_neighbourhood_adds_an_inductance_and_a_tail ... ok
+test a_diffusion_element_is_exchanged_across_the_family ... ok
+test a_finite_warburg_offers_the_limit_the_band_supports ... ok
+test the_extended_elements_are_opt_in ... ok
+test every_neighbour_parses_with_a_matching_warm_start ... ok
+test a_negligible_arc_is_removed_in_one_move ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/nesting.rs (target/release/deps/nesting-20e390f6664efa62)
+
+running 7 tests
+test containment_is_one_edit_and_strict ... ok
+test continuation_starts_branch_the_removed_element ... ok
+test no_embedding_without_containment ... ok
+test extends_follows_reductions_and_cpe_specialisation ... ok
+test the_boxes_widen_to_contain_the_submodel_optimum ... ok
+test submodels_are_every_reduction_and_capacitor_specialisation ... ok
+test an_embedding_reproduces_the_submodel ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/nesting_repair.rs (target/release/deps/nesting_repair-7f6e8893b693710f)
+
+running 1 test
+test the_repair_closes_the_inversions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+     Running tests/pipeline.rs (target/release/deps/pipeline-d3044b12c97047c9)
+
+running 12 tests
+test directory_connector_yields_new_files_once ... ok
+test markdown_warnings_are_not_duplicated ... ok
+test real_format_fixture_is_analyzed ... ok
+test parallel_first_spectrum_proposes_r0_free_zarcs ... ok
+test metadata_sidecar_is_loaded_and_reported ... ok
+test structural_search_adds_topologies ... ok
+test diagnose_mode_runs_without_fitting ... ok
+test quick_mode_recovers_the_generating_circuit ... ok
+test unusable_quality_forces_rejection ... ok
+test full_mode_produces_an_uncertainty_report ... ok
+test report_round_trips_and_renders_markdown ... ok
+test blocking_spectrum_recovers_the_series_capacitor ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+
+     Running tests/reference.rs (target/release/deps/reference-05a45428eb363c6c)
+
+running 8 tests
+test the_markdown_report_carries_the_hypothesis_table ... ok
+test a_reference_circuit_is_compared_against_the_selection ... ok
+test the_decision_carries_the_selected_circuit ... ok
+test an_unparsable_reference_is_ignored_and_reported ... ok
+test the_reference_never_enters_the_ranking ... ok
+test the_hypothesis_table_covers_every_fitted_candidate ... ok
+test a_reference_circuit_that_the_data_contradicts_is_flagged ... ok
+test the_reference_cannot_change_the_engines_answer ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s
+
+     Running tests/report.rs (target/release/deps/report-afbcabe7abb6bc68)
+
+running 4 tests
+test typed_error_golden_round_trips ... ok
+test raw_top5_is_aicc_order_before_the_parsimony_policy ... ok
+test report_contract_separates_candidates_fits_ranking_and_decision ... ok
+test the_report_is_written_next_to_the_legacy_report ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+     Running tests/split.rs (target/release/deps/split-148d603a56ec5f5b)
+
+running 7 tests
+test split_config_is_absent_from_the_default_serialization ... ok
+test insufficient_train_subset_is_not_data_invalid ... ok
+test split_fits_train_only_and_evaluates_test ... ok
+test split_does_not_degrade_the_measurement_quality ... ok
+test split_plan_is_deterministic ... ok
+test split_reports_train_sufficiency_without_touching_quality ... ok
+test random_log_frequency_split_is_seeded_and_disjoint ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s
+
+     Running tests/top5_analysis.rs (target/release/deps/top5_analysis-55ec1c8779609a6d)
+
+running 16 tests
+test aggregate_keeps_policy_only_model_with_zero_raw_frequency ... ok
+test aggregate_counts_frequency_and_stability ... ok
+test envelope_rejects_a_different_frequency_grid ... ok
+test envelope_reports_median_and_spread ... ok
+test aggregate_exposes_best_and_median_aicc_and_sources ... ok
+test aggregation_is_independent_of_input_order ... ok
+test envelope_spread_is_relative_to_the_modulus_not_to_a_vanishing_component ... ok
+test aggregate_serializes_round_trip ... ok
+test fingerprint_is_order_independent_and_canonicalizes_aliases ... ok
+test external_comparison_reports_overlap_and_absence ... ok
+test identical_evidence_is_not_counted_as_unresolved ... ok
+test reconstruction_removes_aliases_and_preserves_policy_selection ... ok
+test winner_chain_records_aliases_and_policy_promotion ... ok
+test transition_candidate_generation_is_distinct_from_reorder ... ok
+test transition_alias_only_does_not_count_as_instability ... ok
+test winner_chain_resolves_names_to_circuits_before_comparing ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/top5_confidence.rs (target/release/deps/top5_confidence-d0f922de6f9e766e)
+
+running 7 tests
+test confidence_set_applies_the_explicit_window_and_certification ... ok
+test confidence_set_can_require_seed_frequency ... ok
+test confidence_set_marks_response_equivalent_variants ... ok
+test decision_state_covers_invalid_library_and_parameter_cases ... ok
+test decision_state_marks_predictively_equivalent_alternatives ... ok
+test decision_state_distinguishes_stable_ambiguous_and_no_consensus ... ok
+test decision_state_flags_prediction_and_optimization_instability ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/top5_decision_support.rs (target/release/deps/top5_decision_support-e83c58382fedc520)
+
+running 3 tests
+test a_competitor_outside_the_support_window_does_not_veto_the_selection ... ok
+test a_supported_competitor_without_holdout_blocks_a_single_circuit ... ok
+test correlated_residuals_withhold_the_selection_states ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/top5_decisions.rs (target/release/deps/top5_decisions-3446bdfbd08eeeaa)
+
+running 1 test
+test aggregate_top5_emits_one_decision_per_spectrum ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+     Running tests/top5_library_gate.rs (target/release/deps/top5_library_gate-90dca4dcd0e92c39)
+
+running 3 tests
+test library_gate_does_not_fire_without_fit_rmse ... ok
+test library_insufficient_gate_fires_without_a_certified_candidate ... ok
+test library_insufficient_gate_fires_on_best_of_bad_models ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/top5_prediction.rs (target/release/deps/top5_prediction-b552c5ece7ecd7bb)
+
+running 4 tests
+test no_split_leaves_the_prediction_block_empty ... ok
+test aggregate_merges_held_out_metrics_and_summarizes_spread ... ok
+test pareto_front_keeps_trade_offs_and_drops_dominated_models ... ok
+test prediction_aggregation_is_independent_of_input_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/top5_topology_dependent.rs (target/release/deps/top5_topology_dependent-26c1327493b19f63)
+
+running 7 tests
+test a_worse_boundary_solution_does_not_compete_with_an_identifiable_primary ... ok
+test a_boundary_solution_in_one_seed_only_still_competes ... ok
+test an_interior_undetermined_alternative_still_competes ... ok
+test mixed_identifiability_emits_topology_dependent ... ok
+test policy_only_models_do_not_trigger_topology_dependence ... ok
+test uniform_identifiability_keeps_the_consensus_state ... ok
+test models_outside_the_aicc_support_window_do_not_trigger_topology_dependence ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/top5_uncertainty.rs (target/release/deps/top5_uncertainty-cf6a083d2f216261)
+
+running 2 tests
+test top5_uncertainty_is_absent_by_default ... ok
+test top5_uncertainty_covers_each_competitive_model ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+     Running tests/topology_bootstrap_offline.rs (target/release/deps/topology_bootstrap_offline-c22a6d0d2f8e7d22)
+
+running 1 test
+test the_offline_bootstrap_reads_the_stored_top_k ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/trace.rs (target/release/deps/trace-5f73362aa92e77bb)
+
+running 4 tests
+test a_narrow_band_produces_an_actionable_hint ... ok
+test the_trace_records_every_stage_and_the_candidates ... ok
+test the_trace_and_the_hints_are_written_in_report_only_mode ... ok
+test hints_reflect_a_lin_kk_failure ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running unittests src/lib.rs (target/release/deps/eis_wasm-31536f0e477f8bc1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fit.rs (target/release/deps/fit-d26f0ddd5d417e6a)
+
+running 4 tests
+test parse_circuit_reports_parameters_and_signature ... ok
+test fit_reports_the_startup_error_of_a_bad_circuit ... ok
+test the_extended_elements_need_the_flag ... ok
+test fit_recovers_a_synthetic_two_arc_spectrum ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/simulate.rs (target/release/deps/simulate-2236ca41a04b4a17)
+
+running 4 tests
+test parameter_names_follow_the_value_order ... ok
+test rc_arc_peaks_at_its_time_constant ... ok
+test bad_requests_are_reported_not_thrown ... ok
+test resistor_only_circuit_is_real_at_every_frequency ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests eis_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests eis_fit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests eis_ml
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests eis_pipeline
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests eis_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[mem-guard] peak scope memory: 1103 MiB (cap 10240 MiB)

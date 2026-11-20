@@ -1,0 +1,70 @@
+{
+ "extra": [
+  "--instrument-accuracy"
+ ],
+ "banks": {
+  "galeotti-lipo": {
+   "n": 30,
+   "resolved": 13,
+   "states": {
+    "parameters_not_identifiable": 4,
+    "noise_correlated": 7,
+    "stable_selection": 13,
+    "topology_dependent": 3,
+    "predictively_equivalent": 3
+   },
+   "blocking": {
+    "correlated_residuals": 7,
+    "primary_not_identifiable": 4,
+    "topology_dependent_identifiability": 3,
+    "competing_topologies_without_holdout": 3
+   }
+  },
+  "nrel-capacity-eis": {
+   "n": 30,
+   "resolved": 4,
+   "states": {
+    "topology_dependent": 6,
+    "parameters_not_identifiable": 20,
+    "ambiguous_selection": 4
+   },
+   "blocking": {
+    "primary_not_identifiable": 20,
+    "topology_dependent_identifiability": 6
+   }
+  },
+  "leonardi-18650q": {
+   "n": 30,
+   "resolved": 0,
+   "states": {
+    "noise_correlated": 5,
+    "topology_dependent": 13,
+    "parameters_not_identifiable": 10,
+    "predictively_equivalent": 2
+   },
+   "blocking": {
+    "topology_dependent_identifiability": 13,
+    "primary_not_identifiable": 10,
+    "correlated_residuals": 5,
+    "competing_topologies_without_holdout": 2
+   }
+  },
+  "bronze-conservation": {
+   "n": 30,
+   "resolved": 3,
+   "states": {
+    "ambiguous_selection": 3,
+    "topology_dependent": 5,
+    "parameters_not_identifiable": 19,
+    "data_invalid": 2,
+    "noise_correlated": 1
+   },
+   "blocking": {
+    "primary_not_identifiable": 19,
+    "topology_dependent_identifiability": 5,
+    "data_invalid": 2,
+    "correlated_residuals": 1
+   }
+  }
+ }
+}

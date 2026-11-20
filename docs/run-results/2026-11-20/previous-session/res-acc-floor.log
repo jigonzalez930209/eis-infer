@@ -1,0 +1,10 @@
+mustafa-lfp            resolved  33/100  {'ambiguous_selection': 33, 'parameters_not_identifiable': 30, 'predictively_equivalent': 19, 'library_insufficient': 9, 'topology_dependent': 8, 'noise_correlated': 1}
+                       blocking {'primary_not_identifiable': 30, 'competing_topologies_without_holdout': 19, 'best_fit_above_absolute_limit': 9, 'topology_dependent_identifiability': 8, 'correlated_residuals': 1}
+galeotti-lipo          resolved   2/ 30  {'topology_dependent': 20, 'predictively_equivalent': 5, 'parameters_not_identifiable': 3, 'ambiguous_selection': 2}
+                       blocking {'topology_dependent_identifiability': 20, 'competing_topologies_without_holdout': 5, 'primary_not_identifiable': 3}
+nrel-capacity-eis      resolved   4/ 30  {'parameters_not_identifiable': 20, 'topology_dependent': 6, 'ambiguous_selection': 4}
+                       blocking {'primary_not_identifiable': 20, 'topology_dependent_identifiability': 6}
+leonardi-18650q        resolved   0/ 30  {'topology_dependent': 15, 'parameters_not_identifiable': 11, 'predictively_equivalent': 3, 'noise_correlated': 1}
+                       blocking {'topology_dependent_identifiability': 15, 'primary_not_identifiable': 11, 'competing_topologies_without_holdout': 3, 'correlated_residuals': 1}
+bronze-conservation    resolved   3/ 30  {'parameters_not_identifiable': 20, 'topology_dependent': 4, 'ambiguous_selection': 3, 'data_invalid': 2, 'noise_correlated': 1}
+                       blocking {'primary_not_identifiable': 20, 'topology_dependent_identifiability': 4, 'data_invalid': 2, 'correlated_residuals': 1}

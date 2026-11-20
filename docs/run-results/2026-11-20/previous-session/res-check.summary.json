@@ -1,0 +1,25 @@
+{
+ "extra": [
+  "--instrument-accuracy"
+ ],
+ "banks": {
+  "mustafa-lfp": {
+   "n": 20,
+   "resolved": 10,
+   "states": {
+    "topology_dependent": 1,
+    "stable_selection": 3,
+    "parameters_not_identifiable": 2,
+    "noise_correlated": 4,
+    "predictively_equivalent": 3,
+    "ambiguous_selection": 7
+   },
+   "blocking": {
+    "correlated_residuals": 4,
+    "competing_topologies_without_holdout": 3,
+    "primary_not_identifiable": 2,
+    "topology_dependent_identifiability": 1
+   }
+  }
+ }
+}

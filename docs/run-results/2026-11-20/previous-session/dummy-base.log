@@ -1,0 +1,30 @@
+dummy-randles- r-10kohm---c-1microfarad           R0-p(R1,C1)            sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)   match=False rank=11   dAICc_truth=269.84    parameters_not_identifiable
+dummy-randles- r-10kohm                           R0-p(R1,C1)            sel=R0-p(R1,CPE1)-p(R2,C2)                   match=False rank=11   dAICc_truth=75.69     parameters_not_identifiable
+dummy-randles- r-1kohm---c-1microfarad            R0-p(R1,C1)            sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)              match=False rank=4    dAICc_truth=69.12     parameters_not_identifiable
+dummy-randles- r-1kohm                            R0-p(R1,C1)            sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)              match=False rank=8    dAICc_truth=186.87    parameters_not_identifiable
+dummy-randles- r-3kohm---c-1microfarad            R0-p(R1,C1)            sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)              match=False rank=8    dAICc_truth=198.49    parameters_not_identifiable
+dummy-randles- r-3kohm                            R0-p(R1,C1)            sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)              match=False rank=9    dAICc_truth=175.17    parameters_not_identifiable
+dummy-randles- r-47kohm                           R0-p(R1,C1)            sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)              match=False rank=11   dAICc_truth=70.87     parameters_not_identifiable
+dummy-randles- sin-protoboard                     R0-p(R1,C1)            sel=R0-p(R1,C1)-p(R2,C2)                     match=False rank=11   dAICc_truth=43.02     parameters_not_identifiable
+dummy-beaunier pulse-excitation                   p(C1,R1-p(R2,C2))      sel=R0-p(R1,C1)                              match=False rank=2    dAICc_truth=-1.37     data_invalid
+dummy-beaunier hiadac-2-wire                      p(C1,R1-p(R2,C2))      sel=R0-p(R1,C1)-p(R2,C2)                     match=False rank=8    dAICc_truth=6.25      predictively_equivalent
+dummy-beaunier hiadac-3-wire                      p(C1,R1-p(R2,C2))      sel=R0-p(R1,C1)-p(R2,C2)                     match=False rank=11   dAICc_truth=123.42    parameters_not_identifiable
+dummy-lab-2026 p_r1_c1                            p(R1,C1)               sel=R0-L0-p(R1,CPE1)                         match=False rank=14   dAICc_truth=96.49     parameters_not_identifiable
+dummy-lab-2026 p_r1_c2                            p(R1,C1)               sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)              match=False rank=13   dAICc_truth=31.77     parameters_not_identifiable
+dummy-lab-2026 p_r1_c3                            p(R1,C1)               sel=R0-L0-p(R1,C1)-p(R2,C2)                  match=False rank=16   dAICc_truth=104.31    topology_dependent
+dummy-lab-2026 p_r1_c4                            p(R1,C1)               sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)   match=False rank=20   dAICc_truth=823.45    parameters_not_identifiable
+dummy-lab-2026 p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330  R0-p(R1,C1)-p(R2,C2)   sel=R0-p(R1,C1)-p(R2,C2)                     match=True  rank=1    dAICc_truth=0.0       parameters_not_identifiable
+dummy-lab-2026 r1-c1                              R0-C1                  sel=R0-CPE1                                  match=True  rank=1    dAICc_truth=11.38     parameters_not_identifiable
+dummy-lab-2026 r1-c2                              R0-C1                  sel=R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1  match=False rank=15   dAICc_truth=41.8      parameters_not_identifiable
+dummy-lab-2026 r1-c3                              R0-C1                  sel=R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1   match=False rank=10   dAICc_truth=18.35     parameters_not_identifiable
+dummy-lab-2026 r1-c4                              R0-C1                  sel=L0-R0-CPE1                               match=False rank=8    dAICc_truth=54.3      topology_dependent
+dummy-lab-2026 r1-p_L3_C4_-p_c3_r5                R0-p(C1,L1)-p(R2,C2)   sel=R0-p(R1,CPE1)-p(R2,CPE2)-W1              match=False rank=17   dAICc_truth=39.06     parameters_not_identifiable
+dummy-lab-2026 r1-p_L3_C4_-p_c3_r5_250KHza5000    R0-p(C1,L1)-p(R2,C2)   sel=L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)   match=False rank=4    dAICc_truth=146.84    parameters_not_identifiable
+dummy-lab-2026 r1-p_L3_C4_-p_c3_r5_500KHz         R0-p(C1,L1)-p(R2,C2)   sel=R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)         match=False rank=10   dAICc_truth=71.15     parameters_not_identifiable
+dummy-lab-2026 r1-p_c4_l1                         R0-p(C1,L1)            sel=R0-p(C1,R1-L1,R2)                        match=False rank=4    dAICc_truth=233.93    parameters_not_identifiable
+dummy-lab-2026 r1-p_c4_l4_1kHz_-_500KHz           R0-p(C1,L1)            sel=R0-p(C1,R1-L1)                           match=False rank=17   dAICc_truth=54.51     parameters_not_identifiable
+dummy-lab-2026 r1-p_c4_l4_5kHz_-_100KHz_100pts    R0-p(C1,L1)            sel=R0-p(CPE1,R1-p(R2,L1))                   match=False rank=22   dAICc_truth=210.42    topology_dependent
+dummy-lab-2026 r1-p_c4_l4                         R0-p(C1,L1)            sel=R0-p(C1,R1-L1)                           match=False rank=13   dAICc_truth=365.07    predictively_equivalent
+dummy-lab-2026 r3-p_r5_c4_-p_r2_c3                R0-p(R1,C1)-p(R2,C2)   sel=L0-R0-p(R1,C1)                           match=False rank=11   dAICc_truth=8.42      parameters_not_identifiable
+
+28 spectra: selection = constructed class 2; effective network 8; constructed class in top-5 classes 6; resolved 0

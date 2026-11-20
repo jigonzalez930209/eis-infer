@@ -1,0 +1,4 @@
+mustafa-lfp            resolved  54/100  {'ambiguous_selection': 27, 'stable_selection': 27, 'predictively_equivalent': 18, 'parameters_not_identifiable': 12, 'noise_correlated': 11, 'topology_dependent': 5}
+                       blocking {'competing_topologies_without_holdout': 18, 'primary_not_identifiable': 12, 'correlated_residuals': 11, 'topology_dependent_identifiability': 5}
+galeotti-lipo          resolved  53/100  {'stable_selection': 51, 'noise_correlated': 26, 'topology_dependent': 15, 'parameters_not_identifiable': 5, 'ambiguous_selection': 2, 'predictively_equivalent': 1}
+                       blocking {'correlated_residuals': 26, 'topology_dependent_identifiability': 15, 'primary_not_identifiable': 5, 'competing_topologies_without_holdout': 1}

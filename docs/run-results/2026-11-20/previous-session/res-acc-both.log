@@ -1,0 +1,25 @@
+mustafa-lfp            resolved  27/100  {'predictively_equivalent': 29, 'ambiguous_selection': 27, 'parameters_not_identifiable': 24, 'topology_dependent': 11, 'library_insufficient': 9}
+                       blocking {'competing_topologies_without_holdout': 29, 'primary_not_identifiable': 24, 'topology_dependent_identifiability': 11, 'best_fit_above_absolute_limit': 9}
+galeotti-lipo          resolved   6/ 30  {'topology_dependent': 12, 'stable_selection': 6, 'predictively_equivalent': 6, 'noise_correlated': 5, 'parameters_not_identifiable': 1}
+                       blocking {'topology_dependent_identifiability': 12, 'competing_topologies_without_holdout': 6, 'correlated_residuals': 5, 'primary_not_identifiable': 1}
+nrel-capacity-eis      resolved   4/ 30  {'parameters_not_identifiable': 20, 'topology_dependent': 4, 'ambiguous_selection': 4, 'error': 2}
+                       blocking {'primary_not_identifiable': 20, 'topology_dependent_identifiability': 4}
+leonardi-18650q        resolved   0/ 30  {'error': 30}
+                       blocking {}
+bronze-conservation    resolved   0/ 30  {'error': 30}
+                       blocking {}
+OSError: [Errno 122] Disk quota exceeded
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/claude-1000/-home-alukard-github-eis-infer-paper/4269626e-869f-4588-86bf-bc8bc8c676c3/scratchpad/resolved_eval.py", line 64, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-1000/-home-alukard-github-eis-infer-paper/4269626e-869f-4588-86bf-bc8bc8c676c3/scratchpad/resolved_eval.py", line 60, in main
+    (a.out / "summary.json").write_text(json.dumps({"extra": a.extra, "banks": summary}, indent=1))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 810, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded

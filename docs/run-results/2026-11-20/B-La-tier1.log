@@ -1,0 +1,13 @@
+nrel-capacity-eis      n=30 Resolved 4->5 (+5/-4) La-primary 30 best rmse med 3.85%->1.36% {'parameters_not_identifiable': 13, 'noise_correlated': 6, 'ambiguous_selection': 5, 'predictively_equivalent': 3}
+   LOST denso-0187 L0-R0-p(R1,C1)-p(R2,CPE2)-CPE3 -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3 topology_dependent
+   LOST denso-0241 L0-R0-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)-W1 -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3) parameters_not_identifiable
+   LOST denso-0321 L0-R0-p(R1,C1)-p(R2,CPE2)-CPE3 -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-G1 parameters_not_identifiable
+   LOST denso-0335 R0-L0-CPE1-p(R2,C2)-p(R3,CPE3) -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-G1 parameters_not_identifiable
+   GAIN denso-0013 L0-R0-p(R1,C1)-p(R2,C2)-W1-C3 -> R0-La1-p(R1,CPE1)-p(R2,C2)-W1 ambiguous_selection
+   GAIN denso-0053 L0-R0-p(R1,C1)-p(R2,CPE2) -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-W1 ambiguous_selection
+   GAIN denso-0067 L0-R0-p(R1,C1)-p(R2,CPE2) -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-W1 ambiguous_selection
+   GAIN denso-0147 L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1 -> La1-R0-p(R1,CPE1)-p(R2,CPE2)-W1 ambiguous_selection
+   GAIN denso-0388 L0-R0-p(R1,C1)-p(R2,C2)-W1 -> La1-R0-p(R1,C1)-p(R2,CPE2)-W1 ambiguous_selection
+leonardi-18650q        n=30 Resolved 0->0 (+0/-0) La-primary 30 best rmse med 0.63%->0.22% {'noise_correlated': 13, 'parameters_not_identifiable': 11, 'predictively_equivalent': 5, 'topology_dependent': 1}
+wisconsin-panasonic    n=20 Resolved 0->0 (+0/-0) La-primary 14 best rmse med 0.74%->0.63% {'noise_correlated': 6, 'parameters_not_identifiable': 6, 'predictively_equivalent': 3, 'data_invalid': 3}
+realhyfc-pem           n=30 Resolved 3->3 (+0/-0) La-primary 0 best rmse med 1.11%->1.11% {'parameters_not_identifiable': 23, 'ambiguous_selection': 3, 'library_insufficient': 3, 'topology_dependent': 1}
