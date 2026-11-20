@@ -62,6 +62,7 @@ fn ranked(name: &str, circuit: &str, identifiable: bool) -> RankedCandidate {
         relative_rmse: 0.01,
         converged: true,
         identifiable,
+        boundary_only: false,
         worst_relative_error: None,
         weight: 1.0,
         discarded: None,
@@ -350,4 +351,29 @@ fn selected_ranked_entry_prefers_the_identifiable_candidate() {
     assert!(none.is_none());
     let absent = crate::report::selected_ranked_entry(&ranked, Some("missing"), None);
     assert!(absent.is_none());
+}
+
+#[test]
+fn a_declared_instrument_accuracy_keeps_a_clean_measurement_measured() {
+    use super::accuracy::measured_at_declared_accuracy;
+    // A residual still falling with the ladder, far above the scale no
+    // instrument reaches: noise-free by the decay rule only.
+    let mut report = kk_report("pass");
+    report.noise_free = true;
+    report.relative_rms = 2e-4;
+    let mut undeclared = report.clone();
+    assert!(!measured_at_declared_accuracy(&mut undeclared, 0.0));
+    assert!(undeclared.noise_free);
+    assert!(measured_at_declared_accuracy(&mut report, 0.003));
+    assert!(!report.noise_free);
+}
+
+#[test]
+fn a_residual_no_instrument_reaches_stays_noise_free() {
+    use super::accuracy::measured_at_declared_accuracy;
+    let mut report = kk_report("pass");
+    report.noise_free = true;
+    report.relative_rms = 1e-7;
+    assert!(!measured_at_declared_accuracy(&mut report, 0.003));
+    assert!(report.noise_free);
 }

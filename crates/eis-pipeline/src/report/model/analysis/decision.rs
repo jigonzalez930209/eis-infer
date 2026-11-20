@@ -444,6 +444,24 @@ fn support_set<'a>(
                 _ => false,
             }
     };
+    // A boundary solution (every undetermined parameter on its box bound)
+    // that fits worse than an identifiable primary is that model with an
+    // element degenerated onto the box: a CPE at n = 1 is a capacitor, a
+    // parallel resistance at its ceiling is an open branch. It offers no
+    // other explanation of the data than a model the box degenerates it
+    // into, so it does not compete with the primary. Unlike the unsupported
+    // extension, it needs no nesting: its undetermined structure is
+    // pinned by the box, not by the data.
+    let boundary_solution = |model: &&AggregatedModel| {
+        primary.identifiable_count > 0
+            && model.identifiable_count == 0
+            && model.boundary_count > 0
+            && model.boundary_count == model.seed_count
+            && match (model.median_aicc, primary.median_aicc) {
+                (Some(aicc), Some(primary)) => aicc > primary,
+                _ => false,
+            }
+    };
     aggregate
         .models
         .iter()
@@ -462,6 +480,7 @@ fn support_set<'a>(
                     && model.seed_count > 0
                     && model.certified_count > 0
                     && !unsupported_extension(model)
+                    && !boundary_solution(model)
                     && match (model.median_aicc, best_aicc) {
                         (Some(aicc), Some(best)) => aicc - best <= window,
                         _ => false,

@@ -155,6 +155,10 @@ pub(crate) enum Cmd {
         /// is reported (default: 1).
         #[arg(long)]
         consensus_passes: Option<usize>,
+        /// Independent search passes whose pools are merged, each model
+        /// keeping its best fit over the passes (default: 1).
+        #[arg(long)]
+        search_passes: Option<usize>,
         /// Multistart generation strategy (default: the frozen log-uniform
         /// stream). The research alternatives are `latin-hypercube`, `halton`,
         /// `sobol`, `differential-evolution`, `basin-hopping` and `cma-es`.

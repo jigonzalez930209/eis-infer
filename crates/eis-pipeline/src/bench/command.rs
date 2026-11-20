@@ -96,6 +96,9 @@ pub struct BenchArgs {
     /// Declared relative accuracy entered in the ranking's error model.
     #[arg(long)]
     pub accuracy_floor: Option<f64>,
+    /// Independent search passes merged before the decision (default: 1).
+    #[arg(long)]
+    pub search_passes: Option<usize>,
     /// Root seed of the multistart (default: the production seed).
     #[arg(long)]
     pub seed: Option<u64>,
@@ -131,6 +134,10 @@ pub fn command(args: &BenchArgs) -> anyhow::Result<()> {
         config.ideal_variants = !args.no_ideal_variants;
         if let Some(value) = args.accuracy_floor {
             config.accuracy_floor = value;
+        }
+        if let Some(value) = args.search_passes {
+            anyhow::ensure!(value > 0, "search-passes must be greater than zero");
+            config.search_passes = value;
         }
         if let Some(seed) = args.seed {
             config.fitting.seed = seed;

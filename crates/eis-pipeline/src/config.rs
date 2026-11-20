@@ -100,6 +100,12 @@ pub struct AnalysisConfig {
     /// reported (`pipeline::analyze`); 1 runs the analysis once.
     #[serde(default = "default_consensus_passes")]
     pub consensus_passes: usize,
+    /// Independent search passes (library, nesting repair, neighbourhood)
+    /// whose pools are merged before the decision: every model reached in
+    /// any pass competes with its best fit over the passes
+    /// (`pipeline::pool_union`); 1 searches once.
+    #[serde(default = "default_search_passes")]
+    pub search_passes: usize,
     /// Refit every library model that fits worse than a model it contains,
     /// from the embedding of the submodel's fit (`pipeline::nesting_repair`).
     #[serde(default = "default_true")]
@@ -238,6 +244,7 @@ impl AnalysisConfig {
             neighbour_starts: default_neighbour_starts(),
             neighbour_rounds: default_neighbour_rounds(),
             consensus_passes: default_consensus_passes(),
+            search_passes: default_search_passes(),
             candidates: Vec::new(),
             extended_diffusion: false,
             ideal_variants: true,
@@ -359,6 +366,10 @@ pub enum EffectiveSample {
 }
 
 fn default_consensus_passes() -> usize {
+    1
+}
+
+fn default_search_passes() -> usize {
     1
 }
 

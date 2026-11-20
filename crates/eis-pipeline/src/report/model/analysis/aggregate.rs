@@ -34,6 +34,10 @@ pub struct AggregatedModel {
     pub certified_count: usize,
     /// Number of seeds where the model is locally identifiable.
     pub identifiable_count: usize,
+    /// Number of seeds where the model is not identifiable only through
+    /// parameters on their box bounds (a boundary solution).
+    #[serde(default)]
+    pub boundary_count: usize,
     /// Mean raw rank; `None` when the model only appears in the policy view.
     pub mean_rank_raw: Option<f64>,
     /// Median raw rank; `None` when the model only appears in the policy view.
@@ -287,6 +291,7 @@ struct Accumulator {
     policy_seed_count: usize,
     certified_count: usize,
     identifiable_count: usize,
+    boundary_count: usize,
 }
 
 impl Accumulator {
@@ -312,6 +317,7 @@ impl Accumulator {
             policy_seed_count: 0,
             certified_count: 0,
             identifiable_count: 0,
+            boundary_count: 0,
         }
     }
 
@@ -321,6 +327,7 @@ impl Accumulator {
         self.top3_count += usize::from(model.rank_raw <= 3);
         self.certified_count += usize::from(model.certified);
         self.identifiable_count += usize::from(model.identifiable);
+        self.boundary_count += usize::from(model.boundary_only);
         self.ranks.push(model.rank_raw as f64);
         if let Some(aicc) = model.aicc.filter(|value| value.is_finite()) {
             self.aicc.push(aicc);
@@ -346,6 +353,7 @@ impl Accumulator {
         if model.rank_raw == 0 {
             self.certified_count += usize::from(model.certified);
             self.identifiable_count += usize::from(model.identifiable);
+            self.boundary_count += usize::from(model.boundary_only);
             if let Some(aicc) = model.aicc.filter(|value| value.is_finite()) {
                 self.aicc.push(aicc);
             }
@@ -385,6 +393,7 @@ impl Accumulator {
             policy_frequency: fraction(self.policy_seed_count, runs),
             certified_count: self.certified_count,
             identifiable_count: self.identifiable_count,
+            boundary_count: self.boundary_count,
             mean_rank_raw,
             median_rank_raw,
             mean_aicc: mean(&self.aicc),

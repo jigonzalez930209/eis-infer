@@ -36,6 +36,7 @@ fn model(
         weight: Some(0.5),
         certified: true,
         identifiable: true,
+        boundary_only: false,
         worst_relative_error: None,
         discarded: None,
         diffusion_elements: 0,
@@ -201,4 +202,48 @@ fn models_outside_the_aicc_support_window_do_not_trigger_topology_dependence() {
     let decision =
         ModelSetDecision::from_aggregate(&unsupported, None, None, true, true, whole_top5);
     assert_eq!(decision.state, DecisionState::TopologyDependent);
+}
+
+fn boundary_seed(seed: u64, alternative_aicc: f64, boundary: bool) -> SeedEvidence {
+    let first = model("R1-p(R2,C1)", "s(R-p(C,R))", "R-p(R,C)", 1, 1, 100.0);
+    let mut second = model("R3-p(R4,CPE2)", "s(R-p(CPE,R))", "R-p(R,C)", 2, 2, alternative_aicc);
+    second.identifiable = false;
+    second.boundary_only = boundary;
+    evidence(seed, vec![first, second], Vec::new())
+}
+
+#[test]
+fn a_worse_boundary_solution_does_not_compete_with_an_identifiable_primary() {
+    // The alternative is undetermined only on its box bounds (its CPE at
+    // n = 1 is the primary's capacitor) and fits worse: no other
+    // explanation of the data.
+    let aggregate = AggregatedTop5::from_evidence(
+        "s",
+        "d",
+        &[boundary_seed(1, 102.5, true), boundary_seed(2, 102.5, true)],
+        5,
+    );
+    assert_ne!(state(&aggregate), DecisionState::TopologyDependent);
+}
+
+#[test]
+fn an_interior_undetermined_alternative_still_competes() {
+    let aggregate = AggregatedTop5::from_evidence(
+        "s",
+        "d",
+        &[boundary_seed(1, 102.5, false), boundary_seed(2, 102.5, false)],
+        5,
+    );
+    assert_eq!(state(&aggregate), DecisionState::TopologyDependent);
+}
+
+#[test]
+fn a_boundary_solution_in_one_seed_only_still_competes() {
+    let aggregate = AggregatedTop5::from_evidence(
+        "s",
+        "d",
+        &[boundary_seed(1, 102.5, true), boundary_seed(2, 102.5, false)],
+        5,
+    );
+    assert_eq!(state(&aggregate), DecisionState::TopologyDependent);
 }

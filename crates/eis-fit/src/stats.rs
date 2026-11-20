@@ -118,6 +118,12 @@ pub struct RankedCandidate {
     pub relative_rmse: f64,
     pub converged: bool,
     pub identifiable: bool,
+    /// Not identifiable, and every undetermined parameter sits on its box
+    /// bound: the fit is the boundary solution of the model, where the
+    /// element carrying the parameter degenerates (a CPE exponent at 1, a
+    /// parallel resistance at its ceiling, a series element at its floor).
+    #[serde(default)]
+    pub boundary_only: bool,
     /// Largest relative standard error `se / |value|` among the free
     /// parameters; `None` without a covariance.
     #[serde(default)]
@@ -195,6 +201,11 @@ pub fn rank_candidates(
                 .parameters
                 .iter()
                 .all(|parameter| parameter.identifiable);
+            let boundary_only = !identifiable
+                && fit
+                    .parameters
+                    .iter()
+                    .all(|parameter| parameter.identifiable || parameter.at_bound);
             let worst_relative_error = fit
                 .parameters
                 .iter()
@@ -228,6 +239,7 @@ pub fn rank_candidates(
                 relative_rmse: fit.relative_rmse,
                 converged: fit.converged,
                 identifiable,
+                boundary_only,
                 worst_relative_error,
                 weight: 0.0,
                 discarded,

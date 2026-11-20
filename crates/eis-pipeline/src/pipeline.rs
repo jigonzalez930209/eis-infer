@@ -122,7 +122,7 @@ pub fn analyze(
 }
 
 /// The seed of pass `pass` (> 0), derived from the run's seed.
-fn pass_seed(seed: u64, pass: usize) -> u64 {
+pub(super) fn pass_seed(seed: u64, pass: usize) -> u64 {
     // SplitMix64 finaliser of the seed offset by the pass.
     let mut z = seed.wrapping_add((pass as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15));
     z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
@@ -142,6 +142,7 @@ mod kk_band;
 mod neighbourhood;
 mod nesting_repair;
 mod pass;
+mod pool_union;
 mod profile;
 mod reference;
 mod split;

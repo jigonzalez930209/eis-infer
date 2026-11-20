@@ -57,3 +57,29 @@ fn two_resistors_in_series_are_not_identifiable() {
     assert!(!flags[0] && !flags[1], "{flags:?}");
     assert!(flags[2] && flags[3], "{flags:?}");
 }
+
+#[test]
+fn a_determined_cpe_exponent_near_its_box_edge_is_identifiable() {
+    // n = 0.45 in the [0.4, 1] box: n / 2 lies outside it. The admissible
+    // values below n lie within the factor of two, so that side does not
+    // have to show a likelihood rise at 0.4 (0.05 away).
+    let flags = profile(
+        "R0-p(R1,CPE1)",
+        &[10.0, 200.0, 1e-3, 0.45],
+        &[(1.0, 1e3), (1.0, 1e5), (1e-9, 1.0), (0.4, 1.0)],
+    );
+    assert!(flags[3], "{flags:?}");
+}
+
+#[test]
+fn an_undetermined_cpe_exponent_stays_non_identifiable() {
+    // A negligible arc (R1 = 1 mOhm beside R0 = 10 Ohm) leaves n free. Only
+    // the side the box clamps is granted; 2 n lies inside the box and must
+    // still show a likelihood rise, which it does not.
+    let flags = profile(
+        "R0-p(R1,CPE1)",
+        &[10.0, 1e-3, 1e-3, 0.45],
+        &[(1.0, 1e3), (1e-4, 1e5), (1e-9, 1.0), (0.4, 1.0)],
+    );
+    assert!(!flags[3], "{flags:?}");
+}

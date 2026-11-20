@@ -48,6 +48,7 @@ fn main() -> anyhow::Result<()> {
             neighbour_starts,
             neighbour_rounds,
             consensus_passes,
+            search_passes,
             start_strategy,
             seed,
             derived_seeds,
@@ -175,6 +176,10 @@ fn main() -> anyhow::Result<()> {
             if let Some(value) = consensus_passes {
                 anyhow::ensure!(value > 0, "consensus-passes must be greater than zero");
                 config.consensus_passes = value;
+            }
+            if let Some(value) = search_passes {
+                anyhow::ensure!(value > 0, "search-passes must be greater than zero");
+                config.search_passes = value;
             }
             if let Some(strategy) = start_strategy {
                 config.fitting.start_strategy = strategy.into();

@@ -24,10 +24,11 @@ pub(super) fn analyze_pass(
     // consistent band (`kk_band`), and the report records the cut.
     let full_kk = lin_kk(&imported.spectrum, &config.kk)?;
     let band = kk_band::consistent_band(imported, &full_kk, &config.kk)?;
-    let (imported, lin_kk) = match &band {
+    let (imported, mut lin_kk) = match &band {
         Some(band) => (&band.imported, band.report.clone()),
         None => (imported, full_kk),
     };
+    accuracy::measured_at_declared_accuracy(&mut lin_kk, config.instrument_accuracy);
     let prepared = config
         .split
         .as_ref()
@@ -68,7 +69,8 @@ pub(super) fn analyze_pass(
         // The declared accuracy is a floor on the per-component relative
         // residual (the RSS sums both components of each point).
         let accuracy = config.accuracy_floor / std::f64::consts::SQRT_2;
-        adjusted.fitting.ranking_floor_relative = adjusted.fitting.ranking_floor_relative.max(accuracy);
+        adjusted.fitting.ranking_floor_relative =
+            adjusted.fitting.ranking_floor_relative.max(accuracy);
         adjusted.fitting.effective_fraction = effective_fraction;
         adjusted.fitting.nominal_small_sample = config.nominal_small_sample;
         adjusted_config = adjusted;
@@ -121,19 +123,34 @@ pub(super) fn analyze_pass(
             spectrum_id: &imported.provenance.file_name,
             config,
         };
-        let warm = vec![Vec::new(); generated.len()];
-        // Candidates are independent: they are fitted in parallel.
-        pool.fit_and_extend(&context, generated, warm);
-        if config.nesting_repair {
-            let surviving = pool.repair_nesting(&context);
-            pool.warnings
-                .extend(surviving.into_iter().map(|(outer, inner)| {
-                    format!("nesting inversion: '{outer}' fits worse than its submodel '{inner}'")
-                }));
-        }
-        if config.neighbour_search && config.candidates.is_empty() {
-            pool.explore_neighbourhood(&context);
-        }
+        let library = generated.len();
+        let neighbourhood = config.neighbour_search && config.candidates.is_empty();
+        pool = if config.search_passes <= 1 {
+            let mut pool = search_pool(&context, generated);
+            if neighbourhood {
+                pool.keep_evidenced_neighbours(library);
+            }
+            pool
+        } else {
+            let passes = (0..config.search_passes)
+                .map(|pass| {
+                    let mut adjusted = config.clone();
+                    if pass > 0 {
+                        adjusted.fitting.seed = super::pass_seed(config.fitting.seed, pass);
+                    }
+                    let context = FitContext {
+                        config: &adjusted,
+                        ..context
+                    };
+                    search_pool(&context, generated.clone())
+                })
+                .collect::<Vec<_>>();
+            let (mut pool, library) = FitPool::union(passes, library);
+            if neighbourhood {
+                pool.keep_evidenced_neighbours(library);
+            }
+            pool
+        };
         if config.candidates.is_empty()
             && accuracy::resolves_below_accuracy(&lin_kk, config.accuracy_rule())
         {
@@ -439,4 +456,27 @@ pub(super) fn analyze_pass(
         ));
     }
     Ok(report)
+}
+
+/// One search over the library: the library fits, the nesting repair and,
+/// when enabled, the neighbourhood rounds. The neighbours stay unfiltered:
+/// the caller keeps those with evidence over the library once the pool is
+/// final (merged over passes or not).
+fn search_pool(context: &FitContext<'_>, generated: Vec<Candidate>) -> FitPool {
+    let config = context.config;
+    let mut pool = FitPool::default();
+    let warm = vec![Vec::new(); generated.len()];
+    // Candidates are independent: they are fitted in parallel.
+    pool.fit_and_extend(context, generated, warm);
+    if config.nesting_repair {
+        let surviving = pool.repair_nesting(context);
+        pool.warnings
+            .extend(surviving.into_iter().map(|(outer, inner)| {
+                format!("nesting inversion: '{outer}' fits worse than its submodel '{inner}'")
+            }));
+    }
+    if config.neighbour_search && config.candidates.is_empty() {
+        pool.run_rounds(context);
+    }
+    pool
 }

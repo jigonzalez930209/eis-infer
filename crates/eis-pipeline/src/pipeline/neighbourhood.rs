@@ -103,14 +103,6 @@ impl Round {
 }
 
 impl FitPool {
-    /// Runs the neighbourhood search and keeps the neighbours with Akaike
-    /// evidence over the library.
-    pub fn explore_neighbourhood(&mut self, context: &FitContext<'_>) {
-        let library = self.candidates.len();
-        self.run_rounds(context);
-        self.keep_evidenced_neighbours(library);
-    }
-
     /// Keeps a neighbour only when its AICc beats the best library model by
     /// Akaike evidence ([`PARSIMONY_DELTA_AICC`]). A neighbour inside the
     /// tie of the library answer changes nothing but the stability: which
@@ -146,7 +138,7 @@ impl FitPool {
     /// [`crate::config::AnalysisConfig::neighbour_rounds`]
     /// rounds of at most [`BUDGET`] fits each; a round after the first runs
     /// only when a neighbour took the lead.
-    fn run_rounds(&mut self, context: &FitContext<'_>) {
+    pub(super) fn run_rounds(&mut self, context: &FitContext<'_>) {
         let mut explored: HashSet<String> = HashSet::new();
         let mut repaired: HashSet<usize> = HashSet::new();
         for _ in 0..context.config.neighbour_rounds {

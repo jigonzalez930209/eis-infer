@@ -22,6 +22,7 @@ fn ranked(rank: usize, canonical: &str, aicc: f64) -> RankedModel {
         weight: Some(1.0),
         certified: true,
         identifiable: true,
+        boundary_only: false,
         worst_relative_error: None,
         discarded: None,
         diffusion_elements: 0,

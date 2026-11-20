@@ -127,3 +127,48 @@ fn only_neighbours_with_evidence_over_the_library_are_kept() {
     assert_eq!(pool.fits.len(), 3);
     assert_eq!(pool.diagnostics.len(), 3);
 }
+
+fn pool(entries: &[(&str, Option<f64>)]) -> FitPool {
+    let mut pool = FitPool::default();
+    for &(code, rss) in entries {
+        pool.candidates.push(candidate(code));
+        pool.fits.push(rss.map(|rss| fit(code, 4, rss)));
+        pool.diagnostics.push(None);
+    }
+    pool
+}
+
+#[test]
+fn the_union_keeps_every_model_with_its_best_fit_over_the_passes() {
+    let first = pool(&[
+        ("R0-p(R1,CPE1)", Some(1.0)),
+        ("R0-p(R1,C1)-W1", None),
+        ("L0-R0-p(R1,CPE1)", Some(0.9)),
+    ]);
+    // The same library, a better fit of one entry, the other neighbour.
+    let second = pool(&[
+        ("R0-p(CPE1,R1)", Some(0.8)),
+        ("R0-p(R1,C1)-W1", Some(1.2)),
+        ("R0-p(R1,CPE1)-W1", Some(0.7)),
+    ]);
+    let (merged, library) = FitPool::union(vec![first, second], 2);
+    assert_eq!(library, 2);
+    let rows = merged
+        .candidates
+        .iter()
+        .zip(&merged.fits)
+        .map(|(c, f)| (c.circuit.code.as_str(), f.as_ref().map(|f| f.rss)))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        rows,
+        [
+            // The better fit carries its own candidate (commuted code).
+            ("R0-p(CPE1,R1)", Some(0.8)),
+            // A failed fit loses to any fit.
+            ("R0-p(R1,C1)-W1", Some(1.2)),
+            ("L0-R0-p(R1,CPE1)", Some(0.9)),
+            ("R0-p(R1,CPE1)-W1", Some(0.7)),
+        ]
+    );
+    assert_eq!(merged.diagnostics.len(), 4);
+}

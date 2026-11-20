@@ -19,6 +19,7 @@ fn entry(circuit: &str, parameters: usize, aicc: f64, rmse: f64) -> RankedCandid
         relative_rmse: rmse,
         converged: true,
         identifiable: true,
+        boundary_only: false,
         worst_relative_error: None,
         weight: 0.0,
         discarded: None,

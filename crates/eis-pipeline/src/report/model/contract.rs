@@ -131,6 +131,10 @@ pub struct RankedModel {
     pub weight: Option<f64>,
     pub certified: bool,
     pub identifiable: bool,
+    /// Not identifiable only through parameters on their box bounds
+    /// (`eis_fit::stats::RankedCandidate::boundary_only`).
+    #[serde(default)]
+    pub boundary_only: bool,
     /// Largest relative standard error among the parameters.
     #[serde(default)]
     pub worst_relative_error: Option<f64>,

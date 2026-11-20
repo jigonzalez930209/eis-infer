@@ -435,6 +435,15 @@ pub fn profile_identifiability(
     let n_scalar = 2 * spectrum.points.len();
     let sigma2 = nominal.rss / (n_scalar.saturating_sub(k)).max(1) as f64;
     let threshold = nominal.rss + 3.84 * sigma2;
+    let exponents = circuit
+        .elements()
+        .iter()
+        .flat_map(|element| element.kind.parameter_suffixes().iter())
+        .map(|suffix| *suffix == "n")
+        .collect::<Vec<_>>();
+    if exponents.len() != k {
+        return vec![false; k];
+    }
     let jobs = (0..k)
         .flat_map(|index| [(index, 1.0 / PROFILE_FACTOR), (index, PROFILE_FACTOR)])
         .collect::<Vec<_>>();
@@ -442,9 +451,19 @@ pub fn profile_identifiability(
         .par_iter()
         .map(|&(index, factor)| {
             let (lo, hi) = ranges[index];
-            let value = (params[index] * factor).clamp(lo, hi);
+            let target = params[index] * factor;
+            let value = target.clamp(lo, hi);
             if (value - params[index]).abs() <= 1e-12 * params[index].abs().max(1e-300) {
                 return false;
+            }
+            // A CPE exponent lives in a fixed box ([0.4, 1]) much narrower
+            // than a factor of two around most values: n / 2 or 2 n falls
+            // outside it, and a side tested at the box edge would ask for a
+            // determination within a few hundredths instead of the factor
+            // of two. The admissible values on that side lie within the
+            // factor of two by construction, so the side is determined.
+            if value != target && exponents[index] {
+                return true;
             }
             let mut fixed = vec![None; k];
             fixed[index] = Some(value);

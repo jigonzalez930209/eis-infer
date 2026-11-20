@@ -62,6 +62,7 @@ fn candidate_model(
         weight: finite(entry.weight),
         certified: entry.converged && entry.discarded.is_none(),
         identifiable: entry.identifiable,
+        boundary_only: entry.boundary_only,
         worst_relative_error: entry.worst_relative_error,
         discarded: entry.discarded.clone(),
         diffusion_elements: diffusion,

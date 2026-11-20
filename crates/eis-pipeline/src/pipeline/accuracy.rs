@@ -37,6 +37,29 @@ pub const RESOLUTION_FRACTION: f64 = 0.25;
 /// Submodels of the AICc winner fitted for the rule, at most.
 pub const SUBMODEL_LIMIT: usize = 96;
 
+/// A declared instrument accuracy says the spectrum was measured. Lin-KK
+/// calls a spectrum noise-free on two grounds: a residual below the scale no
+/// instrument reaches ([`eis_fit::kk::NOISE_FREE_RANKING_FLOOR`]), or a small
+/// residual still falling with the ladder. The second is also what a
+/// measurement far cleaner than the ladder's resolution looks like (a
+/// high-precision cell tester); asking a library circuit to reproduce such a
+/// spectrum to [`eis_fit::kk::NOISE_FREE_EXACT_FIT`] would contradict the
+/// declared instrument, so it is treated as measured. Returns true when the
+/// flag was cleared.
+pub fn measured_at_declared_accuracy(lin_kk: &mut KkReport, accuracy: f64) -> bool {
+    let measured = accuracy > 0.0
+        && lin_kk.noise_free
+        && lin_kk.relative_rms >= eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
+    if measured {
+        lin_kk.noise_free = false;
+        lin_kk.warnings.push(format!(
+            "Lin-KK residual {:.1e} still falls with the ladder, but the instrument accuracy is declared: the spectrum is treated as measured",
+            lin_kk.relative_rms
+        ));
+    }
+    measured
+}
+
 /// True when the measurement resolves structure below the instrument
 /// accuracy: it carries measurement noise, passes Lin-KK, and its Lin-KK
 /// residual is at most [`RESOLUTION_FRACTION`] of the accuracy.
