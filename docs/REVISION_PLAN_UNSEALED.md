@@ -458,3 +458,22 @@ ZARC), `R0-p(R1,C1)-CPE2` 14/24 (gana `R0-p(R1,CPE1)-p(R2,C2)`).
   `m9c` solo cambian 3 espectros S3 (0004 recuperado Valid, 0069 correcto
   Qualified → Valid, 0254 fuera de biblioteca sigue Qualified). M9 sin
   cambios frente a `m9c` (212 y 210). Veredicto: promote.
+
+#### M9: qué queda (motor `b32ff53`)
+
+Clasificación de los fallos top-1: "ambiguo" = la verdad está en el pool y
+no gana al elegido por más de ΔAICc 2; el resto es error real.
+
+| panel | top-1 | ambiguos | errores reales |
+| --- | --- | --- | --- |
+| a | 210/240 | 5 | 25: 24 Foster/Cauer `R0-p(C1,R1-p(R2,C2))` (misma impedancia para todo conjunto de parámetros; no se propone a propósito, ver `candidates.rs`) y 1 |
+| b | 212/240 | 20 | 8: 5 de tres ZARC con el tercer arco fuera de la ventana, 3 por la ventana de parsimonia (ΔAICc 4.5–7.5) |
+
+- El generador de tres ZARC divide `f1` (10 Hz–5 kHz) dos veces por 30–300:
+  el tercer arco cae hasta ~1e-4 Hz, fuera de la ventana medida (0.1 Hz). Esos
+  espectros no tienen la verdad identificable en ningún motor. Se deja el
+  banco como está (cambiarlo movería las semillas de las familias siguientes).
+- Los ambiguos son serie frente a anidado con CPE y CPE de n ≈ 0.9 frente a C
+  ideal en el arco intermedio (RMSE igual a 4 cifras; la verdad suele ser no
+  identificable). No son fallos del motor que se puedan corregir sin datos.
+- M9 queda cerrado: no hay más huecos de biblioteca en los 20 circuitos.
