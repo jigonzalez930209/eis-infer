@@ -364,9 +364,25 @@ fn a_declared_instrument_accuracy_keeps_a_clean_measurement_measured() {
     report.noise_free = true;
     report.relative_rms = 2e-4;
     let mut undeclared = report.clone();
-    assert!(!measured_at_declared_accuracy(&mut undeclared, 0.0));
+    assert!(!measured_at_declared_accuracy(
+        &mut undeclared,
+        0.0,
+        Some(2e-4)
+    ));
     assert!(undeclared.noise_free);
-    assert!(measured_at_declared_accuracy(&mut report, 0.003));
+    // A ladder-level stochastic error is a model-generated spectrum.
+    let mut exact = report.clone();
+    assert!(!measured_at_declared_accuracy(
+        &mut exact,
+        0.003,
+        Some(4e-6)
+    ));
+    assert!(exact.noise_free);
+    assert!(measured_at_declared_accuracy(
+        &mut report,
+        0.003,
+        Some(2e-4)
+    ));
     assert!(!report.noise_free);
 }
 
@@ -376,6 +392,68 @@ fn a_residual_no_instrument_reaches_stays_noise_free() {
     let mut report = kk_report("pass");
     report.noise_free = true;
     report.relative_rms = 1e-7;
-    assert!(!measured_at_declared_accuracy(&mut report, 0.003));
+    assert!(!measured_at_declared_accuracy(
+        &mut report,
+        0.003,
+        Some(2e-4)
+    ));
     assert!(report.noise_free);
+}
+
+fn band(structured: f64) -> eis_fit::kk::ErrorBand {
+    eis_fit::kk::ErrorBand {
+        stochastic: 1e-4,
+        structured,
+        rms: structured,
+    }
+}
+
+/// A report with correlated residuals whose structured error is `low` in the
+/// low band and 0.001 elsewhere.
+fn correlated_report(low: f64) -> KkReport {
+    let mut report = kk_report("pass");
+    report.noise_free = false;
+    report.sweep_drift = false;
+    report.residual_runs_z = Some(-4.0);
+    report.error_profile = Some(eis_fit::kk::ErrorProfile {
+        model_parameters: 10,
+        stochastic: 1e-4,
+        structured: 0.001_f64.max(low),
+        high: band(0.001),
+        mid: band(0.001),
+        low: band(low),
+        points: Vec::new(),
+    });
+    report
+}
+
+#[test]
+fn correlated_bias_below_the_declared_accuracy_is_sub_instrument() {
+    use eis_fit::kk::KkValidity;
+    let report = correlated_report(0.002);
+    assert_eq!(
+        KkValidity::grade(&report, 0.003),
+        KkValidity::SubInstrumentBias
+    );
+    // No accuracy declared (model-generated data): the correlation stands.
+    assert_eq!(KkValidity::grade(&report, 0.0), KkValidity::Correlated);
+    // One band above the accuracy is enough to keep it correlated.
+    assert_eq!(
+        KkValidity::grade(&correlated_report(0.005), 0.003),
+        KkValidity::Correlated
+    );
+}
+
+#[test]
+fn the_validity_grade_orders_inconsistency_first() {
+    use eis_fit::kk::KkValidity;
+    let mut report = correlated_report(0.002);
+    report.status = "fail".to_string();
+    assert_eq!(KkValidity::grade(&report, 0.003), KkValidity::Inconsistent);
+    let mut report = correlated_report(0.002);
+    report.residual_runs_z = Some(0.5);
+    assert_eq!(KkValidity::grade(&report, 0.003), KkValidity::Independent);
+    let mut report = correlated_report(0.002);
+    report.noise_free = true;
+    assert_eq!(KkValidity::grade(&report, 0.003), KkValidity::NoiseFree);
 }

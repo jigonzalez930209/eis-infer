@@ -276,6 +276,7 @@ impl FitPool {
                 tolerance,
                 reductions_only: !full,
                 extended: context.config.extended_diffusion,
+                anomalous_inductor: context.config.anomalous_inductor,
             };
             for neighbour in neighbours(&parent_circuit, &values, &frequencies, options) {
                 if round.len() >= BUDGET {

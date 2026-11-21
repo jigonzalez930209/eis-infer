@@ -27,7 +27,11 @@ fn main() -> anyhow::Result<()> {
     let mut reader = csv::Reader::from_path(bank.join("truth.csv"))?;
     let headers = reader.headers()?.clone();
     let column = |name: &str| headers.iter().position(|h| h == name);
-    let (id_col, expr_col, par_col) = (column("id").unwrap_or(0), column("expression"), column("parameters"));
+    let (id_col, expr_col, par_col) = (
+        column("id").unwrap_or(0),
+        column("expression"),
+        column("parameters"),
+    );
     let analysis = AnalysisConfig::default();
     let kk = KkConfig::default();
     println!("id,true,true_hi,true_mid,true_lo,full,full_hi,full_mid,full_lo,half,schoen_ladder,structured_full,model_params");
@@ -35,20 +39,23 @@ fn main() -> anyhow::Result<()> {
         let record = record?;
         let id = &record[id_col];
         let path = bank.join("spectra").join(format!("{id}.csv"));
-        let Ok(imported) = load_imported(&path, &analysis) else { continue };
+        let Ok(imported) = load_imported(&path, &analysis) else {
+            continue;
+        };
         let spectrum = &imported.spectrum;
         let mut points = spectrum.points.clone();
         points.sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));
         let n = points.len();
         // True per-component relative errors, by band.
-        let truth = expr_col
-            .zip(par_col)
-            .and_then(|(e, p)| {
-                let circuit: Circuit = record[e].parse().ok()?;
-                let params: Vec<f64> = serde_json::from_str(&record[p]).ok()?;
-                Some((circuit, params))
-            });
-        let (lo, hi) = (points[0].frequency_hz.log10(), points[n - 1].frequency_hz.log10());
+        let truth = expr_col.zip(par_col).and_then(|(e, p)| {
+            let circuit: Circuit = record[e].parse().ok()?;
+            let params: Vec<f64> = serde_json::from_str(&record[p]).ok()?;
+            Some((circuit, params))
+        });
+        let (lo, hi) = (
+            points[0].frequency_hz.log10(),
+            points[n - 1].frequency_hz.log10(),
+        );
         let band = |f: f64| (((f.log10() - lo) / (hi - lo) * 3.0) as usize).min(2);
         let mut errors: [Vec<f64>; 4] = Default::default();
         if let Some((circuit, params)) = &truth {
@@ -68,11 +75,18 @@ fn main() -> anyhow::Result<()> {
         let Some(schoen) = schoen else { continue };
         println!(
             "{id},{},{},{},{},{},{},{},{},{},{},{},{}",
-            rms(&errors[3]), rms(&errors[2]), rms(&errors[1]), rms(&errors[0]),
-            schoen.stochastic, schoen.high.stochastic, schoen.mid.stochastic, schoen.low.stochastic,
+            rms(&errors[3]),
+            rms(&errors[2]),
+            rms(&errors[1]),
+            rms(&errors[0]),
+            schoen.stochastic,
+            schoen.high.stochastic,
+            schoen.mid.stochastic,
+            schoen.low.stochastic,
             half.map_or(f64::NAN, |p| p.stochastic),
             full.map_or(f64::NAN, |p| p.stochastic),
-            schoen.structured, schoen.model_parameters,
+            schoen.structured,
+            schoen.model_parameters,
         );
     }
     Ok(())

@@ -29,7 +29,7 @@ use serde::{Deserialize, Serialize};
 
 pub use crate::weighting::Weighting;
 pub use error_profile::{error_profile, interpolate_log, ErrorBand, ErrorProfile, SIGMA_FLOOR};
-pub use report::{BandCut, KkConfig, KkPoint, KkReport};
+pub use report::{BandCut, KkConfig, KkPoint, KkReport, KkValidity};
 
 /// Lin-KK residual below which a spectrum is exact to the ladder: no
 /// instrument reaches a relative noise of 1e-5.
@@ -76,14 +76,21 @@ pub fn kk_error_profile(
     let n = points.len();
     let terms = match terms {
         Some(terms) => terms,
-        None if config.schoenleber_max_terms > 0 => schoenleber(&frequencies, &impedances, config)?.0,
+        None if config.schoenleber_max_terms > 0 => {
+            schoenleber(&frequencies, &impedances, config)?.0
+        }
         None => n / 2,
     }
     .clamp(1, n.max(1));
     let fitted = fit(&frequencies, &impedances, terms, config)?;
     let parameters =
         1 + terms + usize::from(config.with_inductance) + usize::from(config.with_capacitance);
-    Ok(error_profile(&frequencies, &impedances, &fitted, parameters))
+    Ok(error_profile(
+        &frequencies,
+        &impedances,
+        &fitted,
+        parameters,
+    ))
 }
 
 /// True when the spectrum carries no measurement noise.
@@ -389,5 +396,7 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
         sweep_drift,
         full_spectrum_status: None,
         band_cut: None,
+        error_profile: None,
+        validity: None,
     })
 }

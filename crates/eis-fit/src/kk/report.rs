@@ -179,6 +179,72 @@ pub struct KkReport {
     /// The edge cut that produced the consistent band.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub band_cut: Option<BandCut>,
+    /// The residuals decomposed into stochastic error and structured
+    /// deviation, globally and per band (`kk_error_profile`); set by the
+    /// pipeline on a spectrum that carries measurement noise.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub error_profile: Option<ErrorProfile>,
+    /// Graded validity of the measurement ([`KkValidity::grade`]); set by
+    /// the pipeline, which knows the declared instrument accuracy.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub validity: Option<KkValidity>,
+}
+
+/// How far the measurement can be trusted, from the Lin-KK verdict, the
+/// serial correlation of its residuals and the structured part of its error
+/// profile against the declared instrument accuracy.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum KkValidity {
+    /// Kramers–Kronig inconsistent (`fail`) or changed during the sweep.
+    Inconsistent,
+    /// Model-generated: the residual is at the ladder-approximation level.
+    NoiseFree,
+    /// The residuals look like independent noise.
+    Independent,
+    /// The residuals are serially correlated, but their structured part is
+    /// below the declared instrument accuracy in every band: a systematic
+    /// error the instrument does not vouch against, not a property of the
+    /// cell that a circuit ranking could resolve.
+    SubInstrumentBias,
+    /// Serially correlated residuals with structure above the declared
+    /// accuracy (or no accuracy declared).
+    Correlated,
+}
+
+impl KkValidity {
+    /// Grades a report; `accuracy` is the declared relative accuracy of the
+    /// instrument (0: none declared).
+    pub fn grade(report: &KkReport, accuracy: f64) -> Self {
+        if report.status == "fail" || report.sweep_drift {
+            return Self::Inconsistent;
+        }
+        if report.noise_free {
+            return Self::NoiseFree;
+        }
+        if report
+            .residual_runs_z
+            .is_none_or(|z| z >= STRUCTURED_RUNS_Z)
+        {
+            return Self::Independent;
+        }
+        let below_accuracy = accuracy > 0.0
+            && report.error_profile.as_ref().is_some_and(|profile| {
+                [
+                    profile.structured,
+                    profile.high.structured,
+                    profile.mid.structured,
+                    profile.low.structured,
+                ]
+                .into_iter()
+                .all(|structured| structured <= accuracy)
+            });
+        if below_accuracy {
+            Self::SubInstrumentBias
+        } else {
+            Self::Correlated
+        }
+    }
 }
 
 /// Points removed from one edge to reach a Kramers–Kronig-consistent band.

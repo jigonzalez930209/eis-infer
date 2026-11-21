@@ -27,6 +27,7 @@ fn moves(
         tolerance: TOLERANCE,
         reductions_only,
         extended,
+        anomalous_inductor: true,
     };
     all_neighbours(parent, values, &band(), options)
 }
@@ -216,4 +217,20 @@ fn the_extended_elements_are_opt_in() {
     find(&default, "R0-p(R1,CPE1)-Ws1");
     let extended = moves(&parent, &params, false, true);
     find(&extended, "R0-p(R1,CPE1)-Wog1");
+}
+
+#[test]
+fn the_constant_phase_inductance_is_proposed_only_when_enabled() {
+    let parent = parse("L1-R0-p(R1,C1)");
+    let values = [1e-6, 0.1, 1.0, 1e-3];
+    let options = |anomalous_inductor| MoveOptions {
+        tolerance: TOLERANCE,
+        reductions_only: false,
+        extended: false,
+        anomalous_inductor,
+    };
+    let with = all_neighbours(&parent, &values, &band(), options(true));
+    let without = all_neighbours(&parent, &values, &band(), options(false));
+    assert!(with.iter().any(|n| n.code.contains("La")));
+    assert!(!without.iter().any(|n| n.code.contains("La")));
 }

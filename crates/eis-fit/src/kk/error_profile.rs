@@ -185,12 +185,13 @@ pub fn error_profile(
             .iter()
             .rposition(|&f| band_of(f) == index)
             .map_or(start, |last| last + 1);
-        let stochastic_band = difference_scale(&re, &im, start..end)
-            .map_or(stochastic, floor);
+        let stochastic_band = difference_scale(&re, &im, start..end).map_or(stochastic, floor);
         let rms = component_rms(&re, &im, start..end) * correction;
         ErrorBand {
             stochastic: stochastic_band,
-            structured: (rms * rms - stochastic_band * stochastic_band).max(0.0).sqrt(),
+            structured: (rms * rms - stochastic_band * stochastic_band)
+                .max(0.0)
+                .sqrt(),
             rms,
         }
     };
@@ -205,7 +206,9 @@ pub fn error_profile(
     Some(ErrorProfile {
         model_parameters,
         stochastic,
-        structured: (rms_all * rms_all - stochastic * stochastic).max(0.0).sqrt(),
+        structured: (rms_all * rms_all - stochastic * stochastic)
+            .max(0.0)
+            .sqrt(),
         low: band(0),
         mid: band(1),
         high: band(2),
@@ -264,7 +267,10 @@ mod tests {
     fn stochastic_error_is_recovered() {
         let (f, z, fit) = data(|_| 0.005, |_| 0.0, 1);
         let profile = error_profile(&f, &z, &fit, 0).unwrap();
-        assert!((profile.stochastic / 0.005 - 1.0).abs() < 0.15, "{profile:?}");
+        assert!(
+            (profile.stochastic / 0.005 - 1.0).abs() < 0.15,
+            "{profile:?}"
+        );
         assert!(profile.structured < 0.5 * profile.stochastic, "{profile:?}");
     }
 
@@ -272,7 +278,10 @@ mod tests {
     fn smooth_bias_is_structured_not_stochastic() {
         let (f, z, fit) = data(|_| 0.001, |f| 0.01 * (f.log10() / 2.0).sin(), 2);
         let profile = error_profile(&f, &z, &fit, 0).unwrap();
-        assert!((profile.stochastic / 0.001 - 1.0).abs() < 0.2, "{profile:?}");
+        assert!(
+            (profile.stochastic / 0.001 - 1.0).abs() < 0.2,
+            "{profile:?}"
+        );
         assert!(profile.structured > 3.0 * profile.stochastic, "{profile:?}");
     }
 
@@ -281,7 +290,10 @@ mod tests {
         // Noisy high band, quiet low band.
         let (f, z, fit) = data(|f| if f > 1e3 { 0.01 } else { 0.001 }, |_| 0.0, 3);
         let profile = error_profile(&f, &z, &fit, 0).unwrap();
-        assert!(profile.high.stochastic > 5.0 * profile.low.stochastic, "{profile:?}");
+        assert!(
+            profile.high.stochastic > 5.0 * profile.low.stochastic,
+            "{profile:?}"
+        );
         assert!(profile.sigma_at(1e4) > 5.0 * profile.sigma_at(1e-1));
     }
 

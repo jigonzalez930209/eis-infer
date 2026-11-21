@@ -58,6 +58,7 @@ fn main() -> anyhow::Result<()> {
             no_neighbours,
             candidates,
             extended_diffusion,
+            no_anomalous_inductor,
             no_ideal_variants,
             accuracy_floor,
             no_nesting_repair,
@@ -206,6 +207,7 @@ fn main() -> anyhow::Result<()> {
             config.neighbour_search = !no_neighbours;
             config.candidates = candidates.unwrap_or_default();
             config.extended_diffusion = extended_diffusion;
+            config.anomalous_inductor = !no_anomalous_inductor;
             config.ideal_variants = !no_ideal_variants;
             if let Some(value) = accuracy_floor {
                 config.accuracy_floor = value;

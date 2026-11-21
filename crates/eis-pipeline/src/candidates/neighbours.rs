@@ -49,6 +49,8 @@ pub struct MoveOptions {
     /// Allow the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`) as replacements.
     pub extended: bool,
+    /// Allow the constant-phase inductance `La` as the replacement of `L`.
+    pub anomalous_inductor: bool,
 }
 
 /// One neighbour of a fitted circuit.
@@ -81,6 +83,7 @@ pub fn neighbours(
         tolerance,
         reductions_only,
         extended,
+        anomalous_inductor,
     } = options;
     let Some(fitted) = values_by_name(parent, values) else {
         return Vec::new();
@@ -122,6 +125,7 @@ pub fn neighbours(
         for target in replacements(element.kind)
             .into_iter()
             .filter(|kind| extended || !kind.is_extended())
+            .filter(|kind| anomalous_inductor || *kind != ElementKind::InductorAnomalous)
         {
             if reductions_only && target.param_count() >= element.kind.param_count() {
                 continue;
@@ -141,8 +145,10 @@ pub fn neighbours(
     // Removals: a series inductance or diffusion element, one branch of a
     // parallel group (`p(R1,C1)` → `C1`, the blocking limit) or a whole arc.
     for (index, element) in elements.iter().enumerate() {
-        let removable = matches!(element.kind, ElementKind::L | ElementKind::InductorAnomalous)
-            || element.kind.is_diffusion()
+        let removable = matches!(
+            element.kind,
+            ElementKind::L | ElementKind::InductorAnomalous
+        ) || element.kind.is_diffusion()
             || leaf_in_parallel(&parent.root, index);
         if removable {
             emit(

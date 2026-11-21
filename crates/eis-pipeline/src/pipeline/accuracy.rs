@@ -34,6 +34,14 @@ pub const DEFAULT_INSTRUMENT_ACCURACY: f64 = 0.003;
 /// cannot vouch for.
 pub const RESOLUTION_FRACTION: f64 = 0.25;
 
+/// Smallest stochastic error (per component, fraction of |Z|, from the
+/// Lin-KK error profile) of a measured spectrum. A model-generated spectrum
+/// whose residual still falls with the ladder has a stochastic error at the
+/// ladder's level: at most 3.7e-5 on the 52 exact spectra of test 3, against
+/// at least 1.3e-4 on 268 clean measured spectra (mustafa Hioki, galeotti,
+/// buchicchio). The floor is the log-midpoint of the two.
+pub const MEASURED_STOCHASTIC_FLOOR: f64 = 7e-5;
+
 /// Submodels of the AICc winner fitted for the rule, at most.
 pub const SUBMODEL_LIMIT: usize = 96;
 
@@ -44,12 +52,20 @@ pub const SUBMODEL_LIMIT: usize = 96;
 /// measurement far cleaner than the ladder's resolution looks like (a
 /// high-precision cell tester); asking a library circuit to reproduce such a
 /// spectrum to [`eis_fit::kk::NOISE_FREE_EXACT_FIT`] would contradict the
-/// declared instrument, so it is treated as measured. Returns true when the
-/// flag was cleared.
-pub fn measured_at_declared_accuracy(lin_kk: &mut KkReport, accuracy: f64) -> bool {
+/// declared instrument, so it is treated as measured, provided the residuals
+/// carry stochastic error a measurement has (`stochastic`, from the Lin-KK
+/// error profile, at least [`MEASURED_STOCHASTIC_FLOOR`]): an exact,
+/// model-generated spectrum keeps its flag even under a declared accuracy.
+/// Returns true when the flag was cleared.
+pub fn measured_at_declared_accuracy(
+    lin_kk: &mut KkReport,
+    accuracy: f64,
+    stochastic: Option<f64>,
+) -> bool {
     let measured = accuracy > 0.0
         && lin_kk.noise_free
-        && lin_kk.relative_rms >= eis_fit::kk::NOISE_FREE_RANKING_FLOOR;
+        && lin_kk.relative_rms >= eis_fit::kk::NOISE_FREE_RANKING_FLOOR
+        && stochastic.is_some_and(|sigma| sigma >= MEASURED_STOCHASTIC_FLOOR);
     if measured {
         lin_kk.noise_free = false;
         lin_kk.warnings.push(format!(

@@ -3,8 +3,8 @@
 mod options;
 
 pub(crate) use options::{
-    AccuracyPartsArg, ArtifactMode, DrtMethodArg, EffectiveSampleArg, ErrorModelArg, Mode, SeedPanelArg,
-    SplitSchemeArg, StartStrategyArg, WeightingArg,
+    AccuracyPartsArg, ArtifactMode, DrtMethodArg, EffectiveSampleArg, ErrorModelArg, Mode,
+    SeedPanelArg, SplitSchemeArg, StartStrategyArg, WeightingArg,
 };
 
 use clap::{Parser, Subcommand};
@@ -195,6 +195,10 @@ pub(crate) enum Cmd {
         /// Enable the extended distributed elements (Wog, Wsg, Gf, Gs, Wsph).
         #[arg(long, default_value_t = false)]
         extended_diffusion: bool,
+        /// Do not propose the constant-phase inductance `La` in the
+        /// neighbourhood (reproduces the library without it).
+        #[arg(long, default_value_t = false)]
+        no_anomalous_inductor: bool,
         /// Do not propose the ideal-capacitor networks beside their CPE forms
         /// (reproduces the released engine's library).
         #[arg(long, default_value_t = false)]
@@ -210,8 +214,9 @@ pub(crate) enum Cmd {
         /// Select at instrument accuracy: on a measured spectrum far cleaner
         /// than the instrument's relative accuracy (fraction of |Z|),
         /// structure that changes the impedance by less is not attributed to
-        /// the cell. Off by default; the bare flag uses 0.003, a value is given
-        /// as `--instrument-accuracy=0.002`.
+        /// the cell. On by default at 0.003 (a declaration about measured
+        /// data: use `--instrument-accuracy=0` for model-generated spectra); a
+        /// value is given as `--instrument-accuracy=0.002`.
         #[arg(long, num_args = 0..=1, require_equals = true, default_missing_value = "0.003")]
         instrument_accuracy: Option<f64>,
         /// Ablation of the instrument-accuracy mode: run only its selection

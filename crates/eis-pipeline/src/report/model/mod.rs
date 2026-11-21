@@ -149,13 +149,16 @@ impl ResultSchema {
         schema.decision.data_valid = Some(data_valid);
         // The information criterion assumes independent errors. Serially
         // correlated residuals (the Lin-KK runs test, on a spectrum that
-        // carries noise) leave its ranking overconfident.
+        // carries noise) leave its ranking overconfident, unless their
+        // structured part is below the declared instrument accuracy (graded
+        // validity `sub_instrument_bias`).
         schema.decision.residuals_independent = Some(
             report.lin_kk.noise_free
                 || report
                     .lin_kk
                     .residual_runs_z
-                    .is_none_or(|z| z >= eis_fit::kk::STRUCTURED_RUNS_Z),
+                    .is_none_or(|z| z >= eis_fit::kk::STRUCTURED_RUNS_Z)
+                || report.lin_kk.validity == Some(eis_fit::kk::KkValidity::SubInstrumentBias),
         );
         schema.decision.effective_max_relative_rmse = Some(absolute_limit);
         if let Some(selection) = &report.accuracy_selection {

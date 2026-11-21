@@ -143,8 +143,9 @@ pub struct AnalysisConfig {
     /// resolve but that changes the impedance by less than this fraction is
     /// not attributed to the cell: the simplest submodel of the AICc winner
     /// that fits within it is selected (`pipeline::accuracy`), and the ideal
-    /// two-arc network is always proposed. 0 (the default) disables both and
-    /// is not serialised, so the default configuration hash is unchanged.
+    /// two-arc network is always proposed. The default is 0.003; 0 disables
+    /// both. A stored configuration without the field predates the default
+    /// and reads as 0 (off), so old run manifests reproduce.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub instrument_accuracy: f64,
     /// Which of the mode's two interventions run, for an ablation: the
@@ -158,6 +159,11 @@ pub struct AnalysisConfig {
     /// default: the default engine works with `W`, `Wo`, `Ws` and `G`.
     #[serde(default, skip_serializing_if = "is_false")]
     pub extended_diffusion: bool,
+    /// Let the neighbourhood replace an inductance `L` by the constant-phase
+    /// inductance `La` (`Z = L (jω)^n`). On by default; off reproduces the
+    /// library without `La` (not serialised when on).
+    #[serde(default = "default_true", skip_serializing_if = "is_true")]
+    pub anomalous_inductor: bool,
     /// Propose the ideal-capacitor networks beside their CPE forms
     /// (`crate::candidates::CandidateOptions::ideal_variants`). On by default
     /// since the unsealed revision; off reproduces the released engine.
@@ -254,6 +260,7 @@ impl AnalysisConfig {
             search_passes: default_search_passes(),
             candidates: Vec::new(),
             extended_diffusion: false,
+            anomalous_inductor: true,
             ideal_variants: true,
             accuracy_floor: 0.0,
             nesting_repair: true,
@@ -262,7 +269,7 @@ impl AnalysisConfig {
             effective_fraction_floor: default_effective_fraction_floor(),
             nominal_small_sample: true,
             profile_primary: true,
-            instrument_accuracy: 0.0,
+            instrument_accuracy: 0.003,
             accuracy_parts: AccuracyParts::Both,
             max_elements: 10,
             disabled_sources: Vec::new(),
@@ -314,6 +321,10 @@ fn is_zero(value: &f64) -> bool {
 
 fn is_false(value: &bool) -> bool {
     !*value
+}
+
+fn is_true(value: &bool) -> bool {
+    *value
 }
 
 fn default_neighbour_starts() -> usize {

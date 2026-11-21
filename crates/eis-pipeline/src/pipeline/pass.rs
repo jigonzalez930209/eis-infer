@@ -28,7 +28,24 @@ pub(super) fn analyze_pass(
         Some(band) => (&band.imported, band.report.clone()),
         None => (imported, full_kk),
     };
-    accuracy::measured_at_declared_accuracy(&mut lin_kk, config.instrument_accuracy);
+    // The Lin-KK error profile separates the stochastic error of the
+    // residuals from their structured deviation. It decides whether a
+    // decaying residual is a measurement, is reported (never on a spectrum
+    // without measurement noise: its residual measures the ladder), grades
+    // the measurement against the declared instrument accuracy, and enters
+    // the fit only under a non-proportional error model.
+    let profile =
+        eis_fit::kk::kk_error_profile(&imported.spectrum, &config.kk, Some(lin_kk.terms))?;
+    accuracy::measured_at_declared_accuracy(
+        &mut lin_kk,
+        config.instrument_accuracy,
+        profile.as_ref().map(|profile| profile.stochastic),
+    );
+    lin_kk.error_profile = profile.filter(|_| !lin_kk.noise_free);
+    lin_kk.validity = Some(eis_fit::kk::KkValidity::grade(
+        &lin_kk,
+        config.instrument_accuracy,
+    ));
     let prepared = config
         .split
         .as_ref()
@@ -60,15 +77,10 @@ pub(super) fn analyze_pass(
     .map_or(1.0, |fraction| {
         fraction.max(config.effective_fraction_floor).min(1.0)
     });
-    // The error model from the Lin-KK error profile (never on a spectrum
-    // without measurement noise: its residual measures the ladder).
-    let error_profile = if config.error_model == crate::config::ErrorModel::Proportional
-        || lin_kk.noise_free
-    {
-        None
-    } else {
-        eis_fit::kk::kk_error_profile(&imported.spectrum, &config.kk, Some(lin_kk.terms))?
-    };
+    let error_profile = lin_kk
+        .error_profile
+        .clone()
+        .filter(|_| config.error_model != crate::config::ErrorModel::Proportional);
     let profile_warning = error_profile.as_ref().map(|profile| {
         format!(
             "error profile: stochastic {:.3} % (high {:.3}, mid {:.3}, low {:.3}), structured {:.3} % (high {:.3}, mid {:.3}, low {:.3}), per component of |Z|",
