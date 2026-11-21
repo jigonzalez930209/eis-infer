@@ -347,7 +347,23 @@ reservados excluidos, 0 errores, Lin-KK fail 2 662 (antes 2 702).
   `R0-Ws1` propio ajusta a 3e-4, otra parametrización de Ws; eis-gpt viene
   en float32, piso de redondeo ~6e-8 > 1e-8).
 
-Siguiente: P1 (rehacer las campañas del paper con el default nuevo).
+Sonda del umbral exacto (`0b8483e`, quick, muestra aleatoria no reservada;
+mejor `relative_rmse` del top-5 en espectros `noise_free`):
+
+| banco | n | ≤1e-8 | ≤1e-7 | ≤1e-6 | ≤1e-5 | ≤1e-4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| batterydev-all | 232 | 74 | 97 | 124 | 144 | 181 |
+| eis-gpt (float32) | 158 | 0 | 6 | 32 | 48 | 90 |
+
+La distribución es continua, sin un salto en el piso de redondeo: subir el
+umbral a ~1e-7 (piso float32) movería ~10 % de BatteryDEV y casi nada de
+eis-gpt. Decisión pendiente del autor.
+
+Velocidad: `91d31ee` + `0b8483e`, −22 % CPU con reportes idénticos bit a
+bit (`scripts/revision/ident_check.py`).
+
+Siguiente: P1 (rehacer las campañas del paper con el default nuevo), tras
+congelar el motor y E3.
 
 ### 8.7 Datos de las corridas (`docs/run-results/2026-11-20/`)
 
