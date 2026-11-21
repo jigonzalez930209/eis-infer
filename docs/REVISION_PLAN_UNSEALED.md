@@ -408,3 +408,26 @@ reparametrización).
   donde ahora gana la forma clásica, en estados no resueltos. ST3: 40/60
   estables en ambos (0 ganados, 0 perdidos; `cand4` 40 vs `final1` 42, p_worse
   0.34). Veredicto completo de la fast suite: promote.
+
+#### M9b: panel b, Warburg semi-infinito en serie y recubrimiento de dos constantes
+
+Panel b (`--panel b`, otras 10 familias × 24, misma generación). Con `48fa9e4`:
+top-1 168/240. Huecos: `R0-W1` 0/24 (no estaba en la biblioteca; gana
+`R0-CPE1` o `R0-Ws1`), `R0-p(CPE1,R1-p(R2,CPE2))` 2/24 (gana la serie de dos
+ZARC), `R0-p(R1,C1)-CPE2` 14/24 (gana `R0-p(R1,CPE1)-p(R2,C2)`).
+
+- Cambio: `warburg_series` (`R0-W1`) en `DIFFUSION_TIER` y
+  `coating_two_time_constants` (`R0-p(CPE1,R1-p(R2,CPE2))`) protegido, con
+  presupuesto +3.
+- M9 panel b: 168 → 204 (`R0-W1` 0 → 24, anidado 2 → 15, 2ZARC-W1 20 → 19).
+  Panel a: 213 → 210 (2ZARC en serie 23 → 20, pierde contra la forma anidada).
+- Fast suite contra `m9wo`: PH, M3, U3 sin cambios; S3 E1 160 vs 163 (0
+  ganados, 3 perdidos, p_worse 0.125, gate ok), E3 52/56 (Wilson 0.83–0.97),
+  E4 5/78, E5 38/52, E8 0. De las 9 discrepancias S3, 8 son 2ZARC en serie
+  frente a la forma anidada (Valid → Qualified, equivalencia casi exacta con
+  CPE) y una `R0-CPE1` donde gana un candidato no identificable, marcado
+  Qualified. Sin certeza falsa nueva. ST3: 41 vs 40 (2 ganados, 1 perdido).
+  Veredicto: promote.
+- Pendiente: E1 en S3 acumula 167 → 160 en dos cambios, todos en estados no
+  resueltos; el puntaje de `bench` no reconoce equivalencias de respuesta
+  (Foster/Cauer, Voigt/anidado con CPE).

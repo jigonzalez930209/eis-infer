@@ -24,6 +24,12 @@ FAMILIES = (
     "R0-p(C1,R1-p(R2,C2))", "R0-p(CPE1,R1-W1)", "R0-p(CPE1,R1-Wo1)", "R0-Ws1",
     "R0-p(R1,CPE1)-Ws1", "R0-p(R1,CPE1)-G1",
 )
+# Second panel (--panel b): further library and near-library shapes.
+FAMILIES_B = (
+    "R0-p(R1,CPE1)-Wo1", "R0-p(CPE1,R1-Ws1)", "R0-p(CPE1,R1-p(R2,CPE2))", "R0-W1",
+    "R0-CPE1", "R0-p(R1,C1)-CPE2", "R0-p(R1,CPE1)-p(R2,CPE2)-W1", "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)", "R0-p(CPE1,R1-G1)",
+)
 
 
 def draw(family, rng):
@@ -56,6 +62,36 @@ def draw(family, rng):
         return [r0, r1, q1, alpha, r1 * log(0.3, 3), 1 / (2 * np.pi * f1 / log(30, 300))]
     if family == "R0-p(R1,CPE1)-G1":
         return [r0, r1, q1, alpha, r1 * log(0.3, 3), 1 / (2 * np.pi * f1 / log(10, 100))]
+    if family == "R0-p(R1,CPE1)-Wo1":
+        return [r0, r1, q1, alpha, r1 * log(0.3, 3), 1 / (2 * np.pi * f1 / log(30, 300))]
+    if family == "R0-p(CPE1,R1-Ws1)":
+        return [r0, q1, alpha, r1, r1 * log(0.3, 3), 1 / (2 * np.pi * f1 / log(30, 300))]
+    if family == "R0-p(CPE1,R1-p(R2,CPE2))":
+        r2, f2, a2 = r1 * log(0.3, 3), f1 / log(30, 300), float(rng.uniform(0.75, 0.95))
+        return [r0, q1, alpha, r1, r2, 1 / (r2 * (2 * np.pi * f2) ** a2), a2]
+    if family == "R0-W1":
+        return [r0, r0 * log(0.1, 10) * np.sqrt(2 * np.pi * 1.0)]
+    if family == "R0-CPE1":
+        return [r0, 1 / (r0 * log(2, 50) * (2 * np.pi * f1) ** alpha), alpha]
+    if family == "R0-p(R1,C1)-CPE2":
+        a2 = float(rng.uniform(0.7, 0.95))
+        return [r0, r1, c1, 1 / (r1 * (2 * np.pi * f1 / log(30, 300)) ** a2), a2]
+    if family == "R0-p(R1,CPE1)-p(R2,CPE2)-W1":
+        r2, f2, a2 = r1 * log(0.3, 3), f1 / log(30, 300), float(rng.uniform(0.75, 0.95))
+        return [r0, r1, q1, alpha, r2, 1 / (r2 * (2 * np.pi * f2) ** a2), a2,
+                r2 * log(0.05, 0.5) * np.sqrt(2 * np.pi * f2 / 30)]
+    if family == "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)":
+        out = [r0, r1, q1, alpha]
+        f, r = f1, r1
+        for _ in range(2):
+            f, r, a = f / log(30, 300), r * log(0.3, 3), float(rng.uniform(0.75, 0.95))
+            out += [r, 1 / (r * (2 * np.pi * f) ** a), a]
+        return out
+    if family == "L0-R0-p(R1,CPE1)-p(R2,CPE2)":
+        r2, f2, a2 = r1 * log(0.3, 3), f1 / log(30, 300), float(rng.uniform(0.75, 0.95))
+        return [log(1e-7, 5e-6) * r0, r0, r1, q1, alpha, r2, 1 / (r2 * (2 * np.pi * f2) ** a2), a2]
+    if family == "R0-p(CPE1,R1-G1)":
+        return [r0, q1, alpha, r1, r1 * log(0.3, 3), 1 / (2 * np.pi * f1 / log(10, 100))]
     raise ValueError(family)
 
 
@@ -65,13 +101,14 @@ def main():
     ap.add_argument("--seed", type=int, default=20261121)
     ap.add_argument("--per-family", type=int, default=12)
     ap.add_argument("--noise", default="0.001,0.01")
+    ap.add_argument("--panel", choices=["a", "b"], default="a")
     a = ap.parse_args()
     rng = np.random.default_rng(a.seed)
     f = np.logspace(5, -1, 61)
     (a.out / "spectra").mkdir(parents=True, exist_ok=True)
     rows = []
     for sigma in [float(s) for s in a.noise.split(",")]:
-        for family in FAMILIES:
+        for family in (FAMILIES if a.panel == "a" else FAMILIES_B):
             for _ in range(a.per_family):
                 params = draw(family, rng)
                 circuit = CustomCircuit(family, initial_guess=params)
@@ -89,7 +126,8 @@ def main():
         writer.writerows(rows)
     (a.out / "manifest.json").write_text(json.dumps({"simulator": "impedance.py 1.7.1", "seed": a.seed,
                                                     "per_family": a.per_family, "noise": a.noise,
-                                                    "families": list(FAMILIES)}, indent=1) + "\n")
+                                                    "panel": a.panel,
+                                                    "families": list(FAMILIES if a.panel == "a" else FAMILIES_B)}, indent=1) + "\n")
     print(f"{len(rows)} spectra in {a.out}")
 
 

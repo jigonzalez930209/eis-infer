@@ -50,9 +50,11 @@ pub fn baseline_fit_config() -> FitConfig {
 /// reach the pool only through the neighbourhood search. The finite-length
 /// forms (`Wo`, reflective; `Ws`, transmissive) join them: the independent
 /// simulator bank (M9, impedance.py) showed that a classical Randles circuit
-/// with a finite Warburg never reached the pool otherwise (0/24).
-const DIFFUSION_TIER: [(&str, &str); 5] = [
+/// with a finite Warburg never reached the pool otherwise (0/24); the
+/// semi-infinite Warburg alone (`R0-W1`, panel b) neither did.
+const DIFFUSION_TIER: [(&str, &str); 6] = [
     ("randles_g", "R0-p(R1,CPE1)-G1"),
+    ("warburg_series", "R0-W1"),
     ("randles_classic_w", "R0-p(CPE1,R1-W1)"),
     ("randles_classic_g", "R0-p(CPE1,R1-G1)"),
     ("randles_classic_wo", "R0-p(CPE1,R1-Wo1)"),
@@ -386,9 +388,19 @@ pub fn generate_candidates(
         "R0-p(CPE1,R1-p(CPE2,R2-CPE3))".to_string(),
         "literature".to_string(),
     ));
+    // The two-time-constant coating model (coating capacitance over the pore
+    // resistance in series with the charge-transfer arc): on the
+    // independent-simulator bank (M9 panel b) it reached the pool on 2 of 24
+    // spectra without its own slot.
+    entries.push((
+        "coating_two_time_constants".to_string(),
+        "R0-p(CPE1,R1-p(R2,CPE2))".to_string(),
+        "literature".to_string(),
+    ));
     protected.insert("p(CPE1,CPE2-R0)-R1".to_string());
     protected.insert("R0-p(CPE1,R1-p(CPE2,R2-CPE3))".to_string());
-    extra_budget += 2;
+    protected.insert("R0-p(CPE1,R1-p(R2,CPE2))".to_string());
+    extra_budget += 3;
     // The plain inductive series variants are always proposed: the L in real
     // cell data is often below the detection floor (`Z'' > 0` fires on only
     // 29-61 % of the BatteryDEV L-families, docs/DATA.md) while
