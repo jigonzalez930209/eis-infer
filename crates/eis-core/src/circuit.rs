@@ -183,7 +183,12 @@ impl Circuit {
         // The traversal consumed exactly `param_count()` values (a shorter
         // `p` already panicked on the slice), so this O(1) check replaces a
         // tree walk per frequency point in the fitting loop.
-        assert_eq!(cursor, p.len(), "wrong number of parameters for {}", self.code);
+        assert_eq!(
+            cursor,
+            p.len(),
+            "wrong number of parameters for {}",
+            self.code
+        );
         z
     }
 

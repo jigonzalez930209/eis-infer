@@ -69,7 +69,12 @@ impl Circuit {
             .impedance_with_gradient(w, p, &mut cursor, gradient);
         // O(1) in place of a tree walk per point: the traversal consumed
         // exactly `param_count()` values (a shorter `p` panicked on a slice).
-        assert_eq!(cursor, p.len(), "wrong number of parameters for {}", self.code);
+        assert_eq!(
+            cursor,
+            p.len(),
+            "wrong number of parameters for {}",
+            self.code
+        );
         value
     }
 }
@@ -93,7 +98,13 @@ impl Node {
                 *cursor += count;
                 let (value, derivatives) =
                     element_gradient(element.kind, w, &p[start..start + count]);
-                gradient[start..start + count].copy_from_slice(&derivatives[..count]);
+                // At most three entries: an element loop instead of a
+                // `memcpy` call per element and point.
+                for (entry, &derivative) in
+                    gradient[start..start + count].iter_mut().zip(&derivatives)
+                {
+                    *entry = derivative;
+                }
                 value
             }
             Node::Series(children) => {

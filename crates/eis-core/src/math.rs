@@ -66,7 +66,10 @@ mod imaginary_tests {
         while w < 1e10 {
             for n in exponents {
                 let general = Complex64::new(0.0, 1.0) * w;
-                assert!(same(imaginary_powf(w, n), general.powf(n)), "powf w={w} n={n}");
+                assert!(
+                    same(imaginary_powf(w, n), general.powf(n)),
+                    "powf w={w} n={n}"
+                );
             }
             let general = Complex64::new(0.0, 1.0) * w;
             assert!(same(imaginary_ln(w), general.ln()), "ln w={w}");
@@ -74,7 +77,10 @@ mod imaginary_tests {
         }
         for w in [0.0, -1.0, f64::INFINITY, f64::NAN] {
             let general = Complex64::new(0.0, 1.0) * w;
-            assert!(same(imaginary_powf(w, 0.8), general.powf(0.8)), "powf edge w={w}");
+            assert!(
+                same(imaginary_powf(w, 0.8), general.powf(0.8)),
+                "powf edge w={w}"
+            );
             assert!(same(imaginary_ln(w), general.ln()), "ln edge w={w}");
         }
     }
