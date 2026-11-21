@@ -140,7 +140,11 @@ fn the_promotion_continues_from_a_submodel_whose_diffusion_term_fits_nothing() {
     assert!(indistinguishable(&arc, &ghost));
     let candidates = [("tail", &tail), ("ghost", &ghost), ("arc", &arc)];
     let raw = candidates.map(|(name, fit)| (name, fit.ranking_statistics().aicc));
-    assert!(raw.iter().all(|&(_, aicc)| aicc >= raw[0].1 && aicc <= raw[0].1 + 8.0), "{raw:?}");
+    assert!(
+        raw.iter()
+            .all(|&(_, aicc)| aicc >= raw[0].1 && aicc <= raw[0].1 + 8.0),
+        "{raw:?}"
+    );
     let order = rank(&candidates);
     assert_eq!(order[0], "arc", "{order:?}");
 }

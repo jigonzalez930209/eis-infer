@@ -80,9 +80,16 @@ fn default_true() -> bool {
 }
 
 /// AICc window of the support set: the certified models within it of the
-/// best compete with the selection (the production parsimony window; a
-/// model more than about 8 units behind has essentially no support).
-pub const SUPPORT_WINDOW: f64 = 8.0;
+/// best compete with the selection.
+///
+/// Calibrated on the labelled synthetic draw (M7, 2026-11-21), not tied to
+/// the parsimony window (8): at 4 the S3 selection states went from 54 to 70
+/// (all 16 new ones in-library and correct), the measured ones from 21 to 25
+/// (M3) and 23 to 27 (U3), while out-of-library false certainty (E4) rose
+/// from 4 to 7 of 78, under its 10 % gate; physical and stability endpoints
+/// were unchanged. A model more than 4 units behind carries under 12 % of
+/// the leader's Akaike weight.
+pub const SUPPORT_WINDOW: f64 = 4.0;
 
 fn default_topology_support_window() -> Option<f64> {
     Some(SUPPORT_WINDOW)

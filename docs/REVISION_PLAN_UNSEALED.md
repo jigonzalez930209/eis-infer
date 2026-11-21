@@ -477,3 +477,23 @@ no gana al elegido por más de ΔAICc 2; el resto es error real.
   ideal en el arco intermedio (RMSE igual a 4 cifras; la verdad suele ser no
   identificable). No son fallos del motor que se puedan corregir sin datos.
 - M9 queda cerrado: no hay más huecos de biblioteca en los 20 circuitos.
+
+### M7: calibración de la ventana de soporte (2026-11-21)
+
+La ventana de soporte (`SUPPORT_WINDOW`, `report/model/analysis/decision.rs`)
+fija qué modelos certificados compiten con el primario en los estados de
+selección; estaba atada a la ventana de parsimonia (8). Calibración con la
+fast suite contra `m9d`:
+
+| ventana | S3 resueltos (correctos) | E4 | M3 resueltos | U3 resueltos |
+| --- | --- | --- | --- | --- |
+| 8 (antes) | 54 (50) | 4/78 | 21/150 | 23/150 |
+| 6 | 60 (56) | 6/78 | 22/150 | — |
+| 4 | 70 (66) | 7/78 | 25/150 | 27/150 |
+
+Con 4, los 16 resueltos nuevos dentro de biblioteca son todos correctos; los
+3 nuevos de E4 son procesos fuera de biblioteca (Gerischer fractal, Warburg
+anómalo finito, inductor modificado) aproximados por circuitos de la
+biblioteca. E1, cobertura, PH (47 vs 47, certeza falsa 13 vs 13) y ST3 (41 vs
+41) sin cambios. Gate E4 (≤ 10 %) cumplido con 9.0 %. Decisión del usuario:
+ventana 4. Adoptado; nueva referencia de la fast suite `sw4`.
