@@ -385,3 +385,25 @@ Fast suite de cand2 (modo por defecto + `La`, antes de estos dos cambios) vs
 (`ps-037`: el construido `R0-p(R1,C1)-C2` ≡ `R0-p(C0,R1-C1)` ajusta 0.309 %,
 justo sobre la exactitud por los artefactos simulados; la regla elige un
 modelo de 5 parámetros a 0.290 %).
+
+### M9: simulador independiente y Randles clásico con difusión finita (2026-11-21)
+
+Banco de verdad conocida generado con impedance.py 1.7.1, no con el motor
+(`scripts/revision/m9_impedancepy.py`, semilla 20261121): 10 familias × 12
+× ruido proporcional 0.1 % y 1 %, 240 espectros, constantes de tiempo dentro
+de la ventana 100 kHz–0.1 Hz. Las convenciones de R, C, L, CPE, W, Wo, Ws y
+G coinciden con las del motor (La de impedance.py es `(L·jω)^α`, una
+reparametrización).
+
+- `0b8483e`: top-1 189/240. Dos familias 0/24: `R0-p(C1,R1-p(R2,C2))` elige
+  siempre `R0-p(R1,C1)-p(R2,C2)`, equivalente en respuesta (Foster/Cauer; lo
+  cuenta mal el puntaje de `bench`, no es un fallo); `R0-p(CPE1,R1-Wo1)`
+  nunca llega al pool: la biblioteca traía el Randles clásico con W y G pero
+  no con Wo/Ws.
+- Cambio: `randles_classic_wo` y `randles_classic_ws` en `DIFFUSION_TIER`
+  (cupos reservados). M9: top-1 213/240 (+24, sin pérdidas), tiempo +4 %.
+- Fast suite contra `cand4` (idéntico a `0b8483e`, 86/86): PH, M3, U3 sin
+  cambios; S3 E1 163 vs 167 (4 perdidos, 0 ganados, p = 0.0625, gate ok),
+  E3 58/62, E4 4/78, E8 0. Los 4 perdidos son Randles en serie con Wo/Ws
+  donde ahora gana la forma clásica, en estados no resueltos. ST3 no corrido
+  (`cand4` no tiene referencia ST3).

@@ -47,11 +47,16 @@ pub fn baseline_fit_config() -> FitConfig {
 /// double-layer element (`R0-p(CPE1,R1-W1)`); the series forms above
 /// (`warburg`, `randles_g`) place it after the arc. Up to v0.3 the library
 /// carried only the series forms, and a classical Randles spectrum could
-/// reach the pool only through the neighbourhood search.
-const DIFFUSION_TIER: [(&str, &str); 3] = [
+/// reach the pool only through the neighbourhood search. The finite-length
+/// forms (`Wo`, reflective; `Ws`, transmissive) join them: the independent
+/// simulator bank (M9, impedance.py) showed that a classical Randles circuit
+/// with a finite Warburg never reached the pool otherwise (0/24).
+const DIFFUSION_TIER: [(&str, &str); 5] = [
     ("randles_g", "R0-p(R1,CPE1)-G1"),
     ("randles_classic_w", "R0-p(CPE1,R1-W1)"),
     ("randles_classic_g", "R0-p(CPE1,R1-G1)"),
+    ("randles_classic_wo", "R0-p(CPE1,R1-Wo1)"),
+    ("randles_classic_ws", "R0-p(CPE1,R1-Ws1)"),
 ];
 
 /// The extended distributed elements in their canonical positions: after
