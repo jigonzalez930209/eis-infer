@@ -332,8 +332,22 @@ graduada"):
 - Runner del corpus: `scripts/revision/corpus_run.py` (excluye
   `RESERVED.csv`; el del mirror no lo hacía).
 
-Siguiente: corrida del corpus completo con este motor; después, P1 (rehacer
-las campañas del paper con el default nuevo).
+Corpus completo con `e5f4965` (modo `quick`, 2026-11-21, ~2.6 h a 12×2
+hilos; salida en `~/eis-dev-work/corpus/e5f4965/`): 141 893 espectros, 798
+reservados excluidos, 0 errores, Lin-KK fail 2 662 (antes 2 702).
+- Medidos (sin BatteryDEV ni `corrosion-bayesian-sets`): 29 102; resueltos
+  9 263 (31.8 %); `data_invalid` 5 612; `library_insufficient` 499.
+  Por banco: galeotti 73.0 %, mustafa 66.1 %, leonardi 56.6 % (desbloqueado
+  por `sub_instrument_bias`), single-dispersion 48.8 %, buchicchio 42.5 %,
+  zhu 36.3 %; nasa-pcoe y liion-100kcycles casi todo `data_invalid`.
+- Generados por modelo (eis-gpt, frozen500, BatteryDEV): casi todo
+  `library_insufficient / best_fit_above_absolute_limit`. No es regresión
+  (igual con `f9f6eef`): sin ruido, el estado exige ajuste exacto (1e-8) y
+  sus elementos no están exactamente en la biblioteca (p. ej. `Rs_Ws`:
+  `R0-Ws1` propio ajusta a 3e-4, otra parametrización de Ws; eis-gpt viene
+  en float32, piso de redondeo ~6e-8 > 1e-8).
+
+Siguiente: P1 (rehacer las campañas del paper con el default nuevo).
 
 ### 8.7 Datos de las corridas (`docs/run-results/2026-11-20/`)
 
