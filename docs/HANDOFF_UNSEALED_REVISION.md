@@ -179,8 +179,7 @@ actual, 3.4× más lento; plan §5).
 
 ### 8.2 Decisión del autor: el modo instrumento pasa a ser el default
 
-Decidido el 2026-11-20. **Todavía no está aplicado en el código**
-(`instrument_accuracy: 0.0` en `config.rs`). Antes de cambiarlo:
+Decidido el 2026-11-20; **aplicado el 2026-11-21** (ver §8.6b). Antes de cambiarlo:
 - el falso Resolved conocido del test 6 (`p_r1_c1 → R0-L0`) sigue presente;
 - al cambiar el default cambian los números del paper (tests 3/4, M3, U3):
   hay que repetir las campañas (P1).
@@ -310,6 +309,31 @@ nrel `not_identifiable` 13, `noise_correlated` 6; wisconsin 6 y 6.
    confirmar buchicchio con 100 espectros; luego repetir las campañas del
    paper.
 5. Corrida del corpus completo: diferida por decisión del autor.
+
+### 8.6b Estado al 2026-11-21 (madrugada)
+
+Hecho y validado (detalle en el plan §5, "Criba única" y "Validez
+graduada"):
+- **Modo instrumento por defecto (0.003)**, declarado para datos medidos:
+  `--instrument-accuracy=0` para datos generados por modelo (el runner del
+  corpus lo pasa al sector `synthetic` y a los bancos BatteryDEV).
+- **`La` adoptado**, con `--no-anomalous-inductor` para apagarlo.
+- **Validez graduada** desde el perfil de Lin-KK (`lin_kk.validity`,
+  `lin_kk.error_profile`): residuos correlacionados con parte estructurada
+  bajo la exactitud declarada ya no bloquean (`sub_instrument_bias`).
+- **Regla 3 con piso estocástico** (σ ≥ 7e-5): E8 vuelve a 51/52.
+- Opción (a) de §8.5 revertida (falsa certeza en batterydev).
+- `p_r1_c1 → R0-L0`: equivalente en respuesta (capacitor fuera de banda).
+- Fast suite (cand4 vs `final1`): S3 E1 167 vs 162 (p = 0.031), E3 58/62,
+  E4 4/78, E8 51/52; M3 Resolved 21 vs 1; U3 22 vs 13; PH un falso de
+  clase más (`ps-037`, caso límite 0.309 % vs 0.3 %). Replay test 4: E3
+  56/58, E4 5/78 (4 inductor modificado, ahora en biblioteca; 1 de-levie),
+  U 24.
+- Runner del corpus: `scripts/revision/corpus_run.py` (excluye
+  `RESERVED.csv`; el del mirror no lo hacía).
+
+Siguiente: corrida del corpus completo con este motor; después, P1 (rehacer
+las campañas del paper con el default nuevo).
 
 ### 8.7 Datos de las corridas (`docs/run-results/2026-11-20/`)
 

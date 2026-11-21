@@ -302,3 +302,86 @@ Pendiente del perfil de error:
 - Medir el beneficio en datos reales con frecuencias retenidas (fuera de la
   partición reservada). Las celdas dummy solo después de sellar.
 - Verosimilitud de perfil con σ conocida (no implementado).
+
+### Criba única antes del corpus (2026-11-20, noche)
+
+Un binario con flags (`--no-anomalous-inductor` para `La`) y la opción (a)
+de `noise_correlated` medida reclasificando los reportes guardados (la
+reclasificación con el binario anterior reproduce el estado guardado en
+330/330). Motor base `f9f6eef`, 30 espectros por banco, una semilla
+(corridas en `~/eis-dev-work/screen/`).
+
+| banco | Resolved normal → modo | (a) | `La` | rmse mediano sin → con `La` |
+| --- | --- | --- | --- | --- |
+| buchicchio | 0 → 15 | 0 | 0 | 0.12 → 0.12 % |
+| galeotti-lipo | 5 → 13 | +7 (sin etiqueta) | 0 | igual |
+| single-dispersion | 3 → 8 | +1 | −5 (primario `La0-R0-p(R1,CPE0)` no identificable) | igual |
+| mustafa-lfp | 18 → 19 | +1 | 0 | igual |
+| batterydev-all | 7 → 9 (correctos 3 → 1) | +13, 12 incorrectos | 0 | — |
+| nrel-capacity-eis | 2 → 2 | 0 | +2/−3 | 3.85 → 1.42 % |
+| leonardi, wisconsin | 0 → 0 | 0 | 0 | 0.63 → 0.20 %, 0.74 → 0.64 % |
+| bronze, eisbench-d, corrosion-bayesian | sin cambio | 0 | 0 | igual |
+
+Replay del test 4 (S, U) en modo, con `La`: E3 50/52 correctos sin (a)
+(52/55 con (a)); E4 3/78 sin (a) (7/78 con (a): +2 de-levie, +1
+havriliak-negami, +1 Warburg anómalo); dos de los tres de E4 son
+`modified-inductor`, que con `La` está en la biblioteca (uno sale
+`R0-La1-p(R1,CPE1)`); fuera de biblioteca real queda 1/65. U 18 Resolved.
+
+Decisiones del autor:
+- **(a) revertida**: `batterydev-all` es generado por modelo con la etiqueta
+  del circuito generador (suplemento S2), así que sus etiquetas son verdad;
+  12 de las 13 ganancias son incorrectas y E4 sube 3 → 7.
+- **Modo instrumento por defecto (0.003) solo para datos medidos**: en
+  `batterydev-all` el modo da 8 de 9 Resolved incorrectos (Lin-KK 0.005 %,
+  60× por debajo de la exactitud declarada: recorta arcos reales). El motor
+  no distingue sintético de medido; el runner del corpus pasa
+  `--instrument-accuracy=0` al sector `synthetic` y a los bancos BatteryDEV.
+  Un `run_config` guardado sin el campo se lee como 0 (los manifests viejos
+  reproducen).
+- **`La` adoptado**: sin daño en E3/E4; mejora el ajuste donde falta física
+  de alta frecuencia; cuesta 5/30 Resolved en single-dispersion.
+- **`p_r1_c1 → R0-L0`**: equivalente en respuesta, no falsa certeza. Por
+  `r1-c1` el capacitor es ≈ 3 nF; con R1 ≈ 23 Ω el arco está en ≈ 2.3 MHz,
+  23× sobre el máximo medido. En banda, `p(R,C)` + L del cable ≡ R + L_eff
+  con L_eff = L − R²C (ajuste L0 = 0.81 µH, R²C = 1.63 µH); la parte real
+  sube con la frecuencia, al revés de un RC. Igual con y sin `La`.
+
+Runner del corpus: `scripts/revision/corpus_run.py` sobre el corpus
+normalizado; excluye `RESERVED.csv` antes de escribir o correr nada y
+verifica al final que ningún reservado quedó en los resultados (prueba en
+bronze: 47 corridos, 37 reservados excluidos). El runner del mirror
+(`evaluate_corpus.py`) no excluía la partición.
+
+### Validez graduada desde el perfil de Lin-KK (2026-11-20, noche)
+
+El perfil de error (σ estocástica por diferencias, σ estructurada = exceso,
+por banda) se calcula siempre, sale en el reporte de Lin-KK
+(`lin_kk.error_profile`) y gradúa la medición (`lin_kk.validity`):
+`inconsistent` (fail o deriva de barrido), `noise_free`, `independent`,
+`sub_instrument_bias` (residuos correlacionados con la parte estructurada
+≤ exactitud declarada en todas las bandas) y `correlated`. Solo
+`sub_instrument_bias` cambia una decisión: los residuos correlacionados ya
+no retienen la selección (`noise_correlated`). Con el modo apagado
+(exactitud 0, datos generados por modelo) nunca se aplica.
+
+Efecto (solo pueden cambiar los espectros que terminaban en
+`noise_correlated`; 41 de la criba, modo instrumento): leonardi 16/17 pasan
+a Resolved (σ estructurada HF 0.11–0.21 %), galeotti 7/7, mustafa 3/3,
+single-dispersion 4/4, wisconsin 2/4; nrel 0/5 (HF 0.41–1.09 %, sobre la
+exactitud) y bronze 0/1 (mid 0.82 %) siguen bloqueados.
+
+La regla 3 de M7 (`noise_free` por decaimiento tratado como medido cuando se
+declara la exactitud) ahora exige σ estocástica ≥ 7e-5
+(`MEASURED_STOCHASTIC_FLOOR`): los 23 espectros exactos de S3 que la regla
+convertía en medidos tienen σ ≤ 3.7e-5; los medidos limpios (mustafa Hioki,
+galeotti, buchicchio; 268) ≥ 1.3e-4. Sin esto, con el modo por defecto, E8
+(detección de espectros sin ruido) caía de 51/52 a 28/52 en la fast suite.
+
+Fast suite de cand2 (modo por defecto + `La`, antes de estos dos cambios) vs
+`final1`: M3, U3 (Resolved 16 vs 13) y ST3 (40 vs 42, p = 0.34) ok; S3 E3
+45/50 (gate falla; los 4 errores `-Ws1/-G1 → R0-p(R1,CPE1)` ya estaban en
+`final1`, el quinto era la regla 3) y E8 28/52; PH un falso de clase más
+(`ps-037`: el construido `R0-p(R1,C1)-C2` ≡ `R0-p(C0,R1-C1)` ajusta 0.309 %,
+justo sobre la exactitud por los artefactos simulados; la regla elige un
+modelo de 5 parámetros a 0.290 %).
