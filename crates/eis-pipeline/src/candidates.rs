@@ -401,6 +401,19 @@ pub fn generate_candidates(
     protected.insert("R0-p(CPE1,R1-p(CPE2,R2-CPE3))".to_string());
     protected.insert("R0-p(CPE1,R1-p(R2,CPE2))".to_string());
     extra_budget += 3;
+    // The ionic-conductor cell with blocking electrodes: a bulk arc in series
+    // with the electrode-polarisation CPE (and its ideal-capacitor bulk). On
+    // the independent-simulator bank (M9 panel b) the ideal form reached the
+    // pool only as a submodel of a richer fit, on 14 of 24 spectra.
+    let mut blocking_arc = vec![("zarc_blocking", "R0-p(R1,CPE1)-CPE2")];
+    if options.ideal_variants {
+        blocking_arc.push(("rc_blocking", "R0-p(R1,C1)-CPE2"));
+    }
+    for (name, code) in blocking_arc {
+        protected.insert(code.to_string());
+        extra_budget += 1;
+        entries.push((name.to_string(), code.to_string(), "literature".to_string()));
+    }
     // The plain inductive series variants are always proposed: the L in real
     // cell data is often below the detection floor (`Z'' > 0` fires on only
     // 29-61 % of the BatteryDEV L-families, docs/DATA.md) while

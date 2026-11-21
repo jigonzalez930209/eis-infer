@@ -431,3 +431,30 @@ ZARC), `R0-p(R1,C1)-CPE2` 14/24 (gana `R0-p(R1,CPE1)-p(R2,C2)`).
 - Pendiente: E1 en S3 acumula 167 → 160 en dos cambios, todos en estados no
   resueltos; el puntaje de `bench` no reconoce equivalencias de respuesta
   (Foster/Cauer, Voigt/anidado con CPE).
+
+#### M9c: celda de electrodos bloqueantes y parsimonia hasta punto fijo
+
+- Hueco `R0-p(R1,C1)-CPE2` (14/24 en panel b): la verdad solo entraba al pool
+  como submodelo de un ajuste más rico. Cambio: `zarc_blocking`
+  (`R0-p(R1,CPE1)-CPE2`) y, con variantes ideales, `rc_blocking`
+  (`R0-p(R1,C1)-CPE2`) en la biblioteca, protegidos (+2 de presupuesto).
+  M9 panel b 204 → 212 (la familia 14 → 22), panel a 210 sin cambios; ninguna
+  otra familia cambia.
+- La fast suite de ese cambio solo (`m9c` contra `m9b`) dio promote pero
+  perdió `s3-sea-0004` (verdad `R0-C1`, Valid → Qualified con
+  `R0-p(R1,C1)-W1`). Causa: el ganador AICc bruto pasó a ser
+  `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`; la parsimonia no puede quitarle la difusión,
+  promueve `R0-p(R1,C1)-W1` (cuyo W1 no ajusta nada, misma RSS que
+  `R0-p(R1,C1)`) y no vuelve a comprobar desde el promovido.
+- Cambio en `rank_candidates`: la promoción se repite desde el candidato
+  promovido hasta que ninguno más simple califica, con la ventana anclada al
+  AICc del ocupante original (sin deriva). Test
+  `the_promotion_continues_from_a_submodel_whose_diffusion_term_fits_nothing`
+  (falla con la regla anterior).
+- Fast suite `m9d` (ambos cambios) contra `m9b`: PH sin cambios; S3 E1 159 vs
+  160 (0 ganados, 1 perdido: `s3-sea-0124`, empate ΔAICc 0.05 entre
+  `R0-p(R1,CPE1)-Wo1` y `R0-p(R1,CPE1)-CPE2`), E3 50/54, E4 4/78, E8 0, top-5
+  186 vs 185; M3, U3 sin motivos de empeoramiento; ST3 41 vs 41. Frente a
+  `m9c` solo cambian 3 espectros S3 (0004 recuperado Valid, 0069 correcto
+  Qualified → Valid, 0254 fuera de biblioteca sigue Qualified). M9 sin
+  cambios frente a `m9c` (212 y 210). Veredicto: promote.

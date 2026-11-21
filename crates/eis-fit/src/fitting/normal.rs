@@ -23,7 +23,13 @@ pub(super) fn jtj(jacobian: &Jacobian) -> Vec<Vec<f64>> {
     (0..k)
         .map(|i| {
             (0..k)
-                .map(|j| if j >= i { upper[i * k + j] } else { upper[j * k + i] })
+                .map(|j| {
+                    if j >= i {
+                        upper[i * k + j]
+                    } else {
+                        upper[j * k + i]
+                    }
+                })
                 .collect()
         })
         .collect()

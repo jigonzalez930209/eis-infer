@@ -298,34 +298,44 @@ pub fn rank_candidates(
     // threshold gate D2.3 already uses to adopt simplifications) promote the
     // candidate with fewer parameters — Occam's rule keeps the simpler
     // topology — unless it drops an evidenced diffusion element.
+    //
+    // The promotion repeats from the promoted candidate until no simpler one
+    // qualifies, with the window kept on the AICc of the position's original
+    // occupant: a diffusion element the raw winner carries can otherwise
+    // reach the top through a submodel whose diffusion term fits nothing
+    // (`R0-p(R1,C1)-W1` with the RSS of `R0-p(R1,C1)` over a true `R0-C1`).
     for index in 0..ranked.len() {
         if ranked[index].discarded.is_some() {
             break;
         }
         let window = ranked[index].statistics.aicc + parsimony_delta_aicc;
-        let mut simplest: Option<usize> = None;
-        for (other, candidate) in ranked.iter().enumerate().skip(index + 1) {
-            if candidate.discarded.is_some() || candidate.statistics.aicc > window {
-                continue;
-            }
-            let fewer = candidate.statistics.parameters < ranked[index].statistics.parameters;
-            let better = simplest.is_none_or(|best| {
-                candidate.statistics.parameters < ranked[best].statistics.parameters
-            });
-            if fewer
-                && better
-                && match (
-                    fit_of.get(candidate.circuit.as_str()),
-                    fit_of.get(ranked[index].circuit.as_str()),
-                ) {
-                    (Some(simpler), Some(complex)) => diffusion_preserved(simpler, complex),
-                    _ => false,
+        loop {
+            let current = &ranked[index];
+            let mut simplest: Option<usize> = None;
+            for (other, candidate) in ranked.iter().enumerate().skip(index + 1) {
+                if candidate.discarded.is_some() || candidate.statistics.aicc > window {
+                    continue;
                 }
-            {
-                simplest = Some(other);
+                let fewer = candidate.statistics.parameters < current.statistics.parameters;
+                let better = simplest.is_none_or(|best| {
+                    candidate.statistics.parameters < ranked[best].statistics.parameters
+                });
+                if fewer
+                    && better
+                    && match (
+                        fit_of.get(candidate.circuit.as_str()),
+                        fit_of.get(current.circuit.as_str()),
+                    ) {
+                        (Some(simpler), Some(complex)) => diffusion_preserved(simpler, complex),
+                        _ => false,
+                    }
+                {
+                    simplest = Some(other);
+                }
             }
-        }
-        if let Some(other) = simplest {
+            let Some(other) = simplest else {
+                break;
+            };
             let candidate = ranked.remove(other);
             ranked.insert(index, candidate);
         }

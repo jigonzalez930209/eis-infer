@@ -121,3 +121,26 @@ fn unusable_values_keep_the_structural_rule() {
     assert!(!indistinguishable(&zarc, &broken));
     assert_eq!(rank(&[("broken", &broken), ("zarc", &zarc)])[0], "broken");
 }
+
+#[test]
+fn the_promotion_continues_from_a_submodel_whose_diffusion_term_fits_nothing() {
+    // The raw winner carries a real finite tail, so the plain arc may not
+    // replace it directly; the same arc with a vanishing Warburg keeps the
+    // diffusion count and is promoted first. Its Warburg fits nothing, so
+    // the promotion goes on to the plain arc (all three inside the window
+    // of the raw winner).
+    let tail = fit(
+        "R0-p(R1,CPE1)-Wo1",
+        &[5.0, 100.0, 1e-4, 0.9, 80.0, 1.0],
+        0.70,
+    );
+    let ghost = fit("R0-p(R1,C1)-W1", &[5.0, 100.0, 1e-4, 1e-6], 0.85);
+    let arc = fit("R0-p(R1,C1)", &[5.0, 100.0, 1e-4], 0.86);
+    assert!(!indistinguishable(&arc, &tail));
+    assert!(indistinguishable(&arc, &ghost));
+    let candidates = [("tail", &tail), ("ghost", &ghost), ("arc", &arc)];
+    let raw = candidates.map(|(name, fit)| (name, fit.ranking_statistics().aicc));
+    assert!(raw.iter().all(|&(_, aicc)| aicc >= raw[0].1 && aicc <= raw[0].1 + 8.0), "{raw:?}");
+    let order = rank(&candidates);
+    assert_eq!(order[0], "arc", "{order:?}");
+}
