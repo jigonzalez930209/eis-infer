@@ -497,3 +497,17 @@ anómalo finito, inductor modificado) aproximados por circuitos de la
 biblioteca. E1, cobertura, PH (47 vs 47, certeza falsa 13 vs 13) y ST3 (41 vs
 41) sin cambios. Gate E4 (≤ 10 %) cumplido con 9.0 %. Decisión del usuario:
 ventana 4. Adoptado; nueva referencia de la fast suite `sw4`.
+
+Bancos medidos (`scripts/revision/resolved_eval.py`, 30 espectros por banco,
+modo por defecto con exactitud instrumental para datos medidos):
+
+| banco | ventana 8 | ventana 4 |
+| --- | --- | --- |
+| mustafa-lfp | 23/30 | 25/30 |
+| galeotti-lipo | 20/30 | 23/30 |
+| leonardi-18650q | 16/30 | 17/30 |
+| nrel-capacity-eis | 2/30 | 2/30 |
+
+El objetivo de M7 (≥ 50 % de estados de selección en 2–3 bancos medidos) se
+cumple en tres bancos. En nrel lo que bloquea es la no identificabilidad del
+primario (20/30), no la ventana.
