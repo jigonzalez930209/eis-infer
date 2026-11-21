@@ -38,8 +38,44 @@ pub fn imaginary_powf(w: f64, n: f64) -> Complex64 {
     if n == 0.0 {
         return Complex64::new(1.0, 0.0);
     }
+    if w > 0.0 && w.is_finite() {
+        // The phase `nπ/2` is the same at every frequency of a fit: its
+        // cosine and sine come from a small per-thread cache keyed by `n`.
+        // `from_polar` is `r·cos θ + j·r·sin θ`, so the result is unchanged.
+        let (cos, sin) = quarter_turn_cos_sin(n);
+        let modulus = w.powf(n);
+        return Complex64::new(modulus * cos, modulus * sin);
+    }
     let (r, theta) = imaginary_polar(w);
     Complex64::from_polar(r.powf(n), theta * n)
+}
+
+/// `(cos(nπ/2), sin(nπ/2))`, memoised for the last few exponents of the
+/// thread.
+fn quarter_turn_cos_sin(n: f64) -> (f64, f64) {
+    use std::cell::Cell;
+    const SLOTS: usize = 4;
+    thread_local! {
+        static CACHE: Cell<[(u64, f64, f64); SLOTS]> =
+            const { Cell::new([(0, 1.0, 0.0); SLOTS]) }; // n = +0: cos 0, sin 0
+        static NEXT: Cell<usize> = const { Cell::new(0) };
+    }
+    let key = n.to_bits();
+    CACHE.with(|cache| {
+        let mut slots = cache.get();
+        if let Some(&(_, cos, sin)) = slots.iter().find(|slot| slot.0 == key) {
+            return (cos, sin);
+        }
+        let theta = std::f64::consts::FRAC_PI_2 * n;
+        let value = (theta.cos(), theta.sin());
+        NEXT.with(|next| {
+            let index = next.get();
+            slots[index] = (key, value.0, value.1);
+            next.set((index + 1) % SLOTS);
+        });
+        cache.set(slots);
+        value
+    })
 }
 
 /// `ln(jω)`, bit-identical to `(j * w).ln()`.
