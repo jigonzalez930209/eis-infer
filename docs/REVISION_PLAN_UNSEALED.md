@@ -405,5 +405,6 @@ reparametrización).
 - Fast suite contra `cand4` (idéntico a `0b8483e`, 86/86): PH, M3, U3 sin
   cambios; S3 E1 163 vs 167 (4 perdidos, 0 ganados, p = 0.0625, gate ok),
   E3 58/62, E4 4/78, E8 0. Los 4 perdidos son Randles en serie con Wo/Ws
-  donde ahora gana la forma clásica, en estados no resueltos. ST3 no corrido
-  (`cand4` no tiene referencia ST3).
+  donde ahora gana la forma clásica, en estados no resueltos. ST3: 40/60
+  estables en ambos (0 ganados, 0 perdidos; `cand4` 40 vs `final1` 42, p_worse
+  0.34). Veredicto completo de la fast suite: promote.
