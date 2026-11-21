@@ -2,7 +2,7 @@
 //! transfer functions.
 
 use crate::diffusion::{anomalous_argument, reflective, spherical, transmissive};
-use crate::math::complex_tanh;
+use crate::math::{complex_tanh, imaginary_powf};
 use num_complex::Complex64;
 use serde::{Deserialize, Serialize};
 
@@ -162,8 +162,8 @@ impl ElementKind {
             ElementKind::R => Complex64::new(p[0], 0.0),
             ElementKind::C => 1.0 / (j * w * p[0]),
             ElementKind::L => j * w * p[0],
-            ElementKind::Cpe => 1.0 / (p[0] * (j * w).powf(p[1])),
-            ElementKind::InductorAnomalous => p[0] * (j * w).powf(p[1]),
+            ElementKind::Cpe => 1.0 / (p[0] * imaginary_powf(w, p[1])),
+            ElementKind::InductorAnomalous => p[0] * imaginary_powf(w, p[1]),
             ElementKind::W => Complex64::new(1.0, -1.0) * p[0] / w.sqrt(),
             ElementKind::Wo => {
                 let x = (j * w * p[1]).sqrt();

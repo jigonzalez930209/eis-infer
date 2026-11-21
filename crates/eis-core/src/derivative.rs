@@ -15,7 +15,7 @@
 
 use crate::circuit::{Circuit, ElementKind, Node};
 use crate::diffusion::{anomalous_argument, reflective, spherical, transmissive};
-use crate::math::complex_tanh;
+use crate::math::{complex_tanh, imaginary_ln};
 use num_complex::Complex64;
 
 /// The partial derivatives of an impedance with respect to its parameters,
@@ -57,12 +57,6 @@ impl Circuit {
         gradient: &mut [Complex64],
     ) -> Complex64 {
         assert_eq!(
-            p.len(),
-            self.param_count(),
-            "wrong number of parameters for {}",
-            self.code
-        );
-        assert_eq!(
             gradient.len(),
             p.len(),
             "wrong gradient length for {}",
@@ -70,8 +64,13 @@ impl Circuit {
         );
         let w = std::f64::consts::TAU * f;
         let mut cursor = 0;
-        self.root
-            .impedance_with_gradient(w, p, &mut cursor, gradient)
+        let value = self
+            .root
+            .impedance_with_gradient(w, p, &mut cursor, gradient);
+        // O(1) in place of a tree walk per point: the traversal consumed
+        // exactly `param_count()` values (a shorter `p` panicked on a slice).
+        assert_eq!(cursor, p.len(), "wrong number of parameters for {}", self.code);
+        value
     }
 }
 
@@ -155,11 +154,11 @@ fn element_gradient(kind: ElementKind, w: f64, p: &[f64]) -> (Complex64, [Comple
         ElementKind::Cpe => {
             // Z = 1 / (Q (j ω)^n): the exponent's logarithm enters the
             // derivative of the power.
-            [-value / p[0], -value * (j * w).ln(), ZERO]
+            [-value / p[0], -value * imaginary_ln(w), ZERO]
         }
         ElementKind::InductorAnomalous => {
             // Z = L (j ω)^n.
-            [value / p[0], value * (j * w).ln(), ZERO]
+            [value / p[0], value * imaginary_ln(w), ZERO]
         }
         ElementKind::W => [value / p[0], ZERO, ZERO],
         ElementKind::Wo => {

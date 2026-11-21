@@ -8,19 +8,25 @@ use crate::linalg::lstsq_qr;
 /// Normal matrix `JᵀJ`.
 pub(super) fn jtj(jacobian: &Jacobian) -> Vec<Vec<f64>> {
     let k = jacobian.columns();
-    let mut out = vec![vec![0.0; k]; k];
+    // Upper triangle in a flat buffer, then mirrored: each entry receives
+    // the same products in the same row order as a full accumulation, so
+    // the matrix is bit-identical at half the additions.
+    let mut upper = vec![0.0; k * k];
     for row in jacobian.iter() {
-        for i in 0..k {
-            for j in i..k {
-                let value = row[i] * row[j];
-                out[i][j] += value;
-                if i != j {
-                    out[j][i] += value;
-                }
+        for (i, &left) in row.iter().enumerate() {
+            let line = &mut upper[i * k..(i + 1) * k];
+            for (entry, &right) in line[i..].iter_mut().zip(&row[i..]) {
+                *entry += left * right;
             }
         }
     }
-    out
+    (0..k)
+        .map(|i| {
+            (0..k)
+                .map(|j| if j >= i { upper[i * k + j] } else { upper[j * k + i] })
+                .collect()
+        })
+        .collect()
 }
 
 /// Matrix-vector product `Jᵀv`.

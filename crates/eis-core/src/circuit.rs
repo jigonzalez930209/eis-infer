@@ -177,16 +177,13 @@ impl Circuit {
     /// Panics if `p.len()` does not match [`Circuit::param_count`]; this is a
     /// programming error, not a data condition.
     pub fn impedance(&self, f: f64, p: &[f64]) -> Complex64 {
-        assert_eq!(
-            p.len(),
-            self.param_count(),
-            "wrong number of parameters for {}",
-            self.code
-        );
         let w = std::f64::consts::TAU * f;
         let mut cursor = 0;
         let z = self.root.impedance_at(w, p, &mut cursor);
-        debug_assert_eq!(cursor, p.len());
+        // The traversal consumed exactly `param_count()` values (a shorter
+        // `p` already panicked on the slice), so this O(1) check replaces a
+        // tree walk per frequency point in the fitting loop.
+        assert_eq!(cursor, p.len(), "wrong number of parameters for {}", self.code);
         z
     }
 
