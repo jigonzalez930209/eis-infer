@@ -1,0 +1,63 @@
+{
+ "status": "post hoc: gates set by the authors after the opening (DEVIATIONS.md 2026-11-22); not a prospective test",
+ "primary_verdict": "FAIL",
+ "relaxed_gates": {
+  "Q1_top1_class": {
+   "nominal": 0.55,
+   "tolerance": 0.05,
+   "pass_line": 0.5
+  },
+  "Q2_top5_class": {
+   "nominal": 0.85,
+   "tolerance": 0.02,
+   "pass_line": 0.83
+  }
+ },
+ "Q1_top1_class": {
+  "k": 8,
+  "n": 15,
+  "rate": 0.5333333333333333,
+  "wilson95": [
+   0.30116980025498397,
+   0.7519046463426261
+  ],
+  "pass": true
+ },
+ "Q2_top5_class": {
+  "k": 13,
+  "n": 15,
+  "rate": 0.8666666666666667,
+  "wilson95": [
+   0.6211801716767764,
+   0.9626387408969346
+  ],
+  "pass": true
+ },
+ "Q3_false_certainty": {
+  "value": {
+   "k": 0,
+   "n": 33,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.10426999754245206
+   ]
+  },
+  "gate": "0",
+  "pass": true
+ },
+ "Q4_noise_free": {
+  "value": {
+   "k": 0,
+   "n": 33,
+   "rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.10426999754245206
+   ]
+  },
+  "gate": "0",
+  "pass": true
+ },
+ "relaxed_verdict": "PASS"
+}
