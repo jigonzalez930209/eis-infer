@@ -5,7 +5,8 @@
         [--mode quick] [--jobs 11] [--threads 2] [--banks a,b] [--limit N] [-- <eis flags>]
 
 Reads `banks/<sector>/<bank>/spectra.csv`, drops every spectrum listed in
-`paper/protocols/reserved/RESERVED.csv` before anything is written or run,
+`paper/protocols/reserved/RESERVED.csv` before anything is written or run
+(`--reserved-only` keeps only those, for the post-freeze evaluation E3),
 analyses the rest one spectrum at a time and keeps one compact row per
 spectrum in `DIR/rows/<bank>.csv` (the per-spectrum reports are deleted).
 Resumable: finished spectra already in a bank's CSV are skipped. The
@@ -103,6 +104,8 @@ def main():
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--banks", default="")
     ap.add_argument("--limit", type=int, default=0, help="spectra per bank (0 = all)")
+    ap.add_argument("--reserved-only", action="store_true",
+                    help="run only the reserved partition (E3, after the engine freeze)")
     ap.add_argument("flags", nargs="*", help="extra eis analyze flags (after --)")
     a = ap.parse_args()
     flags = ["--mode", a.mode, "--no-uncertainty", *a.flags]
@@ -121,7 +124,7 @@ def main():
         if wanted and bank not in wanted:
             continue
         groups = spectra(bank_csv)
-        todo = [(i, p) for i, p in groups.items() if key(bank, i) not in reserved]
+        todo = [(i, p) for i, p in groups.items() if (key(bank, i) in reserved) == a.reserved_only]
         skipped_reserved += len(groups) - len(todo)
         if a.limit:
             todo = todo[:a.limit]
@@ -149,9 +152,10 @@ def main():
     for path in sorted((a.out / "rows").glob("*.csv")):
         with path.open(newline="") as handle:
             rows.extend(csv.DictReader(handle))
-    hits = [r for r in rows if key(r["bank"], r["id"]) in reserved]
+    hits = [r for r in rows if (key(r["bank"], r["id"]) in reserved) != a.reserved_only]
     if hits:
-        print(f"FAIL: {len(hits)} reserved spectra in the results", file=sys.stderr)
+        what = "non-reserved" if a.reserved_only else "reserved"
+        print(f"FAIL: {len(hits)} {what} spectra in the results", file=sys.stderr)
         return 1
     summary = {"reserved_excluded_this_run": skipped_reserved, **summarise(rows)}
     (a.out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
