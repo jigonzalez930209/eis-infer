@@ -1,7 +1,7 @@
 # Author statement
 
-**Manuscript:** Topological instability and parameter identifiability in an
-automated equivalent-circuit analysis engine.
+**Manuscript:** Automated equivalent-circuit selection that abstains: tests on
+an independent simulator, against AutoEIS and on laboratory dummy cells.
 
 ## Authors and affiliations
 

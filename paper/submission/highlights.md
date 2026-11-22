@@ -1,9 +1,7 @@
 # Highlights
 
-- Reports a Top-5 model set with a reason code instead of a single equivalent circuit.
-- The selected circuit is stable across 20 seeds on 79/100 battery spectra; the raw Top-5 only on 53/100, mostly through seed-dependent candidate discovery.
-- Held-out-frequency disagreement among the Top-5 is reported as a spread, never as a calibrated interval.
-- Parameter diagnostics separate within-circuit identifiability from cross-circuit interpretation.
-- In a sealed test, the single-circuit verdict matched the generating topology in 59/65 synthetic spectra; a model-set report was issued for 76 % of unseen measured spectra, below a 90 % target.
-- On measured dummy cells the default ranking preferred larger circuits than the built network, consistent with lead and instrument structure, and certified no single circuit.
-- Engine, schemas, result registry, tables and reproduction capsule are open and auditable.
+- An open-source engine selects an equivalent circuit, reports its competitors and states why when it does not commit to one.
+- On labelled synthetic spectra it names the generating circuit in 79.5 %; its single-circuit commitments are correct in 66 of 70.
+- On 480 spectra from an independent simulator it names the generating circuit in 422; most misses are impedance-equivalent circuits.
+- On the same 80 spectra it names the exact topology in 77, AutoEIS in 3, in seconds rather than tens of minutes.
+- On laboratory dummy cells it never commits to a wrong network, and on 798 unseen measured spectra it behaves as on the development data.

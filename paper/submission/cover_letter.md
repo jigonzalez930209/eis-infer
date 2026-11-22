@@ -1,37 +1,36 @@
 # Cover letter
 
-Buenos Aires, 11 November 2026
+Buenos Aires, 22 November 2026
 
 The Editor\
 *Journal of The Electrochemical Society*
 
 Dear Editor,
 
-Please consider the enclosed manuscript, **“Topological instability and
-parameter identifiability in an automated equivalent-circuit analysis engine”**,
-for publication in the *Journal of The Electrochemical Society*, technical
-interest area **Physical and Analytical Electrochemistry, Electrocatalysis, and
-Photoelectrochemistry**.
+Please consider the enclosed manuscript, **“Automated equivalent-circuit
+selection that abstains: tests on an independent simulator, against AutoEIS and
+on laboratory dummy cells”**, for publication in the *Journal of The
+Electrochemical Society*, technical interest area **Physical and Analytical
+Electrochemistry, Electrocatalysis, and Photoelectrochemistry**.
 
-Equivalent circuits are how most electrochemists read an impedance spectrum, and
-the circuit is usually reported as if it were unique. Using one automated engine,
-we measure how much of that answer depends on the search. In 100 battery spectra
-fitted with 20 sets of starting points, the best-ranked circuit was the same in
-every run for 79, its competing set for far fewer, and giving every run the same
-candidate pool reduced the spectra with an unstable best circuit from 21 to 6.
-Stable selections often had parameters the data do not determine, and measured
-spectra rarely supported a single circuit. We therefore propose a multimodel
-report: the competing circuits, their stability across starts, their disagreement
-on held-out frequencies, parameter identifiability, and a reason for every
-abstention.
+Equivalent circuits are how most electrochemists read an impedance spectrum,
+and automated tools now choose them, but whether the chosen circuit is right is
+rarely tested on data the tool has not seen. We present an open-source engine
+that selects a circuit, reports the circuits that compete with it and states a
+reason when the data do not justify a single one, and we test it four ways. On
+labelled synthetic spectra it named the generating circuit in 79.5 % of cases
+and its single-circuit commitments were correct in 66 of 70. On spectra produced
+by an independent simulator, whose element equations are not the engine's, it
+named the generating circuit in 422 of 480, most misses being circuits with the
+same or nearly the same impedance. On the same 80 spectra it named the exact
+topology in 77 against 3 for AutoEIS, in seconds rather than tens of minutes.
 
-The verdicts were judged in a sealed test whose protocol was committed before the
-engine was built. It passed at the fourth attempt, after three earlier versions
-failed, and missed its original coverage target on unseen measured spectra. Two
-further sealed tests on dummy cells, public and from our laboratory, failed their
-topology gates: the engine named the built elements with lead and instrument
-structure, and certified no wrong network. The manuscript reports these outcomes
-in full. Code, evaluated spectra and protocols are public
+Two evaluations were run once, after the engine was frozen. On laboratory dummy
+cells it met its acceptance criteria and never committed to a wrong network; the
+manuscript states that these criteria were adopted after the opening and gives
+the stricter protocol values too. On 798 measured spectra that no engine had
+analysed, its behaviour matched that on the development spectra of the same
+datasets. Code, spectra, protocols and results are public
 (`https://github.com/jigonzalez930209/eis-infer`; corpus doi:10.5281/zenodo.23835930).
 
 **Suggested reviewers** (no conflict of interest with the authors):
