@@ -1,0 +1,444 @@
+{
+ "engine": {
+  "source_commit": "1dda2ea",
+  "binary_sha256": "d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba"
+ },
+ "fastsuite": {
+  "PH": {
+   "top1_class": {
+    "numerator": 47,
+    "denominator": 52
+   },
+   "top1_canonical": {
+    "numerator": 24,
+    "denominator": 52
+   },
+   "top5": {
+    "numerator": 38,
+    "denominator": 52
+   },
+   "false_certainty_class": {
+    "numerator": 2,
+    "denominator": 52
+   },
+   "noise_free": {
+    "numerator": 0,
+    "denominator": 52
+   }
+  },
+  "S3": {
+   "top1": {
+    "numerator": 159,
+    "denominator": 200
+   },
+   "top5": {
+    "numerator": 186,
+    "denominator": 200
+   },
+   "resolved_correct": {
+    "numerator": 66,
+    "denominator": 70
+   },
+   "resolved_in_library": {
+    "numerator": 70,
+    "denominator": 200
+   },
+   "out_of_library_false_certainty": {
+    "numerator": 7,
+    "denominator": 78
+   },
+   "drift_detected": {
+    "numerator": 38,
+    "denominator": 52
+   },
+   "false_data_invalid": {
+    "numerator": 6,
+    "denominator": 278
+   },
+   "noise_free_flagged": {
+    "numerator": 51,
+    "denominator": 52
+   },
+   "noise_free_false_flag": {
+    "numerator": 0,
+    "denominator": 278
+   }
+  },
+  "M3": {
+   "coverage": {
+    "numerator": 146,
+    "denominator": 150
+   },
+   "resolved": {
+    "numerator": 25,
+    "denominator": 150
+   },
+   "median_test_relative_rmse": 0.00521244990837986
+  },
+  "U3": {
+   "coverage": {
+    "numerator": 119,
+    "denominator": 150
+   },
+   "resolved": {
+    "numerator": 27,
+    "denominator": 150
+   },
+   "median_test_relative_rmse": 0.006516635704949193
+  },
+  "ST3": {
+   "stable": {
+    "numerator": 41,
+    "denominator": 60
+   }
+  }
+ },
+ "e1": {
+  "all": {
+   "autoeis": {
+    "answered": {
+     "numerator": 49,
+     "denominator": 80
+    },
+    "exact": {
+     "numerator": 3,
+     "denominator": 80
+    },
+    "class": {
+     "numerator": 17,
+     "denominator": 80
+    }
+   },
+   "engine": {
+    "answered": {
+     "numerator": 80,
+     "denominator": 80
+    },
+    "exact": {
+     "numerator": 77,
+     "denominator": 80
+    },
+    "class": {
+     "numerator": 80,
+     "denominator": 80
+    }
+   }
+  },
+  "S3": {
+   "autoeis": {
+    "answered": {
+     "numerator": 21,
+     "denominator": 40
+    },
+    "exact": {
+     "numerator": 1,
+     "denominator": 40
+    },
+    "class": {
+     "numerator": 8,
+     "denominator": 40
+    }
+   },
+   "engine": {
+    "answered": {
+     "numerator": 40,
+     "denominator": 40
+    },
+    "exact": {
+     "numerator": 40,
+     "denominator": 40
+    },
+    "class": {
+     "numerator": 40,
+     "denominator": 40
+    }
+   }
+  },
+  "M9a": {
+   "autoeis": {
+    "answered": {
+     "numerator": 17,
+     "denominator": 20
+    },
+    "exact": {
+     "numerator": 2,
+     "denominator": 20
+    },
+    "class": {
+     "numerator": 6,
+     "denominator": 20
+    }
+   },
+   "engine": {
+    "answered": {
+     "numerator": 20,
+     "denominator": 20
+    },
+    "exact": {
+     "numerator": 18,
+     "denominator": 20
+    },
+    "class": {
+     "numerator": 20,
+     "denominator": 20
+    }
+   }
+  },
+  "M9b": {
+   "autoeis": {
+    "answered": {
+     "numerator": 11,
+     "denominator": 20
+    },
+    "exact": {
+     "numerator": 0,
+     "denominator": 20
+    },
+    "class": {
+     "numerator": 3,
+     "denominator": 20
+    }
+   },
+   "engine": {
+    "answered": {
+     "numerator": 20,
+     "denominator": 20
+    },
+    "exact": {
+     "numerator": 19,
+     "denominator": 20
+    },
+    "class": {
+     "numerator": 20,
+     "denominator": 20
+    }
+   }
+  },
+  "autoeis_median_seconds": 2483.9564216136932
+ },
+ "measured_banks": {
+  "mustafa-lfp": {
+   "numerator": 25,
+   "denominator": 30
+  },
+  "galeotti-lipo": {
+   "numerator": 23,
+   "denominator": 30
+  },
+  "nrel-capacity-eis": {
+   "numerator": 2,
+   "denominator": 30
+  },
+  "leonardi-18650q": {
+   "numerator": 17,
+   "denominator": 30
+  }
+ },
+ "test7": {
+  "gates": {
+   "Q1_top1_class": {
+    "numerator": 8,
+    "denominator": 15,
+    "pass": false
+   },
+   "Q2_top5_class": {
+    "numerator": 13,
+    "denominator": 15,
+    "pass": false
+   },
+   "Q3_false_certainty": {
+    "numerator": 0,
+    "denominator": 33,
+    "pass": true
+   },
+   "Q4_noise_free": {
+    "numerator": 0,
+    "denominator": 33,
+    "pass": true
+   }
+  },
+  "verdict": "FAIL",
+  "relaxed_verdict": "PASS",
+  "top1_canonical_gated": {
+   "numerator": 2,
+   "denominator": 15
+  },
+  "resistors_within_2_percent": {
+   "numerator": 28,
+   "denominator": 37
+  },
+  "capacitors_within_5_percent": {
+   "numerator": 21,
+   "denominator": 25
+  }
+ },
+ "reserved": {
+  "measured": {
+   "reserved": {
+    "R1_coverage": {
+     "numerator": 616,
+     "denominator": 709
+    },
+    "R2_selection_state": {
+     "numerator": 120,
+     "denominator": 709
+    },
+    "R3_kk_fail": {
+     "numerator": 37,
+     "denominator": 709
+    },
+    "R3_data_invalid": {
+     "numerator": 167,
+     "denominator": 709
+    }
+   },
+   "control": {
+    "R1_coverage": {
+     "numerator": 658,
+     "denominator": 750
+    },
+    "R2_selection_state": {
+     "numerator": 121,
+     "denominator": 750
+    },
+    "R3_kk_fail": {
+     "numerator": 50,
+     "denominator": 750
+    },
+    "R3_data_invalid": {
+     "numerator": 178,
+     "denominator": 750
+    }
+   },
+   "shift": {
+    "R1_coverage": {
+     "difference": -0.0085,
+     "ci95": [
+      -0.0429,
+      0.0257
+     ]
+    },
+    "R2_selection_state": {
+     "difference": 0.0079,
+     "ci95": [
+      -0.0302,
+      0.0462
+     ]
+    },
+    "R3_kk_fail": {
+     "difference": -0.0145,
+     "ci95": [
+      -0.0391,
+      0.0101
+     ]
+    },
+    "R3_data_invalid": {
+     "difference": -0.0018,
+     "ci95": [
+      -0.0453,
+      0.0419
+     ]
+    }
+   }
+  },
+  "model_generated": {
+   "reserved": {
+    "R1_coverage": {
+     "numerator": 80,
+     "denominator": 80
+    },
+    "R2_selection_state": {
+     "numerator": 18,
+     "denominator": 80
+    },
+    "R3_kk_fail": {
+     "numerator": 0,
+     "denominator": 80
+    },
+    "R3_data_invalid": {
+     "numerator": 0,
+     "denominator": 80
+    }
+   },
+   "control": {
+    "R1_coverage": {
+     "numerator": 80,
+     "denominator": 80
+    },
+    "R2_selection_state": {
+     "numerator": 33,
+     "denominator": 80
+    },
+    "R3_kk_fail": {
+     "numerator": 0,
+     "denominator": 80
+    },
+    "R3_data_invalid": {
+     "numerator": 0,
+     "denominator": 80
+    }
+   },
+   "shift": {
+    "R1_coverage": {
+     "difference": 0.0,
+     "ci95": [
+      -0.0458,
+      0.0458
+     ]
+    },
+    "R2_selection_state": {
+     "difference": -0.1875,
+     "ci95": [
+      -0.3217,
+      -0.043
+     ]
+    },
+    "R3_kk_fail": {
+     "difference": 0.0,
+     "ci95": [
+      -0.0458,
+      0.0458
+     ]
+    },
+    "R3_data_invalid": {
+     "difference": 0.0,
+     "ci95": [
+      -0.0458,
+      0.0458
+     ]
+    }
+   }
+  },
+  "all_reserved_n": 798
+ },
+ "m9": {
+  "a": {
+   "top1": {
+    "numerator": 210,
+    "denominator": 240
+   },
+   "in_pool": {
+    "numerator": 216,
+    "denominator": 240
+   },
+   "median_seconds": 6.8234,
+   "misses_foster_cauer": 24,
+   "misses_ambiguous": 5,
+   "misses_other": 1
+  },
+  "b": {
+   "top1": {
+    "numerator": 212,
+    "denominator": 240
+   },
+   "in_pool": {
+    "numerator": 235,
+    "denominator": 240
+   },
+   "median_seconds": 7.2198,
+   "misses_foster_cauer": 0,
+   "misses_ambiguous": 20,
+   "misses_other": 8
+  }
+ }
+}
