@@ -4,7 +4,7 @@
     python3 scripts/test7/lab.py check  --source datasets/<YYYYMMDD>
     python3 scripts/test7/lab.py freeze --source datasets/<YYYYMMDD>
     #   commit and push the freeze, then archive that commit at Zenodo
-    python3 scripts/test7/lab.py bind --binary <released eis> --zenodo-doi 10.5281/zenodo.<n>
+    python3 scripts/test7/lab.py bind --binary <frozen eis> (--zenodo-doi 10.5281/zenodo.<n> | --light)
     #   commit and push the binding
     python3 scripts/test7/lab.py open --out <run directory> [--workers 26]
 
@@ -58,8 +58,9 @@ ANALYSIS_FILES = (
     "scripts/test3/runs.py",
     "scripts/evaluation/reports.py",
 )
-# The released engine of the paper (protocol §2).
-RELEASED_SHA256 = "79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5"
+# The frozen engine of the revision (protocol §2 as amended 2026-11-22):
+# source commit 1dda2ea, release build.
+RELEASED_SHA256 = "d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba"
 DOI = re.compile(r"^10\.5281/zenodo\.\d+$")
 GATED = import_lab.GATED
 KNOWN = tuple(import_lab.NETWORKS)
@@ -130,8 +131,12 @@ def freeze(args: argparse.Namespace) -> int:
 def bind(args: argparse.Namespace) -> int:
     manifest = load()
     require(manifest, "frozen_unbound")
-    if not DOI.match(args.zenodo_doi):
-        raise SystemExit("the DOI must look like 10.5281/zenodo.<number>")
+    if args.light:
+        # Light seal (protocol §8 as amended): no third-party deposit; the
+        # frozen commit precedes every engine run on the sample.
+        args.zenodo_doi = None
+    elif not args.zenodo_doi or not DOI.match(args.zenodo_doi):
+        raise SystemExit("the DOI must look like 10.5281/zenodo.<number> (or pass --light)")
     digest = test5.sha256(args.binary)
     if digest != RELEASED_SHA256:
         raise SystemExit(f"{args.binary} is not the released engine ({digest[:8]}… != {RELEASED_SHA256[:8]}…)")
@@ -139,10 +144,11 @@ def bind(args: argparse.Namespace) -> int:
         "status": "bound_unopened", "bound_at": test5.now(),
         "repository_commit_before_binding": test5.head_commit(),
         "zenodo_doi_of_frozen_commit": args.zenodo_doi,
+        "seal": "light" if args.light else "full",
         "engine": {"binary": str(args.binary), "binary_sha256": digest, "flags": runs.STABILITY_ARGS},
     })
     test5.write_json(MANIFEST, manifest)
-    print(f"bound the released engine and {args.zenodo_doi} into {MANIFEST}")
+    print(f"bound the frozen engine ({'light seal' if args.light else args.zenodo_doi}) into {MANIFEST}")
     return 0
 
 
@@ -344,7 +350,8 @@ def open_test(args: argparse.Namespace) -> int:
     seconds = round(time.monotonic() - clock, 1)
     result = score(args.out)
     summary = {"test": "test-7", "opened_at": started, "closed_at": test5.now(), "wall_seconds": seconds,
-               "zenodo_doi_of_frozen_commit": manifest["zenodo_doi_of_frozen_commit"], **result}
+               "zenodo_doi_of_frozen_commit": manifest["zenodo_doi_of_frozen_commit"],
+               "seal": manifest.get("seal", "full"), **result}
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     test5.write_json(EVIDENCE / "results.json", summary)
     test5.write_json(OPENED, {"manifest": "test-7", "opened_at": started, "closed_at": summary["closed_at"],
@@ -365,7 +372,8 @@ def main() -> int:
         command.set_defaults(func=func)
     b = sub.add_parser("bind")
     b.add_argument("--binary", type=Path, required=True)
-    b.add_argument("--zenodo-doi", required=True)
+    b.add_argument("--zenodo-doi")
+    b.add_argument("--light", action="store_true", help="light seal: no Zenodo deposit")
     b.set_defaults(func=bind)
     o = sub.add_parser("open")
     o.add_argument("--out", type=Path, required=True)

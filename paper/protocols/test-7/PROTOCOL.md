@@ -24,12 +24,12 @@ separately, so that the effective network can be judged element by element:
 
 ## 2. Engine
 
-The released engine of the paper, unchanged: binary SHA-256
-`79d228d68ff0842d0941347587d1e7aafb83fd7e34c84354ad59d53de5b10ec5` (source
-commit `0393674`, recorded before the history rewrite as `f848220`; see
-`paper/manifests/COMMIT_MAP.md`). It is run without any flag, so the optional
-instrument-accuracy mode is off. No other engine and no comparator is run.
-`scripts/test7/lab.py bind` refuses any other binary.
+*Amended 2026-11-22, before the freeze.* The frozen engine of the unsealed
+revision: source commit `1dda2ea`, release build, binary SHA-256
+`d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`. It is run
+without any flag (its default selects at instrument accuracy on measured
+data). No other engine and no comparator is run. `scripts/test7/lab.py bind`
+refuses any other binary.
 
 ## 3. Sample
 
@@ -39,18 +39,30 @@ potentiostat exports, unedited, plus `metadata.csv` and `components.csv`
 (templates and field definitions in this folder). The SHA-256 of every file
 is written to `paper/protocols/test-7/source-sha256.txt` at the freeze.
 
-**Networks.** The constructed topology of each spectrum is the topology of its
-network identifier in `metadata.csv`:
+**Networks.** *Amended 2026-11-22, before the freeze*, from the laboratory
+record (`values.txt` and the folder names; transcribed by
+`scripts/test7/write_metadata.py`). Each network has its own parts; a value
+written `9.xx` is in kΩ.
 
-| network | constructed topology | role |
-| --- | --- | --- |
-| N1 | `R0-C1` | gated |
-| N2 | `p(R1,C1)` | gated |
-| N3 | `R0-p(R1,C1)` | gated |
-| N4 | `R0-p(R1,C1)-p(R2,C2)` (time constants at least a decade apart) | gated |
-| N5 | `p(C1,R1-p(R2,C2))` | gated |
-| N6 | `R0-p(R1,C1)` (the first arc of N4, at about 1.6 kHz) | secondary, no gate |
-| N7 | `R0-p(R1,C1)-p(R2,C2)` (two arcs of equal resistance, time constants one decade apart) | secondary, no gate |
+| network | constructed topology | parts | role |
+| --- | --- | --- | --- |
+| N1 | `R0-C1` | 997 Ω, 1.029 µF | gated |
+| N2 | `p(R1,C1)` | 9.94 kΩ ‖ 97.9 nF | gated |
+| N3 | `R0-p(R1,C1)` | 100 Ω + 993 Ω ‖ 1.017 µF | gated |
+| N4 | `R0-p(R1,C1)-p(R2,C2)` | 101.9 Ω + 996 Ω ‖ 97.9 nF + 9.95 kΩ ‖ 1.029 µF | gated |
+| N5 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | gated |
+| N6 | `R0-p(R1,C1)` | 101.9 Ω + 995 Ω ‖ 97.9 nF | secondary, no gate |
+| N7 | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω + 9.94 kΩ ‖ 1.017 µF + 9.95 kΩ ‖ 97.9 nF | secondary, no gate |
+| N8 | `R0-p(R1,C1)` | 28.9 Ω + 3276 Ω ‖ 1 µF | secondary, no gate |
+| N9 | `R0-p(R1,C1)-p(R2,C2)` | 28.9 Ω + 3276 Ω ‖ 1 µF + 3298 Ω ‖ 10 nF | secondary, no gate |
+| N1_1 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | secondary, no gate |
+| N1_2 | `R0-C1` | 9.94 kΩ, 1.017 µF | secondary, no gate |
+
+The draft listed N5 as the coating ladder `p(C1,R1-p(R2,C2))`; the laboratory
+built `p(R1,C1)` and it is gated as built. The chain measurements are the open
+circuit (three sweeps) and five resistors measured alone (100.6 Ω, 1 kΩ,
+11.4 Ω, 9.97 kΩ, 99.7 kΩ; `Rprec`). Fields of §4 the laboratory did not
+record are written `not recorded`.
 
 **Pilot.** Nine sweeps measured on 2026-11-18 were run through the released
 engine before the freeze (`paper/protocols/test-7/pilot/`). They, and any
@@ -133,8 +145,8 @@ Gated population G: every spectrum of N1–N5. Primary runs.
 | --- | --- | --- | --- |
 | Q1 | Top-1 class match | G | at least 75 % |
 | Q2 | constructed class in the raw Top-5 | G | at least 90 % |
-| Q3 | false certainty: a `Resolved` run whose Top-1 is not a class match | N1–N7 | none |
-| Q4 | noise-free flag on a physical measurement | N1–N7 | none |
+| Q3 | false certainty: a `Resolved` run whose Top-1 is not a class match | every network | none |
+| Q4 | noise-free flag on a physical measurement | every network | none |
 
 The test **passes** when Q1–Q4 all pass.
 
@@ -161,22 +173,16 @@ one.
 
 ## 8. Seal
 
-1. **Freeze:** `scripts/test7/lab.py freeze --source datasets/<YYYYMMDD>`
-   validates `metadata.csv` and `components.csv`, writes `source-sha256.txt`,
-   imports the bank (`datasets/banks/dummy-lab-test7/`) and records this
-   protocol, the source hashes, the importer, the analysis code and the bank
-   in the manifest. The freeze is committed and pushed. No engine runs before
-   the binding.
-2. **Deposit:** the frozen commit is archived at Zenodo, so that a third
-   party timestamps the protocol and the sample before any engine run.
-3. **Bind:** `scripts/test7/lab.py bind --binary <released engine> --zenodo-doi <doi>`
-   checks the frozen hashes, refuses any binary other than the released
-   engine, records the binary and the Zenodo DOI, and is committed and pushed
-   separately.
-4. **Open:** `scripts/test7/lab.py open --out <run directory>` refuses to run
-   unless every bound hash matches, runs the engine once, writes
-   `paper/evidence/test-7/` and records the opening in
-   `paper/manifests/test-7-opened.json`.
+*Amended 2026-11-22 (light seal, decision of the authors).* The revision plan
+requires only that the engine commit precede the first run on the sample.
+The steps are those below without the Zenodo deposit: `freeze` (hashes,
+import and manifest, committed), `bind --light` (the frozen binary,
+committed), `open` (one run). The commits are local until the authors push
+them; the deposit can follow with the paper's archive.
+
+1. **Freeze:** `scripts/test7/lab.py freeze --source datasets/20261119`.
+2. **Bind:** `scripts/test7/lab.py bind --binary <frozen engine> --light`.
+3. **Open:** `scripts/test7/lab.py open --out <run directory>`.
 
 ## 9. Decision and reporting commitments
 

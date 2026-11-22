@@ -23,15 +23,20 @@ import math
 import re
 from pathlib import Path
 
-# Network identifier -> constructed topology (protocol §3).
+# Network identifier -> constructed topology (protocol §3, as amended at the
+# light seal of 2026-11-22 from the laboratory's `values.txt`).
 NETWORKS = {
     "N1": "R0-C1",
     "N2": "p(R1,C1)",
     "N3": "R0-p(R1,C1)",
     "N4": "R0-p(R1,C1)-p(R2,C2)",
-    "N5": "p(C1,R1-p(R2,C2))",
+    "N5": "p(R1,C1)",
     "N6": "R0-p(R1,C1)",
     "N7": "R0-p(R1,C1)-p(R2,C2)",
+    "N8": "R0-p(R1,C1)",
+    "N9": "R0-p(R1,C1)-p(R2,C2)",
+    "N1_1": "p(R1,C1)",
+    "N1_2": "R0-C1",
 }
 # `comp`: one component alone; `repeat`: a second sweep of a network right
 # after `<file>` without reconnecting, named `<file stem>_repeat.<ext>`.
@@ -51,6 +56,8 @@ COMPONENT_FIELDS = (
     "measured_unit", "dissipation_D", "meter", "meter_frequency_hz", "notes",
 )
 COMPONENT_OPTIONAL = {"notes", "dissipation_D"}
+# A field the laboratory did not record (light seal).
+NOT_RECORDED = "not recorded"
 EXAMPLE = re.compile(r"\bexample\b|\bejemplo\b", re.IGNORECASE)
 
 
@@ -91,6 +98,8 @@ def validate(source: Path) -> tuple[list[dict], list[dict]]:
         if part["kind"] not in ("R", "C", "L"):
             problems.append(f"components.csv {part['label']}: kind must be R, C or L")
         for name in ("nominal", "tolerance_percent", "measured"):
+            if name == "tolerance_percent" and part[name] == NOT_RECORDED:
+                continue
             try:
                 number(part[name])
             except ValueError:
@@ -105,7 +114,7 @@ def validate(source: Path) -> tuple[list[dict], list[dict]]:
             problems.append(f"metadata.csv: {name} is not in {source}")
         network = row["network"]
         if network not in NETWORKS and network not in CHAIN:
-            problems.append(f"metadata.csv {name}: network {network!r} is not N1-N7, short, open, Rprec, comp or repeat")
+            problems.append(f"metadata.csv {name}: network {network!r} is not a network, short, open, Rprec, comp or repeat")
         for field in META_FIELDS:
             if field in META_OPTIONAL or (field == "components" and network in ("short", "open")):
                 continue
@@ -125,7 +134,9 @@ def validate(source: Path) -> tuple[list[dict], list[dict]]:
                 position, _, label = assignment.partition("=")
                 if label.strip() not in labels:
                     problems.append(f"metadata.csv {name}: component {label!r} not in components.csv")
-    exports = {path.name for path in source.iterdir() if path.is_file()} - {"metadata.csv", "components.csv"}
+    # Exports may sit in one sub-folder per sweep sequence (the instrument's
+    # layout); its sequence and plot-state files are not exports.
+    exports = {path.relative_to(source).as_posix() for path in source.rglob("*.teq4Z")}
     unlisted = sorted(exports - files)
     if unlisted:
         problems.append(f"files not listed in metadata.csv: {unlisted}")
@@ -189,7 +200,8 @@ def import_bank(source: Path, bank: Path) -> dict:
     (bank / "components.json").write_text(json.dumps(parts, indent=2) + "\n", encoding="utf-8")
     manifest = {
         "bank": bank.name, "source_folder": str(source), "spectra": len(truth), "chain_measurements": len(chain),
-        "source_sha256": [{"file": path.name, "sha256": sha256(path)} for path in sorted(source.iterdir()) if path.is_file()],
+        "source_sha256": [{"file": path.relative_to(source).as_posix(), "sha256": sha256(path)}
+                          for path in sorted(source.rglob("*")) if path.is_file()],
     }
     (bank / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
