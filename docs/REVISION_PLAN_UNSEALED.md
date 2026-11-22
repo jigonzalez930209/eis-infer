@@ -511,3 +511,33 @@ modo por defecto con exactitud instrumental para datos medidos):
 El objetivo de M7 (≥ 50 % de estados de selección en 2–3 bancos medidos) se
 cumple en tres bancos. En nrel lo que bloquea es la no identificabilidad del
 primario (20/30), no la ventana.
+
+### E1: comparación con AutoEIS (2026-11-22)
+
+Muestra de 80 espectros (`~/eis-dev-work/e1/sample.csv`): 40 de S3 (dentro de
+biblioteca, Lin-KK consistentes, 2 por familia en orden), 20 del panel a y 20
+del panel b de M9 (una por familia y nivel de ruido). AutoEIS 0.0.44 con el
+flujo documentado paso a paso (`scripts/revision/e1_autoeis.py`): generación
+evolutiva (36 iteraciones, complejidad 12, terminales RLCP, semilla 42), filtro
+de plausibilidad, inferencia bayesiana (2500 + 1000), y se elige el WAIC más
+bajo entre los ajustes convergidos. Entorno: EquivalentCircuits.jl 0.3.1 y
+Optim 1.7.0 (`scripts/evaluation/setup_autoeis.py`), arviz 0.23.4 (arviz 1.x
+quitó `waic`). Motor: `sw4` en S3 y `m9d` en M9 (misma decisión en esos
+espectros). Puntaje `scripts/revision/e1_score.py`: exacta = topología
+canónica; clase = número de constantes de tiempo (y L), que no penaliza a
+AutoEIS por no tener Warburg ni Gerischer.
+
+| conjunto | n | AutoEIS responde | exacta | clase | motor responde | exacta | clase |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S3 | 40 | 21 | 1 | 8 | 40 | 40 | 40 |
+| M9 a | 20 | 17 | 2 | 6 | 20 | 18 | 20 |
+| M9 b | 20 | 11 | 0 | 3 | 20 | 19 | 20 |
+| total | 80 | 49 | 3 | 17 | 80 | 77 | 80 |
+
+Tiempo de pared por espectro: AutoEIS mediana 2484 s (un proceso, generación
+en serie); motor mediana 4.7 s en M9. En 33 espectros AutoEIS no deja ningún
+circuito tras su propio filtro de plausibilidad (incluidos `R0-C1`,
+`R0-p(R1,C1)`, `R0-W1`). Sus elecciones suelen añadir elementos (por ejemplo
+`R1-CPE2-p(L3-CPE4,p(R5,CPE6))` para una verdad de dos arcos).
+Salvedad: una configuración de AutoEIS (36 iteraciones, la del ejemplo de su
+documentación); con más iteraciones el costo crece en proporción.
