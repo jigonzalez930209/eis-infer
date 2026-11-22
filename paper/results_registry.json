@@ -1724,6 +1724,133 @@
         "generated_at": "2026-11-22"
       },
       "used_in": []
+    },
+    {
+      "id": "R-CORPUS-N",
+      "label": "Full-corpus spectra analysed",
+      "kind": "count",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 141893,
+      "unit": "count",
+      "display": "141 893",
+      "source": {
+        "files": [
+          "paper/evidence/frozen-engine/summary.json"
+        ],
+        "json_pointers": [
+          "/corpus/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "1dda2ea",
+        "generated_at": "2026-11-22"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-COVERAGE",
+      "label": "Full-corpus coverage, measured spectra",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8560289439211528,
+      "numerator": 27446,
+      "denominator": 32062,
+      "rate": 0.8560289439211528,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8521436020277424,
+        "high": 0.8598289819232678
+      },
+      "display": "85.6 % (27 446/32 062)",
+      "display_ci": "85.6 % (27 446/32 062); 95 % CI 85.2–86.0",
+      "source": {
+        "files": [
+          "paper/evidence/frozen-engine/summary.json"
+        ],
+        "json_pointers": [
+          "/corpus/measured/coverage"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "1dda2ea",
+        "generated_at": "2026-11-22"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-STATES",
+      "label": "Full-corpus selection states, measured spectra",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3275528663215021,
+      "numerator": 10502,
+      "denominator": 32062,
+      "rate": 0.3275528663215021,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.32243663779005793,
+        "high": 0.33271041287440684
+      },
+      "display": "32.8 % (10 502/32 062)",
+      "display_ci": "32.8 % (10 502/32 062); 95 % CI 32.2–33.3",
+      "source": {
+        "files": [
+          "paper/evidence/frozen-engine/summary.json"
+        ],
+        "json_pointers": [
+          "/corpus/measured/states"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "1dda2ea",
+        "generated_at": "2026-11-22"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-KK",
+      "label": "Full-corpus Lin-KK failures, measured spectra",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.08299544632274967,
+      "numerator": 2661,
+      "denominator": 32062,
+      "rate": 0.08299544632274967,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.08002545777620898,
+        "high": 0.08606534840644486
+      },
+      "display": "8.3 % (2661/32 062)",
+      "display_ci": "8.3 % (2661/32 062); 95 % CI 8.0–8.6",
+      "source": {
+        "files": [
+          "paper/evidence/frozen-engine/summary.json"
+        ],
+        "json_pointers": [
+          "/corpus/measured/kk_fail"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "1dda2ea",
+        "generated_at": "2026-11-22"
+      },
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     }
   ],
   "generated_from": {

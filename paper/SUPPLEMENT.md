@@ -235,6 +235,10 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 | resistor 99700 Ω `N0_con_99.7Kohms_S2_14-Pot_Z` | max abs error of abs(Z) 5.80 %, max phase 11.39° |
 | resistor 99700 Ω `N0_con_99.7Kohms_S3_14-Pot_Z` | max abs error of abs(Z) 4.27 %, max phase 9.63° |
 
+## S9. Full-corpus pass
+
+Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus] (141 893 spectra) was analysed once with the frozen engine in quick mode without uncertainty analysis (`scripts/revision/corpus_run.py`); model-generated spectra (the synthetic sector and the three BatteryDEV datasets) ran with `--instrument-accuracy=0`. No run failed. On the 32 062 spectra of measured datasets, coverage was {{R-CORPUS-COVERAGE}}, selection states {{R-CORPUS-STATES}}, Lin-KK failures {{R-CORPUS-KK}} and `DataInvalid` 17.5 %. On the 28 319 BatteryDEV spectra, which carry no measurement noise, coverage was 99.9 % and selection states 23.8 %; the synthetic sector (81 512 spectra) mostly ends in `LibraryInsufficient`, because a spectrum without noise is accepted only when a candidate reproduces it exactly. The per-sector and per-dataset counts are in `paper/evidence/frozen-engine/corpus_summary.json`.
+
 ## S8. Reproduction
 
 | result | script | evidence |
@@ -245,6 +249,7 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 | AutoEIS comparison | `scripts/revision/e1_autoeis.py`, `e1_score.py` | `e1_rows.json` |
 | laboratory dummy cells | `scripts/test7/lab.py` | `paper/evidence/test-7/` |
 | reserved partition | `scripts/revision/corpus_run.py --reserved-only`, `e3_reserved.py` | `paper/evidence/reserved-e3/` |
+| full corpus | `scripts/revision/corpus_run.py` | `corpus.json`, `corpus_summary.json` |
 | summary and registry | `scripts/paper/frozen_evidence.py`, `registry_build.py` | `paper/evidence/frozen-engine/summary.json`, `paper/results_registry.json` |
 | figures | `scripts/paper/frozen_figures.py` | `paper/figures/jes/` |
 

@@ -440,5 +440,42 @@
    "misses_ambiguous": 20,
    "misses_other": 8
   }
+ },
+ "corpus": {
+  "n": 141893,
+  "measured": {
+   "n": 32062,
+   "coverage": {
+    "numerator": 27446,
+    "denominator": 32062
+   },
+   "states": {
+    "numerator": 10502,
+    "denominator": 32062
+   },
+   "kk_fail": {
+    "numerator": 2661,
+    "denominator": 32062
+   },
+   "data_invalid": {
+    "numerator": 5612,
+    "denominator": 32062
+   }
+  },
+  "model_generated": {
+   "n": 28319,
+   "coverage": {
+    "numerator": 28299,
+    "denominator": 28319
+   },
+   "states": {
+    "numerator": 6738,
+    "denominator": 28319
+   }
+  },
+  "errors": 0,
+  "engine": "1dda2ea",
+  "mode": "quick --no-uncertainty",
+  "reserved_excluded": 798
  }
 }
