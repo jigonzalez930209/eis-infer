@@ -1,6 +1,6 @@
 {
   "manifest": "test-7",
-  "status": "frozen_unbound",
+  "status": "bound_unopened",
   "frozen_at": "2026-11-22T15:16:44+00:00",
   "repository_commit_before_freeze": "4f54ef5d004e572321df5102ca9a4464d41fecd4",
   "source_folder": "datasets/20261119",
@@ -76,5 +76,21 @@
       "dummy-lab-test7/spectra/n1_3.csv": "aaa1869faff75d314fbf50c4ca8730b8eb9d47ae1cf79a3be713038fdc35af1a",
       "dummy-lab-test7/truth.csv": "40a26aa06175caff82d4fd96dbd17ef369321e935e7245f83d9c325963a6e50f"
     }
+  },
+  "bound_at": "2026-11-22T15:16:49+00:00",
+  "repository_commit_before_binding": "afeb4469d430024c2674822849fe4627065461b6",
+  "zenodo_doi_of_frozen_commit": null,
+  "seal": "light",
+  "engine": {
+    "binary": "/home/alukard/eis-dev-work/bin/eis-1dda2ea",
+    "binary_sha256": "d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba",
+    "flags": [
+      "--mode",
+      "full",
+      "--multistarts",
+      "1024",
+      "--artifacts",
+      "report"
+    ]
   }
 }
