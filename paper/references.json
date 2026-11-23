@@ -61,7 +61,7 @@
     },
     {
       "key": "yrjana2022pyimpspec",
-      "authors": "V. Yrjänä",
+      "authors": "V. Yrj\u00e4n\u00e4",
       "title": "pyimpspec - Python package for electrochemical impedance spectroscopy",
       "venue": "Zenodo",
       "year": "2022",
@@ -80,7 +80,7 @@
     },
     {
       "key": "schonleber2014",
-      "authors": "M. Schönleber, D. Klotz, and E. Ivers-Tiffée",
+      "authors": "M. Sch\u00f6nleber, D. Klotz, and E. Ivers-Tiff\u00e9e",
       "title": "A method for improving the robustness of linear Kramers-Kronig validity tests",
       "venue": "Electrochimica Acta",
       "volume": "131",
@@ -158,16 +158,6 @@
       "url": "https://github.com/Jingwen730/EIS-GPT"
     },
     {
-      "key": "raue2009",
-      "authors": "A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingmüller, and J. Timmer",
-      "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
-      "venue": "Bioinformatics",
-      "volume": "25",
-      "pages": "1923-1929",
-      "year": "2009",
-      "doi": "10.1093/bioinformatics/btp358"
-    },
-    {
       "key": "akaike1974",
       "authors": "H. Akaike",
       "title": "A new look at the statistical model identification",
@@ -207,12 +197,14 @@
       "doi": "10.1109/TIT.1970.1054406"
     },
     {
-      "key": "gonzalez2026corpus",
-      "authors": "J. I. González",
-      "title": "EIS corpus — normalized engine-ready spectra (v1)",
-      "venue": "Zenodo",
-      "year": "2026",
-      "doi": "10.5281/zenodo.23835930"
+      "key": "raue2009",
+      "authors": "A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingm\u00fcller, and J. Timmer",
+      "title": "Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood",
+      "venue": "Bioinformatics",
+      "volume": "25",
+      "pages": "1923-1929",
+      "year": "2009",
+      "doi": "10.1093/bioinformatics/btp358"
     },
     {
       "key": "saccoccio2014",
@@ -265,22 +257,6 @@
       "doi": "10.1098/rsta.1899.0003"
     },
     {
-      "key": "subotic2023soec",
-      "authors": "V. Subotić",
-      "title": "Electrochemical impedance spectroscopy (EIS) data of a solid oxide electrolysis (SOEC) stack operated under different operating conditions",
-      "venue": "Mendeley Data",
-      "year": "2023",
-      "doi": "10.17632/n78tkm784n.1"
-    },
-    {
-      "key": "zucca2025metsupercap",
-      "authors": "M. Zucca, M. Hassanzadeh, U. Pogliano, and V. Giusio",
-      "title": "MetSuperCap open database: EIS of EDLC supercapacitors (INRIM and WE records; e.g. INRIM_Brand1_400F_2_23C_0k_EDLC_single)",
-      "venue": "Zenodo, community metrology-for-static-and-dynamic-characterization-of-supercapacitors",
-      "year": "2025",
-      "doi": "10.5281/zenodo.17761192"
-    },
-    {
       "key": "miranda2026dummy",
       "authors": "K. A. Gonzalez, N. H. Toledo, and D. A. Miranda",
       "title": "Data and code for: Counter-electrode dependence of the working-electrode capacitance in three-electrode TiO2 + rGO cells",
@@ -289,9 +265,76 @@
       "doi": "10.5281/zenodo.22178264"
     },
     {
+      "key": "lentka2021hiadac2",
+      "authors": "G. Lentka and J. Hoja",
+      "title": "Testing HIADAC high impedance analyzer in Trento University laboratory on [Beaunier's] RC model using 2 wire probe",
+      "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
+      "year": "2021",
+      "doi": "10.34808/zy3k-k339"
+    },
+    {
+      "key": "gonzalez2026corpus",
+      "authors": "J. I. Gonz\u00e1lez",
+      "title": "EIS corpus \u2014 normalized engine-ready spectra (v1)",
+      "venue": "Zenodo",
+      "year": "2026",
+      "doi": "10.5281/zenodo.23835930"
+    },
+    {
+      "key": "wilson1927",
+      "authors": "E. B. Wilson",
+      "title": "Probable inference, the law of succession, and statistical inference",
+      "venue": "Journal of the American Statistical Association",
+      "volume": "22",
+      "pages": "209-212",
+      "year": "1927",
+      "doi": "10.1080/01621459.1927.10502953"
+    },
+    {
+      "key": "mustafa2024",
+      "authors": "H. Mustafa, C. Bourelly, M. Vitelli, F. Milano, M. Molinara, and L. Ferrigno",
+      "title": "SoC estimation on Li-ion batteries: a new EIS-based dataset for data-driven applications",
+      "venue": "Data in Brief",
+      "volume": "57",
+      "pages": "110947",
+      "year": "2024",
+      "doi": "10.1016/j.dib.2024.110947",
+      "dataset_doi": "10.17632/cb887gkmxw.2"
+    },
+    {
+      "key": "galeotti2023",
+      "authors": "M. Galeotti, L. Cin\u00e0, C. Giammanco, A. Di Carlo, F. Santoni, A. De Angelis, A. Moschitta, and P. Carbone",
+      "title": "LiPo batteries dataset: capacity, electrochemical impedance spectra, and fit of equivalent circuit model at various states-of-charge and states-of-health",
+      "venue": "Data in Brief",
+      "volume": "50",
+      "pages": "109561",
+      "year": "2023",
+      "doi": "10.1016/j.dib.2023.109561",
+      "dataset_doi": "10.17632/stcppt2r68.1"
+    },
+    {
+      "key": "leonardi2026",
+      "authors": "S. G. Leonardi, G. Luc\u00e0 Trombetta, G. Music\u00f2, D. Aloisio, G. Brunaccini, and F. Sergi",
+      "title": "Lithium-ion cells EIS dataset with fitting and degradation modes",
+      "venue": "Mendeley Data",
+      "year": "2026",
+      "doi": "10.17632/g7ncmhrcrz.2"
+    },
+    {
+      "key": "gasper2022nrel",
+      "authors": "P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida",
+      "title": "Predicting battery capacity from impedance at varying temperature and state of charge using machine learning",
+      "venue": "Cell Reports Physical Science",
+      "volume": "3",
+      "pages": "101184",
+      "year": "2022",
+      "doi": "10.1016/j.xcrp.2022.101184",
+      "url": "https://github.com/NREL/battery_capacity_from_eis"
+    },
+    {
       "key": "beaunier1976",
       "authors": "L. Beaunier, I. Epelboin, J. C. Lestrade, and H. Takenouti",
-      "title": "Etude électrochimique, et par microscopie électronique à balayage, du fer recouvert de peinture",
+      "title": "Etude \u00e9lectrochimique, et par microscopie \u00e9lectronique \u00e0 balayage, du fer recouvert de peinture",
       "venue": "Surface Technology",
       "year": "1976",
       "volume": "4",
@@ -305,14 +348,6 @@
       "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
       "year": "2020",
       "doi": "10.34808/4gns-yv68"
-    },
-    {
-      "key": "lentka2021hiadac2",
-      "authors": "G. Lentka and J. Hoja",
-      "title": "Testing HIADAC high impedance analyzer in Trento University laboratory on [Beaunier's] RC model using 2 wire probe",
-      "venue": "Gdansk University of Technology, Bridge of Knowledge (dataset)",
-      "year": "2021",
-      "doi": "10.34808/zy3k-k339"
     },
     {
       "key": "lentka2021hiadac3",
@@ -331,79 +366,20 @@
       "doi": "10.34808/qsv8-v072"
     },
     {
-      "key": "biologic2019an54",
-      "authors": "BioLogic",
-      "title": "EIS accuracy contour plots (Application Note 54)",
-      "venue": "BioLogic Science Instruments, Seyssinet-Pariset",
-      "year": "2019",
-      "url": "https://my.biologic.net/wp-content/uploads/2019/08/eis-contour-plot_electrochemistry-an54.pdf"
-    },
-    {
-      "key": "wilson1927",
-      "authors": "E. B. Wilson",
-      "title": "Probable inference, the law of succession, and statistical inference",
-      "venue": "Journal of the American Statistical Association",
-      "volume": "22",
-      "pages": "209-212",
-      "year": "1927",
-      "doi": "10.1080/01621459.1927.10502953"
-    },
-    {
-      "key": "zhang2024corrosion",
-      "authors": "R. Zhang and J. Hattrick-Simpers",
-      "title": "Dataset for assessment of commonly used equivalent circuit models for corrosion analysis and frequency reduction analysis",
+      "key": "selim2026ammonia",
+      "authors": "A. Selim, M. Jakl, M. Mergl, T. V\u00e1clav\u016f, J. Pl\u0161ek, and M. Kalb\u00e1\u010d",
+      "title": "Dataset for the article: Fe3O4@MoS2/MoO3/rGO nanocomposite for ammonia gas-sensing at room temperature",
       "venue": "Zenodo",
-      "year": "2024",
-      "doi": "10.5281/zenodo.13351508"
+      "year": "2026",
+      "doi": "10.5281/zenodo.20341379"
     },
     {
-      "key": "galeotti2023",
-      "authors": "M. Galeotti, L. Cinà, C. Giammanco, A. Di Carlo, F. Santoni, A. De Angelis, A. Moschitta, and P. Carbone",
-      "title": "LiPo batteries dataset: capacity, electrochemical impedance spectra, and fit of equivalent circuit model at various states-of-charge and states-of-health",
-      "venue": "Data in Brief",
-      "volume": "50",
-      "pages": "109561",
-      "year": "2023",
-      "doi": "10.1016/j.dib.2023.109561",
-      "dataset_doi": "10.17632/stcppt2r68.1"
-    },
-    {
-      "key": "leonardi2026",
-      "authors": "S. G. Leonardi, G. Lucà Trombetta, G. Musicò, D. Aloisio, G. Brunaccini, and F. Sergi",
-      "title": "Lithium-ion cells EIS dataset with fitting and degradation modes",
+      "key": "bera2026bronze",
+      "authors": "I. Bera and S. Martinez",
+      "title": "Data-driven classification of barrier levels of conservation coatings on bronze from an EIS dataset before and after three years of urban atmospheric exposure",
       "venue": "Mendeley Data",
       "year": "2026",
-      "doi": "10.17632/g7ncmhrcrz.2"
-    },
-    {
-      "key": "gasper2022nrel",
-      "authors": "P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida",
-      "title": "Predicting battery capacity from impedance at varying temperature and state of charge using machine learning",
-      "venue": "Cell Reports Physical Science",
-      "volume": "3",
-      "pages": "101184",
-      "year": "2022",
-      "doi": "10.1016/j.xcrp.2022.101184",
-      "url": "https://github.com/NREL/battery_capacity_from_eis"
-    },
-    {
-      "key": "dellosa2025single",
-      "authors": "A. H. Dell'Osa, N. Y. Bravo, and T. Villanueva Jousset",
-      "title": "Single dispersion EIS measurements: a compilation",
-      "venue": "Zenodo",
-      "year": "2025",
-      "doi": "10.5281/zenodo.15795175"
-    },
-    {
-      "key": "mustafa2024",
-      "authors": "H. Mustafa, C. Bourelly, M. Vitelli, F. Milano, M. Molinara, and L. Ferrigno",
-      "title": "SoC estimation on Li-ion batteries: a new EIS-based dataset for data-driven applications",
-      "venue": "Data in Brief",
-      "volume": "57",
-      "pages": "110947",
-      "year": "2024",
-      "doi": "10.1016/j.dib.2024.110947",
-      "dataset_doi": "10.17632/cb887gkmxw.2"
+      "doi": "10.17632/tkdg8wvw4h.1"
     },
     {
       "key": "buchicchio2022",
@@ -417,84 +393,8 @@
       "dataset_doi": "10.17632/mbv3bx847g.3"
     },
     {
-      "key": "bera2026bronze",
-      "authors": "I. Bera and S. Martinez",
-      "title": "Data-driven classification of barrier levels of conservation coatings on bronze from an EIS dataset before and after three years of urban atmospheric exposure",
-      "venue": "Mendeley Data",
-      "year": "2026",
-      "doi": "10.17632/tkdg8wvw4h.1"
-    },
-    {
-      "key": "fensterle2026realhyfc",
-      "authors": "E. Fensterle, F. Rabsahl, J. Hunger, F. Wilhelm, J. Scholta, and M. Hölzle",
-      "title": "Spatially resolved current density and electrochemical impedance spectroscopy in PEM fuel cells",
-      "venue": "Zenodo",
-      "year": "2026",
-      "doi": "10.5281/zenodo.19068126"
-    },
-    {
-      "key": "prussner2026siox",
-      "authors": "T. Prüßner",
-      "title": "Atmospheric corrosion protection of LPBF manufactured AlSi10Mg by combining SiOx-CVD and PDMS grafting",
-      "venue": "Zenodo",
-      "year": "2026",
-      "doi": "10.5281/zenodo.18494794"
-    },
-    {
-      "key": "yang2026cobalt",
-      "authors": "S. Yang, B. Liu, W. Yang, and H. Tan",
-      "title": "Corrosion and electrolysis mechanisms of elemental cobalt in NaCl solution",
-      "venue": "ACS Omega",
-      "volume": "11",
-      "pages": "16946-16959",
-      "year": "2026",
-      "doi": "10.1021/acsomega.6c01299"
-    },
-    {
-      "key": "kollmeyer2018",
-      "authors": "P. Kollmeyer",
-      "title": "Panasonic 18650PF Li-ion battery data",
-      "venue": "Mendeley Data",
-      "year": "2018",
-      "doi": "10.17632/wykht8y7tg.1"
-    },
-    {
-      "key": "kuhn2025lg3500",
-      "authors": "Y. Kuhn, B. Rana, M. Philipp, C. Schmitt, R. Scipioni, E. Flores, D. Kopljar, S. Clark, A. Latz, and B. Horstmann",
-      "title": "INR18650-LG-3500-MJ1 Cathode EIS Raw Data",
-      "venue": "Zenodo",
-      "year": "2025",
-      "doi": "10.5281/zenodo.15536917"
-    },
-    {
-      "key": "moertelmaier2025cells21700",
-      "authors": "M. Moertelmaier, M. Kasper, and S. Clark",
-      "title": "EIS data of 54 21700 cells",
-      "venue": "Zenodo",
-      "year": "2025",
-      "doi": "10.5281/zenodo.15422339"
-    },
-    {
-      "key": "efron1979",
-      "authors": "B. Efron",
-      "title": "Bootstrap methods: another look at the jackknife",
-      "venue": "The Annals of Statistics",
-      "volume": "7",
-      "pages": "1-26",
-      "year": "1979",
-      "doi": "10.1214/aos/1176344552"
-    },
-    {
-      "key": "selim2026ammonia",
-      "authors": "A. Selim, M. Jakl, M. Mergl, T. Václavů, J. Plšek, and M. Kalbáč",
-      "title": "Dataset for the article: Fe3O4@MoS2/MoO3/rGO nanocomposite for ammonia gas-sensing at room temperature",
-      "venue": "Zenodo",
-      "year": "2026",
-      "doi": "10.5281/zenodo.20341379"
-    },
-    {
       "key": "monrealtrigo2026candida",
-      "authors": "J. Monreal-Trigo, L. Contat Rodrigo, R. Vengut Tro, and M. Alcañiz",
+      "authors": "J. Monreal-Trigo, L. Contat Rodrigo, R. Vengut Tro, and M. Alca\u00f1iz",
       "title": "Dataset: Impedimetric aptasensor for Candida albicans detection",
       "venue": "Figshare",
       "year": "2026",
@@ -507,6 +407,14 @@
       "venue": "Zenodo",
       "year": "2024",
       "doi": "10.5281/zenodo.10719208"
+    },
+    {
+      "key": "zhang2024corrosion",
+      "authors": "R. Zhang and J. Hattrick-Simpers",
+      "title": "Dataset for assessment of commonly used equivalent circuit models for corrosion analysis and frequency reduction analysis",
+      "venue": "Zenodo",
+      "year": "2024",
+      "doi": "10.5281/zenodo.13351508"
     },
     {
       "key": "taubmann2026flexum",
@@ -526,19 +434,19 @@
     },
     {
       "key": "jaric2024mmp2",
-      "authors": "S. Jarić, S. Schobesberger, L. Velicki, A. Milovančev, S. Nikolić, P. Ertl, I. Bobrinetskiy, and N. Knežević",
+      "authors": "S. Jari\u0107, S. Schobesberger, L. Velicki, A. Milovan\u010dev, S. Nikoli\u0107, P. Ertl, I. Bobrinetskiy, and N. Kne\u017eevi\u0107",
       "title": "Direct electrochemical reduction of graphene oxide thin film for aptamer-based selective and highly sensitive detection of matrix metalloproteinase 2",
       "venue": "Zenodo",
       "year": "2024",
       "doi": "10.5281/zenodo.13857064"
     },
     {
-      "key": "roy2026lic",
-      "authors": "A. Roy, P. Saha, and M. Khanra",
-      "title": "Electrochemical impedance spectroscopy (EIS) measurements of lithium-ion capacitor at different charge and health conditions",
-      "venue": "Figshare",
-      "year": "2026",
-      "doi": "10.6084/m9.figshare.32787192"
+      "key": "zucca2025metsupercap",
+      "authors": "M. Zucca, M. Hassanzadeh, U. Pogliano, and V. Giusio",
+      "title": "MetSuperCap open database: EIS of EDLC supercapacitors (INRIM and WE records; e.g. INRIM_Brand1_400F_2_23C_0k_EDLC_single)",
+      "venue": "Zenodo, community metrology-for-static-and-dynamic-characterization-of-supercapacitors",
+      "year": "2025",
+      "doi": "10.5281/zenodo.17761192"
     },
     {
       "key": "rashid2023aging",
@@ -572,6 +480,14 @@
       "doi": "10.5281/zenodo.17085953"
     },
     {
+      "key": "dellosa2025single",
+      "authors": "A. H. Dell'Osa, N. Y. Bravo, and T. Villanueva Jousset",
+      "title": "Single dispersion EIS measurements: a compilation",
+      "venue": "Zenodo",
+      "year": "2025",
+      "doi": "10.5281/zenodo.15795175"
+    },
+    {
       "key": "wang2025skin",
       "authors": "X. Wang",
       "title": "Skin contact impedance for MXene-based Ecoflex dry electrodes (TextrodeMisc project dataset)",
@@ -580,12 +496,36 @@
       "doi": "10.5281/zenodo.17691766"
     },
     {
+      "key": "subotic2023soec",
+      "authors": "V. Suboti\u0107",
+      "title": "Electrochemical impedance spectroscopy (EIS) data of a solid oxide electrolysis (SOEC) stack operated under different operating conditions",
+      "venue": "Mendeley Data",
+      "year": "2023",
+      "doi": "10.17632/n78tkm784n.1"
+    },
+    {
       "key": "falagario2026tissue",
       "authors": "C. Falagario, L. S. Mattos, and E. De Momi",
       "title": "In-vivo tissue bioimpedance dataset",
       "venue": "Zenodo",
       "year": "2026",
       "doi": "10.5281/zenodo.20408128"
+    },
+    {
+      "key": "kollmeyer2018",
+      "authors": "P. Kollmeyer",
+      "title": "Panasonic 18650PF Li-ion battery data",
+      "venue": "Mendeley Data",
+      "year": "2018",
+      "doi": "10.17632/wykht8y7tg.1"
+    },
+    {
+      "key": "moertelmaier2025cells21700",
+      "authors": "M. Moertelmaier, M. Kasper, and S. Clark",
+      "title": "EIS data of 54 21700 cells",
+      "venue": "Zenodo",
+      "year": "2025",
+      "doi": "10.5281/zenodo.15422339"
     },
     {
       "key": "zhang2020zhu",

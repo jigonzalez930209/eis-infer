@@ -367,9 +367,6 @@ def table_sensitivity() -> str:
          "minimum RMSE / AICc (shared candidates) / AICc (full pool) / production",
          f"truth {rescore['exact']['rmse_shared']} / {rescore['exact']['aicc_shared']} / "
          f"{rescore['exact']['aicc_full']} / {rescore['exact']['production']}"),
-        ("parsimony window", "labelled development spectra", "window off -> on",
-         f"canonical truth {registry_display('R-PARSIMONY-CANONICAL-OFF')} -> "
-         f"{registry_display('R-PARSIMONY-CANONICAL-ON')}"),
     )
     return "\n".join(
         [

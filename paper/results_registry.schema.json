@@ -11,14 +11,13 @@
  ],
  "properties": {
   "schema_version": {
-   "const": "1.0.0"
+   "const": "2.0"
   },
   "generated_from": {
    "type": "object",
    "additionalProperties": false,
    "required": [
     "engine_commit",
-    "evaluation_commit",
     "environment_lock",
     "environment_lock_sha256",
     "generated_at",
@@ -27,7 +26,7 @@
    "properties": {
     "engine_commit": {
      "type": "string",
-     "pattern": "^[0-9a-f]{40}$"
+     "pattern": "^[0-9a-f]{7,40}$"
     },
     "evaluation_commit": {
      "type": "string",
@@ -88,11 +87,13 @@
     },
     "kind": {
      "enum": [
-      "rate",
       "count",
+      "fraction",
+      "interval",
+      "rate",
       "scalar",
-      "text",
-      "interval"
+      "shift",
+      "text"
      ]
     },
     "value": {
@@ -179,7 +180,7 @@
       "files",
       "json_pointers",
       "script",
-      "commit",
+      "engine_commit",
       "generated_at"
      ],
      "properties": {
@@ -199,17 +200,18 @@
       "script": {
        "type": "string"
       },
-      "commit": {
-       "type": "string"
-      },
       "generated_at": {
        "type": "string"
+      },
+      "engine_commit": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{7,40}$"
       }
      }
     },
     "used_in": {
      "type": "array",
-     "minItems": 1,
+     "minItems": 0,
      "items": {
       "type": "string"
      }

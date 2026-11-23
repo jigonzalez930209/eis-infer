@@ -6,7 +6,6 @@
 | error weighting | 30 spectra | unit instead of modulus weighting | same Top-1 in 14/30 |
 | candidate source | 304 synthetic spectra | DRT candidates removed | Top-1 truth 215 -> 186 |
 | ranking rule | 147 synthetic spectra, same fits | minimum RMSE / AICc (shared candidates) / AICc (full pool) / production | truth 28 / 117 / 99 / 129 |
-| parsimony window | labelled development spectra | window off -> on | canonical truth 49.9 % (654/1 310) -> 48.4 % (634/1 310) |
 
 Every row comes from the released engine. The report offers no calibrated interval,
 no universal abstention threshold and no calibrated topology probability.

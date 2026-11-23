@@ -15,5 +15,5 @@
 | `table08_identifiability.md` | `6aaf2425fbad35cd…` | 462 |
 | `table09_drt.md` | `0e544d6ddb28d44f…` | 456 |
 | `table10_external.md` | `ba2b00659e49efc0…` | 509 |
-| `table11_sensitivity.md` | `bf29985f8cae200b…` | 894 |
-| `table12_claims.md` | `6fd99ca8f1c060d9…` | 2272 |
+| `table11_sensitivity.md` | `22efec0cd92ad407…` | 764 |
+| `table12_claims.md` | `5c46753364fe5201…` | 167 |
