@@ -25,6 +25,12 @@ The previous analysis showed the hard truth: the all-network top-1 class rate is
 the engine never committed to a wrong class (0/33). The final claim must be
 **set-valued screening plus abstention**, not “top-1 names the built network”.
 
+**What “relax” means here.** We relax the **declared instrument-accuracy
+assumption** (the 0.3 % of the frozen default), not the statistical gates. The
+frozen 75 %/90 % gates remain the reference. The calibrated result is reported
+against them: at the 12 % floor, Q1 would pass (29/33 = 87.9 %) and Q2 would
+still fail (87.9 % < 90 %). No gate is moved after the opening.
+
 ## 2. Measurement model
 
 For a frequency `f_k = ω_k / 2π`, a measured impedance is modelled as
