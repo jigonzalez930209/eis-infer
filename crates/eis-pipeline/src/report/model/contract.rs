@@ -313,6 +313,32 @@ pub struct FitSection {
     pub fitted: Vec<FittedCandidate>,
 }
 
+/// Reference-standard calibration attached to a report.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CalibrationEvidence {
+    /// Fixture file used for the de-embedding.
+    pub source: String,
+    /// True when a fixture was applied; false when the run required one and
+    /// the data are therefore not calibrated.
+    pub identifiable: bool,
+    /// Human-readable reason, `"applied"` or `"no_fixture"`.
+    pub reason: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gain_re: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gain_im: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gain_magnitude: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub gain_phase_deg: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub inductance_h: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub capacitance_f: Option<f64>,
+    #[serde(default)]
+    pub n_points: usize,
+}
+
 /// Complete the result contract report.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ResultSchema {
@@ -333,6 +359,9 @@ pub struct ResultSchema {
     /// Frequency-split evidence, present only when the run used a split.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub split: Option<SplitEvidence>,
+    /// Reference-standard calibration, present when the run requested one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calibration: Option<CalibrationEvidence>,
     /// Per-model uncertainty, present only when requested.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub top5_uncertainty: Option<Top5Uncertainty>,

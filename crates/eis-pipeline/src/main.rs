@@ -17,6 +17,8 @@ fn main() -> anyhow::Result<()> {
             output,
             model,
             metadata,
+            calibration,
+            require_calibration,
             reference_expression,
             split_scheme,
             split_fraction,
@@ -77,6 +79,8 @@ fn main() -> anyhow::Result<()> {
             let mut config = AnalysisConfig::for_mode(mode.into());
             config.model_path = model;
             config.metadata_path = metadata;
+            config.calibration = calibration;
+            config.require_calibration = require_calibration;
             config.reference_expression = reference_expression;
             if let Some(scheme) = split_scheme {
                 anyhow::ensure!(

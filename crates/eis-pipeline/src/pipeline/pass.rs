@@ -2,11 +2,13 @@
 //! ranking, evidence and the report.
 
 use super::*;
+use crate::report::model::CalibrationEvidence;
 
 /// One pass of the analysis pipeline with the configuration's seed.
 pub(super) fn analyze_pass(
     imported: &ImportedSpectrum,
     config: &AnalysisConfig,
+    calibration: Option<CalibrationEvidence>,
 ) -> anyhow::Result<AnalysisReport> {
     config.validate_elements()?;
     let started = Instant::now();
@@ -502,6 +504,7 @@ pub(super) fn analyze_pass(
         hints: HintReport::default(),
         trace: None,
         split: split_evidence,
+        calibration,
         top5_uncertainty,
         accuracy_selection,
     };

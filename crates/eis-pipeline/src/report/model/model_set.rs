@@ -51,6 +51,10 @@ pub fn decision_for_spectrum_with(
         .as_ref()
         .and_then(|split| split.support_prediction.as_ref());
     criteria.residuals_independent = report.decision.residuals_independent.unwrap_or(true);
+    criteria.calibration_identifiable = report
+        .calibration
+        .as_ref()
+        .is_none_or(|calibration| calibration.identifiable);
     criteria.accuracy_primary = report
         .decision
         .accuracy_primary
@@ -80,6 +84,10 @@ pub fn competition_conditions_with(
         .as_ref()
         .and_then(|split| split.support_prediction.as_ref());
     criteria.residuals_independent = report.decision.residuals_independent.unwrap_or(true);
+    criteria.calibration_identifiable = report
+        .calibration
+        .as_ref()
+        .is_none_or(|calibration| calibration.identifiable);
     criteria.accuracy_primary = report
         .decision
         .accuracy_primary

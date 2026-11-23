@@ -28,6 +28,10 @@ pub enum DecisionState {
     /// is not: the parameter evidence depends on the selected topology, so no
     /// single parameter set is reported.
     TopologyDependent,
+    /// The run required a reference-standard calibration but no fixture was
+    /// supplied, or the fixture could not identify the chain. The top-5 is
+    /// still reported; the state says not to commit to a single circuit.
+    CalibrationNotIdentifiable,
     /// The measurement is valid but the training subset left by the frequency
     /// split cannot support a reliable fit (the current contract).
     TrainSubsetInsufficient,
@@ -66,6 +70,12 @@ pub struct DecisionCriteria {
     /// selection state is granted (`NoiseCorrelated`).
     #[serde(default = "default_true")]
     pub residuals_independent: bool,
+    /// The reference-standard calibration is identifiable. When false, the
+    /// model-set state is `CalibrationNotIdentifiable` and the top-5 is still
+    /// reported. True by default so runs without a calibration request keep
+    /// their historical states.
+    #[serde(default = "default_true")]
+    pub calibration_identifiable: bool,
     /// The model selected at instrument accuracy and the accuracy applied
     /// (`pipeline::accuracy`). When set, that model is the primary, and the
     /// support set holds the models that fit within the accuracy with no more
@@ -114,6 +124,7 @@ impl Default for DecisionCriteria {
             require_certified_candidate: default_require_certified_candidate(),
             topology_support_window: default_topology_support_window(),
             residuals_independent: true,
+            calibration_identifiable: true,
             accuracy_primary: None,
         }
     }
@@ -211,6 +222,15 @@ impl ModelSetDecision {
                     confidence_set_size,
                 );
             }
+        }
+        if !criteria.calibration_identifiable {
+            reasons.push("calibration_not_identifiable".to_string());
+            return Self::build(
+                DecisionState::CalibrationNotIdentifiable,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
         }
         if aggregate
             .stability

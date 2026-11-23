@@ -21,10 +21,10 @@ pub use analysis::{
     Top5PredictionEnvelope, Top5StabilitySummary, TransitionCause, WinnerChain, WinnerTransition,
 };
 pub use contract::{
-    BasinSweepEntry, CandidateDefinition, CandidateSection, DecisionResult, FitAttempt, FitSection,
-    FittedCandidate, MigrationInfo, MultistartSummary, RankedModel, RankingEntry, RankingResult,
-    ResultSchema, StabilitySummary, StageChange, StartDiagnostic, TerminationReason, TopKModels,
-    SCHEMA_VERSION,
+    BasinSweepEntry, CalibrationEvidence, CandidateDefinition, CandidateSection, DecisionResult,
+    FitAttempt, FitSection, FittedCandidate, MigrationInfo, MultistartSummary, RankedModel,
+    RankingEntry, RankingResult, ResultSchema, StabilitySummary, StageChange, StartDiagnostic,
+    TerminationReason, TopKModels, SCHEMA_VERSION,
 };
 pub use error::{ErrorCode, ErrorContext, TypedError};
 pub use model_set::{competition_conditions_with, decision_for_spectrum_with};
@@ -106,6 +106,7 @@ impl ResultSchema {
             decision,
             multistarts: multistart_summary(report),
             split: report.split.clone(),
+            calibration: report.calibration.clone(),
             top5_uncertainty: report.top5_uncertainty.clone(),
             confidence_set: None,
             model_set_decision: None,

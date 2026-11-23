@@ -3,6 +3,7 @@
 use crate::config::RunManifest;
 use crate::hints::HintReport;
 use crate::report::model::analysis::{PredictionMetrics, Top5PredictionEnvelope};
+use crate::report::model::CalibrationEvidence;
 use crate::trace::Trace;
 use eis_core::ingest::SpectrumMetadata;
 use eis_core::split::FrequencySplitPlan;
@@ -198,6 +199,9 @@ pub struct AnalysisReport {
     /// Frequency-split evidence, present only when the run used a split.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub split: Option<SplitEvidence>,
+    /// Reference-standard calibration applied to the spectrum, when requested.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calibration: Option<CalibrationEvidence>,
     /// Per-model uncertainty, present only when requested.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub top5_uncertainty: Option<Top5Uncertainty>,

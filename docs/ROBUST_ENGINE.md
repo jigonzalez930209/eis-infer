@@ -235,7 +235,20 @@ should report the curve, not a relaxed top-1 gate.
   fits the fixture to one or more known resistors and writes `fixture.json`,
   `fixture.md` and `calibrated.csv`. This is the identifiable calibration
   route.
+- `eis analyze --calibration fixture.json --require-calibration`:
+  de-embeds the spectrum before quality control, fitting and sizing, records
+  the calibration evidence in `report.json`, and sets the model-set state to
+  `CalibrationNotIdentifiable` when a required fixture is missing.
+  The no-fixture path was verified: `state = calibration_not_identifiable`,
+  `reason_codes = ["calibration_not_identifiable"]`, and the top-5 is still
+  reported. With the N1_1 fixture the state is `parameters_not_identifiable`
+  and the selection is `R0-p(R1,C1)` (a class match).
+- `crates/eis-pipeline/tests/calibration.rs`: two integration tests cover the
+  missing-fixture state and the applied-fixture path.
 - `scripts/robust/reference_calibration.py`: reproduces the 29/33 benchmark.
+- `paper/protocols/test-8/PROTOCOL.md`: the prospective protocol (three
+  same-session standards, 12 % floor, new N1–N9 networks). It is frozen only
+  when the new measurements exist; the run is blocked on the laboratory.
 - The default `analyze` path keeps the existing Huber option
   (`FitConfig::robust`) and the existing abstention states. Calibration is not
   enabled by default.
@@ -247,6 +260,8 @@ should report the curve, not a relaxed top-1 gate.
    top-1 class/canonical is 29/33; do not present that as a prospective result.
 2. **Calibration:** require a same-session reference standard for a calibration
    claim. Without it, report `CalibrationNotIdentifiable` and return the top-5.
+   The state is implemented in `DecisionState` and set from
+   `AnalysisReport::calibration`.
 3. **Robustness:** keep Huber as a declared option; add the trimmed variant for
    gross outliers; report the scale and the rejection threshold. The 12 % floor
    is a declared model uncertainty, not a fitted parameter.
@@ -260,13 +275,15 @@ should report the curve, not a relaxed top-1 gate.
 
 ## 8. Next work on this branch
 
-- Add a `CalibrationNotIdentifiable` decision reason and surface the fixture
-  diagnostic in `report.json` when the user requests it.
-- Make the reference-standard calibration a **session protocol**: measure the
-  1 kΩ / 9.97 kΩ / 99.7 kΩ standards at the start of every session, store the
-  fixture in the run manifest, and refuse a calibration claim without it.
-- Explain the N5 failure: same built network as N1_1, 0/3 vs 2/3. Check whether
-  a same-day standard or a re-sweep removes it.
+- **Done:** `CalibrationNotIdentifiable` state and fixture evidence in
+  `report.json`; `--calibration` and `--require-calibration`.
+- **Done:** the prospective protocol is written in
+  `paper/protocols/test-8/PROTOCOL.md`.
+- **Blocked on new measurements:** build new N1–N9 networks and measure the
+  three standards at the start and end of each session. Without those files,
+  Test 8 cannot be frozen or opened.
+- Explain the N5 failure in Test 7: same built network as N1_1, 0/3 vs 2/3.
+  Check whether a same-day standard or a re-sweep removes it.
 - Evaluate the coverage–size curve on the synthetic S3/M9 sets and on the
   reserved partition; pre-register the final set size.
 - Re-run the final engine on the laboratory networks only after these changes,

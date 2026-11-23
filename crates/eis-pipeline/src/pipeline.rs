@@ -74,9 +74,10 @@ pub fn analyze(
     imported: &ImportedSpectrum,
     config: &AnalysisConfig,
 ) -> anyhow::Result<AnalysisReport> {
+    let (calibrated, calibration) = calibration::calibrate_imported(imported, config)?;
     let passes = config.consensus_passes.max(1);
     if passes == 1 {
-        return analyze_pass(imported, config);
+        return analyze_pass(&calibrated, config, calibration);
     }
     let mut reports = Vec::with_capacity(passes);
     for pass in 0..passes {
@@ -85,7 +86,7 @@ pub fn analyze(
         if pass > 0 {
             adjusted.fitting.seed = pass_seed(config.fitting.seed, pass);
         }
-        reports.push(analyze_pass(imported, &adjusted)?);
+        reports.push(analyze_pass(&calibrated, &adjusted, calibration.clone())?);
     }
     let topology = |report: &AnalysisReport| {
         report
@@ -133,6 +134,7 @@ pub(super) fn pass_seed(seed: u64, pass: usize) -> u64 {
 /// Pairs every fitted candidate with its fit, preserving candidate order.
 ///
 pub mod accuracy;
+mod calibration;
 mod design;
 mod evidence;
 mod fit_pool;

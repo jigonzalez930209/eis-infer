@@ -35,6 +35,13 @@ pub(crate) enum Cmd {
         /// Optional metadata sidecar JSON (auto-detected as `<input>.metadata.json`).
         #[arg(long)]
         metadata: Option<PathBuf>,
+        /// Reference-standard fixture JSON written by `eis calibrate-standard`.
+        #[arg(long)]
+        calibration: Option<PathBuf>,
+        /// Require a calibration fixture. Without one, the run returns the
+        /// top-5 but the model-set state is `CalibrationNotIdentifiable`.
+        #[arg(long, default_value_t = false)]
+        require_calibration: bool,
         /// Reference circuit to compare the measurement against (for example a
         /// published model). It is fitted with the same protocol and reported
         /// with its ΔAICc and its impedance discrepancy against the selection.

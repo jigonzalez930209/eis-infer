@@ -213,6 +213,15 @@ pub struct AnalysisConfig {
     /// the frozen config hashes are not perturbed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub split: Option<SplitConfig>,
+    /// Optional reference-standard fixture JSON. When present, the spectrum is
+    /// de-embedded before quality control, fitting and sizing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calibration: Option<PathBuf>,
+    /// Require a calibration fixture. If true and `calibration` is `None`, the
+    /// run still returns the top-5 but its model-set state is
+    /// `CalibrationNotIdentifiable`.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub require_calibration: bool,
     /// Run profile/bootstrap for each raw Top-5 model. Off by default; the
     /// field is omitted from the serialized config so the frozen config hash
     /// is preserved.
@@ -278,6 +287,8 @@ impl AnalysisConfig {
             metadata_path: None,
             reference_expression: None,
             split: None,
+            calibration: None,
+            require_calibration: false,
             top5_uncertainty: false,
         }
     }
