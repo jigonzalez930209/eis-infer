@@ -96,6 +96,12 @@ pub struct BenchArgs {
     /// Declared relative accuracy entered in the ranking's error model.
     #[arg(long)]
     pub accuracy_floor: Option<f64>,
+    /// Declared instrument accuracy for the accuracy-parsimony rule.
+    #[arg(long)]
+    pub instrument_accuracy: Option<f64>,
+    /// Apply the accuracy parsimony to every certified candidate.
+    #[arg(long, default_value_t = false)]
+    pub accuracy_all_candidates: bool,
     /// Independent search passes merged before the decision (default: 1).
     #[arg(long)]
     pub search_passes: Option<usize>,
@@ -143,6 +149,10 @@ pub fn command(args: &BenchArgs) -> anyhow::Result<()> {
         if let Some(value) = args.accuracy_floor {
             config.accuracy_floor = value;
         }
+        if let Some(value) = args.instrument_accuracy {
+            config.instrument_accuracy = value;
+        }
+        config.accuracy_all_candidates = args.accuracy_all_candidates;
         if let Some(value) = args.search_passes {
             anyhow::ensure!(value > 0, "search-passes must be greater than zero");
             config.search_passes = value;
