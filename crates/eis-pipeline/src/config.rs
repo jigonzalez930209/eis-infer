@@ -153,6 +153,13 @@ pub struct AnalysisConfig {
     /// both (the default, not serialised).
     #[serde(default, skip_serializing_if = "AccuracyParts::is_both")]
     pub accuracy_parts: AccuracyParts,
+    /// Apply the declared-accuracy parsimony to **every** certified candidate,
+    /// not only to the submodels of the AICc winner. This is the final-engine
+    /// mode for calibrated measurements: the simplest model that fits within
+    /// the declared accuracy wins even when it is a different topology from
+    /// the AICc winner.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub accuracy_all_candidates: bool,
     /// Enable the extended distributed elements (`Wog`, `Wsg`, `Gf`, `Gs`,
     /// `Wsph`): their library tier, their neighbourhood moves, and their use
     /// in the explicit candidate set and the reference circuit. Off by
@@ -280,6 +287,7 @@ impl AnalysisConfig {
             profile_primary: true,
             instrument_accuracy: 0.003,
             accuracy_parts: AccuracyParts::Both,
+            accuracy_all_candidates: false,
             max_elements: 10,
             disabled_sources: Vec::new(),
             abstain_on_ml_disagreement: true,

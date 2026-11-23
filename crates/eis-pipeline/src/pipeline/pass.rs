@@ -233,7 +233,14 @@ pub(super) fn analyze_pass(
     let candidate_refs = successful_pairs(&candidates, &fits);
     let mut ranked = rank_candidates(&candidate_refs, false, config.decision.parsimony_delta_aicc);
     let accuracy_selection = (config.mode != AnalysisMode::Diagnose)
-        .then(|| accuracy::accuracy_reduction(&mut ranked, &lin_kk, config.accuracy_rule()))
+        .then(|| {
+            accuracy::accuracy_reduction(
+                &mut ranked,
+                &lin_kk,
+                config.accuracy_rule(),
+                config.accuracy_all_candidates,
+            )
+        })
         .flatten();
     if let Some(selection) = &accuracy_selection {
         warnings.push(selection.warning());

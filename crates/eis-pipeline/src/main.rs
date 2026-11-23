@@ -66,6 +66,7 @@ fn main() -> anyhow::Result<()> {
             no_nesting_repair,
             instrument_accuracy,
             accuracy_parts,
+            accuracy_all_candidates,
             effective_sample,
             error_model,
             effective_fraction_floor,
@@ -223,6 +224,7 @@ fn main() -> anyhow::Result<()> {
             if let Some(value) = accuracy_parts {
                 config.accuracy_parts = value.into();
             }
+            config.accuracy_all_candidates = accuracy_all_candidates;
             if let Some(value) = effective_sample {
                 config.effective_sample = value.into();
             }

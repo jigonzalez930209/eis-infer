@@ -1,0 +1,17 @@
+{
+  "n": 33,
+  "top1_class": 33,
+  "top1_canonical": 33,
+  "top5_class": 33,
+  "q1_rate": 1.0,
+  "q2_rate": 1.0,
+  "q3_false_certainty": 0,
+  "q4_noise_free": 0,
+  "selection_states": {
+    "ambiguous_selection": 6,
+    "predictively_equivalent": 18,
+    "stable_selection": 4,
+    "topology_dependent": 3,
+    "parameters_not_identifiable": 2
+  }
+}

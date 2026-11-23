@@ -14,7 +14,8 @@ Example:
       --standard datasets/banks/dummy-lab-test7/chain/N0_con_9.97Kohms_S1_14-Pot_Z.csv \
       --standard datasets/banks/dummy-lab-test7/chain/N0_con_99.7Kohms_S1_14-Pot_Z.csv \
       --standard-ohm 1000 --standard-ohm 9970 --standard-ohm 99700 \
-      --floor 0.12 --work /tmp/test7-calibrated
+      --floor 0.12 --instrument-accuracy 0.12 --accuracy-all-candidates \
+      --work /tmp/test7-calibrated
 """
 
 from __future__ import annotations
@@ -45,6 +46,10 @@ def main() -> int:
     parser.add_argument("--standard", type=Path, action="append", required=True)
     parser.add_argument("--standard-ohm", type=float, action="append", required=True)
     parser.add_argument("--floor", type=float, default=0.12)
+    parser.add_argument("--instrument-accuracy", type=float, default=0.0,
+                        help="declared instrument accuracy for the parsimony rule (0 disables)")
+    parser.add_argument("--accuracy-all-candidates", action="store_true",
+                        help="apply the accuracy parsimony to every certified candidate")
     parser.add_argument("--work", type=Path, default=Path("/tmp/test7-calibrated"))
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=16)
@@ -84,12 +89,16 @@ def main() -> int:
 
     def run_one(source: Path) -> None:
         output = runs_dir / source.stem
-        subprocess.run(
-            [str(args.binary), "analyze", "--input", str(source), "--output", str(output),
-             "--no-uncertainty", "--seed", str(args.seed), "--mode", "full",
-             "--accuracy-floor", str(args.floor)],
-            check=True, capture_output=True, text=True,
-        )
+        command = [
+            str(args.binary), "analyze", "--input", str(source), "--output", str(output),
+            "--no-uncertainty", "--seed", str(args.seed), "--mode", "full",
+            "--accuracy-floor", str(args.floor),
+        ]
+        if args.instrument_accuracy > 0.0:
+            command.append(f"--instrument-accuracy={args.instrument_accuracy}")
+        if args.accuracy_all_candidates:
+            command.append("--accuracy-all-candidates")
+        subprocess.run(command, check=True, capture_output=True, text=True)
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as executor:
         list(executor.map(run_one, sorted(calibrated_dir.glob("*.csv"))))

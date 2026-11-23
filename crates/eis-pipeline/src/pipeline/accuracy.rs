@@ -168,10 +168,71 @@ pub fn accuracy_reduction(
     ranked: &mut Vec<RankedCandidate>,
     lin_kk: &KkReport,
     accuracy: f64,
+    all_candidates: bool,
 ) -> Option<AccuracySelection> {
+    if accuracy <= 0.0 {
+        return None;
+    }
+    if all_candidates {
+        // Declared-accuracy constrained parsimony: the simplest certified
+        // model that fits within the accuracy, without requiring it to be a
+        // submodel of the AICc winner. The AICc winner can be a different
+        // topology (a two-arc model for a one-arc measurement); the nested
+        // rule would then miss the simpler built circuit.
+        return reduce_all_within(ranked, accuracy);
+    }
     resolves_below_accuracy(lin_kk, accuracy)
         .then(|| reduce_within(ranked, accuracy))
         .flatten()
+}
+
+/// The move for the all-candidates scope: among every converged candidate
+/// within `accuracy`, choose the one with the fewest parameters, then the
+/// fewest non-ideal elements, then the lowest AICc. The series-resistance
+/// guard is kept: a model without the ohmic series element is not a physical
+/// competitor for a measured cell.
+pub(super) fn reduce_all_within(
+    ranked: &mut Vec<RankedCandidate>,
+    accuracy: f64,
+) -> Option<AccuracySelection> {
+    let winner = ranked.first().filter(|entry| entry.discarded.is_none())?;
+    let aicc_winner = winner.circuit.clone();
+    let winner_aicc = winner.statistics.aicc;
+    let best = ranked
+        .iter()
+        .enumerate()
+        .filter_map(|(index, entry)| {
+            let circuit = entry.circuit.parse::<Circuit>().ok()?;
+            (entry.discarded.is_none()
+                && entry.converged
+                && entry.relative_rmse <= accuracy
+                && has_series_resistance(&circuit))
+            .then(|| (index, non_ideal_elements(&circuit), entry))
+        })
+        .min_by(|(_, a_extra, a), (_, b_extra, b)| {
+            a.statistics
+                .parameters
+                .cmp(&b.statistics.parameters)
+                .then(a_extra.cmp(b_extra))
+                .then(a.statistics.aicc.total_cmp(&b.statistics.aicc))
+        })?;
+    // If the AICc winner is already the simplest model within accuracy, there
+    // is no move. This is the difference from the nested rule: the all-
+    // candidates scope must not promote a more complex alternative merely
+    // because the winner is excluded from the comparison.
+    if best.0 == 0 {
+        return None;
+    }
+    let chosen = ranked.remove(best.0);
+    let selection = AccuracySelection {
+        circuit: chosen.circuit.clone(),
+        aicc_winner,
+        accuracy,
+        relative_rmse: chosen.relative_rmse,
+        delta_aicc: chosen.statistics.aicc - winner_aicc,
+    };
+    ranked.insert(0, chosen);
+    Some(selection)
 }
 
 /// True when a resistor sits on the series spine: the ohmic resistance every

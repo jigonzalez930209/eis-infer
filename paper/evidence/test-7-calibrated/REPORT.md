@@ -1,5 +1,10 @@
 # Test 7 — reference-standard calibration and a declared accuracy floor
 
+> **Superseded by the final retrospective result:** with the same fixture and
+> the all-candidates accuracy parsimony, the built topology is selected in
+> 33/33 spectra. See `paper/evidence/test-7-final/REPORT.md`. The 29/33 below is
+> the AICc-top-1 intermediate result and is kept for the comparison.
+
 **Status: exploratory, post hoc.** The frozen test-7 protocol and its primary
 verdict are unchanged: Q1 8/15 and Q2 13/15 fail the 75 %/90 % gates; Q3 and Q4
 are 0/33. This report asks a different question: what happens when the

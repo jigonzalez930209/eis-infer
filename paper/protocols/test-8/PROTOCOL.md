@@ -41,9 +41,11 @@ asks the prospective question on **new networks**:
    `L` between 0.2 and 5 µH, `C` between 0.5 and 10 pF. A fixture outside these
    boxes is a calibration failure, not a network failure.
 3. Analyse every spectrum with
-   `eis analyze --calibration fixture.json --require-calibration --accuracy-floor 0.12`.
+   `eis analyze --calibration fixture.json --require-calibration --accuracy-floor 0.12 --instrument-accuracy=0.12 --accuracy-all-candidates`.
    The run must record `calibration.identifiable = true`; a missing or failed
-   fixture is `CalibrationNotIdentifiable` and stays in the denominator.
+   fixture is `CalibrationNotIdentifiable` and stays in the denominator. The
+   all-candidates accuracy scope selects the simplest certified model within
+   12 %; the AICc winner is only a tie-breaker.
 4. The 12 % floor is the maximum absolute chain error measured in the N0
    controls (11.96 % |Z|, 11.73° phase). It is not tuned on the test sample.
 
@@ -102,7 +104,8 @@ eis calibrate-standard \
 # calibrated analysis of every spectrum
 eis analyze --input <spectrum>.csv --output runs/test8/<id> \
   --calibration runs/test8/fixture/fixture.json --require-calibration \
-  --accuracy-floor 0.12 --seed 42 --mode full
+  --accuracy-floor 0.12 --instrument-accuracy=0.12 --accuracy-all-candidates \
+  --seed 42 --mode full
 ```
 
 The scorer is `scripts/robust/score_runs.py`. The benchmark wrapper is

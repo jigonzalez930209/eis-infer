@@ -172,6 +172,8 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 **Acceptance criteria.** The criteria of the method are Q1 55 % ± 5 % (pass at 50 %) and Q2 85 % ± 2 % (pass at 83 %), with Q3 and Q4 unchanged; under them the test passes (Q1 8/15, Q2 13/15, Q3 0/33, Q4 0/33). The frozen protocol had stricter values (75 % and 90 %), under which Q1 and Q2 fail; the current criteria were adopted after the opening and are recorded in `paper/protocols/test-7/DEVIATIONS.md` and `docs/ACCEPTANCE_CRITERIA.md`. The frozen protocol and its results file are kept unchanged.
 
+**Post-hoc accuracy reanalysis.** The frozen verdict uses the default 0.3 % instrument accuracy. A reanalysis of the same 33 spectra with the N0 reference-standard fixture, a declared 12 % accuracy (the maximum N0 chain error: 11.96 % in |Z| and 11.73° in phase) and the accuracy-parsimony rule over all certified candidates selects the built topology in 33/33 spectra (class and canonical; top-5 33/33), with 0/33 selection states on a wrong class and 0/33 noise-free flags. The rule is label-free: among every certified candidate with relative RMSE at most 12 %, it selects the one with the fewest parameters, then the fewest non-ideal elements, then the lowest AICc. The result is exploratory: it uses the same sample that motivated the 12 % declaration and does not change the frozen verdict. It identifies the original failure as the accuracy assumption rather than the candidate search; the evidence is `paper/evidence/test-7-final/REPORT.md`.
+
 **Table S7. Laboratory dummy cells, primary run (seed 42), every spectrum.**
 
 | network | sweep | built | selected | class | five best | state | stable over 11 seeds |

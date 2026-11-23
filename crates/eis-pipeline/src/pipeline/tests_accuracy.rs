@@ -1,6 +1,6 @@
 //! Instrument-accuracy parsimony (`pipeline::accuracy`).
 
-use super::accuracy::reduce_within;
+use super::accuracy::{reduce_all_within, reduce_within};
 use eis_fit::stats::ModelStatistics;
 use eis_fit::stats::RankedCandidate;
 
@@ -112,4 +112,25 @@ fn the_mode_parts_switch_the_rule_and_the_reserve_independently() {
     config.accuracy_parts = AccuracyParts::Reserve;
     assert_eq!(config.accuracy_rule(), 0.0);
     assert!(config.ideal_reserve());
+}
+
+#[test]
+fn the_all_candidates_scope_can_pick_a_non_nested_simpler_model() {
+    let mut ranked = vec![
+        entry("R0-p(R1,CPE1)-p(R2,CPE2)", 7, -1000.0, 5.0e-2),
+        entry("R0-C1", 2, -800.0, 1.0e-1),
+    ];
+    let selection = reduce_all_within(&mut ranked, 0.12).expect("selection");
+    assert_eq!(selection.circuit, "R0-C1");
+    assert_eq!(ranked[0].circuit, "R0-C1");
+}
+
+#[test]
+fn the_all_candidates_scope_leaves_an_already_simple_winner_alone() {
+    let mut ranked = vec![
+        entry("R0-C1", 2, -800.0, 1.0e-1),
+        entry("R0-p(R1,C1)", 3, -700.0, 8.0e-2),
+    ];
+    assert!(reduce_all_within(&mut ranked, 0.12).is_none());
+    assert_eq!(ranked[0].circuit, "R0-C1");
 }

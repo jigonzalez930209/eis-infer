@@ -230,6 +230,10 @@ pub(crate) enum Cmd {
         /// rule or only its reserved ideal candidate (default: both).
         #[arg(long, value_enum)]
         accuracy_parts: Option<AccuracyPartsArg>,
+        /// Apply the declared-accuracy parsimony to every certified candidate,
+        /// not only to the submodels of the AICc winner.
+        #[arg(long, default_value_t = false)]
+        accuracy_all_candidates: bool,
         /// When the information criteria count only the effective sample
         /// size estimated from the serial correlation of the Lin-KK residuals
         /// (default: always).

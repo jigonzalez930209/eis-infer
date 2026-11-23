@@ -16,7 +16,8 @@ commands are:
 
 ```bash
 eis calibrate-standard ...
-eis analyze --calibration fixture.json --require-calibration --accuracy-floor 0.12
+eis analyze --calibration fixture.json --require-calibration \
+  --accuracy-floor 0.12 --instrument-accuracy=0.12 --accuracy-all-candidates
 ```
 
 The `CalibrationNotIdentifiable` state is implemented and tested; a missing
