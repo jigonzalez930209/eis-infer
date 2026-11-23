@@ -55,6 +55,9 @@ Per network at floor 0.12:
 
 The exact built topology (canonical) is recovered in 29/33, not only the
 effective class. That is the strongest result in the laboratory data so far.
+Against the frozen gates, 29/33 = 87.9 % would pass Q1 (≥75 %) but still fail
+Q2 (≥90 %). The 90 % top-5 gate is not met even with the 12 % floor; the 15 %
+floor reaches 33/33 but lies above the measured N0 error and is not adopted.
 
 ## 3. Reading
 

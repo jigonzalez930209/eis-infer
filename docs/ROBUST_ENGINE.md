@@ -176,11 +176,12 @@ is the key result:
 
 The 12 % floor is the maximum absolute chain error observed in the N0 controls
 (11.96 % for the 11.4 Ω part, 11.73° phase for the 99.7 kΩ part at 100 kHz).
-The 0.15 floor gives a better number but lies above the measured chain error;
-it is reported as a sensitivity, not adopted. N5 remains 0/3: the fixture
-drifted between the 19 November standards and the 20 November N5 sweeps, so a
-same-session standard is required. This is a protocol finding, not an engine
-parameter.
+Against the frozen gates, 29/33 = 87.9 % would pass Q1 (≥75 %) but still fail
+Q2 (≥90 %). The 0.15 floor gives a better number but lies above the measured
+chain error; it is reported as a sensitivity, not adopted. N5 remains 0/3: the
+fixture drifted between the 19 November standards and the 20 November N5
+sweeps, so a same-session standard is required. This is a protocol finding, not
+an engine parameter.
 
 The 29/33 is **exploratory**: the calibration and the floor were applied after
 the frozen test was opened. It does not replace the frozen verdict. A
