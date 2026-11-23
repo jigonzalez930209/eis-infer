@@ -7,6 +7,7 @@ pub mod covariance;
 pub mod decision;
 pub mod drt;
 pub mod fitting;
+pub mod fixture;
 pub mod kk;
 pub mod linalg;
 pub mod quality;
@@ -29,6 +30,7 @@ pub use fitting::{
     CertificationConfig, CertificationStatus, FitCertification, FitConfig, FitDiagnostics,
     FitResult, ParameterEstimate, ResidualPoint, RobustLoss, StartSummary,
 };
+pub use fixture::{fit_fixture, FixtureModel, FixturePoint};
 pub use kk::{lin_kk, KkConfig, KkPoint, KkReport};
 pub use quality::{
     apply_parameter_ratio, assess, assess_imported, assess_train_sufficiency, QualityConfig,

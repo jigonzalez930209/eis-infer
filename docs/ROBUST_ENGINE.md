@@ -148,7 +148,52 @@ The fixture is **not transferable** between the N0 measurements and the network
 measurements: the cabling, mounting and terminals were not recorded. A global
 de-embedding is therefore rejected as a default. It remains a diagnostic.
 
-### 5.3 The robust claim is set-valued
+### 5.3 Reference-standard calibration works when the standard is known
+
+The identifiable route is a **precision resistor measured in the same session**.
+With the 1 kΩ, 9.97 kΩ and 99.7 kΩ N0 standards (the 11.4 Ω and 100.6 Ω parts
+are not precision enough for a scale calibration), the fixture fit is
+
+```text
+g = 0.99475 ∠ +0.0032°,  L = 1.408 µH,  C = 4.14 pF,
+RSS = 2.76 × 10⁻¹⁰ over 150 points.
+```
+
+De-embedding the N1_1 sweep with this fixture reduces the relative RMSE of the
+**built** `p(R1,C1)` circuit from 0.270 to 0.092. At `--accuracy-floor 0`, the
+engine still selects a three-arc model; at `--accuracy-floor 0.12` it selects
+`R0-p(R1,C1)`, which is a class match for the built parallel RC.
+
+The all-network evaluation with the same fixture and a **declared 12 % floor**
+is the key result:
+
+| configuration | top-1 class | top-1 canonical | top-5 class |
+| --- | ---: | ---: | ---: |
+| raw | 16/33 = 48.5 % | 5/33 = 15.2 % | 26/33 = 78.8 % |
+| calibrated, floor 0.10 | 28/33 = 84.8 % | 28/33 = 84.8 % | 28/33 = 84.8 % |
+| **calibrated, floor 0.12** | **29/33 = 87.9 %** | **29/33 = 87.9 %** | **29/33 = 87.9 %** |
+| calibrated, floor 0.15 | 31/33 = 93.9 % | 30/33 = 90.9 % | 33/33 = 100 % |
+
+The 12 % floor is the maximum absolute chain error observed in the N0 controls
+(11.96 % for the 11.4 Ω part, 11.73° phase for the 99.7 kΩ part at 100 kHz).
+The 0.15 floor gives a better number but lies above the measured chain error;
+it is reported as a sensitivity, not adopted. N5 remains 0/3: the fixture
+drifted between the 19 November standards and the 20 November N5 sweeps, so a
+same-session standard is required. This is a protocol finding, not an engine
+parameter.
+
+The 29/33 is **exploratory**: the calibration and the floor were applied after
+the frozen test was opened. It does not replace the frozen verdict. A
+prospective claim requires a new protocol that fixes the standards, the fixture
+model and the 12 % floor before the networks are measured. The reproduction is
+`scripts/robust/reference_calibration.py`; the evidence is
+`paper/evidence/test-7-calibrated/`.
+
+The 11.4 Ω resistor is 10 % off and the 100.6 Ω is 2.9 % off; their tolerances
+are not recorded. They should not be used as scale standards. This is a
+laboratory-protocol requirement, not an engine parameter.
+
+### 5.4 The robust claim is set-valued
 
 On the 33 laboratory spectra, the first rank at which the built class appears
 gives this coverage curve:
@@ -171,35 +216,50 @@ should report the curve, not a relaxed top-1 gate.
   `GainSegment`, `GainCalibration`, `CalibrationConfig`, `median_gain`,
   `estimate_gain`, `calibrate`. Four unit tests cover constant gain, a gain jump,
   a gross outlier and the empty input.
+- `crates/eis-fit/src/fixture.rs`: `FixturePoint`, `FixtureModel`,
+  `fit_fixture`, with the series-L/shunt-C/complex-gain model and its inverse.
+  Three unit tests cover a known fixture, the de-embedding round trip and the
+  empty input.
 - `eis calibrate --input … --reference <circuit> --max-segments N`:
   alternates the reference fit and the gain estimate, writes
   `calibration.json`, `calibration.md` and `calibrated.csv`. The command is a
   diagnostic; it does not change the default `analyze` path.
+- `eis calibrate-standard --input … --standard … --standard-ohm …`:
+  fits the fixture to one or more known resistors and writes `fixture.json`,
+  `fixture.md` and `calibrated.csv`. This is the identifiable calibration
+  route.
+- `scripts/robust/reference_calibration.py`: reproduces the 29/33 benchmark.
 - The default `analyze` path keeps the existing Huber option
   (`FitConfig::robust`) and the existing abstention states. Calibration is not
   enabled by default.
 
 ## 7. Decisions for the final engine
 
-1. **Claim:** top-5 set-valued screening + abstention. No top-1 physical
-   identification claim.
-2. **Calibration:** diagnostic; require a same-session reference standard for a
-   calibration claim. Without it, report `CalibrationNotIdentifiable`.
+1. **Claim:** top-5 set-valued screening + abstention is the default claim. With
+   a same-session reference standard and a declared 12 % floor, the exploratory
+   top-1 class/canonical is 29/33; do not present that as a prospective result.
+2. **Calibration:** require a same-session reference standard for a calibration
+   claim. Without it, report `CalibrationNotIdentifiable` and return the top-5.
 3. **Robustness:** keep Huber as a declared option; add the trimmed variant for
-   gross outliers; report the scale and the rejection threshold.
+   gross outliers; report the scale and the rejection threshold. The 12 % floor
+   is a declared model uncertainty, not a fitted parameter.
 4. **Set size:** report the coverage–size curve; do not choose a top-k after
    seeing the laboratory result. If a 90 % set is claimed, pre-register the
    calibration set and the set-size rule.
-5. **Release:** the final repo contains the core crates, the calibration module,
-   the CLI, tests, the reproduction smoke and the benchmark. The development
-   archive, sealed protocols and audit reports stay out of the release.
+5. **Release:** the final repo contains the core crates, the calibration and
+   fixture modules, the CLI, tests, the reproduction smoke and the benchmark.
+   The development archive, sealed protocols and audit reports stay out of the
+   release.
 
 ## 8. Next work on this branch
 
-- Add a `CalibrationNotIdentifiable` decision reason and surface the
-  `eis calibrate` diagnostic in `report.json` when the user requests it.
-- Add a synthetic benchmark with a **known reference standard** to show when
-  calibration is identifiable (and when it is not).
+- Add a `CalibrationNotIdentifiable` decision reason and surface the fixture
+  diagnostic in `report.json` when the user requests it.
+- Make the reference-standard calibration a **session protocol**: measure the
+  1 kΩ / 9.97 kΩ / 99.7 kΩ standards at the start of every session, store the
+  fixture in the run manifest, and refuse a calibration claim without it.
+- Explain the N5 failure: same built network as N1_1, 0/3 vs 2/3. Check whether
+  a same-day standard or a re-sweep removes it.
 - Evaluate the coverage–size curve on the synthetic S3/M9 sets and on the
   reserved partition; pre-register the final set size.
 - Re-run the final engine on the laboratory networks only after these changes,

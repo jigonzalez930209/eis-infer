@@ -2,6 +2,7 @@
 
 use crate::cli::Cmd;
 use eis_fit::calibration::{calibrate, CalibrationConfig, CalibrationPoint};
+use eis_fit::fixture::{fit_fixture, FixturePoint};
 use eis_pipeline::report::model::{
     analysis::{AggregatedTop5, SeedEvidence},
     competition_conditions_with, decision_for_spectrum_with, DecisionCriteria, DecisionState,
@@ -294,6 +295,101 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                 }
                 std::thread::sleep(std::time::Duration::from_secs(interval_seconds.max(1)));
             }
+            Ok(())
+        }
+        Cmd::CalibrateStandard {
+            input,
+            output,
+            standard,
+            standard_ohm,
+        } => {
+            anyhow::ensure!(
+                standard.len() == standard_ohm.len(),
+                "give one --standard-ohm per --standard"
+            );
+            anyhow::ensure!(!standard.is_empty(), "at least one standard is required");
+            anyhow::ensure!(
+                standard_ohm.iter().all(|value| *value > 0.0),
+                "every standard_ohm must be positive"
+            );
+            let config = AnalysisConfig::for_mode(AnalysisMode::Diagnose);
+            let mut points = Vec::new();
+            let mut standards = Vec::new();
+            let mut standard_label = Vec::new();
+            for (path, resistance) in standard.iter().zip(standard_ohm.iter()) {
+                let imported = load_imported(path, &config)?;
+                let mut spectrum = imported.spectrum.points.clone();
+                spectrum.sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));
+                standards.push(serde_json::json!({
+                    "path": path.display().to_string(),
+                    "resistance_ohm": resistance,
+                    "points": spectrum.len(),
+                }));
+                standard_label.push(format!("{} @ {:.3} Ω", path.display(), resistance));
+                points.extend(spectrum.iter().map(|point| {
+                    let observed = point.z();
+                    FixturePoint {
+                        frequency_hz: point.frequency_hz,
+                        observed,
+                        resistance_ohm: *resistance,
+                        weight: 1.0 / observed.norm_sqr().max(f64::MIN_POSITIVE),
+                    }
+                }));
+            }
+            let model = fit_fixture(&points)
+                .ok_or_else(|| anyhow::anyhow!("the fixture fit did not converge"))?;
+            std::fs::create_dir_all(&output)?;
+            let payload = serde_json::json!({
+                "standards": standards,
+                "n_points": points.len(),
+                "gain_re": model.gain.re,
+                "gain_im": model.gain.im,
+                "gain_magnitude": model.gain.magnitude(),
+                "gain_phase_deg": model.gain.phase_deg(),
+                "inductance_h": model.inductance_h,
+                "capacitance_f": model.capacitance_f,
+                "rss": model.rss,
+                "iterations": model.iterations,
+            });
+            std::fs::write(
+                output.join("fixture.json"),
+                serde_json::to_string_pretty(&payload)? + "\n",
+            )?;
+            let sample = load_imported(&input, &config)?;
+            let mut calibrated = String::from("frequency_hz,z_re,z_im\n");
+            for point in &sample.spectrum.points {
+                let value = model.deembed(point.z(), point.frequency_hz);
+                calibrated.push_str(&format!(
+                    "{},{},{}\n",
+                    point.frequency_hz, value.re, value.im
+                ));
+            }
+            std::fs::write(output.join("calibrated.csv"), calibrated)?;
+            let markdown = format!(
+                "# Reference-standard fixture calibration\n\n\
+                 Standards: {}  \nPoints: {}  \n\
+                 Gain: {:.6} ∠ {:+.4}°  \nInductance: {:.6e} H  \nCapacitance: {:.6e} F  \n\
+                 Residual RSS: {:.6e}  \nIterations: {}\n",
+                standard_label.join("; "),
+                points.len(),
+                model.gain.magnitude(),
+                model.gain.phase_deg(),
+                model.inductance_h,
+                model.capacitance_f,
+                model.rss,
+                model.iterations
+            );
+            std::fs::write(output.join("fixture.md"), markdown)?;
+            println!(
+                "fixture: g={:.6} ∠ {:+.4}°, L={:.3e} H, C={:.3e} F, RSS={:.3e}",
+                model.gain.magnitude(),
+                model.gain.phase_deg(),
+                model.inductance_h,
+                model.capacitance_f,
+                model.rss
+            );
+            println!("wrote {}", output.join("fixture.json").display());
+            println!("wrote {}", output.join("calibrated.csv").display());
             Ok(())
         }
         Cmd::Calibrate {

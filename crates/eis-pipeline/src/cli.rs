@@ -256,6 +256,29 @@ pub(crate) enum Cmd {
         #[arg(long = "no-heuristic-source", default_value_t = false)]
         no_heuristic_source: bool,
     },
+    /// Fits a series-L/shunt-C/complex-gain fixture to a known resistor
+    /// measured in the same session and de-embeds a sample.
+    ///
+    /// This is the identifiable calibration route: the standard fixes the
+    /// frequency-dependent fixture, so `g`, `L` and `C` are not confounded with
+    /// the sample's circuit parameters.
+    CalibrateStandard {
+        /// Sample spectrum to de-embed.
+        #[arg(long)]
+        input: PathBuf,
+        /// Output directory for `fixture.json`, `fixture.md` and
+        /// `calibrated.csv`.
+        #[arg(long)]
+        output: PathBuf,
+        /// Spectra of precision resistors measured with the same setup. Repeat
+        /// the flag for several standards; pair each with one `--standard-ohm`.
+        #[arg(long, num_args = 1.., action = clap::ArgAction::Append)]
+        standard: Vec<PathBuf>,
+        /// Resistance of each standard in ohm, in the same order as
+        /// `--standard`. Repeat the flag for several standards.
+        #[arg(long, num_args = 1.., action = clap::ArgAction::Append)]
+        standard_ohm: Vec<f64>,
+    },
     /// Estimates a piecewise-constant complex gain from a reference circuit.
     ///
     /// The command is a calibration tool: it fits the reference circuit,
