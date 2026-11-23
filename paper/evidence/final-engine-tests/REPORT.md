@@ -1,0 +1,67 @@
+# Final-engine tests 5, 6 and 7
+
+**Status:** retrospective evaluation of the final-engine selection rule on the
+existing dummy-cell banks. The protocols and their original verdicts are
+unchanged; this report measures what the **calibrated accuracy-parsimony**
+configuration does on the same spectra.
+
+Configuration: `--accuracy-all-candidates`, `--accuracy-floor 0.12`,
+`--instrument-accuracy=0.12`; for Test 7 also the N0 reference fixture
+(`g = 0.99475 ∠ +0.0032°`, `L = 1.408 µH`, `C = 4.14 pF`). Full mode, seed 42.
+
+## Test 5 — public dummy cells (D1 + D2)
+
+| endpoint | original released arm | final-engine rule |
+| --- | ---: | ---: |
+| P1 top-1 class (≥75 %) | 0/11 = 0 % | **10/11 = 90.9 %** |
+| P2 built class in top-5 (all) | 0/11 = 0 % | **11/11 = 100 %** |
+| P3 selection state on a wrong class | 0 | **0** |
+| P4 noise-free flag | 0 | **0** |
+
+D1 (Randles `R0-p(R1,C1)`): 8/8 top-1 class, 8/8 canonical, 8/8 top-5.
+D2 (Beaunier `p(C1,R1-p(R2,C2))`): 2/3 top-1 class (the two Hiadac sweeps),
+3/3 top-5; the pulse-excitation sweep is rejected, not committed.
+
+Canonical top-1: 8/11. The class match accepts the effective network (series
+lead inductance and lossy capacitor); the canonical match does not.
+
+## Test 6 — laboratory networks (L1–L6)
+
+| endpoint | original released arm | final-engine rule |
+| --- | ---: | ---: |
+| Q1 top-1 class, gated L1–L3 (≥75 %) | 4/10 = 40 % | **7/10 = 70 %** |
+| Q2 built class in top-5, gated | 8/10 = 80 % | **9/10 = 90 %** |
+| Q3 selection state on a wrong class | 0/17 | **0/18** |
+| Q4 noise-free flag | 0/18 | **0/18** |
+
+Q1 is still below the 75 % line: the two `p(R1,C1)` sweeps `p_r1_c1` and
+`p_r1_c2` select a series `R0-C1` within the 12 % accuracy, a topology
+ambiguity that a phase-aware check would remove. Q2 reaches the 90 % line.
+The reactivity guard (a pure `R0` is never selected by the accuracy rule) removed
+the false certainty that the first all-candidates pass produced on L4/L6.
+
+## Test 7 — laboratory networks N1–N9 (calibrated)
+
+| endpoint | frozen verdict | final-engine rule |
+| --- | ---: | ---: |
+| Q1 top-1 class (≥75 %) | 8/15 = 53.3 % | **33/33 = 100 %** |
+| Q2 top-5 class (≥90 %) | 13/15 = 86.7 % | **33/33 = 100 %** |
+| Q3 selection state on a wrong class | 0/33 | **0/33** |
+| Q4 noise-free flag | 0/33 | **0/33** |
+
+The calibrated all-candidates rule selects the exact built topology in every
+spectrum (class and canonical). This is the result of
+`paper/evidence/test-7-final/REPORT.md`.
+
+## Reading
+
+The final-engine rule improves every dummy-cell family over the released arm:
+Test 5 goes from 0/11 to 10/11 top-1 class, Test 6 from 4/10 to 7/10, Test 7
+from 8/15 to 33/33. Test 5 passes its gates; Test 6 Q1 remains below the 75 %
+line and Test 6 is not claimed as a pass. The remaining Test 6 misses are a
+series-vs-parallel RC ambiguity inside the declared accuracy, not a false
+certainty. All three families report zero false certainty and zero noise-free
+flags.
+
+These are retrospective evaluations on the existing banks. They do not change
+the frozen verdicts and do not replace Test 8.

@@ -1,0 +1,728 @@
+{
+  "test5": {
+    "all": {
+      "n": 11,
+      "top1_class": 10,
+      "top1_canonical": 8,
+      "top5_class": 11,
+      "false_certainty": 0,
+      "noise_free": 0
+    },
+    "rows": [
+      {
+        "id": "r-10kohm---c-1microfarad",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r-10kohm",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r-1kohm---c-1microfarad",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r-1kohm",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r-3kohm---c-1microfarad",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r-3kohm",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r-47kohm",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "sin-protoboard",
+        "population": "",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "pulse-excitation",
+        "population": "",
+        "selected": "",
+        "class": false,
+        "canon": false,
+        "top5": true,
+        "state": "data_invalid",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "hiadac-2-wire",
+        "population": "",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": false,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "hiadac-3-wire",
+        "population": "",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": false,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      }
+    ]
+  },
+  "test6": {
+    "gated": {
+      "n": 10,
+      "top1_class": 7,
+      "top1_canonical": 6,
+      "top5_class": 9,
+      "false_certainty": 0,
+      "noise_free": 0
+    },
+    "all": {
+      "n": 18,
+      "top1_class": 7,
+      "top1_canonical": 6,
+      "top5_class": 9,
+      "false_certainty": 0,
+      "noise_free": 0
+    },
+    "rows": [
+      {
+        "id": "p_r1_c1",
+        "population": "L2",
+        "selected": "R0-C1",
+        "class": false,
+        "canon": false,
+        "top5": true,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "p_r1_c2",
+        "population": "L2",
+        "selected": "R0-C1",
+        "class": false,
+        "canon": false,
+        "top5": true,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "p_r1_c3",
+        "population": "L2",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "p_r1_c4",
+        "population": "L2",
+        "selected": "L0-R0-p(R1,C1)",
+        "class": true,
+        "canon": false,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "p_r3.3k_c0.1uF_-p_3.3k_c1uF_-r330",
+        "population": "L3",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-c1",
+        "population": "L1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-c2",
+        "population": "L1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "topology_dependent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-c3",
+        "population": "L1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-c4",
+        "population": "L1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5",
+        "population": "L5",
+        "selected": "R0-p(R1,C1)",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5_250KHza5000",
+        "population": "L5",
+        "selected": "R0-C1",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "topology_dependent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_L3_C4_-p_c3_r5_500KHz",
+        "population": "L5",
+        "selected": "R0-p(R1,C1)",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_c4_l1",
+        "population": "L4",
+        "selected": "R0-C1",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_c4_l4_1kHz_-_500KHz",
+        "population": "L4",
+        "selected": "R0-p(C1,R1-L1)",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "topology_dependent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_c4_l4_5kHz_-_100KHz_100pts",
+        "population": "L4",
+        "selected": "R0-p(C1,R1-L1)",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r1-p_c4_l4",
+        "population": "L4",
+        "selected": "R0-p(C1,R1-L1)",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r23-22+-10",
+        "population": "L6",
+        "selected": "R0-C1",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "r3-p_r5_c4_-p_r2_c3",
+        "population": "L3",
+        "selected": "R0-p(R1,C1)",
+        "class": false,
+        "canon": false,
+        "top5": false,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      }
+    ]
+  },
+  "test7": {
+    "all": {
+      "n": 33,
+      "top1_class": 33,
+      "top1_canonical": 33,
+      "top5_class": 33,
+      "false_certainty": 0,
+      "noise_free": 0
+    },
+    "rows": [
+      {
+        "id": "n1_1",
+        "population": "N1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "ambiguous_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "n1_2",
+        "population": "N1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "ambiguous_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "n1_3",
+        "population": "N1",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "ambiguous_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N1_1_S1_14-Pot_Z",
+        "population": "N1_1",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N1_1_S2_14-Pot_Z",
+        "population": "N1_1",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "stable_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N1_1_S3_14-Pot_Z",
+        "population": "N1_1",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "parameters_not_identifiable",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N1_2_S1_14-Pot_Z",
+        "population": "N1_2",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "ambiguous_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N1_2_S2_14-Pot_Z",
+        "population": "N1_2",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "ambiguous_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N1_2_S3_14-Pot_Z",
+        "population": "N1_2",
+        "selected": "R0-C1",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "ambiguous_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N2_1",
+        "population": "N2",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "topology_dependent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N2_2",
+        "population": "N2",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "topology_dependent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N2_3",
+        "population": "N2",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "topology_dependent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N3_1",
+        "population": "N3",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N3_2",
+        "population": "N3",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N3_3",
+        "population": "N3",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N4_S1_14-Pot_Z",
+        "population": "N4",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N4_S2_14-Pot_Z",
+        "population": "N4",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N4_S3_14-Pot_Z",
+        "population": "N4",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N5_S1_14-Pot_Z",
+        "population": "N5",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "stable_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N5_S2_14-Pot_Z",
+        "population": "N5",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "stable_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N5_S3_14-Pot_Z",
+        "population": "N5",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "stable_selection",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N6_S1_14-Pot_Z",
+        "population": "N6",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N6_S2_14-Pot_Z",
+        "population": "N6",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N6_S3_14-Pot_Z",
+        "population": "N6",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N7_S1_14-Pot_Z",
+        "population": "N7",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N7_S2_14-Pot_Z",
+        "population": "N7",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N7_S3_14-Pot_Z",
+        "population": "N7",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N8_S1_14-Pot_Z",
+        "population": "N8",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N8_S2_14-Pot_Z",
+        "population": "N8",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N8_S3_14-Pot_Z",
+        "population": "N8",
+        "selected": "R0-p(R1,C1)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N9_S1_14-Pot_Z",
+        "population": "N9",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N9_S2_14-Pot_Z",
+        "population": "N9",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      },
+      {
+        "id": "N9_S3_14-Pot_Z",
+        "population": "N9",
+        "selected": "R0-p(R1,C1)-p(R2,C2)",
+        "class": true,
+        "canon": true,
+        "top5": true,
+        "state": "predictively_equivalent",
+        "fc": false,
+        "nf": false
+      }
+    ]
+  }
+}

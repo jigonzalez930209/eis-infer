@@ -206,7 +206,8 @@ pub(super) fn reduce_all_within(
             (entry.discarded.is_none()
                 && entry.converged
                 && entry.relative_rmse <= accuracy
-                && has_series_resistance(&circuit))
+                && has_series_resistance(&circuit)
+                && has_reactive_element(&circuit))
             .then(|| (index, non_ideal_elements(&circuit), entry))
         })
         .min_by(|(_, a_extra, a), (_, b_extra, b)| {
@@ -243,6 +244,18 @@ fn has_series_resistance(circuit: &Circuit) -> bool {
         .iter()
         .zip(series_spine(circuit))
         .any(|(element, on_spine)| on_spine && element.kind == ElementKind::R)
+}
+
+/// True when the circuit has a reactive element (C, L, CPE, distributed or
+/// any non-resistor). A frequency-independent resistor is never a physical
+/// answer for a measured spectrum that carries reactance; excluding it from
+/// the all-candidates accuracy rule prevents a small arc being flattened to
+/// `R0` below the declared accuracy.
+fn has_reactive_element(circuit: &Circuit) -> bool {
+    circuit
+        .elements()
+        .iter()
+        .any(|element| element.kind != ElementKind::R)
 }
 
 /// Elements other than ideal resistors, capacitors and inductors.
