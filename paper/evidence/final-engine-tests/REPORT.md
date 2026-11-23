@@ -9,6 +9,22 @@ Configuration: `--accuracy-all-candidates`, `--accuracy-floor 0.12`,
 `--instrument-accuracy=0.12`; for Test 7 also the N0 reference fixture
 (`g = 0.99475 ∠ +0.0032°`, `L = 1.408 µH`, `C = 4.14 pF`). Full mode, seed 42.
 
+## PH — public dummy cells + synthetic physical bank (fast suite)
+
+The Fast-suite PH step (12 public dummy-cell exports + 40 synthetic built
+networks) with the same accuracy rule:
+
+| endpoint | reference arm | final-engine rule |
+| --- | ---: | ---: |
+| top-1 class, all 52 | 18/52 | **48/52** |
+| top-1 class, measured 12 | 4/12 | **10/12** |
+| top-1 class, synthetic 40 | 14/40 | **38/40** |
+| top-5 class, all 52 | 3/52 | **39/52** |
+| false certainty on a wrong class | 2/52 | 2/52 |
+
+The public measured subset moves from 4/12 to 10/12; the synthetic built
+networks from 14/40 to 38/40. The PH step reports `ok`.
+
 ## Test 5 — public dummy cells (D1 + D2)
 
 | endpoint | original released arm | final-engine rule |
