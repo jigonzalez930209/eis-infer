@@ -1,15 +1,17 @@
 //! The `eis` subcommands other than `analyze` and the benchmarks.
 
 use crate::cli::Cmd;
+use eis_fit::calibration::{calibrate, CalibrationConfig, CalibrationPoint};
 use eis_pipeline::report::model::{
     analysis::{AggregatedTop5, SeedEvidence},
     competition_conditions_with, decision_for_spectrum_with, DecisionCriteria, DecisionState,
     ResultSchema,
 };
 use eis_pipeline::{
-    analyze, analyze_path, AnalysisConfig, AnalysisMode, DirectorySource, SpectrumSource,
-    SplitConfig,
+    analyze, analyze_path, load_imported, AnalysisConfig, AnalysisMode, ArtifactLevel,
+    DirectorySource, SpectrumSource, SplitConfig,
 };
+use num_complex::Complex64;
 
 /// Runs `multiseed`, `aggregate-top5`, `topology-bootstrap`, `diagnose` or
 /// `watch`; `main` runs the others.
@@ -292,6 +294,199 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                 }
                 std::thread::sleep(std::time::Duration::from_secs(interval_seconds.max(1)));
             }
+            Ok(())
+        }
+        Cmd::Calibrate {
+            input,
+            output,
+            reference,
+            max_segments,
+            segment_penalty,
+            huber_delta,
+            reject_above,
+            seed,
+            mode,
+        } => {
+            anyhow::ensure!(max_segments >= 1, "max_segments must be at least 1");
+            anyhow::ensure!(huber_delta >= 0.0, "huber_delta must be non-negative");
+            if let Some(limit) = reject_above {
+                anyhow::ensure!(limit > 0.0, "reject_above must be positive");
+            }
+            let mut config = AnalysisConfig::for_mode(mode.into());
+            config.candidates = vec![reference.clone()];
+            config.run_uncertainty = false;
+            config.fitting.seed = seed;
+            config.artifacts = ArtifactLevel::Report;
+            let mut imported = load_imported(&input, &config)?;
+            imported
+                .spectrum
+                .points
+                .sort_by(|a, b| a.frequency_hz.total_cmp(&b.frequency_hz));
+            let calibration_config = CalibrationConfig {
+                max_segments,
+                segment_penalty: segment_penalty.unwrap_or(0.0),
+                auto_penalty: segment_penalty.is_none(),
+                huber_delta: (huber_delta > 0.0).then_some(huber_delta),
+                reject_above,
+                robust_iterations: 8,
+            };
+            let build_points = |spectrum: &eis_core::Spectrum,
+                                fit: &eis_fit::FitResult,
+                                original: Option<&eis_core::Spectrum>|
+             -> anyhow::Result<Vec<CalibrationPoint>> {
+                anyhow::ensure!(
+                    spectrum.points.len() == fit.residuals.len(),
+                    "the fit has {} residuals for {} points",
+                    fit.residuals.len(),
+                    spectrum.points.len()
+                );
+                let observed_points = original.unwrap_or(spectrum);
+                anyhow::ensure!(
+                    observed_points.points.len() == spectrum.points.len(),
+                    "the original and calibrated spectra have different lengths"
+                );
+                Ok(spectrum
+                    .points
+                    .iter()
+                    .zip(observed_points.points.iter())
+                    .zip(fit.residuals.iter())
+                    .map(|((current, original), residual)| {
+                        let observed = original.z();
+                        let model = current.z()
+                            - Complex64::new(residual.residual_re, residual.residual_im);
+                        CalibrationPoint {
+                            frequency_hz: original.frequency_hz,
+                            observed,
+                            model,
+                            weight: 1.0 / observed.norm_sqr().max(f64::MIN_POSITIVE),
+                        }
+                    })
+                    .collect())
+            };
+            // Alternate the reference fit and the gain estimate. The gain is a
+            // property of the instrument; the circuit parameters must not absorb
+            // it. The loop is a block-coordinate descent on the joint objective.
+            let mut current = imported.clone();
+            let mut last_fit: Option<eis_fit::FitResult> = None;
+            let mut outer_iterations = 0;
+            for _ in 0..5 {
+                outer_iterations += 1;
+                let report = analyze(&current, &config)?;
+                let fit = report
+                    .fits
+                    .iter()
+                    .find(|fit| fit.circuit == reference)
+                    .or_else(|| report.fits.first())
+                    .cloned()
+                    .ok_or_else(|| anyhow::anyhow!("the reference circuit did not converge"))?;
+                let points = build_points(&current.spectrum, &fit, None)?;
+                let calibration = calibrate(&points, &calibration_config);
+                last_fit = Some(fit);
+                if calibration.segments.len() == 1 && calibration.improvement().abs() < 1.0e-6 {
+                    break;
+                }
+                for (index, point) in current.spectrum.points.iter_mut().enumerate() {
+                    let gain = calibration
+                        .gain_at(index)
+                        .map(|gain| gain.as_complex())
+                        .unwrap_or(Complex64::new(1.0, 0.0));
+                    if gain.norm_sqr() > f64::MIN_POSITIVE {
+                        let value = point.z() / gain;
+                        point.z_re = value.re;
+                        point.z_im = value.im;
+                    }
+                }
+            }
+            let fit = last_fit.ok_or_else(|| anyhow::anyhow!("no fit was produced"))?;
+            // The total gain maps the original observed spectrum to the final
+            // circuit model: Z_obs = g_total * Z_model.
+            let total_points = build_points(&current.spectrum, &fit, Some(&imported.spectrum))?;
+            let calibration = calibrate(&total_points, &calibration_config);
+            std::fs::create_dir_all(&output)?;
+            let calibrated_relative_rmse =
+                (calibration.rss / total_points.len().max(1) as f64).sqrt();
+            let payload = serde_json::json!({
+                "input": input.display().to_string(),
+                "reference": reference,
+                "fitted_circuit": fit.circuit,
+                "n_points": total_points.len(),
+                "fit_relative_rmse": fit.relative_rmse,
+                "calibrated_relative_rmse": calibrated_relative_rmse,
+                "outer_iterations": outer_iterations,
+                "segments": calibration.segments,
+                "rss": calibration.rss,
+                "baseline_rss": calibration.baseline_rss,
+                "improvement": calibration.improvement(),
+                "bic": calibration.bic,
+                "huber_iterations": calibration.iterations,
+            });
+            std::fs::write(
+                output.join("calibration.json"),
+                serde_json::to_string_pretty(&payload)? + "\n",
+            )?;
+            let mut calibrated = String::from("frequency_hz,z_re,z_im\n");
+            for (index, point) in imported.spectrum.points.iter().enumerate() {
+                let gain = calibration
+                    .gain_at(index)
+                    .map(|gain| gain.as_complex())
+                    .unwrap_or(Complex64::new(1.0, 0.0));
+                let value = if gain.norm_sqr() > f64::MIN_POSITIVE {
+                    point.z() / gain
+                } else {
+                    point.z()
+                };
+                calibrated.push_str(&format!(
+                    "{},{},{}\n",
+                    point.frequency_hz, value.re, value.im
+                ));
+            }
+            std::fs::write(output.join("calibrated.csv"), calibrated)?;
+            let mut markdown = String::from("# Complex-gain calibration\n\n");
+            markdown.push_str(&format!(
+                "Reference: `{}`  \nPoints: {}  \nOuter iterations: {}  \n\
+                 Fit relative RMSE: {:.4}  \nCalibrated relative RMSE: {:.4}  \n\
+                 Baseline RSS: {:.6e}  \nCalibrated RSS: {:.6e}  \nImprovement: {:.2} %\n\n\
+                 | segment | first (Hz) | last (Hz) | |g| | phase (deg) |\n\
+                 | ---: | ---: | ---: | ---: | ---: |\n",
+                fit.circuit,
+                total_points.len(),
+                outer_iterations,
+                fit.relative_rmse,
+                calibrated_relative_rmse,
+                calibration.baseline_rss,
+                calibration.rss,
+                100.0 * calibration.improvement()
+            ));
+            for (index, segment) in calibration.segments.iter().enumerate() {
+                markdown.push_str(&format!(
+                    "| {} | {:.4} | {:.4} | {:.6} | {:+.4} |\n",
+                    index + 1,
+                    total_points[segment.first].frequency_hz,
+                    total_points[segment.last].frequency_hz,
+                    segment.gain.magnitude(),
+                    segment.gain.phase_deg()
+                ));
+            }
+            std::fs::write(output.join("calibration.md"), markdown)?;
+            println!(
+                "calibration: {} segment(s), |g| {}..{}, improvement {:.2} %, RSS {:.3e} -> {:.3e}",
+                calibration.segments.len(),
+                calibration
+                    .segments
+                    .iter()
+                    .map(|segment| segment.gain.magnitude())
+                    .fold(f64::INFINITY, f64::min),
+                calibration
+                    .segments
+                    .iter()
+                    .map(|segment| segment.gain.magnitude())
+                    .fold(f64::NEG_INFINITY, f64::max),
+                100.0 * calibration.improvement(),
+                calibration.baseline_rss,
+                calibration.rss
+            );
+            println!("wrote {}", output.join("calibration.json").display());
+            println!("wrote {}", output.join("calibrated.csv").display());
             Ok(())
         }
         Cmd::Analyze { .. } | Cmd::Bench(_) | Cmd::BenchStability(_) => {

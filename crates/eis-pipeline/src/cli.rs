@@ -256,6 +256,44 @@ pub(crate) enum Cmd {
         #[arg(long = "no-heuristic-source", default_value_t = false)]
         no_heuristic_source: bool,
     },
+    /// Estimates a piecewise-constant complex gain from a reference circuit.
+    ///
+    /// The command is a calibration tool: it fits the reference circuit,
+    /// estimates the gain from the fit residuals, and writes the gain report
+    /// and a calibrated copy of the spectrum. It does not modify the default
+    /// analysis path.
+    Calibrate {
+        /// Input file (CSV or instrument export).
+        #[arg(long)]
+        input: PathBuf,
+        /// Output directory for `calibration.json`, `calibration.md` and
+        /// `calibrated.csv`.
+        #[arg(long)]
+        output: PathBuf,
+        /// Circuit code used as the calibration reference, for example
+        /// `R0-p(R1,CPE1)`.
+        #[arg(long)]
+        reference: String,
+        /// Maximum number of constant-gain segments (default: 1).
+        #[arg(long, default_value_t = 1)]
+        max_segments: usize,
+        /// Penalty per additional segment; default is the BIC `2 ln(n)`.
+        #[arg(long)]
+        segment_penalty: Option<f64>,
+        /// Huber threshold on the relative residual (default: 0.05). Set 0 to
+        /// use plain least squares.
+        #[arg(long, default_value_t = 0.05)]
+        huber_delta: f64,
+        /// Hard rejection threshold for gross outliers (default: none).
+        #[arg(long)]
+        reject_above: Option<f64>,
+        /// Optimiser seed (default: 42).
+        #[arg(long, default_value_t = 42)]
+        seed: u64,
+        /// Execution mode (default: full).
+        #[arg(long, value_enum, default_value_t = Mode::Full)]
+        mode: Mode,
+    },
     /// Aggregates stored `report.json` Top-5 evidence across seeds.
     ///
     /// The command is offline: it reads the reports, does not refit and does

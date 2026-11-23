@@ -2,6 +2,7 @@
 //! equivalent-circuit fitting, model statistics and abstention.
 #![forbid(unsafe_code)]
 
+pub mod calibration;
 pub mod covariance;
 pub mod decision;
 pub mod drt;
@@ -14,6 +15,10 @@ pub mod stats;
 pub mod uncertainty;
 pub mod weighting;
 
+pub use calibration::{
+    calibrate, estimate_gain, gain_rss, median_gain, CalibrationConfig, CalibrationPoint,
+    ComplexGain, GainCalibration, GainSegment,
+};
 pub use covariance::{
     covariance_from_fit, impedance_covariance, is_positive_semidefinite, ImpedanceCovariance,
 };
