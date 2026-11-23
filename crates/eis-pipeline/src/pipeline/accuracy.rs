@@ -129,6 +129,22 @@ impl FitPool {
     }
 }
 
+/// Minimum declared accuracy at which the all-candidates scope is allowed.
+///
+/// The scope is a measured-data policy for a chain whose accuracy is at least
+/// this large. At the high-precision default (0.3 %) the AICc ordering carries
+/// real information about CPE/C and distributed-element differences; searching
+/// every candidate within 0.3 % over-simplifies the synthetic spectra. At 1 %
+/// and above, structure below the accuracy is not attributed to the cell.
+pub const ALL_CANDIDATES_MIN_ACCURACY: f64 = 0.01;
+
+/// Whether the all-candidates accuracy scope is active at this declared
+/// accuracy. The scope is a measured-data policy; below the 1 % floor the
+/// nested/default accuracy rule is used unchanged.
+pub fn all_candidates_active(accuracy: f64) -> bool {
+    accuracy >= ALL_CANDIDATES_MIN_ACCURACY
+}
+
 /// The selection made at instrument accuracy.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AccuracySelection {
@@ -173,7 +189,7 @@ pub fn accuracy_reduction(
     if accuracy <= 0.0 {
         return None;
     }
-    if all_candidates {
+    if all_candidates && all_candidates_active(accuracy) {
         // Declared-accuracy constrained parsimony: the simplest certified
         // model that fits within the accuracy, without requiring it to be a
         // submodel of the AICc winner. The AICc winner can be a different

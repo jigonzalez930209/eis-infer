@@ -63,5 +63,21 @@ series-vs-parallel RC ambiguity inside the declared accuracy, not a false
 certainty. All three families report zero false certainty and zero noise-free
 flags.
 
+## S3 negative control and the 1 % guard
+
+The all-candidates scope is a **measured-data policy** and is active only when
+the declared accuracy is at least 1 %. At the high-precision 0.3 % default, the
+scope falls back to the existing nested accuracy rule. A 20-spectrum A/B on the
+S3 synthetic bank at 0.3 % gave **identical selections with and without the
+flag** (`s3_scope_guard.json`: 20/20, 0 differences). The earlier Fast-suite S3
+run with the flag at 0.3 % was therefore a deliberate negative control: it
+showed that searching every candidate at high precision over-simplifies
+synthetic CPE/C and diffusion spectra (E1 137/200 vs 158/200; E4 11/78 vs
+3/78). The guard prevents that configuration from affecting the default or the
+synthetic evaluation.
+
+The full S3 result therefore remains the frozen-engine default, not the
+all-candidates 0.3 % stress test.
+
 These are retrospective evaluations on the existing banks. They do not change
 the frozen verdicts and do not replace Test 8.

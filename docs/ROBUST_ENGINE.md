@@ -236,6 +236,13 @@ It is implemented as `--accuracy-all-candidates` (`reduce_all_within` in
 The rule is label-free: it uses the declared accuracy, the circuit parameters
 and the fit residual.
 
+The scope is a **measured-data policy** and is active only at a declared
+accuracy of at least 1 % (`ALL_CANDIDATES_MIN_ACCURACY`). At the 0.3 % default
+the engine keeps the existing nested accuracy rule. A 20-spectrum A/B on S3 at
+0.3 % gave identical selections with and without the flag; the full S3 run with
+the flag at 0.3 % was a negative control (E1 137/200 vs 158/200, E4 11/78 vs
+3/78) and must not be used for synthetic/clean data.
+
 With the reference-standard fixture, `--accuracy-floor 0.12`,
 `--instrument-accuracy=0.12` and `--accuracy-all-candidates`:
 

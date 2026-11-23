@@ -1,6 +1,6 @@
 //! Instrument-accuracy parsimony (`pipeline::accuracy`).
 
-use super::accuracy::{reduce_all_within, reduce_within};
+use super::accuracy::{all_candidates_active, reduce_all_within, reduce_within};
 use eis_fit::stats::ModelStatistics;
 use eis_fit::stats::RankedCandidate;
 
@@ -112,6 +112,14 @@ fn the_mode_parts_switch_the_rule_and_the_reserve_independently() {
     config.accuracy_parts = AccuracyParts::Reserve;
     assert_eq!(config.accuracy_rule(), 0.0);
     assert!(config.ideal_reserve());
+}
+
+#[test]
+fn the_all_candidates_scope_is_a_measured_data_policy() {
+    assert!(!all_candidates_active(0.003));
+    assert!(!all_candidates_active(0.009));
+    assert!(all_candidates_active(0.01));
+    assert!(all_candidates_active(0.12));
 }
 
 #[test]
