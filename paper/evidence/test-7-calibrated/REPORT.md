@@ -97,6 +97,18 @@ The calibrated spectra are generated from `fixture.json` with the inverse in
 `scripts/robust/score_runs.py`. The JSON files next to this report are the
 scores at floors 0.10, 0.12 and 0.15.
 
+The same calibration is now integrated in the engine:
+
+```bash
+eis analyze --input <spectrum>.csv --output <run> \
+  --calibration fixture.json --require-calibration --accuracy-floor 0.12
+```
+
+Without a fixture, the report carries `calibration.identifiable = false` and
+the model-set state `calibration_not_identifiable`; the top-5 is still
+reported. With the N1_1 fixture the state is `parameters_not_identifiable`
+and the selection is `R0-p(R1,C1)`, a class match.
+
 **Do not present the 29/33 as a prospective pass.** It is a post-hoc
 reanalysis that identifies the mechanism of the raw failure and the protocol
 needed for the final test.
