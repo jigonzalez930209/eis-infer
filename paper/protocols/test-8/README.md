@@ -1,8 +1,9 @@
 # Test 8 — status
 
 **Blocked on new measurements.** The protocol is written and the engine
-integration is ready, but no new networks have been measured. The next step
-needs the laboratory:
+integration is ready. `PROTOCOL.md` and the analysis code are hashed in
+`PROTOCOL.sha256`; the sample and the engine binary are not bound yet. No new
+networks have been measured. The next step needs the laboratory:
 
 1. Build new N1–N9 networks.
 2. Measure the 1 kΩ / 9.97 kΩ / 99.7 kΩ standards at the start and end of each
