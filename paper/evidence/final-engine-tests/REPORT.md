@@ -79,6 +79,24 @@ series-vs-parallel RC ambiguity inside the declared accuracy, not a false
 certainty. All three families report zero false certainty and zero noise-free
 flags.
 
+## Fast suite M3 / U3 / ST3 at the 0.3 % default
+
+The all-candidates flag is inactive below 1 %, so these steps measure the
+default path with the final binary:
+
+| step | endpoint | result | reference | verdict |
+| --- | --- | ---: | ---: | --- |
+| M3 | coverage | 146/150 = 97.3 % | 148/150 | ok, no worse |
+| M3 | median held-out RMSE | 5.21e-3 | 5.48e-3 | ok |
+| U3 | coverage | 119/150 = 79.3 % | 118/150 | below the absolute 90 % target, no regression |
+| U3 | median held-out RMSE | 6.52e-3 | 7.83e-3 | ok |
+| ST3 | seed-stable top-1 (6 seeds) | 41/60 = 68.3 % | 41/60 | ok |
+| story | verdict | **promote** | — | 164 min |
+
+The U3 coverage remains the known negative result (below 90 %); the step gained
+one answered spectrum and lost none. The guard keeps these sets on the frozen
+default, so the synthetic and measured development claims are unchanged.
+
 ## S3 negative control and the 1 % guard
 
 The all-candidates scope is a **measured-data policy** and is active only when

@@ -284,6 +284,11 @@ reactivity guard (no pure `R0` selection) removed the false certainty that the
 first all-candidates pass produced on the out-of-library L4/L6 networks. The
 evidence is `paper/evidence/final-engine-tests/REPORT.md`.
 
+The default path at 0.3 % (where the all-candidates scope is inactive) is
+unchanged and promoted by the fast suite: M3 coverage 146/150, median RMSE
+5.21e-3; U3 119/150, 6.52e-3 (below the absolute 90 % target, as before); ST3
+41/60 stable, 41/60 reference. The suite verdict is **promote**, 164 min.
+
 ## 6. Implementation
 
 - `crates/eis-fit/src/calibration.rs`: `CalibrationPoint`, `ComplexGain`,
