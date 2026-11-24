@@ -301,6 +301,13 @@ the measured chain error; 6 % is below the model mismatch. Test 5 and the PH
 measured subset are unchanged at 11/12. The 12 % configuration remains the
 recommended one.
 
+The full fast suite at 6 % says **revert**: PH 46/52 is ok, but S3 E1 is
+66/200 vs 158/200, E4 is 27/78 vs 3/78, M3/U3 held-out RMSE is 5.1×/4.8× worse,
+and ST3 stability rises to 59/60 only because simpler models are easier to
+reproduce. M9 at 6 % is 72/240 top-1 in panel A and 59/240 in panel B, against
+210/240 and 212/240 in the default. The 6 % floor is too strict for the real
+models and still invalid for synthetic banks.
+
 The default path at 0.3 % (where the all-candidates scope is inactive) is
 unchanged and promoted by the fast suite: M3 coverage 146/150, median RMSE
 5.21e-3; U3 119/150, 6.52e-3 (below the absolute 90 % target, as before); ST3

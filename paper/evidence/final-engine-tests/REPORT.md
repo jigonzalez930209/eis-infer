@@ -107,6 +107,35 @@ upper bound, not an arbitrary relaxation; lowering it to 6 % re-introduces the
 over-complex selection on the 10 ms networks. The 12 % configuration remains
 the recommended one.
 
+### 6 % on the full fast suite
+
+The same 6 % configuration on the development suite:
+
+| step | endpoint | 6 % | reference | verdict |
+| --- | --- | ---: | ---: | --- |
+| PH | top-1 class | 46/52 | 18/52 | ok (measured 11/12, synthetic 35/40) |
+| S3 | E1 top-1 truth | 66/200 | 158/200 | **worse**, p_worse=0.0 |
+| S3 | E4 false certainty | 27/78 = 34.6 % | 3/78 = 3.8 % | **gate fail** |
+| S3 | top-5 truth | 154/179 | 179/179 | **worse** |
+| M3 | median held-out RMSE | 3.32e-2 | 5.48e-3 | **5.13× worse** |
+| U3 | median held-out RMSE | 3.89e-2 | 7.83e-3 | **4.76× worse** |
+| ST3 | stable top-1 | 59/60 | 41/60 | better stability |
+| — | verdict | **revert** | — | 73.1 min |
+
+The 6 % floor over-simplifies the models: the selected circuits are more
+stable across seeds but predict held-out frequencies 5× worse on M3/U3, and
+the synthetic E1/E3/E4 gates fail. ST3 improves because a simpler model is
+easier to reproduce, not because it is more accurate. The suite says
+**revert**.
+
+M9 at 6 % gives panel A top-1 72/240 and top-5 211/240, panel B top-1 59/240
+and top-5 215/240. Against the default 210/240 and 212/240, the 6 % policy is
+still invalid for the independent simulator; panel B keeps the truth in the
+pool (233/240) but selects a different, simpler topology. The default M9
+remains 210/240 and 212/240 top-1, with 216/240 and 235/240 in the pool. The raw
+suite JSON is `fastsuite-acc6.json`; the M9 JSONs are `m9-acc6-panel-a.json`
+and `m9-acc6-panel-b.json`.
+
 ## Scope: real versus simulated
 
 With the 1 % guard active, the good results are **entirely real measured
