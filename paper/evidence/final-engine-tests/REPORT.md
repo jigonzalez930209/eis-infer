@@ -82,6 +82,31 @@ series-vs-parallel RC ambiguity inside the declared accuracy, not a false
 certainty. All three families report zero false certainty and zero noise-free
 flags.
 
+## 6 % sensitivity on the real dummy cells
+
+Lowering the declared accuracy from 12 % to 6 % makes the policy too strict:
+
+| set | 12 % | 6 % |
+| --- | ---: | ---: |
+| Test 7 top-1 class / canonical / top-5 | 33/33 / 33/33 / 33/33 | **27/33 / 27/33 / 27/33** |
+| Test 7 false certainty | 0/33 | **1/33** |
+| Test 5 + diode top-1 class | 11/12 | **11/12** |
+| Test 6 gated Q1 / Q2 | 7/10 / 9/10 | **6/10 / 9/10** |
+| PH measured top-1 class | 11/12 | **11/12** |
+
+The six Test 7 misses are exactly N1_1 and N5, all three sweeps: the 10 ms
+parallel RC. Its best one-arc fit after the fixture calibration has a relative
+residual of about 9–11 %, so at a 6 % floor the one-arc model is not admissible
+and the engine selects a two-arc model. The 12 % floor is the measured chain
+error and admits the built circuit; 6 % is below the model mismatch and
+rejects it. Test 6 loses one gated spectrum for the same reason. Test 5 and
+the PH measured subset are unchanged because their residuals are below 6 %.
+
+**Conclusion:** 6 % is not an improvement. The 12 % value is the measured N0
+upper bound, not an arbitrary relaxation; lowering it to 6 % re-introduces the
+over-complex selection on the 10 ms networks. The 12 % configuration remains
+the recommended one.
+
 ## Scope: real versus simulated
 
 With the 1 % guard active, the good results are **entirely real measured

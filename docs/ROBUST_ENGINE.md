@@ -292,6 +292,15 @@ spectra also stay on the default because they have no same-session standards.
 That is the scope: a per-session real-measurement calibration protocol, not a
 global switch.
 
+A 6 % sensitivity on the real dummy cells is worse, not better: Test 7 falls
+from 33/33 to 27/33 and gains 1/33 false certainty, Test 6 gated Q1 from 7/10
+to 6/10. The six Test 7 misses are N1_1 and N5, the 10 ms parallel RC: its
+best one-arc fit has a 9–11 % residual after calibration, so a 6 % floor
+rejects the built circuit and a two-arc model is selected. The 12 % floor is
+the measured chain error; 6 % is below the model mismatch. Test 5 and the PH
+measured subset are unchanged at 11/12. The 12 % configuration remains the
+recommended one.
+
 The default path at 0.3 % (where the all-candidates scope is inactive) is
 unchanged and promoted by the fast suite: M3 coverage 146/150, median RMSE
 5.21e-3; U3 119/150, 6.52e-3 (below the absolute 90 % target, as before); ST3
