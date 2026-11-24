@@ -9,21 +9,24 @@ Configuration: `--accuracy-all-candidates`, `--accuracy-floor 0.12`,
 `--instrument-accuracy=0.12`; for Test 7 also the N0 reference fixture
 (`g = 0.99475 ∠ +0.0032°`, `L = 1.408 µH`, `C = 4.14 pF`). Full mode, seed 42.
 
-## PH — public dummy cells + synthetic physical bank (fast suite)
+## PH — public dummy cells + synthetic physical bank
 
-The Fast-suite PH step (12 public dummy-cell exports + 40 synthetic built
-networks) with the same accuracy rule:
+The Fast-suite PH step mixes 12 public **measured** dummy-cell exports with 40
+**synthetic** built networks. The split matters:
 
-| endpoint | reference arm | final-engine rule |
-| --- | ---: | ---: |
-| top-1 class, all 52 | 18/52 | **48/52** |
-| top-1 class, measured 12 | 4/12 | **10/12** |
-| top-1 class, synthetic 40 | 14/40 | **38/40** |
-| top-5 class, all 52 | 3/52 | **39/52** |
-| false certainty on a wrong class | 2/52 | 2/52 |
+| subset | reference arm | current binary | policy |
+| --- | ---: | ---: | --- |
+| measured 12, 12 % + all-candidates | 4/12 | **11/12** top-1 class | measured-data policy |
+| synthetic 40, default 0.3 % | 14/40 | **38/40** top-1 class | default; guard inactive |
+| combined 52 | 18/52 | 49/52 | mixed |
 
-The public measured subset moves from 4/12 to 10/12; the synthetic built
-networks from 14/40 to 38/40. The PH step reports `ok`.
+The earlier Fast-suite PH result (48/52; measured 10/12) was produced by the
+**pre-guard** binary at 0.3 %. It is retained as a control; the guarded
+measured policy is the 11/12 row. The synthetic 40 are not evidence for the
+measured-data policy: they run the default path.
+
+The public measured subset moves from 4/12 to 11/12 under the 12 % policy; the
+synthetic built networks are 38/40 under the default engine.
 
 ## Test 5 — public dummy cells (D1 + D2)
 
@@ -78,6 +81,26 @@ line and Test 6 is not claimed as a pass. The remaining Test 6 misses are a
 series-vs-parallel RC ambiguity inside the declared accuracy, not a false
 certainty. All three families report zero false certainty and zero noise-free
 flags.
+
+## Scope: real versus simulated
+
+With the 1 % guard active, the good results are **entirely real measured
+spectra**:
+
+| set | real measured | simulated | endpoint |
+| --- | ---: | ---: | --- |
+| Test 5 D1+D2 | 11 | 0 | P1 10/11, P2 11/11 |
+| Test 6 L1–L6 | 18 | 0 | Q1 7/10, Q2 9/10 |
+| Test 7 N1–N9 | 33 | 0 | Q1/Q2 33/33 |
+| PH measured (12, overlaps Test 5) | 12 (1 extra diode) | 0 | 11/12 |
+| **unique guarded real spectra** | **63** | **0** | — |
+
+The feature is **not** applied to the synthetic banks: S3 (330), M9 (480), the
+40 PS synthetic physical networks, and the 81 512 synthetic corpus spectra.
+Those run the default path (or the negative controls described below). The
+60 381 real corpus spectra also run the default path because they have no
+same-session reference standards; the policy is a per-session calibration
+protocol, not a corpus-wide default.
 
 ## Fast suite M3 / U3 / ST3 at the 0.3 % default
 

@@ -284,6 +284,14 @@ reactivity guard (no pure `R0` selection) removed the false certainty that the
 first all-candidates pass produced on the out-of-library L4/L6 networks. The
 evidence is `paper/evidence/final-engine-tests/REPORT.md`.
 
+The guarded good results are **all real measurements**: 11 Test 5 + 18 Test 6 +
+33 Test 7 = 62 spectra, plus the diode in the PH measured set (63 unique), and
+**zero simulated spectra**. The synthetic banks (S3 330, M9 480, PS 40, corpus
+81 512) run the default or the negative controls; the 60 381 real corpus
+spectra also stay on the default because they have no same-session standards.
+That is the scope: a per-session real-measurement calibration protocol, not a
+global switch.
+
 The default path at 0.3 % (where the all-candidates scope is inactive) is
 unchanged and promoted by the fast suite: M3 coverage 146/150, median RMSE
 5.21e-3; U3 119/150, 6.52e-3 (below the absolute 90 % target, as before); ST3
