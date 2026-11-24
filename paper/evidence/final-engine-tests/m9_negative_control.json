@@ -1,0 +1,106 @@
+{
+  "panel": "a",
+  "configuration": "accuracy-floor 0.12, instrument-accuracy 0.12, accuracy-all-candidates (negative control for synthetic M9)",
+  "summary": {
+    "answered": {
+      "hits": 240,
+      "n": 240
+    },
+    "in_pool": {
+      "hits": 216,
+      "n": 240
+    },
+    "in_window": {
+      "hits": 216,
+      "n": 240
+    },
+    "top1": {
+      "hits": 71,
+      "n": 240
+    },
+    "top1_identifiable": {
+      "hits": 71,
+      "n": 240
+    },
+    "top5": {
+      "hits": 204,
+      "n": 240
+    },
+    "top5_identifiable": {
+      "hits": 204,
+      "n": 240
+    }
+  },
+  "default_reference": {
+    "top1": {
+      "hits": 210,
+      "n": 240
+    },
+    "top5": {
+      "hits": 216,
+      "n": 240
+    }
+  },
+  "by_family": {
+    "impedance.py sigma=0.001": {
+      "answered": {
+        "hits": 120,
+        "n": 120
+      },
+      "in_pool": {
+        "hits": 108,
+        "n": 120
+      },
+      "in_window": {
+        "hits": 108,
+        "n": 120
+      },
+      "top1": {
+        "hits": 34,
+        "n": 120
+      },
+      "top1_identifiable": {
+        "hits": 34,
+        "n": 120
+      },
+      "top5": {
+        "hits": 103,
+        "n": 120
+      },
+      "top5_identifiable": {
+        "hits": 103,
+        "n": 120
+      }
+    },
+    "impedance.py sigma=0.01": {
+      "answered": {
+        "hits": 120,
+        "n": 120
+      },
+      "in_pool": {
+        "hits": 108,
+        "n": 120
+      },
+      "in_window": {
+        "hits": 108,
+        "n": 120
+      },
+      "top1": {
+        "hits": 37,
+        "n": 120
+      },
+      "top1_identifiable": {
+        "hits": 37,
+        "n": 120
+      },
+      "top5": {
+        "hits": 101,
+        "n": 120
+      },
+      "top5_identifiable": {
+        "hits": 101,
+        "n": 120
+      }
+    }
+  }
+}

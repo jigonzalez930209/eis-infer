@@ -95,5 +95,15 @@ synthetic evaluation.
 The full S3 result therefore remains the frozen-engine default, not the
 all-candidates 0.3 % stress test.
 
+## M9 negative control
+
+The same measured-data policy at 12 % must not be applied to the independent
+simulator's synthetic spectra. On M9 panel A it gives top-1 71/240 (29.6 %) and
+top-5 204/240 (85.0 %), against the default 210/240 and 216/240. The 12 %
+policy flattens CPE and distributed-element differences that the synthetic bank
+contains by construction. The default M9 result remains 210/240 and 216/240;
+the all-candidates configuration is not used for M9. The corpus pass disables
+the instrument accuracy for the synthetic sector, so it is unaffected.
+
 These are retrospective evaluations on the existing banks. They do not change
 the frozen verdicts and do not replace Test 8.

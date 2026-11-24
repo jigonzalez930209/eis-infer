@@ -241,7 +241,10 @@ accuracy of at least 1 % (`ALL_CANDIDATES_MIN_ACCURACY`). At the 0.3 % default
 the engine keeps the existing nested accuracy rule. A 20-spectrum A/B on S3 at
 0.3 % gave identical selections with and without the flag; the full S3 run with
 the flag at 0.3 % was a negative control (E1 137/200 vs 158/200, E4 11/78 vs
-3/78) and must not be used for synthetic/clean data.
+3/78) and must not be used for synthetic/clean data. The same applies at 12 % to
+the independent simulator: M9 panel A gives top-1 71/240 and top-5 204/240,
+against the default 210/240 and 216/240. The synthetic bank keeps the default
+path.
 
 With the reference-standard fixture, `--accuracy-floor 0.12`,
 `--instrument-accuracy=0.12` and `--accuracy-all-candidates`:
