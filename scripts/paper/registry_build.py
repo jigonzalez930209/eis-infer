@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Build ``paper/results_registry.json`` from the frozen-engine evidence.
 
-Every value the paper reports comes from
+Every value the paper reports comes from the evidence:
 ``paper/evidence/frozen-engine/summary.json`` (written by
-``scripts/paper/frozen_evidence.py``), through the specification ``SPEC``
-below: an identifier, a label, a scope, a JSON pointer and a display kind.
+``scripts/paper/frozen_evidence.py``) through ``SPEC``, and the calibrated
+reanalysis of the dummy cells (``CALIBRATED_SOURCES``) through
+``CALIBRATED_SPEC``: an identifier, a label, a scope, a JSON pointer and a
+display kind.
 ``FINAL_NUMBERS.md`` is regenerated as the human index of the registry.
 
 Display kinds: ``rate`` (percent with the fraction and a 95 % Wilson
@@ -113,6 +115,53 @@ CORPUS_SPEC: list[tuple] = [
     ("R-CORPUS-KK", "Full-corpus Lin-KK failures, measured spectra", DESCRIPTIVE, "/corpus/measured/kk_fail", "rate"),
 ]
 
+# Measured-data policy (reference-standard calibration, declared 12 % accuracy,
+# accuracy parsimony over all certified candidates): retrospective on the same
+# dummy-cell spectra, so every entry is exploratory.
+EXPLORATORY = "exploratory"
+CALIBRATED_ENGINE = "3d996a2"
+CALIBRATED_SOURCES = {
+    "t7_aicc": "paper/evidence/test-7-calibrated/score-floor-0.12.json",
+    "final": "paper/evidence/final-engine-tests/summary.json",
+    "t7_acc06": "paper/evidence/final-engine-tests/test7-accuracy-0.06.json",
+}
+CALIBRATED_SPEC: list[tuple] = [
+    ("R-T7C-AICC-CLASS", "Test 7 calibrated, AICc selection, class match", EXPLORATORY, "/t7_aicc/class", "fraction"),
+    ("R-T7C-CLASS", "Test 7 calibrated, accuracy parsimony, class match", EXPLORATORY, "/final/t7/class", "fraction"),
+    ("R-T7C-CANONICAL", "Test 7 calibrated, accuracy parsimony, canonical topology", EXPLORATORY, "/final/t7/canonical", "fraction"),
+    ("R-T7C-TOP5", "Test 7 calibrated, accuracy parsimony, class among the five best", EXPLORATORY, "/final/t7/top5", "fraction"),
+    ("R-T7C-FALSE", "Test 7 calibrated, selection states on a wrong class", EXPLORATORY, "/final/t7/false_certainty", "fraction"),
+    ("R-T7C-NOISEFREE", "Test 7 calibrated, noise-free flags", EXPLORATORY, "/final/t7/noise_free", "fraction"),
+    ("R-T7C-ACC06-CLASS", "Test 7 calibrated at a declared 6 % accuracy, class match", EXPLORATORY, "/t7_acc06/class", "fraction"),
+    ("R-D12-CLASS", "Public dummy cells D1+D2 at 12 %, class match", EXPLORATORY, "/final/t5/class", "fraction"),
+    ("R-D12-TOP5", "Public dummy cells D1+D2 at 12 %, class among the five best", EXPLORATORY, "/final/t5/top5", "fraction"),
+    ("R-D12-FALSE", "Public dummy cells D1+D2 at 12 %, selection states on a wrong class", EXPLORATORY, "/final/t5/false_certainty", "fraction"),
+    ("R-L-CLASS", "Laboratory networks L1–L3 at 12 %, class match", EXPLORATORY, "/final/t6/class", "fraction"),
+    ("R-L-TOP5", "Laboratory networks L1–L3 at 12 %, class among the five best", EXPLORATORY, "/final/t6/top5", "fraction"),
+    ("R-L-FALSE", "Laboratory networks L1–L6 at 12 %, selection states on a wrong class", EXPLORATORY, "/final/t6_all/false_certainty", "fraction"),
+]
+
+
+def calibrated_document() -> dict:
+    """Numerator/denominator pairs of the measured-data policy evidence."""
+    def pair(k, n):
+        return {"numerator": int(k), "denominator": int(n)}
+
+    def counts(block):
+        n = block["n"]
+        return {"class": pair(block["top1_class"], n), "canonical": pair(block["top1_canonical"], n),
+                "top5": pair(block["top5_class"], n), "false_certainty": pair(block["false_certainty"], n),
+                "noise_free": pair(block["noise_free"], n)}
+
+    load = {key: json.loads((ROOT / path).read_text(encoding="utf-8")) for key, path in CALIBRATED_SOURCES.items()}
+    final = load["final"]
+    return {
+        "t7_aicc": {"class": pair(load["t7_aicc"]["total"]["class_match"], load["t7_aicc"]["total"]["n"])},
+        "t7_acc06": {"class": pair(load["t7_acc06"]["total"]["class_match"], load["t7_acc06"]["total"]["n"])},
+        "final": {"t7": counts(final["test7"]["all"]), "t5": counts(final["test5"]["all"]),
+                  "t6": counts(final["test6"]["gated"]), "t6_all": counts(final["test6"]["all"])},
+    }
+
 
 def resolve(document, pointer: str):
     node = document
@@ -178,6 +227,13 @@ def build() -> dict:
     entries = []
     for item in spec:
         record = entry(*item, document=document)
+        record["used_in"] = used_in(record["id"])
+        entries.append(record)
+    calibrated = calibrated_document()
+    for item in CALIBRATED_SPEC:
+        record = entry(*item, document=calibrated)
+        source = CALIBRATED_SOURCES[item[3].strip("/").split("/")[0]]
+        record["source"].update(files=[source], engine_commit=CALIBRATED_ENGINE)
         record["used_in"] = used_in(record["id"])
         entries.append(record)
     lock = ROOT / "Cargo.lock"
