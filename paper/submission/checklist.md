@@ -24,10 +24,10 @@
 
 ## Preflight
 
-- [x] Every number of the manuscript and supplement is a registry token resolved from `paper/evidence/frozen-engine/summary.json` (`scripts/paper/registry_build.py`, `registry_tokens.py --check`).
-- [x] One engine throughout: frozen build `1dda2ea` (binary SHA-256 `d6e14a3c…92ba`).
+- [x] Every number of the manuscript and supplement is a registry token resolved from `paper/evidence/frozen-engine/summary.json` and, for the calibrated reanalysis, `paper/evidence/test-7-calibrated/` and `paper/evidence/final-engine-tests/` (`scripts/paper/registry_build.py`, `registry_tokens.py --check`).
+- [x] One engine: frozen build `1dda2ea` (binary SHA-256 `d6e14a3c…92ba`) for every prospective and development result; the calibrated-measurement policy (`3d996a2`) is inactive at the default accuracy and reproduces every full-corpus count.
 - [x] Development and prospective sets labelled in Table 2; only the laboratory dummy cells and the reserved partition are prospective.
-- [x] Acceptance criteria Q1 55 % ± 5 %, Q2 85 % ± 2 % stated, with the disclosure that they were adopted after the opening of the laboratory test (frozen values 75 % and 90 %).
+- [x] Laboratory acceptance criteria as frozen (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated 33/33 is labelled post hoc and exploratory.
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
 - [x] Figures 2–4 generated from the evidence at 8.2 cm (`scripts/paper/frozen_figures.py`); graphical abstract from the same evidence.
 - [ ] Track changes and comments removed.
