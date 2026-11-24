@@ -343,9 +343,6 @@ protocol, not a corpus-wide default.
 - `crates/eis-pipeline/tests/calibration.rs`: two integration tests cover the
   missing-fixture state and the applied-fixture path.
 - `scripts/robust/reference_calibration.py`: reproduces the 29/33 benchmark.
-- `paper/protocols/test-8/PROTOCOL.md`: the prospective protocol (three
-  same-session standards, 12 % floor, new N1–N9 networks). It is frozen only
-  when the new measurements exist; the run is blocked on the laboratory.
 - The default `analyze` path keeps the existing Huber option
   (`FitConfig::robust`) and the existing abstention states. Calibration is not
   enabled by default.
@@ -375,11 +372,6 @@ protocol, not a corpus-wide default.
 
 - **Done:** `CalibrationNotIdentifiable` state and fixture evidence in
   `report.json`; `--calibration` and `--require-calibration`.
-- **Done:** the prospective protocol is written in
-  `paper/protocols/test-8/PROTOCOL.md`.
-- **Blocked on new measurements:** build new N1–N9 networks and measure the
-  three standards at the start and end of each session. Without those files,
-  Test 8 cannot be frozen or opened.
 - Explain the N5 failure in Test 7: same built network as N1_1, 0/3 vs 2/3.
   Check whether a same-day standard or a re-sweep removes it.
 - Evaluate the coverage–size curve on the synthetic S3/M9 sets and on the

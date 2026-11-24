@@ -188,4 +188,4 @@ the all-candidates configuration is not used for M9. The corpus pass disables
 the instrument accuracy for the synthetic sector, so it is unaffected.
 
 These are retrospective evaluations on the existing banks. They do not change
-the frozen verdicts and do not replace Test 8.
+the frozen verdicts.

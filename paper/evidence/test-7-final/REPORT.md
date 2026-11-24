@@ -93,5 +93,5 @@ in all 33 laboratory spectra. The frozen failure was caused by the accuracy
 assumption, not by an inability to recover the network.
 
 **Cannot say:** that the frozen Test 7 passed prospectively. It did not. The
-33/33 is a post-hoc reanalysis of the same sample; the prospective confirmation
-is Test 8, which requires new measurements and same-session standards.
+33/33 is a post-hoc reanalysis of the same sample; a prospective confirmation
+would require new measurements and same-session standards.
