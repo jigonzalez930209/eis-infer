@@ -289,6 +289,11 @@ unchanged and promoted by the fast suite: M3 coverage 146/150, median RMSE
 5.21e-3; U3 119/150, 6.52e-3 (below the absolute 90 % target, as before); ST3
 41/60 stable, 41/60 reference. The suite verdict is **promote**, 164 min.
 
+The full corpus pass with the final binary analysed **141 893 spectra with 0
+errors**; every state and evidence count is identical to the frozen baseline,
+with a 4.3 % wall-time increase. The 12 % policy is a per-session calibration
+protocol, not a corpus-wide default.
+
 ## 6. Implementation
 
 - `crates/eis-fit/src/calibration.rs`: `CalibrationPoint`, `ComplexGain`,

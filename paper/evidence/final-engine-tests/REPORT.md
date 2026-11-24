@@ -113,6 +113,22 @@ synthetic evaluation.
 The full S3 result therefore remains the frozen-engine default, not the
 all-candidates 0.3 % stress test.
 
+## Full corpus — regression verification
+
+The full pass with the final binary and `--accuracy-all-candidates` analysed
+**141 893 spectra with 0 errors**. Because the all-candidates scope is inactive
+at the default 0.3 % (and at the `--instrument-accuracy=0` of the synthetic
+sector), the summary is **identical to the frozen baseline in every count**:
+coverage/status, evidence bands, `resolved_states` (17 501), all state counts
+and Lin-KK failures (2 662). Only wall time changes: 232 208 s → 242 087 s
+(+4.3 %).
+
+This is a regression check, not a test of the 12 % measured-data policy. The
+12 % policy is a per-session calibration protocol and cannot be applied
+globally without standards for every bank. The corpus confirms that the new
+code does not change the default behaviour or introduce a single engine error.
+Evidence: `corpus-final-summary.json` and `corpus-diff.json`.
+
 ## M9 negative control
 
 The same measured-data policy at 12 % must not be applied to the independent

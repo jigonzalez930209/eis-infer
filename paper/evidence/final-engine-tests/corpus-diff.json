@@ -1,0 +1,20 @@
+{
+  "spectra": 141893,
+  "errors": 0,
+  "identical_except_seconds": true,
+  "base_all_seconds": 232208.2,
+  "new_all_seconds": 242086.7,
+  "runtime_ratio": 1.0425,
+  "states": {
+    "library_insufficient": 99444,
+    "ambiguous_selection": 16316,
+    "parameters_not_identifiable": 13237,
+    "data_invalid": 5614,
+    "topology_dependent": 2891,
+    "predictively_equivalent": 2250,
+    "stable_selection": 1185,
+    "noise_correlated": 956
+  },
+  "kk_fail": 2662,
+  "resolved_states": 17501
+}
