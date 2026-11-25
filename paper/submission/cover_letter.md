@@ -28,12 +28,12 @@ topology in 77 against 3 for AutoEIS, in seconds rather than tens of minutes.
 Two evaluations were run once, with a fixed engine. On laboratory dummy
 cells it never committed to a wrong network but did not meet its pre-registered
 accuracy criteria (built class in 8 of 15 gated spectra); the manuscript reports
-this failure and traces it to the declared instrument accuracy: in an
-exploratory reanalysis, with the accuracy declared from the measurement itself,
+this failure and traces it to the declared instrument accuracy: in a
+post-hoc, exploratory reanalysis of the same spectra, with the accuracy declared from the measurement itself,
 at what reference standards leave unexplained after de-embedding or at three
 times the Lin-KK noise floor of each spectrum, the selected circuit was the
-built one in all 33 spectra. The manuscript gives this as a rule for choosing
-the declared accuracy before an analysis, with its limits. On 798 measured
+built one in all 33 spectra. Because the rule was chosen after the spectra were seen, the
+manuscript presents it as a hypothesis for a prospective test, not as a result. On 798 measured
 spectra that no engine had
 analysed, its behaviour matched that on the development spectra of the same
 datasets. Code, spectra, protocols and results are public
