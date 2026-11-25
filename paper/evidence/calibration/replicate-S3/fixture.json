@@ -1,0 +1,35 @@
+{
+  "capacitance_f": 2.899391854132578e-12,
+  "chain_floor": 0.05435464487292641,
+  "gain_im": -0.0011633993330790963,
+  "gain_magnitude": 0.9943102581027327,
+  "gain_phase_deg": -0.06703932332995746,
+  "gain_re": 0.9943095774809345,
+  "inductance_h": 2.3837981165024475e-6,
+  "iterations": 12,
+  "n_points": 150,
+  "rss": 0.008769317158638016,
+  "standards": [
+    {
+      "max_relative_deviation": 0.006321991494455487,
+      "path": "datasets/banks/dummy-lab-test7/chain/N0_con_1000ohms_S3_14-Pot_Z.csv",
+      "points": 50,
+      "resistance_ohm": 1000.0,
+      "rms_relative_deviation": 0.0026698632119889635
+    },
+    {
+      "max_relative_deviation": 0.020786177069844584,
+      "path": "datasets/banks/dummy-lab-test7/chain/N0_con_9.97Kohms_S3_14-Pot_Z.csv",
+      "points": 50,
+      "resistance_ohm": 9970.0,
+      "rms_relative_deviation": 0.00539358754575234
+    },
+    {
+      "max_relative_deviation": 0.05435464487292641,
+      "path": "datasets/banks/dummy-lab-test7/chain/N0_con_99.7Kohms_S3_14-Pot_Z.csv",
+      "points": 50,
+      "resistance_ohm": 99700.0,
+      "rms_relative_deviation": 0.012007646373178546
+    }
+  ]
+}
