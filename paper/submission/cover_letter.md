@@ -28,10 +28,13 @@ topology in 77 against 3 for AutoEIS, in seconds rather than tens of minutes.
 Two evaluations were run once, after the engine was frozen. On laboratory dummy
 cells it never committed to a wrong network but did not meet its pre-registered
 accuracy criteria (built class in 8 of 15 gated spectra); the manuscript reports
-this failure and traces it to the declared instrument accuracy: after a
-reference-standard calibration and an accuracy set from the measured chain
-error, the simplest admissible circuit was the built one in all 33 spectra, a
-post-hoc result we label exploratory. On 798 measured spectra that no engine had
+this failure and traces it to the declared instrument accuracy: in an
+exploratory reanalysis, with the accuracy declared from the measurement itself,
+at what reference standards leave unexplained after de-embedding or at three
+times the Lin-KK noise floor of each spectrum, the selected circuit was the
+built one in all 33 spectra. The manuscript gives this as a rule for choosing
+the declared accuracy before an analysis, with its limits. On 798 measured
+spectra that no engine had
 analysed, its behaviour matched that on the development spectra of the same
 datasets. Code, spectra, protocols and results are public
 (`https://github.com/jigonzalez930209/eis-infer`; corpus doi:10.5281/zenodo.23835930).

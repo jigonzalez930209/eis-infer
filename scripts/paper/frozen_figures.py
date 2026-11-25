@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Figures 2-4 of the frozen-engine paper, in `paper/figures/jes/` (JES column width).
+"""Figures 2-5 of the paper, in `paper/figures/jes/` (JES column width).
 
 Every value is read from `paper/evidence/frozen-engine/summary.json` (via the
-registry builder's source) or from the test-7 evidence, never typed here.
+registry builder's source), the test-7 evidence or the declared-accuracy sweep
+(`paper/evidence/accuracy-window/summary.json`), never typed here.
 
     python3 scripts/paper/frozen_figures.py
 """
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import sys
@@ -21,7 +23,8 @@ from figures import JES_STYLE, jes_figure, jes_save, letter, plt  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 SUMMARY = json.loads((ROOT / "paper/evidence/frozen-engine/summary.json").read_text(encoding="utf-8"))
 TEST7 = json.loads((ROOT / "paper/evidence/test-7/results.json").read_text(encoding="utf-8"))
-FINAL_TESTS = json.loads((ROOT / "paper/evidence/final-engine-tests/summary.json").read_text(encoding="utf-8"))
+WINDOW = json.loads((ROOT / "paper/evidence/accuracy-window/summary.json").read_text(encoding="utf-8"))
+TEST7_TRUTH = list(csv.DictReader((ROOT / "datasets/banks/dummy-lab-test7/truth.csv").open(encoding="utf-8")))
 ENGINE, OTHER = base.BLUE, base.ORANGE
 Z = 1.959963984540054
 
@@ -92,10 +95,13 @@ def figure3_test7() -> None:
     order = ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "N1_1", "N1_2"]
     frozen = [dict(population=r["population"], key=r["replicate"], top1=r["top1_class"], top5=r["top5_class"],
                    state=r["state"]) for r in TEST7["rows"]]
-    calibrated = [dict(population=r["population"], key=r["id"], top1=r["class"], top5=r["top5"], state=r["state"])
-                  for r in FINAL_TESTS["test7"]["rows"]]
+    truth = {r["id"]: r["population"] for r in TEST7_TRUTH}
+    calibrated = [dict(population=truth[r["id"]], key=r["id"], top1=r["chain_rule"]["class"],
+                       top5=r["chain_rule"]["top5"], state=r["chain_rule"]["state"])
+                  for r in WINDOW["rows"] if r["arm"] == "lab-calibrated"]
+    chain = 100 * WINDOW["chain_floor"]
     panels = [(frozen, "A", "declared accuracy 0.3 % (frozen, prospective)"),
-              (calibrated, "B", "calibrated, declared accuracy 12 % (post hoc)")]
+              (calibrated, "B", f"calibrated, chain floor {chain:.1f} % (post hoc)")]
     with plt.rc_context(JES_STYLE):
         fig = jes_figure(9.5)
         for index, (rows, label, title) in enumerate(panels):
@@ -136,6 +142,60 @@ def figure4_reserved() -> None:
         ax.set_yticks(range(len(names)), [label for _, label in reversed(names)])
         ax.set_xlim(-12, 12)
         ax.set_xlabel("reserved minus development control (percentage points)")
+        jes_save(fig, "figure5")
+
+
+ARM_STYLE = (
+    ("lab-calibrated", "lab N1–N9, calibrated", base.BLUE, "o"),
+    ("lab-earlier", "lab L1–L5", base.GREEN, "s"),
+    ("public-randles", "public D1", base.ORANGE, "^"),
+    ("public-beaunier", "public D2", base.PURPLE, "v"),
+)
+
+
+def figure5_accuracy() -> None:
+    levels = WINDOW["levels"]
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(13.0)
+        ax_a = fig.add_axes((0.14, 0.66, 0.83, 0.30))
+        for arm, label, color, marker in ARM_STYLE:
+            block = WINDOW["arms"][arm]
+            ys = [100 * block["class"][f"{level:.3f}"] / block["n"] for level in levels]
+            ax_a.plot([100 * level for level in levels], ys, marker=marker, ms=3.2, color=color, lw=0.9,
+                      label=f"{label} (n = {block['n']})")
+        ax_a.axvline(100 * WINDOW["chain_floor"], color=base.GREY, lw=0.6, ls="--")
+        ax_a.set_xscale("log")
+        ax_a.set_xticks([0.3, 1, 3, 10, 30], ["0.3", "1", "3", "10", "30"])
+        ax_a.set_ylim(0, 105)
+        ax_a.set_xlabel("declared accuracy (% of |Z|)")
+        ax_a.set_ylabel("class match (%)")
+        ax_a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=7, frameon=False)
+        letter(fig, ax_a, "A")
+
+        ax_b = fig.add_axes((0.14, 0.07, 0.83, 0.38))
+        for arm, label, color, marker in ARM_STYLE:
+            rows = [r for r in WINDOW["rows"] if r["arm"] == arm and r.get("linkk_rms")]
+            xs, ys, hollow = [], [], []
+            for r in rows:
+                fits = [v["built_rmse"] for v in r["levels"].values() if v["built_rmse"] is not None]
+                if fits:
+                    xs.append(100 * r["linkk_rms"])
+                    ys.append(100 * min(fits))
+                    hollow.append(not r["noise_rule"]["class"])
+            ax_b.scatter(xs, ys, s=12, marker=marker, facecolor=[("white" if h else color) for h in hollow],
+                         edgecolor=color, linewidth=0.7)
+        span = [0.02, 50]
+        ax_b.plot(span, span, color=base.GREY, lw=0.6)
+        factor = WINDOW["noise_rule"]["factor"]
+        ax_b.plot(span, [factor * x for x in span], color=base.INK, lw=0.7, ls="--")
+        ax_b.text(0.03, 12, f"dashed: {factor:g} × Lin-KK\nsolid: equal residuals", fontsize=7, va="center")
+        ax_b.set_xscale("log")
+        ax_b.set_yscale("log")
+        ax_b.set_xlim(*span)
+        ax_b.set_ylim(*span)
+        ax_b.set_xlabel("Lin-KK relative residual (% of |Z|)")
+        ax_b.set_ylabel("built circuit residual (%)")
+        letter(fig, ax_b, "B")
         jes_save(fig, "figure4")
 
 
@@ -143,7 +203,8 @@ def main() -> int:
     figure2_accuracy()
     figure3_test7()
     figure4_reserved()
-    print("wrote figure2, figure3, figure4 in paper/figures/jes/")
+    figure5_accuracy()
+    print("wrote figure2, figure3, figure4, figure5 in paper/figures/jes/")
     return 0
 
 

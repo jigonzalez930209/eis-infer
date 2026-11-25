@@ -45,11 +45,12 @@ laboratory, instrument or chemistry. The complete claim boundary is
 The ranking assumes proportional Gaussian noise (modulus weighting),
 independent real and imaginary residuals, and an AR(1)-like correlation across
 frequency estimated from the Lin-KK residual signs
-([Certification and ranking](/algorithms/ranking)). It has no accuracy term:
-structure smaller than the instrument's accuracy but larger than its noise is
-counted as signal. The opt-in
-[instrument-accuracy mode](/algorithms/instrument-accuracy) adds one, at the
-cost of small real arcs; it is off by default. Under a different noise structure the ranking can
-change. An additive noise floor can be applied explicitly
+([Certification and ranking](/algorithms/ranking)). By default its only
+accuracy term is the 0.3 % submodel rule: structure smaller than the chain's
+accuracy but larger than its noise is otherwise counted as signal. A declared
+accuracy read from the measurement (its Lin-KK noise floor, or the chain floor
+of reference standards) adds one, at the cost of small real arcs
+([Instrument accuracy](/algorithms/instrument-accuracy)). Under a different
+noise structure the ranking can change. An additive noise floor can be applied explicitly
 (`FitConfig::modulus_floor_ohm`); it is not the default because it lowered
 the synthetic top-1 truth in validation.

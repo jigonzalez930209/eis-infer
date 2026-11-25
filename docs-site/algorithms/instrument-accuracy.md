@@ -20,11 +20,12 @@ All of:
   (`RESOLUTION_FRACTION`): only then can the data resolve structure the
   instrument cannot vouch for.
 
-The mode is **off by default**: the default engine's reports are unchanged.
-`--instrument-accuracy` turns it on with an accuracy of 0.003 (0.3 % of |Z|);
-`--instrument-accuracy=0.002` sets another value
-(`AnalysisConfig::instrument_accuracy`, 0 = off). On the labelled synthetic
-draws (σ ≥ 0.1 %, Lin-KK residual ≈ σ) the rule never applies.
+The rule is **on by default** at an accuracy of 0.003 (0.3 % of |Z|), a
+generic figure for measured spectra. `--instrument-accuracy=0.02` declares
+another value, and `--instrument-accuracy=0` switches it off, as for
+model-generated spectra (`AnalysisConfig::instrument_accuracy`). On the
+labelled synthetic draws (σ ≥ 0.1 %, Lin-KK residual ≈ σ) the rule never
+applies.
 
 With the mode on, the ideal two-arc network `R0-p(R1,C1)-p(R2,C2)` also keeps
 a reserved candidate slot: the DRT does not always resolve two blocks (a GΩ
@@ -70,3 +71,55 @@ values within the parts' tolerances.
 The rule does not apply when the instrument's own noise reaches the accuracy
 (a high current range, a breadboard): the measurement then cannot tell the
 built network from its parasitics, and the AICc decides as usual.
+
+## Accuracy in the error model
+
+`--accuracy-floor a` enters the declared accuracy in the ranking itself: every
+one of the 2N scalar residuals receives a variance floor a²/2, so the
+information criteria rank on `RSS + N·a²`. Structure that changes the
+impedance by less than `a` then earns no likelihood. It applies to every
+candidate, with no gate (`AnalysisConfig::accuracy_floor`, 0 by default).
+
+## All candidates
+
+`--accuracy-all-candidates`, at a declared accuracy of at least 1 %, applies
+the selection to every certified candidate rather than to the submodels of the
+AICc winner: among the candidates whose relative RMSE is at most the accuracy,
+the one with the fewest parameters, then the fewest non-ideal elements, then
+the lowest AICc, and never a purely resistive circuit. Below 1 % the flag has
+no effect.
+
+## Declaring the accuracy
+
+Read the value from the measurement before the analysis; do not tune it to the
+answer.
+
+| what you have | declared accuracy | flags |
+| --- | --- | --- |
+| a model-generated spectrum | 0 | `--instrument-accuracy=0` |
+| a measured spectrum, nothing else | 0.3 % (default) | none |
+| a measured spectrum and its Lin-KK residual ε (`lin_kk.relative_rms` of a default run) | max(1 %, 3 ε) | `--accuracy-floor a --instrument-accuracy=a --accuracy-all-candidates` |
+| precision resistors measured on the same chain | the chain floor reported by `eis calibrate-standard` (largest over the standard sweeps) | the same, plus `--calibration fixture.json` |
+
+The Lin-KK ladder reproduces any Kramers–Kronig-consistent response closely,
+so its residual is the noise floor of the measurement, random and systematic:
+no circuit fits the spectrum better. On calibrated laboratory dummy cells the
+built circuit left 1.2–1.9 times that residual, hence the factor of three.
+
+Limits, from the paper's evaluation (exploratory): the rules were tested on
+networks of resistors and capacitors; on parallel inductor–capacitor networks
+the noise-floor rule committed to wrong circuits. On spectra whose
+constant-phase or diffusion structure is real, an accuracy of a few per cent
+hides that structure: do not use these rules where such structure is the
+object of the analysis.
+
+## Calibration and chain floor
+
+`eis calibrate-standard --standard <csv> --standard-ohm <R> …` fits a series
+inductance, a shunt capacitance and a complex gain to precision resistors
+measured on the same chain (relative residuals, each standard weighing alike)
+and writes `fixture.json`. The file records, per standard, the largest and RMS
+relative deviation `|Z_deembedded − R| / R` after de-embedding, and their
+maximum as `chain_floor`: what the fixture does not explain. Measure the
+standards in the same session as the cells, and repeat them to take the
+largest chain floor.

@@ -1,63 +1,33 @@
 # Equation audit
 
-**Status:** every published equation has a code anchor; three corrections are
-recorded against the historical draft.  
-**Scope:** `paper/MANUSCRIPT.md` and `paper/SUPPLEMENT.md` §S18.
+**Scope:** the numbered equations of `paper/MANUSCRIPT.md` and the formulas of
+`paper/SUPPLEMENT.md` S3, against engine `be536a4`.
 
 ## 1. Checklist
 
-| equation | symbol domain | code anchor | test | status |
-| --- | --- | --- | --- | --- |
-| $\omega = 2\pi f$ | f > 0 | `eis-core/src/spectrum.rs`, `eis-fit` element models | element unit tests | pass |
-| $Z_R, Z_C, Z_L$ | SI units | `eis-core/src/circuit` | element tests | pass |
-| $Z_{CPE} = 1/(Q(j\omega)^\alpha)$ | 0 < α ≤ 1 | `eis-core/src/circuit` | CPE recovery | pass |
-| series / parallel | complex | `eis-core/src/circuit` | composition tests | pass |
-| RSS objective | $w_i$ absent | `eis-fit/src/fitting` | fit tests | pass |
-| relative RMSE | per-point normalisation | `pipeline/split.rs::test_relative_rmse` | `split.rs` | pass |
-| AIC / AICc / BIC | n, k, n−k−1 > 0 | `eis-fit/src/stats.rs` | ranking tests | pass |
-| $\Delta_i$, $w_i$ | candidate set | `eis-fit/src/stats.rs` | ranking tests | pass |
-| Jaccard | truncated Top-5 | `report/model/analysis/stability.rs` | `top5_analysis` | pass |
-| entropy, margin | vote distribution | `report/model/analysis/stability.rs` | `top5_analysis` | pass |
-| coverage | all spectra | campaign harnesses | confirmation tables | pass |
-| Top-k, MRR | eligible labelled | campaign harnesses | confirmation tables | pass |
-| envelope | per frequency | `report/model/analysis/envelope.rs` | `split.rs` | pass |
-| profile likelihood | per parameter | `eis-fit/src/uncertainty` | uncertainty tests | pass |
-| DRT integral | τ > 0 | `eis-fit/src/drt` | DRT tests | pass |
-| Wo/Ws mapping | Y, B | external comparator | Track C/D | pass |
-| element equations | 8 elements | `pyimpspec` 5.2.0 | 160/160 vectors; max relative complex error 1.53e-15 | pass |
+| equation | code anchor | test | status |
+| --- | --- | --- | --- |
+| (1) relative RSS, $\sum_i \lvert (Z_i^{obs}-Z_i^{model})/\lvert Z_i^{obs}\rvert\rvert^2$; relative RMSE $\sqrt{RSS/N}$ | `crates/eis-fit/src/fitting` (per-point weight $1/\lvert Z_i\rvert$), `fitting/widen.rs::relative_rmse` | `eis-fit` fitting tests | pass |
+| (2) effective AICc, $n = 2N$, $\hat c = 1/f$ | `crates/eis-fit/src/fitting/result.rs::ranking_statistics`, `crates/eis-fit/src/stats.rs` | ranking tests | pass |
+| $f = (1-\rho)/(1+\rho)$, floored at 0.2; $\rho = \cos(\pi p)$ from Lin-KK sign changes | `crates/eis-fit/src/kk/mod.rs` (lines with `sign_change_fraction`, `EFFECTIVE_FRACTION_FLOOR`) | Lin-KK tests | pass |
+| (3) fixture $Z_{obs} = g (Z + j\omega L)/(1 + j\omega C (Z + j\omega L))$ and its inverse | `crates/eis-fit/src/fixture.rs::FixtureModel::{response, deembed}` | `a_known_fixture_is_recovered`, `deembed_is_the_inverse_of_response` | pass |
+| fixture fit: least squares on the relative residuals of all standards, equal weight per standard | `crates/eis-fit/src/fixture.rs::fit_fixture`, `crates/eis-pipeline/src/commands.rs` (`CalibrateStandard`, weight 1) | `standards_of_different_magnitude_weigh_alike` | pass |
+| chain floor $\max \lvert Z_d - R\rvert / R$ over the de-embedded standards | `crates/eis-fit/src/fixture.rs::FixtureModel::standard_deviations` | `standards_of_different_magnitude_weigh_alike` | pass |
+| (4) $RSS_a = RSS + N a^2$ in place of RSS in (2) | `crates/eis-fit/src/fitting/result.rs::ranking_rss` ($2N$ residuals × $(a/\sqrt 2)^2$, `crates/eis-pipeline/src/pipeline/pass.rs`) | pipeline tests | pass |
+| accuracy parsimony over all candidates ($a \ge 1$ %) | `crates/eis-pipeline/src/pipeline/accuracy.rs::{reduce_all_within, all_candidates_active}` | `crates/eis-pipeline/tests/candidates.rs` | pass |
+| submodel rule (default 0.3 %), active when the Lin-KK residual is at most $a/4$ | `crates/eis-pipeline/src/pipeline/accuracy.rs::{resolves_below_accuracy, accuracy_reduction}` | pipeline tests | pass |
+| identifiability: RSS at half and twice a value above $RSS + 3.84\,RSS/(2N-k)$ | `crates/eis-fit/src/uncertainty/methods.rs` | uncertainty tests | pass |
+| noise rule $a = \max(1\,\%, 3\,\varepsilon_{KK})$ | not in the engine: the user computes it from the reported Lin-KK residual (`lin_kk.relative_rms`) and passes it with `--instrument-accuracy` and `--accuracy-floor`; evaluated by `scripts/paper/accuracy_window.py` | sweep evidence | pass |
 
-## 2. Corrections against the draft
-
-1. **Relative RMSE.** The draft formula
-   $\sqrt{\sum|\Delta|^2/\sum|Z|^2}$ does not match the implementation, which
-   normalises each point by its own $|Z_i|^2$ and averages over $n$. The
-   supplement publishes the implemented form and names the function.
-2. **Information weights.** The draft text could be read as a probability of
-   the physical circuit; the supplement states that $w_i$ is conditional on the
-   evaluated candidate set.
-3. **Information-criterion count.** The supplement now states that $n=2N$ is
-   the scalar observation count (two real residuals per complex frequency),
-   matching `crates/eis-fit/src/stats.rs`; the main text already used
-   $n_{\mathrm{eff}}=2N$.
-
-## 3. Units and conventions
+## 2. Units and conventions
 
 - frequency in Hz, angular frequency in rad/s;
-- impedance in Ω, capacitance in F, CPE $Q$ in S·s^α (not called capacitance);
-- capacitive arcs with $Z'' < 0$;
-- parameters follow the depth-first AST order.
+- impedance in Ω, capacitance in F, CPE $Q$ in S·s^n (not called capacitance);
+- declared accuracy and residuals are fractions of $\lvert Z\rvert$;
+- capacitive arcs with $Z'' < 0$.
 
-## 4. Not published as equations
+## 3. Not published as equations
 
-- any probabilistic interval, because none is calibrated;
-- any abstention threshold, because none transfers across banks;
-- any DRT-to-mechanism mapping, because the evidence is candidate generation
-  only.
-
-## 5. Gate
-
-- [x] every equation is present and non-empty;
-- [x] every equation has a code anchor;
-- [x] symbols and units are defined once;
-- [x] the draft mismatches are corrected in the supplement;
-- [x] no equation without a test or a frozen campaign behind it.
+- a probability of a circuit: support-set membership assigns none;
+- a transferable abstention threshold;
+- a DRT-to-mechanism mapping (the DRT only proposes candidates).

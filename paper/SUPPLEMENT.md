@@ -2,7 +2,7 @@
 
 **Manuscript:** Automated equivalent-circuit selection that abstains: tests on an independent simulator, against AutoEIS and on laboratory dummy cells.
 
-Every result comes from one build of the engine (source commit `1dda2ea`, binary SHA-256 `d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`). Every value is computed from `paper/evidence/frozen-engine/summary.json`, the test-7 evidence and the reserved-partition evidence by the scripts named below; none is typed by hand.
+Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98b82ce670e30f17e9e0e67ed0d5bcccf9fbe7cf652621666be380bada5f8e3`). Its default configuration reproduces, except for run times, every report of the build frozen for the prospective evaluations (source commit `1dda2ea`, binary SHA-256 `d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`) on the 141 893 spectra of the full corpus (`paper/evidence/final-engine-tests/corpus-diff.json`, run with the analysis path of this engine; the last change, to `eis calibrate-standard`, does not touch it). Every value is computed from `paper/evidence/frozen-engine/summary.json`, the test-7 evidence, the declared-accuracy sweep and the reserved-partition evidence by the scripts named below; none is typed by hand.
 
 ## S1. Terms and configuration
 
@@ -29,6 +29,7 @@ Every result comes from one build of the engine (source commit `1dda2ea`, binary
 | parsimony | the simplest admissible candidate within ΔAICc 8 of the best, never across a distributed element the data distinguish; applied again from the selected circuit until no simpler one qualifies, the window kept on the best AICc |
 | support window | ΔAICc 4 |
 | instrument accuracy | 0.3 % of abs(Z), on by default; off (`--instrument-accuracy=0`) for model-generated spectra |
+| declared accuracy in the error model | `--accuracy-floor a`: the ranking uses $RSS + N a^2$ (equation 4 of the manuscript); 0 by default; $a$ chosen as in Table 1 of the manuscript |
 | calibrated measurements | fixture of equation (3) fitted to same-instrument precision resistors (`eis calibrate-standard`), applied with `--calibration`; `--require-calibration` sets `CalibrationNotIdentifiable` when no fixture is given |
 | accuracy over all candidates | `--accuracy-all-candidates`, active only at a declared accuracy of at least 1 %: the certified candidate within the accuracy with the fewest parameters, then the fewest non-ideal elements, then the lowest AICc; a purely resistive circuit is never selected |
 | held-out evaluation | when requested, a deterministic random log-frequency split with 20 % held out (seed 7); Lin-KK on the full spectrum |
@@ -172,26 +173,25 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 **Protocol and seal.** The protocol (`paper/protocols/test-7/PROTOCOL.md`) fixed the networks, the gated population, the criteria Q1–Q4, the run configuration (11 seeds, full mode, 1 024 starts, no split; the seed-42 run is primary) and the analysis code (`scripts/test7/lab.py`). Before the freeze it was amended to the networks actually built and to the frozen engine. The freeze (commit `afeb446`) recorded the SHA-256 of all 78 source files, the importer and the analysis code and imported the bank; the binding (`0905fab`) recorded the binary; the single opening (`2fdd4a0`) wrote the results. The seal is light: these commits are in our repository and were not deposited with a third party before the opening. The metadata (`datasets/20261119/metadata.csv`, `components.csv`) were transcribed from the laboratory record by `scripts/test7/write_metadata.py`; fields not recorded by the laboratory are written `not recorded`.
 
+**Table S7. Laboratory dummy cells (three sweeps each).**
+
+| network | built topology | components | role |
+| --- | --- | --- | --- |
+| N1 | `R0-C1` | 997 Ω, 1.029 µF | gated |
+| N2 | `p(R1,C1)` | 9.94 kΩ ‖ 97.9 nF | gated |
+| N3 | `R0-p(R1,C1)` | 100 Ω + 993 Ω ‖ 1.017 µF | gated |
+| N4 | `R0-p(R1,C1)-p(R2,C2)` | 101.9 Ω + 996 Ω ‖ 97.9 nF + 9.95 kΩ ‖ 1.029 µF | gated |
+| N5 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | gated |
+| N6 | `R0-p(R1,C1)` | 101.9 Ω + 995 Ω ‖ 97.9 nF | secondary |
+| N7 | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω + 9.94 kΩ ‖ 1.017 µF + 9.95 kΩ ‖ 97.9 nF | secondary |
+| N8 | `R0-p(R1,C1)` | 28.9 Ω + 3 276 Ω ‖ 1 µF | secondary |
+| N9 | `R0-p(R1,C1)-p(R2,C2)` | 28.9 Ω + 3 276 Ω ‖ 1 µF + 3 298 Ω ‖ 10 nF | secondary |
+| N1_1 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | secondary |
+| N1_2 | `R0-C1` | 9.94 kΩ, 1.017 µF | secondary |
+
 **Acceptance criteria.** Q1 (class match in at least 75 % of the gated spectra), Q2 (built class among the five best in at least 90 %), Q3 and Q4 were fixed by the protocol before the opening. The prospective run fails Q1 ({{R-T7-Q1}}) and Q2 ({{R-T7-Q2}}) and passes Q3 ({{R-T7-Q3}}) and Q4 ({{R-T7-Q4}}). The protocol and its results file are kept unchanged.
 
-**Calibrated reanalysis.** After the opening, the 33 spectra were reanalysed with the calibrated-measurement policy of the manuscript: the fixture of equation (3) fitted to the 1 kΩ, 9.97 kΩ and 99.7 kΩ chain resistors (150 points; $g = 0.99475\angle 0.0032°$, $L = 1.408$ µH, $C = 4.14$ pF), a declared accuracy of 12 % (the largest deviation of the chain resistors in Table S8: 11.96 % in abs(Z), 11.73° in phase) and the accuracy rule over all certified candidates; full mode, seed 42. Table S7b gives the result next to the prospective run. The model-set states of the calibrated reports are 18 `PredictivelyEquivalent`, 6 ambiguous selections, 4 stable selections, 3 `TopologyDependent` and 2 `ParametersNotIdentifiable`. The reanalysis is exploratory: the 12 % value and the policy were set after the prospective run and are evaluated on the same spectra. The N5 sweeps were measured on 20 November, a day after the standards; a prospective confirmation would need a fixture measured in the same session as the networks.
-
-**Table S7b. Laboratory dummy cells, all 33 sweeps.**
-
-| configuration | class match | canonical topology | class among the five best |
-| --- | ---: | ---: | ---: |
-| prospective, 0.3 %, no calibration | 16/33 | 5/33 | 26/33 |
-| calibrated, 12 %, selection by AICc | {{R-T7C-AICC-CLASS}} | 29/33 | 29/33 |
-| calibrated, 12 %, accuracy rule over all candidates | {{R-T7C-CLASS}} | {{R-T7C-CANONICAL}} | {{R-T7C-TOP5}} |
-| calibrated, 6 %, accuracy rule over all candidates | {{R-T7C-ACC06-CLASS}} | 27/33 | 27/33 |
-
-At 6 %, the six misses are the three sweeps of N5 and of N1_1, the 10 ms parallel RC, for which the engine selects `R0-p(R1,CPE1)-p(R2,CPE2)`; one of them is a selection state on a wrong class. Their one-arc fit keeps a relative residual of 9–11 % after de-embedding, so a declared accuracy below that excludes the built circuit. The full development suite at 6 % says revert: S3 E1 is 66/200 against 158/200, E4 is 27/78 against 3/78, the M3/U3 held-out RMSE is 5.1×/4.8× worse, and the ST3 stability rise to 59/60 comes from simpler models, not from better prediction.
-
-**Further dummy cells.** The same policy at 12 %, without a fixture, was applied to the 11 Randles and Beaunier sweeps of PH (D1, `R0-p(R1,C1)`, eight sweeps; D2, `p(C1,R1-p(R2,C2))`, three sweeps) and to 18 sweeps of six earlier laboratory networks measured on the same instrument model: L1 `R0-C1`, L2 `p(R1,C1)` and L3 `R0-p(R1,C1)-p(R2,C2)` (gated, 10 sweeps), L4 `R0-p(C1,L1)` and L5 `R0-p(C1,L1)-p(R2,C2)` (inductive, outside the gated set) and L6 (a resistor network without a recorded topology). On D1 and D2 the class matched in {{R-D12-CLASS}} (canonical 8/11), the built class was among the five best in {{R-D12-TOP5}}, and {{R-D12-FALSE}} selection states named a wrong class; the miss is a pulse-excitation sweep that the engine rejects. On L1–L3 the class matched in {{R-L-CLASS}} and was among the five best in {{R-L-TOP5}}; over L1–L6, {{R-L-FALSE}} selection states named a wrong class and none was flagged noise-free. Two of the three L1–L3 misses are parallel RC sweeps (L2) fitted by a series RC within 12 %; the third (L3) selects one arc for two. Below the 75 % line of Q1, these laboratory networks are not claimed as a pass.
-
-**Scope of the policy.** The policy is for calibrated measurements. At the default 0.3 % it is inactive, and 20 spectra of S3 gave identical selections with and without it. Forced on model-generated spectra it loses accuracy: on S3 at 0.3 %, with the 1 % threshold disabled, the top-1 truth was 137/200 and the out-of-library selection states 11/78, against {{R-S3-TOP1}} and {{R-S3-OOL-FALSE}} without it; on M9 panel a at 12 %, the top-1 truth fell from {{R-M9A-TOP1}} to 71/240, with the truth among the five best in 204/240, because a 12 % accuracy hides the constant-phase and distributed structure these spectra contain by construction. Every reported result of the policy is therefore on measured spectra (62 sweeps). The development sets, the reserved partition and the full corpus were analysed without it; a rerun of the full corpus with the policy enabled at the default accuracy reproduced every count of S8 without an error.
-
-**Table S7. Laboratory dummy cells, primary run (seed 42), every spectrum.**
+**Table S8. Laboratory dummy cells, prospective run (seed 42), every spectrum.**
 
 | network | sweep | built | selected | class | five best | state | stable over 11 seeds |
 | --- | ---: | --- | --- | --- | --- | --- | --- |
@@ -229,9 +229,9 @@ At 6 %, the six misses are the three sweeps of N5 and of N1_1, the 10 ms paralle
 | N9 | 2 | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,C1)-p(R2,C2)` | yes | yes | `topology_dependent` | yes |
 | N9 | 3 | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,CPE1)-p(R2,C2)` | yes | yes | `predictively_equivalent` | yes |
 
-**Measurement chain.** The open circuit and five resistors measured alone characterise the leads and the instrument (Table S8). The resistors deviate from their values by 0.7–12 % in abs(Z) and by up to 12° in phase at the band edges, far more than the declared accuracy of 0.3 %; this is the scale of the structure the selected circuits add to the simplest networks.
+**Measurement chain.** The open circuit and five resistors measured alone characterise the leads and the instrument (Table S9). The resistors deviate from their values by 0.7–12 % in abs(Z) and by up to 12° in phase at the band edges, far more than the declared accuracy of 0.3 %; this is the scale of the structure the selected circuits add to the simplest networks.
 
-**Table S8. Measurement chain.**
+**Table S9. Measurement chain, raw deviations of the open circuit and the resistors.**
 
 | measurement | value |
 | --- | --- |
@@ -254,6 +254,31 @@ At 6 %, the six misses are the three sweeps of N5 and of N1_1, the 10 ms paralle
 | resistor 99700 Ω `N0_con_99.7Kohms_S2_14-Pot_Z` | max abs error of abs(Z) 5.80 %, max phase 11.39° |
 | resistor 99700 Ω `N0_con_99.7Kohms_S3_14-Pot_Z` | max abs error of abs(Z) 4.27 %, max phase 9.63° |
 
+**Reference-standard calibration.** The fixture of equation (3) of the manuscript was fitted, by `eis calibrate-standard`, to the 1 kΩ, 9.97 kΩ and 99.7 kΩ resistors of each of the three sweeps of the chain bank (150 points per fit, relative residuals, each standard weighing alike). Table S10 gives the three fixtures and, for each standard, the largest relative deviation $|Z_{\mathrm{d}} - R|/R$ after de-embedding; the largest over a fit is its chain floor. The gain and the capacitance agree across sweeps to 0.03 % and 10 %; the inductance varies between 1.7 and 2.4 µH. The chain floor is set in every sweep by the 99.7 kΩ standard above 30 kHz, where the shunt path of the leads is not a single capacitance. The 11.4 Ω and 100.6 Ω resistors were not used: their deviation is a constant 10 % and 1.7 % at every frequency, an offset of the value itself, whose tolerance was not recorded. The reanalysis de-embedded every network spectrum with the first fixture (`paper/evidence/calibration/fixture.json`) and declared the accuracy at the largest chain floor, {{R-CAL-CHAIN}}; full mode, seed 42.
+
+**Table S10. Reference-standard calibrations of the measurement chain.**
+
+| sweep of the standards | $g$ | $L$ (µH) | $C$ (pF) | 1 kΩ | 9.97 kΩ | 99.7 kΩ | chain floor |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S1 | 0.9940∠-0.061° | 2.14 | 3.20 | 0.60 % | 2.41 % | 5.86 % | 5.86 % |
+| S2 | 0.9942∠-0.056° | 1.69 | 3.10 | 0.61 % | 2.03 % | 7.20 % | 7.20 % |
+| S3 | 0.9943∠-0.067° | 2.38 | 2.90 | 0.63 % | 2.08 % | 5.44 % | 5.44 % |
+
+**Declared-accuracy sweep.** Every dummy-cell sweep was analysed at eleven declared accuracies (Table S11), the same value entering the error model (equation 4 of the manuscript) and the accuracy rule over all certified candidates; 0.3 % is the default configuration (`scripts/paper/accuracy_window.py`, `paper/evidence/accuracy-window/summary.json`). On the calibrated cells the class matched in every sweep from 7 % to 30 %; at 0.3 %, with the fixture, in {{R-T7C-DEFAULT-CLASS}}. No calibrated sweep reached a selection state on a wrong class at any accuracy. The same spectra without the fixture matched in 16, 27 and 32 of 33 at 0.3 %, 5 % and 12 %. With the accuracy in the error model alone, at the chain floor, the class matched in {{R-T7C-AICC-CLASS}}.
+
+**Table S11. Class match of the selected circuit by declared accuracy (sweeps).**
+
+| set | n | 0.3 % | 1 % | 2 % | 3 % | 5 % | 7 % | 10 % | 12 % | 15 % | 20 % | 30 % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| laboratory N1–N9, calibrated | 33 | 23 | 26 | 27 | 27 | 28 | 33 | 33 | 33 | 33 | 33 | 33 |
+| laboratory L1–L5, no fixture | 17 | 3 | 6 | 6 | 5 | 5 | 6 | 8 | 7 | 7 | 7 | 7 |
+| public D1, no fixture | 8 | 6 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| public D2, no fixture | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+
+**Noise-floor rule.** The rule declares $a = \max(1\,\%, 3\,\varepsilon_{\mathrm{KK}})$, where $\varepsilon_{\mathrm{KK}}$ is the relative RMS residual of the Lin-KK fit reported by the default run of the same spectrum (`lin_kk.relative_rms`). On the calibrated cells the best fit of the built class left 1.2 to {{R-AW-RATIO}} times $\varepsilon_{\mathrm{KK}}$ (Figure 4B of the manuscript). It was applied, besides the calibrated and uncalibrated laboratory cells, to the 11 Randles and Beaunier sweeps of PH (D1, `R0-p(R1,C1)`, eight sweeps; D2, `p(C1,R1-p(R2,C2))`, three sweeps) and to 17 sweeps of five earlier laboratory networks measured on the same instrument model: L1 `R0-C1`, L2 `p(R1,C1)` and L3 `R0-p(R1,C1)-p(R2,C2)` (ten sweeps), and the inductive L4 and L5. Under the rule, the class matched in {{R-T7C-NOISE-CLASS}} calibrated sweeps, {{R-T7R-NOISE-CLASS}} uncalibrated sweeps, {{R-D12-CLASS}} public sweeps and {{R-L-CLASS}} sweeps of L1–L3, with {{R-T7C-NOISE-FALSE}}, {{R-T7R-NOISE-FALSE}}, {{R-D12-FALSE}} and {{R-L-FALSE}} selection states on a wrong class. The public miss is a pulse-excitation sweep of D2 that the engine rejects; the two L1–L3 misses are a parallel RC (L2) whose corner lies outside the band, selected as a resistor with a lead inductance, and a two-arc network (L3) selected with one arc. On the parallel inductor–capacitor networks L4 (`R0-p(C1,L1)`, four sweeps) and L5 (`R0-p(C1,L1)-p(R2,C2)`, three sweeps) the class matched in {{R-LL-CLASS}} and {{R-LL-FALSE}} selection states named a wrong class (default configuration: {{R-LL-DEFAULT-FALSE}}): every L4 sweep selects `R0-p(C1,R1-L1)`, the tank with the winding resistance of the inductor, and two L5 sweeps select RC circuits without the tank.
+
+**Scope of the policy.** At the default 0.3 % the all-candidates scope is inactive, and 20 spectra of S3 gave identical selections with and without the flag (`paper/evidence/final-engine-tests/s3_scope_guard.json`). On model-generated spectra a declared accuracy of a few per cent hides structure those spectra contain by construction: on M9 panel a at 12 %, the top-1 truth fell from {{R-M9A-TOP1}} to 71/240 (`m9_negative_control.json`), and under the noise-floor rule, which declares 1–3 % (median 2 %) on these spectra, the top-1 truth was {{R-M9N-A-TOP1}} and {{R-M9N-B-TOP1}} in the two panels against {{R-M9A-TOP1}} and {{R-M9B-TOP1}} by default, while the truth stayed among the five best in 214/240 and 220/240 (`paper/evidence/accuracy-window/m9-noise-rule.json`). The development sets, the reserved partition and the full corpus were analysed without the policy.
+
 ## S8. Full-corpus pass
 
 Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus] (141 893 spectra) was analysed once with the frozen engine in quick mode without uncertainty analysis (`scripts/revision/corpus_run.py`); model-generated spectra (the synthetic sector and the three BatteryDEV datasets) ran with `--instrument-accuracy=0`. No run failed. On the 32 062 spectra of measured datasets, coverage was {{R-CORPUS-COVERAGE}}, selection states {{R-CORPUS-STATES}}, Lin-KK failures {{R-CORPUS-KK}} and `DataInvalid` 17.5 %. On the 28 319 BatteryDEV spectra, which carry no measurement noise, coverage was 99.9 % and selection states 23.8 %; the synthetic sector (81 512 spectra) mostly ends in `LibraryInsufficient`, because a spectrum without noise is accepted only when a candidate reproduces it exactly. The per-sector and per-dataset counts are in `paper/evidence/frozen-engine/corpus_summary.json`.
@@ -267,7 +292,10 @@ Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus
 | selection states on four measured datasets | `scripts/revision/resolved_eval.py` | `measured_banks.json` |
 | AutoEIS comparison | `scripts/revision/e1_autoeis.py`, `e1_score.py` | `e1_rows.json` |
 | laboratory dummy cells | `scripts/test7/lab.py` | `paper/evidence/test-7/` |
-| calibrated reanalysis | `scripts/robust/reference_calibration.py`, `score_runs.py` | `paper/evidence/test-7-final/`, `test-7-calibrated/`, `final-engine-tests/` |
+| reference-standard calibration | `eis calibrate-standard` (three sweeps of the 1 kΩ, 9.97 kΩ and 99.7 kΩ standards) | `paper/evidence/calibration/` |
+| declared-accuracy sweep, chain-floor and noise-floor rules | `scripts/paper/accuracy_window.py` | `paper/evidence/accuracy-window/summary.json` |
+| noise-floor rule on M9 | `scripts/paper/accuracy_noise_m9.py` | `paper/evidence/accuracy-window/m9-noise-rule.json` |
+| scope of the all-candidates flag | `eis bench --accuracy-all-candidates` | `paper/evidence/final-engine-tests/` |
 | reserved partition | `scripts/revision/corpus_run.py --reserved-only`, `e3_reserved.py` | `paper/evidence/reserved-e3/` |
 | full corpus | `scripts/revision/corpus_run.py` | `corpus.json`, `corpus_summary.json` |
 | summary and registry | `scripts/paper/frozen_evidence.py`, `registry_build.py` | `paper/evidence/frozen-engine/summary.json`, `paper/results_registry.json` |

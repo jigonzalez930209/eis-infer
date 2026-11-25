@@ -33,8 +33,7 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -161,8 +160,7 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
@@ -317,7 +315,8 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -350,7 +349,8 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1859,29 +1859,27 @@
       ]
     },
     {
-      "id": "R-T7C-AICC-CLASS",
-      "label": "Test 7 calibrated, AICc selection, class match",
-      "kind": "fraction",
+      "id": "R-CAL-CHAIN",
+      "label": "Chain floor of the standards, largest over the three calibrations (%)",
+      "kind": "scalar",
       "scope": "exploratory",
       "status": "certified",
       "notes": "",
-      "value": 0.8787878787878788,
-      "numerator": 29,
-      "denominator": 33,
-      "rate": 0.8787878787878788,
-      "unit": "fraction",
-      "display": "29/33",
+      "value": 7.203965812289927,
+      "unit": "",
+      "display": "7.2 %",
       "source": {
         "files": [
-          "paper/evidence/test-7-calibrated/score-floor-0.12.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/t7_aicc/class"
+          "/window/chain_percent"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
@@ -1889,7 +1887,7 @@
     },
     {
       "id": "R-T7C-CLASS",
-      "label": "Test 7 calibrated, accuracy parsimony, class match",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, class match",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -1902,22 +1900,21 @@
       "display": "33/33",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t7/class"
+          "/window/t7_chain/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
-      "used_in": [
-        "paper/SUPPLEMENT.md"
-      ]
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
     },
     {
       "id": "R-T7C-CANONICAL",
-      "label": "Test 7 calibrated, accuracy parsimony, canonical topology",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, canonical topology",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -1930,23 +1927,23 @@
       "display": "33/33",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t7/canonical"
+          "/window/t7_chain/canonical"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
       "id": "R-T7C-TOP5",
-      "label": "Test 7 calibrated, accuracy parsimony, class among the five best",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, class among the five best",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -1959,22 +1956,21 @@
       "display": "33/33",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t7/top5"
+          "/window/t7_chain/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
-      "used_in": [
-        "paper/SUPPLEMENT.md"
-      ]
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
     },
     {
       "id": "R-T7C-FALSE",
-      "label": "Test 7 calibrated, selection states on a wrong class",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, selection states on a wrong class",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -1987,22 +1983,23 @@
       "display": "0/33",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t7/false_certainty"
+          "/window/t7_chain/false_certainty"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md"
       ]
     },
     {
       "id": "R-T7C-NOISEFREE",
-      "label": "Test 7 calibrated, noise-free flags",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, noise-free flags",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -2015,43 +2012,165 @@
       "display": "0/33",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t7/noise_free"
+          "/window/t7_chain/noise_free"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md"
       ]
     },
     {
-      "id": "R-T7C-ACC06-CLASS",
-      "label": "Test 7 calibrated at a declared 6 % accuracy, class match",
+      "id": "R-T7C-AICC-CLASS",
+      "label": "Laboratory cells calibrated, chain-floor accuracy in the error model only, class match",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
       "notes": "",
-      "value": 0.8181818181818182,
-      "numerator": 27,
+      "value": 0.8484848484848485,
+      "numerator": 28,
       "denominator": 33,
-      "rate": 0.8181818181818182,
+      "rate": 0.8484848484848485,
       "unit": "fraction",
-      "display": "27/33",
+      "display": "28/33",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/test7-accuracy-0.06.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/t7_acc06/class"
+          "/window/t7_chain_aicc/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7C-NOISE-CLASS",
+      "label": "Laboratory cells calibrated, noise-floor accuracy, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 33,
+      "denominator": 33,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "33/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/t7_noise/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7C-NOISE-FALSE",
+      "label": "Laboratory cells calibrated, noise-floor accuracy, selection states on a wrong class",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 33,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/t7_noise/false_certainty"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7R-NOISE-CLASS",
+      "label": "Laboratory cells without calibration, noise-floor accuracy, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9696969696969697,
+      "numerator": 32,
+      "denominator": 33,
+      "rate": 0.9696969696969697,
+      "unit": "fraction",
+      "display": "32/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/t7_raw_noise/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7R-NOISE-FALSE",
+      "label": "Laboratory cells without calibration, noise-floor accuracy, selection states on a wrong class",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 33,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/t7_raw_noise/false_certainty"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
@@ -2059,7 +2178,7 @@
     },
     {
       "id": "R-D12-CLASS",
-      "label": "Public dummy cells D1+D2 at 12 %, class match",
+      "label": "Public dummy cells D1+D2, noise-floor accuracy, class match",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -2072,15 +2191,16 @@
       "display": "10/11",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t5/class"
+          "/window/public_noise/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
@@ -2088,7 +2208,7 @@
     },
     {
       "id": "R-D12-TOP5",
-      "label": "Public dummy cells D1+D2 at 12 %, class among the five best",
+      "label": "Public dummy cells D1+D2, noise-floor accuracy, class among the five best",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -2101,23 +2221,23 @@
       "display": "11/11",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t5/top5"
+          "/window/public_noise/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
       "id": "R-D12-FALSE",
-      "label": "Public dummy cells D1+D2 at 12 %, selection states on a wrong class",
+      "label": "Public dummy cells D1+D2, noise-floor accuracy, selection states on a wrong class",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -2130,15 +2250,16 @@
       "display": "0/11",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t5/false_certainty"
+          "/window/public_noise/false_certainty"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
@@ -2146,28 +2267,29 @@
     },
     {
       "id": "R-L-CLASS",
-      "label": "Laboratory networks L1–L3 at 12 %, class match",
+      "label": "Laboratory RC networks L1–L3, noise-floor accuracy, class match",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
       "notes": "",
-      "value": 0.7,
-      "numerator": 7,
+      "value": 0.8,
+      "numerator": 8,
       "denominator": 10,
-      "rate": 0.7,
+      "rate": 0.8,
       "unit": "fraction",
-      "display": "7/10",
+      "display": "8/10",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t6/class"
+          "/window/earlier_noise/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
@@ -2175,7 +2297,7 @@
     },
     {
       "id": "R-L-TOP5",
-      "label": "Laboratory networks L1–L3 at 12 %, class among the five best",
+      "label": "Laboratory RC networks L1–L3, noise-floor accuracy, class among the five best",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
@@ -2188,47 +2310,281 @@
       "display": "9/10",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t6/top5"
+          "/window/earlier_noise/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
-        "paper/MANUSCRIPT.md",
-        "paper/SUPPLEMENT.md"
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
       "id": "R-L-FALSE",
-      "label": "Laboratory networks L1–L6 at 12 %, selection states on a wrong class",
+      "label": "Laboratory RC networks L1–L3, noise-floor accuracy, selection states on a wrong class",
       "kind": "fraction",
       "scope": "exploratory",
       "status": "certified",
       "notes": "",
       "value": 0.0,
       "numerator": 0,
-      "denominator": 18,
+      "denominator": 10,
       "rate": 0.0,
       "unit": "fraction",
-      "display": "0/18",
+      "display": "0/10",
       "source": {
         "files": [
-          "paper/evidence/final-engine-tests/summary.json"
+          "paper/evidence/accuracy-window/summary.json"
         ],
         "json_pointers": [
-          "/final/t6_all/false_certainty"
+          "/window/earlier_noise/false_certainty"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "3d996a2",
+        "engine_commit": "be536a4",
         "generated_at": "2026-11-22"
       },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-LL-CLASS",
+      "label": "Laboratory LC networks L4–L5, noise-floor accuracy, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 7,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/7",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/inductive_noise/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-LL-FALSE",
+      "label": "Laboratory LC networks L4–L5, noise-floor accuracy, selection states on a wrong class",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.42857142857142855,
+      "numerator": 3,
+      "denominator": 7,
+      "rate": 0.42857142857142855,
+      "unit": "fraction",
+      "display": "3/7",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/inductive_noise/false_certainty"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-LL-DEFAULT-FALSE",
+      "label": "Laboratory LC networks L4–L5, default configuration, selection states on a wrong class",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 7,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/7",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/inductive_default/false_certainty"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7C-DEFAULT-CLASS",
+      "label": "Laboratory cells calibrated, default 0.3 % accuracy, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.696969696969697,
+      "numerator": 23,
+      "denominator": 33,
+      "rate": 0.696969696969697,
+      "unit": "fraction",
+      "display": "23/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/t7_fixture_default/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-M9N-A-TOP1",
+      "label": "M9 panel a, noise-floor accuracy, top-1 truth",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.6166666666666667,
+      "numerator": 148,
+      "denominator": 240,
+      "rate": 0.6166666666666667,
+      "unit": "fraction",
+      "display": "148/240",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/m9-noise-rule.json"
+        ],
+        "json_pointers": [
+          "/m9rule/a/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-M9N-B-TOP1",
+      "label": "M9 panel b, noise-floor accuracy, top-1 truth",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.5166666666666667,
+      "numerator": 124,
+      "denominator": 240,
+      "rate": 0.5166666666666667,
+      "unit": "fraction",
+      "display": "124/240",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/m9-noise-rule.json"
+        ],
+        "json_pointers": [
+          "/m9rule/b/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AW-RATIO",
+      "label": "Largest ratio of the built circuit's residual to the Lin-KK residual, calibrated laboratory cells",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1.9016507709860326,
+      "unit": "",
+      "display": "1.9",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/ratio_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AW-T7C-LOW",
+      "label": "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 7.000000000000001,
+      "unit": "",
+      "display": "7 %",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/t7_all_from_percent"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
       ]
     }
   ],

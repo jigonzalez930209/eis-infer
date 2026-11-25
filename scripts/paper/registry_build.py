@@ -115,51 +115,78 @@ CORPUS_SPEC: list[tuple] = [
     ("R-CORPUS-KK", "Full-corpus Lin-KK failures, measured spectra", DESCRIPTIVE, "/corpus/measured/kk_fail", "rate"),
 ]
 
-# Measured-data policy (reference-standard calibration, declared 12 % accuracy,
-# accuracy parsimony over all certified candidates): retrospective on the same
+# Measured-data policy (reference-standard calibration, declared accuracy,
+# accuracy parsimony over all certified candidates): retrospective on the
 # dummy-cell spectra, so every entry is exploratory.
 EXPLORATORY = "exploratory"
-CALIBRATED_ENGINE = "3d996a2"
+CALIBRATED_ENGINE = "be536a4"
 CALIBRATED_SOURCES = {
-    "t7_aicc": "paper/evidence/test-7-calibrated/score-floor-0.12.json",
-    "final": "paper/evidence/final-engine-tests/summary.json",
-    "t7_acc06": "paper/evidence/final-engine-tests/test7-accuracy-0.06.json",
+    "window": "paper/evidence/accuracy-window/summary.json",
+    "m9rule": "paper/evidence/accuracy-window/m9-noise-rule.json",
 }
+
 CALIBRATED_SPEC: list[tuple] = [
-    ("R-T7C-AICC-CLASS", "Test 7 calibrated, AICc selection, class match", EXPLORATORY, "/t7_aicc/class", "fraction"),
-    ("R-T7C-CLASS", "Test 7 calibrated, accuracy parsimony, class match", EXPLORATORY, "/final/t7/class", "fraction"),
-    ("R-T7C-CANONICAL", "Test 7 calibrated, accuracy parsimony, canonical topology", EXPLORATORY, "/final/t7/canonical", "fraction"),
-    ("R-T7C-TOP5", "Test 7 calibrated, accuracy parsimony, class among the five best", EXPLORATORY, "/final/t7/top5", "fraction"),
-    ("R-T7C-FALSE", "Test 7 calibrated, selection states on a wrong class", EXPLORATORY, "/final/t7/false_certainty", "fraction"),
-    ("R-T7C-NOISEFREE", "Test 7 calibrated, noise-free flags", EXPLORATORY, "/final/t7/noise_free", "fraction"),
-    ("R-T7C-ACC06-CLASS", "Test 7 calibrated at a declared 6 % accuracy, class match", EXPLORATORY, "/t7_acc06/class", "fraction"),
-    ("R-D12-CLASS", "Public dummy cells D1+D2 at 12 %, class match", EXPLORATORY, "/final/t5/class", "fraction"),
-    ("R-D12-TOP5", "Public dummy cells D1+D2 at 12 %, class among the five best", EXPLORATORY, "/final/t5/top5", "fraction"),
-    ("R-D12-FALSE", "Public dummy cells D1+D2 at 12 %, selection states on a wrong class", EXPLORATORY, "/final/t5/false_certainty", "fraction"),
-    ("R-L-CLASS", "Laboratory networks L1–L3 at 12 %, class match", EXPLORATORY, "/final/t6/class", "fraction"),
-    ("R-L-TOP5", "Laboratory networks L1–L3 at 12 %, class among the five best", EXPLORATORY, "/final/t6/top5", "fraction"),
-    ("R-L-FALSE", "Laboratory networks L1–L6 at 12 %, selection states on a wrong class", EXPLORATORY, "/final/t6_all/false_certainty", "fraction"),
+    ("R-CAL-CHAIN", "Chain floor of the standards, largest over the three calibrations (%)", EXPLORATORY, "/window/chain_percent", "scalar", "{:.1f} %"),
+    ("R-T7C-CLASS", "Laboratory cells calibrated, chain-floor accuracy, class match", EXPLORATORY, "/window/t7_chain/class", "fraction"),
+    ("R-T7C-CANONICAL", "Laboratory cells calibrated, chain-floor accuracy, canonical topology", EXPLORATORY, "/window/t7_chain/canonical", "fraction"),
+    ("R-T7C-TOP5", "Laboratory cells calibrated, chain-floor accuracy, class among the five best", EXPLORATORY, "/window/t7_chain/top5", "fraction"),
+    ("R-T7C-FALSE", "Laboratory cells calibrated, chain-floor accuracy, selection states on a wrong class", EXPLORATORY, "/window/t7_chain/false_certainty", "fraction"),
+    ("R-T7C-NOISEFREE", "Laboratory cells calibrated, chain-floor accuracy, noise-free flags", EXPLORATORY, "/window/t7_chain/noise_free", "fraction"),
+    ("R-T7C-AICC-CLASS", "Laboratory cells calibrated, chain-floor accuracy in the error model only, class match", EXPLORATORY, "/window/t7_chain_aicc/class", "fraction"),
+    ("R-T7C-NOISE-CLASS", "Laboratory cells calibrated, noise-floor accuracy, class match", EXPLORATORY, "/window/t7_noise/class", "fraction"),
+    ("R-T7C-NOISE-FALSE", "Laboratory cells calibrated, noise-floor accuracy, selection states on a wrong class", EXPLORATORY, "/window/t7_noise/false_certainty", "fraction"),
+    ("R-T7R-NOISE-CLASS", "Laboratory cells without calibration, noise-floor accuracy, class match", EXPLORATORY, "/window/t7_raw_noise/class", "fraction"),
+    ("R-T7R-NOISE-FALSE", "Laboratory cells without calibration, noise-floor accuracy, selection states on a wrong class", EXPLORATORY, "/window/t7_raw_noise/false_certainty", "fraction"),
+    ("R-D12-CLASS", "Public dummy cells D1+D2, noise-floor accuracy, class match", EXPLORATORY, "/window/public_noise/class", "fraction"),
+    ("R-D12-TOP5", "Public dummy cells D1+D2, noise-floor accuracy, class among the five best", EXPLORATORY, "/window/public_noise/top5", "fraction"),
+    ("R-D12-FALSE", "Public dummy cells D1+D2, noise-floor accuracy, selection states on a wrong class", EXPLORATORY, "/window/public_noise/false_certainty", "fraction"),
+    ("R-L-CLASS", "Laboratory RC networks L1–L3, noise-floor accuracy, class match", EXPLORATORY, "/window/earlier_noise/class", "fraction"),
+    ("R-L-TOP5", "Laboratory RC networks L1–L3, noise-floor accuracy, class among the five best", EXPLORATORY, "/window/earlier_noise/top5", "fraction"),
+    ("R-L-FALSE", "Laboratory RC networks L1–L3, noise-floor accuracy, selection states on a wrong class", EXPLORATORY, "/window/earlier_noise/false_certainty", "fraction"),
+    ("R-LL-CLASS", "Laboratory LC networks L4–L5, noise-floor accuracy, class match", EXPLORATORY, "/window/inductive_noise/class", "fraction"),
+    ("R-LL-FALSE", "Laboratory LC networks L4–L5, noise-floor accuracy, selection states on a wrong class", EXPLORATORY, "/window/inductive_noise/false_certainty", "fraction"),
+    ("R-LL-DEFAULT-FALSE", "Laboratory LC networks L4–L5, default configuration, selection states on a wrong class", EXPLORATORY, "/window/inductive_default/false_certainty", "fraction"),
+    ("R-T7C-DEFAULT-CLASS", "Laboratory cells calibrated, default 0.3 % accuracy, class match", EXPLORATORY, "/window/t7_fixture_default/class", "fraction"),
+    ("R-M9N-A-TOP1", "M9 panel a, noise-floor accuracy, top-1 truth", EXPLORATORY, "/m9rule/a/top1", "fraction"),
+    ("R-M9N-B-TOP1", "M9 panel b, noise-floor accuracy, top-1 truth", EXPLORATORY, "/m9rule/b/top1", "fraction"),
+    ("R-AW-RATIO", "Largest ratio of the built circuit's residual to the Lin-KK residual, calibrated laboratory cells", EXPLORATORY, "/window/ratio_max", "scalar", "{:.1f}"),
+    ("R-AW-T7C-LOW", "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)", EXPLORATORY, "/window/t7_all_from_percent", "scalar", "{:.0f} %"),
 ]
 
 
 def calibrated_document() -> dict:
-    """Numerator/denominator pairs of the measured-data policy evidence."""
-    def pair(k, n):
-        return {"numerator": int(k), "denominator": int(n)}
+    """Numerator/denominator pairs of the declared-accuracy evidence."""
+    window = json.loads((ROOT / CALIBRATED_SOURCES["window"]).read_text(encoding="utf-8"))
+    rows = window["rows"]
+    keys = ("class", "canonical", "top5", "false_certainty", "noise_free")
 
-    def counts(block):
-        n = block["n"]
-        return {"class": pair(block["top1_class"], n), "canonical": pair(block["top1_canonical"], n),
-                "top5": pair(block["top5_class"], n), "false_certainty": pair(block["false_certainty"], n),
-                "noise_free": pair(block["noise_free"], n)}
+    def counts(arms, rule, keep=lambda row: True):
+        selected = [r[rule] for r in rows if r["arm"] in arms and rule in r and keep(r)]
+        return {key: {"numerator": sum(bool(r[key]) for r in selected), "denominator": len(selected)} for key in keys}
 
-    load = {key: json.loads((ROOT / path).read_text(encoding="utf-8")) for key, path in CALIBRATED_SOURCES.items()}
-    final = load["final"]
-    return {
-        "t7_aicc": {"class": pair(load["t7_aicc"]["total"]["class_match"], load["t7_aicc"]["total"]["n"])},
-        "t7_acc06": {"class": pair(load["t7_acc06"]["total"]["class_match"], load["t7_acc06"]["total"]["n"])},
-        "final": {"t7": counts(final["test7"]["all"]), "t5": counts(final["test5"]["all"]),
-                  "t6": counts(final["test6"]["gated"]), "t6_all": counts(final["test6"]["all"])},
+    for r in rows:
+        r["default"] = r["levels"].get("0.003", {})
+    calibrated = [r for r in rows if r["arm"] == "lab-calibrated"]
+    ratios = [min(v["built_rmse"] for v in r["levels"].values() if v["built_rmse"] is not None) / r["linkk_rms"]
+              for r in calibrated if any(v["built_rmse"] is not None for v in r["levels"].values())]
+    block = window["arms"]["lab-calibrated"]
+    complete = [float(level) for level, k in block["class"].items() if k == block["n"]]
+    return {"window": {
+        "chain_percent": 100 * window["chain_floor"],
+        "t7_chain": counts({"lab-calibrated"}, "chain_rule"),
+        "t7_chain_aicc": counts({"lab-calibrated"}, "chain_rule_aicc"),
+        "t7_noise": counts({"lab-calibrated"}, "noise_rule"),
+        "t7_fixture_default": counts({"lab-calibrated"}, "default"),
+        "t7_raw_noise": counts({"lab-raw"}, "noise_rule"),
+        "public_noise": counts({"public-randles", "public-beaunier"}, "noise_rule"),
+        "earlier_noise": counts({"lab-earlier"}, "noise_rule", lambda r: "L" not in r["built"]),
+        "inductive_noise": counts({"lab-earlier"}, "noise_rule", lambda r: "L" in r["built"]),
+        "inductive_default": counts({"lab-earlier"}, "default", lambda r: "L" in r["built"]),
+        "ratio_max": max(ratios),
+        "t7_all_from_percent": 100 * min(complete) if complete else float("nan"),
+    },
+        "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
+                   for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},
     }
 
 
@@ -234,6 +261,8 @@ def build() -> dict:
         record = entry(*item, document=calibrated)
         source = CALIBRATED_SOURCES[item[3].strip("/").split("/")[0]]
         record["source"].update(files=[source], engine_commit=CALIBRATED_ENGINE)
+        record["derivation"] = ("counted over the per-spectrum rows of the source by "
+                                "scripts/paper/registry_build.py::calibrated_document")
         record["used_in"] = used_in(record["id"])
         entries.append(record)
     lock = ROOT / "Cargo.lock"
