@@ -1,0 +1,19 @@
+{
+ "simulator": "impedance.py 1.7.1",
+ "seed": 20261122,
+ "per_family": 12,
+ "noise": "0.001,0.01",
+ "panel": "b",
+ "families": [
+  "R0-p(R1,CPE1)-Wo1",
+  "R0-p(CPE1,R1-Ws1)",
+  "R0-p(CPE1,R1-p(R2,CPE2))",
+  "R0-W1",
+  "R0-CPE1",
+  "R0-p(R1,C1)-CPE2",
+  "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+  "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+  "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+  "R0-p(CPE1,R1-G1)"
+ ]
+}

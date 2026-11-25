@@ -1,0 +1,68 @@
+# Handoff — paper ready for submission (2026-11-25)
+
+Branch `robust-calibration`. Engine of the paper: `be536a4` (binary SHA-256
+`b98b82ce…f8e3`); its default configuration reproduces the frozen build
+`1dda2ea` on the full corpus.
+
+## State
+
+- `make check` passes; manuscript, supplement, cover letter, complete PDF,
+  figures 2–5 (JES) and graphical abstract regenerated from the evidence.
+- `cargo test --release --workspace` passes.
+- The paper package (`paper/`) holds only the reported evaluations; material
+  of earlier evaluations is in `evidence/archive/paper-development/`.
+
+## Decisions taken
+
+- Test 7 (laboratory dummy cells) is reported against its frozen gates:
+  prospective FAIL (Q1 8/15, Q2 13/15; Q3 and Q4 pass). The calibrated and
+  noise-floor reanalyses are exploratory, post hoc.
+- The declared accuracy is read from the measurement before the analysis
+  (manuscript Table 1, equation 4): 0 for model-generated spectra; 0.3 %
+  default; `max(1 %, 3 × Lin-KK relative residual)` from the noise floor; the
+  chain floor of the de-embedded standards when standards on the same chain
+  exist. The engine has no automatic mode: the user passes the value with
+  `--accuracy-floor a --instrument-accuracy=a --accuracy-all-candidates`.
+- Reported limits: the noise-floor rule is validated on RC networks only (on
+  the LC networks L4–L5 it made 3/7 wrong commitments) and costs top-1 on M9
+  (210→148, 212→124 of 240).
+- Only the final engine and its results appear in the paper; no development
+  history.
+
+## Library fix in this round
+
+`eis calibrate-standard` weighed each standard by 1/|Z|⁴ (a 1/|Z|² weight on
+an already relative residual). Now weight 1, and `fixture.json` reports per
+standard the largest and RMS relative deviation after de-embedding and their
+maximum, `chain_floor` (commit `be536a4`, test
+`standards_of_different_magnitude_weigh_alike`).
+
+## Rebuild on another machine
+
+```bash
+scripts/mem-guard.sh cargo build --release -p eis-pipeline   # 14 GiB machines: keep the guard
+python3 scripts/paper/accuracy_window.py --work <disk dir, not tmpfs> \
+    --out paper/evidence/accuracy-window/summary.json         # ~1 000 runs, about 1 h on 28 threads
+# M9 control: default runs first (eis bench on each bank), then
+python3 scripts/paper/accuracy_noise_m9.py \
+    --panel a datasets/banks/m9-impedancepy-a <runs a> \
+    --panel b datasets/banks/m9-impedancepy-b <runs b> \
+    --work <disk dir> --out paper/evidence/accuracy-window/m9-noise-rule.json
+python3 scripts/paper/registry_build.py --write
+make figures paper complete
+python3 scripts/paper/checksums.py --write
+make check
+```
+
+Run directories are large (about 1 GB for the sweep): put `--work` on disk,
+not on `/tmp`. The paper itself needs only the committed evidence; the sweeps
+are needed only to recompute it.
+
+## Open before submission
+
+- CRediT roles and ORCID of every author.
+- Suggested reviewers confirmed by the PI.
+- Make the code repository public and check the URL; Zenodo DOI of the
+  release.
+- A prospective test of the declared-accuracy rules (standards measured at the
+  start and end of each session, new networks) remains future work.
