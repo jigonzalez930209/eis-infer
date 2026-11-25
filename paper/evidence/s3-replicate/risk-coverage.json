@@ -1,0 +1,178 @@
+{
+ "population": 278,
+ "strata": [
+  "correlated",
+  "floor",
+  "none",
+  "proportional"
+ ],
+ "engine": {
+  "production": {
+   "coverage": [
+    98,
+    278
+   ],
+   "risk": [
+    15,
+    98
+   ],
+   "wrong_out_of_library": 9
+  },
+  "window_2": {
+   "coverage": [
+    140,
+    278
+   ],
+   "risk": [
+    30,
+    140
+   ],
+   "wrong_out_of_library": 21
+  },
+  "window_4": {
+   "coverage": [
+    104,
+    278
+   ],
+   "risk": [
+    22,
+    104
+   ],
+   "wrong_out_of_library": 15
+  },
+  "window_6": {
+   "coverage": [
+    84,
+    278
+   ],
+   "risk": [
+    19,
+    84
+   ],
+   "wrong_out_of_library": 13
+  },
+  "window_8": {
+   "coverage": [
+    72,
+    278
+   ],
+   "risk": [
+    17,
+    72
+   ],
+   "wrong_out_of_library": 12
+  },
+  "window_10": {
+   "coverage": [
+    68,
+    278
+   ],
+   "risk": [
+    16,
+    68
+   ],
+   "wrong_out_of_library": 11
+  }
+ },
+ "naive_aicc_gap": {
+  "0": {
+   "coverage": [
+    278,
+    278
+   ],
+   "risk": [
+    137,
+    278
+   ],
+   "wrong_out_of_library": 78
+  },
+  "1": {
+   "coverage": [
+    204,
+    278
+   ],
+   "risk": [
+    81,
+    204
+   ],
+   "wrong_out_of_library": 53
+  },
+  "2": {
+   "coverage": [
+    159,
+    278
+   ],
+   "risk": [
+    57,
+    159
+   ],
+   "wrong_out_of_library": 43
+  },
+  "4": {
+   "coverage": [
+    56,
+    278
+   ],
+   "risk": [
+    23,
+    56
+   ],
+   "wrong_out_of_library": 20
+  },
+  "6": {
+   "coverage": [
+    41,
+    278
+   ],
+   "risk": [
+    16,
+    41
+   ],
+   "wrong_out_of_library": 14
+  },
+  "8": {
+   "coverage": [
+    28,
+    278
+   ],
+   "risk": [
+    14,
+    28
+   ],
+   "wrong_out_of_library": 12
+  },
+  "10": {
+   "coverage": [
+    24,
+    278
+   ],
+   "risk": [
+    11,
+    24
+   ],
+   "wrong_out_of_library": 10
+  },
+  "15": {
+   "coverage": [
+    17,
+    278
+   ],
+   "risk": [
+    9,
+    17
+   ],
+   "wrong_out_of_library": 9
+  },
+  "20": {
+   "coverage": [
+    14,
+    278
+   ],
+   "risk": [
+    8,
+    14
+   ],
+   "wrong_out_of_library": 8
+  }
+ }
+}

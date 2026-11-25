@@ -2,7 +2,12 @@
 
 Objeciones que se esperan de un revisor de JES, de la más grave a la menos grave: qué diría, por qué pesa y cómo se mejora.
 
-Estado: la prioridad 1 (texto) está aplicada en el abstract, las conclusiones, los highlights y la carta; falta la sensibilidad del factor 2–5. Las prioridades 2–6 están pendientes.
+Estado (2026-11-25):
+- P1 hecho: el 33/33 se mantiene para k entre 2 y 7 y dejando fuera cada red; las redes LC siguen con compromisos equivocados a k = 3 (Sección S10).
+- P2 hecho: AutoEIS en los 40 circuitos que puede expresar (37 frente a 3) y línea base AICc con impedance.py (60/80 frente a 77/80).
+- P3 hecho: S3R, semilla 348790058: 163/200, compromisos 83/89 correctos, falsa certeza fuera de biblioteca 9/78 (11.5 %, por encima del 10 %).
+- P6 hecho en parte: riesgo-cobertura en S3R (motor 98 compromisos con 15 equivocados; regla ingenua con ΔAICc ≥ 4: 56 con 23) y ventana de 2 a 10. Falta la sensibilidad del piso de ĉ y del factor de identificabilidad, que requiere volver a correr.
+- P4/P5: protocolos en `paper/protocols/test-8/`; requieren laboratorio.
 
 ## Objeciones mayores (pueden decidir el rechazo)
 

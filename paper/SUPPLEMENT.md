@@ -298,7 +298,22 @@ Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus
 | scope of the all-candidates flag | `eis bench --accuracy-all-candidates` | `paper/evidence/equivalence/` |
 | reserved partition | `scripts/benchmark/corpus_run.py --reserved-only`, `e3_reserved.py` | `paper/evidence/reserved-e3/` |
 | full corpus | `scripts/benchmark/corpus_run.py` | `corpus.json`, `corpus_summary.json` |
+| factor of the noise-floor rule | `scripts/paper/accuracy_factor.py` | `paper/evidence/accuracy-window/factor-sensitivity.json` |
+| S3 replicate, risk and coverage | `scripts/paper/s3_replicate.py`, `risk_coverage.py` | `paper/evidence/s3-replicate/` |
+| plain-AICc baseline on E1 | `scripts/paper/e1_aicc_baseline.py` | `e1_aicc_baseline.json` |
 | summary and registry | `scripts/paper/evidence_summary.py`, `registry_build.py` | `paper/evidence/engine/summary.json`, `paper/results_registry.json` |
 | figures | `scripts/paper/jes_figures.py` | `paper/figures/jes/` |
+
+## S10. Robustness of the main results
+
+These analyses answer the objections listed in `paper/audits/REVIEWER_OBJECTIONS.md`; none changes the engine or its configuration.
+
+**Factor of the noise-floor rule** (`scripts/paper/accuracy_factor.py`, `paper/evidence/accuracy-window/factor-sensitivity.json`). The rule $a = \max(1\,\%, k\,\varepsilon_{KK})$ was rerun at $k$ = 1.5, 2, 2.5, 3, 4, 5 and 7 on every dummy-cell spectrum. On the calibrated laboratory cells the built class was selected in at least {{R-FK-CAL-MIN}} spectra at every $k$ from 2 to 7, so the result does not hinge on $k = 3$. With $k$ chosen on the other networks and scored on the network left out (most class matches, then fewest wrong commitments, then the smallest $k$), the built class was selected in {{R-FK-CAL-LONO}} calibrated and {{R-FK-RAW-LONO}} uncalibrated spectra. The networks with inductors are the exception: wrong commitments fall to {{R-FK-LC-K4-FALSE}} only at $k = 4$, so the rule is not established for them.
+
+**Replicate of S3** (`scripts/paper/s3_replicate.py`, `paper/evidence/s3-replicate/`). The generator and configuration of S3 drew 330 new spectra with seed 348790058, fixed before the draw, and the engine ran with the configuration of S3, recalibrating nothing. The selected circuit was the generating one in {{R-S3R-TOP1}} of the in-library spectra; commitments were correct in {{R-S3R-RESOLVED}}; out-of-library false certainty was {{R-S3R-OOL}}, just above the 10 % limit the support window was set to meet on S3.
+
+**Risk and coverage** (`scripts/paper/risk_coverage.py`, `paper/evidence/s3-replicate/risk-coverage.json`). On the Kramers–Kronig-consistent spectra of S3R, out-of-library ones included, the engine committed on {{R-RC-ENGINE-COV}} spectra and {{R-RC-ENGINE-RISK}} commitments were wrong. A naive rule that commits to the lowest-AICc circuit when the next one is at least 4 AICc units behind committed on {{R-RC-NAIVE-COV}} spectra with {{R-RC-NAIVE-RISK}} wrong: fewer commitments at a higher risk. The file also gives the naive rule at gaps from 0 to 20 and the engine's support window from 2 to 10 (`eis reclassify`, no refit).
+
+**AutoEIS on circuits it can express.** On the 40 spectra of E1 whose generating circuit has no distributed element (W, Wo, Ws, G), EIS-Infer named the exact topology in {{R-E1X-ENGINE}} and AutoEIS in {{R-E1X-AUTOEIS}} (class {{R-E1X-AUTOEIS-CLASS}}). A baseline that fits a fixed list of 29 circuits, including every generating circuit of the sample, with impedance.py and selects by plain AICc without abstention (`scripts/paper/e1_aicc_baseline.py`, `paper/evidence/engine/e1_aicc_baseline.json`) named the exact topology in {{R-E1-AICC}} of the 80 spectra.
 
 [[REFERENCES]]

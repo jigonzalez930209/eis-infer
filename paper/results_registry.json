@@ -2589,6 +2589,456 @@
       ]
     },
     {
+      "id": "R-FK-CAL-MIN",
+      "label": "Laboratory cells calibrated, noise-floor rule, fewest class matches over factors 2 to 7",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 33,
+      "denominator": 33,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "33/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/factor-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/factor/cal_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FK-CAL-LONO",
+      "label": "Laboratory cells calibrated, noise-floor rule with the factor chosen leaving each network out, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 33,
+      "denominator": 33,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "33/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/factor-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/factor/cal_lono"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FK-RAW-LONO",
+      "label": "Laboratory cells without calibration, factor chosen leaving each network out, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9696969696969697,
+      "numerator": 32,
+      "denominator": 33,
+      "rate": 0.9696969696969697,
+      "unit": "fraction",
+      "display": "32/33",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/factor-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/factor/raw_lono"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-FK-LC-K4-FALSE",
+      "label": "Laboratory networks L1–L5, noise-floor rule with factor 4, selection states on a wrong class",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 17,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/17",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/factor-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/factor/earlier_k4_false"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3R-TOP1",
+      "label": "S3R replicate, in-library Kramers–Kronig-consistent spectra, top-1 truth",
+      "kind": "rate",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.815,
+      "numerator": 163,
+      "denominator": 200,
+      "rate": 0.815,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.7554293723884824,
+        "high": 0.8626980719938395
+      },
+      "display": "81.5 % (163/200)",
+      "display_ci": "81.5 % (163/200); 95 % CI 75.5–86.3",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/results.json"
+        ],
+        "json_pointers": [
+          "/s3r/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3R-RESOLVED",
+      "label": "S3R replicate, commitments correct",
+      "kind": "rate",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9325842696629213,
+      "numerator": 83,
+      "denominator": 89,
+      "rate": 0.9325842696629213,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8606322391743677,
+        "high": 0.9687386149470767
+      },
+      "display": "93.3 % (83/89)",
+      "display_ci": "93.3 % (83/89); 95 % CI 86.1–96.9",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/results.json"
+        ],
+        "json_pointers": [
+          "/s3r/resolved"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3R-OOL",
+      "label": "S3R replicate, out-of-library false certainty",
+      "kind": "rate",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.11538461538461539,
+      "numerator": 9,
+      "denominator": 78,
+      "rate": 0.11538461538461539,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.061905106255333214,
+        "high": 0.20497013198481626
+      },
+      "display": "11.5 % (9/78)",
+      "display_ci": "11.5 % (9/78); 95 % CI 6.2–20.5",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/results.json"
+        ],
+        "json_pointers": [
+          "/s3r/ool"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RC-ENGINE-COV",
+      "label": "S3R, engine commitments over the Kramers–Kronig-consistent spectra",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.35251798561151076,
+      "numerator": 98,
+      "denominator": 278,
+      "rate": 0.35251798561151076,
+      "unit": "fraction",
+      "display": "98/278",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/risk-coverage.json"
+        ],
+        "json_pointers": [
+          "/riskcov/engine_cov"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RC-ENGINE-RISK",
+      "label": "S3R, wrong engine commitments",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.15306122448979592,
+      "numerator": 15,
+      "denominator": 98,
+      "rate": 0.15306122448979592,
+      "unit": "fraction",
+      "display": "15/98",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/risk-coverage.json"
+        ],
+        "json_pointers": [
+          "/riskcov/engine_risk"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RC-NAIVE-COV",
+      "label": "S3R, naive commitments (plain-AICc gap at least 4)",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.2014388489208633,
+      "numerator": 56,
+      "denominator": 278,
+      "rate": 0.2014388489208633,
+      "unit": "fraction",
+      "display": "56/278",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/risk-coverage.json"
+        ],
+        "json_pointers": [
+          "/riskcov/naive_cov"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RC-NAIVE-RISK",
+      "label": "S3R, wrong naive commitments (plain-AICc gap at least 4)",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4107142857142857,
+      "numerator": 23,
+      "denominator": 56,
+      "rate": 0.4107142857142857,
+      "unit": "fraction",
+      "display": "23/56",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/risk-coverage.json"
+        ],
+        "json_pointers": [
+          "/riskcov/naive_risk"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1X-ENGINE",
+      "label": "E1, circuits AutoEIS can express, EIS-Infer exact topology",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.925,
+      "numerator": 37,
+      "denominator": 40,
+      "rate": 0.925,
+      "unit": "fraction",
+      "display": "37/40",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json"
+        ],
+        "json_pointers": [
+          "/e1sub/engine"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1X-AUTOEIS",
+      "label": "E1, circuits AutoEIS can express, AutoEIS exact topology",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.075,
+      "numerator": 3,
+      "denominator": 40,
+      "rate": 0.075,
+      "unit": "fraction",
+      "display": "3/40",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json"
+        ],
+        "json_pointers": [
+          "/e1sub/autoeis"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1X-AUTOEIS-CLASS",
+      "label": "E1, circuits AutoEIS can express, AutoEIS class",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3,
+      "numerator": 12,
+      "denominator": 40,
+      "rate": 0.3,
+      "unit": "fraction",
+      "display": "12/40",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json"
+        ],
+        "json_pointers": [
+          "/e1sub/autoeis_class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1-AICC",
+      "label": "E1, plain AICc over a fixed list fitted by impedance.py, exact topology",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.75,
+      "numerator": 60,
+      "denominator": 80,
+      "rate": 0.75,
+      "unit": "fraction",
+      "display": "60/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_aicc_baseline.json"
+        ],
+        "json_pointers": [
+          "/aicc/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
       "id": "R-AW-T7C-LOW",
       "label": "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)",
       "kind": "scalar",

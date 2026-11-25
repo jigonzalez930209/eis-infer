@@ -1,0 +1,7409 @@
+{
+ "draw": {
+  "draw": "validation",
+  "seed": 348790058,
+  "spectra": 330,
+  "sha256": {
+   "spectra.csv": "c9d78909faf0f68010d9eadc3afd42c649b9a1f48afe7f9c249207667c727d37",
+   "truth.csv": "508a6135d73cbb4dd0fd16b3c26437369f4246bd43b358e96baef7a5a3bbfe73"
+  },
+  "generator": "scripts/test3/synthetic.py",
+  "config": "paper/evidence/s3-replicate/synthetic.json",
+  "pyimpspec": "unknown"
+ },
+ "args": [
+  "--mode",
+  "full",
+  "--multistarts",
+  "1024",
+  "--seed",
+  "42",
+  "--artifacts",
+  "report",
+  "--split-scheme",
+  "random-log-frequency",
+  "--split-fraction",
+  "0.2",
+  "--split-seed",
+  "7"
+ ],
+ "endpoints": {
+  "E1": {
+   "population": 200,
+   "candidate_top1_truth": 163
+  },
+  "E3": {
+   "resolved": 89,
+   "correct": 83,
+   "wilson95": [
+    0.8606322391743677,
+    0.9687386149470767
+   ],
+   "gate": true
+  },
+  "E4": {
+   "population": 78,
+   "resolved": 9,
+   "rate": 0.11538461538461539,
+   "gate": false
+  },
+  "E5": {
+   "drift": 52,
+   "detected": 41,
+   "sensitivity": 0.7884615384615384,
+   "kk_consistent": 278,
+   "false_data_invalid": 5,
+   "false_rate": 0.017985611510791366,
+   "gate": true
+  },
+  "E8": {
+   "exact": 52,
+   "flagged": 49,
+   "sensitivity": 0.9423076923076923,
+   "noisy": 278,
+   "false_flag": 0,
+   "false_rate": 0.0,
+   "gate": true
+  },
+  "secondary": {
+   "top5_truth_in_kk": 185,
+   "top5_truth_in_library": 215,
+   "top1_truth_by_stratum": {
+    "correlated": [
+     35,
+     40
+    ],
+    "drift": [
+     21,
+     40
+    ],
+    "floor": [
+     26,
+     40
+    ],
+    "none": [
+     40,
+     40
+    ],
+    "proportional": [
+     62,
+     80
+    ]
+   },
+   "resolved_by_class_stratum": {
+    "in_library/correlated": [
+     12,
+     40
+    ],
+    "in_library/drift": [
+     0,
+     40
+    ],
+    "in_library/floor": [
+     13,
+     40
+    ],
+    "in_library/none": [
+     30,
+     40
+    ],
+    "in_library/proportional": [
+     34,
+     80
+    ],
+    "out_of_library/correlated": [
+     1,
+     12
+    ],
+    "out_of_library/drift": [
+     0,
+     12
+    ],
+    "out_of_library/floor": [
+     0,
+     12
+    ],
+    "out_of_library/none": [
+     2,
+     12
+    ],
+    "out_of_library/proportional": [
+     6,
+     42
+    ]
+   },
+   "states": {
+    "ambiguous_selection": 97,
+    "parameters_not_identifiable": 83,
+    "topology_dependent": 56,
+    "data_invalid": 46,
+    "predictively_equivalent": 34,
+    "library_insufficient": 10,
+    "noise_correlated": 3,
+    "stable_selection": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "s3-val-0000",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 2.203278688526325,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 22.21
+  },
+  {
+   "id": "s3-val-0001",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "p(R1,C1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.1378958120531024,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 29.36
+  },
+  {
+   "id": "s3-val-0002",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-CPE1",
+    "R0-p(R1,C1)",
+    "p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 2.433169245943759,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 13.65
+  },
+  {
+   "id": "s3-val-0003",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 1.820117375448035,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 23.05
+  },
+  {
+   "id": "s3-val-0004",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 1.6585335335176978,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 23.0
+  },
+  {
+   "id": "s3-val-0005",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-C1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.530573298474337,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 28.41
+  },
+  {
+   "id": "s3-val-0006",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-CPE1",
+    "R0-p(R1,C1)",
+    "R0-L0-p(R1,C1)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 2.252216467531724,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 11.16
+  },
+  {
+   "id": "s3-val-0007",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-CPE1",
+    "R0-p(R1,C1)",
+    "p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 0.12011305618955248,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 29.44
+  },
+  {
+   "id": "s3-val-0008",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 1.5839492308364242,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 28.22
+  },
+  {
+   "id": "s3-val-0009",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 2.1356169688258717,
+    "min_aicc_circuit": "R0-C1"
+   },
+   "seconds": 12.99
+  },
+  {
+   "id": "s3-val-0010",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-C1",
+   "selected": "R0-C1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-C1",
+    "R0-p(R1,C1)",
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "p(R1,C1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 1.06070344550767,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 24.19
+  },
+  {
+   "id": "s3-val-0011",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-C1",
+   "selected": "R0-p(R1,C1)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)-W1",
+    "R0-p(R1,C1)-Ws1",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,C1)-G1",
+    "R0-p(R1,C1)-Wo1"
+   ],
+   "aicc": {
+    "gap": 0.30435689574153457,
+    "min_aicc_circuit": "R0-p(R1,C1)-Ws1"
+   },
+   "seconds": 11.55
+  },
+  {
+   "id": "s3-val-0012",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 2.2063309982602277,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 26.13
+  },
+  {
+   "id": "s3-val-0013",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 26.642106866043832,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 9.94
+  },
+  {
+   "id": "s3-val-0014",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 0.6109472373468634,
+    "min_aicc_circuit": "R0-p(R1,C1)-CPE2"
+   },
+   "seconds": 33.13
+  },
+  {
+   "id": "s3-val-0015",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-W1",
+    "L0-R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 0.8992072357584675,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 20.24
+  },
+  {
+   "id": "s3-val-0016",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(CPE1,R1-W1)",
+    "R0-L0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 2.097000773628224,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 27.89
+  },
+  {
+   "id": "s3-val-0017",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1"
+   ],
+   "aicc": {
+    "gap": 1.2883017709095839,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 42.47
+  },
+  {
+   "id": "s3-val-0018",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 2.212425669914751,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 27.32
+  },
+  {
+   "id": "s3-val-0019",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "L0-R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 2.191453388433729,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 26.04
+  },
+  {
+   "id": "s3-val-0020",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 1.5389381464935354,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 14.48
+  },
+  {
+   "id": "s3-val-0021",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-CPE1",
+   "selected": "R0-CPE1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-CPE1",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 2.127023659295446,
+    "min_aicc_circuit": "R0-CPE1"
+   },
+   "seconds": 28.23
+  },
+  {
+   "id": "s3-val-0022",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-CPE1",
+   "selected": "R0-p(R1,C1)-CPE2",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-W1",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 2.624806047420634,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 29.02
+  },
+  {
+   "id": "s3-val-0023",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-CPE1",
+   "selected": "R0-p(R1,C1)-CPE2",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)-CPE2",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 1.5745153029730545,
+    "min_aicc_circuit": "p(CPE1,CPE2-R0)-R1"
+   },
+   "seconds": 25.69
+  },
+  {
+   "id": "s3-val-0024",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "p(R0,C0)-G1-G2",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 6.910874200426406,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 14.98
+  },
+  {
+   "id": "s3-val-0025",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 7.670270270270294,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 10.29
+  },
+  {
+   "id": "s3-val-0026",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.498651908879765,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 33.04
+  },
+  {
+   "id": "s3-val-0027",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-G1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.5322173149857008,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 19.41
+  },
+  {
+   "id": "s3-val-0028",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 6.845172733575566,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 14.45
+  },
+  {
+   "id": "s3-val-0029",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 3.3689605676314613,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 12.04
+  },
+  {
+   "id": "s3-val-0030",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.7409593347009604,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 23.73
+  },
+  {
+   "id": "s3-val-0031",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.8342715233652598,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 19.7
+  },
+  {
+   "id": "s3-val-0032",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "noise_correlated",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.9390188096494683,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 22.64
+  },
+  {
+   "id": "s3-val-0033",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.6481062045839394,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 25.28
+  },
+  {
+   "id": "s3-val-0034",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-G1",
+   "selected": "R0-Ws1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-Ws1",
+    "R0-G1",
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 0.7103918497891186,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 12.73
+  },
+  {
+   "id": "s3-val-0035",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-G1",
+   "selected": "R0-G1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-G1",
+    "R0-Ws1",
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 6.601063121484955,
+    "min_aicc_circuit": "R0-G1"
+   },
+   "seconds": 12.19
+  },
+  {
+   "id": "s3-val-0036",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.4532839962996604,
+    "min_aicc_circuit": "L0-R0-p(R1,C1)"
+   },
+   "seconds": 14.86
+  },
+  {
+   "id": "s3-val-0037",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.4983388704317804,
+    "min_aicc_circuit": "L0-R0-p(R1,C1)"
+   },
+   "seconds": 13.14
+  },
+  {
+   "id": "s3-val-0038",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "R0-L0-p(R1,C1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-L0-p(R1,C1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-W1",
+    "R0-L0-p(R1,CPE1)-W1",
+    "R0-L0-p(R1,C1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.5980791292947742,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 18.82
+  },
+  {
+   "id": "s3-val-0039",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.3020191468898474,
+    "min_aicc_circuit": "L0-R0-p(R1,C1)"
+   },
+   "seconds": 20.03
+  },
+  {
+   "id": "s3-val-0040",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.172965652275707,
+    "min_aicc_circuit": "L0-R0-p(R1,C1)"
+   },
+   "seconds": 28.22
+  },
+  {
+   "id": "s3-val-0041",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.9274844142344136,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 37.57
+  },
+  {
+   "id": "s3-val-0042",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 2.520927431477162,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 27.78
+  },
+  {
+   "id": "s3-val-0043",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,C1)",
+    "R0-L0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 13.714789712241554,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 26.75
+  },
+  {
+   "id": "s3-val-0044",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 1.872215068947611,
+    "min_aicc_circuit": "L0-R0-p(R1,C1)"
+   },
+   "seconds": 13.46
+  },
+  {
+   "id": "s3-val-0045",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-W1",
+    "R0-L0-p(R1,CPE1)-W1",
+    "R0-L0-p(R1,C1)-G1"
+   ],
+   "aicc": {
+    "gap": 2.2037994605256017,
+    "min_aicc_circuit": "L0-R0-p(R1,C1)"
+   },
+   "seconds": 29.04
+  },
+  {
+   "id": "s3-val-0046",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.4116341095649716,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 25.48
+  },
+  {
+   "id": "s3-val-0047",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-L0-p(R1,C1)",
+   "selected": "L0-R0-p(R1,C1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,C1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.23080189520530325,
+    "min_aicc_circuit": "R0-L0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 17.97
+  },
+  {
+   "id": "s3-val-0048",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,C1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 10.35714285714289,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 8.52
+  },
+  {
+   "id": "s3-val-0049",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "R0-L0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   ],
+   "aicc": {
+    "gap": 4.510885341073845,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)"
+   },
+   "seconds": 27.67
+  },
+  {
+   "id": "s3-val-0050",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "R0-L0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-L0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-CPE2",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-L0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.122570270129927,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 19.37
+  },
+  {
+   "id": "s3-val-0051",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.233588545507928,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 23.04
+  },
+  {
+   "id": "s3-val-0052",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.674952265001764,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 14.44
+  },
+  {
+   "id": "s3-val-0053",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 1.6978105157177197,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 30.69
+  },
+  {
+   "id": "s3-val-0054",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.2422942583713166,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 13.87
+  },
+  {
+   "id": "s3-val-0055",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "R0-L0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-L0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 5.007261375665166,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)"
+   },
+   "seconds": 18.84
+  },
+  {
+   "id": "s3-val-0056",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 8.25055418569896,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 12.38
+  },
+  {
+   "id": "s3-val-0057",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "R0-L0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)-W1",
+    "R0-L0-p(R1,CPE1)-Wo1",
+    "R0-L0-p(R1,CPE1)-Ws1",
+    "R0-L0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 0.9048721941183828,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)-W1"
+   },
+   "seconds": 20.54
+  },
+  {
+   "id": "s3-val-0058",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 3.1824431849300368,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 16.14
+  },
+  {
+   "id": "s3-val-0059",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-L0-p(R1,CPE1)",
+   "selected": "R0-L0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 4.220500678862422,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)"
+   },
+   "seconds": 14.87
+  },
+  {
+   "id": "s3-val-0060",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 6.3908126367814475,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 16.55
+  },
+  {
+   "id": "s3-val-0061",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 7.002049180327958,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 15.19
+  },
+  {
+   "id": "s3-val-0062",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.9727746710425436,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 19.67
+  },
+  {
+   "id": "s3-val-0063",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-Ws1",
+   "selected": "R0-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-W1",
+    "R0-CPE1",
+    "R0-G1",
+    "R0-Ws1",
+    "R0-p(R1,W1)"
+   ],
+   "aicc": {
+    "gap": 0.3095919989931417,
+    "min_aicc_circuit": "R0-p(C1,R1-L1)-p(R2,C2)"
+   },
+   "seconds": 13.3
+  },
+  {
+   "id": "s3-val-0064",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-Ws1",
+    "p(R0,C0)-G1-G2"
+   ],
+   "aicc": {
+    "gap": 3.7961833055994703,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 32.79
+  },
+  {
+   "id": "s3-val-0065",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-Ws1",
+   "selected": "R0-p(R1,C1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-Ws1",
+    "R0-G1",
+    "R0-p(C1,R1-L1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 1.5919671228493826,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 17.39
+  },
+  {
+   "id": "s3-val-0066",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(R1,C1)",
+    "R0-G1",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 4.188407289921656,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 24.04
+  },
+  {
+   "id": "s3-val-0067",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 4.232156517444878,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 16.73
+  },
+  {
+   "id": "s3-val-0068",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-Ws1",
+   "selected": "R0-Ws1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-Ws1",
+    "R0-p(R1,C1)",
+    "R0-G1",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)"
+   ],
+   "aicc": {
+    "gap": 1.458873104143919,
+    "min_aicc_circuit": "R0-Ws1"
+   },
+   "seconds": 15.79
+  },
+  {
+   "id": "s3-val-0069",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-Ws1",
+   "selected": "R0-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-W1",
+    "R0-p(R1,W1)",
+    "R0-C1",
+    "R0-G1",
+    "R0-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.2628833097441259,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 19.53
+  },
+  {
+   "id": "s3-val-0070",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 0.7282092334916968,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 21.18
+  },
+  {
+   "id": "s3-val-0071",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-p(R2,L1))"
+   ],
+   "aicc": {
+    "gap": 0.33916731105387043,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 32.15
+  },
+  {
+   "id": "s3-val-0072",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,C1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 2.196213425129372,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 18.64
+  },
+  {
+   "id": "s3-val-0073",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,C1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 2.2300469483568577,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 16.9
+  },
+  {
+   "id": "s3-val-0074",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,C1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 1.5316035332678553,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 11.64
+  },
+  {
+   "id": "s3-val-0075",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 2.3940781213453306,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 10.7
+  },
+  {
+   "id": "s3-val-0076",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 1.935870725914242,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 21.59
+  },
+  {
+   "id": "s3-val-0077",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 1.9737108771465728,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 16.89
+  },
+  {
+   "id": "s3-val-0078",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 2.404181184669085,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 11.07
+  },
+  {
+   "id": "s3-val-0079",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(R1,C1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.04303564217519806,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)"
+   },
+   "seconds": 12.65
+  },
+  {
+   "id": "s3-val-0080",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "p(R1,C1)-p(R2,C2)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 1.9357084757477026,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 21.81
+  },
+  {
+   "id": "s3-val-0081",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,C1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 0.05428670982746553,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 14.09
+  },
+  {
+   "id": "s3-val-0082",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)",
+    "R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 1.4011602698940635,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 18.04
+  },
+  {
+   "id": "s3-val-0083",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,C1)",
+   "selected": "R0-p(R1,C1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-Ws1",
+    "L0-R0-p(R1,C1)",
+    "R0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 7.800778649880158e-05,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(R2,CPE2))"
+   },
+   "seconds": 27.76
+  },
+  {
+   "id": "s3-val-0084",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 2.2905608827245487,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 20.33
+  },
+  {
+   "id": "s3-val-0085",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.6913229153954035,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 11.7
+  },
+  {
+   "id": "s3-val-0086",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 0.38161255418458495,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 20.86
+  },
+  {
+   "id": "s3-val-0087",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.176925811883052,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 18.48
+  },
+  {
+   "id": "s3-val-0088",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-L0-p(R1,C1)-p(R2,C2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.3288574132898248,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 22.13
+  },
+  {
+   "id": "s3-val-0089",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 1.6586220995841359,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 11.08
+  },
+  {
+   "id": "s3-val-0090",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 1.8676078055275696,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 10.63
+  },
+  {
+   "id": "s3-val-0091",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)"
+   ],
+   "aicc": {
+    "gap": 2.7830014939025034,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 8.62
+  },
+  {
+   "id": "s3-val-0092",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.5372345667359184,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 12.96
+  },
+  {
+   "id": "s3-val-0093",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.4394139368706362,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 9.5
+  },
+  {
+   "id": "s3-val-0094",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 2.3602486684366397,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)"
+   },
+   "seconds": 22.56
+  },
+  {
+   "id": "s3-val-0095",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.5771830159443709,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 17.27
+  },
+  {
+   "id": "s3-val-0096",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.3696741854648735,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 17.12
+  },
+  {
+   "id": "s3-val-0097",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.277477477478442,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 21.27
+  },
+  {
+   "id": "s3-val-0098",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-G1)"
+   ],
+   "aicc": {
+    "gap": 0.022184824070450304,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 23.01
+  },
+  {
+   "id": "s3-val-0099",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.0210200566293679,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 18.53
+  },
+  {
+   "id": "s3-val-0100",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-L1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.005404300319241884,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 22.26
+  },
+  {
+   "id": "s3-val-0101",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 2.369674185464987,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 15.03
+  },
+  {
+   "id": "s3-val-0102",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 0.703549328178724,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 15.05
+  },
+  {
+   "id": "s3-val-0103",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.319080509856178,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 16.89
+  },
+  {
+   "id": "s3-val-0104",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.995305044474776,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 16.34
+  },
+  {
+   "id": "s3-val-0105",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-L1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 1.250181996585809,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 47.15
+  },
+  {
+   "id": "s3-val-0106",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.753889498567645,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 32.93
+  },
+  {
+   "id": "s3-val-0107",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 0.8677207855416214,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 31.06
+  },
+  {
+   "id": "s3-val-0108",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.2251876563805126,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 26.16
+  },
+  {
+   "id": "s3-val-0109",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.409307244844058,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 32.42
+  },
+  {
+   "id": "s3-val-0110",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 0.8354837817475982,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 19.76
+  },
+  {
+   "id": "s3-val-0111",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 1.8969417709205914,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 19.71
+  },
+  {
+   "id": "s3-val-0112",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.0266093817626825,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 13.41
+  },
+  {
+   "id": "s3-val-0113",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 4.171288587393747,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 15.29
+  },
+  {
+   "id": "s3-val-0114",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.8716016845849026,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 28.02
+  },
+  {
+   "id": "s3-val-0115",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Wo1"
+   ],
+   "aicc": {
+    "gap": 1.655700700983516,
+    "min_aicc_circuit": "p(CPE1,CPE2-R0)-R1"
+   },
+   "seconds": 15.97
+  },
+  {
+   "id": "s3-val-0116",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.569681087195306,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 20.79
+  },
+  {
+   "id": "s3-val-0117",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.27605621104015654,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 17.92
+  },
+  {
+   "id": "s3-val-0118",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.209302175312388,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 27.66
+  },
+  {
+   "id": "s3-val-0119",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.5662124268430944,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 16.08
+  },
+  {
+   "id": "s3-val-0120",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 6.964705882352973,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 37.37
+  },
+  {
+   "id": "s3-val-0121",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1"
+   ],
+   "aicc": {
+    "gap": 7.934265734265864,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 22.57
+  },
+  {
+   "id": "s3-val-0122",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   ],
+   "aicc": {
+    "gap": 5.547582732919409,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 24.51
+  },
+  {
+   "id": "s3-val-0123",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)-G1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 7.0066286538801705,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 18.92
+  },
+  {
+   "id": "s3-val-0124",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(CPE1,R1-Wo1)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.06255336921640264,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 16.32
+  },
+  {
+   "id": "s3-val-0125",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 3.630519040444483,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 20.25
+  },
+  {
+   "id": "s3-val-0126",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 4.714284711177299,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 16.22
+  },
+  {
+   "id": "s3-val-0127",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 1.0054399425551424,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 23.54
+  },
+  {
+   "id": "s3-val-0128",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 1.4467796419396848,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 21.07
+  },
+  {
+   "id": "s3-val-0129",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(R1,CPE1)-Wo1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.62181068947811,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Wo1"
+   },
+   "seconds": 25.28
+  },
+  {
+   "id": "s3-val-0130",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(CPE1,R1-Wo1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.6904826701843945,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(R2,CPE2))"
+   },
+   "seconds": 31.31
+  },
+  {
+   "id": "s3-val-0131",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-Wo1",
+   "selected": "R0-p(CPE1,R1-Wo1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,C1)-p(R2,C2)-G1"
+   ],
+   "aicc": {
+    "gap": 0.5224723401671554,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   },
+   "seconds": 21.94
+  },
+  {
+   "id": "s3-val-0132",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 16.108943641338897,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 10.98
+  },
+  {
+   "id": "s3-val-0133",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 17.178547967442682,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 17.33
+  },
+  {
+   "id": "s3-val-0134",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-L1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-L0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 0.8781656033195304,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 26.41
+  },
+  {
+   "id": "s3-val-0135",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 5.9985306973088655,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 16.61
+  },
+  {
+   "id": "s3-val-0136",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 7.165104526949108,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 13.29
+  },
+  {
+   "id": "s3-val-0137",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 6.5534520773644545,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 24.43
+  },
+  {
+   "id": "s3-val-0138",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 0.1896663994920118,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 15.52
+  },
+  {
+   "id": "s3-val-0139",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(CPE1,R1-Ws1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 0.6472020020030413,
+    "min_aicc_circuit": "R0-p(CPE1,R1-Ws1)"
+   },
+   "seconds": 11.87
+  },
+  {
+   "id": "s3-val-0140",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 3.2531940972452276,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 16.21
+  },
+  {
+   "id": "s3-val-0141",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2"
+   ],
+   "aicc": {
+    "gap": 14.837972089166499,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 30.61
+  },
+  {
+   "id": "s3-val-0142",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "p(CPE1,CPE2-R0)-R1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 0.12954456119945235,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 33.35
+  },
+  {
+   "id": "s3-val-0143",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-Ws1",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.093115669035356,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 9.56
+  },
+  {
+   "id": "s3-val-0144",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.3629629633489913,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 23.44
+  },
+  {
+   "id": "s3-val-0145",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.328907062086728,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 21.22
+  },
+  {
+   "id": "s3-val-0146",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,C1)-p(R2,C2)-G1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.840841437964002,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 15.56
+  },
+  {
+   "id": "s3-val-0147",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.3920431544158873,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 16.29
+  },
+  {
+   "id": "s3-val-0148",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.25390145133656,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 25.22
+  },
+  {
+   "id": "s3-val-0149",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.9332608525694468,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 21.01
+  },
+  {
+   "id": "s3-val-0150",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,C3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.2888714634862595,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 11.29
+  },
+  {
+   "id": "s3-val-0151",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,C1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,C1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.8016247339178335,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,C1)"
+   },
+   "seconds": 13.15
+  },
+  {
+   "id": "s3-val-0152",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2"
+   ],
+   "aicc": {
+    "gap": 0.6065245721542993,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 14.42
+  },
+  {
+   "id": "s3-val-0153",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.2674481063264125,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 15.22
+  },
+  {
+   "id": "s3-val-0154",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.27952760644893715,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 16.91
+  },
+  {
+   "id": "s3-val-0155",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,C2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 0.38743443349196127,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 25.39
+  },
+  {
+   "id": "s3-val-0156",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.5542041248017995,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 16.3
+  },
+  {
+   "id": "s3-val-0157",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.6181818181833023,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 17.51
+  },
+  {
+   "id": "s3-val-0158",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(CPE1,R1-p(R2,CPE2))",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.015138447937943056,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(R2,CPE2))"
+   },
+   "seconds": 24.46
+  },
+  {
+   "id": "s3-val-0159",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   ],
+   "aicc": {
+    "gap": 0.8608603931947982,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 20.16
+  },
+  {
+   "id": "s3-val-0160",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.03127331226653496,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 16.1
+  },
+  {
+   "id": "s3-val-0161",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 0.24729679570941698,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 12.97
+  },
+  {
+   "id": "s3-val-0162",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(CPE1,R1-p(R2,CPE2))",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.3324217440863322,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(R2,CPE2))"
+   },
+   "seconds": 20.22
+  },
+  {
+   "id": "s3-val-0163",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.1919297385121581,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 9.8
+  },
+  {
+   "id": "s3-val-0164",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.15672011271863084,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 13.99
+  },
+  {
+   "id": "s3-val-0165",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.969305211809683,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 19.3
+  },
+  {
+   "id": "s3-val-0166",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.7923688056509377,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 15.04
+  },
+  {
+   "id": "s3-val-0167",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.0235959022480756,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 14.08
+  },
+  {
+   "id": "s3-val-0168",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 2.4175824175822527,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 25.44
+  },
+  {
+   "id": "s3-val-0169",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 2.5273972602740287,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 20.86
+  },
+  {
+   "id": "s3-val-0170",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1"
+   ],
+   "aicc": {
+    "gap": 0.29883625816046333,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 33.1
+  },
+  {
+   "id": "s3-val-0171",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   ],
+   "aicc": {
+    "gap": 0.7128474145185919,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   },
+   "seconds": 20.46
+  },
+  {
+   "id": "s3-val-0172",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(CPE1,R1-p(C1,R2-CPE3))",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(C1,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   ],
+   "aicc": {
+    "gap": 2.49098247392169,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(C1,R2-CPE3))"
+   },
+   "seconds": 22.21
+  },
+  {
+   "id": "s3-val-0173",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.935143482242438,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 30.82
+  },
+  {
+   "id": "s3-val-0174",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(CPE1,R1-p(R2,CPE2))",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.540485178676363,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 18.61
+  },
+  {
+   "id": "s3-val-0175",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-Wo1"
+   ],
+   "aicc": {
+    "gap": 1.0279470405113216,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 20.12
+  },
+  {
+   "id": "s3-val-0176",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.5290922618893603,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 20.43
+  },
+  {
+   "id": "s3-val-0177",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.577976555397356,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 28.66
+  },
+  {
+   "id": "s3-val-0178",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.29583018338320244,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 25.0
+  },
+  {
+   "id": "s3-val-0179",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 1.5543293310428226,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 30.42
+  },
+  {
+   "id": "s3-val-0180",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 2.2517482517482676,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 19.8
+  },
+  {
+   "id": "s3-val-0181",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 2.367149758454161,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 15.41
+  },
+  {
+   "id": "s3-val-0182",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.08766840545979449,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 11.18
+  },
+  {
+   "id": "s3-val-0183",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 1.9675213848470605,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 10.01
+  },
+  {
+   "id": "s3-val-0184",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,W1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.01051690549485329,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 9.67
+  },
+  {
+   "id": "s3-val-0185",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.6686393832967497,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 32.07
+  },
+  {
+   "id": "s3-val-0186",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.7066056749879408,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 16.89
+  },
+  {
+   "id": "s3-val-0187",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 2.162943085908637,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 14.67
+  },
+  {
+   "id": "s3-val-0188",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.14484524809356003,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 17.15
+  },
+  {
+   "id": "s3-val-0189",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "L0-R0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 0.33037410486809904,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 33.9
+  },
+  {
+   "id": "s3-val-0190",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 0.5448048214244636,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 18.87
+  },
+  {
+   "id": "s3-val-0191",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,W1)",
+   "selected": "R0-p(R1,W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,W1)",
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 2.2430537842417237,
+    "min_aicc_circuit": "R0-p(R1,W1)"
+   },
+   "seconds": 12.58
+  },
+  {
+   "id": "s3-val-0192",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(CPE1,R1-Wo1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-G1)"
+   ],
+   "aicc": {
+    "gap": 2.409307244844058,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 21.19
+  },
+  {
+   "id": "s3-val-0193",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(CPE1,R1-Wo1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-G1)"
+   ],
+   "aicc": {
+    "gap": 2.7333333333333485,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 12.35
+  },
+  {
+   "id": "s3-val-0194",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 2.1059252766800682,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 21.42
+  },
+  {
+   "id": "s3-val-0195",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(CPE1,R1-Wo1)"
+   ],
+   "aicc": {
+    "gap": 0.0933508550156148,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 30.37
+  },
+  {
+   "id": "s3-val-0196",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1"
+   ],
+   "aicc": {
+    "gap": 0.5915128801864284,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 26.62
+  },
+  {
+   "id": "s3-val-0197",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-Wo1)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 0.15672066734452983,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 31.0
+  },
+  {
+   "id": "s3-val-0198",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-Wo1)"
+   ],
+   "aicc": {
+    "gap": 1.4385160071628889,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 23.21
+  },
+  {
+   "id": "s3-val-0199",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.6656073128424396,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 14.68
+  },
+  {
+   "id": "s3-val-0200",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(CPE1,R1-Wo1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 2.1124105948475744,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 22.34
+  },
+  {
+   "id": "s3-val-0201",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-Wo1)",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 2.219716553273628,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 14.52
+  },
+  {
+   "id": "s3-val-0202",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(CPE1,R1-Wo1)"
+   ],
+   "aicc": {
+    "gap": 0.3423682826013703,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 15.22
+  },
+  {
+   "id": "s3-val-0203",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(CPE1,R1-W1)",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 2.3004084426709426,
+    "min_aicc_circuit": "R0-p(CPE1,R1-W1)"
+   },
+   "seconds": 18.59
+  },
+  {
+   "id": "s3-val-0204",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 425.9732945888338,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 12.12
+  },
+  {
+   "id": "s3-val-0205",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 586.7797000731123,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 16.12
+  },
+  {
+   "id": "s3-val-0206",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 10.1900178802411,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 12.02
+  },
+  {
+   "id": "s3-val-0207",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.46328214609366114,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 12.99
+  },
+  {
+   "id": "s3-val-0208",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.5855855855868413,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 16.56
+  },
+  {
+   "id": "s3-val-0209",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.4971965973293777,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 12.41
+  },
+  {
+   "id": "s3-val-0210",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 0.5356375212726334,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 29.37
+  },
+  {
+   "id": "s3-val-0211",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 30.341086225683966,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 33.2
+  },
+  {
+   "id": "s3-val-0212",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "noise_correlated",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 12.962747625936657,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 20.53
+  },
+  {
+   "id": "s3-val-0213",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(CPE1,R1-G1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 3.8715421696672934,
+    "min_aicc_circuit": "R0-p(CPE1,R1-G1)"
+   },
+   "seconds": 23.07
+  },
+  {
+   "id": "s3-val-0214",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 0.1821385782392042,
+    "min_aicc_circuit": "R0-p(CPE1,R1-Ws1)"
+   },
+   "seconds": 15.53
+  },
+  {
+   "id": "s3-val-0215",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(CPE1,R1-G1)",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.45938473707741423,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 16.99
+  },
+  {
+   "id": "s3-val-0216",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 30.643402305851055,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 13.26
+  },
+  {
+   "id": "s3-val-0217",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1"
+   ],
+   "aicc": {
+    "gap": 7.3868092691618585,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 40.24
+  },
+  {
+   "id": "s3-val-0218",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-C1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-C1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1"
+   ],
+   "aicc": {
+    "gap": 3.224717558288603,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-C1"
+   },
+   "seconds": 37.1
+  },
+  {
+   "id": "s3-val-0219",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 27.14948765932536,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 23.65
+  },
+  {
+   "id": "s3-val-0220",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 3.5191559889058226,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 18.0
+  },
+  {
+   "id": "s3-val-0221",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,C1)-p(R2,C2)-W1"
+   ],
+   "aicc": {
+    "gap": 13.556682598451857,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 19.67
+  },
+  {
+   "id": "s3-val-0222",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-C1))",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-C1))",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.8909090991454605,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-C1))"
+   },
+   "seconds": 18.09
+  },
+  {
+   "id": "s3-val-0223",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-C1))",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-C1))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.5810418194322438,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-C1))"
+   },
+   "seconds": 14.35
+  },
+  {
+   "id": "s3-val-0224",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.9326686804513429,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 30.46
+  },
+  {
+   "id": "s3-val-0225",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1"
+   ],
+   "aicc": {
+    "gap": 5.961511219127459,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 34.12
+  },
+  {
+   "id": "s3-val-0226",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1"
+   ],
+   "aicc": {
+    "gap": 4.99062560424079,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   },
+   "seconds": 36.74
+  },
+  {
+   "id": "s3-val-0227",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.324953458162355,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 26.61
+  },
+  {
+   "id": "s3-val-0228",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 3.3063427800273075,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 13.38
+  },
+  {
+   "id": "s3-val-0229",
+   "class": "in_library",
+   "stratum": "none",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 3.0102040816341287,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 16.85
+  },
+  {
+   "id": "s3-val-0230",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 1.346125338153115,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 32.33
+  },
+  {
+   "id": "s3-val-0231",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 2.619712717965399,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 20.97
+  },
+  {
+   "id": "s3-val-0232",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 3.1111111111177934,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 18.02
+  },
+  {
+   "id": "s3-val-0233",
+   "class": "in_library",
+   "stratum": "proportional",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 1.1837894176060217,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 15.48
+  },
+  {
+   "id": "s3-val-0234",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 9.865588112882392,
+    "min_aicc_circuit": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 20.72
+  },
+  {
+   "id": "s3-val-0235",
+   "class": "in_library",
+   "stratum": "floor",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)"
+   ],
+   "aicc": {
+    "gap": 1.566056470413912,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   },
+   "seconds": 18.74
+  },
+  {
+   "id": "s3-val-0236",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.6054435169952797,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 21.73
+  },
+  {
+   "id": "s3-val-0237",
+   "class": "in_library",
+   "stratum": "correlated",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   ],
+   "aicc": {
+    "gap": 1.0499592985502773,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 19.81
+  },
+  {
+   "id": "s3-val-0238",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 0.05516555715497873,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 13.66
+  },
+  {
+   "id": "s3-val-0239",
+   "class": "in_library",
+   "stratum": "drift",
+   "truth": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": true,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.5546218487400836,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 25.8
+  },
+  {
+   "id": "s3-val-0240",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.8546365915317438,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 16.14
+  },
+  {
+   "id": "s3-val-0241",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.888888889161535,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 17.93
+  },
+  {
+   "id": "s3-val-0242",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.141323677885566,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 20.63
+  },
+  {
+   "id": "s3-val-0243",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.5342370071912228,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 21.94
+  },
+  {
+   "id": "s3-val-0244",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 1.2709324485350635,
+    "min_aicc_circuit": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 18.34
+  },
+  {
+   "id": "s3-val-0245",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 6.459171295789702,
+    "min_aicc_circuit": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 23.13
+  },
+  {
+   "id": "s3-val-0246",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.19283959737339273,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)"
+   },
+   "seconds": 12.7
+  },
+  {
+   "id": "s3-val-0247",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 1.9542323782466156,
+    "min_aicc_circuit": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 30.11
+  },
+  {
+   "id": "s3-val-0248",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.8491820913176298,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 16.06
+  },
+  {
+   "id": "s3-val-0249",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 1.494691539552548,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 12.73
+  },
+  {
+   "id": "s3-val-0250",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.841940315855595,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 15.41
+  },
+  {
+   "id": "s3-val-0251",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 5.399173750080166,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 16.68
+  },
+  {
+   "id": "s3-val-0252",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "noise_correlated",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 4.871343611429481,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 14.98
+  },
+  {
+   "id": "s3-val-0253",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 0.8393986500274764,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 18.0
+  },
+  {
+   "id": "s3-val-0254",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 1.1840274098254895,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 25.92
+  },
+  {
+   "id": "s3-val-0255",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-C2-p(R3,CPE3)",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-C2-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   ],
+   "aicc": {
+    "gap": 12.612768062021587,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 16.75
+  },
+  {
+   "id": "s3-val-0256",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,C1)",
+   "state": "stable_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,CPE0)-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 37.96392898399665,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 66.01
+  },
+  {
+   "id": "s3-val-0257",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-L1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 0.459329013227034,
+    "min_aicc_circuit": "p(R0,C0)-G1-G2"
+   },
+   "seconds": 21.81
+  },
+  {
+   "id": "s3-val-0258",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.718227782279655,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 28.74
+  },
+  {
+   "id": "s3-val-0259",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.689830833267024,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 16.02
+  },
+  {
+   "id": "s3-val-0260",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.5654857189616678,
+    "min_aicc_circuit": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 21.34
+  },
+  {
+   "id": "s3-val-0261",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 1.1840199808234502,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 39.22
+  },
+  {
+   "id": "s3-val-0262",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-Ws1)"
+   ],
+   "aicc": {
+    "gap": 0.048514279364326285,
+    "min_aicc_circuit": "R0-p(CPE1,R1-Ws1)"
+   },
+   "seconds": 21.77
+  },
+  {
+   "id": "s3-val-0263",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(R1,C1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.8675594872115653,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 19.06
+  },
+  {
+   "id": "s3-val-0264",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-L1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)"
+   ],
+   "aicc": {
+    "gap": 1.4847760682600892,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 30.82
+  },
+  {
+   "id": "s3-val-0265",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "L1-p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L1-p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 8.380900687686562,
+    "min_aicc_circuit": "L1-p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 30.73
+  },
+  {
+   "id": "s3-val-0266",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-G1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-G1)",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.49589002973414154,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-G1"
+   },
+   "seconds": 14.4
+  },
+  {
+   "id": "s3-val-0267",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,C1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)",
+    "R0-Ws1",
+    "R0-G1",
+    "R0-p(R1,W1)",
+    "R0-CPE1"
+   ],
+   "aicc": {
+    "gap": 0.6139957448142468,
+    "min_aicc_circuit": "R0-p(R1,C1)"
+   },
+   "seconds": 21.24
+  },
+  {
+   "id": "s3-val-0268",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-C1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-C1",
+    "R0-W1",
+    "R0-p(R1,C1)",
+    "R0-Ws1",
+    "R0-G1"
+   ],
+   "aicc": {
+    "gap": 2.3374943619215287,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(R2,L1))"
+   },
+   "seconds": 15.91
+  },
+  {
+   "id": "s3-val-0269",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(C1,R1-L1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(C1,R1-L1)",
+    "R0-p(C1,R1-L1,R2)",
+    "R0-p(CPE1,R1-p(R2,L1))",
+    "R0-C1",
+    "R0-W1"
+   ],
+   "aicc": {
+    "gap": 1.4606980611833222,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(R2,L1))"
+   },
+   "seconds": 17.66
+  },
+  {
+   "id": "s3-val-0270",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Ws1"
+   ],
+   "aicc": {
+    "gap": 95.87275728834322,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 18.31
+  },
+  {
+   "id": "s3-val-0271",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1"
+   ],
+   "aicc": {
+    "gap": 74.12882912792793,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 33.51
+  },
+  {
+   "id": "s3-val-0272",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(C1,R2-CPE3))",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(C1,R2-CPE3))",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.846189407975089,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(C1,R2-CPE3))"
+   },
+   "seconds": 23.98
+  },
+  {
+   "id": "s3-val-0273",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(CPE1,CPE2-R0)-R1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 1.430954716122642,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 22.9
+  },
+  {
+   "id": "s3-val-0274",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1"
+   ],
+   "aicc": {
+    "gap": 2.8229105786077753,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 27.43
+  },
+  {
+   "id": "s3-val-0275",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(R1,CPE1)-p(R2,CPE2)-CPE3",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(R1,CPE1)-p(R2,CPE2)-CPE3",
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(CPE1,CPE2-R0)-R1"
+   ],
+   "aicc": {
+    "gap": 2.662770309761072,
+    "min_aicc_circuit": "p(R1,CPE1)-p(R2,CPE2)-CPE3"
+   },
+   "seconds": 26.07
+  },
+  {
+   "id": "s3-val-0276",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.351283699852843,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 13.51
+  },
+  {
+   "id": "s3-val-0277",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2-G1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.016679915985833,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2-G1"
+   },
+   "seconds": 22.2
+  },
+  {
+   "id": "s3-val-0278",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "p(CPE1,CPE2-R0)-R1"
+   ],
+   "aicc": {
+    "gap": 3.947765427820343,
+    "min_aicc_circuit": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+   },
+   "seconds": 11.41
+  },
+  {
+   "id": "s3-val-0279",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.382665850469948,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3"
+   },
+   "seconds": 26.96
+  },
+  {
+   "id": "s3-val-0280",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-CPE3",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-CPE3",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Ws1",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1"
+   ],
+   "aicc": {
+    "gap": 3.062367150922512,
+    "min_aicc_circuit": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-CPE3"
+   },
+   "seconds": 18.34
+  },
+  {
+   "id": "s3-val-0281",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.5689097855308773,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   },
+   "seconds": 25.29
+  },
+  {
+   "id": "s3-val-0282",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "p(CPE1,CPE2-R0)-R1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-G1",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.009350488465514672,
+    "min_aicc_circuit": "p(CPE1,CPE2-R0)-R1"
+   },
+   "seconds": 33.13
+  },
+  {
+   "id": "s3-val-0283",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-C1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-C1)",
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-CPE2"
+   ],
+   "aicc": {
+    "gap": 2.8145777754899868,
+    "min_aicc_circuit": "R0-p(CPE1,R1-C1)"
+   },
+   "seconds": 11.27
+  },
+  {
+   "id": "s3-val-0284",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-CPE1-G1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-CPE1-G1",
+    "R0-p(R1,CPE1)-G1",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.3741823629605108,
+    "min_aicc_circuit": "R0-CPE1-G1"
+   },
+   "seconds": 25.17
+  },
+  {
+   "id": "s3-val-0285",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.46192979526858835,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 17.02
+  },
+  {
+   "id": "s3-val-0286",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "L1-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L1-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "L1-p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,CPE1)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 20.369245373246258,
+    "min_aicc_circuit": "L1-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   },
+   "seconds": 13.19
+  },
+  {
+   "id": "s3-val-0287",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 3.0253699788803488,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 13.4
+  },
+  {
+   "id": "s3-val-0288",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L1-R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.8110508983363616,
+    "min_aicc_circuit": "L1-R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   },
+   "seconds": 17.52
+  },
+  {
+   "id": "s3-val-0289",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.19426167439405617,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 34.53
+  },
+  {
+   "id": "s3-val-0290",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C1)-G1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C1)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.527397310028846,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C1)-G1"
+   },
+   "seconds": 18.1
+  },
+  {
+   "id": "s3-val-0291",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 2.679563492064176,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 16.64
+  },
+  {
+   "id": "s3-val-0292",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.3479069385455205,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 13.83
+  },
+  {
+   "id": "s3-val-0293",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 2.7764705977722315,
+    "min_aicc_circuit": "R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 15.14
+  },
+  {
+   "id": "s3-val-0294",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "L1-R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L1-R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 4.024451425148527,
+    "min_aicc_circuit": "L1-R0-p(R1,C1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 21.08
+  },
+  {
+   "id": "s3-val-0295",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 2.1652798537518834,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 11.63
+  },
+  {
+   "id": "s3-val-0296",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C1)-Ws1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 2.6627703125545708,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C1)-Ws1"
+   },
+   "seconds": 19.09
+  },
+  {
+   "id": "s3-val-0297",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-Ws1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.6211597315051449,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 18.52
+  },
+  {
+   "id": "s3-val-0298",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   ],
+   "aicc": {
+    "gap": 2.5494505494521036,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 19.44
+  },
+  {
+   "id": "s3-val-0299",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-Ws1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(CPE1,R1-Ws1)",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-G1",
+    "p(R0,C0)-G1-G2"
+   ],
+   "aicc": {
+    "gap": 0.23137627019701767,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-Ws1"
+   },
+   "seconds": 19.56
+  },
+  {
+   "id": "s3-val-0300",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1"
+   ],
+   "aicc": {
+    "gap": 4.76982317527154,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3"
+   },
+   "seconds": 15.62
+  },
+  {
+   "id": "s3-val-0301",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Ws1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-Wo1"
+   ],
+   "aicc": {
+    "gap": 4.583648346553218,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1"
+   },
+   "seconds": 23.37
+  },
+  {
+   "id": "s3-val-0302",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "R0-p(R1,C1)-p(R2,C2)-G1",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 5.792256336782998,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 20.36
+  },
+  {
+   "id": "s3-val-0303",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(CPE1,CPE2-R0)-R1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 0.025675248543848284,
+    "min_aicc_circuit": "p(CPE1,CPE2-R0)-R1"
+   },
+   "seconds": 15.87
+  },
+  {
+   "id": "s3-val-0304",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 1.6554148265574895,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 21.5
+  },
+  {
+   "id": "s3-val-0305",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(CPE1,CPE2-R0)-R1",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.028572557502229756,
+    "min_aicc_circuit": "p(CPE1,CPE2-R0)-R1"
+   },
+   "seconds": 20.86
+  },
+  {
+   "id": "s3-val-0306",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.013142233406995274,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 10.46
+  },
+  {
+   "id": "s3-val-0307",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "p(CPE1,CPE2-R0)-R1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.26418014419198244,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   },
+   "seconds": 19.78
+  },
+  {
+   "id": "s3-val-0308",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 1.1250786573468758,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 37.27
+  },
+  {
+   "id": "s3-val-0309",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 0.14885543039861204,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2"
+   },
+   "seconds": 22.62
+  },
+  {
+   "id": "s3-val-0310",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-Ws1",
+    "R0-p(R1,CPE1)-Wo1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.599794205786111,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-W1"
+   },
+   "seconds": 16.27
+  },
+  {
+   "id": "s3-val-0311",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(CPE1,R1-Wo1)",
+    "p(CPE1,CPE2-R0)-R1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 0.483762712952057,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)"
+   },
+   "seconds": 31.35
+  },
+  {
+   "id": "s3-val-0312",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-CPE2-G1",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-CPE2-G1",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-CPE3",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "aicc": {
+    "gap": 0.6478815132562659,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-CPE2-G1"
+   },
+   "seconds": 23.7
+  },
+  {
+   "id": "s3-val-0313",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)-p(R2,C2)-CPE3",
+   "state": "topology_dependent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)-p(R2,C2)-CPE3",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-p(R1,CPE1)-CPE2",
+    "R0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "p(CPE1,CPE2-R0)-R1"
+   ],
+   "aicc": {
+    "gap": 2.020874707202921,
+    "min_aicc_circuit": "R0-p(R1,CPE1)-p(R2,C2)-CPE3"
+   },
+   "seconds": 17.38
+  },
+  {
+   "id": "s3-val-0314",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,C1)-W1",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,C1)-W1",
+    "R0-p(R1,C1)-Wo1",
+    "R0-p(R1,C1)-CPE2",
+    "R0-p(R1,C1)-Ws1",
+    "R0-p(R1,CPE1)-W1"
+   ],
+   "aicc": {
+    "gap": 0.14547372938737624,
+    "min_aicc_circuit": "p(CPE1,CPE2-R0)-R1"
+   },
+   "seconds": 10.55
+  },
+  {
+   "id": "s3-val-0315",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "La0-R0-p(R1,CPE0)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "La0-R0-p(R1,CPE0)",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "La0-R0-CPE0-p(R1,CPE1)",
+    "La0-R0-p(R1,C0)-p(R2,CPE0)",
+    "La0-R0-C0-p(R1,CPE0)"
+   ],
+   "aicc": {
+    "gap": 149.777244110413,
+    "min_aicc_circuit": "La0-R0-p(R1,CPE0)"
+   },
+   "seconds": 20.85
+  },
+  {
+   "id": "s3-val-0316",
+   "class": "out_of_library",
+   "stratum": "none",
+   "truth": "",
+   "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "library_insufficient",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L1-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 48.93577930920219,
+    "min_aicc_circuit": "L1-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 11.67
+  },
+  {
+   "id": "s3-val-0317",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-La1-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-La1-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 9.26722964853343,
+    "min_aicc_circuit": "R0-La1-p(R1,CPE1)"
+   },
+   "seconds": 25.49
+  },
+  {
+   "id": "s3-val-0318",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-p(CPE1,R1-L1)",
+   "state": "predictively_equivalent",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(CPE1,R1-L1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-p(R2,L1))",
+    "R0-p(R1,CPE1)-p(R2,C2)",
+    "R0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 0.14728517923435902,
+    "min_aicc_circuit": "R0-p(CPE1,R1-L1)"
+   },
+   "seconds": 33.95
+  },
+  {
+   "id": "s3-val-0319",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-La1-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "R0-La1-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,CPE1)-W1",
+    "R0-L0-p(R1,CPE1)-G1",
+    "R0-L0-p(R1,CPE1)-Ws1"
+   ],
+   "aicc": {
+    "gap": 93.23066096104401,
+    "min_aicc_circuit": "R0-La1-p(R1,CPE1)"
+   },
+   "seconds": 20.37
+  },
+  {
+   "id": "s3-val-0320",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "La1-R0-p(R1,C1)-p(R2,CPE2)-Ws1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "La1-R0-p(R1,C1)-p(R2,CPE2)-Ws1",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "aicc": {
+    "gap": 55.60885208657999,
+    "min_aicc_circuit": "La1-R0-p(R1,C1)-p(R2,CPE2)-Ws1"
+   },
+   "seconds": 25.01
+  },
+  {
+   "id": "s3-val-0321",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-R1-p(R2,La1)-p(R3,CPE2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-R1-p(R2,La1)-p(R3,CPE2)",
+    "La1-R0-p(R1,C1)-p(R2,CPE2)-Ws1",
+    "R0-p(CPE1,R1-p(R2,La1))-p(R3,CPE2)",
+    "R0-R1-p(R2,L1)-p(R3,CPE2)",
+    "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"
+   ],
+   "aicc": {
+    "gap": 0.6000195580377294,
+    "min_aicc_circuit": "R0-R1-p(R2,La1)-p(R3,CPE2)"
+   },
+   "seconds": 44.35
+  },
+  {
+   "id": "s3-val-0322",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "R0-L0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-L0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-L1)",
+    "R0-p(R1,C1)-p(R2,C2)",
+    "R0-p(CPE1,R1-p(R2,L1))",
+    "R0-p(R1,CPE1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.9755316001893561,
+    "min_aicc_circuit": "R0-L0-p(R1,CPE1)"
+   },
+   "seconds": 33.28
+  },
+  {
+   "id": "s3-val-0323",
+   "class": "out_of_library",
+   "stratum": "proportional",
+   "truth": "",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection",
+   "resolved": true,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(CPE1,R1-p(R2,CPE2))"
+   ],
+   "aicc": {
+    "gap": 3.6299189998907195,
+    "min_aicc_circuit": "L0-R0-p(R1,CPE1)"
+   },
+   "seconds": 14.71
+  },
+  {
+   "id": "s3-val-0324",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "La1-R0-p(R2,CPE2)-Ws1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "La1-R0-p(R2,CPE2)-Ws1",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "La1-R0-p(R1,C1)-p(R2,CPE2)-Ws1",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 2.3887608767302027,
+    "min_aicc_circuit": "La1-R0-p(R2,CPE2)-Ws1"
+   },
+   "seconds": 36.56
+  },
+  {
+   "id": "s3-val-0325",
+   "class": "out_of_library",
+   "stratum": "floor",
+   "truth": "",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "L0-R0-p(R1,CPE1)",
+    "La1-R0-p(R1,CPE1)",
+    "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+    "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "aicc": {
+    "gap": 7.79036798028153,
+    "min_aicc_circuit": "La1-R0-p(R1,CPE1)"
+   },
+   "seconds": 12.89
+  },
+  {
+   "id": "s3-val-0326",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "R0-La1-p(R1,CPE1)-p(R2,C2)",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-La1-p(R1,CPE1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,C2)",
+    "R0-L0-p(R1,CPE1)-p(R2,CPE2)",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "aicc": {
+    "gap": 16.930585821670718,
+    "min_aicc_circuit": "R0-La1-p(R1,CPE1)-p(R2,C2)"
+   },
+   "seconds": 29.81
+  },
+  {
+   "id": "s3-val-0327",
+   "class": "out_of_library",
+   "stratum": "correlated",
+   "truth": "",
+   "selected": "La1-R0-p(R1,C1)-p(R2,CPE2)-W1",
+   "state": "parameters_not_identifiable",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "La1-R0-p(R1,C1)-p(R2,CPE2)-W1",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "L0-R0-p(R1,C1)",
+    "R0-L0-p(R1,CPE1)"
+   ],
+   "aicc": {
+    "gap": 0.1365020759815394,
+    "min_aicc_circuit": "La1-R0-p(R1,C1)-p(R2,CPE2)-W1"
+   },
+   "seconds": 20.1
+  },
+  {
+   "id": "s3-val-0328",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-p(R1,CPE1)",
+    "L0-R0-p(R1,CPE1)",
+    "R0-p(R1,CPE1)-W1",
+    "R0-p(CPE1,R1-W1)",
+    "R0-p(R1,CPE1)-G1"
+   ],
+   "aicc": {
+    "gap": 2.9000000000005812,
+    "min_aicc_circuit": "R0-p(R1,CPE1)"
+   },
+   "seconds": 9.6
+  },
+  {
+   "id": "s3-val-0329",
+   "class": "out_of_library",
+   "stratum": "drift",
+   "truth": "",
+   "selected": "R0-La1-p(R1,CPE1)",
+   "state": "data_invalid",
+   "resolved": false,
+   "match": false,
+   "top5": [
+    "R0-La1-p(R1,CPE1)",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)",
+    "La1-R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "R0-L0-p(R1,CPE1)",
+    "R0-L0-p(R1,C1)-p(R2,C2)"
+   ],
+   "aicc": {
+    "gap": 0.05314458058455784,
+    "min_aicc_circuit": "R0-La1-p(R1,CPE1)"
+   },
+   "seconds": 18.89
+  }
+ ]
+}

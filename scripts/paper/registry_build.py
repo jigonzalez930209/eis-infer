@@ -123,7 +123,14 @@ CALIBRATED_ENGINE = "be536a4"
 CALIBRATED_SOURCES = {
     "window": "paper/evidence/accuracy-window/summary.json",
     "m9rule": "paper/evidence/accuracy-window/m9-noise-rule.json",
+    "factor": "paper/evidence/accuracy-window/factor-sensitivity.json",
+    "s3r": "paper/evidence/s3-replicate/results.json",
+    "riskcov": "paper/evidence/s3-replicate/risk-coverage.json",
+    "e1sub": "paper/evidence/engine/e1_rows.json",
+    "aicc": "paper/evidence/engine/e1_aicc_baseline.json",
 }
+REPLICATE = "replicate"
+
 
 CALIBRATED_SPEC: list[tuple] = [
     ("R-CAL-CHAIN", "Chain floor of the standards, largest over the three calibrations (%)", EXPLORATORY, "/window/chain_percent", "scalar", "{:.1f} %"),
@@ -151,8 +158,67 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-M9N-B-TOP1", "M9 panel b, noise-floor accuracy, top-1 truth", EXPLORATORY, "/m9rule/b/top1", "fraction"),
     ("R-AW-RATIO-MIN", "Smallest ratio of the built circuit's residual to the Lin-KK residual, calibrated laboratory cells", EXPLORATORY, "/window/ratio_min", "scalar", "{:.1f}"),
     ("R-AW-RATIO", "Largest ratio of the built circuit's residual to the Lin-KK residual, calibrated laboratory cells", EXPLORATORY, "/window/ratio_max", "scalar", "{:.1f}"),
+    ("R-FK-CAL-MIN", "Laboratory cells calibrated, noise-floor rule, fewest class matches over factors 2 to 7", EXPLORATORY, "/factor/cal_min", "fraction"),
+    ("R-FK-CAL-LONO", "Laboratory cells calibrated, noise-floor rule with the factor chosen leaving each network out, class match", EXPLORATORY, "/factor/cal_lono", "fraction"),
+    ("R-FK-RAW-LONO", "Laboratory cells without calibration, factor chosen leaving each network out, class match", EXPLORATORY, "/factor/raw_lono", "fraction"),
+    ("R-FK-LC-K4-FALSE", "Laboratory networks L1–L5, noise-floor rule with factor 4, selection states on a wrong class", EXPLORATORY, "/factor/earlier_k4_false", "fraction"),
+    ("R-S3R-TOP1", "S3R replicate, in-library Kramers–Kronig-consistent spectra, top-1 truth", REPLICATE, "/s3r/top1", "rate"),
+    ("R-S3R-RESOLVED", "S3R replicate, commitments correct", REPLICATE, "/s3r/resolved", "rate"),
+    ("R-S3R-OOL", "S3R replicate, out-of-library false certainty", REPLICATE, "/s3r/ool", "rate"),
+    ("R-RC-ENGINE-COV", "S3R, engine commitments over the Kramers–Kronig-consistent spectra", REPLICATE, "/riskcov/engine_cov", "fraction"),
+    ("R-RC-ENGINE-RISK", "S3R, wrong engine commitments", REPLICATE, "/riskcov/engine_risk", "fraction"),
+    ("R-RC-NAIVE-COV", "S3R, naive commitments (plain-AICc gap at least 4)", REPLICATE, "/riskcov/naive_cov", "fraction"),
+    ("R-RC-NAIVE-RISK", "S3R, wrong naive commitments (plain-AICc gap at least 4)", REPLICATE, "/riskcov/naive_risk", "fraction"),
+    ("R-E1X-ENGINE", "E1, circuits AutoEIS can express, EIS-Infer exact topology", "external comparison", "/e1sub/engine", "fraction"),
+    ("R-E1X-AUTOEIS", "E1, circuits AutoEIS can express, AutoEIS exact topology", "external comparison", "/e1sub/autoeis", "fraction"),
+    ("R-E1X-AUTOEIS-CLASS", "E1, circuits AutoEIS can express, AutoEIS class", "external comparison", "/e1sub/autoeis_class", "fraction"),
+    ("R-E1-AICC", "E1, plain AICc over a fixed list fitted by impedance.py, exact topology", "external comparison", "/aicc/exact", "fraction"),
     ("R-AW-T7C-LOW", "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)", EXPLORATORY, "/window/t7_all_from_percent", "scalar", "{:.0f} %"),
 ]
+
+
+def _frac(numerator: int, denominator: int) -> dict:
+    return {"numerator": numerator, "denominator": denominator}
+
+
+def _load(key: str) -> dict:
+    return json.loads((ROOT / CALIBRATED_SOURCES[key]).read_text(encoding="utf-8"))
+
+
+def factor_block() -> dict:
+    arms = _load("factor")["arms"]
+    cal, raw, earlier = arms["lab-calibrated"], arms["lab-raw"], arms["lab-earlier"]
+    return {"cal_min": _frac(min(v["class"] for k, v in cal["factors"].items() if 2 <= float(k) <= 7), cal["n"]),
+            "cal_lono": _frac(cal["leave_one_network_out"]["class"], cal["n"]),
+            "raw_lono": _frac(raw["leave_one_network_out"]["class"], raw["n"]),
+            "earlier_k4_false": _frac(earlier["factors"]["4"]["false_certainty"], earlier["n"])}
+
+
+def s3r_block() -> dict:
+    e = _load("s3r")["endpoints"]
+    return {"top1": _frac(e["E1"]["candidate_top1_truth"], e["E1"]["population"]),
+            "resolved": _frac(e["E3"]["correct"], e["E3"]["resolved"]),
+            "ool": _frac(e["E4"]["resolved"], e["E4"]["population"])}
+
+
+def riskcov_block() -> dict:
+    d = _load("riskcov")
+    engine, naive = d["engine"]["production"], d["naive_aicc_gap"]["4"]
+    return {"engine_cov": _frac(*engine["coverage"]), "engine_risk": _frac(*engine["risk"]),
+            "naive_cov": _frac(*naive["coverage"]), "naive_risk": _frac(*naive["risk"])}
+
+
+def e1sub_block() -> dict:
+    import re
+    rows = [r for r in _load("e1sub") if not re.search(r"(W|Wo|Ws|G)\d", r["truth"])]
+    return {"engine": _frac(sum(r["engine_exact"] for r in rows), len(rows)),
+            "autoeis": _frac(sum(r["autoeis_exact"] for r in rows), len(rows)),
+            "autoeis_class": _frac(sum(r["autoeis_class"] for r in rows), len(rows))}
+
+
+def aicc_block() -> dict:
+    summary = _load("aicc")["summary"]["all"]
+    return {"exact": _frac(summary["exact"], summary["n"])}
 
 
 def calibrated_document() -> dict:
@@ -187,6 +253,11 @@ def calibrated_document() -> dict:
         "ratio_max": max(ratios),
         "t7_all_from_percent": 100 * min(complete) if complete else float("nan"),
     },
+        "factor": factor_block(),
+        "s3r": s3r_block(),
+        "riskcov": riskcov_block(),
+        "e1sub": e1sub_block(),
+        "aicc": aicc_block(),
         "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
                    for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},
     }
