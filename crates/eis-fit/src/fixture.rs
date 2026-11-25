@@ -25,7 +25,9 @@ use crate::linalg::lstsq_qr;
 use num_complex::Complex64;
 use serde::{Deserialize, Serialize};
 
-/// One point of a reference standard with a known resistance.
+/// One point of a reference standard with a known resistance. The residual
+/// of the fit is already relative to `|observed|`, so a weight of 1 gives
+/// every standard the same say whatever its magnitude.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FixturePoint {
     pub frequency_hz: f64,
@@ -69,6 +71,20 @@ impl FixtureModel {
             return observed;
         }
         1.0 / shifted - Complex64::new(0.0, w * self.inductance_h)
+    }
+
+    /// Relative deviation `|Z_deembedded − R| / R` of each point of a
+    /// standard after de-embedding: what the fixture leaves unexplained. Its
+    /// maximum over the standards is the chain floor from which an accuracy
+    /// can be declared.
+    pub fn standard_deviations(&self, points: &[FixturePoint]) -> Vec<f64> {
+        points
+            .iter()
+            .map(|point| {
+                let resistance = point.resistance_ohm.max(f64::MIN_POSITIVE);
+                (self.deembed(point.observed, point.frequency_hz) - resistance).norm() / resistance
+            })
+            .collect()
     }
 }
 
@@ -231,6 +247,31 @@ mod tests {
             let recovered = model.deembed(observed, frequency);
             assert!((recovered - Complex64::new(470.0, 0.0)).norm() < 1e-9);
         }
+    }
+
+    #[test]
+    fn standards_of_different_magnitude_weigh_alike() {
+        // The same relative error on a 1 kΩ and on a 100 kΩ standard must
+        // cost the same: the residual is relative to |Z|.
+        let model = FixtureModel {
+            gain: ComplexGain { re: 1.0, im: 0.0 },
+            inductance_h: 1.0e-6,
+            capacitance_f: 2.0e-12,
+            rss: 0.0,
+            iterations: 0,
+        };
+        let parameters = [1.0, 0.0, (1.0e-6f64).ln(), (2.0e-12f64).ln()];
+        let point = |resistance: f64| FixturePoint {
+            frequency_hz: 1_000.0,
+            observed: model.response(resistance, 1_000.0) * 1.01,
+            resistance_ohm: resistance,
+            weight: 1.0,
+        };
+        let low = cost(&[point(1_000.0)], &parameters);
+        let high = cost(&[point(100_000.0)], &parameters);
+        assert!((low / high - 1.0).abs() < 1e-6, "{low} vs {high}");
+        let deviations = model.standard_deviations(&[point(1_000.0), point(100_000.0)]);
+        assert!(deviations.iter().all(|value| (value - 0.01).abs() < 2e-3));
     }
 
     #[test]

@@ -332,15 +332,32 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                         frequency_hz: point.frequency_hz,
                         observed,
                         resistance_ohm: *resistance,
-                        weight: 1.0 / observed.norm_sqr().max(f64::MIN_POSITIVE),
+                        weight: 1.0,
                     }
                 }));
             }
             let model = fit_fixture(&points)
                 .ok_or_else(|| anyhow::anyhow!("the fixture fit did not converge"))?;
+            // What the fixture leaves unexplained on each standard: the chain
+            // floor from which an accuracy can be declared.
+            let mut start = 0;
+            let mut chain_floor = 0.0f64;
+            for entry in standards.iter_mut() {
+                let count = entry["points"].as_u64().unwrap_or(0) as usize;
+                let deviations = model.standard_deviations(&points[start..start + count]);
+                start += count;
+                let max = deviations.iter().copied().fold(0.0f64, f64::max);
+                let rms = (deviations.iter().map(|value| value * value).sum::<f64>()
+                    / deviations.len().max(1) as f64)
+                    .sqrt();
+                chain_floor = chain_floor.max(max);
+                entry["max_relative_deviation"] = serde_json::json!(max);
+                entry["rms_relative_deviation"] = serde_json::json!(rms);
+            }
             std::fs::create_dir_all(&output)?;
             let payload = serde_json::json!({
                 "standards": standards,
+                "chain_floor": chain_floor,
                 "n_points": points.len(),
                 "gain_re": model.gain.re,
                 "gain_im": model.gain.im,
@@ -369,7 +386,8 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                 "# Reference-standard fixture calibration\n\n\
                  Standards: {}  \nPoints: {}  \n\
                  Gain: {:.6} ∠ {:+.4}°  \nInductance: {:.6e} H  \nCapacitance: {:.6e} F  \n\
-                 Residual RSS: {:.6e}  \nIterations: {}\n",
+                 Residual RSS: {:.6e}  \nIterations: {}  \n\
+                 Chain floor (largest relative deviation of a de-embedded standard): {:.2} %\n",
                 standard_label.join("; "),
                 points.len(),
                 model.gain.magnitude(),
@@ -377,16 +395,18 @@ pub(crate) fn run(command: Cmd) -> anyhow::Result<()> {
                 model.inductance_h,
                 model.capacitance_f,
                 model.rss,
-                model.iterations
+                model.iterations,
+                100.0 * chain_floor
             );
             std::fs::write(output.join("fixture.md"), markdown)?;
             println!(
-                "fixture: g={:.6} ∠ {:+.4}°, L={:.3e} H, C={:.3e} F, RSS={:.3e}",
+                "fixture: g={:.6} ∠ {:+.4}°, L={:.3e} H, C={:.3e} F, RSS={:.3e}, chain floor {:.2} %",
                 model.gain.magnitude(),
                 model.gain.phase_deg(),
                 model.inductance_h,
                 model.capacitance_f,
-                model.rss
+                model.rss,
+                100.0 * chain_floor
             );
             println!("wrote {}", output.join("fixture.json").display());
             println!("wrote {}", output.join("calibrated.csv").display());
