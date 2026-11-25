@@ -28,6 +28,27 @@ Branch `robust-calibration`. Engine of the paper: `be536a4` (binary SHA-256
   (210→148, 212→124 of 240).
 - Only the final engine and its results appear in the paper; no development
   history.
+- The 33/33 reanalysis is presented as post hoc in the abstract, highlights,
+  conclusions and cover letter; the rule is a hypothesis for test 8.
+
+## Robustness analyses (supplement S10, `paper/audits/REVIEWER_OBJECTIONS.md`)
+
+- Factor of the noise-floor rule: 33/33 calibrated at every k from 2 to 7
+  and leaving each network out; LC networks: wrong commitments 3 at k = 3,
+  0 at k = 4 (`scripts/paper/accuracy_factor.py`).
+- S3R replicate (seed 348790058): 163/200, commitments 83/89, out-of-library
+  false certainty 9/78 (above 10 %) (`scripts/paper/s3_replicate.py`).
+- Risk and coverage on S3R: engine 98 commitments, 15 wrong; naive AICc gap
+  >= 4: 56, 23 wrong (`scripts/paper/risk_coverage.py`).
+- AutoEIS on the 40 circuits it can express: 37 vs 3; plain-AICc baseline
+  with impedance.py: 60/80 (`scripts/paper/e1_aicc_baseline.py`).
+- These ran on a rebuild of `be536a4` (SHA-256 `ed5a615e…55f6`).
+
+## Pending
+
+- Laboratory: LCR of the 11.4 Ω and 100.6 Ω standards; test 8
+  (`paper/protocols/test-8/`), deposited on OSF before measuring.
+- Sensitivity to the ĉ floor and the identifiability factor (reruns of S3R).
 
 ## Library fix in this round
 

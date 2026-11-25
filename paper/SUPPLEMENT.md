@@ -2,7 +2,7 @@
 
 **Manuscript:** Automated equivalent-circuit selection that abstains: tests on an independent simulator, against AutoEIS and on laboratory dummy cells.
 
-Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98b82ce670e30f17e9e0e67ed0d5bcccf9fbe7cf652621666be380bada5f8e3`). The prospective evaluations ran on build `1dda2ea` (binary SHA-256 `d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`), whose reports the default configuration of this engine reproduces, except for run times, on the 141 893 spectra of the full corpus (`paper/evidence/equivalence/corpus-diff.json`). Every value is computed from `paper/evidence/engine/summary.json`, the test-7 evidence, the declared-accuracy sweep and the reserved-partition evidence by the scripts named below; none is typed by hand.
+Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98b82ce670e30f17e9e0e67ed0d5bcccf9fbe7cf652621666be380bada5f8e3`). The prospective evaluations ran on build `1dda2ea` (binary SHA-256 `d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`), whose reports the default configuration of this engine reproduces, except for run times, on the 141 893 spectra of the full corpus (`paper/evidence/equivalence/corpus-diff.json`). The analyses of Section S10 ran on a rebuild of the same source (binary SHA-256 `ed5a615e127e78292a5fb8b1cadaa308bc56319467365ae8f6100f4ed5d655f6`; the build is not bit-reproducible), which reproduced the stored report it was checked against. Every value is computed from `paper/evidence/engine/summary.json`, the test-7 evidence, the declared-accuracy sweep and the reserved-partition evidence by the scripts named below; none is typed by hand.
 
 ## S1. Terms and configuration
 
@@ -304,7 +304,7 @@ Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus
 | summary and registry | `scripts/paper/evidence_summary.py`, `registry_build.py` | `paper/evidence/engine/summary.json`, `paper/results_registry.json` |
 | figures | `scripts/paper/jes_figures.py` | `paper/figures/jes/` |
 
-## S10. Robustness of the main results
+## S10. Robustness analyses
 
 These analyses answer the objections listed in `paper/audits/REVIEWER_OBJECTIONS.md`; none changes the engine or its configuration.
 

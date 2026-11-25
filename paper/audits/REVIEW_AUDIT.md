@@ -12,7 +12,7 @@ números del 2026-11-24, cuyos puntos están corregidos aquí.
 
 - Las entradas del registro coinciden con sus fuentes (`registry_build.py --check`).
 - Abstract, conclusiones, highlights, carta de presentación y resumen gráfico
-  coinciden con el registro: 159/200, 66/70, 7/78, 422/480, 77 frente a 3 de 80,
+  coinciden con el registro: 159/200, 66/70, 7/78 (S3R: 163/200, 83/89, 9/78, Sección S10), 422/480, 77 frente a 3 de 80,
   8/15, 13/15, 0/33, 33/33, 7.2 %, 798 y 6.8 s frente a 2484 s.
 - Tabla S5: 80/77/80 y 49/3/17. Tabla S8: Q1 8/15, Q2 13/15 y canónica 2/15,
   recontados fila por fila. Tabla S10: suelo de cadena entre 5.44 y 7.20 %.
