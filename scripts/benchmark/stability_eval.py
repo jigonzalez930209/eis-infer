@@ -7,10 +7,9 @@ same selected circuit, the same support set (ΔAICc ≤ 8) and the same five
 best circuits in every seed, plus the median wall time per run. Circuits are
 compared by commutative signature, so two spellings of one network agree.
 
-The campaign spectra were opened in the sealed tests; they are development
-data in the unsealed revision.
+These spectra are development data.
 
-    python3 scripts/revision/stability_eval.py --binary target/release/eis \
+    python3 scripts/benchmark/stability_eval.py --binary target/release/eis \
         --out <dir> [--spectra 20] [--seeds 1,2,3,4,5] [-- <extra eis args>]
 """
 

@@ -6,7 +6,7 @@
 - [x] `paper/MANUSCRIPT.md`
 - [x] `paper/SUPPLEMENT.pdf`
 - [x] `paper/SUPPLEMENT.md`
-- [x] `paper/figures/jes/` (figures 1–4, PDF and TIFF)
+- [x] `paper/figures/jes/` (figures 1–5, PDF and TIFF)
 - [x] `paper/EIS-INFER-complete.pdf` (manuscript and supplement)
 - [x] `paper/submission/cover_letter.md` and `cover_letter.pdf` (`make paper`)
 - [x] `paper/submission/highlights.md`
@@ -24,12 +24,12 @@
 
 ## Preflight
 
-- [x] Every number of the manuscript and supplement is a registry token resolved from `paper/evidence/frozen-engine/summary.json` and, for the calibrated reanalysis and the declared-accuracy rules, `paper/evidence/accuracy-window/` (`scripts/paper/registry_build.py`, `registry_tokens.py --check`).
-- [x] One engine, `be536a4` (binary SHA-256 `b98b82ce…f8e3`); its default configuration reproduces every full-corpus report of the build frozen for the prospective evaluations (`1dda2ea`), which ran those evaluations.
-- [x] Development and prospective sets labelled in Table 2; only the laboratory dummy cells and the reserved partition are prospective.
-- [x] Laboratory acceptance criteria as frozen (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated and noise-floor reanalyses are labelled post hoc and exploratory.
+- [x] Every result in the body text is a registry token resolved from `paper/evidence/engine/summary.json` and, for the calibrated reanalysis and the declared-accuracy rules, `paper/evidence/accuracy-window/` (`scripts/paper/registry_build.py`, `registry_tokens.py --check`); numbers written out (abstract, conclusions, highlights, cover letter, Tables S5 and S8–S11) were checked against the registry and the evidence (`paper/audits/REVIEW_AUDIT.md`).
+- [x] One engine, `be536a4` (binary SHA-256 `b98b82ce…f8e3`); its default configuration reproduces every full-corpus report of build `1dda2ea`, which ran the prospective evaluations.
+- [x] Development and prospective sets labelled in Table 3; only the laboratory dummy cells and the reserved partition are prospective.
+- [x] Laboratory acceptance criteria of the protocol (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated and noise-floor reanalyses are labelled post hoc and exploratory.
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
-- [x] Figures 2–4 generated from the evidence at 8.2 cm (`scripts/paper/frozen_figures.py`); graphical abstract from the same evidence.
+- [x] Figures 2–5 generated from the evidence at 8.2 cm (`scripts/paper/jes_figures.py`); graphical abstract from the same evidence.
 - [ ] Track changes and comments removed.
 - [ ] Files opened from a clean environment.
 

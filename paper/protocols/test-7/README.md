@@ -1,17 +1,14 @@
-# Test 7 — files
+# Test 7 — laboratory dummy cells
 
-* `LAB_PLAN.md` — laboratory plan (Spanish): networks, chain measurements, settings.
-* `PROTOCOL.md` — the sealed protocol; frozen by `scripts/test7/lab.py freeze`.
-* `metadata.csv` — template, one row per exported sweep (fields in PROTOCOL §4).
-* `components.csv` — template, one row per physical component (fields in PROTOCOL §4).
+* `PROTOCOL.md` — the sealed protocol: networks, gated population, criteria
+  Q1–Q4, run configuration and analysis code (`scripts/test7/lab.py`).
+* `LAB_PLAN.md` — laboratory plan (Spanish): networks, chain measurements,
+  settings.
+* `metadata.csv`, `components.csv` — field templates of the laboratory record;
+  the filled record is in `datasets/20261119/`.
+* `source-sha256.txt` — SHA-256 of the 78 source files.
+* `DEVIATIONS.md` — deviations from the protocol (none).
 
-Copy both CSV files into the source folder `datasets/<YYYYMMDD>/` next to the
-unedited exports, fill them in, delete the example rows, then run
-
-    python3 scripts/test7/lab.py check --source datasets/<YYYYMMDD>    # validates, writes nothing
-    python3 scripts/test7/lab.py freeze --source datasets/<YYYYMMDD>   # then commit and push
-    # archive the frozen commit at Zenodo
-    python3 scripts/test7/lab.py bind --binary <released eis> --zenodo-doi <doi>   # commit and push
-    python3 scripts/test7/lab.py open --out <run directory>
-
-No engine may run on these files before `open`.
+The freeze, binding and opening records are `paper/manifests/test-7-manifest.json`
+and `paper/manifests/test-7-opened.json`; the result is
+`paper/evidence/test-7/results.json`.

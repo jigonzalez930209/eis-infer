@@ -8,10 +8,10 @@ its structural class equals the constructed one, the rank of the constructed
 class among the hypotheses, the ΔAICc of the constructed network against the
 selection, and the validity state.
 
-These spectra are development data in the unsealed revision; the laboratory
+These spectra are development data; the laboratory
 spectra of test 7 are not touched here.
 
-    python3 scripts/revision/dummy_eval.py --binary target/release/eis --out <dir> [-- <extra eis args>]
+    python3 scripts/benchmark/dummy_eval.py --binary target/release/eis --out <dir> [-- <extra eis args>]
 """
 
 from __future__ import annotations

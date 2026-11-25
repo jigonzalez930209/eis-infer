@@ -282,7 +282,7 @@ Test 5 passes its gates; Test 6 Q1 remains below 75 % (the series-vs-parallel
 RC ambiguity inside the declared accuracy) and is not claimed as a pass. The
 reactivity guard (no pure `R0` selection) removed the false certainty that the
 first all-candidates pass produced on the out-of-library L4/L6 networks. The
-evidence is `paper/evidence/final-engine-tests/REPORT.md`.
+evidence is `paper/evidence/equivalence/REPORT.md`.
 
 The guarded good results are **all real measurements**: 11 Test 5 + 18 Test 6 +
 33 Test 7 = 62 spectra, plus the diode in the PH measured set (63 unique), and

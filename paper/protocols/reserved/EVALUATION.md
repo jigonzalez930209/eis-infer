@@ -7,7 +7,7 @@ before any engine has run on a reserved spectrum. Committed before the run.
 ## Runs
 
 1. **Reserved:** every spectrum of `RESERVED.csv` (798), with
-   `scripts/revision/corpus_run.py --reserved-only`, the frozen binary, quick
+   `scripts/benchmark/corpus_run.py --reserved-only`, the frozen binary, quick
    mode, `--no-uncertainty` (the flags of the full-corpus pass); the
    model-generated BatteryDEV banks run with `--instrument-accuracy=0` as in
    that pass.

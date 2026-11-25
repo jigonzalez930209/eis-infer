@@ -7,7 +7,7 @@ convention, a parameter order) shows up as a wrong or unanswered spectrum
 instead of being reproduced by construction. Run it with the venv that holds
 impedance.py; the output is an `eis bench` bank (`spectra/` + `truth.csv`).
 
-    ~/eis-dev-work/m9-venv/bin/python scripts/revision/m9_impedancepy.py --out <dir> \
+    ~/eis-dev-work/m9-venv/bin/python scripts/benchmark/m9_impedancepy.py --out <dir> \
         [--seed 20261121] [--per-family 12] [--noise 0.001,0.01]
 
 Time constants are drawn inside the measured window (100 kHz-0.1 Hz, 10

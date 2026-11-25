@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Reserved partition for the unsealed revision.
+"""Reserved partition of the public corpus.
 
 Picks measured spectra of the public corpus that no engine has seen: every
 spectrum named in a test manifest, a development bank or a campaign is
 excluded. The pick is a deterministic hash order with a fixed salt, so it does
 not depend on the engine.
 
-    python3 scripts/revision/reserved.py build --corpus <extracted corpus root>
-    python3 scripts/revision/reserved.py check <dir with <bank>__<id>.csv files>
+    python3 scripts/benchmark/reserved.py build --corpus <extracted corpus root>
+    python3 scripts/benchmark/reserved.py check <dir with <bank>__<id>.csv files>
 
 `build` writes paper/protocols/reserved/RESERVED.csv. `check` fails when a
 campaign folder contains a reserved spectrum; run it before any engine run

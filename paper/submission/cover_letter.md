@@ -1,6 +1,6 @@
 # Cover letter
 
-Buenos Aires, 22 November 2026
+Buenos Aires, [date of submission]
 
 The Editor\
 *Journal of The Electrochemical Society*
@@ -25,7 +25,7 @@ named the generating circuit in 422 of 480, most misses being circuits with the
 same or nearly the same impedance. On the same 80 spectra it named the exact
 topology in 77 against 3 for AutoEIS, in seconds rather than tens of minutes.
 
-Two evaluations were run once, after the engine was frozen. On laboratory dummy
+Two evaluations were run once, with a fixed engine. On laboratory dummy
 cells it never committed to a wrong network but did not meet its pre-registered
 accuracy criteria (built class in 8 of 15 gated spectra); the manuscript reports
 this failure and traces it to the declared instrument accuracy: in an

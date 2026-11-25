@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
-  "release": "frozen engine 1dda2ea",
-  "note": "Every value is computed from the frozen-engine evidence; do not edit by hand.",
+  "release": "engine be536a4; reports identical to build 1dda2ea, which ran the prospective evaluations",
+  "note": "Every value is computed from the paper evidence; do not edit by hand.",
   "entries": [
     {
       "id": "R-S3-TOP1",
@@ -23,7 +23,7 @@
       "display_ci": "79.5 % (159/200); 95 % CI 73.4–84.5",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/top1"
@@ -56,7 +56,7 @@
       "display_ci": "93.0 % (186/200); 95 % CI 88.6–95.8",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/top5"
@@ -84,7 +84,7 @@
       "display": "70/200",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/resolved_in_library"
@@ -117,7 +117,7 @@
       "display_ci": "94.3 % (66/70); 95 % CI 86.2–97.8",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/resolved_correct"
@@ -150,7 +150,7 @@
       "display_ci": "9.0 % (7/78); 95 % CI 4.4–17.4",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/out_of_library_false_certainty"
@@ -183,7 +183,7 @@
       "display_ci": "73.1 % (38/52); 95 % CI 59.7–83.2",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/drift_detected"
@@ -216,7 +216,7 @@
       "display_ci": "2.2 % (6/278); 95 % CI 1.0–4.6",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/false_data_invalid"
@@ -244,7 +244,7 @@
       "display": "51/52",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/noise_free_flagged"
@@ -272,7 +272,7 @@
       "display": "0/278",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/S3/noise_free_false_flag"
@@ -305,7 +305,7 @@
       "display_ci": "87.5 % (210/240); 95 % CI 82.7–91.1",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/a/top1"
@@ -339,7 +339,7 @@
       "display_ci": "88.3 % (212/240); 95 % CI 83.7–91.8",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/b/top1"
@@ -368,7 +368,7 @@
       "display": "216/240",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/a/in_pool"
@@ -394,7 +394,7 @@
       "display": "235/240",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/b/in_pool"
@@ -417,7 +417,7 @@
       "display": "24",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/a/misses_foster_cauer"
@@ -442,7 +442,7 @@
       "display": "5",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/a/misses_ambiguous"
@@ -467,7 +467,7 @@
       "display": "1",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/a/misses_other"
@@ -492,7 +492,7 @@
       "display": "20",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/b/misses_ambiguous"
@@ -517,7 +517,7 @@
       "display": "8",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/b/misses_other"
@@ -542,7 +542,7 @@
       "display": "6.8",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/m9/a/median_seconds"
@@ -570,7 +570,7 @@
       "display": "80/80",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/all/engine/answered"
@@ -596,7 +596,7 @@
       "display": "77/80",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/all/engine/exact"
@@ -624,7 +624,7 @@
       "display": "80/80",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/all/engine/class"
@@ -652,7 +652,7 @@
       "display": "49/80",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/all/autoeis/answered"
@@ -680,7 +680,7 @@
       "display": "3/80",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/all/autoeis/exact"
@@ -708,7 +708,7 @@
       "display": "17/80",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/all/autoeis/class"
@@ -733,7 +733,7 @@
       "display": "2484",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/e1/autoeis_median_seconds"
@@ -766,7 +766,7 @@
       "display_ci": "97.3 % (146/150); 95 % CI 93.3–99.0",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/M3/coverage"
@@ -799,7 +799,7 @@
       "display_ci": "79.3 % (119/150); 95 % CI 72.2–85.0",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/U3/coverage"
@@ -827,7 +827,7 @@
       "display": "25/150",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/M3/resolved"
@@ -855,7 +855,7 @@
       "display": "27/150",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/U3/resolved"
@@ -880,7 +880,7 @@
       "display": "5.21e-03",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/M3/median_test_relative_rmse"
@@ -905,7 +905,7 @@
       "display": "6.52e-03",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/U3/median_test_relative_rmse"
@@ -938,7 +938,7 @@
       "display_ci": "68.3 % (41/60); 95 % CI 55.8–78.7",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/ST3/stable"
@@ -966,7 +966,7 @@
       "display": "25/30",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/measured_banks/mustafa-lfp"
@@ -994,7 +994,7 @@
       "display": "23/30",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/measured_banks/galeotti-lipo"
@@ -1022,7 +1022,7 @@
       "display": "17/30",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/measured_banks/leonardi-18650q"
@@ -1050,7 +1050,7 @@
       "display": "2/30",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/measured_banks/nrel-capacity-eis"
@@ -1083,7 +1083,7 @@
       "display_ci": "90.4 % (47/52); 95 % CI 79.4–95.8",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/PH/top1_class"
@@ -1111,7 +1111,7 @@
       "display": "38/52",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/PH/top5"
@@ -1139,7 +1139,7 @@
       "display": "2/52",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/PH/false_certainty_class"
@@ -1167,7 +1167,7 @@
       "display": "0/52",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/fastsuite/PH/noise_free"
@@ -1200,7 +1200,7 @@
       "display_ci": "53.3 % (8/15); 95 % CI 30.1–75.2",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/gates/Q1_top1_class"
@@ -1234,7 +1234,7 @@
       "display_ci": "86.7 % (13/15); 95 % CI 62.1–96.3",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/gates/Q2_top5_class"
@@ -1263,7 +1263,7 @@
       "display": "0/33",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/gates/Q3_false_certainty"
@@ -1292,7 +1292,7 @@
       "display": "0/33",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/gates/Q4_noise_free"
@@ -1321,7 +1321,7 @@
       "display": "2/15",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/top1_canonical_gated"
@@ -1349,7 +1349,7 @@
       "display": "28/37",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/resistors_within_2_percent"
@@ -1377,7 +1377,7 @@
       "display": "21/25",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/test7/capacitors_within_5_percent"
@@ -1410,7 +1410,7 @@
       "display_ci": "86.9 % (616/709); 95 % CI 84.2–89.2",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/reserved/R1_coverage"
@@ -1443,7 +1443,7 @@
       "display_ci": "87.7 % (658/750); 95 % CI 85.2–89.9",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/control/R1_coverage"
@@ -1473,7 +1473,7 @@
       "display_ci": "−0.9 pp (95 % CI −4.3 to +2.6)",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/shift/R1_coverage"
@@ -1506,7 +1506,7 @@
       "display_ci": "16.9 % (120/709); 95 % CI 14.3–19.9",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/reserved/R2_selection_state"
@@ -1539,7 +1539,7 @@
       "display_ci": "16.1 % (121/750); 95 % CI 13.7–18.9",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/control/R2_selection_state"
@@ -1569,7 +1569,7 @@
       "display_ci": "+0.8 pp (95 % CI −3.0 to +4.6)",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/shift/R2_selection_state"
@@ -1602,7 +1602,7 @@
       "display_ci": "5.2 % (37/709); 95 % CI 3.8–7.1",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/reserved/R3_kk_fail"
@@ -1635,7 +1635,7 @@
       "display_ci": "6.7 % (50/750); 95 % CI 5.1–8.7",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/control/R3_kk_fail"
@@ -1665,7 +1665,7 @@
       "display_ci": "−1.5 pp (95 % CI −3.9 to +1.0)",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/shift/R3_kk_fail"
@@ -1695,7 +1695,7 @@
       "display_ci": "−0.2 pp (95 % CI −4.5 to +4.2)",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/measured/shift/R3_data_invalid"
@@ -1720,7 +1720,7 @@
       "display": "798",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/reserved/all_reserved_n"
@@ -1743,7 +1743,7 @@
       "display": "141 893",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/corpus/n"
@@ -1776,7 +1776,7 @@
       "display_ci": "85.6 % (27 446/32 062); 95 % CI 85.2–86.0",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/corpus/measured/coverage"
@@ -1810,7 +1810,7 @@
       "display_ci": "32.8 % (10 502/32 062); 95 % CI 32.2–33.3",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/corpus/measured/states"
@@ -1844,7 +1844,7 @@
       "display_ci": "8.3 % (2661/32 062); 95 % CI 8.0–8.6",
       "source": {
         "files": [
-          "paper/evidence/frozen-engine/summary.json"
+          "paper/evidence/engine/summary.json"
         ],
         "json_pointers": [
           "/corpus/measured/kk_fail"
@@ -2523,6 +2523,33 @@
         ],
         "json_pointers": [
           "/m9rule/b/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AW-RATIO-MIN",
+      "label": "Smallest ratio of the built circuit's residual to the Lin-KK residual, calibrated laboratory cells",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1.249141336191906,
+      "unit": "",
+      "display": "1.2",
+      "source": {
+        "files": [
+          "paper/evidence/accuracy-window/summary.json"
+        ],
+        "json_pointers": [
+          "/window/ratio_min"
         ],
         "script": "scripts/paper/registry_build.py",
         "engine_commit": "be536a4",

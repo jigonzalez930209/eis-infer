@@ -9,7 +9,7 @@ smoke:
 	$(PYTHON) scripts/paper/capsule.py
 
 figures:
-	$(FIGPY) scripts/paper/frozen_figures.py
+	$(FIGPY) scripts/paper/jes_figures.py
 
 paper:
 	$(PYTHON) scripts/paper/make_pdf.py --input paper/MANUSCRIPT.md --output paper/MANUSCRIPT.pdf

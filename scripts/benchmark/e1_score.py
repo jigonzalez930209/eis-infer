@@ -12,7 +12,7 @@ the same spectra, and prints, per set and overall:
   Warburg or Gerischer truth is matched on its class with a CPE in its place;
 - seconds: median wall time per spectrum.
 
-    python3 scripts/revision/e1_score.py --e1 ~/eis-dev-work/e1 \
+    python3 scripts/benchmark/e1_score.py --e1 ~/eis-dev-work/e1 \
         --engine S3=~/eis-dev-work/score/m9d/S3 --engine M9a=~/eis-dev-work/m9/runs-m9d \
         --engine M9b=~/eis-dev-work/m9/runs-b-m9d
 """

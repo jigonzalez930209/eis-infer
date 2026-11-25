@@ -7,5 +7,5 @@ report. The reproduction capsule is
 `reproduction/`; the smoke test is `make smoke`.
 The exact evaluated inputs, labels and manifests are in `datasets/`. The final
 artefacts are `paper/MANUSCRIPT.pdf`, `paper/SUPPLEMENT.pdf`,
-`paper/tables/final/` and `paper/figures/final/`. An archival release DOI is
+`paper/EIS-INFER-complete.pdf` and `paper/figures/jes/`. An archival release DOI is
 assigned at acceptance.

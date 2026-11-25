@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Collect the frozen-engine evidence into `paper/evidence/frozen-engine/summary.json`.
+"""Collect the paper evidence into `paper/evidence/engine/summary.json`.
 
 Every value the rewritten paper reports for the frozen engine (source commit
 `1dda2ea`) comes from this file, as `{numerator, denominator}` pairs or plain
@@ -16,7 +16,7 @@ frozen engine or with a build whose reports are byte-identical to it:
 - `../reserved-e3/results.json`;
 - `corpus.json` (full-corpus pass) when present.
 
-    python3 scripts/paper/frozen_evidence.py [--m9-runs ~/eis-dev-work/m9/runs-1dda2ea ~/eis-dev-work/m9/runs-b-1dda2ea]
+    python3 scripts/paper/evidence_summary.py [--m9-runs ~/eis-dev-work/m9/runs-1dda2ea ~/eis-dev-work/m9/runs-b-1dda2ea]
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FOLDER = ROOT / "paper" / "evidence" / "frozen-engine"
+FOLDER = ROOT / "paper" / "evidence" / "engine"
 ENGINE = {"source_commit": "1dda2ea",
           "binary_sha256": "d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba"}
 

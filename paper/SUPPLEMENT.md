@@ -2,7 +2,7 @@
 
 **Manuscript:** Automated equivalent-circuit selection that abstains: tests on an independent simulator, against AutoEIS and on laboratory dummy cells.
 
-Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98b82ce670e30f17e9e0e67ed0d5bcccf9fbe7cf652621666be380bada5f8e3`). Its default configuration reproduces, except for run times, every report of the build frozen for the prospective evaluations (source commit `1dda2ea`, binary SHA-256 `d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`) on the 141 893 spectra of the full corpus (`paper/evidence/final-engine-tests/corpus-diff.json`, run with the analysis path of this engine; the last change, to `eis calibrate-standard`, does not touch it). Every value is computed from `paper/evidence/frozen-engine/summary.json`, the test-7 evidence, the declared-accuracy sweep and the reserved-partition evidence by the scripts named below; none is typed by hand.
+Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98b82ce670e30f17e9e0e67ed0d5bcccf9fbe7cf652621666be380bada5f8e3`). The prospective evaluations ran on build `1dda2ea` (binary SHA-256 `d6e14a3c20506e260645ee6d1b6d62b71f2f93845ccc4f8598538e2ec78892ba`), whose reports the default configuration of this engine reproduces, except for run times, on the 141 893 spectra of the full corpus (`paper/evidence/equivalence/corpus-diff.json`). Every value is computed from `paper/evidence/engine/summary.json`, the test-7 evidence, the declared-accuracy sweep and the reserved-partition evidence by the scripts named below; none is typed by hand.
 
 ## S1. Terms and configuration
 
@@ -20,7 +20,7 @@ Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98
 | class match | on dummy cells, the built network accepted with a series inductance (leads) and a constant-phase element in place of a capacitor (lossy capacitor), up to a response-equivalent form |
 | time-constant class (E1) | number of parallel groups, distributed elements and series capacitive elements, with a series inductance noted |
 
-**Table S2. Frozen configuration.**
+**Table S2. Engine configuration.**
 
 | item | value |
 | --- | --- |
@@ -53,7 +53,7 @@ Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98
 | 9 | `NoiseCorrelated` | serially correlated residuals (runs test z < −1.96 on a noisy spectrum) |
 | – | selection state | none of the above |
 
-The support window was calibrated on S3: at ΔAICc 8, 4 and 6 the selection states of the 200 in-library spectra were 54 (50 correct), 70 (66 correct) and 60 (56 correct), and the out-of-library spectra in a selection state 4, 7 and 6 of 78; coverage and top-1 were unchanged at every window, and at 4 the public dummy cells and seed stability were also unchanged. The window of 4 was adopted with the 10 % limit on out-of-library false certainty as the constraint.
+The support window of 4 is set on S3 so that out-of-library false certainty stays below 10 %. Sensitivity: at ΔAICc 8, 4 and 6 the selection states of the 200 in-library spectra are 54 (50 correct), 70 (66 correct) and 60 (56 correct), and the out-of-library spectra in a selection state 4, 7 and 6 of 78; coverage and top-1 are the same at every window.
 
 ## S3. Ranking, fitting and elements
 
@@ -71,7 +71,7 @@ The support window was calibrated on S3: at ΔAICc 8, 4 and 6 the selection stat
 
 **S3, labelled synthetic spectra.** 330 spectra: 240 from the 20 library circuits `R0-C1`, `R0-CPE1`, `R0-G1`, `R0-Ws1`, `R0-p(R1,C1)`, `R0-p(R1,CPE1)`, `R0-L0-p(R1,C1)`, `R0-L0-p(R1,CPE1)`, `R0-p(R1,W1)`, `R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-G1)`, `R0-p(R1,CPE1)-W1`, `R0-p(R1,CPE1)-Wo1`, `R0-p(R1,CPE1)-Ws1`, `R0-p(R1,C1)-p(R2,C2)`, `R0-p(R1,CPE1)-p(R2,C2)`, `R0-p(R1,CPE1)-p(R2,CPE2)`, `R0-p(R1,CPE1)-p(R2,CPE2)-W1`, `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1` and `R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)`, and 90 from six shapes outside the library (Havriliak–Negami, de Levie, transmission line with blocking CPE, fractal Gerischer, anomalous finite Warburg, modified inductor), 15 each. Five noise strata: none (52), proportional (122), floor (52), correlated (52) and drift (52). The endpoints on in-library spectra use the 200 of them whose noise is Kramers–Kronig consistent (all strata but drift); out-of-library false certainty uses the 78 consistent out-of-library spectra.
 
-**M9, independent simulator.** impedance.py 1.7.1 [@murbach2020], whose element equations are not the engine's, generated 24 spectra of each of 20 circuits in two panels (`scripts/revision/m9_impedancepy.py`, seed 20261121): 12 with proportional complex Gaussian noise of 0.1 % and 12 of 1 %, 61 points from 100 kHz to 0.1 Hz. Panel a: `R0-p(R1,C1)`, `R0-p(R1,CPE1)`, `R0-p(R1,CPE1)-p(R2,CPE2)`, `L0-R0-p(R1,CPE1)`, `R0-p(C1,R1-p(R2,C2))`, `R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-Wo1)`, `R0-Ws1`, `R0-p(R1,CPE1)-Ws1`, `R0-p(R1,CPE1)-G1`. Panel b: `R0-p(R1,CPE1)-Wo1`, `R0-p(CPE1,R1-Ws1)`, `R0-p(CPE1,R1-p(R2,CPE2))`, `R0-W1`, `R0-CPE1`, `R0-p(R1,C1)-CPE2`, `R0-p(R1,CPE1)-p(R2,CPE2)-W1`, three ZARC elements in series, `L0-R0-p(R1,CPE1)-p(R2,CPE2)`, `R0-p(CPE1,R1-G1)`. The time constants are drawn inside the measured band, except for the third arc of the three-ZARC family, which can fall to $10^{-4}$ Hz. A miss is ambiguous when the generating circuit is in the pool within 2 AICc units of the selected one.
+**M9, independent simulator.** impedance.py 1.7.1 [@murbach2020], whose element equations are not the engine's, generated 24 spectra of each of 20 circuits in two panels (`scripts/benchmark/m9_impedancepy.py`, seed 20261121): 12 with proportional complex Gaussian noise of 0.1 % and 12 of 1 %, 61 points from 100 kHz to 0.1 Hz. Panel a: `R0-p(R1,C1)`, `R0-p(R1,CPE1)`, `R0-p(R1,CPE1)-p(R2,CPE2)`, `L0-R0-p(R1,CPE1)`, `R0-p(C1,R1-p(R2,C2))`, `R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-Wo1)`, `R0-Ws1`, `R0-p(R1,CPE1)-Ws1`, `R0-p(R1,CPE1)-G1`. Panel b: `R0-p(R1,CPE1)-Wo1`, `R0-p(CPE1,R1-Ws1)`, `R0-p(CPE1,R1-p(R2,CPE2))`, `R0-W1`, `R0-CPE1`, `R0-p(R1,C1)-CPE2`, `R0-p(R1,CPE1)-p(R2,CPE2)-W1`, three ZARC elements in series, `L0-R0-p(R1,CPE1)-p(R2,CPE2)`, `R0-p(CPE1,R1-G1)`. The time constants are drawn inside the measured band, except for the third arc of the three-ZARC family, which can fall to $10^{-4}$ Hz. A miss is ambiguous when the generating circuit is in the pool within 2 AICc units of the selected one.
 
 **PH, public dummy cells and built networks.** The 12 public exports are eight sweeps of a Randles cell `R0-p(R1,C1)` [@miranda2026dummy], three of the Beaunier coating model [@beaunier1976; @lentka2020pulse; @lentka2021hiadac2; @lentka2021hiadac3] and one diode network [@lentka2021diode]. The 40 synthetic built networks (`scripts/fastsuite/physical_synth.py`) add, with element equations written outside the engine, a series lead inductance (0.05–2 µH), a dielectric loss of every capacitor (a constant-phase element with n in [0.995, 1]), an instrument gain error up to $10^{-3}$, a phase lag of a single pole at 5–50 MHz and proportional noise of 0.01–0.05 %.
 
@@ -121,7 +121,7 @@ The support window was calibrated on S3: at ΔAICc 8, 4 and 6 the selection stat
 
 ## S5. Comparison with AutoEIS
 
-AutoEIS 0.0.44 ran in its own environment (EquivalentCircuits.jl 0.3.1 and Optim 1.7.0 pinned by `scripts/evaluation/setup_autoeis.py`, arviz 0.23.4) through `scripts/revision/e1_autoeis.py`, one spectrum per process with serial circuit generation; the score is `scripts/revision/e1_score.py`. The sample (`paper/evidence/frozen-engine/e1_sample.csv`) takes two spectra of each of the 20 in-library S3 families in file order and one spectrum per circuit and noise level of each M9 panel. On 33 spectra the plausibility filter of AutoEIS removed every generated circuit, so it returned none.
+AutoEIS 0.0.44 ran in its own environment (EquivalentCircuits.jl 0.3.1 and Optim 1.7.0 pinned by `scripts/evaluation/setup_autoeis.py`, arviz 0.23.4) through `scripts/benchmark/e1_autoeis.py`, one spectrum per process with serial circuit generation; the score is `scripts/benchmark/e1_score.py`. The sample (`paper/evidence/engine/e1_sample.csv`) takes two spectra of each of the 20 in-library S3 families in file order and one spectrum per circuit and noise level of each M9 panel. On 31 spectra the plausibility filter of AutoEIS removed every generated circuit, so it returned none.
 
 **Table S5. E1 by set.**
 
@@ -134,11 +134,11 @@ AutoEIS 0.0.44 ran in its own environment (EquivalentCircuits.jl 0.3.1 and Optim
 
 ## S6. Reserved partition
 
-The partition (`paper/protocols/reserved/RESERVED.csv`) holds 798 spectra of 31 datasets, at most 40 per dataset in the order of SHA-256 of a salt, the dataset and the identifier, excluding every spectrum named in a test, a development set or a campaign (`scripts/revision/reserved.py`). The evaluation plan (`paper/protocols/reserved/EVALUATION.md`) was committed after the engine was frozen and before any engine ran on the partition. The development control takes the first 40 non-reserved spectra of each dataset in file order. Results by dataset are in `paper/evidence/reserved-e3/results.json`; the script is `scripts/revision/e3_reserved.py`.
+The partition (`paper/protocols/reserved/RESERVED.csv`) holds 798 spectra of 31 datasets, at most 40 per dataset in the order of SHA-256 of a salt, the dataset and the identifier, excluding every spectrum named in a test, a development set or a campaign (`scripts/benchmark/reserved.py`). The evaluation plan (`paper/protocols/reserved/EVALUATION.md`) was fixed before any engine ran on the partition. The development control takes the first 40 non-reserved spectra of each dataset in file order. Results by dataset are in `paper/evidence/reserved-e3/results.json`; the script is `scripts/benchmark/e3_reserved.py`.
 
 On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of selection states was 22.5 % in the reserved spectra and 41.2 % in the control (difference −18.8 points, 95 % CI −32.2 to −4.3), beyond the 10-point limit that the plan names as a sign of tuning to the seen spectra. The control's 40 labelled spectra all belong to the simplest family (`L-R-RCPE`), while the reserved 40 span nine families; on the homogeneous unlabelled dataset the shares were 9 of 40 (reserved) and 11 of 40 (control).
 
-**Table S6. Reserved partition and development control by dataset.** Coverage and selection states, reserved / control.
+**Table S6. Reserved partition and development control by dataset.** Coverage and selection states, reserved / control, for the 26 datasets with a development control (789 reserved spectra). The 9 reserved spectra of the five datasets without one (`carbon-microelectrode-eis` 1, `corrosion-bayesian` 3, `impedance-mixed` 3, `microneedle-eis` 1, `thermo-electrochemical-cell` 1) enter no comparison.
 
 | dataset | reserved n | coverage | selection states | control n | coverage | selection states |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -171,7 +171,7 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 ## S7. Laboratory dummy cells
 
-**Protocol and seal.** The protocol (`paper/protocols/test-7/PROTOCOL.md`) fixed the networks, the gated population, the criteria Q1–Q4, the run configuration (11 seeds, full mode, 1 024 starts, no split; the seed-42 run is primary) and the analysis code (`scripts/test7/lab.py`). Before the freeze it was amended to the networks actually built and to the frozen engine. The freeze (commit `afeb446`) recorded the SHA-256 of all 78 source files, the importer and the analysis code and imported the bank; the binding (`0905fab`) recorded the binary; the single opening (`2fdd4a0`) wrote the results. The seal is light: these commits are in our repository and were not deposited with a third party before the opening. The metadata (`datasets/20261119/metadata.csv`, `components.csv`) were transcribed from the laboratory record by `scripts/test7/write_metadata.py`; fields not recorded by the laboratory are written `not recorded`.
+**Protocol and seal.** The protocol (`paper/protocols/test-7/PROTOCOL.md`) fixed the networks, the gated population, the criteria Q1–Q4, the run configuration (11 seeds, full mode, 1 024 starts, no split; the seed-42 run is primary) and the analysis code (`scripts/test7/lab.py`). The freeze (commit `afeb446`) recorded the SHA-256 of all 78 source files, the importer and the analysis code and imported the bank; the binding (`0905fab`) recorded the binary; the single opening (`2fdd4a0`) wrote the results. The seal is light: these commits are in our repository and were not deposited with a third party before the opening. The metadata (`datasets/20261119/metadata.csv`, `components.csv`) were transcribed from the laboratory record by `scripts/test7/write_metadata.py`; fields not recorded by the laboratory are written `not recorded`.
 
 **Table S7. Laboratory dummy cells (three sweeps each).**
 
@@ -260,9 +260,9 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 | sweep of the standards | $g$ | $L$ (µH) | $C$ (pF) | 1 kΩ | 9.97 kΩ | 99.7 kΩ | chain floor |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S1 | 0.9940∠-0.061° | 2.14 | 3.20 | 0.60 % | 2.41 % | 5.86 % | 5.86 % |
-| S2 | 0.9942∠-0.056° | 1.69 | 3.10 | 0.61 % | 2.03 % | 7.20 % | 7.20 % |
-| S3 | 0.9943∠-0.067° | 2.38 | 2.90 | 0.63 % | 2.08 % | 5.44 % | 5.44 % |
+| S1 | $0.9940\angle{-0.061^\circ}$ | 2.14 | 3.20 | 0.60 % | 2.41 % | 5.86 % | 5.86 % |
+| S2 | $0.9942\angle{-0.056^\circ}$ | 1.69 | 3.10 | 0.61 % | 2.03 % | 7.20 % | 7.20 % |
+| S3 | $0.9943\angle{-0.067^\circ}$ | 2.38 | 2.90 | 0.63 % | 2.08 % | 5.44 % | 5.44 % |
 
 **Declared-accuracy sweep.** Every dummy-cell sweep was analysed at eleven declared accuracies (Table S11), the same value entering the error model (equation 4 of the manuscript) and the accuracy rule over all certified candidates; 0.3 % is the default configuration (`scripts/paper/accuracy_window.py`, `paper/evidence/accuracy-window/summary.json`). On the calibrated cells the class matched in every sweep from 7 % to 30 %; at 0.3 %, with the fixture, in {{R-T7C-DEFAULT-CLASS}}. No calibrated sweep reached a selection state on a wrong class at any accuracy. The same spectra without the fixture matched in 16, 27 and 32 of 33 at 0.3 %, 5 % and 12 %. With the accuracy in the error model alone, at the chain floor, the class matched in {{R-T7C-AICC-CLASS}}.
 
@@ -275,30 +275,30 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 | public D1, no fixture | 8 | 6 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
 | public D2, no fixture | 3 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
 
-**Noise-floor rule.** The rule declares $a = \max(1\,\%, 3\,\varepsilon_{\mathrm{KK}})$, where $\varepsilon_{\mathrm{KK}}$ is the relative RMS residual of the Lin-KK fit reported by the default run of the same spectrum (`lin_kk.relative_rms`). On the calibrated cells the best fit of the built class left 1.2 to {{R-AW-RATIO}} times $\varepsilon_{\mathrm{KK}}$ (Figure 4B of the manuscript). It was applied, besides the calibrated and uncalibrated laboratory cells, to the 11 Randles and Beaunier sweeps of PH (D1, `R0-p(R1,C1)`, eight sweeps; D2, `p(C1,R1-p(R2,C2))`, three sweeps) and to 17 sweeps of five earlier laboratory networks measured on the same instrument model: L1 `R0-C1`, L2 `p(R1,C1)` and L3 `R0-p(R1,C1)-p(R2,C2)` (ten sweeps), and the inductive L4 and L5. Under the rule, the class matched in {{R-T7C-NOISE-CLASS}} calibrated sweeps, {{R-T7R-NOISE-CLASS}} uncalibrated sweeps, {{R-D12-CLASS}} public sweeps and {{R-L-CLASS}} sweeps of L1–L3, with {{R-T7C-NOISE-FALSE}}, {{R-T7R-NOISE-FALSE}}, {{R-D12-FALSE}} and {{R-L-FALSE}} selection states on a wrong class. The public miss is a pulse-excitation sweep of D2 that the engine rejects; the two L1–L3 misses are a parallel RC (L2) whose corner lies outside the band, selected as a resistor with a lead inductance, and a two-arc network (L3) selected with one arc. On the parallel inductor–capacitor networks L4 (`R0-p(C1,L1)`, four sweeps) and L5 (`R0-p(C1,L1)-p(R2,C2)`, three sweeps) the class matched in {{R-LL-CLASS}} and {{R-LL-FALSE}} selection states named a wrong class (default configuration: {{R-LL-DEFAULT-FALSE}}): every L4 sweep selects `R0-p(C1,R1-L1)`, the tank with the winding resistance of the inductor, and two L5 sweeps select RC circuits without the tank.
+**Noise-floor rule.** The rule declares $a = \max(1\,\%, 3\,\varepsilon_{\mathrm{KK}})$, where $\varepsilon_{\mathrm{KK}}$ is the relative RMS residual of the Lin-KK fit reported by the default run of the same spectrum (`lin_kk.relative_rms`). On the calibrated cells the best fit of the built class left {{R-AW-RATIO-MIN}} to {{R-AW-RATIO}} times $\varepsilon_{\mathrm{KK}}$ (Figure 4B of the manuscript). It was applied, besides the calibrated and uncalibrated laboratory cells, to the 11 Randles and Beaunier sweeps of PH (D1, `R0-p(R1,C1)`, eight sweeps; D2, `p(C1,R1-p(R2,C2))`, three sweeps) and to 17 sweeps of five further laboratory networks measured on the same instrument model: L1 `R0-C1`, L2 `p(R1,C1)` and L3 `R0-p(R1,C1)-p(R2,C2)` (ten sweeps), and the inductive L4 and L5. Under the rule, the class matched in {{R-T7C-NOISE-CLASS}} calibrated sweeps, {{R-T7R-NOISE-CLASS}} uncalibrated sweeps, {{R-D12-CLASS}} public sweeps and {{R-L-CLASS}} sweeps of L1–L3, with {{R-T7C-NOISE-FALSE}}, {{R-T7R-NOISE-FALSE}}, {{R-D12-FALSE}} and {{R-L-FALSE}} selection states on a wrong class. The public miss is a pulse-excitation sweep of D2 that the engine rejects; the two L1–L3 misses are a parallel RC (L2) whose corner lies outside the band, selected as a resistor with a lead inductance, and a two-arc network (L3) selected with one arc. On the parallel inductor–capacitor networks L4 (`R0-p(C1,L1)`, four sweeps) and L5 (`R0-p(C1,L1)-p(R2,C2)`, three sweeps) the class matched in {{R-LL-CLASS}} and {{R-LL-FALSE}} selection states named a wrong class (default configuration: {{R-LL-DEFAULT-FALSE}}): every L4 sweep selects `R0-p(C1,R1-L1)`, the tank with the winding resistance of the inductor, and two L5 sweeps select RC circuits without the tank.
 
-**Scope of the policy.** At the default 0.3 % the all-candidates scope is inactive, and 20 spectra of S3 gave identical selections with and without the flag (`paper/evidence/final-engine-tests/s3_scope_guard.json`). On model-generated spectra a declared accuracy of a few per cent hides structure those spectra contain by construction: on M9 panel a at 12 %, the top-1 truth fell from {{R-M9A-TOP1}} to 71/240 (`m9_negative_control.json`), and under the noise-floor rule, which declares 1–3 % (median 2 %) on these spectra, the top-1 truth was {{R-M9N-A-TOP1}} and {{R-M9N-B-TOP1}} in the two panels against {{R-M9A-TOP1}} and {{R-M9B-TOP1}} by default, while the truth stayed among the five best in 214/240 and 220/240 (`paper/evidence/accuracy-window/m9-noise-rule.json`). The development sets, the reserved partition and the full corpus were analysed without the policy.
+**Scope of the policy.** At the default 0.3 % the all-candidates scope is inactive, and 20 spectra of S3 gave identical selections with and without the flag (`paper/evidence/equivalence/s3_scope_guard.json`). On model-generated spectra a declared accuracy of a few per cent hides structure those spectra contain by construction: on M9 panel a at 12 %, the top-1 truth fell from {{R-M9A-TOP1}} to 71/240 (`m9_negative_control.json`), and under the noise-floor rule, which declares 1–3 % (median 2 %) on these spectra, the top-1 truth was {{R-M9N-A-TOP1}} and {{R-M9N-B-TOP1}} in the two panels against {{R-M9A-TOP1}} and {{R-M9B-TOP1}} by default, while the truth stayed among the five best in 214/240 and 220/240 (`paper/evidence/accuracy-window/m9-noise-rule.json`). The development sets, the reserved partition and the full corpus were analysed without the policy.
 
 ## S8. Full-corpus pass
 
-Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus] (141 893 spectra) was analysed once with the frozen engine in quick mode without uncertainty analysis (`scripts/revision/corpus_run.py`); model-generated spectra (the synthetic sector and the three BatteryDEV datasets) ran with `--instrument-accuracy=0`. No run failed. On the 32 062 spectra of measured datasets, coverage was {{R-CORPUS-COVERAGE}}, selection states {{R-CORPUS-STATES}}, Lin-KK failures {{R-CORPUS-KK}} and `DataInvalid` 17.5 %. On the 28 319 BatteryDEV spectra, which carry no measurement noise, coverage was 99.9 % and selection states 23.8 %; the synthetic sector (81 512 spectra) mostly ends in `LibraryInsufficient`, because a spectrum without noise is accepted only when a candidate reproduces it exactly. The per-sector and per-dataset counts are in `paper/evidence/frozen-engine/corpus_summary.json`.
+Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus] (141 893 spectra) was analysed once in quick mode without uncertainty analysis (`scripts/benchmark/corpus_run.py`); model-generated spectra (the synthetic sector and the three BatteryDEV datasets) ran with `--instrument-accuracy=0`. No run failed. On the 32 062 spectra of measured datasets, coverage was {{R-CORPUS-COVERAGE}}, selection states {{R-CORPUS-STATES}}, Lin-KK failures {{R-CORPUS-KK}} and `DataInvalid` 17.5 %. On the 28 319 BatteryDEV spectra, which carry no measurement noise, coverage was 99.9 % and selection states 23.8 %; the synthetic sector (81 512 spectra) mostly ends in `LibraryInsufficient`, because a spectrum without noise is accepted only when a candidate reproduces it exactly. The per-sector and per-dataset counts are in `paper/evidence/engine/corpus_summary.json`.
 
 ## S9. Reproduction
 
 | result | script | evidence |
 | --- | --- | --- |
-| development sets (S3, M3, U3, ST3, PH) | `scripts/fastsuite/suite.py` | `paper/evidence/frozen-engine/fastsuite.json` |
-| independent simulator | `scripts/revision/m9_impedancepy.py`, `eis bench` | `m9_panel_a.json`, `m9_panel_b.json` |
-| selection states on four measured datasets | `scripts/revision/resolved_eval.py` | `measured_banks.json` |
-| AutoEIS comparison | `scripts/revision/e1_autoeis.py`, `e1_score.py` | `e1_rows.json` |
+| development sets (S3, M3, U3, ST3, PH) | `scripts/fastsuite/suite.py` | `paper/evidence/engine/fastsuite.json` |
+| independent simulator | `scripts/benchmark/m9_impedancepy.py`, `eis bench` | `m9_panel_a.json`, `m9_panel_b.json` |
+| selection states on four measured datasets | `scripts/benchmark/resolved_eval.py` | `measured_banks.json` |
+| AutoEIS comparison | `scripts/benchmark/e1_autoeis.py`, `e1_score.py` | `e1_rows.json` |
 | laboratory dummy cells | `scripts/test7/lab.py` | `paper/evidence/test-7/` |
 | reference-standard calibration | `eis calibrate-standard` (three sweeps of the 1 kΩ, 9.97 kΩ and 99.7 kΩ standards) | `paper/evidence/calibration/` |
 | declared-accuracy sweep, chain-floor and noise-floor rules | `scripts/paper/accuracy_window.py` | `paper/evidence/accuracy-window/summary.json` |
 | noise-floor rule on M9 | `scripts/paper/accuracy_noise_m9.py` | `paper/evidence/accuracy-window/m9-noise-rule.json` |
-| scope of the all-candidates flag | `eis bench --accuracy-all-candidates` | `paper/evidence/final-engine-tests/` |
-| reserved partition | `scripts/revision/corpus_run.py --reserved-only`, `e3_reserved.py` | `paper/evidence/reserved-e3/` |
-| full corpus | `scripts/revision/corpus_run.py` | `corpus.json`, `corpus_summary.json` |
-| summary and registry | `scripts/paper/frozen_evidence.py`, `registry_build.py` | `paper/evidence/frozen-engine/summary.json`, `paper/results_registry.json` |
-| figures | `scripts/paper/frozen_figures.py` | `paper/figures/jes/` |
+| scope of the all-candidates flag | `eis bench --accuracy-all-candidates` | `paper/evidence/equivalence/` |
+| reserved partition | `scripts/benchmark/corpus_run.py --reserved-only`, `e3_reserved.py` | `paper/evidence/reserved-e3/` |
+| full corpus | `scripts/benchmark/corpus_run.py` | `corpus.json`, `corpus_summary.json` |
+| summary and registry | `scripts/paper/evidence_summary.py`, `registry_build.py` | `paper/evidence/engine/summary.json`, `paper/results_registry.json` |
+| figures | `scripts/paper/jes_figures.py` | `paper/figures/jes/` |
 
 [[REFERENCES]]

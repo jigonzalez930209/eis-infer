@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E3 on the reserved partition: the endpoints of `paper/protocols/reserved/EVALUATION.md`.
 
-    python3 scripts/revision/e3_reserved.py --reserved <corpus_run out> --control <corpus_run out> [--json out.json]
+    python3 scripts/benchmark/e3_reserved.py --reserved <corpus_run out> --control <corpus_run out> [--json out.json]
 
 R1 coverage (a selected circuit, not rejected), R2 selection states, R3 Lin-KK
 `fail` and `DataInvalid`, R4 median run time; per run and for measured vs

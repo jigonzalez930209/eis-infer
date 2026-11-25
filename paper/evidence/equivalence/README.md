@@ -1,7 +1,7 @@
 # Final-engine checks
 
 - `corpus-diff.json`: the default configuration of the reported engine against
-  the build frozen for the prospective evaluations, on the 141 893 spectra of
+  build `1dda2ea`, which ran the prospective evaluations, on the 141 893 spectra of
   the full corpus (reports identical except run times).
 - `m9_negative_control.json`: M9 panel a with a declared accuracy of 12 % and
   the accuracy rule over all candidates (scope of the policy, S7).

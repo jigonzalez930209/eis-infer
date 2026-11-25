@@ -1,10 +1,10 @@
 # E3 on the reserved partition (2026-11-22)
 
 Plan: `paper/protocols/reserved/EVALUATION.md` (committed `3d25011` before the
-run). Engine: frozen `1dda2ea` (binary SHA-256 `d6e14a3c…92ba`), quick mode,
+run). Engine: build `1dda2ea` (binary SHA-256 `d6e14a3c…92ba`), quick mode,
 `--no-uncertainty`. Reserved: 798 spectra (31 banks). Development control:
 the first 40 non-reserved spectra of each bank in file order, same binary and
-flags (830 spectra). Script: `scripts/revision/e3_reserved.py`;
+flags (830 spectra). Script: `scripts/benchmark/e3_reserved.py`;
 `results.json` holds every endpoint per bank.
 
 | banks | endpoint | reserved | control | shift [95 % CI] |

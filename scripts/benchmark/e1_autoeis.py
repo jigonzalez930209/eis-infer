@@ -7,7 +7,7 @@ lowest WAIC (sum of its two components) among the converged fits. The result is 
 per spectrum with the selected circuit in the engine's notation, the candidate
 list and the wall time.
 
-    ~/eis-dev-work/e1-venv/bin/python -I scripts/revision/e1_autoeis.py \
+    ~/eis-dev-work/e1-venv/bin/python -I scripts/benchmark/e1_autoeis.py \
         --spectrum <csv> --out <json> [--seed 42] [--iters 36]
 
 AutoEIS builds circuits from R, L, C and CPE only (terminals "RLCP"): a

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Figures 2-5 of the paper, in `paper/figures/jes/` (JES column width).
+"""Figures 1-5 of the paper, in `paper/figures/jes/` (JES column width).
 
-Every value is read from `paper/evidence/frozen-engine/summary.json` (via the
+Every value is read from `paper/evidence/engine/summary.json` (via the
 registry builder's source), the test-7 evidence or the declared-accuracy sweep
 (`paper/evidence/accuracy-window/summary.json`), never typed here.
 
-    python3 scripts/paper/frozen_figures.py
+    python3 scripts/paper/jes_figures.py
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import figures as base  # noqa: E402
 from figures import JES_STYLE, jes_figure, jes_save, letter, plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-SUMMARY = json.loads((ROOT / "paper/evidence/frozen-engine/summary.json").read_text(encoding="utf-8"))
+SUMMARY = json.loads((ROOT / "paper/evidence/engine/summary.json").read_text(encoding="utf-8"))
 TEST7 = json.loads((ROOT / "paper/evidence/test-7/results.json").read_text(encoding="utf-8"))
 WINDOW = json.loads((ROOT / "paper/evidence/accuracy-window/summary.json").read_text(encoding="utf-8"))
 TEST7_TRUTH = list(csv.DictReader((ROOT / "datasets/banks/dummy-lab-test7/truth.csv").open(encoding="utf-8")))
@@ -100,8 +100,8 @@ def figure3_test7() -> None:
                        top5=r["chain_rule"]["top5"], state=r["chain_rule"]["state"])
                   for r in WINDOW["rows"] if r["arm"] == "lab-calibrated"]
     chain = 100 * WINDOW["chain_floor"]
-    panels = [(frozen, "A", "declared accuracy 0.3 % (frozen, prospective)"),
-              (calibrated, "B", f"calibrated, chain floor {chain:.1f} % (post hoc)")]
+    panels = [(frozen, "A", "prospective run, default accuracy 0.3 %"),
+              (calibrated, "B", f"calibrated, accuracy at the chain floor ({chain:.1f} %)")]
     with plt.rc_context(JES_STYLE):
         fig = jes_figure(9.5)
         for index, (rows, label, title) in enumerate(panels):
@@ -147,7 +147,7 @@ def figure4_reserved() -> None:
 
 ARM_STYLE = (
     ("lab-calibrated", "lab N1–N9, calibrated", base.BLUE, "o"),
-    ("lab-earlier", "lab L1–L5", base.GREEN, "s"),
+    ("lab-earlier", "lab L1–L5 (RC and LC)", base.GREEN, "s"),
     ("public-randles", "public D1", base.ORANGE, "^"),
     ("public-beaunier", "public D2", base.PURPLE, "v"),
 )
@@ -199,12 +199,44 @@ def figure5_accuracy() -> None:
         jes_save(fig, "figure4")
 
 
+def figure1_steps() -> None:
+    """The six steps from a spectrum to a report, with the data each step uses."""
+    from matplotlib.patches import FancyBboxPatch
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(6.5)
+        ax = fig.add_axes((0, 0, 1, 1))
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 6.5)
+        ax.axis("off")
+        steps = (
+            ("1  Check the measurement", "de-embedding (eq. 3, if calibrated); Lin-KK, drift", "full spectrum", base.GREEN),
+            ("2  Generate candidates", "library, DRT, enumeration, neighbourhood", "fit band", base.DEFAULT),
+            ("3  Fit and certify", "1 024 starts, eq. 1", "fit band", base.DEFAULT),
+            ("4  Rank and select", "AICc, eqs. 2 and 4; parsimony, accuracy", "fit band", base.DEFAULT),
+            ("5  Test the competitors", "support set, seeds, identifiability", "support set", base.PURPLE),
+            ("6  Report", "selected circuit, five best, validity state", "report", base.VERMILION),
+        )
+        height, gap, top = 0.78, 0.25, 6.3
+        for index, (title, detail, scope, color) in enumerate(steps):
+            y = top - index * (height + gap) - height
+            ax.add_patch(FancyBboxPatch((0.15, y), 6.7, height, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                        linewidth=0.8, edgecolor=color, facecolor="white"))
+            ax.text(0.35, y + height * 0.66, title, fontsize=7.5, weight="bold", va="center")
+            ax.text(0.35, y + height * 0.27, detail, fontsize=7, va="center", color=base.INK)
+            ax.text(7.05, y + height / 2, scope, fontsize=7, va="center", color=color, style="italic")
+            if index < len(steps) - 1:
+                ax.annotate("", xy=(3.5, y - gap + 0.02), xytext=(3.5, y - 0.02),
+                            arrowprops=dict(arrowstyle="-|>", lw=0.7, color=base.GREY, mutation_scale=7))
+        jes_save(fig, "figure1")
+
+
 def main() -> int:
+    figure1_steps()
     figure2_accuracy()
     figure3_test7()
     figure4_reserved()
     figure5_accuracy()
-    print("wrote figure2, figure3, figure4, figure5 in paper/figures/jes/")
+    print("wrote figure1, figure2, figure3, figure4, figure5 in paper/figures/jes/")
     return 0
 
 

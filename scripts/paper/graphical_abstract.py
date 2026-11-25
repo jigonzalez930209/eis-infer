@@ -6,7 +6,7 @@
 One panel, one message: on the same 80 labelled spectra, how often each tool
 names the exact generating topology, and how many wrong circuits the engine
 committed to on the 33 laboratory dummy-cell spectra. Values come from
-`paper/evidence/frozen-engine/summary.json`. The image is drawn 9 cm wide with
+`paper/evidence/engine/summary.json`. The image is drawn 9 cm wide with
 body text at 12.6 pt and the title at 12 pt, so that it stays legible when
 printed 5 cm wide. No logo or reference appears.
 """
@@ -22,7 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-SUMMARY = ROOT / "paper" / "evidence" / "frozen-engine" / "summary.json"
+SUMMARY = ROOT / "paper" / "evidence" / "engine" / "summary.json"
 OUT = ROOT / "paper" / "submission" / "GA_eis_infer"
 BLUE, VERMILION, INK, GREY = "#0072b2", "#d55e00", "#1b1b1b", "#6b6b6b"
 TITLE = "Automated equivalent-circuit selection\nthat names the circuit\nor says why it cannot"

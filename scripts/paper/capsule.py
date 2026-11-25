@@ -110,7 +110,7 @@ def main() -> int:
         "commands": {
             "smoke": "python3 scripts/paper/capsule.py",
             "registry": "python3 scripts/paper/registry_build.py --write",
-            "figures": "python3 scripts/paper/frozen_figures.py",
+            "figures": "python3 scripts/paper/jes_figures.py",
             "paper": "make paper",
         },
     }
