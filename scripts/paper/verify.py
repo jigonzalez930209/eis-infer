@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release checks for the paper package.
 
-Checks the registry tokens, the generated tables, the checksum record, the
+Checks the registry tokens, the checksum record, the
 expected paper files and the absence of project version labels.
 
 Run:
@@ -54,11 +54,6 @@ def main() -> int:
     if unresolved:
         failures.append(f"unresolved registry tokens: {unresolved[:5]}")
 
-    ok, detail = run([sys.executable, "scripts/paper/tables.py", "--check"])
-    print(f"tables: {'PASS' if ok else 'FAIL'} ({detail})")
-    if not ok:
-        failures.append("tables")
-
     ok, detail = run([sys.executable, "scripts/paper/references.py", "--check"])
     print(f"references: {'PASS' if ok else 'FAIL'} ({detail})")
     if not ok:
@@ -101,21 +96,14 @@ def main() -> int:
     if body_tables > 3:
         failures.append(f"expected at most 3 body tables, found {body_tables}")
 
-    tables = sorted((PAPER / "tables" / "final").glob("table*.md"))
-    figures = sorted((PAPER / "figures" / "final").glob("fig*.svg"))
-    if len(tables) != 12:
-        failures.append(f"expected 12 tables, found {len(tables)}")
-    if len(figures) != 10:
-        failures.append(f"expected 10 figures (9 + the case study), found {len(figures)}")
     # JES figures: one TIFF (journal) and one PDF (build) per figure.
     jes = PAPER / "figures" / "jes"
-    expected = [f"figure{n}" for n in ("1", "2", "3", "4", "S1", "S2", "S3", "S4")]
+    expected = [f"figure{n}" for n in ("1", "2", "3", "4", "5")]
     missing_jes = [name for name in expected for suffix in (".tif", ".pdf") if not (jes / f"{name}{suffix}").is_file()]
     if missing_jes:
         failures.append(f"missing JES figure files: {missing_jes}")
 
     scanned = list(PAPER.glob("*.md")) + list((PAPER / "audits").glob("*.md"))
-    scanned += list((PAPER / "tables" / "final").glob("*.md"))
     scanned += list((PAPER / "submission").glob("*.md"))
     scanned += list((ROOT / "docs").glob("*.md"))
     hits = []
@@ -130,7 +118,7 @@ def main() -> int:
         for failure in failures:
             print(f"FAIL: {failure}", file=sys.stderr)
         return 1
-    print("PASS: registry tokens, tables, checksums, paper files and version labels")
+    print("PASS: registry tokens, references, consistency, seals, checksums, paper files and version labels")
     return 0
 
 

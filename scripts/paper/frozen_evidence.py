@@ -12,7 +12,7 @@ frozen engine or with a build whose reports are byte-identical to it:
   classify the top-1 misses (ambiguous: truth in the pool within ΔAICc 2);
 - `e1_rows.json`: AutoEIS against the engine on the E1 sample;
 - `measured_banks.json`: selection states on four measured banks;
-- `../test-7/results.json` and `posthoc-relaxed-gates.json`;
+- `../test-7/results.json`;
 - `../reserved-e3/results.json`;
 - `corpus.json` (full-corpus pass) when present.
 
@@ -114,11 +114,9 @@ def measured_banks() -> dict:
 
 def test7() -> dict:
     results = json.loads((ROOT / "paper/evidence/test-7/results.json").read_text())
-    relaxed = json.loads((ROOT / "paper/evidence/test-7/posthoc-relaxed-gates.json").read_text())
     gates = {name: frac(g["value"]["k"], g["value"]["n"]) | {"pass": g["pass"]} for name, g in results["gates"].items()}
     sec = results["secondary"]
     return {"gates": gates, "verdict": "PASS" if results["passes"] else "FAIL",
-            "relaxed_verdict": relaxed["relaxed_verdict"],
             "top1_canonical_gated": frac(sec["top1_canonical_gated"]["k"], sec["top1_canonical_gated"]["n"]),
             "resistors_within_2_percent": frac(sec["resistors_within_2_percent"]["k"], sec["resistors_within_2_percent"]["n"]),
             "capacitors_within_5_percent": frac(sec["capacitors_within_5_percent"]["k"], sec["capacitors_within_5_percent"]["n"])}

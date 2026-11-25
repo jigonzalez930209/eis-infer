@@ -1,5 +1,11 @@
 # Test 7 — deviations
 
+**2026-11-24 — the relaxed reading below is withdrawn.** The paper reports
+test 7 only against the frozen gates (FAIL: Q1 8/15, Q2 13/15; Q3 and Q4 pass)
+and reports the reference-standard calibration as a separate, exploratory
+reanalysis. The relaxed-gate record is archived in
+`evidence/archive/paper-development/evidence/test-7-posthoc-relaxed-gates.json`.
+
 ## 2026-11-22 — relaxed Q1/Q2 gates, set after the opening (post hoc)
 
 **What.** After the test was opened (`2fdd4a0`, primary result FAIL: Q1 8/15,
@@ -10,7 +16,7 @@ raw Top-5 class at 85 % ± 2 %, read as pass lines of 50 % and 83 %.
 not a prospective test. The frozen protocol (`PROTOCOL.md`, hashed in the
 manifest) and the primary result (`paper/evidence/test-7/results.json`) are
 unchanged; the primary verdict stays FAIL. The relaxed reading is reported
-beside it, labelled post hoc, in `paper/evidence/test-7/posthoc-relaxed-gates.json`.
+beside it, labelled post hoc, in `evidence/archive/paper-development/evidence/test-7-posthoc-relaxed-gates.json`.
 
 **Effect.**
 

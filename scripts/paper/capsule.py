@@ -109,9 +109,9 @@ def main() -> int:
         "smoke_ok": all(entry.get("all_artifacts_present") for entry in results),
         "commands": {
             "smoke": "python3 scripts/paper/capsule.py",
-            "tables": "python3 scripts/paper/tables.py --write",
-            "figures": "python3 scripts/paper/figures.py --write",
-            "paper": "python3 scripts/paper/make_pdf.py --input paper/MANUSCRIPT.md --output paper/MANUSCRIPT.pdf --with-appendices",
+            "registry": "python3 scripts/paper/registry_build.py --write",
+            "figures": "python3 scripts/paper/frozen_figures.py",
+            "paper": "make paper",
         },
     }
     (OUT / "manifest.json").write_text(json.dumps(payload, indent=2) + "\n")

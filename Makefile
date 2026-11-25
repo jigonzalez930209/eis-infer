@@ -3,16 +3,13 @@ PYTHON ?= python3
 # Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
 FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 
-.PHONY: smoke verify tables figures paper complete proposals check checksums python-test python-develop docs docs-dev fast-suite
+.PHONY: smoke verify figures paper complete proposals check checksums python-test python-develop docs docs-dev fast-suite
 
 smoke:
 	$(PYTHON) scripts/paper/capsule.py
 
-tables:
-	$(PYTHON) scripts/paper/tables.py --write
-
 figures:
-	$(FIGPY) scripts/paper/figures.py --write
+	$(FIGPY) scripts/paper/frozen_figures.py
 
 paper:
 	$(PYTHON) scripts/paper/make_pdf.py --input paper/MANUSCRIPT.md --output paper/MANUSCRIPT.pdf

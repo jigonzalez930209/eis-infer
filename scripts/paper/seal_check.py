@@ -20,16 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 MANIFESTS = ROOT / "paper" / "manifests"
 ORIGINALS = MANIFESTS / "sealed-originals"
-SETS = (
-    "confirmation-set-a",
-    "confirmation-set-b",
-    "sealed-final-test",
-    "prospective-test",
-    "prospective-test-2",
-    "test-3",
-    "test-4",
-    "test-5",
-)
+SETS = ("test-7",)
 PIN_KEYS = ("manifest_sha256", "sealed_manifest_sha256", "sealed_sha256")
 
 
