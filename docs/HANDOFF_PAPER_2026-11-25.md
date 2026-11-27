@@ -43,12 +43,23 @@ Branch `robust-calibration`. Engine of the paper: `be536a4` (binary SHA-256
 - AutoEIS on the 40 circuits it can express: 37 vs 3; plain-AICc baseline
   with impedance.py: 60/80 (`scripts/paper/e1_aicc_baseline.py`).
 - These ran on a rebuild of `be536a4` (SHA-256 `ed5a615e…55f6`).
+- Added 2026-11-27, rebuild of `be536a4` (SHA-256 `ed3fdea1…6209`):
+  - Constants on S3R (ĉ floor 0.1/0.4, identifiability 0.25/1.0, parsimony
+    2/4/16): top-1 163/200 over floor and identifiability, 152–165 over
+    parsimony, out-of-library 9/78 everywhere (`scripts/paper/s3r_sensitivity.py`).
+  - Test-7 equivalence: 726/726 reports identical except timing
+    (`scripts/paper/test7_equivalence.py`).
+  - Validity thresholds on the 32 062 measured spectra: `DataInvalid` 12.7–22.1 %
+    over the grid, 17.0 % at production (`scripts/paper/validity_sensitivity.py`).
+  - Full mode on the 32 062 measured spectra (~26 h, 28 threads): states
+    32.6 % vs 32.8 % quick; circuit agreement 66.8 % where both commit
+    (`scripts/paper/quick_vs_full.py`; rows in
+    `paper/evidence/equivalence/quick-vs-full/rows/*.csv.gz`).
 
 ## Pending
 
 - Laboratory: LCR of the 11.4 Ω and 100.6 Ω standards; test 8
   (`paper/protocols/test-8/`), deposited on OSF before measuring.
-- Sensitivity to the ĉ floor and the identifiability factor (reruns of S3R).
 
 ## Library fix in this round
 

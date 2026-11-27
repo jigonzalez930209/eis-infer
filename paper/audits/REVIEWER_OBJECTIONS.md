@@ -6,7 +6,10 @@ Estado (2026-11-25):
 - P1 hecho: el 33/33 se mantiene para k entre 2 y 7 y dejando fuera cada red; las redes LC siguen con compromisos equivocados a k = 3 (Sección S10).
 - P2 hecho: AutoEIS en los 40 circuitos que puede expresar (37 frente a 3) y línea base AICc con impedance.py (60/80 frente a 77/80).
 - P3 hecho: S3R, semilla 348790058: 163/200, compromisos 83/89 correctos, falsa certeza fuera de biblioteca 9/78 (11.5 %, por encima del 10 %).
-- P6 hecho en parte: riesgo-cobertura en S3R (motor 98 compromisos con 15 equivocados; regla ingenua con ΔAICc ≥ 4: 56 con 23) y ventana de 2 a 10. Falta la sensibilidad del piso de ĉ y del factor de identificabilidad, que requiere volver a correr.
+- P6 hecho: riesgo-cobertura en S3R (motor 98 compromisos con 15 equivocados; regla ingenua con ΔAICc ≥ 4: 56 con 23) y ventana de 2 a 10. Sensibilidad en S3R (2026-11-27): con el piso de ĉ en 0.1 y 0.4 y el factor de identificabilidad en 0.25 y 1.0, el top-1 queda en 163/200 y la precisión entre 0.930 y 0.940; la ventana de parsimonia 2/4/16 da 152/158/165; falsa certeza fuera de biblioteca 9/78 en todas las variantes (S10).
+- Objeción 12 hecha: el motor del paper repite los 33 espectros × 11 semillas del test 7; 726/726 informes idénticos salvo tiempos (`paper/evidence/equivalence/test7-diff.json`).
+- Objeción 13 hecha: los 32 062 espectros medidos se corrieron de nuevo en modo completo (1 024 arranques). Estados de selección 32.6 % frente a 32.8 % en modo rápido; validez y Lin-KK idénticos en todos; el circuito comprometido coincide en 66.8 % de los casos en que ambos modos se comprometen (`paper/evidence/equivalence/quick-vs-full.json`, S10).
+- Objeción 17 hecha: con umbrales de Lin-KK 5–20 %, F 7.5–60 y deriva 1.25–5 %, `DataInvalid` va de 12.7 % a 22.1 %; la proporción depende sobre todo de la regla de deriva. Los 163 restantes del 17.5 % son rechazos del control de calidad (`paper/evidence/engine/validity-sensitivity.json`).
 - P4/P5: protocolos en `paper/protocols/test-8/`; requieren laboratorio.
 
 ## Objeciones mayores (pueden decidir el rechazo)

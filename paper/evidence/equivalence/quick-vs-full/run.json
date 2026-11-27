@@ -1,0 +1,16 @@
+{
+ "binary": "target/release/eis",
+ "flags": [
+  "--mode",
+  "full",
+  "--no-uncertainty"
+ ],
+ "corpus": "/home/alukard/github/eis-infer-corpus-release/normalized/eis-corpus-normalized-v1",
+ "reserved_excluded": 798,
+ "instrument_mode_off": [
+  "sector:synthetic",
+  "batterydev-all",
+  "batterydev-unlabeled",
+  "batterydev500"
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "quick_run": {
+  "binary": "/home/alukard/eis-dev-work/bin/eis-1dda2ea",
+  "flags": [
+   "--mode",
+   "quick",
+   "--no-uncertainty"
+  ],
+  "corpus": "/home/alukard/github/eis-infer-corpus-release/normalized/eis-corpus-normalized-v1",
+  "reserved_excluded": 798,
+  "instrument_mode_off": [
+   "sector:synthetic",
+   "batterydev-all",
+   "batterydev-unlabeled",
+   "batterydev500"
+  ]
+ },
+ "full_run": {
+  "binary": "target/release/eis",
+  "flags": [
+   "--mode",
+   "full",
+   "--no-uncertainty"
+  ],
+  "corpus": "/home/alukard/github/eis-infer-corpus-release/normalized/eis-corpus-normalized-v1",
+  "reserved_excluded": 798,
+  "instrument_mode_off": [
+   "sector:synthetic",
+   "batterydev-all",
+   "batterydev-unlabeled",
+   "batterydev500"
+  ]
+ },
+ "paired": 32062,
+ "quick_only": 0,
+ "full_only": 0,
+ "quick": {
+  "n": 32062,
+  "errors": 0,
+  "coverage": 27446,
+  "states": 10502,
+  "kk_fail": 2661,
+  "data_invalid": 5612,
+  "state_counts": {
+   "parameters_not_identifiable": 10817,
+   "ambiguous_selection": 9317,
+   "data_invalid": 5612,
+   "topology_dependent": 2658,
+   "predictively_equivalent": 1401,
+   "stable_selection": 1185,
+   "noise_correlated": 576,
+   "library_insufficient": 496
+  }
+ },
+ "full": {
+  "n": 32062,
+  "errors": 0,
+  "coverage": 27573,
+  "states": 10458,
+  "kk_fail": 2661,
+  "data_invalid": 5612,
+  "state_counts": {
+   "parameters_not_identifiable": 11253,
+   "ambiguous_selection": 9213,
+   "data_invalid": 5612,
+   "topology_dependent": 2295,
+   "predictively_equivalent": 1734,
+   "stable_selection": 1245,
+   "noise_correlated": 471,
+   "library_insufficient": 239
+  }
+ },
+ "agreement": {
+  "state": 25909,
+  "selected": 19126,
+  "selected_when_both_states": 5909,
+  "data_invalid": 32062,
+  "kk_status": 32062
+ },
+ "selection_state_transitions": {
+  "quick_and_full": 8841,
+  "quick_only": 1661,
+  "full_only": 1617,
+  "neither": 19943
+ },
+ "by_sector": {
+  "batteries": {
+   "quick": {
+    "n": 25265,
+    "errors": 0,
+    "coverage": 20754,
+    "states": 9062,
+    "kk_fail": 2614,
+    "data_invalid": 5034,
+    "state_counts": {
+     "ambiguous_selection": 8477,
+     "parameters_not_identifiable": 7204,
+     "data_invalid": 5034,
+     "topology_dependent": 1665,
+     "predictively_equivalent": 1297,
+     "stable_selection": 585,
+     "noise_correlated": 518,
+     "library_insufficient": 485
+    }
+   },
+   "full": {
+    "n": 25265,
+    "errors": 0,
+    "coverage": 20876,
+    "states": 9056,
+    "kk_fail": 2614,
+    "data_invalid": 5034,
+    "state_counts": {
+     "ambiguous_selection": 8394,
+     "parameters_not_identifiable": 7555,
+     "data_invalid": 5034,
+     "predictively_equivalent": 1627,
+     "topology_dependent": 1336,
+     "stable_selection": 662,
+     "noise_correlated": 426,
+     "library_insufficient": 231
+    }
+   }
+  },
+  "biointerfaces-tissue": {
+   "quick": {
+    "n": 1155,
+    "errors": 0,
+    "coverage": 1150,
+    "states": 139,
+    "kk_fail": 1,
+    "data_invalid": 299,
+    "state_counts": {
+     "parameters_not_identifiable": 505,
+     "data_invalid": 299,
+     "topology_dependent": 163,
+     "ambiguous_selection": 132,
+     "predictively_equivalent": 29,
+     "noise_correlated": 18,
+     "stable_selection": 7,
+     "library_insufficient": 2
+    }
+   },
+   "full": {
+    "n": 1155,
+    "errors": 0,
+    "coverage": 1149,
+    "states": 112,
+    "kk_fail": 1,
+    "data_invalid": 299,
+    "state_counts": {
+     "parameters_not_identifiable": 515,
+     "data_invalid": 299,
+     "topology_dependent": 178,
+     "ambiguous_selection": 105,
+     "predictively_equivalent": 39,
+     "noise_correlated": 9,
+     "stable_selection": 7,
+     "library_insufficient": 3
+    }
+   }
+  },
+  "biosensors": {
+   "quick": {
+    "n": 1060,
+    "errors": 0,
+    "coverage": 1004,
+    "states": 193,
+    "kk_fail": 29,
+    "data_invalid": 93,
+    "state_counts": {
+     "parameters_not_identifiable": 599,
+     "ambiguous_selection": 193,
+     "topology_dependent": 143,
+     "data_invalid": 93,
+     "predictively_equivalent": 16,
+     "noise_correlated": 15,
+     "library_insufficient": 1
+    }
+   },
+   "full": {
+    "n": 1060,
+    "errors": 0,
+    "coverage": 1004,
+    "states": 330,
+    "kk_fail": 29,
+    "data_invalid": 93,
+    "state_counts": {
+     "parameters_not_identifiable": 387,
+     "ambiguous_selection": 330,
+     "topology_dependent": 196,
+     "data_invalid": 93,
+     "predictively_equivalent": 32,
+     "noise_correlated": 21,
+     "library_insufficient": 1
+    }
+   }
+  },
+  "corrosion-coatings": {
+   "quick": {
+    "n": 3059,
+    "errors": 0,
+    "coverage": 3058,
+    "states": 361,
+    "kk_fail": 1,
+    "data_invalid": 21,
+    "state_counts": {
+     "parameters_not_identifiable": 1989,
+     "topology_dependent": 643,
+     "ambiguous_selection": 361,
+     "predictively_equivalent": 33,
+     "data_invalid": 21,
+     "noise_correlated": 12
+    }
+   },
+   "full": {
+    "n": 3059,
+    "errors": 0,
+    "coverage": 3058,
+    "states": 252,
+    "kk_fail": 1,
+    "data_invalid": 21,
+    "state_counts": {
+     "parameters_not_identifiable": 2218,
+     "topology_dependent": 539,
+     "ambiguous_selection": 252,
+     "data_invalid": 21,
+     "predictively_equivalent": 19,
+     "noise_correlated": 10
+    }
+   }
+  },
+  "fuel-cells": {
+   "quick": {
+    "n": 98,
+    "errors": 0,
+    "coverage": 95,
+    "states": 7,
+    "kk_fail": 0,
+    "data_invalid": 0,
+    "state_counts": {
+     "parameters_not_identifiable": 56,
+     "topology_dependent": 18,
+     "noise_correlated": 9,
+     "ambiguous_selection": 7,
+     "predictively_equivalent": 5,
+     "library_insufficient": 3
+    }
+   },
+   "full": {
+    "n": 98,
+    "errors": 0,
+    "coverage": 95,
+    "states": 2,
+    "kk_fail": 0,
+    "data_invalid": 0,
+    "state_counts": {
+     "parameters_not_identifiable": 51,
+     "topology_dependent": 33,
+     "predictively_equivalent": 5,
+     "noise_correlated": 4,
+     "library_insufficient": 3,
+     "ambiguous_selection": 2
+    }
+   }
+  },
+  "materials-devices": {
+   "quick": {
+    "n": 1425,
+    "errors": 0,
+    "coverage": 1385,
+    "states": 740,
+    "kk_fail": 16,
+    "data_invalid": 165,
+    "state_counts": {
+     "stable_selection": 593,
+     "parameters_not_identifiable": 464,
+     "data_invalid": 165,
+     "ambiguous_selection": 147,
+     "topology_dependent": 26,
+     "predictively_equivalent": 21,
+     "library_insufficient": 5,
+     "noise_correlated": 4
+    }
+   },
+   "full": {
+    "n": 1425,
+    "errors": 0,
+    "coverage": 1391,
+    "states": 706,
+    "kk_fail": 16,
+    "data_invalid": 165,
+    "state_counts": {
+     "stable_selection": 576,
+     "parameters_not_identifiable": 527,
+     "data_invalid": 165,
+     "ambiguous_selection": 130,
+     "topology_dependent": 13,
+     "predictively_equivalent": 12,
+     "library_insufficient": 1,
+     "noise_correlated": 1
+    }
+   }
+  }
+ }
+}

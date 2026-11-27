@@ -3040,6 +3040,577 @@
       ]
     },
     {
+      "id": "R-SENS-TOP1-MIN",
+      "label": "S3R, fewest top-1 truths over the effective-fraction floor 0.1–0.4 and identifiability ratio 0.25–1.0",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.815,
+      "numerator": 163,
+      "denominator": 200,
+      "rate": 0.815,
+      "unit": "fraction",
+      "display": "163/200",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/top1_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-SENS-TOP1-MAX",
+      "label": "S3R, most top-1 truths over the effective-fraction floor 0.1–0.4 and identifiability ratio 0.25–1.0",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.815,
+      "numerator": 163,
+      "denominator": 200,
+      "rate": 0.815,
+      "unit": "fraction",
+      "display": "163/200",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/top1_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-SENS-PREC-MIN",
+      "label": "S3R, lowest share of correct commitments over the same constants",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9302325581395349,
+      "numerator": 80,
+      "denominator": 86,
+      "rate": 0.9302325581395349,
+      "unit": "fraction",
+      "display": "80/86",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/prec_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-SENS-PREC-MAX",
+      "label": "S3R, highest share of correct commitments over the same constants",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9397590361445783,
+      "numerator": 78,
+      "denominator": 83,
+      "rate": 0.9397590361445783,
+      "unit": "fraction",
+      "display": "78/83",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/prec_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-SENS-PARS2",
+      "label": "S3R, parsimony window 2, top-1 truth",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.76,
+      "numerator": 152,
+      "denominator": 200,
+      "rate": 0.76,
+      "unit": "fraction",
+      "display": "152/200",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/pars2"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-SENS-PARS16",
+      "label": "S3R, parsimony window 16, top-1 truth",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.825,
+      "numerator": 165,
+      "denominator": 200,
+      "rate": 0.825,
+      "unit": "fraction",
+      "display": "165/200",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/pars16"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-SENS-OOL",
+      "label": "S3R, out-of-library false certainty, largest over every variant",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.11538461538461539,
+      "numerator": 9,
+      "denominator": 78,
+      "rate": 0.11538461538461539,
+      "unit": "fraction",
+      "display": "9/78",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/sensitivity.json"
+        ],
+        "json_pointers": [
+          "/sens/ool_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7EQ",
+      "label": "Test-7 reports of the paper engine identical to the frozen opening, except timing",
+      "kind": "fraction",
+      "scope": "equivalence",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 726,
+      "denominator": 726,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "726/726",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/test7-diff.json"
+        ],
+        "json_pointers": [
+          "/t7eq/identical"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-VAL-PROD",
+      "label": "Measured corpus, DataInvalid at the production thresholds (re-evaluated)",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.16995196806188012,
+      "numerator": 5449,
+      "denominator": 32062,
+      "rate": 0.16995196806188012,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.165880374123725,
+        "high": 0.1741026409117906
+      },
+      "display": "17.0 % (5449/32 062)",
+      "display_ci": "17.0 % (5449/32 062); 95 % CI 16.6–17.4",
+      "source": {
+        "files": [
+          "paper/evidence/engine/validity-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/validity/prod"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-VAL-MIN",
+      "label": "Measured corpus, DataInvalid, lowest over the threshold grid",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.12728463601771567,
+      "numerator": 4081,
+      "denominator": 32062,
+      "rate": 0.12728463601771567,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.12368104527655299,
+        "high": 0.1309775286862528
+      },
+      "display": "12.7 % (4081/32 062)",
+      "display_ci": "12.7 % (4081/32 062); 95 % CI 12.4–13.1",
+      "source": {
+        "files": [
+          "paper/evidence/engine/validity-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/validity/min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-VAL-MAX",
+      "label": "Measured corpus, DataInvalid, highest over the threshold grid",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.2208533466408833,
+      "numerator": 7081,
+      "denominator": 32062,
+      "rate": 0.2208533466408833,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.21634632509025564,
+        "high": 0.22542725122498386
+      },
+      "display": "22.1 % (7081/32 062)",
+      "display_ci": "22.1 % (7081/32 062); 95 % CI 21.6–22.5",
+      "source": {
+        "files": [
+          "paper/evidence/engine/validity-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/validity/max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-VAL-KK20",
+      "label": "Measured corpus, Lin-KK failures with the threshold raised from 5 % to 20 %",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.07027010167799888,
+      "numerator": 2253,
+      "denominator": 32062,
+      "rate": 0.07027010167799888,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.06752347811599835,
+        "high": 0.07311968774672453
+      },
+      "display": "7.0 % (2253/32 062)",
+      "display_ci": "7.0 % (2253/32 062); 95 % CI 6.8–7.3",
+      "source": {
+        "files": [
+          "paper/evidence/engine/validity-sensitivity.json"
+        ],
+        "json_pointers": [
+          "/validity/kk20"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-QF-STATES-FULL",
+      "label": "Measured corpus, full mode, selection states",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3261805252323623,
+      "numerator": 10458,
+      "denominator": 32062,
+      "rate": 0.3261805252323623,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.32107000453568074,
+        "high": 0.3313326927609483
+      },
+      "display": "32.6 % (10 458/32 062)",
+      "display_ci": "32.6 % (10 458/32 062); 95 % CI 32.1–33.1",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/states_full"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-QF-STATES-QUICK",
+      "label": "Measured corpus, quick mode, selection states (same spectra)",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3275528663215021,
+      "numerator": 10502,
+      "denominator": 32062,
+      "rate": 0.3275528663215021,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.32243663779005793,
+        "high": 0.33271041287440684
+      },
+      "display": "32.8 % (10 502/32 062)",
+      "display_ci": "32.8 % (10 502/32 062); 95 % CI 32.2–33.3",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/states_quick"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-QF-COVERAGE-FULL",
+      "label": "Measured corpus, full mode, coverage",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8599900193375335,
+      "numerator": 27573,
+      "denominator": 32062,
+      "rate": 0.8599900193375335,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8561486653864266,
+        "high": 0.8637451203308365
+      },
+      "display": "86.0 % (27 573/32 062)",
+      "display_ci": "86.0 % (27 573/32 062); 95 % CI 85.6–86.4",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/coverage_full"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-QF-STATE-AGREE",
+      "label": "Measured corpus, same validity or selection state in quick and full mode",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8080905745118833,
+      "numerator": 25909,
+      "denominator": 32062,
+      "rate": 0.8080905745118833,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8037432328704623,
+        "high": 0.8123640982086511
+      },
+      "display": "80.8 % (25 909/32 062)",
+      "display_ci": "80.8 % (25 909/32 062); 95 % CI 80.4–81.2",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/state_agree"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-QF-RESOLVED-AGREE",
+      "label": "Measured corpus, same answer to whether a selection state is reached",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8977605888590855,
+      "numerator": 28784,
+      "denominator": 32062,
+      "rate": 0.8977605888590855,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8943965822639363,
+        "high": 0.9010292927362594
+      },
+      "display": "89.8 % (28 784/32 062)",
+      "display_ci": "89.8 % (28 784/32 062); 95 % CI 89.4–90.1",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/resolved_agree"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-QF-SELECTED-AGREE",
+      "label": "Measured corpus, same selected circuit where both modes reach a selection state",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.6683633073181767,
+      "numerator": 5909,
+      "denominator": 8841,
+      "rate": 0.6683633073181767,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.6584782934425396,
+        "high": 0.6781020753362731
+      },
+      "display": "66.8 % (5909/8841)",
+      "display_ci": "66.8 % (5909/8841); 95 % CI 65.8–67.8",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/selected_agree"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
       "id": "R-AW-T7C-LOW",
       "label": "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)",
       "kind": "scalar",

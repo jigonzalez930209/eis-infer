@@ -1,0 +1,230 @@
+{
+ "reserved_excluded_this_run": 718,
+ "all": {
+  "spectra": 32062,
+  "errors": 0,
+  "status": {
+   "Qualified": 15189,
+   "Rejected": 4489,
+   "Valid": 12384
+  },
+  "evidence_band": {
+   "Resolved": 19945,
+   "none": 2122,
+   "Ambiguous": 4449,
+   "Weak": 5546
+  },
+  "resolved_states": 10458,
+  "states": {
+   "parameters_not_identifiable": 11253,
+   "ambiguous_selection": 9213,
+   "data_invalid": 5612,
+   "topology_dependent": 2295,
+   "predictively_equivalent": 1734,
+   "stable_selection": 1245,
+   "noise_correlated": 471,
+   "library_insufficient": 239
+  },
+  "kk_fail": 2661,
+  "seconds": 1557981.0
+ },
+ "real": {
+  "spectra": 32062,
+  "errors": 0,
+  "status": {
+   "Qualified": 15189,
+   "Rejected": 4489,
+   "Valid": 12384
+  },
+  "evidence_band": {
+   "Resolved": 19945,
+   "none": 2122,
+   "Ambiguous": 4449,
+   "Weak": 5546
+  },
+  "resolved_states": 10458,
+  "states": {
+   "parameters_not_identifiable": 11253,
+   "ambiguous_selection": 9213,
+   "data_invalid": 5612,
+   "topology_dependent": 2295,
+   "predictively_equivalent": 1734,
+   "stable_selection": 1245,
+   "noise_correlated": 471,
+   "library_insufficient": 239
+  },
+  "kk_fail": 2661,
+  "seconds": 1557981.0
+ },
+ "synthetic": {
+  "spectra": 0,
+  "errors": 0,
+  "status": {},
+  "evidence_band": {},
+  "resolved_states": 0,
+  "states": {},
+  "kk_fail": 0,
+  "seconds": 0
+ },
+ "sector:batteries": {
+  "spectra": 25265,
+  "errors": 0,
+  "status": {
+   "Qualified": 10100,
+   "Valid": 10776,
+   "Rejected": 4389
+  },
+  "evidence_band": {
+   "Ambiguous": 3418,
+   "Resolved": 15441,
+   "Weak": 4350,
+   "none": 2056
+  },
+  "resolved_states": 9056,
+  "states": {
+   "ambiguous_selection": 8394,
+   "parameters_not_identifiable": 7555,
+   "data_invalid": 5034,
+   "predictively_equivalent": 1627,
+   "topology_dependent": 1336,
+   "stable_selection": 662,
+   "noise_correlated": 426,
+   "library_insufficient": 231
+  },
+  "kk_fail": 2614,
+  "seconds": 993680.0
+ },
+ "sector:biointerfaces-tissue": {
+  "spectra": 1155,
+  "errors": 0,
+  "status": {
+   "Qualified": 733,
+   "Valid": 416,
+   "Rejected": 6
+  },
+  "evidence_band": {
+   "Ambiguous": 263,
+   "Weak": 320,
+   "Resolved": 567,
+   "none": 5
+  },
+  "resolved_states": 112,
+  "states": {
+   "parameters_not_identifiable": 515,
+   "data_invalid": 299,
+   "topology_dependent": 178,
+   "ambiguous_selection": 105,
+   "predictively_equivalent": 39,
+   "noise_correlated": 9,
+   "stable_selection": 7,
+   "library_insufficient": 3
+  },
+  "kk_fail": 1,
+  "seconds": 41635.2
+ },
+ "sector:biosensors": {
+  "spectra": 1060,
+  "errors": 0,
+  "status": {
+   "Qualified": 431,
+   "Rejected": 56,
+   "Valid": 573
+  },
+  "evidence_band": {
+   "Resolved": 636,
+   "none": 21,
+   "Ambiguous": 218,
+   "Weak": 185
+  },
+  "resolved_states": 330,
+  "states": {
+   "parameters_not_identifiable": 387,
+   "ambiguous_selection": 330,
+   "topology_dependent": 196,
+   "data_invalid": 93,
+   "predictively_equivalent": 32,
+   "noise_correlated": 21,
+   "library_insufficient": 1
+  },
+  "kk_fail": 29,
+  "seconds": 43095.3
+ },
+ "sector:corrosion-coatings": {
+  "spectra": 3059,
+  "errors": 0,
+  "status": {
+   "Valid": 80,
+   "Qualified": 2978,
+   "Rejected": 1
+  },
+  "evidence_band": {
+   "Resolved": 2066,
+   "Weak": 590,
+   "Ambiguous": 403
+  },
+  "resolved_states": 252,
+  "states": {
+   "parameters_not_identifiable": 2218,
+   "topology_dependent": 539,
+   "ambiguous_selection": 252,
+   "data_invalid": 21,
+   "predictively_equivalent": 19,
+   "noise_correlated": 10
+  },
+  "kk_fail": 1,
+  "seconds": 135960.9
+ },
+ "sector:fuel-cells": {
+  "spectra": 98,
+  "errors": 0,
+  "status": {
+   "Qualified": 40,
+   "Valid": 55,
+   "Rejected": 3
+  },
+  "evidence_band": {
+   "Ambiguous": 8,
+   "Resolved": 72,
+   "Weak": 18
+  },
+  "resolved_states": 2,
+  "states": {
+   "parameters_not_identifiable": 51,
+   "topology_dependent": 33,
+   "predictively_equivalent": 5,
+   "noise_correlated": 4,
+   "library_insufficient": 3,
+   "ambiguous_selection": 2
+  },
+  "kk_fail": 0,
+  "seconds": 3833.1
+ },
+ "sector:materials-devices": {
+  "spectra": 1425,
+  "errors": 0,
+  "status": {
+   "Valid": 484,
+   "Qualified": 907,
+   "Rejected": 34
+  },
+  "evidence_band": {
+   "Resolved": 1163,
+   "Weak": 83,
+   "Ambiguous": 139,
+   "none": 40
+  },
+  "resolved_states": 706,
+  "states": {
+   "stable_selection": 576,
+   "parameters_not_identifiable": 527,
+   "data_invalid": 165,
+   "ambiguous_selection": 130,
+   "topology_dependent": 13,
+   "predictively_equivalent": 12,
+   "library_insufficient": 1,
+   "noise_correlated": 1
+  },
+  "kk_fail": 16,
+  "seconds": 339776.6
+ }
+}

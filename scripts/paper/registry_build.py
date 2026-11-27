@@ -128,6 +128,10 @@ CALIBRATED_SOURCES = {
     "riskcov": "paper/evidence/s3-replicate/risk-coverage.json",
     "e1sub": "paper/evidence/engine/e1_rows.json",
     "aicc": "paper/evidence/engine/e1_aicc_baseline.json",
+    "sens": "paper/evidence/s3-replicate/sensitivity.json",
+    "t7eq": "paper/evidence/equivalence/test7-diff.json",
+    "validity": "paper/evidence/engine/validity-sensitivity.json",
+    "qvf": "paper/evidence/equivalence/quick-vs-full.json",
 }
 REPLICATE = "replicate"
 
@@ -173,6 +177,24 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-E1X-AUTOEIS", "E1, circuits AutoEIS can express, AutoEIS exact topology", "external comparison", "/e1sub/autoeis", "fraction"),
     ("R-E1X-AUTOEIS-CLASS", "E1, circuits AutoEIS can express, AutoEIS class", "external comparison", "/e1sub/autoeis_class", "fraction"),
     ("R-E1-AICC", "E1, plain AICc over a fixed list fitted by impedance.py, exact topology", "external comparison", "/aicc/exact", "fraction"),
+    ("R-SENS-TOP1-MIN", "S3R, fewest top-1 truths over the effective-fraction floor 0.1–0.4 and identifiability ratio 0.25–1.0", REPLICATE, "/sens/top1_min", "fraction"),
+    ("R-SENS-TOP1-MAX", "S3R, most top-1 truths over the effective-fraction floor 0.1–0.4 and identifiability ratio 0.25–1.0", REPLICATE, "/sens/top1_max", "fraction"),
+    ("R-SENS-PREC-MIN", "S3R, lowest share of correct commitments over the same constants", REPLICATE, "/sens/prec_min", "fraction"),
+    ("R-SENS-PREC-MAX", "S3R, highest share of correct commitments over the same constants", REPLICATE, "/sens/prec_max", "fraction"),
+    ("R-SENS-PARS2", "S3R, parsimony window 2, top-1 truth", REPLICATE, "/sens/pars2", "fraction"),
+    ("R-SENS-PARS16", "S3R, parsimony window 16, top-1 truth", REPLICATE, "/sens/pars16", "fraction"),
+    ("R-SENS-OOL", "S3R, out-of-library false certainty, largest over every variant", REPLICATE, "/sens/ool_max", "fraction"),
+    ("R-T7EQ", "Test-7 reports of the paper engine identical to the frozen opening, except timing", "equivalence", "/t7eq/identical", "fraction"),
+    ("R-VAL-PROD", "Measured corpus, DataInvalid at the production thresholds (re-evaluated)", DESCRIPTIVE, "/validity/prod", "rate"),
+    ("R-VAL-MIN", "Measured corpus, DataInvalid, lowest over the threshold grid", DESCRIPTIVE, "/validity/min", "rate"),
+    ("R-VAL-MAX", "Measured corpus, DataInvalid, highest over the threshold grid", DESCRIPTIVE, "/validity/max", "rate"),
+    ("R-VAL-KK20", "Measured corpus, Lin-KK failures with the threshold raised from 5 % to 20 %", DESCRIPTIVE, "/validity/kk20", "rate"),
+    ("R-QF-STATES-FULL", "Measured corpus, full mode, selection states", DESCRIPTIVE, "/qvf/states_full", "rate"),
+    ("R-QF-STATES-QUICK", "Measured corpus, quick mode, selection states (same spectra)", DESCRIPTIVE, "/qvf/states_quick", "rate"),
+    ("R-QF-COVERAGE-FULL", "Measured corpus, full mode, coverage", DESCRIPTIVE, "/qvf/coverage_full", "rate"),
+    ("R-QF-STATE-AGREE", "Measured corpus, same validity or selection state in quick and full mode", DESCRIPTIVE, "/qvf/state_agree", "rate"),
+    ("R-QF-RESOLVED-AGREE", "Measured corpus, same answer to whether a selection state is reached", DESCRIPTIVE, "/qvf/resolved_agree", "rate"),
+    ("R-QF-SELECTED-AGREE", "Measured corpus, same selected circuit where both modes reach a selection state", DESCRIPTIVE, "/qvf/selected_agree", "rate"),
     ("R-AW-T7C-LOW", "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)", EXPLORATORY, "/window/t7_all_from_percent", "scalar", "{:.0f} %"),
 ]
 
@@ -221,6 +243,35 @@ def aicc_block() -> dict:
     return {"exact": _frac(summary["exact"], summary["n"])}
 
 
+def sens_block() -> dict:
+    v = _load("sens")["variants"]
+    core = [v[k]["endpoints"] for k in v if not k.startswith("parsimony")]
+    top1 = [(e["E1"]["candidate_top1_truth"], e["E1"]["population"]) for e in core]
+    prec = sorted(((e["E3"]["correct"], e["E3"]["resolved"]) for e in core), key=lambda t: t[0] / t[1])
+    e1 = lambda name: _frac(v[name]["endpoints"]["E1"]["candidate_top1_truth"], v[name]["endpoints"]["E1"]["population"])  # noqa: E731
+    ool = max(((x["endpoints"]["E4"]["resolved"], x["endpoints"]["E4"]["population"]) for x in v.values()))
+    return {"top1_min": _frac(*min(top1)), "top1_max": _frac(*max(top1)),
+            "prec_min": _frac(*prec[0]), "prec_max": _frac(*prec[-1]),
+            "pars2": e1("parsimony-2"), "pars16": e1("parsimony-16"), "ool_max": _frac(*ool)}
+
+
+def validity_block() -> dict:
+    d = _load("validity")
+    n = d["spectra"] - d["errors"]
+    grid = d["grid"]
+    return {"prod": _frac(d["reevaluated_at_production"], n), "min": _frac(min(g["invalid"] for g in grid), n),
+            "max": _frac(max(g["invalid"] for g in grid), n), "kk20": _frac(d["kk_fail_at"]["0.2"], n)}
+
+
+def qvf_block() -> dict:
+    d = _load("qvf")
+    n, a, t = d["paired"], d["agreement"], d["selection_state_transitions"]
+    return {"states_full": _frac(d["full"]["states"], n), "states_quick": _frac(d["quick"]["states"], n),
+            "coverage_full": _frac(d["full"]["coverage"], n), "state_agree": _frac(a["state"], n),
+            "resolved_agree": _frac(t["quick_and_full"] + t["neither"], n),
+            "selected_agree": _frac(a["selected_when_both_states"], t["quick_and_full"])}
+
+
 def calibrated_document() -> dict:
     """Numerator/denominator pairs of the declared-accuracy evidence."""
     window = json.loads((ROOT / CALIBRATED_SOURCES["window"]).read_text(encoding="utf-8"))
@@ -258,6 +309,10 @@ def calibrated_document() -> dict:
         "riskcov": riskcov_block(),
         "e1sub": e1sub_block(),
         "aicc": aicc_block(),
+        "sens": sens_block(),
+        "t7eq": {"identical": _frac(_load("t7eq")["reports"] - len(_load("t7eq")["differing_reports"]), _load("t7eq")["reports"])},
+        "validity": validity_block(),
+        "qvf": qvf_block(),
         "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
                    for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},
     }

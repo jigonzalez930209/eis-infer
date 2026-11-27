@@ -1,0 +1,439 @@
+{
+ "binary_sha256": "ed3fdea1121aec9d206af82ad39eb9911e19116f99400559f87665c0e2486209",
+ "spectra": 32062,
+ "errors": 0,
+ "engine_invalid": 5449,
+ "reevaluated_at_production": 5449,
+ "kk_fail": 2661,
+ "sweep_drift": 4986,
+ "both": 2198,
+ "kk_fail_at": {
+  "0.05": 2661,
+  "0.075": 2645,
+  "0.1": 2611,
+  "0.15": 2465,
+  "0.2": 2253
+ },
+ "grid": [
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 7.5,
+   "drift_beta": 0.0125,
+   "invalid": 7081,
+   "rate": 0.2208533466408833
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 7.5,
+   "drift_beta": 0.025,
+   "invalid": 5815,
+   "rate": 0.18136735075790655
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 7.5,
+   "drift_beta": 0.05,
+   "invalid": 5518,
+   "rate": 0.17210404840621296
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 15.0,
+   "drift_beta": 0.0125,
+   "invalid": 6536,
+   "rate": 0.2038550308776745
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 15.0,
+   "drift_beta": 0.025,
+   "invalid": 5449,
+   "rate": 0.16995196806188012
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 15.0,
+   "drift_beta": 0.05,
+   "invalid": 5170,
+   "rate": 0.16125007797392552
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 30.0,
+   "drift_beta": 0.0125,
+   "invalid": 5499,
+   "rate": 0.17151144657226625
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 30.0,
+   "drift_beta": 0.025,
+   "invalid": 4714,
+   "rate": 0.14702763395920404
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 30.0,
+   "drift_beta": 0.05,
+   "invalid": 4463,
+   "rate": 0.13919905183706568
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 60.0,
+   "drift_beta": 0.0125,
+   "invalid": 4721,
+   "rate": 0.1472459609506581
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 60.0,
+   "drift_beta": 0.025,
+   "invalid": 4396,
+   "rate": 0.13710935063314827
+  },
+  {
+   "conditional_rms": 0.05,
+   "drift_f": 60.0,
+   "drift_beta": 0.05,
+   "invalid": 4191,
+   "rate": 0.13071548874056516
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 7.5,
+   "drift_beta": 0.0125,
+   "invalid": 7080,
+   "rate": 0.22082215707067557
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 7.5,
+   "drift_beta": 0.025,
+   "invalid": 5814,
+   "rate": 0.18133616118769882
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 7.5,
+   "drift_beta": 0.05,
+   "invalid": 5517,
+   "rate": 0.17207285883600523
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 15.0,
+   "drift_beta": 0.0125,
+   "invalid": 6535,
+   "rate": 0.20382384130746678
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 15.0,
+   "drift_beta": 0.025,
+   "invalid": 5448,
+   "rate": 0.1699207784916724
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 15.0,
+   "drift_beta": 0.05,
+   "invalid": 5169,
+   "rate": 0.16121888840371779
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 30.0,
+   "drift_beta": 0.0125,
+   "invalid": 5498,
+   "rate": 0.17148025700205852
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 30.0,
+   "drift_beta": 0.025,
+   "invalid": 4713,
+   "rate": 0.1469964443889963
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 30.0,
+   "drift_beta": 0.05,
+   "invalid": 4462,
+   "rate": 0.13916786226685796
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 60.0,
+   "drift_beta": 0.0125,
+   "invalid": 4720,
+   "rate": 0.1472147713804504
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 60.0,
+   "drift_beta": 0.025,
+   "invalid": 4395,
+   "rate": 0.13707816106294055
+  },
+  {
+   "conditional_rms": 0.075,
+   "drift_f": 60.0,
+   "drift_beta": 0.05,
+   "invalid": 4190,
+   "rate": 0.13068429917035743
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 7.5,
+   "drift_beta": 0.0125,
+   "invalid": 7080,
+   "rate": 0.22082215707067557
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 7.5,
+   "drift_beta": 0.025,
+   "invalid": 5814,
+   "rate": 0.18133616118769882
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 7.5,
+   "drift_beta": 0.05,
+   "invalid": 5517,
+   "rate": 0.17207285883600523
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 15.0,
+   "drift_beta": 0.0125,
+   "invalid": 6535,
+   "rate": 0.20382384130746678
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 15.0,
+   "drift_beta": 0.025,
+   "invalid": 5448,
+   "rate": 0.1699207784916724
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 15.0,
+   "drift_beta": 0.05,
+   "invalid": 5169,
+   "rate": 0.16121888840371779
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 30.0,
+   "drift_beta": 0.0125,
+   "invalid": 5498,
+   "rate": 0.17148025700205852
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 30.0,
+   "drift_beta": 0.025,
+   "invalid": 4713,
+   "rate": 0.1469964443889963
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 30.0,
+   "drift_beta": 0.05,
+   "invalid": 4462,
+   "rate": 0.13916786226685796
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 60.0,
+   "drift_beta": 0.0125,
+   "invalid": 4720,
+   "rate": 0.1472147713804504
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 60.0,
+   "drift_beta": 0.025,
+   "invalid": 4395,
+   "rate": 0.13707816106294055
+  },
+  {
+   "conditional_rms": 0.1,
+   "drift_f": 60.0,
+   "drift_beta": 0.05,
+   "invalid": 4190,
+   "rate": 0.13068429917035743
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 7.5,
+   "drift_beta": 0.0125,
+   "invalid": 7054,
+   "rate": 0.22001122824527478
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 7.5,
+   "drift_beta": 0.025,
+   "invalid": 5788,
+   "rate": 0.18052523236229806
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 7.5,
+   "drift_beta": 0.05,
+   "invalid": 5491,
+   "rate": 0.17126193001060444
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 15.0,
+   "drift_beta": 0.0125,
+   "invalid": 6509,
+   "rate": 0.203012912482066
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 15.0,
+   "drift_beta": 0.025,
+   "invalid": 5422,
+   "rate": 0.1691098496662716
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 15.0,
+   "drift_beta": 0.05,
+   "invalid": 5143,
+   "rate": 0.16040795957831702
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 30.0,
+   "drift_beta": 0.0125,
+   "invalid": 5472,
+   "rate": 0.17066932817665773
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 30.0,
+   "drift_beta": 0.025,
+   "invalid": 4687,
+   "rate": 0.14618551556359555
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 30.0,
+   "drift_beta": 0.05,
+   "invalid": 4436,
+   "rate": 0.13835693344145716
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 60.0,
+   "drift_beta": 0.0125,
+   "invalid": 4694,
+   "rate": 0.1464038425550496
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 60.0,
+   "drift_beta": 0.025,
+   "invalid": 4369,
+   "rate": 0.13626723223753975
+  },
+  {
+   "conditional_rms": 0.15,
+   "drift_f": 60.0,
+   "drift_beta": 0.05,
+   "invalid": 4164,
+   "rate": 0.12987337034495663
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 7.5,
+   "drift_beta": 0.0125,
+   "invalid": 6979,
+   "rate": 0.2176720104796956
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 7.5,
+   "drift_beta": 0.025,
+   "invalid": 5713,
+   "rate": 0.17818601459671884
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 7.5,
+   "drift_beta": 0.05,
+   "invalid": 5416,
+   "rate": 0.16892271224502525
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 15.0,
+   "drift_beta": 0.0125,
+   "invalid": 6429,
+   "rate": 0.20051774686544818
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 15.0,
+   "drift_beta": 0.025,
+   "invalid": 5342,
+   "rate": 0.1666146840496538
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 15.0,
+   "drift_beta": 0.05,
+   "invalid": 5063,
+   "rate": 0.15791279396169922
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 30.0,
+   "drift_beta": 0.0125,
+   "invalid": 5391,
+   "rate": 0.1681429729898322
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 30.0,
+   "drift_beta": 0.025,
+   "invalid": 4606,
+   "rate": 0.14365916037677
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 30.0,
+   "drift_beta": 0.05,
+   "invalid": 4355,
+   "rate": 0.13583057825463166
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 60.0,
+   "drift_beta": 0.0125,
+   "invalid": 4611,
+   "rate": 0.14381510822780863
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 60.0,
+   "drift_beta": 0.025,
+   "invalid": 4286,
+   "rate": 0.1336784979102988
+  },
+  {
+   "conditional_rms": 0.2,
+   "drift_f": 60.0,
+   "drift_beta": 0.05,
+   "invalid": 4081,
+   "rate": 0.12728463601771567
+  }
+ ]
+}

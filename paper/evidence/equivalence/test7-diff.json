@@ -1,0 +1,30 @@
+{
+ "binary_sha256": "ed3fdea1121aec9d206af82ad39eb9911e19116f99400559f87665c0e2486209",
+ "frozen_run": "/home/alukard/eis-dev-work/test7-open",
+ "args": [
+  "--mode",
+  "full",
+  "--multistarts",
+  "1024",
+  "--artifacts",
+  "report"
+ ],
+ "seeds": [
+  42,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "spectra": 33,
+ "reports": 726,
+ "identical_except_timing": true,
+ "differing_reports": [],
+ "differing_fields": {}
+}
