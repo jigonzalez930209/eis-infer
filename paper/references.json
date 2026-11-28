@@ -307,6 +307,17 @@
       "doi": "10.1080/01621459.1927.10502953"
     },
     {
+      "key": "gasper2022nrel",
+      "authors": "P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida",
+      "title": "Predicting battery capacity from impedance at varying temperature and state of charge using machine learning",
+      "venue": "Cell Reports Physical Science",
+      "volume": "3",
+      "pages": "101184",
+      "year": "2022",
+      "doi": "10.1016/j.xcrp.2022.101184",
+      "url": "https://github.com/NREL/battery_capacity_from_eis"
+    },
+    {
       "key": "mustafa2024",
       "authors": "H. Mustafa, C. Bourelly, M. Vitelli, F. Milano, M. Molinara, and L. Ferrigno",
       "title": "SoC estimation on Li-ion batteries: a new EIS-based dataset for data-driven applications",
@@ -337,15 +348,11 @@
       "doi": "10.17632/g7ncmhrcrz.2"
     },
     {
-      "key": "gasper2022nrel",
-      "authors": "P. Gasper, A. Schiek, K. Smith, Y. Shimonishi, and S. Yoshida",
-      "title": "Predicting battery capacity from impedance at varying temperature and state of charge using machine learning",
-      "venue": "Cell Reports Physical Science",
-      "volume": "3",
-      "pages": "101184",
-      "year": "2022",
-      "doi": "10.1016/j.xcrp.2022.101184",
-      "url": "https://github.com/NREL/battery_capacity_from_eis"
+      "key": "gamry_udc4",
+      "authors": "Gamry Instruments",
+      "title": "Universal Dummy Cell 4 operator's manual",
+      "venue": "Gamry Instruments, Warminster, PA",
+      "year": "2023"
     },
     {
       "key": "beaunier1976",
@@ -558,13 +565,6 @@
       "venue": "Zenodo",
       "year": "2026",
       "doi": "10.5281/zenodo.23259842"
-    },
-    {
-      "key": "gamry_udc4",
-      "authors": "Gamry Instruments",
-      "title": "Universal Dummy Cell 4 operator's manual",
-      "venue": "Gamry Instruments, Warminster, PA",
-      "year": "2023"
     }
   ]
 }

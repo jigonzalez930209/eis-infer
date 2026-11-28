@@ -26,7 +26,7 @@
 
 - [x] Every result in the body text is a registry token resolved from `paper/evidence/engine/summary.json` and, for the calibrated reanalysis and the declared-accuracy rules, `paper/evidence/accuracy-window/` (`scripts/paper/registry_build.py`, `registry_tokens.py --check`); numbers written out (abstract, conclusions, highlights, cover letter, Tables S5 and S8–S11) were checked against the registry and the evidence (`paper/audits/REVIEW_AUDIT.md`).
 - [x] One engine, `be536a4` (binary SHA-256 `b98b82ce…f8e3`); its default configuration reproduces every full-corpus report of build `1dda2ea`, which ran the prospective evaluations. The analyses of Section S10 ran on a rebuild of the same source (`ed5a615e…55f6`).
-- [x] Development and prospective sets labelled in Table 3; only the laboratory dummy cells and the reserved partition are prospective.
+- [x] Development and prospective sets labelled in Table 2; only the laboratory dummy cells and the reserved partition are prospective.
 - [x] Laboratory acceptance criteria of the protocol (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated and noise-floor reanalyses are labelled post hoc and exploratory.
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
 - [x] Robustness analyses in Section S10 (factor of the noise-floor rule, S3 replicate, risk and coverage, AutoEIS subset, plain-AICc baseline); known weaknesses in `paper/audits/WEAKNESSES.md`.

@@ -64,7 +64,7 @@ def figure2_accuracy() -> None:
         letter(fig, ax_a, "A")
 
         ax_b = fig.add_axes((0.14, 0.40, 0.83, 0.19))
-        labels_b = ["selection states\ncorrect (S3)", "selection states on\nout-of-library (S3)"]
+        labels_b = ["commitments\ncorrect (S3)", "commitments on\nout-of-library (S3)"]
         bars(ax_b, labels_b, [fs["S3"]["resolved_correct"], fs["S3"]["out_of_library_false_certainty"]], ENGINE,
              width=0.45)
         ax_b.set_xticks(range(2), labels_b)
@@ -127,8 +127,8 @@ def figure3_test7() -> None:
 
 def figure4_reserved() -> None:
     shift = SUMMARY["reserved"]["measured"]["shift"]
-    names = [("R1_coverage", "coverage"), ("R2_selection_state", "selection states"),
-             ("R3_kk_fail", "Lin-KK failures"), ("R3_data_invalid", "DataInvalid")]
+    names = [("R1_coverage", "coverage"), ("R2_selection_state", "commitments"),
+             ("R3_kk_fail", "Kramers–Kronig\nfailures"), ("R3_data_invalid", "rejected\nmeasurements")]
     with plt.rc_context(JES_STYLE):
         fig = jes_figure(5.0)
         ax = fig.add_axes((0.30, 0.20, 0.65, 0.72))
@@ -212,9 +212,9 @@ def figure1_steps() -> None:
             ("1  Check the measurement", "de-embedding (eq. 3, if calibrated); Lin-KK, drift", "full spectrum", base.GREEN),
             ("2  Generate candidates", "library, DRT, enumeration, neighbourhood", "fit band", base.DEFAULT),
             ("3  Fit and certify", "1 024 starts, eq. 1", "fit band", base.DEFAULT),
-            ("4  Rank and select", "AICc, eqs. 2 and 4; parsimony, accuracy", "fit band", base.DEFAULT),
-            ("5  Test the competitors", "support set, seeds, identifiability", "support set", base.PURPLE),
-            ("6  Report", "selected circuit, five best, validity state", "report", base.VERMILION),
+            ("4  Rank and select", "AICc, eqs. 2 and 4; parsimony; accuracy", "fit band", base.DEFAULT),
+            ("5  Test the competitors", "agreement across seeds, identifiability", "competing circuits", base.PURPLE),
+            ("6  Report", "selected circuit, five best, commitment or reason", "report", base.VERMILION),
         )
         height, gap, top = 0.78, 0.25, 6.3
         for index, (title, detail, scope, color) in enumerate(steps):
