@@ -20,7 +20,7 @@ networks and sessions that did not exist when the rule was set:
   select the built class on new laboratory networks?
 * does it commit to any wrong network, including on networks with inductive,
   constant-phase and diffusive elements, where the rule may hide real
-  structure (objection 2 of `paper/audits/REVIEWER_OBJECTIONS.md`)?
+  structure (weakness 2 of `paper/audits/WEAKNESSES.md`)?
 * do the two selections, at the default accuracy and at the rule's accuracy,
   agree, and is the agreement informative of correctness?
 

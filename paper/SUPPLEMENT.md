@@ -279,6 +279,19 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 **Scope of the policy.** At the default 0.3 % the all-candidates scope is inactive, and 20 spectra of S3 gave identical selections with and without the flag (`paper/evidence/equivalence/s3_scope_guard.json`). On model-generated spectra a declared accuracy of a few per cent hides structure those spectra contain by construction: on M9 panel a at 12 %, the top-1 truth fell from {{R-M9A-TOP1}} to 71/240 (`m9_negative_control.json`), and under the noise-floor rule, which declares 1–3 % (median 2 %) on these spectra, the top-1 truth was {{R-M9N-A-TOP1}} and {{R-M9N-B-TOP1}} in the two panels against {{R-M9A-TOP1}} and {{R-M9B-TOP1}} by default, while the truth stayed among the five best in 214/240 and 220/240 (`paper/evidence/accuracy-window/m9-noise-rule.json`). The development sets, the reserved partition and the full corpus were analysed without the policy.
 
+**Blind test on public measured networks (test 8P).** The noise-floor rule was tested, unchanged, on public measured networks that no engine run had seen. The protocol (`paper/protocols/test-8-public/PROTOCOL.md`), with the sources and their published checksums, the ground truth read from the documentation, the gates and the analysis script (`scripts/paper/test8_public.py`), was committed to the public repository (commit `0f4bfbf`) before any file was downloaded; the converted spectra were frozen by SHA-256 (commit `62aa36e`) before any run, and the result was committed once (commit `fb81e2a`). Two deviations, both recorded before any result was read (`DEVIATIONS.md`): the passive networks of [@aouichak2026passive], the only public measurements of networks with inductors, were excluded because their sweep is linear (eight points below 1 MHz), and the test was restricted to groups A (resistor–capacitor networks) and D (diffusion), because no public measured data exist for inductor networks in the electrochemical band or for a characterised constant-phase element. The sample: {{R-T8P-UDC}} sweeps of the Randles section of a Gamry Universal Dummy Cell 4 (200 Ω in series with 3.01 kΩ ∥ 1 µF [@gamry_udc4]) measured with a Gamry 1010E from 1 MHz to 0.1 Hz in two Faraday cages, galvanostatic and potentiostatic, at several amplitudes and grounding configurations [@gulyas2026artefacts]; two discrete networks `Rs-(R1∥C1)` and `Rs-(R1∥C1)-(R2∥C2)` with measured components and three equimolar ferri/ferrocyanide cells (10, 15 and 20 mM) measured from 100 kHz to 10 Hz with an AD5941-based analyser [@zarkasi2026electrocore]. Runs: full mode, seed 42, no calibration, default configuration and the rule.
+
+**Table S12. Test 8P (rule runs; default configuration in brackets).**
+
+| question | population | result | gate |
+| --- | --- | --- | --- |
+| Q1 built class selected | {{R-T8P-G}} RC sweeps | {{R-T8P-Q1}} [{{R-T8P-DEF-Q1}}]; Wilson lower bound {{R-T8P-Q1-LOW}} | lower bound ≥ 0.70: passed |
+| Q2 built class among the five best | {{R-T8P-G}} RC sweeps | {{R-T8P-Q2}} | ≥ 90 %: passed |
+| Q3 wrong commitments | {{R-T8P-N}} spectra | {{R-T8P-Q3}} [{{R-T8P-DEF-Q3}}] | ≤ 1: passed |
+| Q5 Warburg element selected | 3 ferri/ferrocyanide spectra | {{R-T8P-Q5}} [{{R-T8P-DEF-Q5}}] | every spectrum: failed |
+
+The test failed on Q5. The Lin-KK residual of the ferri/ferrocyanide spectra set the declared accuracy at {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, at which the diffusion tail above 10 Hz is not resolved: the rule selected a single or double arc with a series inductance or abstained (`LibraryInsufficient`). With the rule the engine reached a selection state on {{R-T8P-COMMIT}} spectra; on the others the selected circuit was the built one, reported with its competitors. At the default accuracy, the misses on the dummy cell were a constant-phase element in place of the capacitor or a second arc.
+
 ## S8. Full-corpus pass
 
 Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus] (141 893 spectra) was analysed once in quick mode without uncertainty analysis (`scripts/benchmark/corpus_run.py`); model-generated spectra (the synthetic sector and the three BatteryDEV datasets) ran with `--instrument-accuracy=0`. No run failed. On the 32 062 spectra of measured datasets, coverage was {{R-CORPUS-COVERAGE}}, selection states {{R-CORPUS-STATES}}, Lin-KK failures {{R-CORPUS-KK}} and `DataInvalid` 17.5 %. On the 28 319 BatteryDEV spectra, which carry no measurement noise, coverage was 99.9 % and selection states 23.8 %; the synthetic sector (81 512 spectra) mostly ends in `LibraryInsufficient`, because a spectrum without noise is accepted only when a candidate reproduces it exactly. The per-sector and per-dataset counts are in `paper/evidence/engine/corpus_summary.json`. The measured spectra were analysed again in full mode (1 024 starts, otherwise the same flags); Section S10 compares the two passes.
@@ -296,6 +309,7 @@ Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus
 | declared-accuracy sweep, chain-floor and noise-floor rules | `scripts/paper/accuracy_window.py` | `paper/evidence/accuracy-window/summary.json` |
 | noise-floor rule on M9 | `scripts/paper/accuracy_noise_m9.py` | `paper/evidence/accuracy-window/m9-noise-rule.json` |
 | scope of the all-candidates flag | `eis bench --accuracy-all-candidates` | `paper/evidence/equivalence/` |
+| test 8P, blind test on public measured networks | `scripts/paper/test8_public_ingest.py`, `test8_public.py` | `datasets/banks/test8-public/`, `paper/evidence/test-8-public/result.json` |
 | reserved partition | `scripts/benchmark/corpus_run.py --reserved-only`, `e3_reserved.py` | `paper/evidence/reserved-e3/` |
 | full corpus | `scripts/benchmark/corpus_run.py` | `corpus.json`, `corpus_summary.json` |
 | factor of the noise-floor rule | `scripts/paper/accuracy_factor.py` | `paper/evidence/accuracy-window/factor-sensitivity.json` |
@@ -310,7 +324,7 @@ Every non-reserved spectrum of the normalised public corpus [@gonzalez2026corpus
 
 ## S10. Robustness analyses
 
-These analyses answer the objections listed in `paper/audits/REVIEWER_OBJECTIONS.md`; none changes the engine or its configuration.
+None of these analyses changes the engine or its configuration.
 
 **Factor of the noise-floor rule** (`scripts/paper/accuracy_factor.py`, `paper/evidence/accuracy-window/factor-sensitivity.json`). The rule $a = \max(1\,\%, k\,\varepsilon_{KK})$ was rerun at $k$ = 1.5, 2, 2.5, 3, 4, 5 and 7 on every dummy-cell spectrum. On the calibrated laboratory cells the built class was selected in at least {{R-FK-CAL-MIN}} spectra at every $k$ from 2 to 7, so the result does not hinge on $k = 3$. With $k$ chosen on the other networks and scored on the network left out (most class matches, then fewest wrong commitments, then the smallest $k$), the built class was selected in {{R-FK-CAL-LONO}} calibrated and {{R-FK-RAW-LONO}} uncalibrated spectra. The networks with inductors are the exception: wrong commitments fall to {{R-FK-LC-K4-FALSE}} only at $k = 4$, so the rule is not established for them.
 

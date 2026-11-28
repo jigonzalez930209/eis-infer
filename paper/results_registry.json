@@ -3611,6 +3611,369 @@
       ]
     },
     {
+      "id": "R-T8P-N",
+      "label": "Test 8P, spectra analysed (groups A and D)",
+      "kind": "count",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 393,
+      "unit": "count",
+      "display": "393",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-G",
+      "label": "Test 8P, gated RC spectra (group A)",
+      "kind": "count",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 390,
+      "unit": "count",
+      "display": "390",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/g"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-Q1",
+      "label": "Test 8P, noise-floor rule, built class selected, group A",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 390,
+      "denominator": 390,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "390/390",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/q1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-Q1-LOW",
+      "label": "Test 8P, noise-floor rule, Wilson 95 % lower bound of Q1",
+      "kind": "scalar",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9902461795357764,
+      "unit": "",
+      "display": "0.990",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/q1_low"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-Q2",
+      "label": "Test 8P, noise-floor rule, built class among the five best, group A",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 390,
+      "denominator": 390,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "390/390",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/q2"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-Q3",
+      "label": "Test 8P, noise-floor rule, wrong commitments, groups A and D",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 393,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/393",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/q3"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-Q5",
+      "label": "Test 8P, noise-floor rule, Warburg element selected, ferri/ferrocyanide spectra",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/3",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/q5"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-COMMIT",
+      "label": "Test 8P, noise-floor rule, spectra with a selection state",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.04834605597964377,
+      "numerator": 19,
+      "denominator": 393,
+      "rate": 0.04834605597964377,
+      "unit": "fraction",
+      "display": "19/393",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-UDC",
+      "label": "Test 8P, noise-floor rule, built class selected, Gamry UDC4 spectra",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 388,
+      "denominator": 388,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "388/388",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/udc"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-DEF-Q1",
+      "label": "Test 8P, default configuration, built class selected, group A",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8564102564102564,
+      "numerator": 334,
+      "denominator": 390,
+      "rate": 0.8564102564102564,
+      "unit": "fraction",
+      "display": "334/390",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/def_q1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-DEF-Q3",
+      "label": "Test 8P, default configuration, wrong commitments, groups A and D",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.01272264631043257,
+      "numerator": 5,
+      "denominator": 393,
+      "rate": 0.01272264631043257,
+      "unit": "fraction",
+      "display": "5/393",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/def_q3"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-DEF-Q5",
+      "label": "Test 8P, default configuration, Warburg element selected, ferri/ferrocyanide spectra",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3333333333333333,
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333333333333333,
+      "unit": "fraction",
+      "display": "1/3",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/def_q5"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-RULE-MIN",
+      "label": "Test 8P, smallest declared accuracy of the rule on the ferri/ferrocyanide spectra (%)",
+      "kind": "scalar",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 18.147399399959113,
+      "unit": "",
+      "display": "18 %",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/d_level_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-T8P-RULE-MAX",
+      "label": "Test 8P, largest declared accuracy of the rule on the ferri/ferrocyanide spectra (%)",
+      "kind": "scalar",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 43.15804171640438,
+      "unit": "",
+      "display": "43 %",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/d_level_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
       "id": "R-AW-T7C-LOW",
       "label": "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)",
       "kind": "scalar",

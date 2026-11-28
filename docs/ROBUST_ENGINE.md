@@ -2,7 +2,7 @@
 
 **Status:** working branch `robust-calibration`, started 2026-11-23. This is the
 document of record for the final-engine work. The development repository is an
-archive; the release will be a clean single commit. The reviewer sees the paper,
+archive; the release will be a clean single commit. The reader sees the paper,
 the supplement, the final code and the benchmark — not the audit trail.
 
 ## 1. What we are trying to close

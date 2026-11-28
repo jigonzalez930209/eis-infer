@@ -1,6 +1,6 @@
 # Reproduction capsule
 
-The capsule lets a reviewer check that the engine builds and produces the
+The capsule lets a reader check that the engine builds and produces the
 expected report artefacts without the author's machine.
 
 ## Smoke test

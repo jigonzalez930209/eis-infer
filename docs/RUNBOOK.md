@@ -1,7 +1,7 @@
 # Runbook
 
 **Status:** public release  
-**Scope:** the commands a reader or reviewer needs. The detailed protocol is
+**Scope:** the commands a reader needs. The detailed protocol is
 in `docs/REPRODUCIBILITY.md`; the method is in `docs/METHOD.md`.
 
 ## 1. Quick start

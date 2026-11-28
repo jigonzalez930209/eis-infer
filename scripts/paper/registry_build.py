@@ -132,7 +132,9 @@ CALIBRATED_SOURCES = {
     "t7eq": "paper/evidence/equivalence/test7-diff.json",
     "validity": "paper/evidence/engine/validity-sensitivity.json",
     "qvf": "paper/evidence/equivalence/quick-vs-full.json",
+    "t8p": "paper/evidence/test-8-public/result.json",
 }
+BLIND = "blind external"
 REPLICATE = "replicate"
 
 
@@ -195,6 +197,20 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-QF-STATE-AGREE", "Measured corpus, same validity or selection state in quick and full mode", DESCRIPTIVE, "/qvf/state_agree", "rate"),
     ("R-QF-RESOLVED-AGREE", "Measured corpus, same answer to whether a selection state is reached", DESCRIPTIVE, "/qvf/resolved_agree", "rate"),
     ("R-QF-SELECTED-AGREE", "Measured corpus, same selected circuit where both modes reach a selection state", DESCRIPTIVE, "/qvf/selected_agree", "rate"),
+    ("R-T8P-N", "Test 8P, spectra analysed (groups A and D)", BLIND, "/t8p/n", "count"),
+    ("R-T8P-G", "Test 8P, gated RC spectra (group A)", BLIND, "/t8p/g", "count"),
+    ("R-T8P-Q1", "Test 8P, noise-floor rule, built class selected, group A", BLIND, "/t8p/q1", "fraction"),
+    ("R-T8P-Q1-LOW", "Test 8P, noise-floor rule, Wilson 95 % lower bound of Q1", BLIND, "/t8p/q1_low", "scalar", "{:.3f}"),
+    ("R-T8P-Q2", "Test 8P, noise-floor rule, built class among the five best, group A", BLIND, "/t8p/q2", "fraction"),
+    ("R-T8P-Q3", "Test 8P, noise-floor rule, wrong commitments, groups A and D", BLIND, "/t8p/q3", "fraction"),
+    ("R-T8P-Q5", "Test 8P, noise-floor rule, Warburg element selected, ferri/ferrocyanide spectra", BLIND, "/t8p/q5", "fraction"),
+    ("R-T8P-COMMIT", "Test 8P, noise-floor rule, spectra with a selection state", BLIND, "/t8p/committed", "fraction"),
+    ("R-T8P-UDC", "Test 8P, noise-floor rule, built class selected, Gamry UDC4 spectra", BLIND, "/t8p/udc", "fraction"),
+    ("R-T8P-DEF-Q1", "Test 8P, default configuration, built class selected, group A", BLIND, "/t8p/def_q1", "fraction"),
+    ("R-T8P-DEF-Q3", "Test 8P, default configuration, wrong commitments, groups A and D", BLIND, "/t8p/def_q3", "fraction"),
+    ("R-T8P-DEF-Q5", "Test 8P, default configuration, Warburg element selected, ferri/ferrocyanide spectra", BLIND, "/t8p/def_q5", "fraction"),
+    ("R-T8P-RULE-MIN", "Test 8P, smallest declared accuracy of the rule on the ferri/ferrocyanide spectra (%)", BLIND, "/t8p/d_level_min", "scalar", "{:.0f} %"),
+    ("R-T8P-RULE-MAX", "Test 8P, largest declared accuracy of the rule on the ferri/ferrocyanide spectra (%)", BLIND, "/t8p/d_level_max", "scalar", "{:.0f} %"),
     ("R-AW-T7C-LOW", "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)", EXPLORATORY, "/window/t7_all_from_percent", "scalar", "{:.0f} %"),
 ]
 
@@ -272,6 +288,19 @@ def qvf_block() -> dict:
             "selected_agree": _frac(a["selected_when_both_states"], t["quick_and_full"])}
 
 
+def t8p_block() -> dict:
+    d = _load("t8p")
+    r, f = d["rule_runs"], d["default_runs"]
+    levels = [100 * row["rule_level"] for row in d["rows"] if row["group"] == "D"]
+    udc = d["by_source"]["rule"]["P1"]
+    return {"n": d["n"], "g": r["G"], "q1": _frac(r["Q1"]["k"], r["Q1"]["n"]), "q1_low": r["Q1"]["wilson_lower"],
+            "q2": _frac(r["Q2"]["k"], r["Q2"]["n"]), "q3": _frac(r["Q3"]["wrong"], r["Q3"]["n"]),
+            "q5": _frac(r["Q5"]["k"], r["Q5"]["n"]), "committed": _frac(r["committed"], d["n"]),
+            "udc": _frac(udc["class"], udc["n"]), "def_q1": _frac(f["Q1"]["k"], f["Q1"]["n"]),
+            "def_q3": _frac(f["Q3"]["wrong"], f["Q3"]["n"]), "def_q5": _frac(f["Q5"]["k"], f["Q5"]["n"]),
+            "d_level_min": min(levels), "d_level_max": max(levels)}
+
+
 def calibrated_document() -> dict:
     """Numerator/denominator pairs of the declared-accuracy evidence."""
     window = json.loads((ROOT / CALIBRATED_SOURCES["window"]).read_text(encoding="utf-8"))
@@ -313,6 +342,7 @@ def calibrated_document() -> dict:
         "t7eq": {"identical": _frac(_load("t7eq")["reports"] - len(_load("t7eq")["differing_reports"]), _load("t7eq")["reports"])},
         "validity": validity_block(),
         "qvf": qvf_block(),
+        "t8p": t8p_block(),
         "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
                    for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},
     }

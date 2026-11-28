@@ -1,4 +1,4 @@
-# Auditoría de revisión — 2026-11-25
+# Auditoría interna — 2026-11-25
 
 Alcance: `paper/MANUSCRIPT.md`, `paper/SUPPLEMENT.md`, `paper/results_registry.json`,
 la evidencia de `paper/evidence/`, las figuras de `paper/figures/jes/`, el resumen

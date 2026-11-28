@@ -479,7 +479,7 @@ The abstract has 195 words. The claim boundary is `docs/LIMITATIONS.md` and
 # Runbook
 
 **Status:** public release  
-**Scope:** the commands a reader or reviewer needs. The detailed protocol is
+**Scope:** the commands a reader needs. The detailed protocol is
 in `docs/REPRODUCIBILITY.md`; the method is in `docs/METHOD.md`.
 
 ## 1. Quick start
@@ -16710,7 +16710,7 @@ The commands are in `reproduction/README.md`; the full verification is
 
 # Reproduction capsule
 
-The capsule lets a reviewer check that the engine builds and produces the
+The capsule lets a reader check that the engine builds and produces the
 expected report artefacts without the author's machine.
 
 ## Smoke test

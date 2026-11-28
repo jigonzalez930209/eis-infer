@@ -31,7 +31,7 @@ Branch `robust-calibration`. Engine of the paper: `be536a4` (binary SHA-256
 - The 33/33 reanalysis is presented as post hoc in the abstract, highlights,
   conclusions and cover letter; the rule is a hypothesis for test 8.
 
-## Robustness analyses (supplement S10, `paper/audits/REVIEWER_OBJECTIONS.md`)
+## Robustness analyses (supplement S10, `paper/audits/WEAKNESSES.md`)
 
 - Factor of the noise-floor rule: 33/33 calibrated at every k from 2 to 7
   and leaving each network out; LC networks: wrong commitments 3 at k = 3,
@@ -55,6 +55,14 @@ Branch `robust-calibration`. Engine of the paper: `be536a4` (binary SHA-256
     32.6 % vs 32.8 % quick; circuit agreement 66.8 % where both commit
     (`scripts/paper/quick_vs_full.py`; rows in
     `paper/evidence/equivalence/quick-vs-full/rows/*.csv.gz`).
+
+## Test 8P (2026-11-28)
+
+Blind test of the noise-floor rule on public measured networks, registered
+before download (`paper/protocols/test-8-public/`, commits `0f4bfbf` →
+`62aa36e` → `fb81e2a`): RC class 390/390, 0 wrong commitments, Warburg 0/3 on
+the ferri/ferrocyanide cells (fails Q5). Inductor and CPE networks have no
+public data; they stay with the laboratory test 8. Supplement S7, Table S12.
 
 ## Pending
 

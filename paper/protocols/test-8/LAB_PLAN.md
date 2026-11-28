@@ -1,19 +1,19 @@
 # Test 8 — laboratory plan
 
-Lab work for objections 1, 2, 8, 9 and 11 of
-`paper/audits/REVIEWER_OBJECTIONS.md`. The items under "before the
+Lab work for weaknesses 1, 2, 8, 9 and 11 of
+`paper/audits/WEAKNESSES.md`. The items under "before the
 deposit" do not touch the test-8 sample and can be done now.
 
 ## Before the deposit (independent of test 8)
 
-1. **Discarded standards of test 7 (objection 8).** Measure the 11.4 Ω and
+1. **Discarded standards of test 7 (weakness 8).** Measure the 11.4 Ω and
    100.6 Ω resistors used in test 7 with the LCR meter at 100 Hz, 1 kHz and
    10 kHz, and with a four-wire DMM in DC. Record in
    `paper/evidence/calibration/standards-lcr.csv` (`standard, nominal_ohm,
    dc_ohm, lcr_100hz, lcr_1khz, lcr_10khz, meter, date`). If the measured
    values explain the 11.8 % and 2.85 % errors of Table S10, the exclusion is
    justified by data; if not, the exclusion is reported as a limitation.
-2. **Components of test 7 (objection 9).** Re-measure every component of
+2. **Components of test 7 (weakness 9).** Re-measure every component of
    N1–N9 with the LCR meter and add the values to `components.csv` of test 7
    as a new column, without changing the recorded values.
 3. **Metadata of test 7.** Fill in what can still be recovered: amplitude,
