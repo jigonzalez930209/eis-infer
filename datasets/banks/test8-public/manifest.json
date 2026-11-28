@@ -1,0 +1,24 @@
+{
+ "protocol": "paper/protocols/test-8-public/PROTOCOL.md",
+ "sources": {
+  "P1": {
+   "doi": "10.5281/zenodo.24483084",
+   "md5": "9beff7ba6d48d554183d0f7a76049f8f"
+  },
+  "P2": {
+   "doi": "10.5281/zenodo.23259842",
+   "md5": "05f372aa5a13ab48a069bf5c0c765116"
+  },
+  "P3": {
+   "doi": "10.5281/zenodo.22973936",
+   "md5": "03d9ea5cd36ac40955a7baa618c55a95"
+  }
+ },
+ "spectra": 393,
+ "by_source_group": {
+  "P1/A": 388,
+  "P3/A": 2,
+  "P3/D": 3
+ },
+ "excluded": 351
+}
