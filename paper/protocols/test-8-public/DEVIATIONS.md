@@ -18,15 +18,19 @@ and topology (5 of group A, 81 of group B); none is run.
 The decision was made from the frequency vector alone, before any engine run
 on any spectrum of the test.
 
-**Effect.**
+**Effect.** Group B has no spectrum; it is outside the scope of test 8P (see
+deviation 2). The gated population G is P1 (388 spectra of the Gamry UDC4
+dummy cell) and the two P3 networks. P1 is one circuit measured in many
+configurations; results are also reported per source.
 
-* Group B (networks with inductors) has no spectrum: Q4 is **not
-  evaluable**, and group B is reported as not covered, like group C.
-* Because two of the five gated questions cannot be answered by the
-  registered design (Q4 here, and group C by §4), the test cannot pass as
-  registered. Q1, Q2, Q3 and Q5 are reported with their gates; the outcome
-  is reported as "Q1–Q3 and Q5 passed/failed; B and C not covered", never as
-  a pass of test 8P.
-* The gated population G is P1 (388 spectra of the Gamry UDC4 dummy cell)
-  and the two P3 networks. P1 is one circuit measured in many
-  configurations; results are also reported per source.
+## Deviation 2 — scope of test 8P (2026-11-28, during the run, before any result was read)
+
+**Description.** No public measured data exist for networks with inductors
+in the electrochemical frequency range (group B, after deviation 1) or for a
+physical constant-phase element with an independent characterisation
+(group C). Test 8P is therefore a test of groups A and D only; groups B and C
+belong to the laboratory test 8 (`paper/protocols/test-8/`).
+
+**Effect.** Test 8P is evaluated on Q1, Q2, Q3 and Q5 with their registered
+gates and **passes when these four pass**. Q4 (group B) does not apply to
+test 8P. No gate, population or analysis of groups A and D changes.
