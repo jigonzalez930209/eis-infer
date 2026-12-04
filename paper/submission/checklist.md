@@ -31,7 +31,7 @@
 - [x] Development and prospective sets labelled in Table 2; only the laboratory dummy cells and the reserved partition are prospective.
 - [x] Laboratory acceptance criteria of the protocol (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated and noise-floor reanalyses are labelled post hoc and exploratory.
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
-- [x] Robustness analyses in Section S10 (factor of the noise-floor rule, S3 replicate, risk and coverage, AutoEIS subset, plain-AICc baseline); known weaknesses in `paper/audits/WEAKNESSES.md`.
+- [x] Robustness analyses in Section S10 (factor of the noise-floor rule, S3 replicate, risk and coverage, AutoEIS subset, plain-AICc baseline); known weaknesses in `paper/audits/WEAKNESSES.md` and the plan for the hardest ones in `paper/audits/ROADMAP.md`.
 - [x] Figures 1–6 generated from the evidence at 8.2 cm (`scripts/paper/jes_figures.py`); graphical abstract from the same evidence.
 - [x] ECS template: title of at most 15 words, abstract of at most 200 words, headings Introduction, Experimental, Results, Discussion, Conclusions; supplementary material cited as Sections, Tables and Figures S; no Bode and Nyquist plots of the same data.
 - [ ] Track changes and comments removed.

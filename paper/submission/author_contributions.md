@@ -7,7 +7,7 @@
 | # | author | affiliation | role |
 | --- | --- | --- | --- |
 | 1 | José Iván González | 1, 2 | first and corresponding author (jigonzalez930209@gmail.com) |
-| 2 | Romina Carballo, PhD | 1, 2 | |
+| 2 | Romina Carballo | 1, 2 | |
 | 3 | María Celina Bonetto | 1, 2 | |
 | 4 | Santiago Sobral | 2 | |
 | 5 | Eduardo Mayo Yanes | none listed, at the author's request | |
