@@ -15,7 +15,7 @@ Every result comes from one engine (source commit `be536a4`, binary SHA-256 `b98
 | certified fit | admissible, with finite parameters and none at a bound; an internal check, not a physical validation |
 | support set | the certified candidates within ΔAICc 4 of the best, the selected one included; they compete with the selection and assign no probability |
 | validity state | the first check of Table S3 that holds: a reason not to commit to a single circuit |
-| selection state (a commitment in the manuscript) | no validity check holds (`StableSelection`, `AmbiguousSelection` or `NoConsensus` in the report, by agreement across seeds); a commitment to one circuit under the declared library and error model, not an identified mechanism |
+| selection state (a commitment in the manuscript) | no validity check holds; a commitment to one circuit under the declared library and error model, not an identified mechanism. `StableSelection`: the ranked circuits (the support set, when the declared accuracy simplified the selection) share the structural class of the selected one, and over several seeds the same circuit is selected in at least 80 % of the runs. `AmbiguousSelection`: circuits of another structural class remain among the ranked ones, or the modal circuit is selected in 50–80 % of the runs. `NoConsensus`: no circuit is selected in half of the runs. All three count as commitments; the manuscript reports the stable share separately |
 | coverage | the share of spectra with a report (status not `Rejected`) |
 | class match | on dummy cells, the built network accepted with a series inductance (leads) and a constant-phase element in place of a capacitor (lossy capacitor), up to a response-equivalent form |
 | time-constant class (E1) | number of parallel groups, distributed elements and series capacitive elements, with a series inductance noted |
@@ -63,7 +63,7 @@ The support window of 4 is set on S3 so that out-of-library false certainty stay
 
 **Measurement checks.** Lin-KK is evaluated on the full spectrum; a runs test on its residual signs separates structure from noise, and a residual above the pass limit with random-looking signs ($z > -1.96$) is a conditional pass. A violation confined to one edge leaves the consistent band (at least two thirds of the points and two decades) to be fitted. A regressor $t_k \hat Z_k$ ($t_k$ the sweep position) detects drift (F > 15 and a change above 2.5 %). A spectrum is noise-free when its Lin-KK residual is below $10^{-5}$, or when it has at least 20 points and a residual below $6 \times 10^{-4}$ and below 0.4 times that of the half-size ladder.
 
-**Profile check.** Each parameter of every admissible model within ΔAICc 8 (at most five) is fixed at half and at twice its value and the others are refitted; it is identifiable when both refits exceed $RSS + 3.84\,RSS/(2N-k)$, with the nominal $2N$ observations (a permissive choice). A side that would leave the parameter's box is evaluated at the box edge; a side clamped onto the fitted value and a failed refit count as not determined.
+**Profile check.** Each parameter of every admissible model within ΔAICc 8 (at most five) is fixed at half and at twice its value and the others are refitted; it is identifiable when both refits exceed $RSS + 3.84\,RSS/(2N-k)$, with the nominal $2N$ observations (a permissive choice). The threshold does not apply the correlation factor $\hat c$ of equation (2); with correlated residuals it would rise by $\hat c$, so the check calls more parameters determined than a correlation-aware threshold would. A side that would leave the parameter's box is evaluated at the box edge; a side clamped onto the fitted value and a failed refit count as not determined.
 
 **Element impedances** ($\omega = 2\pi f$; capacitive arcs have $Z'' < 0$): $R$; $1/(j\omega C)$; $j\omega L$; CPE $1/(Q(j\omega)^n)$ with $0 < n \le 1$; Warburg $(1 - j)\,\sigma/\sqrt{\omega}$; finite Warburg open (Wo) $R\coth(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$ and short (Ws) $R\tanh(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$; Gerischer $R/\sqrt{1 + j\omega\tau}$. Five generalized distributed elements are implemented but opt-in and unused here.
 
@@ -132,11 +132,32 @@ AutoEIS 0.0.44 ran its documented step-by-step workflow: evolutionary circuit ge
 | M9 panel b | 20 | 20 / 19 / 20 | 11 / 0 / 3 |
 | total | 80 | 80 / 77 / 80 | 49 / 3 / 17 |
 
+The exact topology is the canonical form of the circuit, so a constant-phase element in place of a capacitor is a miss. AutoEIS generates constant-phase elements rather than capacitors; counting that substitution as a match, the exact circuit was named in {{R-E1-AUTOEIS-CPE}} by AutoEIS and {{R-E1-ENGINE-CPE}} by EIS-Infer. Table S5b gives the selections of both tools on the simplest generating circuits of the sample, as written by each tool; a dash is a spectrum for which AutoEIS returned no circuit.
+
+**Table S5b. Selections on the one- and two-arc circuits of E1.**
+
+| set | generating circuit | EIS-Infer | AutoEIS |
+| --- | --- | --- | --- |
+| S3 | `R0-p(R1,C1)` | `R0-p(R1,C1)` | `p(R1,CPE2)-R3` |
+| S3 | `R0-p(R1,C1)` | `R0-p(R1,C1)` | – |
+| S3 | `R0-p(R1,CPE1)` | `R0-p(R1,CPE1)` | `CPE1-p(R2,CPE3)-R4` |
+| S3 | `R0-p(R1,CPE1)` | `R0-p(R1,CPE1)` | `R1-p(CPE2,R3)` |
+| S3 | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,C1)-p(R2,C2)` | – |
+| S3 | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,C1)-p(R2,C2)` | `p(R1,CPE2)-R3` |
+| S3 | `R0-p(R1,CPE1)-p(R2,CPE2)` | `R0-p(R1,CPE1)-p(R2,CPE2)` | – |
+| S3 | `R0-p(R1,CPE1)-p(R2,CPE2)` | `R0-p(R1,CPE1)-p(R2,CPE2)` | – |
+| M9 a | `R0-p(R1,C1)` | `R0-p(R1,C1)` | `R1-p(R2-CPE3,p(CPE4,R5))` |
+| M9 a | `R0-p(R1,C1)` | `R0-p(R1,C1)` | `p(R1,CPE2)-R3` |
+| M9 a | `R0-p(R1,CPE1)` | `R0-p(R1,CPE1)` | `p(R1,CPE2)-R3` |
+| M9 a | `R0-p(R1,CPE1)` | `R0-p(R1,CPE1)` | `R1-p(R2,p(CPE3,R4))` |
+| M9 a | `R0-p(R1,CPE1)-p(R2,CPE2)` | `R0-p(R1,CPE1)-p(R2,CPE2)` | `CPE1-p(R2,CPE3)-R4` |
+| M9 a | `R0-p(R1,CPE1)-p(R2,CPE2)` | `R0-p(R1,CPE1)-p(R2,CPE2)` | `L1-R2-p(R3,p(R4,CPE5))` |
+
 ## S6. Reserved partition
 
-The partition (`paper/protocols/reserved/RESERVED.csv`) holds 798 spectra of 31 datasets, at most 40 per dataset in the order of SHA-256 of a salt, the dataset and the identifier, excluding every spectrum named in a test, a development set or a campaign (`scripts/benchmark/reserved.py`). The evaluation plan (`paper/protocols/reserved/EVALUATION.md`) was fixed before any engine ran on the partition. The development control takes the first 40 non-reserved spectra of each dataset in file order. Results by dataset are in `paper/evidence/reserved-e3/results.json`; the script is `scripts/benchmark/e3_reserved.py`.
+The partition (`paper/protocols/reserved/RESERVED.csv`) holds 798 spectra of 31 datasets, at most 40 per dataset in the order of SHA-256 of a salt, the dataset and the identifier, excluding every spectrum named in a test, a development set or a campaign (`scripts/benchmark/reserved.py`). The evaluation plan (`paper/protocols/reserved/EVALUATION.md`) was fixed before any engine ran on the partition. The development control takes the first 40 non-reserved spectra of each dataset in file order. Unlike the reserved spectra, it is not a hashed draw, so where a dataset is stored in the order of its experimental conditions, the control samples the first conditions only. Results by dataset are in `paper/evidence/reserved-e3/results.json`; the script is `scripts/benchmark/e3_reserved.py`.
 
-On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of selection states was 22.5 % in the reserved spectra and 41.3 % in the control (difference −18.8 points, 95 % CI −32.2 to −4.3), beyond the 10-point limit that the plan names as a sign of tuning to the seen spectra. The control's 40 labeled spectra all belong to the simplest family (`L-R-RCPE`), while the reserved 40 span nine families; on the homogeneous unlabeled dataset the shares were 9 of 40 (reserved) and 11 of 40 (control).
+On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of selection states was 22.5 % in the reserved spectra and 41.3 % in the control (difference −18.8 points, 95 % CI −32.2 to −4.3), beyond the 10-point limit that the plan names as a sign of tuning to the seen spectra: the plan's criterion is not met on these datasets. The control's 40 labeled spectra all belong to the simplest family (`L-R-RCPE`), while the reserved 40 span nine families; on the homogeneous unlabeled dataset the shares were 9 of 40 (reserved) and 11 of 40 (control). The explanation was found after the run; a later evaluation should draw the control by the same hash as the reserved spectra. Among the measured datasets (Table S6), the shares of selection states differ by up to 48 points within one dataset (`zhu-zenodo`, 19 against 0 of 40; `single-dispersion`, 24 against 40), in opposite directions; the pooled comparison of the manuscript hides these differences, and the file-order control cannot separate them from the conditions sampled.
 
 **Table S6. Reserved partition and development control by dataset.** Coverage and selection states, reserved / control, for the 26 datasets with a development control (789 reserved spectra). The 9 reserved spectra of the five datasets without one (`carbon-microelectrode-eis` 1, `corrosion-bayesian` 3, `impedance-mixed` 3, `microneedle-eis` 1, `thermo-electrochemical-cell` 1) enter no comparison.
 
@@ -171,7 +192,7 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 ## S7. Laboratory dummy cells
 
-**Protocol and seal.** The protocol (`paper/protocols/test-7/PROTOCOL.md`) fixed the networks, the gated population, the criteria Q1–Q4, the run configuration (11 seeds, full mode, 1 024 starts, no split; the seed-42 run is primary) and the analysis code (`scripts/test7/lab.py`). The freeze (commit `afeb446`) recorded the SHA-256 of all 78 source files, the importer and the analysis code and imported the bank; the binding (`0905fab`) recorded the binary; the single opening (`2fdd4a0`) wrote the results. The seal is light: these commits are in our repository and were not deposited with a third party before the opening. The metadata (`datasets/20261119/metadata.csv`, `components.csv`) were transcribed from the laboratory record by `scripts/test7/write_metadata.py`; fields not recorded by the laboratory are written `not recorded`.
+**Protocol and seal.** The protocol (`paper/protocols/test-7/PROTOCOL.md`) fixed the networks, the gated population, the criteria Q1–Q4, the run configuration (11 seeds, full mode, 1 024 starts, no split; the seed-42 run is primary) and the analysis code (`scripts/test7/lab.py`). The freeze (commit `afeb446`) recorded the SHA-256 of all 78 source files, the importer and the analysis code and imported the bank; the binding (`0905fab`) recorded the binary; the single opening (`2fdd4a0`) wrote the results. The seal is light: these commits are in our repository and were not deposited with a third party before the opening. The metadata (`datasets/20261119/metadata.csv`, `components.csv`) were transcribed from the laboratory record by `scripts/test7/write_metadata.py`; fields not recorded by the laboratory are written `not recorded`. The excitation amplitude, written `not recorded` there, is stored in the technique parameters of every TEQ4Z export (the value after the start and end frequencies): 50 mV rms in all 51 files of the bank, open circuit and standards included. The metadata files are part of the frozen bank and are left unchanged.
 
 **Table S7. Laboratory dummy cells (three sweeps each).**
 
@@ -188,6 +209,8 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 | N9 | `R0-p(R1,C1)-p(R2,C2)` | 28.9 Ω + 3 276 Ω ‖ 1 µF + 3 298 Ω ‖ 10 nF | secondary |
 | N1_1 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | secondary |
 | N1_2 | `R0-C1` | 9.94 kΩ, 1.017 µF | secondary |
+
+N1_1 and N1_2 are networks of their own, not replicates of N1; they keep the names of their laboratory files.
 
 **Acceptance criteria.** Q1 (class match in at least 75 % of the gated spectra), Q2 (built class among the five best in at least 90 %), Q3 and Q4 were fixed by the protocol before the opening. The prospective run fails Q1 ({{R-T7-Q1}}) and Q2 ({{R-T7-Q2}}) and passes Q3 ({{R-T7-Q3}}) and Q4 ({{R-T7-Q4}}). The protocol and its results file are kept unchanged.
 
@@ -229,7 +252,7 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 | N9 | 2 | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,C1)-p(R2,C2)` | yes | yes | `topology_dependent` | yes |
 | N9 | 3 | `R0-p(R1,C1)-p(R2,C2)` | `R0-p(R1,CPE1)-p(R2,C2)` | yes | yes | `predictively_equivalent` | yes |
 
-**Measurement chain.** The open circuit and five resistors measured alone characterize the leads and the instrument (Table S9). The resistors deviate from their values by 0.7–12 % in abs(Z) and by up to 12° in phase at the band edges, far more than the declared accuracy of 0.3 %; this is the scale of the structure the selected circuits add to the simplest networks.
+**Measurement chain.** The open circuit and five resistors measured alone characterize the leads and the instrument (Table S9). The 1 kΩ, 9.97 kΩ and 99.7 kΩ resistors deviate from their values by 0.7–5.8 % in abs(Z) and by up to 12° in phase at the band edges, far more than the declared accuracy of 0.3 %; this is the scale of the structure the selected circuits add to the simplest networks. The 11.4 Ω and 100.6 Ω resistors deviate by up to 12 % and 2.9 %, mostly a constant offset of their value (see the calibration below).
 
 **Table S9. Measurement chain, raw deviations of the open circuit and the resistors.**
 
@@ -291,7 +314,7 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 | Q4 wrong commitments on networks with inductors | none (excluded: linear sweep) | not evaluated | none: no spectra |
 | Q5 Warburg element selected | 3 ferri/ferrocyanide spectra | {{R-T8P-Q5}} [{{R-T8P-DEF-Q5}}] | every spectrum: failed |
 
-The test failed on Q5. The Lin-KK residual of the ferri/ferrocyanide spectra set the declared accuracy at {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, at which the diffusion tail above 10 Hz is not resolved: the rule selected a single or double arc with a series inductance or abstained (`LibraryInsufficient`). With the rule the engine reached a selection state on {{R-T8P-COMMIT}} spectra; on the other resistor–capacitor spectra the selected circuit was the built one, reported with its competitors. At the default accuracy, the misses on the dummy cell were a constant-phase element in place of the capacitor or a second arc.
+The test failed on Q5. The Lin-KK residual of the ferri/ferrocyanide spectra, {{R-T8P-FERRI-KK-MIN}} to {{R-T8P-FERRI-KK-MAX}}, set the declared accuracy at {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, at which the diffusion tail above 10 Hz is not resolved: the rule selected a single or double arc with a series inductance or abstained (`LibraryInsufficient`). With the rule the engine reached a selection state on {{R-T8P-COMMIT}} spectra; on the other resistor–capacitor spectra the selected circuit was the built one, reported with its competitors. At the default accuracy, the misses on the dummy cell were a constant-phase element in place of the capacitor or a second arc. Three features narrow Q1: {{R-T8P-UDC}} of the RC sweeps are of a single device, so the sweeps are not independent cells and the Wilson bound overstates the evidence; in {{R-T8P-FLOOR}} RC sweeps the rule declared its 1 % minimum, so Q1 tests that minimum more than the factor of three; and Q1 scores the selected circuit, on which the engine committed in {{R-T8P-COMMIT}} spectra.
 
 ## S8. Full-corpus pass
 

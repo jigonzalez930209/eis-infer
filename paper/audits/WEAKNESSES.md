@@ -12,6 +12,7 @@ Estado (2026-11-25):
 - Debilidad 17 hecha: con umbrales de Lin-KK 5–20 %, F 7.5–60 y deriva 1.25–5 %, `DataInvalid` va de 12.7 % a 22.1 %; la proporción depende sobre todo de la regla de deriva. Los 163 restantes del 17.5 % son rechazos del control de calidad (`paper/evidence/engine/validity-sensitivity.json`).
 - Test 8P (2026-11-28, ciego, datos públicos registrados antes de descargar): regla sin cambios, clase construida en 390/390 barridos RC, 0 compromisos equivocados; falla Q5 (Warburg 0/3 en ferri/ferrocianuro, exactitud declarada 18–43 %). Inductores y CPE no tienen datos públicos: quedan para el test 8 de laboratorio (S7, Tabla S12).
 - P4/P5: protocolos en `paper/protocols/test-8/`; requieren laboratorio.
+- Revisión final de texto (2026-12-04): 33/33 marcado post hoc en highlights y resumen gráfico y fuera del abstract; test 8P acotado (388 barridos de un solo equipo, 278/390 en el mínimo del 1 %, 19/393 compromisos); compromisos estables reportados aparte (1185 de 10 502 en el corpus medido) y dependencia del optimizador como límite; AutoEIS con CPE en lugar de C (6/80), ejemplos en la Tabla S5b y línea base AICc (60/80) en el texto principal; control de reservados por orden de archivo y desvío de BatteryDEV como incumplimiento del plan; regla de piso de ruido descrita como precisión, no exactitud; amplitud de 50 mV rms leída de las exportaciones TEQ4Z; 12 % de |Z| corregido a 6 % (estándares de 1 kΩ a 99.7 kΩ).
 
 ## Debilidades mayores (las más graves)
 

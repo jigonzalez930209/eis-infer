@@ -16,8 +16,9 @@ deposit" do not touch the test-8 sample and can be done now.
 2. **Components of test 7 (weakness 9).** Re-measure every component of
    N1–N9 with the LCR meter and add the values to `components.csv` of test 7
    as a new column, without changing the recorded values.
-3. **Metadata of test 7.** Fill in what can still be recovered: amplitude,
-   cable lengths, cage, firmware, room temperature.
+3. **Metadata of test 7.** Fill in what can still be recovered: cable
+   lengths, cage, firmware, room temperature. The amplitude is recovered:
+   50 mV rms, read from the technique parameters of every TEQ4Z export.
 
 ## Test 8 sessions
 
