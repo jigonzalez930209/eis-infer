@@ -16,4 +16,4 @@ that support it, and the scope of the evidence. Values are in
 | The accuracy policy is for measured spectra, not model-generated ones | `paper/evidence/equivalence/m9_negative_control.json`, `s3_scope_guard.json` | development | supported |
 | On unseen measured spectra the engine behaves as on development spectra of the same datasets | `R-RES-COVERAGE-SHIFT`, `R-RES-STATES-SHIFT`, `R-RES-KK-SHIFT`, `R-RES-INVALID-SHIFT`; `paper/protocols/reserved/` | prospective | supported |
 | The default configuration of the reported engine reproduces build `1dda2ea`, which ran the prospective evaluations | `paper/evidence/equivalence/corpus-diff.json` (141 893 spectra, identical except run times) | full corpus | supported |
-| No claim of mechanism or structural identifiability | Introduction, Implications and limitations | framing | disclosed |
+| No claim of mechanism or structural identifiability | Introduction, Discussion | framing | disclosed |

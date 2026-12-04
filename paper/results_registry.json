@@ -544,7 +544,7 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -733,7 +733,7 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -3868,6 +3868,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },

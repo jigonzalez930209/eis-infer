@@ -101,6 +101,8 @@ CAS = {
     "Biometrika": "Biometrika",
     "Philosophical Transactions of the Royal Society of London, Series A": "Philos. Trans. R. Soc. London, Ser. A",
     "Bioinformatics": "Bioinformatics",
+    "Journal of Electroanalytical Chemistry": "J. Electroanal. Chem.",
+    "IEEE Transactions on Information Theory": "IEEE Trans. Inf. Theory",
     "The Annals of Statistics": "Ann. Stat.",
     "Surface Technology": "Surf. Technol.",
 }
