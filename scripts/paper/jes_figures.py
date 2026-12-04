@@ -109,7 +109,7 @@ def figure3_test7() -> None:
     order = ["N1", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N9", "N1_1", "N1_2"]
     frozen = [dict(population=r["population"], key=r["replicate"], top1=r["top1_class"], top5=r["top5_class"],
                    state=r["state"]) for r in TEST7["rows"]]
-    built = {r["population"]: cdc(r["constructed"]) for r in TEST7["rows"]}
+    built = {r["population"]: r["constructed"] for r in TEST7["rows"]}
     truth = {r["id"]: r["population"] for r in TEST7_TRUTH}
     calibrated = [dict(population=truth[r["id"]], key=r["id"], top1=r["chain_rule"]["class"],
                        top5=r["chain_rule"]["top5"], state=r["chain_rule"]["state"])
@@ -129,7 +129,7 @@ def figure3_test7() -> None:
                     ax.text(x, y - 0.42, STATE_SHORT.get(row["state"], row["state"][:3]), ha="center",
                             va="center", fontsize=7, color=base.INK)
             ax.axvline(4.5, color=base.GREY, lw=0.6, ls=":")
-            ticks = [f"{built[n]}  {n}" for n in order] if index else [""] * len(order)
+            ticks = order if index else [""] * len(order)
             ax.set_xticks(range(len(order)), ticks, rotation=90 if index else 0)
             ax.set_yticks(range(3), ["sweep 1", "sweep 2", "sweep 3"])
             ax.set_ylim(-0.75, 2.5)
@@ -138,18 +138,24 @@ def figure3_test7() -> None:
             ax.text(7.5, 2.35, "secondary", ha="center", fontsize=7)
             ax.set_title(title, fontsize=7, loc="left")
             letter(fig, ax, label)
-        key = fig.add_axes((0.0, 0.0, 1.0, 0.13))
+        key = fig.add_axes((0.0, 0.0, 1.0, 0.205))
         key.axis("off")
         key.set_xlim(0, 10)
         key.set_ylim(0, 1)
         for x, face, edge, text in ((0.3, ENGINE, ENGINE, "built class selected"),
                                     (3.5, "white", ENGINE, "among the five best"),
                                     (6.7, "white", base.GREY, "neither")):
-            key.scatter(x, 0.83, s=30, marker="s", facecolor=face, edgecolor=edge, linewidth=0.9, clip_on=False)
-            key.text(x + 0.25, 0.83, text, fontsize=7, va="center")
-        for y, text in ((0.56, "sel commitment · PNI a parameter not determined"),
-                        (0.37, "PE competitors predict equally · TD competitors differ in which"),
-                        (0.18, "parameters are determined")):
+            key.scatter(x, 0.9, s=30, marker="s", facecolor=face, edgecolor=edge, linewidth=0.9, clip_on=False)
+            key.text(x + 0.25, 0.9, text, fontsize=7, va="center")
+        circuits = {}
+        for n in order:
+            circuits.setdefault(built[n], []).append(n)
+        lines = [f"{c}: {', '.join(ns)}" for c, ns in circuits.items()]
+        legend_lines = ["built circuits: " + " · ".join(lines[:2]), " · ".join(lines[2:]),
+                        "sel commitment · PNI a parameter not determined",
+                        "PE competitors predict equally · TD competitors differ in which",
+                        "parameters are determined"]
+        for y, text in zip((0.73, 0.59, 0.41, 0.27, 0.13), legend_lines):
             key.text(0.15, y, text, fontsize=7, va="center")
         jes_save(fig, "figure3")
 
@@ -159,6 +165,7 @@ LAB_BANK = ROOT / "datasets/banks/dummy-lab-test7"
 COMPONENTS = {c["label"]: c for c in json.loads((LAB_BANK / "components.json").read_text(encoding="utf-8"))}
 UNITS = {"ohm": 1.0, "kohm": 1e3, "uF": 1e-6, "nF": 1e-9}
 CHAIN_EXAMPLE = "N5_S1_14-Pot_Z"
+CHAIN_ROW = next(r for r in TEST7["rows"] if r["id"] == CHAIN_EXAMPLE)
 STANDARDS = (("N0_con_11.4ohms", "N0.R11.4"), ("N0_con_100.6ohms", "N0.R100.6"), ("N0_con_1000ohms", "N0.R1000"),
              ("N0_con_9.97Kohms", "N0.R9.97K"), ("N0_con_99.7Kohms", "N0.R99.7K"))
 
@@ -219,12 +226,14 @@ def figure4_chain() -> None:
         ax_a, ax_b, ax_c, ax_d = [fig.add_axes(b) for b in boxes]
         for ax, dev in ((ax_a, mag_dev), (ax_b, ph_dev)):
             ax.plot(grid, [dev(z, built(f)) for z, f in zip(fitted, grid)], color=OTHER, lw=0.9, ls="--",
-                    label="selected by default, LR(RQ)(RQ)")
+                    label="selected by default,\n" + CHAIN_ROW["selected"])
             ax.scatter(freq, [dev(z, built(f)) for z, f in zip(measured, freq)], s=8, facecolor="white",
                        edgecolor=base.INK, linewidth=0.6, label="measured", zorder=3)
             ax.scatter(freq, [dev(z, built(f)) for z, f in zip(corrected, freq)], s=6, color=ENGINE,
                        label="corrected for the chain", zorder=4)
         ax_a.set_ylabel("|Z|/|Z$_{\\mathrm{built}}$| − 1 (%)")
+        ax_a.set_ylim(-140, 45)
+        ax_a.set_yticks([-100, -50, 0])
         ax_a.legend(loc="lower left", fontsize=7, handlelength=1.6, borderaxespad=0.2)
         ax_b.set_ylabel("phase − phase$_{\\mathrm{built}}$ (°)")
         letter(fig, ax_a, "a")
@@ -282,8 +291,8 @@ ARM_STYLE = (
     ("lab-calibrated", None, "lab N1–N9, chain corrected", base.BLUE, "o"),
     ("lab-earlier", "RC", "lab L1–L3, RC", base.GREEN, "s"),
     ("lab-earlier", "LC", "lab L4–L5, LC tank", base.YELLOW, "D"),
-    ("public-randles", None, "public R(RC) cells", base.ORANGE, "^"),
-    ("public-beaunier", None, "public (C[R(RC)])", base.PURPLE, "v"),
+    ("public-randles", None, "public R0-p(R1,C1) cells", base.ORANGE, "^"),
+    ("public-beaunier", None, "public p(C1,R1-p(R2,C2))", base.PURPLE, "v"),
 )
 
 
@@ -299,8 +308,8 @@ def arm_rows(arm: str, selector: str | None) -> list[dict]:
 def figure5_accuracy() -> None:
     levels = WINDOW["levels"]
     with plt.rc_context(JES_STYLE):
-        fig = jes_figure(16.0)
-        ax_a = fig.add_axes((0.14, 0.725, 0.83, 0.245))
+        fig = jes_figure(16.8)
+        ax_a = fig.add_axes((0.14, 0.738, 0.83, 0.233))
         for arm, selector, label, color, marker in ARM_STYLE:
             rows = arm_rows(arm, selector)
             ys = [100 * sum(r["levels"][f"{level:.3f}"]["class"] for r in rows) / len(rows) for level in levels]
@@ -312,11 +321,11 @@ def figure5_accuracy() -> None:
         ax_a.set_ylim(-3, 105)
         ax_a.set_xlabel("declared accuracy (% of |Z|)")
         ax_a.set_ylabel("built class selected (%)")
-        ax_a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=7, frameon=False,
+        ax_a.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=1, fontsize=7, frameon=False,
                     columnspacing=0.8, handlelength=1.6)
         letter(fig, ax_a, "a")
 
-        ax_b = fig.add_axes((0.14, 0.285, 0.83, 0.265))
+        ax_b = fig.add_axes((0.14, 0.271, 0.83, 0.252))
         for arm, selector, label, color, marker in ARM_STYLE:
             xs, ys, hollow = [], [], []
             for r in arm_rows(arm, selector):
@@ -340,8 +349,8 @@ def figure5_accuracy() -> None:
         ax_b.set_ylabel("built circuit residual (%)")
         letter(fig, ax_b, "b")
 
-        ax_c = fig.add_axes((0.40, 0.05, 0.57, 0.15))
-        groups = (("commercial R(RC) cell", lambda r: r["source"] == "P1"),
+        ax_c = fig.add_axes((0.40, 0.048, 0.57, 0.143))
+        groups = (("R0-p(R1,C1) cell", lambda r: r["source"] == "P1"),
                   ("RC networks", lambda r: r["source"] == "P3" and r["group"] == "A"),
                   ("ferri/ferrocyanide", lambda r: r["group"] == "D"))
         counts = []
@@ -362,33 +371,6 @@ def figure5_accuracy() -> None:
         letter(fig, ax_c, "c", x=0.015)
         jes_save(fig, "figure5")
 
-def cdc(expression: str) -> str:
-    """An engine expression in Boukamp's circuit description code: series juxtaposed, (...) parallel,
-    [...] a series group inside a parallel one, Q a constant-phase element."""
-    def split(text: str, sep: str) -> list[str]:
-        parts, depth, start = [], 0, 0
-        for i, ch in enumerate(text):
-            depth += ch == "("
-            depth -= ch == ")"
-            if ch == sep and depth == 0:
-                parts.append(text[start:i])
-                start = i + 1
-        return parts + [text[start:]]
-
-    def render(text: str, inside: bool) -> str:
-        series = split(text, "-")
-        out = []
-        for part in series:
-            if part.startswith("p(") and part.endswith(")"):
-                out.append("(" + "".join(render(child, True) for child in split(part[2:-1], ",")) + ")")
-            else:
-                name = part.rstrip("0123456789")
-                out.append({"CPE": "Q"}.get(name, name))
-        body = "".join(out)
-        return f"[{body}]" if inside and len(series) > 1 else body
-    return render(expression, False)
-
-
 def figure1_steps() -> None:
     """(a) The workflow from a spectrum to a report, with every decision and the reason each exit gives;
     (b) the report of one laboratory sweep (test-7 evidence).
@@ -398,7 +380,7 @@ def figure1_steps() -> None:
     from matplotlib.patches import FancyBboxPatch, Polygon
     row = next(r for r in TEST7["rows"] if r["id"] == CHAIN_EXAMPLE)
     undetermined = [k for k, v in row["fitted_top1"].items() if not v["identifiable"]]
-    width, top_cm, bottom_cm = 8.2, 14.6, 3.1
+    width, top_cm, bottom_cm = 8.2, 14.6, 3.9
     height = top_cm + bottom_cm
     fs = fs_small = 7.0
     main_l, main_r, exit_l, exit_r = 0.4, 4.75, 5.1, 8.15
@@ -517,25 +499,21 @@ def figure1_steps() -> None:
         panel.set_xlim(0, width)
         panel.set_ylim(0, bottom_cm - 0.15)
         panel.axis("off")
-        panel.add_patch(FancyBboxPatch((main_l, 0.08), exit_r - main_l, 2.72, boxstyle="round,pad=0,rounding_size=0.1",
+        panel.add_patch(FancyBboxPatch((main_l, 0.08), exit_r - main_l, bottom_cm - 0.38, boxstyle="round,pad=0,rounding_size=0.1",
                                        linewidth=0.8, edgecolor=base.VERMILION, facecolor="white", clip_on=False))
-        best = [cdc(c) for c in row["top5"]]
-
         def core(c: str) -> str:
-            c = c.replace("L", "")
-            return c[1:] if c.startswith("R(") else c
-        built = cdc(row["constructed"])
-        marked = [f"{i + 1}  {c}" + (" (built class)" if core(c) == core(built) else "") for i, c in enumerate(best)]
-        ordinal = {"1": "first", "2": "second", "3": "third"}
-        what = ", ".join(f"Q of the {ordinal[k[3]]} arc" if k.startswith("CPE") else k for k in undetermined)
-        rows = [("", "Report: 10 ms parallel RC dummy cell, built " + built + ", sweep 1", "bold"),
-                ("selected", cdc(row["selected"]), "normal"),
-                ("five best", "    ".join(marked[:3]), "normal"),
-                ("", "    ".join(marked[3:]), "normal"),
-                ("outcome", "abstains: a parameter of the selected circuit", "normal"),
-                ("", f"is not determined ({what})", "normal")]
+            parts = [part for part in c.split("-") if not part.startswith("L")]
+            return "-".join(parts[1:] if parts and parts[0].startswith("R") and len(parts) > 1 else parts)
+        built = row["constructed"]
+        rows = [("", f"Report: 10 ms parallel RC dummy cell, built {built}, sweep 1", "bold")]
+        for i, c in enumerate(row["top5"]):
+            tag = "  (selected)" if c == row["selected"] else "  (built class)" if core(c) == core(built) else ""
+            rows.append(("five best" if i == 0 else "", f"{i + 1}  {c}{tag}", "normal"))
+        rows += [("outcome", "abstains: a parameter of the selected circuit", "normal"),
+                 ("", "is not determined (" + ", ".join(k.replace(".", " ") for k in undetermined) + ")", "normal")]
+        step = (bottom_cm - 0.75) / len(rows)
         for i, (label, text, weight) in enumerate(rows):
-            yy = 2.55 - i * 0.43
+            yy = bottom_cm - 0.55 - i * step
             if weight == "bold":
                 panel.text(main_l + 0.2, yy, text, fontsize=7, weight=weight, va="center")
                 continue
