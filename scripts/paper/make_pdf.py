@@ -52,6 +52,9 @@ def breakable(code: str) -> str:
     """Escaped code with break points after separators, so long identifiers wrap."""
     for separator in ("/", r"\_", "-", ".", ","):
         code = code.replace(separator, separator + r"\allowbreak{}")
+    # Long hashes (SHA-256) may break every eight characters.
+    code = re.sub(r"[0-9a-f]{16,}", lambda m: r"\allowbreak{}".join(
+        m.group(0)[i:i + 8] for i in range(0, len(m.group(0)), 8)), code)
     # CamelCase state names (ParametersNotIdentifiable) may break between words.
     return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", code)
 
@@ -71,6 +74,9 @@ def inline(text: str) -> str:
     text = re.sub(r"\$([^$]+)\$", lambda match: hold("$" + match.group(1) + "$"), text)
     text = re.sub(r"\\\((.*?)\\\)", lambda match: hold(r"\(" + match.group(1) + r"\)"), text)
     text = escape(text)
+    # Long slash compounds (Fe3O4@MoS2/MoO3/rGO) may break after a slash.
+    text = re.sub(r"\S{16,}", lambda match: match.group(0) if "@@" in match.group(0)
+                  else match.group(0).replace("/", r"/\allowbreak{}"), text)
     # Keep grouped numbers ("2 928") and percentages ("96.0 %") on one line.
     text = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "~", text)
     text = re.sub(r"(?<=\d) (?=\\%)", "~", text)
@@ -114,10 +120,13 @@ def table(lines: list[str], caption: str = "") -> str:
     ]
     weights = [max(length, 4) ** 0.5 for length in lengths]
     total = sum(weights)
-    spec = "".join(
-        rf">{{\raggedright\arraybackslash}}p{{{0.9 * weight / total:.3f}\linewidth}}"
-        for weight in weights
-    )
+    # With many columns the padding (2 x 3 pt per column) exceeds the 10 % left
+    # free, so the widths share what remains of the line after the padding.
+    if columns >= 9:
+        widths = [rf"\dimexpr({weight / total:.3f}\linewidth-6pt)\relax" for weight in weights]
+    else:
+        widths = [rf"{0.9 * weight / total:.3f}\linewidth" for weight in weights]
+    spec = "".join(rf">{{\raggedright\arraybackslash}}p{{{width}}}" for width in widths)
     size = r"\footnotesize" if columns >= 4 or max(lengths) > 30 else r"\small"
     # Short tables move to the next page whole instead of splitting after the header.
     keep = min(len(rows) + (6 if caption else 4), 12)
@@ -547,6 +556,10 @@ __FONT_PREAMBLE__
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={__PDF_TITLE__},pdfauthor={__PDF_AUTHOR__}}
 \usepackage{microtype}
+% No hanging punctuation in the monospace font: a hung period reads as overflow.
+\SetProtrusion[name=lmtt-none]{encoding=T1,family=lmtt}{. = {,0}, / = {,0}, - = {,0}, {,} = {,0}, ) = {,0}}
+% Long code spans (circuit strings) may otherwise overrun the margin.
+\setlength{\emergencystretch}{6em}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 % The Markdown headings carry their own numbers ("2.14 ...", "S19. ...").
