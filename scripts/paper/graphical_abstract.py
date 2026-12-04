@@ -56,17 +56,20 @@ def main() -> int:
     blind = test8["rule_runs"]["Q1"]
     warburg = test8["rule_runs"]["Q5"]
     e1 = summary["e1"]["all"]
-    bars = (("laboratory cells,\ndefault accuracy", default, len(test7["rows"]), LIGHT),
-            ("same cells, accuracy\ndeclared from the chain", built, len(calibrated), BLUE),
-            ("blind public cells,\nnoise-floor rule", blind["k"], blind["n"], BLUE))
+    aicc = load("engine/e1_aicc_baseline.json")["summary"]["all"]
+    # (label, k, n, colour, hatch): the post hoc reanalysis is hatched so it
+    # does not read as a result of the same standing as the two tests.
+    bars = (("laboratory cells,\npre-registered test", default, len(test7["rows"]), LIGHT, None),
+            ("same cells, post hoc:\naccuracy from the chain", built, len(calibrated), "white", "////"),
+            ("blind test, three RC\nnetworks, noise rule", blind["k"], blind["n"], BLUE, None))
     with plt.rc_context(STYLE):
         fig = plt.figure(figsize=(WIDTH_CM / 2.54, HEIGHT_CM / 2.54))
         fig.text(0.05, 0.955, "EIS-Infer: name a circuit only to the\naccuracy the measurement can vouch for",
                  fontsize=12, weight="bold", va="top", color=INK)
         fig.text(0.05, 0.775, "built network selected on dummy cells (class)", fontsize=10.5, color=GREY, va="center")
         ax = fig.add_axes((0.45, 0.33, 0.33, 0.40))
-        for y, (label, k, n, color) in enumerate(bars):
-            ax.barh(y, 100 * k / n, 0.62, color=color)
+        for y, (label, k, n, color, hatch) in enumerate(bars):
+            ax.barh(y, 100 * k / n, 0.62, color=color, hatch=hatch, edgecolor=BLUE if hatch else color)
             ax.text(100 * k / n + 3, y, f"{k}/{n}", va="center", fontsize=10.5, color=INK)
         ax.set_yticks(range(len(bars)), [b[0] for b in bars], fontsize=10)
         ax.tick_params(axis="y", length=0)
@@ -77,9 +80,10 @@ def main() -> int:
             ax.spines[side].set_visible(False)
         fig.text(0.05, 0.205, f"cost: diffusion hidden on noisy ferri/ferrocyanide\ncells (Warburg selected in "
                  f"{warburg['k']}/{warburg['n']})", fontsize=10, color=VERMILION, va="center")
-        fig.text(0.05, 0.075, f"known circuits: exact {e1['engine']['exact']['numerator']}/"
-                 f"{e1['engine']['exact']['denominator']} (AutoEIS {e1['autoeis']['exact']['numerator']}/"
-                 f"{e1['autoeis']['exact']['denominator']})", fontsize=10, color=INK, va="center")
+        fig.text(0.05, 0.075, f"80 synthetic spectra, exact circuit: {e1['engine']['exact']['numerator']}/"
+                 f"{e1['engine']['exact']['denominator']}\n(plain AICc ranking {aicc['exact']}/{aicc['n']}, "
+                 f"AutoEIS {e1['autoeis']['exact']['numerator']}/{e1['autoeis']['exact']['denominator']})",
+                 fontsize=10, color=INK, va="center")
         fig.savefig(OUT.with_suffix(".png"), dpi=600)
         fig.savefig(OUT.with_suffix(".tif"), dpi=600, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
         plt.close(fig)
