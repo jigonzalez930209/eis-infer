@@ -133,6 +133,8 @@ CALIBRATED_SOURCES = {
     "validity": "paper/evidence/engine/validity-sensitivity.json",
     "qvf": "paper/evidence/equivalence/quick-vs-full.json",
     "t8p": "paper/evidence/test-8-public/result.json",
+    "e1cpe": "paper/evidence/engine/e1_rows.json",
+    "t7all": "paper/evidence/test-7/results.json",
 }
 BLIND = "blind external"
 REPLICATE = "replicate"
@@ -212,6 +214,14 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-T8P-RULE-MIN", "Test 8P, smallest declared accuracy of the rule on the ferri/ferrocyanide spectra (%)", BLIND, "/t8p/d_level_min", "scalar", "{:.0f} %"),
     ("R-T8P-RULE-MAX", "Test 8P, largest declared accuracy of the rule on the ferri/ferrocyanide spectra (%)", BLIND, "/t8p/d_level_max", "scalar", "{:.0f} %"),
     ("R-AW-T7C-LOW", "Smallest declared accuracy of the sweep at which every calibrated laboratory spectrum matches (%)", EXPLORATORY, "/window/t7_all_from_percent", "scalar", "{:.0f} %"),
+    ("R-T8P-FLOOR", "Test 8P, RC spectra (group A) whose rule accuracy is the 1 % minimum", BLIND, "/t8p/at_floor", "fraction"),
+    ("R-T8P-FERRI-KK-MIN", "Test 8P, smallest Lin-KK relative residual of the ferri/ferrocyanide spectra (%)", BLIND, "/t8p/d_kk_min", "scalar", "{:.0f} %"),
+    ("R-T8P-FERRI-KK-MAX", "Test 8P, largest Lin-KK relative residual of the ferri/ferrocyanide spectra (%)", BLIND, "/t8p/d_kk_max", "scalar", "{:.0f} %"),
+    ("R-E1-AUTOEIS-CPE", "E1, AutoEIS exact topology counting a CPE in place of a capacitor as a match", "external comparison", "/e1cpe/autoeis", "fraction"),
+    ("R-E1-ENGINE-CPE", "E1, EIS-Infer exact topology counting a CPE in place of a capacitor as a match", "external comparison", "/e1cpe/engine", "fraction"),
+    ("R-T7-ALL-CLASS", "Test 7, top-1 class match over every network (all 33 sweeps)", PROSPECTIVE, "/t7all/class", "fraction"),
+    ("R-CORPUS-STABLE", "Measured corpus, quick mode, stable selections among the selection states", DESCRIPTIVE, "/qvf/stable_of_states", "fraction"),
+    ("R-CORPUS-BATTERY", "Measured corpus, spectra of battery datasets", DESCRIPTIVE, "/qvf/battery_share", "fraction"),
 ]
 
 
@@ -285,20 +295,41 @@ def qvf_block() -> dict:
     return {"states_full": _frac(d["full"]["states"], n), "states_quick": _frac(d["quick"]["states"], n),
             "coverage_full": _frac(d["full"]["coverage"], n), "state_agree": _frac(a["state"], n),
             "resolved_agree": _frac(t["quick_and_full"] + t["neither"], n),
-            "selected_agree": _frac(a["selected_when_both_states"], t["quick_and_full"])}
+            "selected_agree": _frac(a["selected_when_both_states"], t["quick_and_full"]),
+            "stable_of_states": _frac(d["quick"]["state_counts"]["stable_selection"], d["quick"]["states"]),
+            "battery_share": _frac(d["by_sector"]["batteries"]["quick"]["n"], n)}
+
+
+def e1cpe_block() -> dict:
+    """Exact topology on E1 when a CPE in place of a capacitor counts as a
+    match: a CPE with an exponent near one is a capacitor, and AutoEIS
+    generates CPEs rather than capacitors."""
+    import re
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from evaluation.reports import canonical
+
+    rows = _load("e1sub")
+    as_cpe = lambda e: re.sub(r"(?<![A-Za-z])C(?=\d)", "CPE", e)  # noqa: E731
+    exact = lambda tool: sum(bool(r[tool]) and canonical(as_cpe(r[tool])) == canonical(as_cpe(r["truth"]))  # noqa: E731
+                             for r in rows)
+    return {tool: _frac(exact(tool), len(rows)) for tool in ("autoeis", "engine")}
 
 
 def t8p_block() -> dict:
     d = _load("t8p")
     r, f = d["rule_runs"], d["default_runs"]
     levels = [100 * row["rule_level"] for row in d["rows"] if row["group"] == "D"]
+    kk = [100 * row["default"]["linkk_rms"] for row in d["rows"] if row["group"] == "D"]
+    group_a = [row for row in d["rows"] if row["group"] == "A"]
     udc = d["by_source"]["rule"]["P1"]
     return {"n": d["n"], "g": r["G"], "q1": _frac(r["Q1"]["k"], r["Q1"]["n"]), "q1_low": r["Q1"]["wilson_lower"],
             "q2": _frac(r["Q2"]["k"], r["Q2"]["n"]), "q3": _frac(r["Q3"]["wrong"], r["Q3"]["n"]),
             "q5": _frac(r["Q5"]["k"], r["Q5"]["n"]), "committed": _frac(r["committed"], d["n"]),
             "udc": _frac(udc["class"], udc["n"]), "def_q1": _frac(f["Q1"]["k"], f["Q1"]["n"]),
             "def_q3": _frac(f["Q3"]["wrong"], f["Q3"]["n"]), "def_q5": _frac(f["Q5"]["k"], f["Q5"]["n"]),
-            "d_level_min": min(levels), "d_level_max": max(levels)}
+            "d_level_min": min(levels), "d_level_max": max(levels),
+            "d_kk_min": min(kk), "d_kk_max": max(kk),
+            "at_floor": _frac(sum(row["rule_level"] <= d["rule"]["minimum"] + 1e-12 for row in group_a), len(group_a))}
 
 
 def calibrated_document() -> dict:
@@ -343,6 +374,8 @@ def calibrated_document() -> dict:
         "validity": validity_block(),
         "qvf": qvf_block(),
         "t8p": t8p_block(),
+        "e1cpe": e1cpe_block(),
+        "t7all": {"class": _frac(sum(bool(r["top1_class"]) for r in _load("t7all")["rows"]), len(_load("t7all")["rows"]))},
         "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
                    for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},
     }

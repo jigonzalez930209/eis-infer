@@ -2983,6 +2983,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -3553,6 +3554,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -3781,6 +3783,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -3899,6 +3902,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -3972,6 +3976,236 @@
         ],
         "json_pointers": [
           "/window/t7_all_from_percent"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-T8P-FLOOR",
+      "label": "Test 8P, RC spectra (group A) whose rule accuracy is the 1 % minimum",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7128205128205128,
+      "numerator": 278,
+      "denominator": 390,
+      "rate": 0.7128205128205128,
+      "unit": "fraction",
+      "display": "278/390",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/at_floor"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T8P-FERRI-KK-MIN",
+      "label": "Test 8P, smallest Lin-KK relative residual of the ferri/ferrocyanide spectra (%)",
+      "kind": "scalar",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 6.049133133319705,
+      "unit": "",
+      "display": "6 %",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/d_kk_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T8P-FERRI-KK-MAX",
+      "label": "Test 8P, largest Lin-KK relative residual of the ferri/ferrocyanide spectra (%)",
+      "kind": "scalar",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 14.386013905468126,
+      "unit": "",
+      "display": "14 %",
+      "source": {
+        "files": [
+          "paper/evidence/test-8-public/result.json"
+        ],
+        "json_pointers": [
+          "/t8p/d_kk_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1-AUTOEIS-CPE",
+      "label": "E1, AutoEIS exact topology counting a CPE in place of a capacitor as a match",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.075,
+      "numerator": 6,
+      "denominator": 80,
+      "rate": 0.075,
+      "unit": "fraction",
+      "display": "6/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json"
+        ],
+        "json_pointers": [
+          "/e1cpe/autoeis"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1-ENGINE-CPE",
+      "label": "E1, EIS-Infer exact topology counting a CPE in place of a capacitor as a match",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9625,
+      "numerator": 77,
+      "denominator": 80,
+      "rate": 0.9625,
+      "unit": "fraction",
+      "display": "77/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json"
+        ],
+        "json_pointers": [
+          "/e1cpe/engine"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7-ALL-CLASS",
+      "label": "Test 7, top-1 class match over every network (all 33 sweeps)",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.48484848484848486,
+      "numerator": 16,
+      "denominator": 33,
+      "rate": 0.48484848484848486,
+      "unit": "fraction",
+      "display": "16/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/results.json"
+        ],
+        "json_pointers": [
+          "/t7all/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-STABLE",
+      "label": "Measured corpus, quick mode, stable selections among the selection states",
+      "kind": "fraction",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.11283565035231384,
+      "numerator": 1185,
+      "denominator": 10502,
+      "rate": 0.11283565035231384,
+      "unit": "fraction",
+      "display": "1185/10 502",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/stable_of_states"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-BATTERY",
+      "label": "Measured corpus, spectra of battery datasets",
+      "kind": "fraction",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7880044912981099,
+      "numerator": 25265,
+      "denominator": 32062,
+      "rate": 0.7880044912981099,
+      "unit": "fraction",
+      "display": "25 265/32 062",
+      "source": {
+        "files": [
+          "paper/evidence/equivalence/quick-vs-full.json"
+        ],
+        "json_pointers": [
+          "/qvf/battery_share"
         ],
         "script": "scripts/paper/registry_build.py",
         "engine_commit": "be536a4",
