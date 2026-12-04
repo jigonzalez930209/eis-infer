@@ -6,10 +6,10 @@
 - [x] `paper/MANUSCRIPT.md`
 - [x] `paper/SUPPLEMENT.pdf`
 - [x] `paper/SUPPLEMENT.md`
-- [x] `paper/figures/jes/` (figures 1–5, PDF and TIFF)
+- [x] `paper/figures/jes/` (figures 1–6, PDF and TIFF, 8.2 cm, 600 dpi, RGB; panel letters lowercase)
 - [x] `paper/EIS-INFER-complete.pdf` (manuscript and supplement)
 - [x] `paper/submission/cover_letter.md` and `cover_letter.pdf` (`make paper`)
-- [x] `paper/submission/highlights.md`
+- [x] `paper/submission/highlights.md` (five bullets of at most 85 characters, also in the cover letter)
 - [x] `paper/submission/keywords.md` (entered in the submission system, not the manuscript)
 - [x] `paper/submission/graphical_abstract.md` and the separate image `GA_eis_infer.png` (600 dpi)
 - [x] `paper/submission/author_contributions.md` (author statement: authors, affiliations, CRediT, declaration)
@@ -21,6 +21,8 @@
 - [ ] ORCID of every author (none invented)
 - [ ] Suggested reviewers completed by the PI
 - [ ] Journal-specific LaTeX class, if required (JES/ECS template)
+- [ ] Word source file (ECS recommends Word; LaTeX is accepted in limited form): no converter (pandoc, LibreOffice) is installed here
+- [x] Manufacturer of the TEQ4Z potentiostat: NanoTEQ, Argentina (city not given)
 
 ## Preflight
 
@@ -30,7 +32,8 @@
 - [x] Laboratory acceptance criteria of the protocol (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated and noise-floor reanalyses are labelled post hoc and exploratory.
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
 - [x] Robustness analyses in Section S10 (factor of the noise-floor rule, S3 replicate, risk and coverage, AutoEIS subset, plain-AICc baseline); known weaknesses in `paper/audits/WEAKNESSES.md`.
-- [x] Figures 1–5 generated from the evidence at 8.2 cm (`scripts/paper/jes_figures.py`); graphical abstract from the same evidence.
+- [x] Figures 1–6 generated from the evidence at 8.2 cm (`scripts/paper/jes_figures.py`); graphical abstract from the same evidence.
+- [x] ECS template: title of at most 15 words, abstract of at most 200 words, headings Introduction, Experimental, Results, Discussion, Conclusions; supplementary material cited as Sections, Tables and Figures S; no Bode and Nyquist plots of the same data.
 - [ ] Track changes and comments removed.
 - [ ] Files opened from a clean environment.
 

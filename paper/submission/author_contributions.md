@@ -1,7 +1,6 @@
 # Author statement
 
-**Manuscript:** Automated equivalent-circuit selection that abstains: tests on
-an independent simulator, against AutoEIS and on laboratory dummy cells.
+**Manuscript:** EIS-Infer: Automated Equivalent-Circuit Selection That Abstains, Tested on Simulated Spectra and Dummy Cells.
 
 ## Authors and affiliations
 

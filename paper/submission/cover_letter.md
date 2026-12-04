@@ -7,44 +7,55 @@ The Editor\
 
 Dear Editor,
 
-Please consider the enclosed manuscript, **“Automated equivalent-circuit
-selection that abstains: tests on an independent simulator, against AutoEIS and
-on laboratory dummy cells”**, for publication in the *Journal of The
-Electrochemical Society*, technical interest area **Physical and Analytical
-Electrochemistry, Electrocatalysis, and Photoelectrochemistry**.
+Please consider the enclosed manuscript, **“EIS-Infer: Automated
+Equivalent-Circuit Selection That Abstains, Tested on Simulated Spectra and
+Dummy Cells”**, for publication in the *Journal of The Electrochemical Society*,
+technical interest area **Physical and Analytical Electrochemistry,
+Electrocatalysis, and Photoelectrochemistry**.
 
 Equivalent circuits are how most electrochemists read an impedance spectrum,
 and automated tools now choose them, but whether the chosen circuit is right is
-rarely tested on data the tool has not seen. We present an open-source engine
-that selects a circuit, reports the circuits that compete with it and states a
-reason when the data do not justify a single one, and we test it four ways. On
-labelled synthetic spectra it named the generating circuit in 79.5 % of cases
-and its single-circuit commitments were correct in 66 of 70. On spectra produced
-by an independent simulator, whose element equations are not the engine's, it
-named the generating circuit in 422 of 480, most misses being circuits with the
-same or nearly the same impedance. On the same 80 spectra it named the exact
-topology in 77 against 3 for AutoEIS, in seconds rather than tens of minutes.
+rarely tested on data the tool has not seen, or on cells whose construction is
+known. We present an open-source method that selects a circuit, reports the
+circuits that compete with it and states a reason when the data do not justify a
+single one. On labeled synthetic spectra it named the generating circuit in
+159 of 200 and its commitments were correct in 66 of 70; on spectra produced by
+an independent simulator it named the generating circuit in 422 of 480, most
+misses being circuits of the same or nearly the same impedance. On the same 80
+spectra it named the exact circuit in 77, against 3 for AutoEIS.
 
-Two evaluations were run once, with a fixed engine. On laboratory dummy
-cells it never committed to a wrong network but did not meet its pre-registered
-accuracy criteria (built class in 8 of 15 gated spectra); the manuscript reports
-this failure and traces it to the declared instrument accuracy: in a
-post-hoc, exploratory reanalysis of the same spectra, with the accuracy declared from the measurement itself,
-at what reference standards leave unexplained after de-embedding or at three
-times the Lin-KK noise floor of each spectrum, the selected circuit was the
-built one in all 33 spectra. Because the rule was chosen after the spectra were seen, the
-manuscript presents it as a hypothesis for a prospective test, not as a result. On 798 measured
-spectra that no engine had
-analysed, its behaviour matched that on the development spectra of the same
-datasets. Code, spectra, protocols and results are public
-(`https://github.com/jigonzalez930209/eis-infer`; corpus doi:10.5281/zenodo.23835930).
+The manuscript reports a failure and what it teaches. On laboratory dummy cells a
+pre-registered test failed its accuracy criteria (built class in 8 of 15 gated
+spectra), although the method never committed to a wrong circuit: it attributed
+the response of the leads and the instrument to the cell. In a post hoc
+reanalysis, declaring the impedance accuracy from the measurement itself, from
+reference standards on the same chain or from three times the Kramers–Kronig
+residual of the spectrum, made the built network the selected circuit in all 33
+sweeps. That rule was then tested blind on public measured networks, under a
+protocol committed before download: it named the built class in 390 of 390
+resistor–capacitor sweeps, and it hid the diffusion of three noisy
+ferri/ferrocyanide cells, so the test failed on diffusion; at the default
+accuracy the method committed to a wrong circuit in 5 of 393 public sweeps. On
+709 measured spectra set aside before the method was configured, its behavior
+matched that on the development spectra of the same datasets. Code, spectra,
+protocols and results are public
+(`https://github.com/jigonzalez930209/eis-infer`; corpus
+doi:10.5281/zenodo.23835930).
+
+**Highlights**
+
+- EIS-Infer selects an equivalent circuit, lists competitors and says why it abstains
+- Exact circuit in 77 of 80 spectra of known circuit; AutoEIS in 3 of the same 80
+- Laboratory dummy cells failed a pre-registered test: the leads read as extra arcs
+- Declaring the accuracy of the measurement chain made the built network selected
+- Blind public test: 390 of 390 RC sweeps matched; diffusion hidden on noisy cells
 
 **Suggested reviewers** (no conflict of interest with the authors):
 
 - Mark E. Orazem, University of Florida, USA (measurement model, error structure of impedance data)
 - Bernard A. Boukamp, University of Twente, The Netherlands (CNLS fitting, Kramers–Kronig validation)
 - Francesco Ciucci, University of Bayreuth, Germany (distribution of relaxation times, Bayesian impedance analysis)
-- Ville Yrjänä, Åbo Akademi University, Finland (`pyimpspec`, impedance analysis software)
+- Ville Yrjänä, Åbo Akademi University, Finland (pyimpspec, impedance analysis software)
 
 [TBD: verify current affiliations and add institutional emails before submission.]
 

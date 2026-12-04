@@ -1,7 +1,10 @@
 # Highlights
 
-- An open-source engine selects an equivalent circuit, reports its competitors and states why when it does not commit to one.
-- It names the generating circuit in 79.5 % of labelled spectra and 422 of 480 from an independent simulator; its commitments are correct in 66 of 70.
-- On 80 spectra analysed by both tools it names the exact topology in 77, AutoEIS in 3, in seconds rather than tens of minutes.
-- In a prospective test on 33 laboratory dummy-cell spectra it missed its pre-registered accuracy criteria but committed to no wrong network.
-- On 798 unseen measured spectra it behaves as on the development spectra of the same datasets, with no sign of overfitting.
+Five bullets of at most 85 characters each, including spaces (ECS); the same
+bullets appear in the cover letter.
+
+- EIS-Infer selects an equivalent circuit, lists competitors and says why it abstains
+- Exact circuit in 77 of 80 spectra of known circuit; AutoEIS in 3 of the same 80
+- Laboratory dummy cells failed a pre-registered test: the leads read as extra arcs
+- Declaring the accuracy of the measurement chain made the built network selected
+- Blind public test: 390 of 390 RC sweeps matched; diffusion hidden on noisy cells
