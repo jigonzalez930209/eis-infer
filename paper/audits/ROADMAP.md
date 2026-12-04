@@ -1,0 +1,176 @@
+# Hoja de ruta: lo más difícil de resolver
+
+Escrita el 2026-12-04, después de la revisión final del texto. El manuscrito ya
+declara todos estos puntos como límites, así que **ninguno impide enviar el
+paper**. Cada tarea está en una de cuatro categorías:
+
+- **A, recomendado antes de enviar:** si no se hace, es probable que un revisor
+  lo pida. Es barato.
+- **B, mejora fuerte:** cambia la historia del paper, pero se puede hacer
+  después de enviar, por ejemplo en la revisión.
+- **C, análisis opcional:** solo cómputo y sin laboratorio; va a S10 declarado
+  como post hoc.
+- **D, futuro del motor:** cambia el motor y obliga a recalcular todo. Queda
+  para la próxima versión, no para este paper.
+
+Al final van los roles CRediT, la afiliación, los ORCID, el DOI y los revisores
+sugeridos.
+
+## Calendario
+
+| semana | tareas | tipo de trabajo |
+| --- | --- | --- |
+| 2026-12-07 | A1 (lanzar), C1, C2 | cómputo, sin laboratorio |
+| 2026-12-14 | A2; depositar el protocolo de B1 y medir la primera sesión | laboratorio |
+| 2026-12-21 | B1, segunda sesión; apertura | laboratorio y cómputo |
+| después | D1–D3; roles, afiliación, ORCID y DOI | motor y administración |
+
+## A1. Comparación con AutoEIS: segunda configuración (A)
+
+**Problema.** 3 de 80 en circuito exacto (6 de 80 si un CPE cuenta como C) para
+una herramienta publicada. Su filtro de plausibilidad elimina incluso el
+circuito generador de `R0-p(R1,C1)`. Un revisor, sobre todo si es autor de
+AutoEIS, va a sospechar de la configuración.
+
+**Cómo se resuelve.**
+1. Agregar a `scripts/benchmark/e1_autoeis.py` una opción `--no-filter` que
+   saltee `filter_implausible_circuits`. Correr además con `--iters 100` (hoy
+   es 36). Son dos configuraciones nuevas sobre los mismos 80 espectros.
+2. Costo: unos 2 500 s por espectro, es decir unas 55 h por configuración en
+   serie. Se puede paralelizar por espectro, un proceso por espectro como hoy.
+3. Puntuar con `scripts/benchmark/e1_score.py`, agregar los resultados al
+   registro y reportar las tres configuraciones en S5. En el texto principal
+   va la mejor de AutoEIS.
+4. En paralelo, escribirles a los autores de AutoEIS con los ejemplos de la
+   Tabla S5b y preguntar si la configuración documentada es la recomendada.
+
+**Criterio de cierre.** S5 con tres configuraciones de AutoEIS. Si alguna mejora
+mucho, el texto principal usa esa.
+
+## A2. Medir con un LCR los componentes y estándares del test 7 (A)
+
+**Problema.** Los estándares de 11.4 Ω y 100.6 Ω quedaron fuera de la
+calibración por un "offset de su valor" que no se verificó. Los componentes de
+N1–N9 tampoco se midieron con un instrumento independiente.
+
+**Cómo se resuelve.** Es el `LAB_PLAN.md` del test 8, ítems 1 y 2. Calcular 1–2 h
+de laboratorio.
+- LCR a 100 Hz, 1 kHz y 10 kHz, y DMM de cuatro hilos en DC, sobre los dos
+  estándares y sobre cada R y C de N1–N9.
+- Registrar en `paper/evidence/calibration/standards-lcr.csv` y agregar una
+  columna nueva en `components.csv` sin tocar los valores registrados.
+  `components.csv` es parte del banco sellado, así que los valores LCR van en
+  un archivo aparte que lo referencia.
+- Si los valores medidos explican el 10 % y el 1.7 % residuales, la exclusión
+  queda justificada con datos. Si no, queda como límite, como ya dice el texto.
+
+**Criterio de cierre.** Una frase en S7 con el resultado y el tercer límite del
+manuscrito actualizado.
+
+## B1. Test 8 de laboratorio, prospectivo y depositado (B)
+
+**Problema.** Es el central. Toda validación positiva de la regla (33/33,
+390/390) es sobre redes cuya verdad es el circuito más simple, donde una regla
+parsimoniosa gana por construcción. Donde la verdad es más compleja la regla
+falla:
+- redes LC: 0/7, con 3 compromisos equivocados;
+- simulador M9: 210 baja a 148;
+- ferricianuro en 8P: Warburg en 0/3.
+
+Además, la regla mide precisión, no exactitud, y ningún protocolo se depositó
+en un tercero.
+
+**Cómo se resuelve.** El protocolo ya existe (`paper/protocols/test-8/PROTOCOL.md`)
+y cubre RC, L, CPE físico y difusión, con estándares en cada sesión y depósito
+en OSF antes de medir. Antes de depositarlo propongo estos ajustes, aprendidos
+del test 8P:
+
+1. **Banda del grupo D (difusión).** Fijar 100 kHz → 10 mHz, o al menos 0.1 Hz.
+   En 8P la banda terminaba en 10 Hz y ni siquiera el modo por defecto
+   encontraba Warburg (1/3).
+2. **Ruido del grupo D.** En 8P, ε_KK fue de 6–14 % y la regla declaró 18–43 %.
+   La regla solo puede conservar el Warburg si ε_KK queda por debajo de ~0.5 %.
+   Para eso:
+   - 10 mV rms, que ya está en el plan;
+   - integración larga en baja frecuencia;
+   - jaula de Faraday;
+   - registrar ε_KK de un barrido de prueba **antes** del depósito, sin
+     analizarlo con el motor, para saber si Q5 es alcanzable.
+3. **Amplitud.** El test 7 usó 50 mV rms. Para las redes pasivas da igual; para
+   la celda de difusión hay que usar 10 mV rms. Hay que dejarlo escrito en el
+   protocolo por grupo.
+4. **Exactitud por |Z| y frecuencia (secundario, sin compuerta).** Con los
+   estándares de 10 Ω a 100 kΩ de cada sesión, calcular el suelo de cadena por
+   rango de |Z| y por década. Esto prepara D2 sin cambiar la regla que se prueba.
+5. **Expectativa realista.** El grupo B (inductores) y el grupo D son los que
+   más probablemente fallen. Un fallo de Q4 o Q5 no hunde el paper si se
+   reporta: delimita la regla. Lo que no se puede es cambiar compuertas después
+   del depósito.
+
+**Secuencia.** Ajustar el protocolo → depositar en OSF y registrar el DOI y los
+hashes en `paper/manifests/test-8-manifest.json` → dos sesiones en días
+distintos → congelar → vincular el binario → abrir una vez → reportar en S7 y
+en el manuscrito.
+
+**Decisión pendiente.** Si el test 8 puede cerrarse en unas tres semanas, conviene
+esperar y enviar con él: el paper pasa de "fallo prospectivo + rescate post hoc"
+a "fallo prospectivo + éxito prospectivo de la regla fijada antes", que es mucho
+más fuerte. Si no, se envía ahora y el test 8 entra en la revisión.
+
+## C1. Control de los reservados por hash (C)
+
+**Problema.** El control de la partición reservada son los primeros 40
+espectros de cada dataset en orden de archivo, no un sorteo por hash como los
+reservados. Hay diferencias por dataset de hasta 48 puntos, y BatteryDEV superó
+el límite del plan.
+
+**Cómo se resuelve.** Sacar un control nuevo con el mismo hash salado de
+`scripts/benchmark/reserved.py`, sobre espectros no reservados, y correrlo con el
+mismo motor y los mismos flags. Lleva unas horas de cómputo. Va a S10 como
+análisis posterior al plan: no reemplaza el resultado del plan, lo acompaña.
+
+**Criterio de cierre.** Tabla con las diferencias por dataset con ambos controles;
+una frase en S6.
+
+## C2. Umbral de identificabilidad con ĉ (C)
+
+**Problema.** La comprobación de perfil usa 3.84·RSS/(2N−k) sin el factor ĉ del
+ranking. Con residuos correlacionados declara determinados más parámetros de
+los que corresponde. El texto ya lo declara como límite.
+
+**Cómo se resuelve.** Correr S3R con el umbral multiplicado por ĉ. Si el motor no
+tiene esa opción, hay que agregarla como flag que por defecto no cambia nada,
+para que los resultados publicados se reproduzcan igual. Reportar top-1,
+compromisos correctos y falsa certeza fuera de biblioteca, como en la
+sensibilidad de constantes de S10. Lleva unas horas de cómputo.
+
+**Criterio de cierre.** Una línea en S10 con el rango de resultados.
+
+## D. Futuro del motor (no para este paper)
+
+Cada uno de estos cambia el motor, y por lo tanto todos los números: corpus,
+reservados, test 7 y la cadena de equivalencias. No conviene hacerlos antes de
+enviar.
+
+- **D1. Compromiso que exige acuerdo entre semillas o presupuestos.** Hoy, en
+  espectros medidos, un compromiso de una sola corrida cambia con el
+  presupuesto del optimizador en un tercio de los casos (66.8 % de acuerdo), y
+  ST3 es estable entre semillas solo en el 68 %. Mejora: comprometerse solo si
+  dos o más semillas, o el modo rápido y el completo, eligen el mismo circuito;
+  si no, emitir un estado propio, por ejemplo `OptimizationDependent`. Costo:
+  el doble de cómputo por espectro.
+- **D2. Exactitud declarada que dependa de |Z| y de la frecuencia,** tomada de
+  los estándares de la sesión, en lugar de un solo suelo de cadena para todas
+  las redes. Requiere los datos de B1, punto 4.
+- **D3. Modelo de error a partir de un modelo de medida** con réplicas, en la
+  línea de Agarwal y Orazem, para estimar la estructura estocástica del error
+  en vez de suponer ruido proporcional y leer la precisión de ε_KK.
+- **D4. Informar siempre las dos selecciones,** con la exactitud por defecto y
+  con la de la regla, e indicar si coinciden. El test 8 mide como objetivo
+  secundario si ese acuerdo predice el acierto; si lo predice, pasa al informe.
+
+## Al final: administración
+
+Roles CRediT confirmados por cada autor, afiliación de Eduardo Mayo Yanes
+(verificar si ECS acepta autores sin afiliación), ORCID de todos, DOI de Zenodo
+del software y revisores sugeridos con sus afiliaciones actuales.
