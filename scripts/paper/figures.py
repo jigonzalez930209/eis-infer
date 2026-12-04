@@ -720,6 +720,11 @@ def jes_save(fig, name: str) -> None:
         fig.savefig(JES / f"{name}.pdf", metadata={"CreationDate": None})
         fig.savefig(JES / f"{name}.tif", dpi=600, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
+    # The journal takes RGB artwork: drop the alpha channel of the TIFF.
+    from PIL import Image
+    with Image.open(JES / f"{name}.tif") as image:
+        rgb = image.convert("RGB")
+    rgb.save(JES / f"{name}.tif", format="TIFF", compression="tiff_lzw", dpi=(600, 600))
 
 
 def figure1_steps() -> None:

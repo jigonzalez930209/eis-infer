@@ -3,12 +3,19 @@
 
     python3 scripts/paper/graphical_abstract.py
 
-One panel, one message: on the same 80 labelled spectra, how often each tool
-names the exact generating topology, and how many wrong circuits the engine
-committed to on the 33 laboratory dummy-cell spectra. Values come from
-`paper/evidence/engine/summary.json`. The image is drawn 9 cm wide with
-body text at 12.6 pt and the title at 12 pt, so that it stays legible when
-printed 5 cm wide. No logo or reference appears.
+One message: an automated selection names the built circuit of a dummy cell
+only when the impedance accuracy of the measurement is declared, and the rule
+that declares it from the noise floor has a cost on diffusion. The bars give
+the built class selected on the 33 laboratory sweeps at the default accuracy
+(pre-registered run), with the accuracy declared at the chain floor (post
+hoc), and on the public resistor-capacitor cells of the blind test; the line
+below gives the cost (ferri/ferrocyanide cells) and the comparison with
+AutoEIS. Values come from `paper/evidence/test-7/results.json`,
+`paper/evidence/accuracy-window/summary.json`,
+`paper/evidence/test-8-public/result.json` and
+`paper/evidence/engine/summary.json`. The image is drawn 9 cm wide with text
+of at least 10 pt, legible when printed 5 cm wide. No logo or reference
+appears.
 """
 
 from __future__ import annotations
@@ -20,46 +27,68 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from PIL import Image  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-SUMMARY = ROOT / "paper" / "evidence" / "engine" / "summary.json"
+EVIDENCE = ROOT / "paper" / "evidence"
 OUT = ROOT / "paper" / "submission" / "GA_eis_infer"
-BLUE, VERMILION, INK, GREY = "#0072b2", "#d55e00", "#1b1b1b", "#6b6b6b"
-TITLE = "Automated equivalent-circuit selection\nthat names the circuit\nor says why it cannot"
+BLUE, VERMILION, INK, GREY, LIGHT = "#0072b2", "#d55e00", "#1b1b1b", "#6b6b6b", "#9ecae1"
 WIDTH_CM, HEIGHT_CM = 9.0, 8.6
 STYLE = {
     "font.family": "sans-serif",
     "font.sans-serif": ["Liberation Sans", "Arial", "Nimbus Sans", "DejaVu Sans"],
-    "font.size": 12.6,
+    "font.size": 10.5,
     "axes.linewidth": 0.9,
     "savefig.bbox": "standard",
 }
 
 
+def load(path: str) -> dict:
+    return json.loads((EVIDENCE / path).read_text(encoding="utf-8"))
+
+
 def main() -> int:
-    summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
+    test7, window, test8, summary = (load("test-7/results.json"), load("accuracy-window/summary.json"),
+                                     load("test-8-public/result.json"), load("engine/summary.json"))
+    default = sum(r["top1_class"] for r in test7["rows"])
+    calibrated = [r for r in window["rows"] if r["arm"] == "lab-calibrated"]
+    built = sum(r["chain_rule"]["class"] for r in calibrated)
+    blind = test8["rule_runs"]["Q1"]
+    warburg = test8["rule_runs"]["Q5"]
     e1 = summary["e1"]["all"]
-    q3 = summary["test7"]["gates"]["Q3_false_certainty"]
-    rows = (("EIS-Infer", e1["engine"]["exact"], BLUE), ("AutoEIS", e1["autoeis"]["exact"], VERMILION))
+    bars = (("laboratory cells,\ndefault accuracy", default, len(test7["rows"]), LIGHT),
+            ("same cells, accuracy\ndeclared from the chain", built, len(calibrated), BLUE),
+            ("blind public cells,\nnoise-floor rule", blind["k"], blind["n"], BLUE))
     with plt.rc_context(STYLE):
         fig = plt.figure(figsize=(WIDTH_CM / 2.54, HEIGHT_CM / 2.54))
-        fig.text(0.05, 0.95, TITLE, fontsize=12, weight="bold", va="top", color=INK)
-        ax = fig.add_axes((0.30, 0.30, 0.62, 0.28))
-        for y, (name, node, colour) in enumerate(reversed(rows)):
-            ax.barh(y, node["numerator"], color=colour, height=0.6)
-            ax.text(node["numerator"] + 1.5, y, f"{node['numerator']}/{node['denominator']}", va="center", color=INK)
-        ax.set_yticks(range(len(rows)), [name for name, _, _ in reversed(rows)])
+        fig.text(0.05, 0.955, "EIS-Infer: name a circuit only to the\naccuracy the measurement can vouch for",
+                 fontsize=12, weight="bold", va="top", color=INK)
+        fig.text(0.05, 0.775, "built network selected on dummy cells (class)", fontsize=10.5, color=GREY, va="center")
+        ax = fig.add_axes((0.45, 0.33, 0.33, 0.40))
+        for y, (label, k, n, color) in enumerate(bars):
+            ax.barh(y, 100 * k / n, 0.62, color=color)
+            ax.text(100 * k / n + 3, y, f"{k}/{n}", va="center", fontsize=10.5, color=INK)
+        ax.set_yticks(range(len(bars)), [b[0] for b in bars], fontsize=10)
+        ax.tick_params(axis="y", length=0)
+        ax.invert_yaxis()
         ax.set_xlim(0, 100)
         ax.set_xticks([])
         for side in ("top", "right", "bottom"):
             ax.spines[side].set_visible(False)
-        fig.text(0.05, 0.62, "Exact topology on the same 80 spectra", color=GREY)
-        fig.text(0.05, 0.12, f"Laboratory dummy cells: wrong circuit\ncommitted to in {q3['numerator']} of {q3['denominator']} spectra",
-                 color=INK)
-        fig.savefig(OUT.with_suffix(".png"), dpi=600, metadata={"Software": None})
+        fig.text(0.05, 0.205, f"cost: diffusion hidden on noisy ferri/ferrocyanide\ncells (Warburg selected in "
+                 f"{warburg['k']}/{warburg['n']})", fontsize=10, color=VERMILION, va="center")
+        fig.text(0.05, 0.075, f"known circuits: exact {e1['engine']['exact']['numerator']}/"
+                 f"{e1['engine']['exact']['denominator']} (AutoEIS {e1['autoeis']['exact']['numerator']}/"
+                 f"{e1['autoeis']['exact']['denominator']})", fontsize=10, color=INK, va="center")
+        fig.savefig(OUT.with_suffix(".png"), dpi=600)
         fig.savefig(OUT.with_suffix(".tif"), dpi=600, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
         plt.close(fig)
-    print(f"wrote {OUT}.png and .tif")
+    for suffix, fmt in ((".png", "PNG"), (".tif", "TIFF")):
+        with Image.open(OUT.with_suffix(suffix)) as image:
+            rgb = image.convert("RGB")
+        kwargs = {"compression": "tiff_lzw"} if fmt == "TIFF" else {}
+        rgb.save(OUT.with_suffix(suffix), format=fmt, dpi=(600, 600), **kwargs)
+    print(f"wrote {OUT.with_suffix('.png').relative_to(ROOT)} and .tif")
     return 0
 
 
