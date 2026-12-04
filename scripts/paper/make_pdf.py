@@ -532,6 +532,7 @@ def main() -> int:
 \newunicodechar{ö}{\"o}
 \newunicodechar{Ω}{\ensuremath{\Omega}}
 \newunicodechar{µ}{\ensuremath{\mu}}
+\newunicodechar{∥}{\ensuremath{\parallel}}
 \newunicodechar{μ}{\ensuremath{\mu}}
 \newunicodechar{°}{\ensuremath{^{\circ}}}
 \newunicodechar{φ}{\ensuremath{\phi}}
