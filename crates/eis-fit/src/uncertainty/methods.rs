@@ -414,7 +414,9 @@ const PROFILE_STARTS: usize = 4;
 /// both refits exceed the 95 % likelihood-ratio threshold
 /// `RSS + 3.84 * RSS / (2N - k)`: the data then determine it within a factor
 /// of two. A side that the box clamps onto the nominal value, or a refit that
-/// fails, counts as not determined. `base` supplies the weighting, the noise
+/// fails, counts as not determined. With `base.profile_overdispersion` the
+/// `3.84 · σ²` term is multiplied by `ĉ = 1 / nominal.effective_fraction`, the
+/// overdispersion factor the ranking already applies. `base` supplies the weighting, the noise
 /// floor, the robust loss and the seed of the nominal fit.
 ///
 /// Unlike the local relative standard error, the check sees the curvature of
@@ -434,7 +436,12 @@ pub fn profile_identifiability(
     }
     let n_scalar = 2 * spectrum.points.len();
     let sigma2 = nominal.rss / (n_scalar.saturating_sub(k)).max(1) as f64;
-    let threshold = nominal.rss + 3.84 * sigma2;
+    let c_hat = if base.profile_overdispersion {
+        1.0 / nominal.effective_fraction.clamp(f64::MIN_POSITIVE, 1.0)
+    } else {
+        1.0
+    };
+    let threshold = nominal.rss + 3.84 * c_hat * sigma2;
     let exponents = circuit
         .elements()
         .iter()

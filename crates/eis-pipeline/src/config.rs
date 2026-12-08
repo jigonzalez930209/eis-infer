@@ -133,6 +133,11 @@ pub struct AnalysisConfig {
     /// `k >= n_eff - 1` on short spectra and discards them.
     #[serde(default = "default_true")]
     pub nominal_small_sample: bool,
+    /// Multiply the profile-likelihood threshold by the ranking's
+    /// overdispersion factor `ĉ` (`eis_fit::FitConfig::profile_overdispersion`).
+    /// Off by default and not serialised, so the default hash is unchanged.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub profile_overdispersion: bool,
     /// Decide the identifiability of the models within 8 AICc units of the
     /// best by the profile likelihood instead of the local standard error
     /// (`eis_fit::uncertainty::profile_identifiability`).
@@ -284,6 +289,7 @@ impl AnalysisConfig {
             error_model: ErrorModel::default(),
             effective_fraction_floor: default_effective_fraction_floor(),
             nominal_small_sample: true,
+            profile_overdispersion: false,
             profile_primary: true,
             instrument_accuracy: 0.003,
             accuracy_parts: AccuracyParts::Both,

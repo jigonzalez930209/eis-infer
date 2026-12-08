@@ -113,6 +113,7 @@ pub(super) fn analyze_pass(
             adjusted.fitting.ranking_floor_relative.max(accuracy);
         adjusted.fitting.effective_fraction = effective_fraction;
         adjusted.fitting.nominal_small_sample = config.nominal_small_sample;
+        adjusted.fitting.profile_overdispersion = config.profile_overdispersion;
         if let Some(profile) = &error_profile {
             use crate::config::ErrorModel;
             match config.error_model {

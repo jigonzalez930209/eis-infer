@@ -110,6 +110,12 @@ pub struct FitConfig {
     /// model with `k ≥ n_eff − 1`, and the ranking discards them.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub nominal_small_sample: bool,
+    /// Scale the profile-likelihood identifiability threshold by the
+    /// overdispersion factor of the ranking, `ĉ = 1 / effective_fraction`
+    /// (`uncertainty::profile_identifiability`). Off by default: the
+    /// threshold is then `RSS + 3.84 · RSS / (2N − k)`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub profile_overdispersion: bool,
     /// Relative standard deviation of each scalar residual component as a
     /// function of frequency, an ascending `(frequency_hz, sigma)` table
     /// (`eis_fit::kk::ErrorProfile`). Empty, the default, keeps the
@@ -170,6 +176,7 @@ impl Default for FitConfig {
             ranking_floor_relative: 0.0,
             effective_fraction: 1.0,
             nominal_small_sample: false,
+            profile_overdispersion: false,
             point_sigma: Vec::new(),
             known_variance: false,
             robust: RobustLoss::LeastSquares,

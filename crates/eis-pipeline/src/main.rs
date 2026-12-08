@@ -71,6 +71,7 @@ fn main() -> anyhow::Result<()> {
             error_model,
             effective_fraction_floor,
             effective_small_sample,
+            profile_overdispersion,
             max_elements,
             top_k,
             max_candidates,
@@ -239,6 +240,7 @@ fn main() -> anyhow::Result<()> {
                 config.effective_fraction_floor = value;
             }
             config.nominal_small_sample = !effective_small_sample;
+            config.profile_overdispersion = profile_overdispersion;
             if let Some(value) = max_elements {
                 config.max_elements = value;
             }

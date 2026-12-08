@@ -251,6 +251,11 @@ pub(crate) enum Cmd {
         /// Anderson). Reproduces the engine before QAICc became the default.
         #[arg(long, default_value_t = false)]
         effective_small_sample: bool,
+        /// Multiply the profile-likelihood identifiability threshold by the
+        /// overdispersion factor ĉ of the ranking (post hoc analysis; off by
+        /// default, which reproduces the published results).
+        #[arg(long, default_value_t = false)]
+        profile_overdispersion: bool,
         /// Maximum number of elements in structurally generated circuits.
         #[arg(long)]
         max_elements: Option<usize>,

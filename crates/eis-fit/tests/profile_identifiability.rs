@@ -83,3 +83,36 @@ fn an_undetermined_cpe_exponent_stays_non_identifiable() {
     );
     assert!(!flags[3], "{flags:?}");
 }
+
+#[test]
+fn the_overdispersion_factor_never_adds_identifiable_parameters() {
+    // With `profile_overdispersion` the threshold is scaled by
+    // ĉ = 1 / effective_fraction: at fraction 1 nothing changes, and a wider
+    // threshold can only turn identifiable parameters into undetermined ones.
+    let code = "R0-p(R1,CPE1)";
+    let params = [10.0, 200.0, 1e-3, 0.8];
+    let ranges = [(1.0, 1e3), (1.0, 1e5), (1e-9, 1.0), (0.4, 1.0)];
+    let spectrum = noisy_spectrum(code, &params);
+    let circuit: Circuit = code.parse().unwrap();
+    let base = FitConfig {
+        multistarts: 8,
+        seed: 7,
+        ..FitConfig::default()
+    };
+    let fit = fit_circuit(&spectrum, &circuit, &ranges, &base).unwrap();
+    let plain = profile_identifiability(&spectrum, &circuit, &ranges, &fit, &base);
+    let scaled_config = FitConfig {
+        profile_overdispersion: true,
+        ..base.clone()
+    };
+    assert_eq!(
+        profile_identifiability(&spectrum, &circuit, &ranges, &fit, &scaled_config),
+        plain
+    );
+    let mut correlated = fit.clone();
+    correlated.effective_fraction = 0.05;
+    let scaled = profile_identifiability(&spectrum, &circuit, &ranges, &correlated, &scaled_config);
+    for (with_c_hat, without) in scaled.iter().zip(&plain) {
+        assert!(!with_c_hat || *without, "{scaled:?} vs {plain:?}");
+    }
+}
