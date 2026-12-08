@@ -129,6 +129,7 @@ CALIBRATED_SOURCES = {
     "e1sub": "paper/evidence/engine/e1_rows.json",
     "aicc": "paper/evidence/engine/e1_aicc_baseline.json",
     "sens": "paper/evidence/s3-replicate/sensitivity.json",
+    "chat": "paper/evidence/s3-replicate/profile-chat.json",
     "t7eq": "paper/evidence/equivalence/test7-diff.json",
     "validity": "paper/evidence/engine/validity-sensitivity.json",
     "qvf": "paper/evidence/equivalence/quick-vs-full.json",
@@ -220,6 +221,11 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-E1-AUTOEIS-CPE", "E1, AutoEIS exact topology counting a CPE in place of a capacitor as a match", "external comparison", "/e1cpe/autoeis", "fraction"),
     ("R-E1-ENGINE-CPE", "E1, EIS-Infer exact topology counting a CPE in place of a capacitor as a match", "external comparison", "/e1cpe/engine", "fraction"),
     ("R-T7-ALL-CLASS", "Test 7, top-1 class match over every network (all 33 sweeps)", PROSPECTIVE, "/t7all/class", "fraction"),
+    ("R-CHAT-TOP1", "S3R, profile threshold scaled by ĉ (post hoc), top-1 truth", REPLICATE, "/chat/chat/top1", "fraction"),
+    ("R-CHAT-RESOLVED", "S3R, profile threshold scaled by ĉ (post hoc), commitments correct", REPLICATE, "/chat/chat/resolved", "fraction"),
+    ("R-CHAT-WRONG", "S3R, profile threshold scaled by ĉ (post hoc), wrong commitments", REPLICATE, "/chat/chat/wrong", "count"),
+    ("R-CHAT-OOL", "S3R, profile threshold scaled by ĉ (post hoc), out-of-library false certainty", REPLICATE, "/chat/chat/ool", "fraction"),
+    ("R-CHAT-BASE-RESOLVED", "S3R, paired default rerun of the ĉ analysis, commitments correct", REPLICATE, "/chat/default/resolved", "fraction"),
     ("R-CORPUS-STABLE", "Measured corpus, quick mode, stable selections among the selection states", DESCRIPTIVE, "/qvf/stable_of_states", "fraction"),
     ("R-CORPUS-BATTERY", "Measured corpus, spectra of battery datasets", DESCRIPTIVE, "/qvf/battery_share", "fraction"),
 ]
@@ -279,6 +285,19 @@ def sens_block() -> dict:
     return {"top1_min": _frac(*min(top1)), "top1_max": _frac(*max(top1)),
             "prec_min": _frac(*prec[0]), "prec_max": _frac(*prec[-1]),
             "pars2": e1("parsimony-2"), "pars16": e1("parsimony-16"), "ool_max": _frac(*ool)}
+
+
+def chat_block() -> dict:
+    """S3R with the profile threshold scaled by ĉ (post hoc), and its paired default rerun."""
+    v = _load("chat")["variants"]
+    out = {}
+    for name, label in (("default", "default"), ("profile-chat", "chat")):
+        e = v[name]["endpoints"]
+        out[label] = {"top1": _frac(e["E1"]["candidate_top1_truth"], e["E1"]["population"]),
+                      "resolved": _frac(e["E3"]["correct"], e["E3"]["resolved"]),
+                      "wrong": e["E3"]["resolved"] - e["E3"]["correct"],
+                      "ool": _frac(e["E4"]["resolved"], e["E4"]["population"])}
+    return out
 
 
 def validity_block() -> dict:
@@ -370,6 +389,7 @@ def calibrated_document() -> dict:
         "e1sub": e1sub_block(),
         "aicc": aicc_block(),
         "sens": sens_block(),
+        "chat": chat_block(),
         "t7eq": {"identical": _frac(_load("t7eq")["reports"] - len(_load("t7eq")["differing_reports"]), _load("t7eq")["reports"])},
         "validity": validity_block(),
         "qvf": qvf_block(),

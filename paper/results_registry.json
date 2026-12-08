@@ -4159,6 +4159,148 @@
       ]
     },
     {
+      "id": "R-CHAT-TOP1",
+      "label": "S3R, profile threshold scaled by ĉ (post hoc), top-1 truth",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.815,
+      "numerator": 163,
+      "denominator": 200,
+      "rate": 0.815,
+      "unit": "fraction",
+      "display": "163/200",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/profile-chat.json"
+        ],
+        "json_pointers": [
+          "/chat/chat/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CHAT-RESOLVED",
+      "label": "S3R, profile threshold scaled by ĉ (post hoc), commitments correct",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9302325581395349,
+      "numerator": 80,
+      "denominator": 86,
+      "rate": 0.9302325581395349,
+      "unit": "fraction",
+      "display": "80/86",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/profile-chat.json"
+        ],
+        "json_pointers": [
+          "/chat/chat/resolved"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CHAT-WRONG",
+      "label": "S3R, profile threshold scaled by ĉ (post hoc), wrong commitments",
+      "kind": "count",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 6,
+      "unit": "count",
+      "display": "6",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/profile-chat.json"
+        ],
+        "json_pointers": [
+          "/chat/chat/wrong"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CHAT-OOL",
+      "label": "S3R, profile threshold scaled by ĉ (post hoc), out-of-library false certainty",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.11538461538461539,
+      "numerator": 9,
+      "denominator": 78,
+      "rate": 0.11538461538461539,
+      "unit": "fraction",
+      "display": "9/78",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/profile-chat.json"
+        ],
+        "json_pointers": [
+          "/chat/chat/ool"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CHAT-BASE-RESOLVED",
+      "label": "S3R, paired default rerun of the ĉ analysis, commitments correct",
+      "kind": "fraction",
+      "scope": "replicate",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9325842696629213,
+      "numerator": 83,
+      "denominator": 89,
+      "rate": 0.9325842696629213,
+      "unit": "fraction",
+      "display": "83/89",
+      "source": {
+        "files": [
+          "paper/evidence/s3-replicate/profile-chat.json"
+        ],
+        "json_pointers": [
+          "/chat/default/resolved"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
       "id": "R-CORPUS-STABLE",
       "label": "Measured corpus, quick mode, stable selections among the selection states",
       "kind": "fraction",
