@@ -2,7 +2,7 @@
 """Full-corpus pass over the normalized corpus, skipping the reserved partition.
 
     corpus_run.py --corpus <eis-corpus-normalized-v1> --binary B --out DIR \
-        [--mode quick] [--jobs 11] [--threads 2] [--banks a,b] [--limit N] [-- <eis flags>]
+        [--mode quick] [--jobs 11] [--threads 2] [--banks a,b] [--limit N] [--hash-order] [-- <eis flags>]
 
 Reads `banks/<sector>/<bank>/spectra.csv`, drops every spectrum listed in
 `paper/protocols/reserved/RESERVED.csv` before anything is written or run
@@ -17,12 +17,12 @@ MODEL_GENERATED for the same reason). The summary
 (`DIR/summary.json`) counts states, evidence bands and Lin-KK failures by
 sector and for real vs synthetic spectra.
 """
-import argparse, collections, csv, json, os, shutil, subprocess, sys, tempfile, time
+import argparse, collections, csv, hashlib, json, os, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reserved import key, reserved_keys  # noqa: E402
+from reserved import MIN_POINTS, SALT, key, reserved_keys  # noqa: E402
 
 FIELDS = ["sector", "bank", "id", "points", "status", "evidence_band", "state", "reasons",
           "primary", "selected", "kk_status", "kk_relative_rms", "seconds", "error"]
@@ -106,6 +106,9 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="spectra per bank (0 = all)")
     ap.add_argument("--reserved-only", action="store_true",
                     help="run only the reserved partition (E3, after the engine freeze)")
+    ap.add_argument("--hash-order", action="store_true",
+                    help="before --limit, keep spectra with >= MIN_POINTS points and order them by the salted "
+                         "hash of reserved.py instead of file order (hash-drawn control of the reserved partition)")
     ap.add_argument("flags", nargs="*", help="extra eis analyze flags (after --)")
     a = ap.parse_args()
     flags = ["--mode", a.mode, "--no-uncertainty", *a.flags]
@@ -115,7 +118,7 @@ def main():
     work = a.out / "work"
     work.mkdir(exist_ok=True)
     (a.out / "run.json").write_text(json.dumps({"binary": str(a.binary), "flags": flags, "corpus": str(a.corpus),
-                                                 "reserved_excluded": len(reserved),
+                                                 "reserved_excluded": len(reserved), "hash_order": a.hash_order,
                                                  "instrument_mode_off": ["sector:synthetic", *sorted(MODEL_GENERATED)]}, indent=1) + "\n")
     started = time.monotonic()
     skipped_reserved = 0
@@ -126,6 +129,9 @@ def main():
         groups = spectra(bank_csv)
         todo = [(i, p) for i, p in groups.items() if (key(bank, i) in reserved) == a.reserved_only]
         skipped_reserved += len(groups) - len(todo)
+        if a.hash_order:
+            todo = [(i, p) for i, p in todo if len(p) >= MIN_POINTS]
+            todo.sort(key=lambda item: hashlib.sha256(f"{SALT}|{bank}|{item[0]}".encode()).hexdigest())
         if a.limit:
             todo = todo[:a.limit]
         out_csv = a.out / "rows" / f"{bank}.csv"

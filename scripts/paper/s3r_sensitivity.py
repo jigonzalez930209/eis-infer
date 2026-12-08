@@ -9,7 +9,9 @@ constant at a time and keeping every other argument of ``runs.SINGLE_ARGS``:
 - ``--identifiability-ratio`` (largest relative standard error called
   identifiable; default 0.5),
 - ``--parsimony-delta-aicc`` (ΔAICc window of the parsimony tie-break;
-  default 8).
+  default 8),
+- ``--profile-overdispersion`` (profile-likelihood threshold multiplied by
+  ĉ; post hoc, default off).
 
 The ``default`` variant reruns the production configuration as the paired
 reference. Nothing else is recalibrated; endpoints are those of S3.
@@ -44,6 +46,7 @@ VARIANTS = {
     "parsimony-2": ["--parsimony-delta-aicc", "2"],
     "parsimony-4": ["--parsimony-delta-aicc", "4"],
     "parsimony-16": ["--parsimony-delta-aicc", "16"],
+    "profile-chat": ["--profile-overdispersion"],
 }
 
 

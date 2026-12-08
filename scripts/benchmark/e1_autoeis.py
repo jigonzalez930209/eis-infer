@@ -8,7 +8,7 @@ per spectrum with the selected circuit in the engine's notation, the candidate
 list and the wall time.
 
     ~/eis-dev-work/e1-venv/bin/python -I scripts/benchmark/e1_autoeis.py \
-        --spectrum <csv> --out <json> [--seed 42] [--iters 36]
+        --spectrum <csv> --out <json> [--seed 42] [--iters 36] [--no-filter]
 
 AutoEIS builds circuits from R, L, C and CPE only (terminals "RLCP"): a
 Warburg or Gerischer truth can only be matched by its structural class.
@@ -49,6 +49,8 @@ def main() -> int:
     parser.add_argument("--iters", type=int, default=36)
     parser.add_argument("--warmup", type=int, default=2500)
     parser.add_argument("--samples", type=int, default=1000)
+    parser.add_argument("--no-filter", action="store_true",
+                        help="skip filter_implausible_circuits (second configuration)")
     args = parser.parse_args()
 
     import autoeis as ae
@@ -59,14 +61,15 @@ def main() -> int:
     freq, z = read_spectrum(args.spectrum)
     started = time.time()
     result: dict = {"spectrum": str(args.spectrum), "seed": args.seed, "iters": args.iters,
-                    "autoeis": ae.__version__}
+                    "filter": not args.no_filter, "autoeis": ae.__version__}
     try:
         circuits = ae.core.generate_equivalent_circuits(
             freq, z, iters=args.iters, complexity=12, terminals="RLCP", tol=1e-2,
             parallel=False, seed=args.seed)
         result["generated"] = len(circuits)
         result["generated_circuits"] = sorted({to_our_syntax(c) for c in circuits["circuitstring"]}) if len(circuits) else []
-        circuits = ae.core.filter_implausible_circuits(circuits)
+        if not args.no_filter:
+            circuits = ae.core.filter_implausible_circuits(circuits)
         result["plausible"] = len(circuits)
         if len(circuits) == 0:
             result["selected"] = None
