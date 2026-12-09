@@ -63,9 +63,14 @@ def engine_selected(directory: Path, identifier: str) -> tuple[str | None, float
     report = directory / identifier / "final_report.json"
     if not report.exists():
         return None, None
-    data = json.loads(report.read_text(encoding="utf-8"))
-    decision = data.get("decision") or {}
-    return decision.get("selected_circuit"), None
+    text = report.read_text(encoding="utf-8")
+    decision = json.loads(text).get("decision") or {}
+    # Run time: `duration_ms` of the report, else the `wall_seconds.txt` the
+    # bank runner writes beside it.
+    found = re.search(r'"duration_ms":\s*([0-9]+)', text)
+    wall = directory / identifier / "wall_seconds.txt"
+    seconds = int(found.group(1)) / 1000 if found else (float(wall.read_text().split()[0]) if wall.exists() else None)
+    return decision.get("selected_circuit"), seconds
 
 
 def main() -> int:
@@ -85,11 +90,11 @@ def main() -> int:
             continue
         result = json.loads(result_path.read_text(encoding="utf-8"))
         tool = result.get("selected")
-        engine, _ = engine_selected(Path(engines[item["set"]]).expanduser(), item["id"]) if item["set"] in engines else (None, None)
+        engine, engine_seconds = engine_selected(Path(engines[item["set"]]).expanduser(), item["id"]) if item["set"] in engines else (None, None)
         truth = item["truth"]
         row = {
             "id": item["id"], "set": item["set"], "truth": truth, "autoeis": tool, "engine": engine,
-            "autoeis_seconds": result.get("seconds"),
+            "autoeis_seconds": result.get("seconds"), "engine_seconds": engine_seconds,
         }
         for name, chosen in (("autoeis", tool), ("engine", engine)):
             row[f"{name}_exact"] = bool(chosen) and canonical(chosen) == canonical(truth)
