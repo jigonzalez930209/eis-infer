@@ -281,7 +281,7 @@ def figure6_reserved() -> None:
             ax.axvline(edge, color=base.GREY, lw=0.6, ls="--")
         ax.set_yticks(range(len(names)), [label for _, label in reversed(names)])
         ax.set_xlim(-12, 12)
-        ax.set_xlabel("reserved minus development control (percentage points)")
+        ax.set_xlabel("reserved minus control (percentage points)")
         jes_save(fig, "figure6")
 
 
@@ -390,7 +390,8 @@ def figure1_steps() -> None:
     with plt.rc_context(JES_STYLE):
         fig = jes_figure(height)
         ax = fig.add_axes((0, bottom_cm / height, 1, top_cm / height))
-        ax.set_xlim(0, width)
+        # A margin of about 1.5 mm on both sides keeps the loop line and the exit boxes off the trim edge.
+        ax.set_xlim(-0.15, width + 0.1)
         ax.set_ylim(0, top_cm)
         ax.axis("off")
 

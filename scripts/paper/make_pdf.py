@@ -137,11 +137,12 @@ def table(lines: list[str], caption: str = "") -> str:
     ]
     if caption:
         output.append(r"\caption*{\normalsize " + inline(caption) + r"}\\[-2pt]")
-    output.append(r"\toprule")
-    for index, row in enumerate(rows):
+    header = " & ".join(inline(cell) for cell in rows[0]) + r" \\"
+    # The header row repeats on every page a long table runs onto.
+    output += [r"\toprule", header, r"\midrule", r"\endfirsthead",
+               r"\toprule", header, r"\midrule", r"\endhead"]
+    for row in rows[1:]:
         output.append(" & ".join(inline(cell) for cell in row) + r" \\")
-        if index == 0:
-            output.append(r"\midrule")
     output += [r"\bottomrule", r"\end{longtable}", r"\end{center}"]
     return "\n".join(output)
 
@@ -533,6 +534,7 @@ def main() -> int:
 \newunicodechar{Ω}{\ensuremath{\Omega}}
 \newunicodechar{µ}{\ensuremath{\mu}}
 \newunicodechar{∥}{\ensuremath{\parallel}}
+\newunicodechar{‖}{\ensuremath{\parallel}}
 \newunicodechar{μ}{\ensuremath{\mu}}
 \newunicodechar{°}{\ensuremath{^{\circ}}}
 \newunicodechar{φ}{\ensuremath{\phi}}
@@ -542,7 +544,49 @@ def main() -> int:
 \newunicodechar{à}{\`a}
 \newunicodechar{ò}{\`o}
 \newunicodechar{ü}{\"u}
-\newunicodechar{ß}{\ss{}}"""
+\newunicodechar{ß}{\ss{}}
+\newunicodechar{š}{\v{s}}
+\newunicodechar{Š}{\v{S}}
+\newunicodechar{č}{\v{c}}
+\newunicodechar{Č}{\v{C}}
+\newunicodechar{ć}{\'c}
+\newunicodechar{Ć}{\'C}
+\newunicodechar{ž}{\v{z}}
+\newunicodechar{Ž}{\v{Z}}
+\newunicodechar{đ}{\dj{}}
+\newunicodechar{ů}{\r{u}}
+\newunicodechar{ř}{\v{r}}
+\newunicodechar{ě}{\v{e}}
+\newunicodechar{ý}{\'y}
+\newunicodechar{ó}{\'o}
+\newunicodechar{ú}{\'u}
+\newunicodechar{ñ}{\~n}
+\newunicodechar{ç}{\c{c}}
+\newunicodechar{è}{\`e}
+\newunicodechar{ê}{\^e}
+\newunicodechar{ô}{\^o}
+\newunicodechar{ő}{\H{o}}
+\newunicodechar{ł}{\l{}}
+\newunicodechar{ń}{\'n}
+\newunicodechar{ś}{\'s}
+\newunicodechar{ź}{\'z}
+\newunicodechar{ż}{\.z}
+\newunicodechar{ą}{\k{a}}
+\newunicodechar{ę}{\k{e}}
+\newunicodechar{ï}{\"i}
+\newunicodechar{ë}{\"e}
+\newunicodechar{â}{\^a}
+\newunicodechar{î}{\^i}
+\newunicodechar{ã}{\~a}
+\newunicodechar{õ}{\~o}
+\newunicodechar{Á}{\'A}
+\newunicodechar{É}{\'E}
+\newunicodechar{Ö}{\"O}
+\newunicodechar{Ü}{\"U}
+\newunicodechar{Ä}{\"A}
+\newunicodechar{ø}{\o{}}
+\newunicodechar{å}{\aa{}}
+\newunicodechar{æ}{\ae{}}"""
     preamble = (r"""
 \documentclass[10pt]{article}
 \usepackage[letterpaper,margin=0.85in]{geometry}
