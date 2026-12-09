@@ -248,17 +248,17 @@ On the two model-generated BatteryDEV datasets [@schaeffer2023] the share of sel
 
 | network | built topology | components | role |
 | --- | --- | --- | --- |
-| N1 | `R0-C1` | 997 Ω, 1.029 µF | gated |
-| N2 | `p(R1,C1)` | 9.94 kΩ ‖ 97.9 nF | gated |
-| N3 | `R0-p(R1,C1)` | 100 Ω + 993 Ω ‖ 1.017 µF | gated |
-| N4 | `R0-p(R1,C1)-p(R2,C2)` | 101.9 Ω + 996 Ω ‖ 97.9 nF + 9.95 kΩ ‖ 1.029 µF | gated |
-| N5 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | gated |
-| N6 | `R0-p(R1,C1)` | 101.9 Ω + 995 Ω ‖ 97.9 nF | secondary |
-| N7 | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω + 9.94 kΩ ‖ 1.017 µF + 9.95 kΩ ‖ 97.9 nF | secondary |
-| N8 | `R0-p(R1,C1)` | 28.9 Ω + 3 276 Ω ‖ 1 µF | secondary |
-| N9 | `R0-p(R1,C1)-p(R2,C2)` | 28.9 Ω + 3 276 Ω ‖ 1 µF + 3 298 Ω ‖ 10 nF | secondary |
-| N1_1 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | secondary |
-| N1_2 | `R0-C1` | 9.94 kΩ, 1.017 µF | secondary |
+| N1 | `R0-C1` | 997 Ω, 1.029 µF | gated |
+| N2 | `p(R1,C1)` | 9.94 kΩ ‖ 97.9 nF | gated |
+| N3 | `R0-p(R1,C1)` | 100 Ω + 993 Ω ‖ 1.017 µF | gated |
+| N4 | `R0-p(R1,C1)-p(R2,C2)` | 101.9 Ω + 996 Ω ‖ 97.9 nF + 9.95 kΩ ‖ 1.029 µF | gated |
+| N5 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | gated |
+| N6 | `R0-p(R1,C1)` | 101.9 Ω + 995 Ω ‖ 97.9 nF | secondary |
+| N7 | `R0-p(R1,C1)-p(R2,C2)` | 100 Ω + 9.94 kΩ ‖ 1.017 µF + 9.95 kΩ ‖ 97.9 nF | secondary |
+| N8 | `R0-p(R1,C1)` | 28.9 Ω + 3 276 Ω ‖ 1 µF | secondary |
+| N9 | `R0-p(R1,C1)-p(R2,C2)` | 28.9 Ω + 3 276 Ω ‖ 1 µF + 3 298 Ω ‖ 10 nF | secondary |
+| N1_1 | `p(R1,C1)` | 9.94 kΩ ‖ 1.017 µF | secondary |
+| N1_2 | `R0-C1` | 9.94 kΩ, 1.017 µF | secondary |
 
 N1_1 and N1_2 are networks of their own, not replicates of N1; they keep the names of their laboratory files.
 
@@ -366,9 +366,9 @@ N1_1 and N1_2 are networks of their own, not replicates of N1; they keep the nam
 
 The test failed on Q5. The Lin-KK residual of the ferri/ferrocyanide spectra, {{R-T8P-FERRI-KK-MIN}} to {{R-T8P-FERRI-KK-MAX}}, set the declared accuracy at {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, at which the diffusion tail above 10 Hz is not resolved: the rule selected a single or double arc with a series inductance or abstained (`LibraryInsufficient`). With the rule the engine reached a selection state on {{R-T8P-COMMIT}} spectra; on the other resistor–capacitor spectra the selected circuit was the built one, reported with its competitors. At the default accuracy, the misses on the dummy cell were a constant-phase element in place of the capacitor or a second arc. Three features narrow Q1: {{R-T8P-UDC}} of the RC sweeps are of a single device, so the sweeps are not independent cells and the Wilson bound overstates the evidence; in {{R-T8P-FLOOR}} RC sweeps the rule declared its 1 % minimum, so Q1 tests that minimum more than the factor of three; and Q1 scores the selected circuit, on which the engine committed in {{R-T8P-COMMIT}} spectra.
 
-**Two measured spectra.** Figure S1 shows the two situations of this section in the measured data (`scripts/paper/figure_s1_data.py`, `paper/evidence/figure-s1/curves.json`; each fitted curve is the measurement minus the residual stored in the report). On sweep 2 of network N7, two arcs in series, the engine abstained (`PredictivelyEquivalent`): the series form and the nested ladder `R0-p(CPE1,R1-p(R2,CPE2))` fit to the same relative RMS error, and their curves cannot be told apart in either plot. On the 10 mm ferri/ferrocyanide cell, measured down to 10 Hz, Lin-KK left residuals of {{R-T8P-FERRI-KK-MIN}} to {{R-T8P-FERRI-KK-MAX}} on these cells, and the Randles form with a Warburg element fits worse than two arcs over the measured band (legend of Figure S1): the diffusion tail lies below the band and inside the scatter, so the rule, declaring {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, does not resolve it.
+**Two measured spectra.** Figure S1 shows the two situations of this section in the measured data (`scripts/paper/figure_s1_data.py`, `paper/evidence/figure-s1/curves.json`; each fitted curve is the measurement minus the residual stored in the report). On sweep 2 of network N7, two arcs in series, the engine abstained (`PredictivelyEquivalent`): the series form and the nested ladder `R0-p(CPE1,R1-p(R2,CPE2))` fit to the same relative RMS error, and their curves cannot be told apart in either plot. On the 10 mM ferri/ferrocyanide cell, measured down to 10 Hz, Lin-KK left residuals of {{R-T8P-FERRI-KK-MIN}} to {{R-T8P-FERRI-KK-MAX}} on these cells, and the Randles form with a Warburg element fits worse than two arcs over the measured band (legend of Figure S1): the diffusion tail lies below the band and inside the scatter, so the rule, declaring {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, does not resolve it.
 
-[[FIGURE figureS1 | **Two measured spectra, each with two competing fits.** (a, b) Nyquist and phase plots of sweep 2 of the dummy cell N7, built `R0-p(R1,C1)-p(R2,C2)`, with the series two-arc circuit the engine selected (solid) and the nested ladder (dashed); the engine abstained as predictively equivalent. (c, d) The 10 mm ferri/ferrocyanide cell of test 8P, built `R0-p(C1,R1-W1)`, with the circuit selected by the noise-floor rule (solid) and the Randles form with a Warburg element (dashed). The relative RMS error of each fit is given in the legend.]]
+[[FIGURE figureS1 | **Two measured spectra, each with two competing fits.** (a, b) Nyquist and phase plots of sweep 2 of the dummy cell N7, built `R0-p(R1,C1)-p(R2,C2)`, with the series two-arc circuit the engine selected (solid) and the nested ladder (dashed); the engine abstained as predictively equivalent. (c, d) The 10 mM ferri/ferrocyanide cell of test 8P, built `R0-p(C1,R1-W1)`, with the circuit selected by the noise-floor rule (solid) and the Randles form with a Warburg element (dashed). The relative RMS error of each fit is given in the legend.]]
 
 ## S8. Full-corpus pass
 

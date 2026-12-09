@@ -23,7 +23,7 @@ CASES = (
      "report": HOME / "test7-open/N7_S2_14-Pot_Z/seed-42/final_report.json",
      "spectrum": ROOT / "datasets/banks/dummy-lab-test7/spectra/N7_S2_14-Pot_Z.csv",
      "circuits": ["R0-p(R1,CPE1)-p(R2,C2)", "R0-p(CPE1,R1-p(R2,CPE2))"]},
-    {"id": "p3-ferri-ferrocyanide-10mm", "label": "ferri/ferrocyanide cell, 10 mm (test 8P)",
+    {"id": "p3-ferri-ferrocyanide-10mm", "label": "ferri/ferrocyanide cell, 10 mM (test 8P)",
      "built": "R0-p(C1,R1-W1)",
      "report": HOME / "test8p/work/rule/p3-ferri-ferrocyanide-10mm/final_report.json",
      "spectrum": ROOT / "datasets/banks/test8-public/spectra/p3-ferri-ferrocyanide-10mm.csv",

@@ -526,6 +526,7 @@ def main() -> int:
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{newunicodechar}
+\newunicodechar{ }{~}
 \newunicodechar{—}{\textemdash}
 \newunicodechar{–}{\textendash}
 \newunicodechar{×}{\ensuremath{\times}}
