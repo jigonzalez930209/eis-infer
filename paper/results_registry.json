@@ -4479,6 +4479,262 @@
       ]
     },
     {
+      "id": "R-T7AE-ANSWERED",
+      "label": "Test 7 post hoc, AutoEIS returned a circuit",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.6363636363636364,
+      "numerator": 21,
+      "denominator": 33,
+      "rate": 0.6363636363636364,
+      "unit": "fraction",
+      "display": "21/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/autoeis_answered"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-EXACT",
+      "label": "Test 7 post hoc, AutoEIS circuit equal to the built network",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 33,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/autoeis_exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-CLASS",
+      "label": "Test 7 post hoc, AutoEIS circuit with the built number of time constants",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3333333333333333,
+      "numerator": 11,
+      "denominator": 33,
+      "rate": 0.3333333333333333,
+      "unit": "fraction",
+      "display": "11/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/autoeis_class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-ENGINE-EXACT",
+      "label": "Test 7 post hoc, engine seed-42 selection equal to the built network",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.15151515151515152,
+      "numerator": 5,
+      "denominator": 33,
+      "rate": 0.15151515151515152,
+      "unit": "fraction",
+      "display": "5/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/engine_exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-ENGINE-CLASS",
+      "label": "Test 7 post hoc, engine seed-42 selection with the built number of time constants",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.36363636363636365,
+      "numerator": 12,
+      "denominator": 33,
+      "rate": 0.36363636363636365,
+      "unit": "fraction",
+      "display": "12/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/engine_class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-GENERATED",
+      "label": "Test 7 post hoc, built network among the circuits AutoEIS generated",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.696969696969697,
+      "numerator": 23,
+      "denominator": 33,
+      "rate": 0.696969696969697,
+      "unit": "fraction",
+      "display": "23/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/truth_generated"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-SECONDS",
+      "label": "Test 7 post hoc, AutoEIS median wall time per sweep (s)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1994.712946653366,
+      "unit": "",
+      "display": "1995",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/autoeis_median_seconds"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-HOURS",
+      "label": "Test 7 post hoc, AutoEIS total wall time over the 33 sweeps (h)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 23.197826370928023,
+      "unit": "",
+      "display": "23",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/autoeis_total_hours"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7AE-ENGINE-SECONDS",
+      "label": "Test 7, engine median wall time per sweep and seed, full mode (s)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 55.038,
+      "unit": "",
+      "display": "55",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/autoeis.json"
+        ],
+        "json_pointers": [
+          "/t7ae/summary/engine_median_seconds"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
       "id": "R-E1-ENGINE-SECONDS",
       "label": "E1, EIS-Infer median wall time per spectrum, full mode (s)",
       "kind": "scalar",

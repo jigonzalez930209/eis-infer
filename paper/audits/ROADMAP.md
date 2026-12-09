@@ -20,7 +20,7 @@ sugeridos.
 
 | tarea | estado |
 | --- | --- |
-| A1 | Hecho: sin filtro 74/80 responde, 4/80 exacto; 100 iteraciones 69/80, 3/80. S5 con tres configuraciones y tiempos (mediana 2 484 / 2 994 / 8 138 s contra 7.3 s del motor). AutoEIS sobre los 33 espectros del test 7 en curso. Falta escribir a los autores. |
+| A1 | Hecho: sin filtro 74/80 responde, 4/80 exacto; 100 iteraciones 69/80, 3/80. S5 con tres configuraciones y tiempos (mediana 2 484 / 2 994 / 8 138 s contra 7.3 s del motor). AutoEIS sobre los 33 espectros del test 7 (post hoc, S5): responde 21/33, exacto 0/33, clase 11/33, mediana 1 995 s; el motor (semilla 42) exacto 5/33, clase 12/33, 55 s por semilla; ninguno recupera bien las redes sin corregir la cadena. Falta escribir a los autores. |
 | C1 | Hecho: control por hash, BatteryDEV +5.0 puntos (IC −7.5 a +17.3), dentro del límite; S6. |
 | C2 | Hecho: `--profile-overdispersion`; con ĉ, 80/86 compromisos correctos contra 83/89, mismos 6 equivocados; S10. |
 | A2, B1 | Pendientes (laboratorio). |
