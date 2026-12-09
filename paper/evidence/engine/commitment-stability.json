@@ -1,0 +1,40 @@
+{
+ "ST3": {
+  "spectra": 60,
+  "seeds_per_spectrum": 6,
+  "committing_runs": 67,
+  "spectra_with_a_commitment": 13,
+  "other_seed_pairs": 335,
+  "same_commitment": {
+   "numerator": 286,
+   "denominator": 335
+  },
+  "same_selected": {
+   "numerator": 290,
+   "denominator": 335
+  },
+  "every_seed_same_commitment": {
+   "numerator": 7,
+   "denominator": 13
+  }
+ },
+ "T7": {
+  "spectra": 33,
+  "seeds_per_spectrum": 11,
+  "committing_runs": 11,
+  "spectra_with_a_commitment": 1,
+  "other_seed_pairs": 110,
+  "same_commitment": {
+   "numerator": 110,
+   "denominator": 110
+  },
+  "same_selected": {
+   "numerator": 110,
+   "denominator": 110
+  },
+  "every_seed_same_commitment": {
+   "numerator": 1,
+   "denominator": 1
+  }
+ }
+}

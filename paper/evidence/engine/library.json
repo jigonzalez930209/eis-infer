@@ -1,0 +1,267 @@
+{
+ "runs": 423,
+ "always": {
+  "blocking": [
+   "R0-C1"
+  ],
+  "blocking_cpe": [
+   "R0-CPE1"
+  ],
+  "gerischer": [
+   "R0-G1"
+  ],
+  "warburg_series": [
+   "R0-W1"
+  ],
+  "ws_series": [
+   "R0-Ws1"
+  ],
+  "randles_classic_g": [
+   "R0-p(CPE1,R1-G1)"
+  ],
+  "randles_classic_w": [
+   "R0-p(CPE1,R1-W1)"
+  ],
+  "randles_classic_wo": [
+   "R0-p(CPE1,R1-Wo1)"
+  ],
+  "randles_classic_ws": [
+   "R0-p(CPE1,R1-Ws1)"
+  ],
+  "corrosion_coating": [
+   "R0-p(CPE1,R1-p(CPE2,R2-CPE3))"
+  ],
+  "coating_two_time_constants": [
+   "R0-p(CPE1,R1-p(R2,CPE2))"
+  ],
+  "rc": [
+   "R0-p(R1,C1)"
+  ],
+  "rc_blocking": [
+   "R0-p(R1,C1)-CPE2"
+  ],
+  "rc2": [
+   "R0-p(R1,C1)-p(R2,C2)"
+  ],
+  "zarc": [
+   "R0-p(R1,CPE1)"
+  ],
+  "zarc_blocking": [
+   "R0-p(R1,CPE1)-CPE2"
+  ],
+  "randles_g": [
+   "R0-p(R1,CPE1)-G1"
+  ],
+  "warburg": [
+   "R0-p(R1,CPE1)-W1"
+  ],
+  "finite_open": [
+   "R0-p(R1,CPE1)-Wo1"
+  ],
+  "randles_ws": [
+   "R0-p(R1,CPE1)-Ws1"
+  ],
+  "zarc2_mixed": [
+   "R0-p(R1,CPE1)-p(R2,C2)"
+  ],
+  "zarc2": [
+   "R0-p(R1,CPE1)-p(R2,CPE2)"
+  ],
+  "zarc2_w": [
+   "R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+  ],
+  "zarc2_wo": [
+   "R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+  ],
+  "randles_no_c": [
+   "R0-p(R1,W1)"
+  ],
+  "corrosion_passivating": [
+   "p(CPE1,CPE2-R0)-R1"
+  ],
+  "rc_g_g": [
+   "p(R0,C0)-G1-G2"
+  ],
+  "rc_rc_rcpe_rcpe": [
+   "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)"
+  ]
+ },
+ "gated": {
+  "rc_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,C1)"
+   ],
+   "runs": 418
+  },
+  "zarc2_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "runs": 410
+  },
+  "zarc3_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "runs": 378
+  },
+  "zarc_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,CPE1)"
+   ],
+   "runs": 320
+  },
+  "denso_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,C1)-p(R2,C2)-Wo1-C3"
+   ],
+   "runs": 148
+  },
+  "zarc2_ws_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1"
+   ],
+   "runs": 148
+  },
+  "zarc2_w_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
+   ],
+   "runs": 148
+  },
+  "zarc2_wo_inductive": {
+   "circuits": [
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+   ],
+   "runs": 148
+  },
+  "inductive": {
+   "circuits": [
+    "R0-L0-p(R1,CPE1)"
+   ],
+   "runs": 103
+  },
+  "rc2_parallel": {
+   "circuits": [
+    "p(R1,C1)-p(R2,C2)"
+   ],
+   "runs": 96
+  },
+  "zarc2_parallel": {
+   "circuits": [
+    "p(R1,CPE1)-p(R2,CPE2)"
+   ],
+   "runs": 96
+  },
+  "zarc4_parallel": {
+   "circuits": [
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)"
+   ],
+   "runs": 96
+  },
+  "zarc3_parallel": {
+   "circuits": [
+    "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+   ],
+   "runs": 96
+  },
+  "lc_resonant_cpe": {
+   "circuits": [
+    "R0-p(CPE1,R1-L1)"
+   ],
+   "runs": 29
+  },
+  "lc_resonant_rc": {
+   "circuits": [
+    "R0-p(C1,R1-L1)-p(R2,C2)"
+   ],
+   "runs": 29
+  },
+  "lc_resonant": {
+   "circuits": [
+    "R0-p(C1,R1-L1)"
+   ],
+   "runs": 29
+  },
+  "lc_resonant_loss": {
+   "circuits": [
+    "R0-p(C1,R1-L1,R2)"
+   ],
+   "runs": 29
+  },
+  "lc_resonant_zarc": {
+   "circuits": [
+    "R0-p(C1,R1-L1)-p(R2,CPE2)"
+   ],
+   "runs": 29
+  },
+  "adsorption_loop_rl": {
+   "circuits": [
+    "R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)"
+   ],
+   "runs": 23
+  },
+  "adsorption_loop": {
+   "circuits": [
+    "R0-p(CPE1,R1-p(R2,L1))"
+   ],
+   "runs": 23
+  }
+ },
+ "structural_names": [
+  "struct_1c",
+  "struct_1cg",
+  "struct_1cg[L0->La]",
+  "struct_1cg[L0->La][C1->CPE]",
+  "struct_1cpeg",
+  "struct_1cpew",
+  "struct_1cpewo",
+  "struct_1cpews",
+  "struct_1cw",
+  "struct_1cw[L0->La]",
+  "struct_1cw[L0->La][-R1]",
+  "struct_1cw[L0->La][C1->CPE]",
+  "struct_1cw[L0->La][W1->G]",
+  "struct_1cw[L0->La][W1->Wo]",
+  "struct_1cw[L0->La][W1->Ws]",
+  "struct_1cwo",
+  "struct_1cws",
+  "struct_2_mixed",
+  "struct_2_mixed[L0->La]",
+  "struct_2c",
+  "struct_2cg",
+  "struct_2cpe",
+  "struct_2cpeg",
+  "struct_2cpews",
+  "struct_2cpews[-R2]",
+  "struct_2cw",
+  "struct_3_mixed",
+  "struct_3_mixed[+W]",
+  "struct_3_mixed[-R2]",
+  "struct_3_mixed[-R2][CPE3->C]",
+  "struct_3_mixed[-R3]",
+  "struct_3_mixed[CPE3->C]",
+  "struct_3_mixed[CPE3->C][-R3]",
+  "struct_3_mixed[L0->La]",
+  "struct_3_mixed[L0->La][+W]",
+  "struct_3_mixed[L0->La][C2->CPE]",
+  "struct_3c",
+  "struct_3c[L0->La]",
+  "struct_3cg",
+  "struct_3cpe",
+  "struct_3cpe[-R3]",
+  "struct_3cpeg",
+  "struct_3cpew",
+  "struct_3cpewo",
+  "struct_3cpewo[+L]",
+  "struct_3cpewo[CPE1->C]",
+  "struct_3cpewo[CPE1->C][+L]",
+  "struct_3cpewo[CPE1->C][L0->La]",
+  "struct_3cpewo[CPE1->C][Wo1->C]",
+  "struct_3cpews",
+  "struct_3cpews[-R3]",
+  "struct_3cpews[CPE1->C]",
+  "struct_3cpews[CPE1->C][CPE3->C]"
+ ],
+ "other_names": 212
+}

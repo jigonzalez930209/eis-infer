@@ -167,6 +167,8 @@ Estado (2026-11-25):
 17. **DataInvalid.** El 17.5 % del corpus medido queda marcado como `DataInvalid`. Cabe preguntar si Lin-KK es demasiado estricto. Hace falta una sensibilidad del umbral.
 18. **Tiempos.** 6.8 s frente a 2484 s se midieron con hilos y presupuestos distintos. Hay que reportar el hardware y el número de núcleos, o comparar con el mismo presupuesto.
 
+19. **Exponente CPE mayor que 1.** El refit anidado ensancha las cajas por un factor 4 y deja que el exponente de un CPE pase de 1 (2.13 en N5_S1, figura 4; 13 de 33 selecciones del test 7). Ninguno de esos informes es un compromiso. S3 lo describe; el arreglo del motor es D5 del ROADMAP.
+
 ## Qué haría primero
 
 | prioridad | acción | costo | debilidades que resuelve |

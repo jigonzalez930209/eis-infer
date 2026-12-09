@@ -24,6 +24,7 @@ sugeridos.
 | C1 | Hecho: control por hash, BatteryDEV +5.0 puntos (IC −7.5 a +17.3), dentro del límite; S6. |
 | C2 | Hecho: `--profile-overdispersion`; con ĉ, 80/86 compromisos correctos contra 83/89, mismos 6 equivocados; S10. |
 | A2, B1 | Pendientes (laboratorio). |
+| Revisión previa al envío, sin cambios de motor | Hecho: exponente CPE > 1 por la caja ensanchada del refit anidado (13/33 selecciones del test 7, ninguna compromiso; S3 y figura 4); `NoConsensus` contado como abstención (nunca ocurrió); estabilidad de compromisos entre semillas (ST3 286/335 pares, 7/13 espectros; test 7 110/110); tablas de biblioteca (48 circuitos), cajas y DRT en S3; k sin σ² y derivación de la ec. 4; las 31 respuestas vacías de AutoEIS explicadas por su filtro; hipótesis de dos hilos para 11.4/100.6 Ω y circuito abierto no usado en S7; desglose 388 + 2 del test 8P; CPU en el texto; frase final del resumen; hashes a la tabla S13; márgenes de las figuras 1 y 6; encabezados repetidos en tablas largas; diacríticos de la bibliografía. Quedan para los autores: CRediT, DOI de Zenodo, revista. |
 
 ## Calendario
 
@@ -174,6 +175,13 @@ enviar.
 - **D3. Modelo de error a partir de un modelo de medida** con réplicas, en la
   línea de Agarwal y Orazem, para estimar la estructura estocástica del error
   en vez de suponer ruido proporcional y leer la precisión de ε_KK.
+- **D5. Exponente CPE fuera de rango tras el refit anidado.** `embeddings()`
+  en `crates/eis-pipeline/src/candidates/nesting.rs` ensancha la caja de un
+  elemento emparejado hasta `valor × BOX_MARGIN` (4), sin respetar el límite
+  físico n ≤ 1 que sí respeta `null_values`. En el test 7, 13 de 33
+  selecciones tienen n > 1 (N5_S1: 2.13; N6_S3: 4.0, en el borde). Ninguna
+  es un compromiso, pero el ajuste queda certificado. Arreglo: recortar las
+  cajas de exponentes a (0.05, 1] también en el camino emparejado.
 - **D4. Informar siempre las dos selecciones,** con la exactitud por defecto y
   con la de la regla, e indicar si coinciden. El test 8 mide como objetivo
   secundario si ese acuerdo predice el acierto; si lo predice, pasa al informe.

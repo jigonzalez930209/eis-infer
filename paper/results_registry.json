@@ -3812,6 +3812,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -4532,6 +4533,98 @@
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-ST3-COMMIT-SAME",
+      "label": "ST3, other seeds committing to the circuit a single-seed commitment named (seed pairs)",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8537313432835821,
+      "numerator": 286,
+      "denominator": 335,
+      "rate": 0.8537313432835821,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8118821398091607,
+        "high": 0.8875600147160154
+      },
+      "display": "85.4 % (286/335)",
+      "display_ci": "85.4 % (286/335); 95 % CI 81.2–88.8",
+      "source": {
+        "files": [
+          "paper/evidence/engine/commitment-stability.json"
+        ],
+        "json_pointers": [
+          "/cstab/ST3/same_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-ST3-COMMIT-ALL",
+      "label": "ST3, spectra with a commitment on which every seed committed to the same circuit",
+      "kind": "fraction",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.5384615384615384,
+      "numerator": 7,
+      "denominator": 13,
+      "rate": 0.5384615384615384,
+      "unit": "fraction",
+      "display": "7/13",
+      "source": {
+        "files": [
+          "paper/evidence/engine/commitment-stability.json"
+        ],
+        "json_pointers": [
+          "/cstab/ST3/every_seed_same_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-T7-COMMIT-SAME",
+      "label": "Test 7, other seeds committing to the circuit a single-seed commitment named (seed pairs)",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 110,
+      "denominator": 110,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "110/110",
+      "source": {
+        "files": [
+          "paper/evidence/engine/commitment-stability.json"
+        ],
+        "json_pointers": [
+          "/cstab/T7/same_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
       ]
     },
     {
