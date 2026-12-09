@@ -24,6 +24,7 @@
 \vfill
 {\small Dataset: \url{https://doi.org/10.5281/zenodo.23835930}\par}
 \end{titlepage}
+\setcounter{page}{2}
 
 \thispagestyle{empty}
 \begin{center}
@@ -31,8 +32,8 @@
 \end{center}
 \vspace{1cm}
 \begin{tabular}{@{}p{0.8\linewidth}r@{}}
-Manuscript & 3\\
-Supplementary material & 13\\
+Manuscript & \pageref{manuscript}\\
+Supplementary material & \pageref{supplement}\\
 \end{tabular}
 \vspace{1cm}
 
@@ -41,7 +42,9 @@ supplementary material keep their own page numbering inside their sections.}
 
 \clearpage
 
-\includepdf[pages=-,fitpaper=true]{MANUSCRIPT.pdf}
-\includepdf[pages=-,fitpaper=true]{SUPPLEMENT.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}\label{manuscript}}]{MANUSCRIPT.pdf}
+\includepdf[pages=2-,fitpaper=true]{MANUSCRIPT.pdf}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}\label{supplement}}]{SUPPLEMENT.pdf}
+\includepdf[pages=2-,fitpaper=true]{SUPPLEMENT.pdf}
 
 \end{document}
