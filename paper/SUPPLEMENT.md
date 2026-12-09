@@ -46,6 +46,7 @@ Every result comes from one engine, source commit `be536a4`. The prospective eva
 | 2 | `TrainSubsetInsufficient` | the training part of a requested split is too small or too narrow |
 | 3 | `LibraryInsufficient` | no admissible candidate, the best fit above the absolute limit, or no exact reproduction of a noise-free spectrum |
 | 4 | `OptimizationUnresolved` | too many seed runs failed (several seeds only) |
+| 4b | `NoConsensus` | no circuit selected in half of the seed runs (several seeds only); an abstention, not a commitment; it occurred in none of the runs reported here |
 | 5 | `PredictionUnstable` | several supported topologies whose held-out spread exceeds 20 % of abs(Z) |
 | 6 | `ParametersNotIdentifiable` | a parameter of the selected circuit is not determined within a factor of two or lies at its bound |
 | 7 | `TopologyDependent` | several supported topologies, some identifiable and some not |
@@ -67,7 +68,7 @@ The support window of 4 is set on S3 so that out-of-library false certainty stay
 
 **Variance floor of equation (4).** With the modulus weighting of equation (1), each of the $N$ frequencies contributes $(\Delta Z'^2 + \Delta Z''^2)/|Z|^2$ to the RSS. Adding $a^2$ per frequency gives $(RSS + N a^2)/(2N) = RSS/(2N) + a^2/2$: a variance floor of $a^2/2$ on each of the $2N$ relative components, that is, a relative RMS error of $a$ on $|Z|$, real and imaginary parts together. An element whose contribution is below $a$ therefore lowers $RSS_a$ by a small fraction of its value and earns almost no likelihood.
 
-**Profile of a constant-phase exponent.** The profile check fixes each parameter at half and at twice its value. For a CPE exponent near 1 the upper side, $2n$, lies outside the box and is evaluated at its edge, $n = 1$. That side therefore asks whether the arc is distinguishable from one with an ideal capacitor: when the data cannot tell the two apart, the refit at $n = 1$ does not exceed the threshold and the exponent is not determined, which sends the spectrum to `ParametersNotIdentifiable` rather than to a commitment to the constant-phase form.
+**Profile of a constant-phase exponent.** The profile check fixes each parameter at half and at twice its value. For a CPE exponent near 1 the upper side, $2n$, lies outside the box and is evaluated at its edge, $n = 1$. That side therefore asks whether the arc is distinguishable from one with an ideal capacitor: when the data cannot tell the two apart, the refit at $n = 1$ does not exceed the threshold and the exponent is not determined, which sends the spectrum to `ParametersNotIdentifiable` rather than to a commitment to the constant-phase form. In practice this is a minor cause: of the {{R-PNI-N}} seed-42 reports in `ParametersNotIdentifiable` on S3, ST3 and test 7, a constant-phase exponent of 0.95 or more was the only undetermined parameter in {{R-PNI-ONLY-N1}} and one of several in {{R-PNI-WITH-N1}} (`scripts/paper/pni_causes.py`); in the others no such exponent was undetermined.
 
 **Parameter boxes** (`crates/eis-core/src/scale.rs`). Every fit runs inside a box per parameter, derived from the spectrum before any fit: $R_\infty$ (median real part of the highest tenth of the frequencies), $R_{\min}$ (smallest of them), $R_p = \max(\max Z' - R_\infty, 0.1 R_\infty)$, $\tau_{\min} = 1/(2\pi f_{\max})$, $\tau_{\max} = 1/(2\pi f_{\min})$, a Warburg scale $\sigma_0 = |Z(f_{\min})|\sqrt{2\pi f_{\min}}$ and a high-frequency inductance scale $L_0$. A DRT peak at $\tau_p$ with contribution $R_k$ centres the box of its block; a block without a peak takes $R_p/2$ and a time constant spread between the last resolved peak and $\tau_{\max}$.
 
@@ -88,26 +89,26 @@ The support window of 4 is set on S3 so that out-of-library false certainty stay
 
 Two steps can widen a box. A fit whose relative RMSE exceeds $10^{-3}$ with a parameter on an edge is polished once with that edge moved by three decades (an exponent opens to [0.05, 1]). The refit of a circuit from a simpler one it contains (the nesting refit described after equation (1) of the manuscript) widens the boxes to contain the embedded values, with a margin of a factor of 4; when the embedded exponent sits at 1, this lets the exponent of the larger circuit go up to 4. The box of $n$ is then no longer a physical limit: on the laboratory dummy cells, 13 of the 33 selected circuits had an exponent above 1, up to 4.0 (the widened edge), all of them in the `L0-R0-p(R1,CPE1)-p(R2,CPE2)` and related forms that follow the measurement chain (Figure 4). None of these 13 reports was a commitment: each ended in `ParametersNotIdentifiable`. A certified fit only requires that no parameter sit on its box, so such a fit is certified; its exponent is not a physical CPE exponent and should not be read as one.
 
-**Candidate library.** Table S3c lists the circuits the declared library proposed on every one of 423 stored runs (S3, ST3 and test 7, seed 42; `scripts/paper/library_inventory.py`, `paper/evidence/engine/library.json`), and those it proposed only on some runs, when the data showed the feature that gates them: an inductive high-frequency end for the inductive forms, a parallel-first shape for the parallel ladders, an inductive loop for the resonant and adsorption forms. Structural enumeration (53 families of series ladders, below) and the neighborhood search, which edits the best circuits one element at a time, add further circuits per spectrum, so the searched space is larger than the declared library.
+**Candidate library.** Table S3c lists the circuits the declared library proposed on every one of 423 stored runs (S3, ST3 and test 7, seed 42; `scripts/paper/library_inventory.py`, `paper/evidence/engine/library.json`), and those it proposed only when the data showed the feature that gates them. A pool keeps one name per circuit, so each entry is counted by its circuit. The tiers are those of the candidate generator (`crates/eis-pipeline/src/candidates.rs`): generic shapes (heuristic), published circuits of the development banks (literature), every distributed element in its canonical position (diffusion), the ideal-capacitor forms of shapes proposed elsewhere with constant-phase elements, and the inductive form proposed by the DRT. Structural enumeration (53 families of series ladders, below) and the neighborhood search, which edits the best circuits one element at a time, add further circuits per spectrum, so the searched space is larger than the declared library.
 
-**Table S3c. Circuits of the declared library** (48: 28 proposed on every run, 20 gated).
+**Table S3c. Circuits of the declared library by tier (48: 32 always proposed, 16 gated; the gate and the share of the 423 runs on which it held are given).**
 
-| proposed | circuits |
-| --- | --- |
-| every run (28) | `R0-C1`, `R0-CPE1`, `R0-G1`, `R0-W1`, `R0-Ws1`, `R0-p(CPE1,R1-G1)`, `R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-Wo1)`, `R0-p(CPE1,R1-Ws1)`, `R0-p(CPE1,R1-p(CPE2,R2-CPE3))`, `R0-p(CPE1,R1-p(R2,CPE2))`, `R0-p(R1,C1)`, `R0-p(R1,C1)-CPE2`, `R0-p(R1,C1)-p(R2,C2)`, `R0-p(R1,CPE1)`, `R0-p(R1,CPE1)-CPE2`, `R0-p(R1,CPE1)-G1`, `R0-p(R1,CPE1)-W1`, `R0-p(R1,CPE1)-Wo1`, `R0-p(R1,CPE1)-Ws1`, `R0-p(R1,CPE1)-p(R2,C2)`, `R0-p(R1,CPE1)-p(R2,CPE2)`, `R0-p(R1,CPE1)-p(R2,CPE2)-W1`, `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`, `R0-p(R1,W1)`, `p(CPE1,CPE2-R0)-R1`, `p(R0,C0)-G1-G2`, `p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)` |
-| 418 of 423 runs | `L0-R0-p(R1,C1)` |
-| 410 of 423 runs | `L0-R0-p(R1,CPE1)-p(R2,CPE2)` |
-| 378 of 423 runs | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` |
-| 320 of 423 runs | `L0-R0-p(R1,CPE1)` |
-| 148 of 423 runs | `L0-R0-p(R1,C1)-p(R2,C2)-Wo1-C3`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1` |
-| 103 of 423 runs | `R0-L0-p(R1,CPE1)` |
-| 96 of 423 runs | `p(R1,C1)-p(R2,C2)`, `p(R1,CPE1)-p(R2,CPE2)`, `p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)`, `p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` |
-| 29 of 423 runs | `R0-p(CPE1,R1-L1)`, `R0-p(C1,R1-L1)-p(R2,C2)`, `R0-p(C1,R1-L1)`, `R0-p(C1,R1-L1,R2)`, `R0-p(C1,R1-L1)-p(R2,CPE2)` |
-| 23 of 423 runs | `R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)`, `R0-p(CPE1,R1-p(R2,L1))` |
+| tier | proposed | circuits |
+| --- | --- | --- |
+| heuristic | always | `R0-C1`, `R0-CPE1`, `R0-p(R1,C1)`, `R0-p(R1,CPE1)`, `R0-p(R1,CPE1)-p(R2,C2)`, `R0-p(R1,CPE1)-p(R2,CPE2)`, `R0-p(R1,CPE1)-p(R2,CPE2)-W1` |
+| literature | always | `L0-R0-p(R1,CPE1)`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)`, `R0-G1`, `R0-Ws1`, `R0-p(CPE1,R1-p(CPE2,R2-CPE3))`, `R0-p(CPE1,R1-p(R2,CPE2))`, `R0-p(R1,CPE1)-CPE2`, `R0-p(R1,CPE1)-W1`, `R0-p(R1,CPE1)-Wo1`, `R0-p(R1,CPE1)-Ws1`, `R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`, `R0-p(R1,W1)`, `p(CPE1,CPE2-R0)-R1`, `p(R0,C0)-G1-G2`, `p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)` |
+| literature | inductive DRT, 148/423 | `L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-Ws1`, `L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1`, `L0-R0-p(R1,C1)-p(R2,C2)-Wo1-C3` |
+| literature | parallel-first shape, 96/423 | `p(R1,CPE1)-p(R2,CPE2)`, `p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)`, `p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)` |
+| literature | resonance or inductive low frequencies, 29/423 | `R0-p(C1,R1-L1)`, `R0-p(C1,R1-L1)-p(R2,CPE2)`, `R0-p(C1,R1-L1)-p(R2,C2)`, `R0-p(C1,R1-L1,R2)`, `R0-p(CPE1,R1-L1)` |
+| literature | inductive low frequencies, 23/423 | `R0-p(CPE1,R1-p(R2,L1))-p(R3,CPE2)`, `R0-p(CPE1,R1-p(R2,L1))` |
+| diffusion | always | `R0-W1`, `R0-p(CPE1,R1-G1)`, `R0-p(CPE1,R1-W1)`, `R0-p(CPE1,R1-Wo1)`, `R0-p(CPE1,R1-Ws1)`, `R0-p(R1,CPE1)-G1` |
+| ideal capacitor | always | `L0-R0-p(R1,C1)`, `R0-p(R1,C1)-CPE2`, `R0-p(R1,C1)-p(R2,C2)` |
+| ideal capacitor | parallel-first shape, 96/423 | `p(R1,C1)-p(R2,C2)` |
+| drt | inductive DRT, 148/423 | `R0-L0-p(R1,CPE1)` |
 
 **DRT proposals** (`crates/eis-fit/src/drt/`). The distribution of relaxation times is solved by non-negative least squares on a logarithmic grid of time constants spanning the measured band at 10 points per decade (10 to 200 points), with a series resistance and inductance, modulus weighting and Tikhonov regularization on the second differences of $\gamma(\ln\tau)$. The regularization strength runs over 13 values from $10^{-6}$ to 1, logarithmically spaced, and the reported solution is the corner of the L-curve (triangle method in log–log space). A peak is a local maximum above 5 % of the largest value that persists in at least 80 % of the regularization grid; its contribution is its amplitude times its width in decades times ln 10. The DRT proposes no circuit by itself: the number of peaks inside the measured band, $k$, sets the structural enumeration to series ladders of 1 to $\min(k+1, 3)$ arcs with capacitors or constant-phase elements (one arc more when $k \le 1$), with a series inductance when the DRT flags an inductive high-frequency end and with diffusion tails when the low-frequency end calls for them; the peak time constants and contributions centre the boxes of Table S3b. Every proposal is then fitted and ranked like any other candidate.
 
-**Element impedances** ($\omega = 2\pi f$; capacitive arcs have $Z'' < 0$): $R$; $1/(j\omega C)$; $j\omega L$; CPE $1/(Q(j\omega)^n)$ with $0 < n \le 1$; Warburg $(1 - j)\,\sigma/\sqrt{\omega}$; finite Warburg open (Wo) $R\coth(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$ and short (Ws) $R\tanh(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$; Gerischer $R/\sqrt{1 + j\omega\tau}$. Five generalized distributed elements are implemented but opt-in and unused here.
+**Element impedances** ($\omega = 2\pi f$; capacitive arcs have $Z'' < 0$): $R$; $1/(j\omega C)$; $j\omega L$; CPE $1/(Q(j\omega)^n)$, with $n$ in the box $[0.4, 1]$ (Table S3b; a widened box can exceed 1, as described there); Warburg $(1 - j)\,\sigma/\sqrt{\omega}$; finite Warburg open (Wo) $R\coth(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$ and short (Ws) $R\tanh(\sqrt{j\omega\tau})/\sqrt{j\omega\tau}$; Gerischer $R/\sqrt{1 + j\omega\tau}$. Five generalized distributed elements are implemented but opt-in and unused here.
 
 ## S4. Evaluation data
 
@@ -365,13 +366,19 @@ N1_1 and N1_2 are networks of their own, not replicates of N1; they keep the nam
 
 The test failed on Q5. The Lin-KK residual of the ferri/ferrocyanide spectra, {{R-T8P-FERRI-KK-MIN}} to {{R-T8P-FERRI-KK-MAX}}, set the declared accuracy at {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, at which the diffusion tail above 10 Hz is not resolved: the rule selected a single or double arc with a series inductance or abstained (`LibraryInsufficient`). With the rule the engine reached a selection state on {{R-T8P-COMMIT}} spectra; on the other resistor–capacitor spectra the selected circuit was the built one, reported with its competitors. At the default accuracy, the misses on the dummy cell were a constant-phase element in place of the capacitor or a second arc. Three features narrow Q1: {{R-T8P-UDC}} of the RC sweeps are of a single device, so the sweeps are not independent cells and the Wilson bound overstates the evidence; in {{R-T8P-FLOOR}} RC sweeps the rule declared its 1 % minimum, so Q1 tests that minimum more than the factor of three; and Q1 scores the selected circuit, on which the engine committed in {{R-T8P-COMMIT}} spectra.
 
+**Two measured spectra.** Figure S1 shows the two situations of this section in the measured data (`scripts/paper/figure_s1_data.py`, `paper/evidence/figure-s1/curves.json`; each fitted curve is the measurement minus the residual stored in the report). On sweep 2 of network N7, two arcs in series, the engine abstained (`PredictivelyEquivalent`): the series form and the nested ladder `R0-p(CPE1,R1-p(R2,CPE2))` fit to the same relative RMS error, and their curves cannot be told apart in either plot. On the 10 mm ferri/ferrocyanide cell, measured down to 10 Hz, Lin-KK left residuals of {{R-T8P-FERRI-KK-MIN}} to {{R-T8P-FERRI-KK-MAX}} on these cells, and the Randles form with a Warburg element fits worse than two arcs over the measured band (legend of Figure S1): the diffusion tail lies below the band and inside the scatter, so the rule, declaring {{R-T8P-RULE-MIN}} to {{R-T8P-RULE-MAX}}, does not resolve it.
+
+[[FIGURE figureS1 | **Two measured spectra, each with two competing fits.** (a, b) Nyquist and phase plots of sweep 2 of the dummy cell N7, built `R0-p(R1,C1)-p(R2,C2)`, with the series two-arc circuit the engine selected (solid) and the nested ladder (dashed); the engine abstained as predictively equivalent. (c, d) The 10 mm ferri/ferrocyanide cell of test 8P, built `R0-p(C1,R1-W1)`, with the circuit selected by the noise-floor rule (solid) and the Randles form with a Warburg element (dashed). The relative RMS error of each fit is given in the legend.]]
+
 ## S8. Full-corpus pass
 
 Every non-reserved spectrum of the normalized public corpus [@gonzalez2026corpus] (141 893 spectra) was analyzed once in quick mode without uncertainty analysis (`scripts/benchmark/corpus_run.py`); model-generated spectra (the synthetic sector and the three BatteryDEV datasets) ran with `--instrument-accuracy=0`. No run failed. On the 32 062 spectra of measured datasets, coverage was {{R-CORPUS-COVERAGE}}, selection states {{R-CORPUS-STATES}}, Lin-KK failures {{R-CORPUS-KK}} and `DataInvalid` 17.5 %. On the 28 319 BatteryDEV spectra, which carry no measurement noise, coverage was 99.9 % and selection states 23.8 %; the synthetic sector (81 512 spectra) mostly ends in `LibraryInsufficient`, because a spectrum without noise is accepted only when a candidate reproduces it exactly. The per-sector and per-dataset counts are in `paper/evidence/engine/corpus_summary.json`. The measured spectra were analyzed again in full mode (1 024 starts, otherwise the same flags); Section S10 compares the two passes.
 
 ## S9. Reproduction
 
-**Table S13. Build provenance** (binary SHA-256). The build is not bit-reproducible, so each rebuild of the same source is listed with the analyses it ran.
+The build is not bit-reproducible, so Table S13 lists each rebuild of the same source with the analyses it ran.
+
+**Table S13. Build provenance (binary SHA-256).**
 
 | build | binary SHA-256 | used for |
 | --- | --- | --- |
@@ -407,6 +414,8 @@ Every non-reserved spectrum of the normalized public corpus [@gonzalez2026corpus
 | figures | `scripts/paper/jes_figures.py` | `paper/figures/jes/` |
 | commitment stability across seeds | `scripts/paper/commitment_stability.py` | `paper/evidence/engine/commitment-stability.json` |
 | declared library inventory | `scripts/paper/library_inventory.py` | `paper/evidence/engine/library.json` |
+| undetermined parameters behind `ParametersNotIdentifiable` | `scripts/paper/pni_causes.py` | `paper/evidence/engine/pni-causes.json` |
+| Figure S1, two measured spectra | `scripts/paper/figure_s1_data.py`, `jes_figures.py` | `paper/evidence/figure-s1/curves.json` |
 
 ## S10. Robustness analyses
 

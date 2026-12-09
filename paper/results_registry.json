@@ -4479,6 +4479,84 @@
       ]
     },
     {
+      "id": "R-PNI-N",
+      "label": "Seed-42 reports in ParametersNotIdentifiable on S3, ST3 and test 7",
+      "kind": "scalar",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 127.0,
+      "unit": "",
+      "display": "127",
+      "source": {
+        "files": [
+          "paper/evidence/engine/pni-causes.json"
+        ],
+        "json_pointers": [
+          "/pni/only_exponent_near_one/denominator"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-PNI-ONLY-N1",
+      "label": "ParametersNotIdentifiable reports whose only undetermined parameter is a CPE exponent of 0.95 or more",
+      "kind": "scalar",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 2.0,
+      "unit": "",
+      "display": "2",
+      "source": {
+        "files": [
+          "paper/evidence/engine/pni-causes.json"
+        ],
+        "json_pointers": [
+          "/pni/only_exponent_near_one/numerator"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-PNI-WITH-N1",
+      "label": "ParametersNotIdentifiable reports with a CPE exponent of 0.95 or more among several undetermined parameters",
+      "kind": "scalar",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 6.0,
+      "unit": "",
+      "display": "6",
+      "source": {
+        "files": [
+          "paper/evidence/engine/pni-causes.json"
+        ],
+        "json_pointers": [
+          "/pni/exponent_near_one_among_others/numerator"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
       "id": "R-T7AE-ANSWERED",
       "label": "Test 7 post hoc, AutoEIS returned a circuit",
       "kind": "fraction",

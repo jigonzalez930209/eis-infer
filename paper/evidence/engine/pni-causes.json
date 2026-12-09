@@ -1,0 +1,31 @@
+{
+ "near_one": 0.95,
+ "sets": {
+  "S3": {
+   "n": 86,
+   "no_exponent_near_one": 83,
+   "exponent_near_one_among_others": 3
+  },
+  "ST3": {
+   "n": 18,
+   "no_exponent_near_one": 15,
+   "only_exponent_near_one": 2,
+   "exponent_near_one_among_others": 1
+  },
+  "T7": {
+   "n": 23,
+   "no_exponent_near_one": 21,
+   "exponent_near_one_among_others": 2
+  }
+ },
+ "only_exponent_near_one": {
+  "numerator": 2,
+  "denominator": 127,
+  "rate": 0.015748031496062992
+ },
+ "exponent_near_one_among_others": {
+  "numerator": 6,
+  "denominator": 127,
+  "rate": 0.047244094488188976
+ }
+}

@@ -524,6 +524,48 @@ def figure1_steps() -> None:
         jes_save(fig, "figure1")
 
 
+SPECTRA_S1 = json.loads((ROOT / "paper/evidence/figure-s1/curves.json").read_text(encoding="utf-8"))
+
+
+def figure_s1_spectra() -> None:
+    """Nyquist and phase plots of two measured spectra, each with two competing fits
+    (`scripts/paper/figure_s1_data.py`). Each row: a title line, the legend, then the two panels."""
+    def phase(points):
+        return [-math.degrees(math.atan2(p[2], p[1])) for p in points]
+
+    with plt.rc_context(JES_STYLE):
+        fig = jes_figure(13.0)
+        styles = ((ENGINE, "-"), (OTHER, "--"))
+        for row, case in enumerate(SPECTRA_S1["cases"]):
+            bottom = 0.585 - 0.5 * row
+            nyq = fig.add_axes((0.15, bottom, 0.34, 0.215))
+            bode = fig.add_axes((0.64, bottom, 0.33, 0.215))
+            measured = sorted(case["measured"])
+            scale, unit = (1e3, r"k$\Omega$") if max(p[1] for p in measured) > 5e3 else (1.0, r"$\Omega$")
+            handles = [nyq.plot([p[1] / scale for p in measured], [-p[2] / scale for p in measured], "o", ms=2.0,
+                                mfc="white", mec=base.INK, mew=0.5, label="measured")[0]]
+            bode.semilogx([p[0] for p in measured], phase(measured), "o", ms=2.0, mfc="white", mec=base.INK, mew=0.5)
+            for curve, (color, dash) in zip(case["curves"], styles):
+                points = sorted(curve["points"])
+                handles.append(nyq.plot([p[1] / scale for p in points], [-p[2] / scale for p in points], dash,
+                                        color=color, lw=0.9,
+                                        label=f"{curve['circuit']}, relative RMS error "
+                                              f"{100 * curve['relative_rmse']:.1f} %")[0])
+                bode.semilogx([p[0] for p in points], phase(points), dash, color=color, lw=0.9)
+            nyq.set_xlabel(f"$Z'$ ({unit})")
+            nyq.set_ylabel(f"$-Z''$ ({unit})")
+            bode.set_xlabel("frequency (Hz)")
+            bode.set_ylabel(r"$-$phase (°)")
+            top = bottom + 0.215
+            fig.text(0.015, top + 0.125, f"{case['label']}; built {case['built']}", fontsize=7, weight="bold",
+                     ha="left", va="bottom")
+            fig.legend(handles=handles, fontsize=7, frameon=False, loc="lower left", bbox_to_anchor=(0.03, top + 0.03),
+                       ncol=1, borderaxespad=0.0, handlelength=1.8, labelspacing=0.25)
+            letter(fig, nyq, ("a", "c")[row])
+            letter(fig, bode, ("b", "d")[row], x=0.50)
+        jes_save(fig, "figureS1")
+
+
 def main() -> int:
     figure1_steps()
     figure2_accuracy()
@@ -531,7 +573,8 @@ def main() -> int:
     figure4_chain()
     figure5_accuracy()
     figure6_reserved()
-    print("wrote figure1 to figure6 in paper/figures/jes/")
+    figure_s1_spectra()
+    print("wrote figure1 to figure6 and figureS1 in paper/figures/jes/")
     return 0
 
 

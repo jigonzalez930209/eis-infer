@@ -1,6 +1,86 @@
 {
  "runs": 423,
+ "tiers": {
+  "adsorption_loop": "literature",
+  "adsorption_loop_rl": "literature",
+  "blocking": "heuristic",
+  "blocking_cpe": "heuristic",
+  "coating_two_time_constants": "literature",
+  "corrosion_coating": "literature",
+  "corrosion_passivating": "literature",
+  "denso_inductive": "literature",
+  "finite_open": "literature",
+  "gerischer": "literature",
+  "inductive": "drt",
+  "lc_resonant": "literature",
+  "lc_resonant_cpe": "literature",
+  "lc_resonant_loss": "literature",
+  "lc_resonant_rc": "literature",
+  "lc_resonant_zarc": "literature",
+  "randles_classic_g": "diffusion",
+  "randles_classic_w": "diffusion",
+  "randles_classic_wo": "diffusion",
+  "randles_classic_ws": "diffusion",
+  "randles_g": "diffusion",
+  "randles_no_c": "literature",
+  "randles_ws": "literature",
+  "rc": "heuristic",
+  "rc2": "ideal capacitor",
+  "rc2_parallel": "ideal capacitor",
+  "rc_blocking": "ideal capacitor",
+  "rc_g_g": "literature",
+  "rc_inductive": "ideal capacitor",
+  "rc_rc_rcpe_rcpe": "literature",
+  "warburg": "literature",
+  "warburg_series": "diffusion",
+  "ws_series": "literature",
+  "zarc": "heuristic",
+  "zarc2": "heuristic",
+  "zarc2_inductive": "literature",
+  "zarc2_mixed": "heuristic",
+  "zarc2_parallel": "literature",
+  "zarc2_w": "heuristic",
+  "zarc2_w_inductive": "literature",
+  "zarc2_wo": "literature",
+  "zarc2_wo_inductive": "literature",
+  "zarc2_ws_inductive": "literature",
+  "zarc3_inductive": "literature",
+  "zarc3_parallel": "literature",
+  "zarc4_parallel": "literature",
+  "zarc_blocking": "literature",
+  "zarc_inductive": "literature"
+ },
+ "gates": {
+  "zarc2_wo_inductive": "inductive high-frequency end (DRT)",
+  "zarc2_ws_inductive": "inductive high-frequency end (DRT)",
+  "inductive": "inductive high-frequency end (DRT)",
+  "zarc2_w_inductive": "inductive high-frequency end (DRT)",
+  "denso_inductive": "inductive high-frequency end (DRT)",
+  "rc2_parallel": "parallel-first shape",
+  "zarc2_parallel": "parallel-first shape",
+  "zarc4_parallel": "parallel-first shape",
+  "zarc3_parallel": "parallel-first shape",
+  "lc_resonant": "resonance or inductive low-frequency end",
+  "lc_resonant_zarc": "resonance or inductive low-frequency end",
+  "lc_resonant_rc": "resonance or inductive low-frequency end",
+  "lc_resonant_loss": "resonance or inductive low-frequency end",
+  "lc_resonant_cpe": "resonance or inductive low-frequency end",
+  "adsorption_loop_rl": "inductive low-frequency end",
+  "adsorption_loop": "inductive low-frequency end"
+ },
  "always": {
+  "rc_inductive": [
+   "L0-R0-p(R1,C1)"
+  ],
+  "zarc_inductive": [
+   "L0-R0-p(R1,CPE1)"
+  ],
+  "zarc2_inductive": [
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
+  ],
+  "zarc3_inductive": [
+   "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
+  ],
   "blocking": [
    "R0-C1"
   ],
@@ -87,33 +167,9 @@
   ]
  },
  "gated": {
-  "rc_inductive": {
+  "zarc2_wo_inductive": {
    "circuits": [
-    "L0-R0-p(R1,C1)"
-   ],
-   "runs": 418
-  },
-  "zarc2_inductive": {
-   "circuits": [
-    "L0-R0-p(R1,CPE1)-p(R2,CPE2)"
-   ],
-   "runs": 410
-  },
-  "zarc3_inductive": {
-   "circuits": [
-    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)"
-   ],
-   "runs": 378
-  },
-  "zarc_inductive": {
-   "circuits": [
-    "L0-R0-p(R1,CPE1)"
-   ],
-   "runs": 320
-  },
-  "denso_inductive": {
-   "circuits": [
-    "L0-R0-p(R1,C1)-p(R2,C2)-Wo1-C3"
+    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
    ],
    "runs": 148
   },
@@ -123,23 +179,23 @@
    ],
    "runs": 148
   },
+  "inductive": {
+   "circuits": [
+    "R0-L0-p(R1,CPE1)"
+   ],
+   "runs": 148
+  },
   "zarc2_w_inductive": {
    "circuits": [
     "L0-R0-p(R1,CPE1)-p(R2,CPE2)-W1"
    ],
    "runs": 148
   },
-  "zarc2_wo_inductive": {
+  "denso_inductive": {
    "circuits": [
-    "L0-R0-p(R1,CPE1)-p(R2,CPE2)-Wo1"
+    "L0-R0-p(R1,C1)-p(R2,C2)-Wo1-C3"
    ],
    "runs": 148
-  },
-  "inductive": {
-   "circuits": [
-    "R0-L0-p(R1,CPE1)"
-   ],
-   "runs": 103
   },
   "rc2_parallel": {
    "circuits": [
@@ -165,9 +221,15 @@
    ],
    "runs": 96
   },
-  "lc_resonant_cpe": {
+  "lc_resonant": {
    "circuits": [
-    "R0-p(CPE1,R1-L1)"
+    "R0-p(C1,R1-L1)"
+   ],
+   "runs": 29
+  },
+  "lc_resonant_zarc": {
+   "circuits": [
+    "R0-p(C1,R1-L1)-p(R2,CPE2)"
    ],
    "runs": 29
   },
@@ -177,21 +239,15 @@
    ],
    "runs": 29
   },
-  "lc_resonant": {
-   "circuits": [
-    "R0-p(C1,R1-L1)"
-   ],
-   "runs": 29
-  },
   "lc_resonant_loss": {
    "circuits": [
     "R0-p(C1,R1-L1,R2)"
    ],
    "runs": 29
   },
-  "lc_resonant_zarc": {
+  "lc_resonant_cpe": {
    "circuits": [
-    "R0-p(C1,R1-L1)-p(R2,CPE2)"
+    "R0-p(CPE1,R1-L1)"
    ],
    "runs": 29
   },

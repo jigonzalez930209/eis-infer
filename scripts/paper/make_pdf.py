@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import math
 import re
 import shutil
 import subprocess
@@ -128,8 +129,19 @@ def table(lines: list[str], caption: str = "") -> str:
         widths = [rf"{0.9 * weight / total:.3f}\linewidth" for weight in weights]
     spec = "".join(rf">{{\raggedright\arraybackslash}}p{{{width}}}" for width in widths)
     size = r"\footnotesize" if columns >= 4 or max(lengths) > 30 else r"\small"
-    # Short tables move to the next page whole instead of splitting after the header.
-    keep = min(len(rows) + (6 if caption else 4), 12)
+    # Short tables move to the next page whole instead of splitting after the
+    # header. The space kept counts the wrapped lines of the header and the
+    # first rows: when they do not fit, longtable breaks before its first row
+    # and repeats the header alone at the top of the next page.
+    fractions = [weight / total for weight in weights]
+
+    def lines_of(row: list[str]) -> int:
+        return max(math.ceil(len(re.sub(r"[*`{}\\]", "", cell)) / max(fraction * 110, 1)) or 1
+                   for cell, fraction in zip(row, fractions))
+
+    head = sum(lines_of(row) for row in rows[:4])
+    keep = min(max(len(rows) + (6 if caption else 4), head + (6 if caption else 4)) if len(rows) <= 8
+               else head + (6 if caption else 4), 30)
     output = [
         rf"\needspace{{{keep}\baselineskip}}",
         r"\begin{center}" + size + r"\setlength{\tabcolsep}{3pt}",
@@ -266,7 +278,8 @@ def convert(markdown: str) -> tuple[str, str, str]:
                                      wrap=bool(figure_match.group(2))))
             index += 1
             continue
-        caption_match = re.fullmatch(r"\*\*(Table [0-9S]+\..*)\*\*", stripped)
+        # A caption is a bold "Table N." line, optionally followed by plain text.
+        caption_match = re.fullmatch(r"\*\*(Table S?[0-9]+[a-z]?\..*?)\*\*(.*)", stripped)
         if caption_match:
             ahead = index + 1
             while ahead < len(lines) and not lines[ahead].strip():
@@ -277,7 +290,7 @@ def convert(markdown: str) -> tuple[str, str, str]:
                 while index < len(lines) and lines[index].strip().startswith("|"):
                     block.append(lines[index])
                     index += 1
-                body.append(table(block, "**" + caption_match.group(1) + "**"))
+                body.append(table(block, "**" + caption_match.group(1) + "**" + caption_match.group(2)))
                 continue
         if stripped.startswith("```"):
             block = []
