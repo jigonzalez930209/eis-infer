@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -130,6 +131,10 @@ CALIBRATED_SOURCES = {
     "aicc": "paper/evidence/engine/e1_aicc_baseline.json",
     "sens": "paper/evidence/s3-replicate/sensitivity.json",
     "chat": "paper/evidence/s3-replicate/profile-chat.json",
+    "e1nf": "paper/evidence/engine/e1_rows_nofilter.json",
+    "e1it": "paper/evidence/engine/e1_rows_iters100.json",
+    "e1cfg": ["paper/evidence/engine/e1_rows.json", "paper/evidence/engine/e1_rows_nofilter.json",
+              "paper/evidence/engine/e1_rows_iters100.json"],
     "t7eq": "paper/evidence/equivalence/test7-diff.json",
     "validity": "paper/evidence/engine/validity-sensitivity.json",
     "qvf": "paper/evidence/equivalence/quick-vs-full.json",
@@ -221,6 +226,19 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-E1-AUTOEIS-CPE", "E1, AutoEIS exact topology counting a CPE in place of a capacitor as a match", "external comparison", "/e1cpe/autoeis", "fraction"),
     ("R-E1-ENGINE-CPE", "E1, EIS-Infer exact topology counting a CPE in place of a capacitor as a match", "external comparison", "/e1cpe/engine", "fraction"),
     ("R-T7-ALL-CLASS", "Test 7, top-1 class match over every network (all 33 sweeps)", PROSPECTIVE, "/t7all/class", "fraction"),
+    ("R-E1NF-ANSWERED", "E1, AutoEIS without its plausibility filter, answered", "external comparison", "/e1cfg/nofilter/answered", "fraction"),
+    ("R-E1NF-EXACT", "E1, AutoEIS without its plausibility filter, exact topology", "external comparison", "/e1cfg/nofilter/exact", "fraction"),
+    ("R-E1NF-CLASS", "E1, AutoEIS without its plausibility filter, time-constant class", "external comparison", "/e1cfg/nofilter/class", "fraction"),
+    ("R-E1NF-SECONDS", "E1, AutoEIS without its plausibility filter, median wall time per spectrum (s)", "external comparison", "/e1cfg/nofilter/median_seconds", "scalar", "{:.0f}"),
+    ("R-E1IT-ANSWERED", "E1, AutoEIS with 100 generation iterations, answered", "external comparison", "/e1cfg/iters100/answered", "fraction"),
+    ("R-E1IT-EXACT", "E1, AutoEIS with 100 generation iterations, exact topology", "external comparison", "/e1cfg/iters100/exact", "fraction"),
+    ("R-E1IT-CLASS", "E1, AutoEIS with 100 generation iterations, time-constant class", "external comparison", "/e1cfg/iters100/class", "fraction"),
+    ("R-E1IT-SECONDS", "E1, AutoEIS with 100 generation iterations, median wall time per spectrum (s)", "external comparison", "/e1cfg/iters100/median_seconds", "scalar", "{:.0f}"),
+    ("R-E1-AUTOEIS-HOURS", "E1, AutoEIS documented configuration, total wall time over the 80 spectra (h)", "external comparison", "/e1cfg/doc/hours", "scalar", "{:.0f}"),
+    ("R-E1NF-HOURS", "E1, AutoEIS without its plausibility filter, total wall time (h)", "external comparison", "/e1cfg/nofilter/hours", "scalar", "{:.0f}"),
+    ("R-E1IT-HOURS", "E1, AutoEIS with 100 generation iterations, total wall time (h)", "external comparison", "/e1cfg/iters100/hours", "scalar", "{:.0f}"),
+    ("R-E1-ENGINE-SECONDS", "E1, EIS-Infer median wall time per spectrum, full mode (s)", "external comparison", "/e1cfg/engine/median_seconds", "scalar", "{:.1f}"),
+    ("R-E1-ENGINE-MINUTES", "E1, EIS-Infer total wall time over the 80 spectra (min)", "external comparison", "/e1cfg/engine/minutes", "scalar", "{:.0f}"),
     ("R-CHAT-TOP1", "S3R, profile threshold scaled by ĉ (post hoc), top-1 truth", REPLICATE, "/chat/chat/top1", "fraction"),
     ("R-CHAT-RESOLVED", "S3R, profile threshold scaled by ĉ (post hoc), commitments correct", REPLICATE, "/chat/chat/resolved", "fraction"),
     ("R-CHAT-WRONG", "S3R, profile threshold scaled by ĉ (post hoc), wrong commitments", REPLICATE, "/chat/chat/wrong", "count"),
@@ -285,6 +303,24 @@ def sens_block() -> dict:
     return {"top1_min": _frac(*min(top1)), "top1_max": _frac(*max(top1)),
             "prec_min": _frac(*prec[0]), "prec_max": _frac(*prec[-1]),
             "pars2": e1("parsimony-2"), "pars16": e1("parsimony-16"), "ool_max": _frac(*ool)}
+
+
+def e1cfg_block() -> dict:
+    """The three AutoEIS configurations of E1 and the run times of both tools."""
+    out = {}
+    for label, key in (("doc", "e1sub"), ("nofilter", "e1nf"), ("iters100", "e1it")):
+        rows = _load(key)
+        n = len(rows)
+        seconds = [r["autoeis_seconds"] for r in rows]
+        out[label] = {"answered": _frac(sum(bool(r["autoeis"]) for r in rows), n),
+                      "exact": _frac(sum(r["autoeis_exact"] for r in rows), n),
+                      "class": _frac(sum(r["autoeis_class"] for r in rows), n),
+                      "median_seconds": statistics.median(seconds),
+                      "hours": sum(seconds) / 3600}
+    rows = _load("e1sub")
+    engine = [r["engine_seconds"] for r in rows]
+    out["engine"] = {"median_seconds": statistics.median(engine), "minutes": sum(engine) / 60}
+    return out
 
 
 def chat_block() -> dict:
@@ -390,6 +426,7 @@ def calibrated_document() -> dict:
         "aicc": aicc_block(),
         "sens": sens_block(),
         "chat": chat_block(),
+        "e1cfg": e1cfg_block(),
         "t7eq": {"identical": _frac(_load("t7eq")["reports"] - len(_load("t7eq")["differing_reports"]), _load("t7eq")["reports"])},
         "validity": validity_block(),
         "qvf": qvf_block(),
@@ -471,7 +508,7 @@ def build() -> dict:
     for item in CALIBRATED_SPEC:
         record = entry(*item, document=calibrated)
         source = CALIBRATED_SOURCES[item[3].strip("/").split("/")[0]]
-        record["source"].update(files=[source], engine_commit=CALIBRATED_ENGINE)
+        record["source"].update(files=source if isinstance(source, list) else [source], engine_commit=CALIBRATED_ENGINE)
         record["derivation"] = ("counted over the per-spectrum rows of the source by "
                                 "scripts/paper/registry_build.py::calibrated_document")
         record["used_in"] = used_in(record["id"])

@@ -121,16 +121,21 @@ The support window of 4 is set on S3 so that out-of-library false certainty stay
 
 ## S5. Comparison with AutoEIS
 
-AutoEIS 0.0.44 ran its documented step-by-step workflow: evolutionary circuit generation (36 iterations, complexity 12, elements R, L, C and CPE, seed 42), its plausibility filter, Bayesian inference (2 500 warm-up and 1 000 samples) and selection of the lowest WAIC among the converged fits. It ran in its own environment (EquivalentCircuits.jl 0.3.1 and Optim 1.7.0 pinned by `scripts/evaluation/setup_autoeis.py`, arviz 0.23.4) through `scripts/benchmark/e1_autoeis.py`, one spectrum per process with serial circuit generation; the score is `scripts/benchmark/e1_score.py`. The sample (`paper/evidence/engine/e1_sample.csv`) takes two spectra of each of the 20 in-library S3 families in file order and one spectrum per circuit and noise level of each M9 panel. On 31 spectra the plausibility filter of AutoEIS removed every generated circuit, so it returned none. AutoEIS took a median of {{R-E1-AUTOEIS-SECONDS}} s per spectrum of E1. The run times of EIS-Infer on E1 were not recorded; on the first M9 panel its median was {{R-M9-SECONDS}} s per spectrum, so the two times come from different spectra and are not a paired comparison.
+AutoEIS 0.0.44 ran its documented step-by-step workflow: evolutionary circuit generation (36 iterations, complexity 12, elements R, L, C and CPE, seed 42), its plausibility filter, Bayesian inference (2 500 warm-up and 1 000 samples) and selection of the lowest WAIC among the converged fits. It ran in its own environment (EquivalentCircuits.jl 0.3.1 and Optim 1.7.0 pinned by `scripts/evaluation/setup_autoeis.py`, arviz 0.23.4) through `scripts/benchmark/e1_autoeis.py`, one spectrum per process with serial circuit generation; the score is `scripts/benchmark/e1_score.py`. The sample (`paper/evidence/engine/e1_sample.csv`) takes two spectra of each of the 20 in-library S3 families in file order and one spectrum per circuit and noise level of each M9 panel. On 31 spectra the plausibility filter of AutoEIS removed every generated circuit, so it returned none. Two further configurations ran afterwards on the same 80 spectra (post hoc; `paper/evidence/engine/e1_rows_nofilter.json`, `e1_rows_iters100.json`): the same workflow without the plausibility filter (`--no-filter`), and with it but with 100 generation iterations instead of 36 (`--iters 100`; 100 is the default of `generate_equivalent_circuits`). Table S5 gives the three.
 
-**Table S5. E1 by set.**
+*Run times.* AutoEIS took a median of {{R-E1-AUTOEIS-SECONDS}} s per spectrum in the documented configuration, {{R-E1NF-SECONDS}} s without the filter and {{R-E1IT-SECONDS}} s with 100 iterations, or {{R-E1-AUTOEIS-HOURS}}, {{R-E1NF-HOURS}} and {{R-E1IT-HOURS}} h of wall time over the 80 spectra; each spectrum ran in one process with one Julia thread, six spectra at a time. EIS-Infer took a median of {{R-E1-ENGINE-SECONDS}} s per spectrum in full mode on the same spectra (`duration_ms` of each report), {{R-E1-ENGINE-MINUTES}} min in all. The two tools ran at different times, on different numbers of threads and under different machine loads, so the times give the order of magnitude (between two and three orders of magnitude), not a benchmark.
 
-| set | n | EIS-Infer answered / exact / class | AutoEIS answered / exact / class |
-| --- | ---: | --- | --- |
-| S3 | 40 | 40 / 40 / 40 | 21 / 1 / 8 |
-| M9 panel a | 20 | 20 / 18 / 20 | 17 / 2 / 6 |
-| M9 panel b | 20 | 20 / 19 / 20 | 11 / 0 / 3 |
-| total | 80 | 80 / 77 / 80 | 49 / 3 / 17 |
+**Table S5. E1 by set.** Answered / exact topology / time-constant class for EIS-Infer and the three AutoEIS configurations: documented (36 iterations, plausibility filter), without the filter, and with 100 iterations. Last row: median wall time per spectrum.
+
+| set | n | EIS-Infer | AutoEIS documented | AutoEIS without filter | AutoEIS 100 iterations |
+| --- | ---: | --- | --- | --- | --- |
+| S3 | 40 | 40 / 40 / 40 | 21 / 1 / 8 | 36 / 1 / 9 | 32 / 0 / 9 |
+| M9 panel a | 20 | 20 / 18 / 20 | 17 / 2 / 6 | 19 / 2 / 7 | 19 / 3 / 7 |
+| M9 panel b | 20 | 20 / 19 / 20 | 11 / 0 / 3 | 19 / 1 / 6 | 18 / 0 / 7 |
+| total | 80 | 80 / 77 / 80 | 49 / 3 / 17 | 74 / 4 / 22 | 69 / 3 / 23 |
+| median s per spectrum | | {{R-E1-ENGINE-SECONDS}} | {{R-E1-AUTOEIS-SECONDS}} | {{R-E1NF-SECONDS}} | {{R-E1IT-SECONDS}} |
+
+Without the filter AutoEIS returned a circuit for almost every spectrum, and with 100 iterations it generated more candidates, but neither named the exact circuit more often: the filter and the search budget do not explain the gap.
 
 The exact topology is the canonical form of the circuit, so a constant-phase element in place of a capacitor is a miss. AutoEIS generates constant-phase elements rather than capacitors; counting that substitution as a match, the exact circuit was named in {{R-E1-AUTOEIS-CPE}} by AutoEIS and {{R-E1-ENGINE-CPE}} by EIS-Infer. Table S5b gives the selections of both tools on the simplest generating circuits of the sample, as written by each tool; a dash is a spectrum for which AutoEIS returned no circuit.
 
@@ -327,7 +332,7 @@ Every non-reserved spectrum of the normalized public corpus [@gonzalez2026corpus
 | development sets (S3, M3, U3, ST3, PH) | `scripts/fastsuite/suite.py` | `paper/evidence/engine/fastsuite.json` |
 | independent simulator | `scripts/benchmark/m9_impedancepy.py`, `eis bench` | `m9_panel_a.json`, `m9_panel_b.json` |
 | selection states on four measured datasets | `scripts/benchmark/resolved_eval.py` | `measured_banks.json` |
-| AutoEIS comparison | `scripts/benchmark/e1_autoeis.py`, `e1_score.py` | `e1_rows.json` |
+| AutoEIS comparison | `scripts/benchmark/e1_autoeis.py`, `e1_score.py` | `e1_rows.json`, `e1_rows_nofilter.json`, `e1_rows_iters100.json` |
 | laboratory dummy cells | `scripts/test7/lab.py` | `paper/evidence/test-7/` |
 | reference-standard calibration | `eis calibrate-standard` (three sweeps of the 1 kΩ, 9.97 kΩ and 99.7 kΩ standards) | `paper/evidence/calibration/` |
 | declared-accuracy sweep, chain-floor and noise-floor rules | `scripts/paper/accuracy_window.py` | `paper/evidence/accuracy-window/summary.json` |

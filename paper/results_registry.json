@@ -543,9 +543,7 @@
         "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
-      "used_in": [
-        "paper/SUPPLEMENT.md"
-      ]
+      "used_in": []
     },
     {
       "id": "R-E1-ENGINE-ANSWERED",
@@ -733,6 +731,7 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -4156,6 +4155,383 @@
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-E1NF-ANSWERED",
+      "label": "E1, AutoEIS without its plausibility filter, answered",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.925,
+      "numerator": 74,
+      "denominator": 80,
+      "rate": 0.925,
+      "unit": "fraction",
+      "display": "74/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/nofilter/answered"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-E1NF-EXACT",
+      "label": "E1, AutoEIS without its plausibility filter, exact topology",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.05,
+      "numerator": 4,
+      "denominator": 80,
+      "rate": 0.05,
+      "unit": "fraction",
+      "display": "4/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/nofilter/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-E1NF-CLASS",
+      "label": "E1, AutoEIS without its plausibility filter, time-constant class",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.275,
+      "numerator": 22,
+      "denominator": 80,
+      "rate": 0.275,
+      "unit": "fraction",
+      "display": "22/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/nofilter/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-E1NF-SECONDS",
+      "label": "E1, AutoEIS without its plausibility filter, median wall time per spectrum (s)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 2994.2150568962097,
+      "unit": "",
+      "display": "2994",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/nofilter/median_seconds"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1IT-ANSWERED",
+      "label": "E1, AutoEIS with 100 generation iterations, answered",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8625,
+      "numerator": 69,
+      "denominator": 80,
+      "rate": 0.8625,
+      "unit": "fraction",
+      "display": "69/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/iters100/answered"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-E1IT-EXACT",
+      "label": "E1, AutoEIS with 100 generation iterations, exact topology",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0375,
+      "numerator": 3,
+      "denominator": 80,
+      "rate": 0.0375,
+      "unit": "fraction",
+      "display": "3/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/iters100/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-E1IT-CLASS",
+      "label": "E1, AutoEIS with 100 generation iterations, time-constant class",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.2875,
+      "numerator": 23,
+      "denominator": 80,
+      "rate": 0.2875,
+      "unit": "fraction",
+      "display": "23/80",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/iters100/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-E1IT-SECONDS",
+      "label": "E1, AutoEIS with 100 generation iterations, median wall time per spectrum (s)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 8138.0905512571335,
+      "unit": "",
+      "display": "8138",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/iters100/median_seconds"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1-AUTOEIS-HOURS",
+      "label": "E1, AutoEIS documented configuration, total wall time over the 80 spectra (h)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 54.63542353371779,
+      "unit": "",
+      "display": "55",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/doc/hours"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1NF-HOURS",
+      "label": "E1, AutoEIS without its plausibility filter, total wall time (h)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 66.09570138672987,
+      "unit": "",
+      "display": "66",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/nofilter/hours"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1IT-HOURS",
+      "label": "E1, AutoEIS with 100 generation iterations, total wall time (h)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 188.4729713833332,
+      "unit": "",
+      "display": "188",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/iters100/hours"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1-ENGINE-SECONDS",
+      "label": "E1, EIS-Infer median wall time per spectrum, full mode (s)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 7.316,
+      "unit": "",
+      "display": "7.3",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/engine/median_seconds"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1-ENGINE-MINUTES",
+      "label": "E1, EIS-Infer total wall time over the 80 spectra (min)",
+      "kind": "scalar",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 16.350483333333333,
+      "unit": "",
+      "display": "16",
+      "source": {
+        "files": [
+          "paper/evidence/engine/e1_rows.json",
+          "paper/evidence/engine/e1_rows_nofilter.json",
+          "paper/evidence/engine/e1_rows_iters100.json"
+        ],
+        "json_pointers": [
+          "/e1cfg/engine/minutes"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
