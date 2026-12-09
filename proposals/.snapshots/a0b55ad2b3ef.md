@@ -1,3 +1,0 @@
-### Refining the pool
-
-A neighbourhood search (supplementary material, S20) fits the circuits one edit away from the best models and keeps a neighbour only if it beats both its parent and the best library model by ΔAICc ≥ 2. **Nesting-consistent fitting** enforces that a circuit B containing a circuit A never fits worse, $B \supset A \Rightarrow RSS_B \le RSS_A$. A violation proves a missed optimum, so every model is refitted from the embedding of its best submodel, and an inversion that survives is reported. This turns a property of the global optimum into an auditable check of the multistart.

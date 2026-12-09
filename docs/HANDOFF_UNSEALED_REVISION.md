@@ -98,7 +98,8 @@ Notas:
 - `make paper` falla en la carta (sin `xelatex`); construir manuscrito y
   suplemento directamente.
 - `proposals.py check` falla porque `proposals/` quedó desincronizado con
-  los encabezados nuevos (pendiente P4).
+  los encabezados nuevos (pendiente P4; resuelto 2026-12-09: `proposals/`
+  eliminado).
 
 ## 5. Diagnóstico abierto: estabilidad entre semillas (M1)
 

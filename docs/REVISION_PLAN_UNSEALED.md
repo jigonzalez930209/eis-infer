@@ -51,7 +51,7 @@ Ordenado por impacto esperado sobre los resultados principales.
 | P1 | Pasar de "auditoría" a "método + benchmark": la maquinaria de sellado (commits, SHA, enmiendas, E1–E8) va al suplemento; la Tabla 2 se reemplaza por la comparación E1. |
 | P2 | Largo: hoy son unas 12 200 palabras de texto principal; apuntar a 6 000–7 000 para JES. |
 | P3 | Si el motor cambia, rehacer todos los números del registry con el motor nuevo; los números del motor anterior quedan solo en la historia de validación. |
-| P4 | `proposals/` quedó desincronizado con la reestructuración (`proposals.py check`: "no heading 'One spectrum, several plausible circuits'"). Decidir si se mantienen o se archivan. |
+| P4 | `proposals/` quedó desincronizado con la reestructuración (`proposals.py check`: "no heading 'One spectrum, several plausible circuits'"). Decidir si se mantienen o se archivan. **Resuelto 2026-12-09:** eliminados (`proposals/` y `scripts/paper/proposals.py`); queda solo `paper/`. |
 | P5 | Pendientes que no dependen de nada de esto: roles CRediT, DOI de Zenodo y la consulta sobre D1. |
 
 ## 4. Orden propuesto
