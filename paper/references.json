@@ -158,6 +158,15 @@
       "url": "https://github.com/Jingwen730/EIS-GPT"
     },
     {
+      "key": "buteau2019",
+      "authors": "S. Buteau and J. R. Dahn",
+      "title": "Analysis of thousands of electrochemical impedance spectra of lithium-ion cells through a machine learning inverse model",
+      "venue": "Journal of The Electrochemical Society",
+      "volume": "166",
+      "pages": "A1611-A1622",
+      "year": "2019"
+    },
+    {
       "key": "akaike1974",
       "authors": "H. Akaike",
       "title": "A new look at the statistical model identification",
@@ -257,12 +266,21 @@
       "doi": "10.1098/rsta.1899.0003"
     },
     {
+      "key": "gamry_contour",
+      "authors": "Gamry Instruments",
+      "title": "Accuracy contour plots: measurement and discussion",
+      "venue": "Application note, Gamry Instruments, Warminster, PA",
+      "year": "n.d.",
+      "url": "https://www.gamry.com/application-notes/EIS/accuracy-contour-plots-measurement-and-discussion/"
+    },
+    {
       "key": "miranda2026dummy",
       "authors": "K. A. Gonzalez, N. H. Toledo, and D. A. Miranda",
-      "title": "Data and code for: Counter-electrode dependence of the working-electrode capacitance in three-electrode TiO2 + rGO cells",
+      "title": "Data and code for: Counter-electrode dependence of the working-electrode capacitance in three-electrode TiO2 + rGO cells: classical controls and interpretation within a quantum-discord framework",
       "venue": "Zenodo",
       "year": "2026",
-      "doi": "10.5281/zenodo.22178264"
+      "doi": "10.5281/zenodo.22178264",
+      "version": "1.0.0"
     },
     {
       "key": "lentka2021hiadac2",
@@ -353,6 +371,16 @@
       "title": "Universal Dummy Cell 4 operator's manual",
       "venue": "Gamry Instruments, Warminster, PA",
       "year": "2023"
+    },
+    {
+      "key": "agarwal1995stochastic",
+      "authors": "P. Agarwal, O. D. Crisalle, M. E. Orazem, and L. H. Garcia-Rubio",
+      "title": "Application of measurement models to impedance spectroscopy: II. Determination of the stochastic contribution to the error structure",
+      "venue": "Journal of The Electrochemical Society",
+      "volume": "142",
+      "pages": "4149-4158",
+      "year": "1995",
+      "doi": "10.1149/1.2048478"
     },
     {
       "key": "beaunier1976",

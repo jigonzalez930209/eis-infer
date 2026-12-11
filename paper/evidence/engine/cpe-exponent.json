@@ -1,0 +1,79 @@
+{
+ "limit": 1.0,
+ "sets": {
+  "S3": {
+   "reports": 330,
+   "with_cpe": 239,
+   "above_one": 6,
+   "above_one_committed": 1,
+   "max_n": 3.4436688560699045,
+   "committed_cases": [
+    {
+     "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+     "n": 1.9988231271817702,
+     "state": "ambiguous_selection"
+    }
+   ]
+  },
+  "ST3": {
+   "reports": 60,
+   "with_cpe": 51,
+   "above_one": 7,
+   "above_one_committed": 0,
+   "max_n": 2.0740951442056517,
+   "committed_cases": []
+  },
+  "M3": {
+   "reports": 150,
+   "with_cpe": 139,
+   "above_one": 29,
+   "above_one_committed": 1,
+   "max_n": 2.3127076780378064,
+   "committed_cases": [
+    {
+     "selected": "R0-L0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+     "n": 1.1628387231622872,
+     "state": "ambiguous_selection"
+    }
+   ]
+  },
+  "U3": {
+   "reports": 150,
+   "with_cpe": 112,
+   "above_one": 10,
+   "above_one_committed": 0,
+   "max_n": 3.123454126558206,
+   "committed_cases": []
+  },
+  "M9A": {
+   "reports": 240,
+   "with_cpe": 168,
+   "above_one": 1,
+   "above_one_committed": 0,
+   "max_n": 1.9845754287683657,
+   "committed_cases": []
+  },
+  "M9B": {
+   "reports": 240,
+   "with_cpe": 216,
+   "above_one": 1,
+   "above_one_committed": 0,
+   "max_n": 1.9363193486165136,
+   "committed_cases": []
+  },
+  "T7": {
+   "reports": 33,
+   "with_cpe": 26,
+   "above_one": 13,
+   "above_one_committed": 0,
+   "max_n": 3.999999999999999,
+   "committed_cases": []
+  }
+ },
+ "total": {
+  "reports": 1203,
+  "with_cpe": 951,
+  "above_one": 67,
+  "above_one_committed": 2
+ }
+}

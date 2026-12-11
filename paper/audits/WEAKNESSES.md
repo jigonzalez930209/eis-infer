@@ -14,6 +14,8 @@ Estado (2026-11-25):
 - P4/P5: protocolos en `paper/protocols/test-8/`; requieren laboratorio.
 - Revisión final de texto (2026-12-04): 33/33 marcado post hoc en highlights y resumen gráfico y fuera del abstract; test 8P acotado (388 barridos de un solo equipo, 278/390 en el mínimo del 1 %, 19/393 compromisos); compromisos estables reportados aparte (1185 de 10 502 en el corpus medido) y dependencia del optimizador como límite; AutoEIS con CPE en lugar de C (6/80), ejemplos en la Tabla S5b y línea base AICc (60/80) en el texto principal; control de reservados por orden de archivo y desvío de BatteryDEV como incumplimiento del plan; regla de piso de ruido descrita como precisión, no exactitud; amplitud de 50 mV rms leída de las exportaciones TEQ4Z; 12 % de |Z| corregido a 6 % (estándares de 1 kΩ a 99.7 kΩ).
 
+- Revisión interna JES (2026-12-11): debilidad 7 (class match generoso) acotada con conteos estrictos junto a cada resultado; debilidad 8 (calibración) con los tres suelos de fixture y la limitación de |Z| bajo; debilidad 4 con forma reducida y ablación; debilidad 19 contada en todas las corridas (67/1203, 2 compromisos, ambos sintéticos). M9 a través de la cadena medida: compromisos de clase equivocada (19/108 y 49/113 por defecto, 37/168 y 85/180 con la regla de suelo de ruido), casi todos difusión o CPE anidados; nueva debilidad declarada en la Discusión (noveno límite) y en S10. El arreglo del motor sigue en D5–D9 del ROADMAP y los experimentos en E1–E5.
+
 ## Debilidades mayores (las más graves)
 
 ### 1. El resultado de 33/33 es post hoc y está en el abstract y en los highlights

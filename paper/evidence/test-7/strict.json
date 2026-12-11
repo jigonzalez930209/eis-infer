@@ -1,0 +1,88 @@
+{
+ "rule": "strict = protocol class match and the same number of top-level series resistors",
+ "gated": {
+  "n": 15,
+  "class": 8,
+  "class_strict": 5,
+  "top5": 13,
+  "top5_strict": 7,
+  "commitments": 1,
+  "wrong_commitment": 0,
+  "wrong_commitment_strict": 1
+ },
+ "all": {
+  "n": 33,
+  "class": 16,
+  "class_strict": 13,
+  "top5": 26,
+  "top5_strict": 17,
+  "commitments": 1,
+  "wrong_commitment": 0,
+  "wrong_commitment_strict": 1
+ },
+ "changed": [
+  {
+   "id": "N2_1",
+   "constructed": "p(R1,C1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "parameters_not_identifiable"
+  },
+  {
+   "id": "N2_2",
+   "constructed": "p(R1,C1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "ambiguous_selection"
+  },
+  {
+   "id": "N2_3",
+   "constructed": "p(R1,C1)",
+   "selected": "L0-R0-p(R1,CPE1)",
+   "state": "topology_dependent"
+  }
+ ],
+ "changed_series_resistor_ohm": [
+  0.2066437779194639,
+  0.2947227029955432
+ ],
+ "post_hoc_rules": {
+  "lab-calibrated/chain_rule": {
+   "n": 33,
+   "class": 33,
+   "class_strict": 24,
+   "commitments": 11,
+   "wrong_commitment": 0,
+   "wrong_commitment_strict": 5,
+   "matched_by_series_resistor": 9,
+   "series_resistor_ohm": [
+    0.13037851652922752,
+    0.5487899955882021
+   ]
+  },
+  "lab-calibrated/noise_rule": {
+   "n": 33,
+   "class": 33,
+   "class_strict": 24,
+   "commitments": 8,
+   "wrong_commitment": 0,
+   "wrong_commitment_strict": 2,
+   "matched_by_series_resistor": 9,
+   "series_resistor_ohm": [
+    0.13037851652922752,
+    0.5487899955882021
+   ]
+  },
+  "lab-raw/noise_rule": {
+   "n": 33,
+   "class": 32,
+   "class_strict": 24,
+   "commitments": 10,
+   "wrong_commitment": 0,
+   "wrong_commitment_strict": 4,
+   "matched_by_series_resistor": 8,
+   "series_resistor_ohm": [
+    0.149836400847841,
+    0.5131000476242884
+   ]
+  }
+ }
+}

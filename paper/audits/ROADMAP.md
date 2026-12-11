@@ -24,6 +24,7 @@ sugeridos.
 | C1 | Hecho: control por hash, BatteryDEV +5.0 puntos (IC −7.5 a +17.3), dentro del límite; S6. |
 | C2 | Hecho: `--profile-overdispersion`; con ĉ, 80/86 compromisos correctos contra 83/89, mismos 6 equivocados; S10. |
 | A2, B1 | Pendientes (laboratorio). |
+| Revisión interna JES (2026-12-11), sin cambios de motor | Aplicada: a_inst y a_err separados (ec. 4, tabla 1); conteos estrictos que exigen el número construido de resistencias en serie (test 7: Q1 5/15, Q2 7/15, 1 compromiso equivocado; calibrado 24/33); cada fixture en su propio suelo (28, 27 y 27 de 33, 0 compromisos equivocados); conteo por red (5/11 por defecto, 11/11 calibrado; 8P 3/3 equipos); exponente CPE > 1 en 67/1203 selecciones, 2 compromisos; reservados estratificados (Mantel–Haenszel y bootstrap por conjunto); E1 en forma reducida (79 contra 4) y ablación (lista 70/78/78, biblioteca sin parsimonia 63); métrica de clase en S3 y M9; consenso de semillas (11/12); división extrapolante de S3; M9 con la estructura de error de Orazem (204/240 en ambos paneles, casi igual) y a través de la cadena medida (19/108 y 49/113 compromisos de clase equivocada por defecto, 37/168 y 85/180 con la regla de suelo de ruido, casi todos difusión o CPE anidados; ver D9); figura S1 solo Nyquist; titulares, carta y resumen gráfico con "pre-specified" y 27–33/33. |
 | Revisión previa al envío, sin cambios de motor | Hecho: exponente CPE > 1 por la caja ensanchada del refit anidado (13/33 selecciones del test 7, ninguna compromiso; S3 y figura 4); `NoConsensus` contado como abstención (nunca ocurrió); estabilidad de compromisos entre semillas (ST3 286/335 pares, 7/13 espectros; test 7 110/110); tablas de biblioteca (48 circuitos), cajas y DRT en S3; k sin σ² y derivación de la ec. 4; las 31 respuestas vacías de AutoEIS explicadas por su filtro; hipótesis de dos hilos para 11.4/100.6 Ω y circuito abierto no usado en S7; desglose 388 + 2 del test 8P; CPU en el texto; frase final del resumen; hashes a la tabla S13; márgenes de las figuras 1 y 6; encabezados repetidos en tablas largas; diacríticos de la bibliografía. Segunda pasada: biblioteca por nivel tomada de `candidates.rs` y contada por circuito (48: 32 siempre, 16 condicionados); `NoConsensus` en la tabla S3; causas de `ParametersNotIdentifiable` (un exponente CPE ≥ 0.95 es el único parámetro indeterminado en 2 de 127 informes y uno de varios en 6); figura S1 (Nyquist y fase de N7_S2 con dos competidores indistinguibles y de la celda ferri 10 mm); títulos de tabla con sufijo de letra y espacio reservado para las primeras filas. Quedan para los autores: CRediT, DOI de Zenodo, revista. |
 
 ## Calendario
@@ -182,12 +183,44 @@ enviar.
   selecciones tienen n > 1 (N5_S1: 2.13; N6_S3: 4.0, en el borde). Ninguna
   es un compromiso, pero el ajuste queda certificado. Arreglo: recortar las
   cajas de exponentes a (0.05, 1] también en el camino emparejado.
+- **D6. Escalera de recubrimiento con capacitores ideales.** La biblioteca
+  tiene `R0-p(C1,R1-p(R2,C2))` solo con CPE, así que en M9 panel a no se ajusta
+  y gana su forma equivalente de dos arcos. Agregarla al nivel de capacitor
+  ideal.
+- **D7. Consenso de semillas como opción** (`--seed-consensus`): comprometerse
+  solo con el circuito elegido por más de la mitad de las corridas. En ST3
+  habría conservado 11 de 12 compromisos de la semilla 42. Variante de D1.
+- **D8. Reequivalencia tras D5–D7:** cada cambio obliga a recorrer de nuevo la
+  cadena de equivalencias (corpus, reservados, test 7) antes de usarlo en un
+  artículo.
 - **D4. Informar siempre las dos selecciones,** con la exactitud por defecto y
   con la de la regla, e indicar si coinciden. El test 8 mide como objetivo
   secundario si ese acuerdo predice el acierto; si lo predice, pasa al informe.
 
+### D9. Artefactos de cadena sobre elementos distribuidos
+
+En M9 pasado por la cadena medida (fixture S1), el motor por defecto se compromete con una escalera de CPE en lugar de difusión o de redes CPE anidadas (19/108 y 49/113), y la regla de suelo de ruido lo empeora (37/168 y 85/180). Opciones: precisión dependiente de f y |Z| (D-limitación a(f,|Z|)), o exigir que el arco agregado explique más que el error de cadena declarado antes de comprometerse. Evidencia: `paper/evidence/engine/m9_noise.json`.
+
+## E. Experimentos de laboratorio (revisión 2026-12-11)
+
+- **E1. Resistencias y componentes con LCR a cuatro hilos** (amplía A2):
+  confirma o descarta la hipótesis de dos hilos para los desvíos de 0.4–1.7 Ω
+  y fija el valor de referencia de la resistencia en serie que hoy acepta la
+  regla de clase.
+- **E2. Sesiones con estándares al inicio y al final,** incluidos estándares de
+  pocos ohms, para que el suelo de cadena cubra |Z| bajo (N5 y N1_1 a 0.9 Ω en
+  100 kHz) y para D2.
+- **E3. Ferri/ferrocianuro hasta 10 mHz,** con réplicas, para que la cola de
+  difusión entre en la banda y probar Q5 de nuevo.
+- **E4. Registro en OSF** del protocolo de B1 antes de medir, en lugar de un
+  commit del repositorio propio.
+- **E5. Especificación de exactitud del TEQ4Z** (contorno |Z|–frecuencia),
+  pedida al fabricante, para citarla junto al 0.3 % por defecto.
+
 ## Al final: administración
 
-Roles CRediT confirmados por cada autor, afiliación de Eduardo Mayo Yanes
-(verificar si ECS acepta autores sin afiliación), ORCID de todos, DOI de Zenodo
-del software y revisores sugeridos con sus afiliaciones actuales.
+Roles CRediT confirmados por cada autor, ORCID de todos, DOI de Zenodo del
+software (release de GitHub al final) y revisores sugeridos con sus
+afiliaciones actuales. Eduardo Mayo Yanes figura como "Independent
+researcher". Falta el nombre del autor dueño de NanoTEQ para la declaración de
+conflicto de interés.

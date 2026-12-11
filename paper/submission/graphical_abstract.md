@@ -9,11 +9,11 @@ manuscript (ECS).
 One message: *EIS-Infer: name a circuit only to the accuracy the measurement can
 vouch for*. Three horizontal bars give the share of dummy-cell sweeps whose
 selected circuit matches the built class: the 33 laboratory sweeps at the
-default accuracy (pre-registered run, 16/33), the same sweeps with the accuracy
-declared from the measurement chain (post hoc, 33/33, hatched so that it does
-not read as a test result), and the 390 public resistor–capacitor sweeps of the
+default accuracy (pre-specified test, 16/33), the same sweeps with the accuracy
+declared from the measurement chain (post hoc, 27–33/33 over the floors of the
+three fixtures, hatched so that it does not read as a test result), and the 390 public resistor–capacitor sweeps of the
 blind test under the noise-floor rule (three networks, 390/390). A line below
-says that the pre-registered test never committed to a wrong circuit (0/33),
+says that the pre-specified test never committed to a wrong circuit class (0/33),
 the next gives the cost (Warburg element selected in 0/3 ferri/ferrocyanide cells) and a
 last line the 80 synthetic spectra of known circuit (exact circuit 77/80, against
 60/80 for a plain AICc ranking of a fixed list and 3/80 for AutoEIS). Text is at

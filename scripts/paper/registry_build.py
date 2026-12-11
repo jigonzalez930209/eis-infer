@@ -144,6 +144,12 @@ CALIBRATED_SOURCES = {
     "t8p": "paper/evidence/test-8-public/result.json",
     "e1cpe": "paper/evidence/engine/e1_rows.json",
     "t7all": "paper/evidence/test-7/results.json",
+    "review": ["paper/evidence/test-7/strict.json", "paper/evidence/calibration/fixture-floor.json",
+               "paper/evidence/engine/cpe-exponent.json", "paper/evidence/engine/cluster-counts.json",
+               "paper/evidence/reserved-e3/stratified.json", "paper/evidence/engine/e1_reduced.json",
+               "paper/evidence/engine/e1_ablation.json", "paper/evidence/engine/synthetic-metrics.json",
+               "paper/evidence/engine/commitment-stability.json", "paper/evidence/engine/s3_extrapolation.json",
+               "paper/evidence/engine/m9_noise.json"],
 }
 BLIND = "blind external"
 REPLICATE = "replicate"
@@ -264,6 +270,90 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-CHAT-BASE-RESOLVED", "S3R, paired default rerun of the ĉ analysis, commitments correct", REPLICATE, "/chat/default/resolved", "fraction"),
     ("R-CORPUS-STABLE", "Measured corpus, quick mode, stable selections among the selection states", DESCRIPTIVE, "/qvf/stable_of_states", "fraction"),
     ("R-CORPUS-BATTERY", "Measured corpus, spectra of battery datasets", DESCRIPTIVE, "/qvf/battery_share", "fraction"),
+    # Analyses of the internal review of 2026-12-11 (stored reports and post hoc reruns).
+    ("R-T7S-Q1", "Test 7, gated spectra, class match requiring the built number of series resistors", PROSPECTIVE, "/review/t7s/gated/class_strict", "fraction"),
+    ("R-T7S-Q2", "Test 7, gated spectra, strict class among the five best", PROSPECTIVE, "/review/t7s/gated/top5_strict", "fraction"),
+    ("R-T7S-ALL", "Test 7, all sweeps, strict class match", PROSPECTIVE, "/review/t7s/all/class_strict", "fraction"),
+    ("R-T7S-WRONG", "Test 7, commitments to a wrong strict class (all sweeps)", PROSPECTIVE, "/review/t7s/all/wrong_commitment_strict", "fraction"),
+    ("R-T7S-R0-MIN", "Test 7, smallest fitted series resistance of a match by the series-resistor allowance (Ω)", PROSPECTIVE, "/review/t7s/r0_min", "scalar", "{:.2f} Ω"),
+    ("R-T7S-R0-MAX", "Test 7, largest fitted series resistance of a match by the series-resistor allowance (Ω)", PROSPECTIVE, "/review/t7s/r0_max", "scalar", "{:.2f} Ω"),
+    ("R-T7CS-CLASS", "Laboratory cells calibrated, chain-floor accuracy, strict class match", EXPLORATORY, "/review/t7cs/class_strict", "fraction"),
+    ("R-T7CS-WRONG", "Laboratory cells calibrated, chain-floor accuracy, commitments to a wrong strict class", EXPLORATORY, "/review/t7cs/wrong_strict", "fraction"),
+    ("R-T7CS-R0-MIN", "Calibrated cells, smallest fitted series resistance of a match by the series-resistor allowance (Ω)", EXPLORATORY, "/review/t7cs/r0_min", "scalar", "{:.2f} Ω"),
+    ("R-T7CS-R0-MAX", "Calibrated cells, largest fitted series resistance of a match by the series-resistor allowance (Ω)", EXPLORATORY, "/review/t7cs/r0_max", "scalar", "{:.2f} Ω"),
+    ("R-T7NS-CLASS", "Laboratory cells calibrated, noise-floor accuracy, strict class match", EXPLORATORY, "/review/t7ns/class_strict", "fraction"),
+    ("R-T7RS-CLASS", "Laboratory cells without calibration, noise-floor accuracy, strict class match", EXPLORATORY, "/review/t7rs/class_strict", "fraction"),
+    ("R-CALF-S1", "Calibrated cells, fixture S1 at its own chain floor, class match", EXPLORATORY, "/review/calf/S1/class", "fraction"),
+    ("R-CALF-S2", "Calibrated cells, fixture S2 at its own chain floor, class match", EXPLORATORY, "/review/calf/S2/class", "fraction"),
+    ("R-CALF-S3", "Calibrated cells, fixture S3 at its own chain floor, class match", EXPLORATORY, "/review/calf/S3/class", "fraction"),
+    ("R-CALF-S1-FLOOR", "Chain floor of fixture S1, the fixture used in the reanalysis (%)", EXPLORATORY, "/review/calf/S1/floor", "scalar", "{:.2f} %"),
+    ("R-CALF-FALSE", "Calibrated cells, fixtures S1–S3 at their own floors, commitments to a wrong class (all three)", EXPLORATORY, "/review/calf/false", "fraction"),
+    ("R-CPE-ABOVE", "Stored runs (S3, ST3, M3, U3, M9, test 7), selected circuits with a CPE exponent above 1", DESCRIPTIVE, "/review/cpe/above", "fraction"),
+    ("R-CPE-COMMIT", "Selected circuits with a CPE exponent above 1 that ended in a commitment", DESCRIPTIVE, "/review/cpe/committed", "fraction"),
+    ("R-CPE-T7", "Test 7, selected circuits with a CPE exponent above 1", PROSPECTIVE, "/review/cpe/t7", "fraction"),
+    ("R-CL-T7", "Test 7, networks matched in the majority of their sweeps", PROSPECTIVE, "/review/cl/t7", "fraction"),
+    ("R-CL-T7C", "Calibrated cells, chain-floor accuracy, networks matched in every sweep", EXPLORATORY, "/review/cl/t7c", "fraction"),
+    ("R-CL-T8P", "Test 8P, noise-floor rule, RC devices matched in the majority of their sweeps", BLIND, "/review/cl/t8p", "fraction"),
+    ("R-CL-T8P-DEF", "Test 8P, default configuration, RC devices with a wrong commitment", BLIND, "/review/cl/t8p_def_wrong", "fraction"),
+    ("R-S3X-RANDOM-TOP1", "S3 rerun with the random split (control of the extrapolation), top-1 truth", DEV, "/review/s3x/random-log-frequency/top1", "fraction"),
+    ("R-S3X-HIGH-TOP1", "S3 with the highest 20 % of the frequencies held out, top-1 truth", DEV, "/review/s3x/high-tail/top1", "fraction"),
+    ("R-S3X-LOW-TOP1", "S3 with the lowest 20 % of the frequencies held out, top-1 truth", DEV, "/review/s3x/low-tail/top1", "fraction"),
+    ("R-S3X-HIGH-CORRECT", "S3 high-tail split, correct commitments", DEV, "/review/s3x/high-tail/correct", "fraction"),
+    ("R-S3X-LOW-CORRECT", "S3 low-tail split, correct commitments", DEV, "/review/s3x/low-tail/correct", "fraction"),
+    ("R-S3X-HIGH-OOL", "S3 high-tail split, out-of-library spectra with a commitment", DEV, "/review/s3x/high-tail/ool", "fraction"),
+    ("R-S3X-LOW-OOL", "S3 low-tail split, out-of-library spectra with a commitment", DEV, "/review/s3x/low-tail/ool", "fraction"),
+    ("R-S3X-RANDOM-PU", "S3 random split, PredictionUnstable", DEV, "/review/s3x/random-log-frequency/unstable", "fraction"),
+    ("R-S3X-HIGH-PU", "S3 high-tail split, PredictionUnstable", DEV, "/review/s3x/high-tail/unstable", "fraction"),
+    ("R-S3X-LOW-PU", "S3 low-tail split, PredictionUnstable", DEV, "/review/s3x/low-tail/unstable", "fraction"),
+    ("R-M9-OZA-TOP1", "M9 panel a, Orazem error structure, generating circuit selected", DEV, "/review/m9n/orazem-a/exact", "fraction"),
+    ("R-M9-OZA-CLASS", "M9 panel a, Orazem error structure, class match (series inductance and CPE as C accepted)", DEV, "/review/m9n/orazem-a/class", "fraction"),
+    ("R-M9-OZA-COMMIT", "M9 panel a, Orazem error structure, spectra with a commitment", DEV, "/review/m9n/orazem-a/committed", "fraction"),
+    ("R-M9-OZA-WRONG", "M9 panel a, Orazem error structure, commitments to a wrong class", DEV, "/review/m9n/orazem-a/wrong_commitment", "fraction"),
+    ("R-M9-OZB-TOP1", "M9 panel b, Orazem error structure, generating circuit selected", DEV, "/review/m9n/orazem-b/exact", "fraction"),
+    ("R-M9-OZB-CLASS", "M9 panel b, Orazem error structure, class match (series inductance and CPE as C accepted)", DEV, "/review/m9n/orazem-b/class", "fraction"),
+    ("R-M9-OZB-COMMIT", "M9 panel b, Orazem error structure, spectra with a commitment", DEV, "/review/m9n/orazem-b/committed", "fraction"),
+    ("R-M9-OZB-WRONG", "M9 panel b, Orazem error structure, commitments to a wrong class", DEV, "/review/m9n/orazem-b/wrong_commitment", "fraction"),
+    ("R-M9-OZCA-TOP1", "M9 panel a, Orazem error structure through the laboratory chain, generating circuit selected", DEV, "/review/m9n/orazem-chain-a/exact", "fraction"),
+    ("R-M9-OZCA-CLASS", "M9 panel a, Orazem error structure through the laboratory chain, class match (series inductance and CPE as C accepted)", DEV, "/review/m9n/orazem-chain-a/class", "fraction"),
+    ("R-M9-OZCA-COMMIT", "M9 panel a, Orazem error structure through the laboratory chain, spectra with a commitment", DEV, "/review/m9n/orazem-chain-a/committed", "fraction"),
+    ("R-M9-OZCA-WRONG", "M9 panel a, Orazem error structure through the laboratory chain, commitments to a wrong class", DEV, "/review/m9n/orazem-chain-a/wrong_commitment", "fraction"),
+    ("R-M9-OZCB-TOP1", "M9 panel b, Orazem error structure through the laboratory chain, generating circuit selected", DEV, "/review/m9n/orazem-chain-b/exact", "fraction"),
+    ("R-M9-OZCB-CLASS", "M9 panel b, Orazem error structure through the laboratory chain, class match (series inductance and CPE as C accepted)", DEV, "/review/m9n/orazem-chain-b/class", "fraction"),
+    ("R-M9-OZCB-COMMIT", "M9 panel b, Orazem error structure through the laboratory chain, spectra with a commitment", DEV, "/review/m9n/orazem-chain-b/committed", "fraction"),
+    ("R-M9-OZCB-WRONG", "M9 panel b, Orazem error structure through the laboratory chain, commitments to a wrong class", DEV, "/review/m9n/orazem-chain-b/wrong_commitment", "fraction"),
+    ("R-M9-OZRA-TOP1", "M9 panel a, through the laboratory chain, noise-floor accuracy rule, generating circuit selected", DEV, "/review/m9n/chain-rule-a/exact", "fraction"),
+    ("R-M9-OZRA-CLASS", "M9 panel a, through the laboratory chain, noise-floor accuracy rule, class match (series inductance and CPE as C accepted)", DEV, "/review/m9n/chain-rule-a/class", "fraction"),
+    ("R-M9-OZRA-COMMIT", "M9 panel a, through the laboratory chain, noise-floor accuracy rule, spectra with a commitment", DEV, "/review/m9n/chain-rule-a/committed", "fraction"),
+    ("R-M9-OZRA-WRONG", "M9 panel a, through the laboratory chain, noise-floor accuracy rule, commitments to a wrong class", DEV, "/review/m9n/chain-rule-a/wrong_commitment", "fraction"),
+    ("R-M9-OZRB-TOP1", "M9 panel b, through the laboratory chain, noise-floor accuracy rule, generating circuit selected", DEV, "/review/m9n/chain-rule-b/exact", "fraction"),
+    ("R-M9-OZRB-CLASS", "M9 panel b, through the laboratory chain, noise-floor accuracy rule, class match (series inductance and CPE as C accepted)", DEV, "/review/m9n/chain-rule-b/class", "fraction"),
+    ("R-M9-OZRB-COMMIT", "M9 panel b, through the laboratory chain, noise-floor accuracy rule, spectra with a commitment", DEV, "/review/m9n/chain-rule-b/committed", "fraction"),
+    ("R-M9-OZRB-WRONG", "M9 panel b, through the laboratory chain, noise-floor accuracy rule, commitments to a wrong class", DEV, "/review/m9n/chain-rule-b/wrong_commitment", "fraction"),
+    ("R-M9-PROPA-COMMIT", "M9 panel a, proportional noise, spectra with a commitment", DEV, "/review/m9n/proportional-a/committed", "fraction"),
+    ("R-M9-PROPA-WRONG", "M9 panel a, proportional noise, commitments to a wrong class", DEV, "/review/m9n/proportional-a/wrong_commitment", "fraction"),
+    ("R-M9-PROPB-COMMIT", "M9 panel b, proportional noise, spectra with a commitment", DEV, "/review/m9n/proportional-b/committed", "fraction"),
+    ("R-M9-PROPB-WRONG", "M9 panel b, proportional noise, commitments to a wrong class", DEV, "/review/m9n/proportional-b/wrong_commitment", "fraction"),
+    ("R-RES-N-RESERVED", "Reserved spectra of the measured datasets with a control (stratified analysis)", PROSPECTIVE, "/review/strat_n/reserved", "count"),
+    ("R-RES-N-CONTROL", "Control spectra of the measured datasets (stratified analysis)", DEV, "/review/strat_n/control", "count"),
+    ("R-RES-STATES-MH", "Reserved minus control selection states, Mantel–Haenszel over datasets", PROSPECTIVE, "/review/strat/R2_selection_state/mantel_haenszel", "shift"),
+    ("R-RES-STATES-BOOT", "Reserved minus control selection states, bootstrap over datasets", PROSPECTIVE, "/review/strat/R2_selection_state/dataset_bootstrap", "shift"),
+    ("R-RES-COVERAGE-MH", "Reserved minus control coverage, Mantel–Haenszel over datasets", PROSPECTIVE, "/review/strat/R1_coverage/mantel_haenszel", "shift"),
+    ("R-RES-COVERAGE-BOOT", "Reserved minus control coverage, bootstrap over datasets", PROSPECTIVE, "/review/strat/R1_coverage/dataset_bootstrap", "shift"),
+    ("R-E1R-ENGINE", "E1, EIS-Infer, reduced form up to a response-equivalent form", "external comparison", "/review/e1r/engine/reduced_equivalent", "fraction"),
+    ("R-E1R-AUTOEIS", "E1, AutoEIS documented, reduced form up to a response-equivalent form", "external comparison", "/review/e1r/autoeis_documented/reduced_equivalent", "fraction"),
+    ("R-E1R-ENGINE-C", "E1, EIS-Infer, reduced form, CPE read as a capacitor in both circuits", "external comparison", "/review/e1r/engine/reduced_cpe_as_c", "fraction"),
+    ("R-E1R-AUTOEIS-C", "E1, AutoEIS documented, reduced form, CPE read as a capacitor in both circuits", "external comparison", "/review/e1r/autoeis_documented/reduced_cpe_as_c", "fraction"),
+    ("R-AB-LIST-PLAIN", "E1 ablation, fixed list of 29 circuits, engine optimizer, plain AICc, exact", "external comparison", "/review/ab/list-plain", "fraction"),
+    ("R-AB-LIST-PARS", "E1 ablation, fixed list, parsimony rule, no correlation factor, exact", "external comparison", "/review/ab/list-parsimony", "fraction"),
+    ("R-AB-LIST-DEFAULT", "E1 ablation, fixed list, default ranking, exact", "external comparison", "/review/ab/list-default", "fraction"),
+    ("R-AB-LIB-PLAIN", "E1 ablation, full candidate generation, plain AICc, exact", "external comparison", "/review/ab/library-plain", "fraction"),
+    ("R-S3-CLASS", "S3, in-library consistent spectra, class match of the dummy cells", DEV, "/review/syn/S3/class", "fraction"),
+    ("R-M9A-CLASS", "M9 panel a, class match of the dummy cells", DEV, "/review/syn/M9A/class", "fraction"),
+    ("R-M9B-CLASS", "M9 panel b, class match of the dummy cells", DEV, "/review/syn/M9B/class", "fraction"),
+    ("R-M9A-TOP5", "M9 panel a, generating circuit among the five best", DEV, "/review/syn/M9A/top5", "rate"),
+    ("R-M9B-TOP5", "M9 panel b, generating circuit among the five best", DEV, "/review/syn/M9B/top5", "rate"),
+    ("R-M9A-FITTED", "M9 panel a, generating circuit among the fitted candidates", DEV, "/review/syn/M9A/fitted", "fraction"),
+    ("R-ST3-CONSENSUS", "ST3, seed-42 commitments kept by a majority consensus over six seeds", DESCRIPTIVE, "/review/cons", "fraction"),
 ]
 
 
@@ -405,6 +495,50 @@ def t8p_block() -> dict:
             "at_floor": _frac(sum(row["rule_level"] <= d["rule"]["minimum"] + 1e-12 for row in group_a), len(group_a))}
 
 
+def review_block() -> dict:
+    """Analyses of the internal review of 2026-12-11, read from their evidence files."""
+    (strict, calf, cpe, cluster, strat, e1r, ablation, synth, cstab, s3x, m9n) = (
+        json.loads((ROOT / path).read_text(encoding="utf-8")) for path in CALIBRATED_SOURCES["review"])
+    post = strict["post_hoc_rules"]
+    chain = post["lab-calibrated/chain_rule"]
+    arms = calf["arms"]
+    tot = cpe["total"]
+    above = sum(v["above_one"] for v in cpe["sets"].values())
+    t8 = cluster["test8p_rule"]
+    return {
+        "t7s": {"gated": {k: _frac(v, strict["gated"]["n"]) for k, v in strict["gated"].items() if k != "n"},
+                "all": {k: _frac(v, strict["all"]["n"]) for k, v in strict["all"].items() if k != "n"},
+                "r0_min": strict["changed_series_resistor_ohm"][0], "r0_max": strict["changed_series_resistor_ohm"][1]},
+        "t7cs": {"class_strict": _frac(chain["class_strict"], chain["n"]),
+                 "wrong_strict": _frac(chain["wrong_commitment_strict"], chain["commitments"]),
+                 "r0_min": chain["series_resistor_ohm"][0], "r0_max": chain["series_resistor_ohm"][1]},
+        "t7ns": {"class_strict": _frac(post["lab-calibrated/noise_rule"]["class_strict"], post["lab-calibrated/noise_rule"]["n"])},
+        "t7rs": {"class_strict": _frac(post["lab-raw/noise_rule"]["class_strict"], post["lab-raw/noise_rule"]["n"])},
+        "calf": {**{name: {"class": _frac(a["class"], a["n"]), "floor": 100 * a["chain_floor"]} for name, a in arms.items()},
+                 "false": _frac(sum(a["false_certainty"] for a in arms.values()), sum(a["n"] for a in arms.values()))},
+        "cpe": {"above": _frac(tot["above_one"], tot["reports"]), "committed": _frac(tot["above_one_committed"], above),
+                "t7": _frac(cpe["sets"]["T7"]["above_one"], cpe["sets"]["T7"]["reports"])},
+        "cl": {"t7": _frac(cluster["test7_default"]["clusters_majority_class"], cluster["test7_default"]["clusters"]),
+               "t7c": _frac(cluster["lab-calibrated/chain_rule"]["clusters_all_class"], cluster["lab-calibrated/chain_rule"]["clusters"]),
+               "t8p": _frac(t8["clusters_majority_class"], t8["clusters"]),
+               "t8p_def_wrong": _frac(cluster["test8p_default"]["clusters_with_wrong_commitment"], cluster["test8p_default"]["clusters"])},
+        "strat": strat["endpoints"],
+        "strat_n": {"reserved": strat["reserved_n"], "control": strat["control_n"]},
+        "e1r": {tool: {k: _frac(v, e1r["n"]) for k, v in scores.items()} for tool, scores in e1r["tools"].items()},
+        "ab": {name: _frac(v["exact"], v["n"]) for name, v in ablation["summary"].items()},
+        "syn": {name: {k: _frac(v, block["n"]) for k, v in block.items() if k != "n"} for name, block in synth.items()},
+        "cons": _frac(cstab["ST3"]["seed42_commitments_kept_by_consensus"], cstab["ST3"]["seed42_commitments"]),
+        "s3x": {name: {"top1": _frac(b["E1"]["candidate_top1_truth"], b["E1"]["population"]),
+                       "correct": _frac(b["E3"]["correct"], b["E3"]["resolved"]),
+                       "ool": _frac(b["E4"]["resolved"], b["E4"]["population"]),
+                       "unstable": _frac(b["states"].get("prediction_unstable", 0), sum(b["states"].values())),
+                       "held_out": 100 * b["held_out_rmse_median"]}
+                for name, b in s3x["summary"].items()},
+        "m9n": {name: {k: _frac(v, a["committed"] if k == "wrong_commitment" else a["n"]) for k, v in a.items() if k not in ("n", "rows")}
+                for name, a in m9n["arms"].items()},
+    }
+
+
 def calibrated_document() -> dict:
     """Numerator/denominator pairs of the declared-accuracy evidence."""
     window = json.loads((ROOT / CALIBRATED_SOURCES["window"]).read_text(encoding="utf-8"))
@@ -453,6 +587,7 @@ def calibrated_document() -> dict:
         "qvf": qvf_block(),
         "t8p": t8p_block(),
         "e1cpe": e1cpe_block(),
+        "review": review_block(),
         "t7all": {"class": _frac(sum(bool(r["top1_class"]) for r in _load("t7all")["rows"]), len(_load("t7all")["rows"]))},
         "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
                    for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},

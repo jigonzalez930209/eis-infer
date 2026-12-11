@@ -1,0 +1,29 @@
+{
+ "S3": {
+  "n": 200,
+  "exact": 159,
+  "class": 160,
+  "top5": 186,
+  "fitted": 199,
+  "committed": 70,
+  "wrong_commitment": 4
+ },
+ "M9A": {
+  "n": 240,
+  "exact": 210,
+  "class": 234,
+  "top5": 216,
+  "fitted": 216,
+  "committed": 135,
+  "wrong_commitment": 0
+ },
+ "M9B": {
+  "n": 240,
+  "exact": 212,
+  "class": 212,
+  "top5": 233,
+  "fitted": 236,
+  "committed": 126,
+  "wrong_commitment": 2
+ }
+}

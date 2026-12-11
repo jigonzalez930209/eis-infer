@@ -33,7 +33,7 @@
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
 - [x] Robustness analyses in Section S10 (factor of the noise-floor rule, S3 replicate, risk and coverage, AutoEIS subset, plain-AICc baseline); known weaknesses in `paper/audits/WEAKNESSES.md` and the plan for the hardest ones in `paper/audits/ROADMAP.md`.
 - [x] Figures 1–6 generated from the evidence at 8.2 cm (`scripts/paper/jes_figures.py`); graphical abstract from the same evidence.
-- [x] ECS template: title of at most 15 words, abstract of at most 200 words, headings Introduction, Experimental, Results, Discussion, Conclusions; supplementary material cited as Sections, Tables and Figures S; no Bode and Nyquist plots of the same data.
+- [x] ECS template: title of at most 15 words, abstract of at most 200 words, headings Introduction, Method, Results, Discussion, Conclusion; abstract without undefined acronyms or references to figures, tables or equations; supplementary material cited as Sections, Tables and Figures S; no Bode and Nyquist plots of the same data (Figure S1 is Nyquist only).
 - [ ] Track changes and comments removed.
 - [ ] Files opened from a clean environment.
 

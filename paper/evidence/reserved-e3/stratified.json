@@ -1,0 +1,107 @@
+{
+ "datasets": 24,
+ "reserved_n": 709,
+ "control_n": 750,
+ "endpoints": {
+  "R1_coverage": {
+   "pooled_newcombe": {
+    "difference": -0.0085,
+    "ci95": [
+     -0.0429,
+     0.0257
+    ]
+   },
+   "mantel_haenszel": {
+    "difference": -0.0139,
+    "ci95": [
+     -0.0334,
+     0.0055
+    ]
+   },
+   "dataset_bootstrap": {
+    "difference": -0.0085,
+    "ci95": [
+     -0.0345,
+     0.0212
+    ],
+    "reps": 20000,
+    "seed": 20261211
+   }
+  },
+  "R2_selection_state": {
+   "pooled_newcombe": {
+    "difference": 0.0079,
+    "ci95": [
+     -0.0302,
+     0.0462
+    ]
+   },
+   "mantel_haenszel": {
+    "difference": 0.0119,
+    "ci95": [
+     -0.022,
+     0.0458
+    ]
+   },
+   "dataset_bootstrap": {
+    "difference": 0.0079,
+    "ci95": [
+     -0.066,
+     0.0876
+    ],
+    "reps": 20000,
+    "seed": 20261211
+   }
+  },
+  "R3_kk_fail": {
+   "pooled_newcombe": {
+    "difference": -0.0145,
+    "ci95": [
+     -0.0391,
+     0.0101
+    ]
+   },
+   "mantel_haenszel": {
+    "difference": -0.0067,
+    "ci95": [
+     -0.0257,
+     0.0123
+    ]
+   },
+   "dataset_bootstrap": {
+    "difference": -0.0145,
+    "ci95": [
+     -0.0645,
+     0.0239
+    ],
+    "reps": 20000,
+    "seed": 20261211
+   }
+  },
+  "R3_data_invalid": {
+   "pooled_newcombe": {
+    "difference": -0.0018,
+    "ci95": [
+     -0.0453,
+     0.0419
+    ]
+   },
+   "mantel_haenszel": {
+    "difference": 0.0067,
+    "ci95": [
+     -0.0217,
+     0.0351
+    ]
+   },
+   "dataset_bootstrap": {
+    "difference": -0.0018,
+    "ci95": [
+     -0.0468,
+     0.036
+    ],
+    "reps": 20000,
+    "seed": 20261211
+   }
+  }
+ }
+}

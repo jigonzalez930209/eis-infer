@@ -1,0 +1,59 @@
+{
+ "n": 80,
+ "tools": {
+  "engine": {
+   "exact": 77,
+   "reduced_exact": 77,
+   "reduced_equivalent": 79,
+   "reduced_cpe_as_c": 80
+  },
+  "autoeis_documented": {
+   "exact": 3,
+   "reduced_exact": 4,
+   "reduced_equivalent": 4,
+   "reduced_cpe_as_c": 7
+  },
+  "autoeis_no_filter": {
+   "exact": 4,
+   "reduced_exact": 5,
+   "reduced_equivalent": 5,
+   "reduced_cpe_as_c": 5
+  },
+  "autoeis_iters100": {
+   "exact": 3,
+   "reduced_exact": 3,
+   "reduced_equivalent": 3,
+   "reduced_cpe_as_c": 9
+  }
+ },
+ "changed": [
+  {
+   "tool": "engine",
+   "id": "m9-0048",
+   "truth": "R0-p(C1,R1-p(R2,C2))",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "reduced": "R0-p(R1,C2)-p(R3,C4)"
+  },
+  {
+   "tool": "engine",
+   "id": "m9-0168",
+   "truth": "R0-p(C1,R1-p(R2,C2))",
+   "selected": "R0-p(R1,C1)-p(R2,C2)",
+   "reduced": "R0-p(R1,C2)-p(R3,C4)"
+  },
+  {
+   "tool": "autoeis_documented",
+   "id": "m9-0132",
+   "truth": "R0-p(R1,CPE1)",
+   "selected": "R1-p(R2,p(CPE3,R4))",
+   "reduced": "R0-p(R1,CPE2)"
+  },
+  {
+   "tool": "autoeis_no_filter",
+   "id": "s3-sea-0084",
+   "truth": "R0-p(R1,C1)-p(R2,C2)",
+   "selected": "p(p(R1,R2),p(R3,C4))-p(C5,R6)-R7-R8",
+   "reduced": "p(R0,C1)-p(C2,R3)-R4"
+  }
+ ]
+}

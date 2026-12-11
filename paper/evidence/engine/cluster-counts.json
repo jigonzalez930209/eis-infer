@@ -1,0 +1,58 @@
+{
+ "test7_default": {
+  "sweeps": 33,
+  "sweeps_class": 16,
+  "clusters": 11,
+  "clusters_majority_class": 5,
+  "clusters_all_class": 4,
+  "clusters_with_wrong_commitment": 0
+ },
+ "test7_default_gated": {
+  "sweeps": 15,
+  "sweeps_class": 8,
+  "clusters": 5,
+  "clusters_majority_class": 2,
+  "clusters_all_class": 2,
+  "clusters_with_wrong_commitment": 0
+ },
+ "lab-calibrated/chain_rule": {
+  "sweeps": 33,
+  "sweeps_class": 33,
+  "clusters": 11,
+  "clusters_majority_class": 11,
+  "clusters_all_class": 11,
+  "clusters_with_wrong_commitment": 0
+ },
+ "lab-calibrated/noise_rule": {
+  "sweeps": 33,
+  "sweeps_class": 33,
+  "clusters": 11,
+  "clusters_majority_class": 11,
+  "clusters_all_class": 11,
+  "clusters_with_wrong_commitment": 0
+ },
+ "lab-raw/noise_rule": {
+  "sweeps": 33,
+  "sweeps_class": 32,
+  "clusters": 11,
+  "clusters_majority_class": 11,
+  "clusters_all_class": 10,
+  "clusters_with_wrong_commitment": 0
+ },
+ "test8p_rule": {
+  "sweeps": 390,
+  "sweeps_class": 390,
+  "clusters": 3,
+  "clusters_majority_class": 3,
+  "clusters_all_class": 3,
+  "clusters_with_wrong_commitment": 0
+ },
+ "test8p_default": {
+  "sweeps": 390,
+  "sweeps_class": 334,
+  "clusters": 3,
+  "clusters_majority_class": 2,
+  "clusters_all_class": 1,
+  "clusters_with_wrong_commitment": 1
+ }
+}

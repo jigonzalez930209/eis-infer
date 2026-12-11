@@ -16,7 +16,10 @@
   "every_seed_same_commitment": {
    "numerator": 7,
    "denominator": 13
-  }
+  },
+  "majority_consensus_spectra": 11,
+  "seed42_commitments": 12,
+  "seed42_commitments_kept_by_consensus": 11
  },
  "T7": {
   "spectra": 33,
@@ -35,6 +38,9 @@
   "every_seed_same_commitment": {
    "numerator": 1,
    "denominator": 1
-  }
+  },
+  "majority_consensus_spectra": 1,
+  "seed42_commitments": 1,
+  "seed42_commitments_kept_by_consensus": 1
  }
 }

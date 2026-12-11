@@ -7,11 +7,13 @@ One message: an automated selection names the built circuit of a dummy cell
 only when the impedance accuracy of the measurement is declared, and the rule
 that declares it from the noise floor has a cost on diffusion. The bars give
 the built class selected on the 33 laboratory sweeps at the default accuracy
-(pre-registered run), with the accuracy declared at the chain floor (post
-hoc), and on the public resistor-capacitor cells of the blind test; the lines
-below give the wrong commitments of the pre-registered test (none), the cost (ferri/ferrocyanide cells) and the comparison with
+(pre-specified test), with the accuracy declared from the chain (post hoc;
+the bar spans the floors of the three fixtures, the lighter part being reached
+only at the largest), and on the public resistor-capacitor cells of the blind
+test; the lines below give the commitments to a wrong class in the test (none), the cost (ferri/ferrocyanide cells) and the comparison with
 AutoEIS. Values come from `paper/evidence/test-7/results.json`,
 `paper/evidence/accuracy-window/summary.json`,
+`paper/evidence/calibration/fixture-floor.json`,
 `paper/evidence/test-8-public/result.json` and
 `paper/evidence/engine/summary.json`. The image is drawn 9 cm wide with text
 of at least 10 pt, legible when printed 5 cm wide. No logo or reference
@@ -59,24 +61,33 @@ def main() -> int:
     wrong = sum(r["false_certainty"] for r in test7["rows"])
     calibrated = [r for r in window["rows"] if r["arm"] == "lab-calibrated"]
     built = sum(r["chain_rule"]["class"] for r in calibrated)
+    lowest = min(arm["class"] for arm in load("calibration/fixture-floor.json")["arms"].values())
     blind = test8["rule_runs"]["Q1"]
     warburg = test8["rule_runs"]["Q5"]
     e1 = summary["e1"]["all"]
     aicc = load("engine/e1_aicc_baseline.json")["summary"]["all"]
     # (label, k, n, colour, hatch): the post hoc reanalysis is hatched so it
     # does not read as a result of the same standing as the two tests.
-    bars = (("laboratory cells,\npre-registered test", default, len(test7["rows"]), LIGHT, None),
+    bars = (("laboratory cells,\npre-specified test", default, len(test7["rows"]), LIGHT, None),
             ("same cells, post hoc:\naccuracy from the chain", built, len(calibrated), "white", "////"),
             ("blind test, three RC\nnetworks, noise rule", blind["k"], blind["n"], BLUE, None))
     with plt.rc_context(STYLE):
         fig = plt.figure(figsize=(WIDTH_CM / 2.54, HEIGHT_CM / 2.54))
         fig.text(0.05, from_top(0.39), "EIS-Infer: name a circuit only to the\naccuracy the measurement can vouch for",
                  fontsize=12, weight="bold", va="top", color=INK)
-        fig.text(0.05, from_top(1.94), "built network selected on dummy cells (class)", fontsize=10.5, color=GREY, va="center")
+        fig.text(0.05, from_top(1.94), "built circuit class selected on dummy cells", fontsize=10.5, color=GREY, va="center")
         ax = fig.add_axes((0.45, from_top(5.76), 0.33, 3.44 / HEIGHT_CM))
         for y, (label, k, n, color, hatch) in enumerate(bars):
-            ax.barh(y, 100 * k / n, 0.62, color=color, hatch=hatch, edgecolor=BLUE if hatch else color)
-            ax.text(100 * k / n + 3, y, f"{k}/{n}", va="center", fontsize=10.5, color=INK)
+            if hatch:
+                # Post hoc bar: solid hatch to the floor of the fixture used, light hatch above.
+                ax.barh(y, 100 * lowest / n, 0.62, color=color, hatch=hatch, edgecolor=BLUE)
+                ax.barh(y, 100 * (k - lowest) / n, 0.62, left=100 * lowest / n, color=color, hatch="..",
+                        edgecolor=LIGHT)
+                text = f"{lowest}–{k}/{n}"
+            else:
+                ax.barh(y, 100 * k / n, 0.62, color=color, edgecolor=color)
+                text = f"{k}/{n}"
+            ax.text(100 * k / n + 3, y, text, va="center", fontsize=10.5, color=INK)
         ax.set_yticks(range(len(bars)), [b[0] for b in bars], fontsize=10)
         ax.tick_params(axis="y", length=0)
         ax.invert_yaxis()
@@ -84,9 +95,9 @@ def main() -> int:
         ax.set_xticks([])
         for side in ("top", "right", "bottom"):
             ax.spines[side].set_visible(False)
-        fig.text(0.05, from_top(6.45), f"pre-registered test: never committed to a\nwrong circuit ({wrong}/{len(test7['rows'])})",
+        fig.text(0.05, from_top(6.45), f"pre-specified test: never committed to a\nwrong circuit class ({wrong}/{len(test7['rows'])})",
                  fontsize=10, color=INK, va="center")
-        fig.text(0.05, from_top(7.6), f"cost: diffusion hidden on noisy ferri/ferrocyanide\ncells (Warburg selected in "
+        fig.text(0.05, from_top(7.6), f"cost: diffusion unresolved on noisy ferri/ferrocyanide\ncells (Warburg selected in "
                  f"{warburg['k']}/{warburg['n']})", fontsize=10, color=VERMILION, va="center")
         fig.text(0.05, from_top(8.75), f"80 synthetic spectra, exact circuit: {e1['engine']['exact']['numerator']}/"
                  f"{e1['engine']['exact']['denominator']}\n(plain AICc ranking {aicc['exact']}/{aicc['n']}, "

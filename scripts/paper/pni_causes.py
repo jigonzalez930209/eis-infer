@@ -7,7 +7,7 @@ profile check did not determine and asks whether a constant-phase exponent
 at 0.95 or above, the one whose upper profile point is clipped at the box
 edge n = 1, is the only one, one of several, or absent.
 
-    python3 scripts/paper/pni_causes.py --runs S3=~/eis-dev-work/score/m9d/S3 \
+    python3 scripts/paper/pni_causes.py --runs S3=~/eis-dev-work/score/sw4/S3 \
         ST3=~/eis-dev-work/score/sw4/ST3 T7=~/eis-dev-work/test7-open \
         --out paper/evidence/engine/pni-causes.json
 """

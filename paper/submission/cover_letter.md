@@ -25,20 +25,21 @@ misses being circuits of the same or nearly the same impedance. On 80 of these
 spectra, analyzed by both tools, it named the exact circuit in 77, against 3 for
 AutoEIS and 60 for a plain information-criterion ranking of a fixed list that
 contains every generating circuit. On measured spectra it commits to a single
-circuit in about one spectrum in six.
+circuit in one spectrum in six to one in three, depending on the dataset.
 
 The manuscript reports a failure and what it teaches. On laboratory dummy cells a
-pre-registered test failed its accuracy criteria (built class in 8 of 15 gated
-spectra), although the method never committed to a wrong circuit class: it attributed
+test whose protocol was fixed before the analysis failed its accuracy criteria
+(built class in 8 of 15 gated spectra), although the method never committed to a
+wrong circuit class: it attributed
 the response of the leads and the instrument to the cell. In a post hoc
 reanalysis, declaring the impedance accuracy from the measurement itself, from
 reference standards on the same chain or from three times the Kramers–Kronig
-residual of the spectrum, made the built network the selected circuit in all
-33 sweeps. That rule was then tested blind on public measured networks,
+residual of the spectrum, made the built class the selected one in 27 to 33 of
+the 33 sweeps, depending on which chain floor is declared. That rule was then tested blind on public measured networks,
 under a protocol committed before any file was downloaded. It selected the built
 class in all 390 resistor–capacitor sweeps, 388 of them of one commercial dummy
-cell, but hid the diffusion of three noisy ferri/ferrocyanide cells, so the test
-failed on diffusion; at the default accuracy, the method committed to a wrong
+cell, but did not resolve the diffusion of three noisy ferri/ferrocyanide cells,
+so the test failed on diffusion; at the default accuracy, the method committed to a wrong
 circuit in 5 of the 393 sweeps. The rule returns the simplest structure the
 measurement supports, which is the built network of a dummy cell but not
 necessarily the true circuit of an electrode, and the manuscript says so. On 709
@@ -55,9 +56,9 @@ doi:10.5281/zenodo.23835930).
 
 - EIS-Infer selects an equivalent circuit, lists competitors and says why it abstains
 - 80 synthetic spectra: exact circuit in 77; plain AICc ranking 60; AutoEIS 3
-- Laboratory dummy cells failed a pre-registered test: the leads read as extra arcs
-- Post hoc, with the chain's accuracy declared, the built network was selected 33/33
-- Blind test: 390 RC sweeps of three networks matched; diffusion hidden on noisy cells
+- Laboratory dummy cells failed a pre-specified test: the leads read as extra arcs
+- Post hoc, declaring the chain's accuracy recovered the built class in 27–33 of 33
+- Blind test: 390 RC sweeps of three networks matched; diffusion unresolved when noisy
 
 **Suggested reviewers** (no conflict of interest with the authors):
 

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SUMMARY = json.loads((ROOT / "paper/evidence/engine/summary.json").read_text(encoding="utf-8"))
 TEST7 = json.loads((ROOT / "paper/evidence/test-7/results.json").read_text(encoding="utf-8"))
 WINDOW = json.loads((ROOT / "paper/evidence/accuracy-window/summary.json").read_text(encoding="utf-8"))
+SYNTHETIC = json.loads((ROOT / "paper/evidence/engine/synthetic-metrics.json").read_text(encoding="utf-8"))
 TEST7_TRUTH = list(csv.DictReader((ROOT / "datasets/banks/dummy-lab-test7/truth.csv").open(encoding="utf-8")))
 ENGINE, OTHER = base.BLUE, base.ORANGE
 Z = 1.959963984540054
@@ -69,9 +70,8 @@ def figure2_accuracy() -> None:
         labels = ["S3", "M9 panel a", "M9 panel b"]
         bars(ax_a, labels, [fs["S3"]["top1"], m9["a"]["top1"], m9["b"]["top1"]], ENGINE, -0.19,
              label="selected circuit is the generating one")
-        bars(ax_a, labels[:1], [fs["S3"]["top5"]], ENGINE, 0.19, hatch="////", label="among the five best")
-        bars(ax_a, labels[1:], [m9["a"]["in_pool"], m9["b"]["in_pool"]], ENGINE, 0.19 + 1, hatch="....",
-             label="among the fitted candidates")
+        top5 = [{"numerator": SYNTHETIC[name]["top5"], "denominator": SYNTHETIC[name]["n"]} for name in ("M9A", "M9B")]
+        bars(ax_a, labels, [fs["S3"]["top5"]] + top5, ENGINE, 0.19, hatch="////", label="among the five best")
         ax_a.set_xticks(range(3), [f"{name}\n(n = {node['denominator']})" for name, node in
                                    zip(labels, [fs["S3"]["top1"], m9["a"]["top1"], m9["b"]["top1"]])])
         ax_a.set_ylim(0, 105)
@@ -115,8 +115,8 @@ def figure3_test7() -> None:
                        top5=r["chain_rule"]["top5"], state=r["chain_rule"]["state"])
                   for r in WINDOW["rows"] if r["arm"] == "lab-calibrated"]
     chain = 100 * WINDOW["chain_floor"]
-    panels = [(frozen, "a", "pre-registered test, default declared accuracy (0.3 %)"),
-              (calibrated, "b", f"post hoc: chain corrected, accuracy at the chain floor ({chain:.1f} %)")]
+    panels = [(frozen, "a", "pre-specified test, default declared accuracy (0.3 %)"),
+              (calibrated, "b", f"post hoc: chain corrected, accuracy at the largest chain floor ({chain:.1f} %)")]
     with plt.rc_context(JES_STYLE):
         fig = jes_figure(12.0)
         for index, (rows, label, title) in enumerate(panels):
@@ -267,6 +267,7 @@ def figure4_chain() -> None:
 
 def figure6_reserved() -> None:
     shift = SUMMARY["reserved"]["measured"]["shift"]
+    strata = json.loads((ROOT / "paper/evidence/reserved-e3/stratified.json").read_text(encoding="utf-8"))["endpoints"]
     names = [("R1_coverage", "coverage"), ("R2_selection_state", "commitments"),
              ("R3_kk_fail", "Kramers–Kronig\nfailures"), ("R3_data_invalid", "rejected\nmeasurements")]
     with plt.rc_context(JES_STYLE):
@@ -275,7 +276,10 @@ def figure6_reserved() -> None:
         for y, (key, label) in enumerate(reversed(names)):
             node = shift[key]
             d, (lo, hi) = 100 * node["difference"], (100 * node["ci95"][0], 100 * node["ci95"][1])
-            ax.errorbar(d, y, xerr=[[d - lo], [hi - d]], fmt="o", color=ENGINE, ms=3.5, elinewidth=0.8, capsize=2)
+            boot = strata[key]["dataset_bootstrap"]["ci95"]
+            ax.plot([100 * boot[0], 100 * boot[1]], [y, y], color="#9ecae1", lw=4.0, solid_capstyle="butt", zorder=1)
+            ax.errorbar(d, y, xerr=[[d - lo], [hi - d]], fmt="o", color=ENGINE, ms=3.5, elinewidth=0.8, capsize=2,
+                        zorder=2)
         ax.axvline(0, color=base.GREY, lw=0.6)
         for edge in (-10, 10):
             ax.axvline(edge, color=base.GREY, lw=0.6, ls="--")
@@ -528,41 +532,35 @@ SPECTRA_S1 = json.loads((ROOT / "paper/evidence/figure-s1/curves.json").read_tex
 
 
 def figure_s1_spectra() -> None:
-    """Nyquist and phase plots of two measured spectra, each with two competing fits
-    (`scripts/paper/figure_s1_data.py`). Each row: a title line, the legend, then the two panels."""
-    def phase(points):
-        return [-math.degrees(math.atan2(p[2], p[1])) for p in points]
-
+    """Nyquist plots of two measured spectra, each with two competing fits
+    (`scripts/paper/figure_s1_data.py`); one format only, as ECS requires. Each panel: a title line,
+    the legend, then the plot."""
     with plt.rc_context(JES_STYLE):
-        fig = jes_figure(13.0)
+        fig = jes_figure(12.0)
         styles = ((ENGINE, "-"), (OTHER, "--"))
         for row, case in enumerate(SPECTRA_S1["cases"]):
-            bottom = 0.585 - 0.5 * row
-            nyq = fig.add_axes((0.15, bottom, 0.34, 0.215))
-            bode = fig.add_axes((0.64, bottom, 0.33, 0.215))
+            bottom = 0.575 - 0.49 * row
+            nyq = fig.add_axes((0.15, bottom, 0.80, 0.22))
             measured = sorted(case["measured"])
             scale, unit = (1e3, r"k$\Omega$") if max(p[1] for p in measured) > 5e3 else (1.0, r"$\Omega$")
             handles = [nyq.plot([p[1] / scale for p in measured], [-p[2] / scale for p in measured], "o", ms=2.0,
                                 mfc="white", mec=base.INK, mew=0.5, label="measured")[0]]
-            bode.semilogx([p[0] for p in measured], phase(measured), "o", ms=2.0, mfc="white", mec=base.INK, mew=0.5)
             for curve, (color, dash) in zip(case["curves"], styles):
                 points = sorted(curve["points"])
                 handles.append(nyq.plot([p[1] / scale for p in points], [-p[2] / scale for p in points], dash,
                                         color=color, lw=0.9,
                                         label=f"{curve['circuit']}, relative RMS error "
                                               f"{100 * curve['relative_rmse']:.1f} %")[0])
-                bode.semilogx([p[0] for p in points], phase(points), dash, color=color, lw=0.9)
             nyq.set_xlabel(f"$Z'$ ({unit})")
             nyq.set_ylabel(f"$-Z''$ ({unit})")
-            bode.set_xlabel("frequency (Hz)")
-            bode.set_ylabel(r"$-$phase (°)")
-            top = bottom + 0.215
-            fig.text(0.015, top + 0.125, f"{case['label']}; built {case['built']}", fontsize=7, weight="bold",
-                     ha="left", va="bottom")
+            nyq.set_aspect("equal", adjustable="datalim")
+            top = bottom + 0.22
+            truth = "reference model" if "ferri" in case["label"] else "built"
+            fig.text(0.015, top + 0.135, f"{case['label']};\n{truth} {case['built']}", fontsize=7, weight="bold",
+                     ha="left", va="bottom", linespacing=1.3)
             fig.legend(handles=handles, fontsize=7, frameon=False, loc="lower left", bbox_to_anchor=(0.03, top + 0.03),
                        ncol=1, borderaxespad=0.0, handlelength=1.8, labelspacing=0.25)
-            letter(fig, nyq, ("a", "c")[row])
-            letter(fig, bode, ("b", "d")[row], x=0.50)
+            letter(fig, nyq, ("a", "b")[row])
         jes_save(fig, "figureS1")
 
 

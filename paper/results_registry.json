@@ -33,7 +33,8 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -596,7 +597,8 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1393,7 +1395,8 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1487,7 +1490,8 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -1690,7 +1694,9 @@
         "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-CORPUS-N",
@@ -1870,7 +1876,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
     },
     {
       "id": "R-T7C-CANONICAL",
@@ -1897,9 +1905,7 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": [
-        "paper/MANUSCRIPT.md"
-      ]
+      "used_in": []
     },
     {
       "id": "R-T7C-TOP5",
@@ -3383,6 +3389,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -4929,7 +4936,8 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
-        "paper/MANUSCRIPT.md"
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     },
     {
@@ -5159,6 +5167,3220 @@
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-T7S-Q1",
+      "label": "Test 7, gated spectra, class match requiring the built number of series resistors",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3333333333333333,
+      "numerator": 5,
+      "denominator": 15,
+      "rate": 0.3333333333333333,
+      "unit": "fraction",
+      "display": "5/15",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7s/gated/class_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7S-Q2",
+      "label": "Test 7, gated spectra, strict class among the five best",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4666666666666667,
+      "numerator": 7,
+      "denominator": 15,
+      "rate": 0.4666666666666667,
+      "unit": "fraction",
+      "display": "7/15",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7s/gated/top5_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7S-ALL",
+      "label": "Test 7, all sweeps, strict class match",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3939393939393939,
+      "numerator": 13,
+      "denominator": 33,
+      "rate": 0.3939393939393939,
+      "unit": "fraction",
+      "display": "13/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7s/all/class_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7S-WRONG",
+      "label": "Test 7, commitments to a wrong strict class (all sweeps)",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.030303030303030304,
+      "numerator": 1,
+      "denominator": 33,
+      "rate": 0.030303030303030304,
+      "unit": "fraction",
+      "display": "1/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7s/all/wrong_commitment_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7S-R0-MIN",
+      "label": "Test 7, smallest fitted series resistance of a match by the series-resistor allowance (Ω)",
+      "kind": "scalar",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.2066437779194639,
+      "unit": "",
+      "display": "0.21 Ω",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7s/r0_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7S-R0-MAX",
+      "label": "Test 7, largest fitted series resistance of a match by the series-resistor allowance (Ω)",
+      "kind": "scalar",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.2947227029955432,
+      "unit": "",
+      "display": "0.29 Ω",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7s/r0_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7CS-CLASS",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, strict class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7272727272727273,
+      "numerator": 24,
+      "denominator": 33,
+      "rate": 0.7272727272727273,
+      "unit": "fraction",
+      "display": "24/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7cs/class_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7CS-WRONG",
+      "label": "Laboratory cells calibrated, chain-floor accuracy, commitments to a wrong strict class",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.45454545454545453,
+      "numerator": 5,
+      "denominator": 11,
+      "rate": 0.45454545454545453,
+      "unit": "fraction",
+      "display": "5/11",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7cs/wrong_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-T7CS-R0-MIN",
+      "label": "Calibrated cells, smallest fitted series resistance of a match by the series-resistor allowance (Ω)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.13037851652922752,
+      "unit": "",
+      "display": "0.13 Ω",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7cs/r0_min"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7CS-R0-MAX",
+      "label": "Calibrated cells, largest fitted series resistance of a match by the series-resistor allowance (Ω)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.5487899955882021,
+      "unit": "",
+      "display": "0.55 Ω",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7cs/r0_max"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7NS-CLASS",
+      "label": "Laboratory cells calibrated, noise-floor accuracy, strict class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7272727272727273,
+      "numerator": 24,
+      "denominator": 33,
+      "rate": 0.7272727272727273,
+      "unit": "fraction",
+      "display": "24/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7ns/class_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T7RS-CLASS",
+      "label": "Laboratory cells without calibration, noise-floor accuracy, strict class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7272727272727273,
+      "numerator": 24,
+      "denominator": 33,
+      "rate": 0.7272727272727273,
+      "unit": "fraction",
+      "display": "24/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/t7rs/class_strict"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CALF-S1",
+      "label": "Calibrated cells, fixture S1 at its own chain floor, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8484848484848485,
+      "numerator": 28,
+      "denominator": 33,
+      "rate": 0.8484848484848485,
+      "unit": "fraction",
+      "display": "28/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/calf/S1/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CALF-S2",
+      "label": "Calibrated cells, fixture S2 at its own chain floor, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8181818181818182,
+      "numerator": 27,
+      "denominator": 33,
+      "rate": 0.8181818181818182,
+      "unit": "fraction",
+      "display": "27/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/calf/S2/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CALF-S3",
+      "label": "Calibrated cells, fixture S3 at its own chain floor, class match",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8181818181818182,
+      "numerator": 27,
+      "denominator": 33,
+      "rate": 0.8181818181818182,
+      "unit": "fraction",
+      "display": "27/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/calf/S3/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CALF-S1-FLOOR",
+      "label": "Chain floor of fixture S1, the fixture used in the reanalysis (%)",
+      "kind": "scalar",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 5.86446332911269,
+      "unit": "",
+      "display": "5.86 %",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/calf/S1/floor"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CALF-FALSE",
+      "label": "Calibrated cells, fixtures S1–S3 at their own floors, commitments to a wrong class (all three)",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 99,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/99",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/calf/false"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CPE-ABOVE",
+      "label": "Stored runs (S3, ST3, M3, U3, M9, test 7), selected circuits with a CPE exponent above 1",
+      "kind": "fraction",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.05569409808811305,
+      "numerator": 67,
+      "denominator": 1203,
+      "rate": 0.05569409808811305,
+      "unit": "fraction",
+      "display": "67/1203",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cpe/above"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CPE-COMMIT",
+      "label": "Selected circuits with a CPE exponent above 1 that ended in a commitment",
+      "kind": "fraction",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.029850746268656716,
+      "numerator": 2,
+      "denominator": 67,
+      "rate": 0.029850746268656716,
+      "unit": "fraction",
+      "display": "2/67",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cpe/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CPE-T7",
+      "label": "Test 7, selected circuits with a CPE exponent above 1",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3939393939393939,
+      "numerator": 13,
+      "denominator": 33,
+      "rate": 0.3939393939393939,
+      "unit": "fraction",
+      "display": "13/33",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cpe/t7"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-CL-T7",
+      "label": "Test 7, networks matched in the majority of their sweeps",
+      "kind": "fraction",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.45454545454545453,
+      "numerator": 5,
+      "denominator": 11,
+      "rate": 0.45454545454545453,
+      "unit": "fraction",
+      "display": "5/11",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cl/t7"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CL-T7C",
+      "label": "Calibrated cells, chain-floor accuracy, networks matched in every sweep",
+      "kind": "fraction",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 11,
+      "denominator": 11,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "11/11",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cl/t7c"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CL-T8P",
+      "label": "Test 8P, noise-floor rule, RC devices matched in the majority of their sweeps",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "3/3",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cl/t8p"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CL-T8P-DEF",
+      "label": "Test 8P, default configuration, RC devices with a wrong commitment",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3333333333333333,
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333333333333333,
+      "unit": "fraction",
+      "display": "1/3",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cl/t8p_def_wrong"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-RANDOM-TOP1",
+      "label": "S3 rerun with the random split (control of the extrapolation), top-1 truth",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.795,
+      "numerator": 159,
+      "denominator": 200,
+      "rate": 0.795,
+      "unit": "fraction",
+      "display": "159/200",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/random-log-frequency/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-HIGH-TOP1",
+      "label": "S3 with the highest 20 % of the frequencies held out, top-1 truth",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.695,
+      "numerator": 139,
+      "denominator": 200,
+      "rate": 0.695,
+      "unit": "fraction",
+      "display": "139/200",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/high-tail/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-LOW-TOP1",
+      "label": "S3 with the lowest 20 % of the frequencies held out, top-1 truth",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.75,
+      "numerator": 150,
+      "denominator": 200,
+      "rate": 0.75,
+      "unit": "fraction",
+      "display": "150/200",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/low-tail/top1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-HIGH-CORRECT",
+      "label": "S3 high-tail split, correct commitments",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9047619047619048,
+      "numerator": 57,
+      "denominator": 63,
+      "rate": 0.9047619047619048,
+      "unit": "fraction",
+      "display": "57/63",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/high-tail/correct"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-LOW-CORRECT",
+      "label": "S3 low-tail split, correct commitments",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9253731343283582,
+      "numerator": 62,
+      "denominator": 67,
+      "rate": 0.9253731343283582,
+      "unit": "fraction",
+      "display": "62/67",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/low-tail/correct"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-HIGH-OOL",
+      "label": "S3 high-tail split, out-of-library spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.08974358974358974,
+      "numerator": 7,
+      "denominator": 78,
+      "rate": 0.08974358974358974,
+      "unit": "fraction",
+      "display": "7/78",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/high-tail/ool"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-LOW-OOL",
+      "label": "S3 low-tail split, out-of-library spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.10256410256410256,
+      "numerator": 8,
+      "denominator": 78,
+      "rate": 0.10256410256410256,
+      "unit": "fraction",
+      "display": "8/78",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/low-tail/ool"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-RANDOM-PU",
+      "label": "S3 random split, PredictionUnstable",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0030303030303030303,
+      "numerator": 1,
+      "denominator": 330,
+      "rate": 0.0030303030303030303,
+      "unit": "fraction",
+      "display": "1/330",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/random-log-frequency/unstable"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-HIGH-PU",
+      "label": "S3 high-tail split, PredictionUnstable",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.09696969696969697,
+      "numerator": 32,
+      "denominator": 330,
+      "rate": 0.09696969696969697,
+      "unit": "fraction",
+      "display": "32/330",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/high-tail/unstable"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3X-LOW-PU",
+      "label": "S3 low-tail split, PredictionUnstable",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.06666666666666667,
+      "numerator": 22,
+      "denominator": 330,
+      "rate": 0.06666666666666667,
+      "unit": "fraction",
+      "display": "22/330",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/s3x/low-tail/unstable"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-M9-OZA-TOP1",
+      "label": "M9 panel a, Orazem error structure, generating circuit selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.85,
+      "numerator": 204,
+      "denominator": 240,
+      "rate": 0.85,
+      "unit": "fraction",
+      "display": "204/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-a/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZA-CLASS",
+      "label": "M9 panel a, Orazem error structure, class match (series inductance and CPE as C accepted)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.95,
+      "numerator": 228,
+      "denominator": 240,
+      "rate": 0.95,
+      "unit": "fraction",
+      "display": "228/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-a/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZA-COMMIT",
+      "label": "M9 panel a, Orazem error structure, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.5833333333333334,
+      "numerator": 140,
+      "denominator": 240,
+      "rate": 0.5833333333333334,
+      "unit": "fraction",
+      "display": "140/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-a/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZA-WRONG",
+      "label": "M9 panel a, Orazem error structure, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.014285714285714285,
+      "numerator": 2,
+      "denominator": 140,
+      "rate": 0.014285714285714285,
+      "unit": "fraction",
+      "display": "2/140",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-a/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZB-TOP1",
+      "label": "M9 panel b, Orazem error structure, generating circuit selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.85,
+      "numerator": 204,
+      "denominator": 240,
+      "rate": 0.85,
+      "unit": "fraction",
+      "display": "204/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-b/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZB-CLASS",
+      "label": "M9 panel b, Orazem error structure, class match (series inductance and CPE as C accepted)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.85,
+      "numerator": 204,
+      "denominator": 240,
+      "rate": 0.85,
+      "unit": "fraction",
+      "display": "204/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-b/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZB-COMMIT",
+      "label": "M9 panel b, Orazem error structure, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4583333333333333,
+      "numerator": 110,
+      "denominator": 240,
+      "rate": 0.4583333333333333,
+      "unit": "fraction",
+      "display": "110/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-b/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZB-WRONG",
+      "label": "M9 panel b, Orazem error structure, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.02727272727272727,
+      "numerator": 3,
+      "denominator": 110,
+      "rate": 0.02727272727272727,
+      "unit": "fraction",
+      "display": "3/110",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-b/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCA-TOP1",
+      "label": "M9 panel a, Orazem error structure through the laboratory chain, generating circuit selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.10833333333333334,
+      "numerator": 26,
+      "denominator": 240,
+      "rate": 0.10833333333333334,
+      "unit": "fraction",
+      "display": "26/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-a/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCA-CLASS",
+      "label": "M9 panel a, Orazem error structure through the laboratory chain, class match (series inductance and CPE as C accepted)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.6,
+      "numerator": 144,
+      "denominator": 240,
+      "rate": 0.6,
+      "unit": "fraction",
+      "display": "144/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-a/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCA-COMMIT",
+      "label": "M9 panel a, Orazem error structure through the laboratory chain, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.45,
+      "numerator": 108,
+      "denominator": 240,
+      "rate": 0.45,
+      "unit": "fraction",
+      "display": "108/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-a/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCA-WRONG",
+      "label": "M9 panel a, Orazem error structure through the laboratory chain, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.17592592592592593,
+      "numerator": 19,
+      "denominator": 108,
+      "rate": 0.17592592592592593,
+      "unit": "fraction",
+      "display": "19/108",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-a/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCB-TOP1",
+      "label": "M9 panel b, Orazem error structure through the laboratory chain, generating circuit selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.10833333333333334,
+      "numerator": 26,
+      "denominator": 240,
+      "rate": 0.10833333333333334,
+      "unit": "fraction",
+      "display": "26/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-b/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCB-CLASS",
+      "label": "M9 panel b, Orazem error structure through the laboratory chain, class match (series inductance and CPE as C accepted)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.38333333333333336,
+      "numerator": 92,
+      "denominator": 240,
+      "rate": 0.38333333333333336,
+      "unit": "fraction",
+      "display": "92/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-b/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCB-COMMIT",
+      "label": "M9 panel b, Orazem error structure through the laboratory chain, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4708333333333333,
+      "numerator": 113,
+      "denominator": 240,
+      "rate": 0.4708333333333333,
+      "unit": "fraction",
+      "display": "113/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-b/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZCB-WRONG",
+      "label": "M9 panel b, Orazem error structure through the laboratory chain, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4336283185840708,
+      "numerator": 49,
+      "denominator": 113,
+      "rate": 0.4336283185840708,
+      "unit": "fraction",
+      "display": "49/113",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/orazem-chain-b/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRA-TOP1",
+      "label": "M9 panel a, through the laboratory chain, noise-floor accuracy rule, generating circuit selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.3125,
+      "numerator": 75,
+      "denominator": 240,
+      "rate": 0.3125,
+      "unit": "fraction",
+      "display": "75/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-a/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRA-CLASS",
+      "label": "M9 panel a, through the laboratory chain, noise-floor accuracy rule, class match (series inductance and CPE as C accepted)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.675,
+      "numerator": 162,
+      "denominator": 240,
+      "rate": 0.675,
+      "unit": "fraction",
+      "display": "162/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-a/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRA-COMMIT",
+      "label": "M9 panel a, through the laboratory chain, noise-floor accuracy rule, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7,
+      "numerator": 168,
+      "denominator": 240,
+      "rate": 0.7,
+      "unit": "fraction",
+      "display": "168/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-a/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRA-WRONG",
+      "label": "M9 panel a, through the laboratory chain, noise-floor accuracy rule, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.22023809523809523,
+      "numerator": 37,
+      "denominator": 168,
+      "rate": 0.22023809523809523,
+      "unit": "fraction",
+      "display": "37/168",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-a/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRB-TOP1",
+      "label": "M9 panel b, through the laboratory chain, noise-floor accuracy rule, generating circuit selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.2708333333333333,
+      "numerator": 65,
+      "denominator": 240,
+      "rate": 0.2708333333333333,
+      "unit": "fraction",
+      "display": "65/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-b/exact"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRB-CLASS",
+      "label": "M9 panel b, through the laboratory chain, noise-floor accuracy rule, class match (series inductance and CPE as C accepted)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.5083333333333333,
+      "numerator": 122,
+      "denominator": 240,
+      "rate": 0.5083333333333333,
+      "unit": "fraction",
+      "display": "122/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-b/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRB-COMMIT",
+      "label": "M9 panel b, through the laboratory chain, noise-floor accuracy rule, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.75,
+      "numerator": 180,
+      "denominator": 240,
+      "rate": 0.75,
+      "unit": "fraction",
+      "display": "180/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-b/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-OZRB-WRONG",
+      "label": "M9 panel b, through the laboratory chain, noise-floor accuracy rule, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4722222222222222,
+      "numerator": 85,
+      "denominator": 180,
+      "rate": 0.4722222222222222,
+      "unit": "fraction",
+      "display": "85/180",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/chain-rule-b/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-PROPA-COMMIT",
+      "label": "M9 panel a, proportional noise, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.5625,
+      "numerator": 135,
+      "denominator": 240,
+      "rate": 0.5625,
+      "unit": "fraction",
+      "display": "135/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/proportional-a/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-PROPA-WRONG",
+      "label": "M9 panel a, proportional noise, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 135,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/135",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/proportional-a/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-PROPB-COMMIT",
+      "label": "M9 panel b, proportional noise, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.525,
+      "numerator": 126,
+      "denominator": 240,
+      "rate": 0.525,
+      "unit": "fraction",
+      "display": "126/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/proportional-b/committed"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-M9-PROPB-WRONG",
+      "label": "M9 panel b, proportional noise, commitments to a wrong class",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.015873015873015872,
+      "numerator": 2,
+      "denominator": 126,
+      "rate": 0.015873015873015872,
+      "unit": "fraction",
+      "display": "2/126",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/m9n/proportional-b/wrong_commitment"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": []
+    },
+    {
+      "id": "R-RES-N-RESERVED",
+      "label": "Reserved spectra of the measured datasets with a control (stratified analysis)",
+      "kind": "count",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 709,
+      "unit": "count",
+      "display": "709",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/strat_n/reserved"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RES-N-CONTROL",
+      "label": "Control spectra of the measured datasets (stratified analysis)",
+      "kind": "count",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 750,
+      "unit": "count",
+      "display": "750",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/strat_n/control"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RES-STATES-MH",
+      "label": "Reserved minus control selection states, Mantel–Haenszel over datasets",
+      "kind": "shift",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0119,
+      "ci95": {
+        "low": -0.022,
+        "high": 0.0458
+      },
+      "unit": "fraction",
+      "display": "+1.2 pp",
+      "display_ci": "+1.2 pp (95 % CI −2.2 to +4.6)",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/strat/R2_selection_state/mantel_haenszel"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RES-STATES-BOOT",
+      "label": "Reserved minus control selection states, bootstrap over datasets",
+      "kind": "shift",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0079,
+      "ci95": {
+        "low": -0.066,
+        "high": 0.0876
+      },
+      "unit": "fraction",
+      "display": "+0.8 pp",
+      "display_ci": "+0.8 pp (95 % CI −6.6 to +8.8)",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/strat/R2_selection_state/dataset_bootstrap"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RES-COVERAGE-MH",
+      "label": "Reserved minus control coverage, Mantel–Haenszel over datasets",
+      "kind": "shift",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": -0.0139,
+      "ci95": {
+        "low": -0.0334,
+        "high": 0.0055
+      },
+      "unit": "fraction",
+      "display": "−1.4 pp",
+      "display_ci": "−1.4 pp (95 % CI −3.3 to +0.5)",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/strat/R1_coverage/mantel_haenszel"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RES-COVERAGE-BOOT",
+      "label": "Reserved minus control coverage, bootstrap over datasets",
+      "kind": "shift",
+      "scope": "prospective",
+      "status": "certified",
+      "notes": "",
+      "value": -0.0085,
+      "ci95": {
+        "low": -0.0345,
+        "high": 0.0212
+      },
+      "unit": "fraction",
+      "display": "−0.9 pp",
+      "display_ci": "−0.9 pp (95 % CI −3.5 to +2.1)",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/strat/R1_coverage/dataset_bootstrap"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1R-ENGINE",
+      "label": "E1, EIS-Infer, reduced form up to a response-equivalent form",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9875,
+      "numerator": 79,
+      "denominator": 80,
+      "rate": 0.9875,
+      "unit": "fraction",
+      "display": "79/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/e1r/engine/reduced_equivalent"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1R-AUTOEIS",
+      "label": "E1, AutoEIS documented, reduced form up to a response-equivalent form",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.05,
+      "numerator": 4,
+      "denominator": 80,
+      "rate": 0.05,
+      "unit": "fraction",
+      "display": "4/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/e1r/autoeis_documented/reduced_equivalent"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1R-ENGINE-C",
+      "label": "E1, EIS-Infer, reduced form, CPE read as a capacitor in both circuits",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 80,
+      "denominator": 80,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "80/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/e1r/engine/reduced_cpe_as_c"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-E1R-AUTOEIS-C",
+      "label": "E1, AutoEIS documented, reduced form, CPE read as a capacitor in both circuits",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0875,
+      "numerator": 7,
+      "denominator": 80,
+      "rate": 0.0875,
+      "unit": "fraction",
+      "display": "7/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/e1r/autoeis_documented/reduced_cpe_as_c"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AB-LIST-PLAIN",
+      "label": "E1 ablation, fixed list of 29 circuits, engine optimizer, plain AICc, exact",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.875,
+      "numerator": 70,
+      "denominator": 80,
+      "rate": 0.875,
+      "unit": "fraction",
+      "display": "70/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/ab/list-plain"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AB-LIST-PARS",
+      "label": "E1 ablation, fixed list, parsimony rule, no correlation factor, exact",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.975,
+      "numerator": 78,
+      "denominator": 80,
+      "rate": 0.975,
+      "unit": "fraction",
+      "display": "78/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/ab/list-parsimony"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AB-LIST-DEFAULT",
+      "label": "E1 ablation, fixed list, default ranking, exact",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.975,
+      "numerator": 78,
+      "denominator": 80,
+      "rate": 0.975,
+      "unit": "fraction",
+      "display": "78/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/ab/list-default"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-AB-LIB-PLAIN",
+      "label": "E1 ablation, full candidate generation, plain AICc, exact",
+      "kind": "fraction",
+      "scope": "external comparison",
+      "status": "certified",
+      "notes": "",
+      "value": 0.7875,
+      "numerator": 63,
+      "denominator": 80,
+      "rate": 0.7875,
+      "unit": "fraction",
+      "display": "63/80",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/ab/library-plain"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-S3-CLASS",
+      "label": "S3, in-library consistent spectra, class match of the dummy cells",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8,
+      "numerator": 160,
+      "denominator": 200,
+      "rate": 0.8,
+      "unit": "fraction",
+      "display": "160/200",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/syn/S3/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-M9A-CLASS",
+      "label": "M9 panel a, class match of the dummy cells",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.975,
+      "numerator": 234,
+      "denominator": 240,
+      "rate": 0.975,
+      "unit": "fraction",
+      "display": "234/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/syn/M9A/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-M9B-CLASS",
+      "label": "M9 panel b, class match of the dummy cells",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8833333333333333,
+      "numerator": 212,
+      "denominator": 240,
+      "rate": 0.8833333333333333,
+      "unit": "fraction",
+      "display": "212/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/syn/M9B/class"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-M9A-TOP5",
+      "label": "M9 panel a, generating circuit among the five best",
+      "kind": "rate",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9,
+      "numerator": 216,
+      "denominator": 240,
+      "rate": 0.9,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.8555203944401756,
+        "high": 0.9318764696065774
+      },
+      "display": "90.0 % (216/240)",
+      "display_ci": "90.0 % (216/240); 95 % CI 85.6–93.2",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/syn/M9A/top5"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-M9B-TOP5",
+      "label": "M9 panel b, generating circuit among the five best",
+      "kind": "rate",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9708333333333333,
+      "numerator": 233,
+      "denominator": 240,
+      "rate": 0.9708333333333333,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.9410304560608658,
+        "high": 0.9858012693274998
+      },
+      "display": "97.1 % (233/240)",
+      "display_ci": "97.1 % (233/240); 95 % CI 94.1–98.6",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/syn/M9B/top5"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
+    },
+    {
+      "id": "R-M9A-FITTED",
+      "label": "M9 panel a, generating circuit among the fitted candidates",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9,
+      "numerator": 216,
+      "denominator": 240,
+      "rate": 0.9,
+      "unit": "fraction",
+      "display": "216/240",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/syn/M9A/fitted"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-ST3-CONSENSUS",
+      "label": "ST3, seed-42 commitments kept by a majority consensus over six seeds",
+      "kind": "fraction",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.9166666666666666,
+      "numerator": 11,
+      "denominator": 12,
+      "rate": 0.9166666666666666,
+      "unit": "fraction",
+      "display": "11/12",
+      "source": {
+        "files": [
+          "paper/evidence/test-7/strict.json",
+          "paper/evidence/calibration/fixture-floor.json",
+          "paper/evidence/engine/cpe-exponent.json",
+          "paper/evidence/engine/cluster-counts.json",
+          "paper/evidence/reserved-e3/stratified.json",
+          "paper/evidence/engine/e1_reduced.json",
+          "paper/evidence/engine/e1_ablation.json",
+          "paper/evidence/engine/synthetic-metrics.json",
+          "paper/evidence/engine/commitment-stability.json",
+          "paper/evidence/engine/s3_extrapolation.json",
+          "paper/evidence/engine/m9_noise.json"
+        ],
+        "json_pointers": [
+          "/review/cons"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
       ]
     }
   ],

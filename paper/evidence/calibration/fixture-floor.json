@@ -1,0 +1,826 @@
+{
+ "arms": {
+  "S1": {
+   "fixture": "paper/evidence/calibration/fixture.json",
+   "chain_floor": 0.0586446332911269,
+   "n": 33,
+   "class": 28,
+   "false_certainty": 0,
+   "committed": 6,
+   "rows": [
+    {
+     "id": "n1_1",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "n1_2",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "n1_3",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S1_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "parameters_not_identifiable",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S2_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S3_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S1_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S2_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S3_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_1",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_2",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_3",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_1",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_2",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_3",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S1_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S2_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+     "state": "topology_dependent",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S3_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "topology_dependent",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    }
+   ]
+  },
+  "S2": {
+   "fixture": "paper/evidence/calibration/replicate-S2/fixture.json",
+   "chain_floor": 0.07203965812289927,
+   "n": 33,
+   "class": 27,
+   "false_certainty": 0,
+   "committed": 6,
+   "rows": [
+    {
+     "id": "n1_1",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "n1_2",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "n1_3",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S1_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(CPE1,R1-G1)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S2_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S3_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(CPE1,R1-G1)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S1_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S2_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S3_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_1",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_2",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_3",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_1",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_2",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_3",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S1_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S2_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(CPE1,R1-G1)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S3_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "topology_dependent",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    }
+   ]
+  },
+  "S3": {
+   "fixture": "paper/evidence/calibration/replicate-S3/fixture.json",
+   "chain_floor": 0.05435464487292641,
+   "n": 33,
+   "class": 27,
+   "false_certainty": 0,
+   "committed": 6,
+   "rows": [
+    {
+     "id": "n1_1",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "n1_2",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "n1_3",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S1_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S2_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_1_S3_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "topology_dependent",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S1_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S2_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N1_2_S3_14-Pot_Z",
+     "built": "R0-C1",
+     "selected": "R0-C1",
+     "state": "ambiguous_selection",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_1",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "parameters_not_identifiable",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_2",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N2_3",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "topology_dependent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_1",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_2",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N3_3",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N4_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S1_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S2_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+     "state": "topology_dependent",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N5_S3_14-Pot_Z",
+     "built": "p(R1,C1)",
+     "selected": "L0-R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)",
+     "state": "parameters_not_identifiable",
+     "class": false,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N6_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N7_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N8_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)",
+     "selected": "R0-p(R1,C1)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S1_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S2_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    },
+    {
+     "id": "N9_S3_14-Pot_Z",
+     "built": "R0-p(R1,C1)-p(R2,C2)",
+     "selected": "R0-p(R1,C1)-p(R2,C2)",
+     "state": "predictively_equivalent",
+     "class": true,
+     "false_certainty": false
+    }
+   ]
+  }
+ }
+}
