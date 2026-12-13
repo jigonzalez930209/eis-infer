@@ -1,0 +1,16 @@
+{
+ "test": "9",
+ "stage": "freeze",
+ "engine_commit": "be536a4",
+ "binary_sha256": "b6ed5638259e4a38f84e203d986231e0e45a1da0652c4c8da2d9e574b79a7c1a",
+ "files": {
+  "paper/protocols/test-9/PROTOCOL.md": "3b14d2ebff846dc30cd7381f65ed56641282bb5efac6da6b2fa078afc48f9d7c",
+  "paper/protocols/test-9/source-sha256.txt": "695f632aa056cd5400e226e4b5ff9cc31963ba03e8f8f74bc80f7c37fffcd49c",
+  "scripts/test9/import_ferri.py": "b684b7f70aad954cce7435613c763d014558318c3b65c7ccdd245defeca71328",
+  "scripts/test9/ferri.py": "b304bc4c3506d323abd473aede643313d8deaeece8e528c9410ff68493f90070",
+  "scripts/paper/accuracy_window.py": "cceba81c7cfa4b611f5459e2053e269fa20223a05d394a2c32095540a92e93c5",
+  "scripts/test6/import_teq4z.py": "de8e0c2346587ecc10fba3b823d03645d65cb50cee35381376f4a2460d606d22",
+  "datasets/banks/ferri-lab-test9/truth.csv": "c295e8140e2b72ab63d5b76ef979f2d6914972eacd7789594617ebdaed2108a1",
+  "datasets/banks/ferri-lab-test9/spectra.sha256": "416bacd03563a481684b9b2f98ef4e21865d4e8469ce8e8ffdac46080f704a46"
+ }
+}
