@@ -1,0 +1,21 @@
+{
+ "test": "9",
+ "stage": "opened",
+ "opened_on": "2026-12-13",
+ "freeze_commit": "fe4364b",
+ "binary_sha256": "b6ed5638259e4a38f84e203d986231e0e45a1da0652c4c8da2d9e574b79a7c1a",
+ "result": {
+  "path": "paper/evidence/test-9/result.json",
+  "sha256": "34c4b4c5cbe155a8f7013baed0c8ebdf5e16e39625ae440a7f4782d6c42ec907"
+ },
+ "default": {
+  "passed": false,
+  "pass": {
+   "T1": false,
+   "T2": true,
+   "T3": false,
+   "T4": false,
+   "T5": false
+  }
+ }
+}

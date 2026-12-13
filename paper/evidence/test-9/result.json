@@ -1,0 +1,2003 @@
+{
+ "protocol": "paper/protocols/test-9/PROTOCOL.md",
+ "binary_sha256": "b6ed5638259e4a38f84e203d986231e0e45a1da0652c4c8da2d9e574b79a7c1a",
+ "rule": {
+  "factor": 3.0,
+  "minimum": 0.01
+ },
+ "gates": {
+  "T1_min": 15,
+  "T2_max": 1,
+  "T4_slope": [
+   -1.5,
+   -0.5
+  ],
+  "T4_min_series": 3,
+  "T5_ratio": [
+   7.03125,
+   28.125
+  ],
+  "T5_min_pairs": 2
+ },
+ "n": 29,
+ "default": {
+  "F": 18,
+  "B": 2,
+  "T1": {
+   "k": 6,
+   "n": 18
+  },
+  "T2": {
+   "wrong": 0,
+   "n": 20,
+   "ids": []
+  },
+  "T3": {
+   "k": 1,
+   "n": 2
+  },
+  "T4": {
+   "series": {
+    "Au@110": {
+     "concentrations": [
+      5,
+      10,
+      15,
+      20
+     ],
+     "points": [
+      [
+       15,
+       5278.442247932096
+      ]
+     ],
+     "slope": null
+    },
+    "Au@135": {
+     "concentrations": [
+      10,
+      15,
+      20
+     ],
+     "points": [],
+     "slope": null
+    },
+    "Au@140": {
+     "concentrations": [
+      1
+     ],
+     "points": [
+      [
+       1,
+       7216.7300471731605
+      ]
+     ],
+     "slope": null
+    },
+    "GC@110": {
+     "concentrations": [
+      1,
+      5,
+      10,
+      15,
+      20
+     ],
+     "points": [
+      [
+       1,
+       2772.3575550650194
+      ],
+      [
+       5,
+       729.8127449839757
+      ],
+      [
+       15,
+       255.08784090811398
+      ]
+     ],
+     "slope": -0.877197603934857
+    },
+    "GC@170": {
+     "concentrations": [
+      1,
+      5,
+      10,
+      15,
+      20
+     ],
+     "points": [
+      [
+       1,
+       1564.3362306323904
+      ]
+     ],
+     "slope": null
+    }
+   },
+   "evaluable": 1
+  },
+  "T5": {
+   "pairs": {
+    "5mM@110": null,
+    "10mM@110": null,
+    "15mM@110": 20.692645439864226,
+    "20mM@110": null
+   },
+   "evaluable": 1,
+   "geometric_mean": 20.692645439864226,
+   "expected": 14.0625
+  },
+  "committed": 0,
+  "diffusion_top5": 15,
+  "pass": {
+   "T1": false,
+   "T2": true,
+   "T3": false,
+   "T4": false,
+   "T5": false
+  },
+  "passed": false
+ },
+ "secondary": {
+  "rule": {
+   "F": 18,
+   "B": 2,
+   "T1": {
+    "k": 9,
+    "n": 18
+   },
+   "T2": {
+    "wrong": 1,
+    "n": 20,
+    "ids": [
+     "Au-10mM-110mV"
+    ]
+   },
+   "T3": {
+    "k": 1,
+    "n": 2
+   },
+   "T4": {
+    "series": {
+     "Au@110": {
+      "concentrations": [
+       5,
+       10,
+       15,
+       20
+      ],
+      "points": [
+       [
+        5,
+        16060.98718275422
+       ],
+       [
+        15,
+        5769.545831665355
+       ]
+      ],
+      "slope": null
+     },
+     "Au@135": {
+      "concentrations": [
+       10,
+       15,
+       20
+      ],
+      "points": [
+       [
+        10,
+        6391.34909469163
+       ],
+       [
+        15,
+        4406.438871157853
+       ],
+       [
+        20,
+        3474.525231935534
+       ]
+      ],
+      "slope": -0.881789607144438
+     },
+     "Au@140": {
+      "concentrations": [
+       1
+      ],
+      "points": [],
+      "slope": null
+     },
+     "GC@110": {
+      "concentrations": [
+       1,
+       5,
+       10,
+       15,
+       20
+      ],
+      "points": [
+       [
+        1,
+        2572.989661548166
+       ],
+       [
+        10,
+        387.2042869757716
+       ],
+       [
+        15,
+        255.08784090811398
+       ],
+       [
+        20,
+        215.29809461534387
+       ]
+      ],
+      "slope": -0.8360992443472796
+     },
+     "GC@170": {
+      "concentrations": [
+       1,
+       5,
+       10,
+       15,
+       20
+      ],
+      "points": [],
+      "slope": null
+     }
+    },
+    "evaluable": 2
+   },
+   "T5": {
+    "pairs": {
+     "5mM@110": null,
+     "10mM@110": null,
+     "15mM@110": 22.6178786535875,
+     "20mM@110": null
+    },
+    "evaluable": 1,
+    "geometric_mean": 22.617878653587496,
+    "expected": 14.0625
+   },
+   "committed": 1,
+   "diffusion_top5": 16,
+   "pass": {
+    "T1": false,
+    "T2": true,
+    "T3": false,
+    "T4": false,
+    "T5": false
+   },
+   "passed": false
+  },
+  "oldRE_default": {
+   "F": 8,
+   "B": 1,
+   "T1": {
+    "k": 2,
+    "n": 8
+   },
+   "T2": {
+    "wrong": 0,
+    "n": 9,
+    "ids": []
+   },
+   "T3": {
+    "k": 1,
+    "n": 1
+   },
+   "T4": {
+    "series": {
+     "GC-oldRE@110": {
+      "concentrations": [
+       10
+      ],
+      "points": [],
+      "slope": null
+     },
+     "GC-oldRE@125": {
+      "concentrations": [
+       10,
+       15
+      ],
+      "points": [
+       [
+        10,
+        136.8386096073071
+       ]
+      ],
+      "slope": null
+     },
+     "GC-oldRE@145": {
+      "concentrations": [
+       10,
+       15
+      ],
+      "points": [
+       [
+        10,
+        211.21895736612646
+       ]
+      ],
+      "slope": null
+     },
+     "GC-oldRE@175": {
+      "concentrations": [
+       1,
+       5,
+       20
+      ],
+      "points": [],
+      "slope": null
+     }
+    },
+    "evaluable": 0
+   },
+   "T5": {
+    "pairs": {},
+    "evaluable": 0,
+    "geometric_mean": null,
+    "expected": 14.0625
+   },
+   "committed": 0,
+   "diffusion_top5": 8,
+   "pass": {
+    "T1": false,
+    "T2": true,
+    "T3": true,
+    "T4": false,
+    "T5": false
+   },
+   "passed": false
+  },
+  "oldRE_rule": {
+   "F": 8,
+   "B": 1,
+   "T1": {
+    "k": 2,
+    "n": 8
+   },
+   "T2": {
+    "wrong": 0,
+    "n": 9,
+    "ids": []
+   },
+   "T3": {
+    "k": 1,
+    "n": 1
+   },
+   "T4": {
+    "series": {
+     "GC-oldRE@110": {
+      "concentrations": [
+       10
+      ],
+      "points": [],
+      "slope": null
+     },
+     "GC-oldRE@125": {
+      "concentrations": [
+       10,
+       15
+      ],
+      "points": [
+       [
+        10,
+        136.8386096073071
+       ],
+       [
+        15,
+        195.26195997868362
+       ]
+      ],
+      "slope": null
+     },
+     "GC-oldRE@145": {
+      "concentrations": [
+       10,
+       15
+      ],
+      "points": [],
+      "slope": null
+     },
+     "GC-oldRE@175": {
+      "concentrations": [
+       1,
+       5,
+       20
+      ],
+      "points": [],
+      "slope": null
+     }
+    },
+    "evaluable": 0
+   },
+   "T5": {
+    "pairs": {},
+    "evaluable": 0,
+    "geometric_mean": null,
+    "expected": 14.0625
+   },
+   "committed": 0,
+   "diffusion_top5": 7,
+   "pass": {
+    "T1": false,
+    "T2": true,
+    "T3": true,
+    "T4": false,
+    "T5": false
+   },
+   "passed": false
+  }
+ },
+ "rows": [
+  {
+   "id": "GC-0mM-170mV",
+   "file": "datasets/20261210/GC/0mM.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 0,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(CPE1,R1-p(C1,R2-CPE3))",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 70.47405356287612,
+     "CPE1.Q": 1.1744877971854647e-06,
+     "CPE1.n": 0.9407628005309312,
+     "R1": 120.08243678723669,
+     "C1": 3.12688833525154e-07,
+     "R2": 4143.509376787274,
+     "CPE3.Q": 4.371465274639111e-06,
+     "CPE3.n": 0.47836331297840956
+    },
+    "relative_rmse": 0.02395455019735712,
+    "linkk_rms": 0.018815710865366236,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.05644713259609871,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 92136.93712918971,
+    "parameters": {
+     "R0": 72.4893746527146,
+     "CPE1.Q": 2.0818826726909783e-06,
+     "CPE1.n": 0.9128129203177638,
+     "R1": 41719.19470173222,
+     "W1": 163308.4690252717
+    },
+    "relative_rmse": 0.03369360044270432,
+    "linkk_rms": 0.018815710865366236,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-10mM-110mV",
+   "file": "datasets/20261210/GC/10mM-110.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 10,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-CPE2",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 58.43286287252447,
+     "R1": 98.79415736105646,
+     "CPE1.Q": 2.870513429103726e-06,
+     "CPE1.n": 0.8313100344600848,
+     "CPE2.Q": 0.001036687488587749,
+     "CPE2.n": 0.48736351197139743
+    },
+    "relative_rmse": 0.007360989208193566,
+    "linkk_rms": 0.005274946817655071,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.015824840452965214,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 387.2042869757716,
+    "parameters": {
+     "R0": 59.247999188429255,
+     "CPE1.Q": 2.5954258795632906e-06,
+     "CPE1.n": 0.8279197303605276,
+     "R1": 106.41569368306442,
+     "W1": 686.3017295373309
+    },
+    "relative_rmse": 0.010795208215601045,
+    "linkk_rms": 0.005274946817655071,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-10mM-170mV",
+   "file": "datasets/20261210/GC/10mM-170.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 10,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 63.60478013038883,
+     "R1": 111.43482890762849,
+     "C1": 4.995497310396483e-07,
+     "CPE2.Q": 0.001564659837859375,
+     "CPE2.n": 0.5088146709595494
+    },
+    "relative_rmse": 0.06082600565540581,
+    "linkk_rms": 0.044091529864017154,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.13227458959205146,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 63.60478013038883,
+     "R1": 111.43482890762849,
+     "C1": 4.995497310396483e-07,
+     "CPE2.Q": 0.001564659837859375,
+     "CPE2.n": 0.5088146709595494
+    },
+    "relative_rmse": 0.06082600565540581,
+    "linkk_rms": 0.044091529864017154,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-15mM-110mV",
+   "file": "datasets/20261210/GC/15mM-110.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 15,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 255.08784090811398,
+    "parameters": {
+     "R0": 56.440008292287416,
+     "R1": 114.41702904924347,
+     "CPE1.Q": 2.5155853552358458e-06,
+     "CPE1.n": 0.8360518634901043,
+     "W1": 452.1314259367602
+    },
+    "relative_rmse": 0.009895913857524996,
+    "linkk_rms": 0.007358999694849884,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.022076999084549652,
+   "rule": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 255.08784090811398,
+    "parameters": {
+     "R0": 56.440008292287416,
+     "R1": 114.41702904924347,
+     "CPE1.Q": 2.5155853552358458e-06,
+     "CPE1.n": 0.8360518634901043,
+     "W1": 452.1314259367602
+    },
+    "relative_rmse": 0.009895913857524996,
+    "linkk_rms": 0.007358999694849884,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-15mM-170mV",
+   "file": "datasets/20261210/GC/15mM-170.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 15,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 0.0016502406433771758,
+     "R1": 207.90445675032367,
+     "C1": 3.295261597104038e-07,
+     "CPE2.Q": 0.002561234356087727,
+     "CPE2.n": 0.5555117226031115
+    },
+    "relative_rmse": 0.08919520471673971,
+    "linkk_rms": 0.04565168438225925,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.13695505314677775,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 0.0016502406433771758,
+     "R1": 207.90445675032367,
+     "C1": 3.295261597104038e-07,
+     "CPE2.Q": 0.002561234356087727,
+     "CPE2.n": 0.5555117226031115
+    },
+    "relative_rmse": 0.08919520471673971,
+    "linkk_rms": 0.04565168438225925,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-1mM-110mV",
+   "file": "datasets/20261210/GC/1mM-110.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 1,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(CPE1,R1-Wo1)",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 2772.3575550650194,
+    "parameters": {
+     "R0": 57.49715002336816,
+     "CPE1.Q": 1.365453156342799e-06,
+     "CPE1.n": 0.9077810913965613,
+     "R1": 3211.593736055726,
+     "Wo1.R": 12405.845962883823,
+     "Wo1.tau": 3.2092280077903
+    },
+    "relative_rmse": 0.03222553291164807,
+    "linkk_rms": 0.018260152687054165,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.054780458061162496,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 2572.989661548166,
+    "parameters": {
+     "R0": 57.42371727715354,
+     "CPE1.Q": 1.3873606880548985e-06,
+     "CPE1.n": 0.9061240494912662,
+     "R1": 3241.220023098279,
+     "W1": 4560.505433951127
+    },
+    "relative_rmse": 0.044703309851496884,
+    "linkk_rms": 0.018260152687054165,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-1mM-170mV",
+   "file": "datasets/20261210/GC/1mM-170.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 1,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "p(C1,CPE2-R0)-R1-W1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 1564.3362306323904,
+    "parameters": {
+     "C1": 8.796163693801875e-07,
+     "CPE2.Q": 0.000329796844458002,
+     "CPE2.n": 0.32125729233573486,
+     "R0": 1033.5480448384346,
+     "R1": 64.84070669950766,
+     "W1": 2772.7137760953997
+    },
+    "relative_rmse": 0.023284467884015243,
+    "linkk_rms": 0.010131886876567575,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.030395660629702725,
+   "rule": {
+    "selected": "p(CPE1,CPE2-R0)-R1",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "CPE1.Q": 1.4616804242318006e-06,
+     "CPE1.n": 0.9144080469784376,
+     "CPE2.Q": 0.00015157597681677933,
+     "CPE2.n": 0.4622320978322342,
+     "R0": 1544.1685500860444,
+     "R1": 70.26167649015701
+    },
+    "relative_rmse": 0.02984043526075595,
+    "linkk_rms": 0.010131886876567575,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-20mM-110mV",
+   "file": "datasets/20261210/GC/20mM-110.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 20,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1",
+    "state": "parameters_not_identifiable",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 55.115892963857114,
+     "R1": 87.56492726846068,
+     "CPE1.Q": 2.356073494914008e-06,
+     "CPE1.n": 0.8332162850738913,
+     "R2": 2.429110806458486,
+     "CPE2.Q": 0.007109001996488054,
+     "CPE2.n": 1.0,
+     "R3": 324.68223200347035,
+     "CPE3.Q": 0.011956120663122157,
+     "CPE3.n": 1.3971393674149861,
+     "G1.R": 836.296046175187,
+     "G1.tau": 2.5003259066100125
+    },
+    "relative_rmse": 0.00604981641734106,
+    "linkk_rms": 0.005067464086422446,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.015202392259267339,
+   "rule": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "predictively_equivalent",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 215.29809461534387,
+    "parameters": {
+     "R0": 55.07274543880841,
+     "R1": 87.6634971915164,
+     "CPE1.Q": 2.3936634823579294e-06,
+     "CPE1.n": 0.8317641947545916,
+     "W1": 381.6059368935864
+    },
+    "relative_rmse": 0.010358659531911497,
+    "linkk_rms": 0.005067464086422446,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-20mM-170mV",
+   "file": "datasets/20261210/GC/20mM-170.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 20,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 60.48544282224425,
+     "R1": 95.50137927666918,
+     "C1": 4.123156447714666e-07,
+     "CPE2.Q": 0.003468649653411645,
+     "CPE2.n": 0.5432624676606642
+    },
+    "relative_rmse": 0.06350839843988752,
+    "linkk_rms": 0.04503129803723866,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.135093894111716,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 60.48544282224425,
+     "R1": 95.50137927666918,
+     "C1": 4.123156447714666e-07,
+     "CPE2.Q": 0.003468649653411645,
+     "CPE2.n": 0.5432624676606642
+    },
+    "relative_rmse": 0.06350839843988752,
+    "linkk_rms": 0.04503129803723866,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-5mM-110mV",
+   "file": "datasets/20261210/GC/5mM-110.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 5,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 729.8127449839757,
+    "parameters": {
+     "R0": 59.37234088445284,
+     "R1": 163.6858876144982,
+     "CPE1.Q": 2.4773209701003743e-06,
+     "CPE1.n": 0.8611717855793942,
+     "W1": 1293.559410286773
+    },
+    "relative_rmse": 0.016294459379266362,
+    "linkk_rms": 0.01432287324061716,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.04296861972185148,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 61.933763144724686,
+     "R1": 139.0178236818869,
+     "C1": 6.892481191429227e-07,
+     "CPE2.Q": 0.0005504743377519998,
+     "CPE2.n": 0.4770855638226813
+    },
+    "relative_rmse": 0.036022007641690015,
+    "linkk_rms": 0.01432287324061716,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-5mM-170mV",
+   "file": "datasets/20261210/GC/5mM-170.teq4Z",
+   "electrode": "GC",
+   "diameter_mm": "3.0",
+   "concentration_mM": 5,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "",
+    "state": "data_invalid",
+    "status": "Rejected",
+    "reason": "best candidate 'rc_blocking' has non-identifiable parameters",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {},
+    "relative_rmse": null,
+    "linkk_rms": 0.044172778011631185,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.13251833403489355,
+   "rule": {
+    "selected": "",
+    "state": "data_invalid",
+    "status": "Rejected",
+    "reason": "best candidate 'randles_classic_w[CPE1->C]' has non-identifiable parameters",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {},
+    "relative_rmse": null,
+    "linkk_rms": 0.044172778011631185,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "Au-0mM-170mV",
+   "file": "datasets/20261210/11au/0mM.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 0,
+   "potential_mV": 170,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 68290.46916323043,
+    "parameters": {
+     "R0": 632.8280770918258,
+     "CPE1.Q": 3.14440983002246e-07,
+     "CPE1.n": 0.8721869986316385,
+     "R1": 1018616.3039526098,
+     "W1": 121041.70504851214
+    },
+    "relative_rmse": 0.03594054182070343,
+    "linkk_rms": 0.02400394654860619,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.07201183964581857,
+   "rule": {
+    "selected": "R0-p(R1,CPE1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 628.7689821727665,
+     "R1": 1140263.3486745507,
+     "CPE1.Q": 3.308618803002669e-07,
+     "CPE1.n": 0.8651543888659156
+    },
+    "relative_rmse": 0.04460309438840497,
+    "linkk_rms": 0.02400394654860619,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "Au-10mM-110mV",
+   "file": "datasets/20261210/11au/10mM-110mV.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 10,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+    "state": "parameters_not_identifiable",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R1": 461.5301871910133,
+     "CPE1.Q": 1.817708443340234e-08,
+     "CPE1.n": 0.632327646660585,
+     "R2": 9865.966573773116,
+     "CPE2.Q": 3.2643470054002093e-07,
+     "CPE2.n": 0.8990458315523202,
+     "R3": 3155.9430255909488,
+     "CPE3.Q": 3.0458510377032705e-05,
+     "CPE3.n": 0.7034508740597032,
+     "R4": 101258.35572834675,
+     "CPE4.Q": 4.646859209668926e-05,
+     "CPE4.n": 0.599634632623778
+    },
+    "relative_rmse": 0.007202051348907126,
+    "linkk_rms": 0.005055169105282897,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.015165507315848691,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-p(R2,CPE2))",
+    "state": "stable_selection",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": true,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 463.84149212040074,
+     "CPE1.Q": 3.43459638992897e-07,
+     "CPE1.n": 0.8746541316376698,
+     "R1": 11132.190617003534,
+     "R2": 149209.0593734045,
+     "CPE2.Q": 4.40305041097351e-05,
+     "CPE2.n": 0.5242649143099931
+    },
+    "relative_rmse": 0.014699561056940251,
+    "linkk_rms": 0.005055169105282897,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-10mM-135mV",
+   "file": "datasets/20261210/11au/10mM-135mV.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 10,
+   "potential_mV": 135,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 463.6272130158658,
+     "R1": 7674.096782229544,
+     "CPE1.Q": 3.4743242342371625e-07,
+     "CPE1.n": 0.8984331017233903,
+     "R2": 101925.82238750976,
+     "CPE2.Q": 5.287782901851764e-05,
+     "CPE2.n": 0.5086197302212372
+    },
+    "relative_rmse": 0.013836773020696387,
+    "linkk_rms": 0.009349389950870465,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.028048169852611396,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 6391.34909469163,
+    "parameters": {
+     "R0": 486.76662242983264,
+     "CPE1.Q": 3.850189832684082e-07,
+     "CPE1.n": 0.8642776536348042,
+     "R1": 8558.254149675084,
+     "W1": 11328.371315367662
+    },
+    "relative_rmse": 0.023741961088560685,
+    "linkk_rms": 0.009349389950870465,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-15mM-110mV",
+   "file": "datasets/20261210/11au/15mM-110mV.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 15,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-W1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 5278.442247932096,
+    "parameters": {
+     "R0": 398.26389851749457,
+     "R1": 7650.96258865876,
+     "CPE1.Q": 3.346659714001674e-07,
+     "CPE1.n": 0.9143481811478885,
+     "R2": 2523.4176346240156,
+     "CPE2.Q": 9.502724960870016e-05,
+     "CPE2.n": 0.5999002137874941,
+     "W1": 9355.79528912961
+    },
+    "relative_rmse": 0.014514601297277637,
+    "linkk_rms": 0.009331284406829768,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.027993853220489306,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 5769.545831665355,
+    "parameters": {
+     "R0": 419.09268197601466,
+     "CPE1.Q": 3.972511785004338e-07,
+     "CPE1.n": 0.8705137705284713,
+     "R1": 8860.651093845092,
+     "W1": 10226.253727311125
+    },
+    "relative_rmse": 0.023292011107250744,
+    "linkk_rms": 0.009331284406829768,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-15mM-135mV",
+   "file": "datasets/20261210/11au/15mM135.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 15,
+   "potential_mV": 135,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-p(R2,CPE2)",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 416.4191076297741,
+     "R1": 5904.9803311361175,
+     "CPE1.Q": 3.7228414576393626e-07,
+     "CPE1.n": 0.8972494290339047,
+     "R2": 131525.92949907118,
+     "CPE2.Q": 8.104813686536462e-05,
+     "CPE2.n": 0.4736893558074079
+    },
+    "relative_rmse": 0.012308139672023951,
+    "linkk_rms": 0.00846863247244487,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.025405897417334608,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 4406.438871157853,
+    "parameters": {
+     "R0": 439.7840111826894,
+     "CPE1.Q": 4.315930100643776e-07,
+     "CPE1.n": 0.8589938942421435,
+     "R1": 6649.28046567344,
+     "W1": 7810.209545963491
+    },
+    "relative_rmse": 0.021576721455269007,
+    "linkk_rms": 0.00846863247244487,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-1mM-140mV",
+   "file": "datasets/20261210/11au/1mM.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 1,
+   "potential_mV": 140,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(CPE1,R1-p(R2,CPE2))-W1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 7216.7300471731605,
+    "parameters": {
+     "R0": 574.3310170405362,
+     "CPE1.Q": 2.4158358949043855e-07,
+     "CPE1.n": 0.919801175008673,
+     "R1": 25557.614306984196,
+     "R2": 713554.5576251084,
+     "CPE2.Q": 7.085644188423475e-06,
+     "CPE2.n": 0.4850831101833304,
+     "W1": 12791.320963057615
+    },
+    "relative_rmse": 0.009755418045823914,
+    "linkk_rms": 0.008256815028783915,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.024770445086351747,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-G1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 597.3901652179283,
+     "CPE1.Q": 3.189754147605028e-07,
+     "CPE1.n": 0.8710426134318523,
+     "R1": 33509.21380496361,
+     "G1.R": 304228.8574555812,
+     "G1.tau": 4.600719889424549
+    },
+    "relative_rmse": 0.017996621311586736,
+    "linkk_rms": 0.008256815028783915,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-20mM-110mV",
+   "file": "datasets/20261210/11au/20mM-110mV.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 20,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(CPE1,R1-G1)",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 377.0415839839744,
+     "CPE1.Q": 3.823015378223757e-07,
+     "CPE1.n": 0.8637342689405466,
+     "R1": 7560.858871579247,
+     "G1.R": 32975.17280181186,
+     "G1.tau": 5.998061686524253
+    },
+    "relative_rmse": 0.02125559147476133,
+    "linkk_rms": 0.01528620052008269,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.04585860156024807,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 310.08601700944723,
+     "R1": 5786.975283293829,
+     "C1": 1.7080690701464238e-07,
+     "CPE2.Q": 6.834301976725773e-05,
+     "CPE2.n": 0.4081357947294596
+    },
+    "relative_rmse": 0.04479316698151385,
+    "linkk_rms": 0.01528620052008269,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-20mM-135mV",
+   "file": "datasets/20261210/11au/20mM135.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 20,
+   "potential_mV": 135,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-CPE2",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 374.13132999066124,
+     "R1": 5149.313367024656,
+     "CPE1.Q": 3.6079322371318934e-07,
+     "CPE1.n": 0.9041146915196346,
+     "CPE2.Q": 0.0001091137976719873,
+     "CPE2.n": 0.4378625504267376
+    },
+    "relative_rmse": 0.013629698579915717,
+    "linkk_rms": 0.010072259187390197,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.03021677756217059,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 3474.525231935534,
+    "parameters": {
+     "R0": 402.24186441938514,
+     "CPE1.Q": 4.4471135600280623e-07,
+     "CPE1.n": 0.8581289798164636,
+     "R1": 5876.2089887984175,
+     "W1": 6158.435627412518
+    },
+    "relative_rmse": 0.02256105041446754,
+    "linkk_rms": 0.010072259187390197,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "Au-5mM-110mV",
+   "file": "datasets/20261210/11au/5mM.teq4Z",
+   "electrode": "Au",
+   "diameter_mm": "0.8",
+   "concentration_mM": 5,
+   "potential_mV": 110,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "main",
+   "default": {
+    "selected": "R0-p(CPE1,R1-G1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 537.5334831810668,
+     "CPE1.Q": 3.2133445192203933e-07,
+     "CPE1.n": 0.8734414021426291,
+     "R1": 22701.373101112244,
+     "G1.R": 103380.83100660701,
+     "G1.tau": 6.318789932556377
+    },
+    "relative_rmse": 0.01853950263319207,
+    "linkk_rms": 0.00985925122235143,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.029577753667054292,
+   "rule": {
+    "selected": "R0-p(CPE1,R1-W1)",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 16060.98718275422,
+    "parameters": {
+     "R0": 536.493849947572,
+     "CPE1.Q": 3.292418767013606e-07,
+     "CPE1.n": 0.870579929564516,
+     "R1": 23151.944470802722,
+     "W1": 28467.358581416847
+    },
+    "relative_rmse": 0.0249901002939815,
+    "linkk_rms": 0.00985925122235143,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-0mM-175mV",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/0mM.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 0,
+   "potential_mV": 175,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "oldRE",
+   "default": {
+    "selected": "p(CPE1,CPE2-R0)-R1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "CPE1.Q": 1.5007860192666022e-06,
+     "CPE1.n": 0.891785334582284,
+     "CPE2.Q": 5.4879167827456055e-06,
+     "CPE2.n": 0.6309741477682066,
+     "R0": 16563.227368337433,
+     "R1": 77.17929553940805
+    },
+    "relative_rmse": 0.04454704609408249,
+    "linkk_rms": 0.024368512527871308,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.07310553758361392,
+   "rule": {
+    "selected": "p(CPE1,CPE2-R0)-R1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "CPE1.Q": 1.5007860192666022e-06,
+     "CPE1.n": 0.891785334582284,
+     "CPE2.Q": 5.4879167827456055e-06,
+     "CPE2.n": 0.6309741477682066,
+     "R0": 16563.227368337433,
+     "R1": 77.17929553940805
+    },
+    "relative_rmse": 0.04454704609408249,
+    "linkk_rms": 0.024368512527871308,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-10mM-110mV-1Hz",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/10mM-1Hz y 110mV.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 10,
+   "potential_mV": 110,
+   "f_max_hz": "99999.0",
+   "f_min_hz": "1.0",
+   "points": "50",
+   "group": "oldRE",
+   "default": {
+    "selected": "",
+    "state": "data_invalid",
+    "status": "Rejected",
+    "reason": "Lin-KK validation failed",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {},
+    "relative_rmse": null,
+    "linkk_rms": 0.11479966152356536,
+    "linkk_status": "fail"
+   },
+   "rule_level": 0.34439898457069607,
+   "rule": {
+    "selected": "",
+    "state": "data_invalid",
+    "status": "Rejected",
+    "reason": "Lin-KK validation failed",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {},
+    "relative_rmse": null,
+    "linkk_rms": 0.11479966152356536,
+    "linkk_status": "fail"
+   }
+  },
+  {
+   "id": "GC-oldRE-10mM-125mV-1Hz",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/10mM-1Hz y 125mV.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 10,
+   "potential_mV": 125,
+   "f_max_hz": "99999.0",
+   "f_min_hz": "1.0",
+   "points": "50",
+   "group": "oldRE",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 136.8386096073071,
+    "parameters": {
+     "R0": 66.6027727778507,
+     "R1": 187.89205210521487,
+     "CPE1.Q": 1.7998514284419434e-06,
+     "CPE1.n": 0.8473020123773027,
+     "W1": 242.54012055102797
+    },
+    "relative_rmse": 0.008148410011343428,
+    "linkk_rms": 0.0053027738182199495,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.015908321454659848,
+   "rule": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 136.8386096073071,
+    "parameters": {
+     "R0": 66.6027727778507,
+     "R1": 187.89205210521487,
+     "CPE1.Q": 1.7998514284419434e-06,
+     "CPE1.n": 0.8473020123773027,
+     "W1": 242.54012055102797
+    },
+    "relative_rmse": 0.008148410011343428,
+    "linkk_rms": 0.0053027738182199495,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-10mM-145mV",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/10mM.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 10,
+   "potential_mV": 145,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "oldRE",
+   "default": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 211.21895736612646,
+    "parameters": {
+     "R0": 74.11208330013682,
+     "R1": 163.68714699887863,
+     "CPE1.Q": 8.752696054108489e-07,
+     "CPE1.n": 0.9456195997997182,
+     "W1": 374.3758543678388
+    },
+    "relative_rmse": 0.043709996197248996,
+    "linkk_rms": 0.03288860922107622,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.09866582766322865,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 75.901693581387,
+     "R1": 159.60506491459964,
+     "C1": 5.262868603794373e-07,
+     "CPE2.Q": 0.0018733416109778921,
+     "CPE2.n": 0.5002905936312826
+    },
+    "relative_rmse": 0.04636422550912468,
+    "linkk_rms": 0.03288860922107622,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-15mM-125mV-1Hz",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/15mM-1Hz y 125mV.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 15,
+   "potential_mV": 125,
+   "f_max_hz": "99999.0",
+   "f_min_hz": "1.0",
+   "points": "50",
+   "group": "oldRE",
+   "default": {
+    "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "state": "parameters_not_identifiable",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 68.37244952203581,
+     "CPE1.Q": 5.552574913478219e-07,
+     "CPE1.n": 0.9130127905501952,
+     "R1": 23.617962355456772,
+     "CPE2.Q": 1.4362595299898859e-06,
+     "CPE2.n": 0.8486458225908187,
+     "R2": 96.01360277557676,
+     "CPE3.Q": 0.0021249646168285292,
+     "CPE3.n": 0.48018819690819375
+    },
+    "relative_rmse": 0.003763397357931745,
+    "linkk_rms": 0.0031683876205651253,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.01,
+   "rule": {
+    "selected": "R0-p(R1,CPE1)-W1",
+    "state": "predictively_equivalent",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": true,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": 195.26195997868362,
+    "parameters": {
+     "R0": 69.42945492995476,
+     "R1": 120.27164752151488,
+     "CPE1.Q": 2.78460730412002e-06,
+     "CPE1.n": 0.8215200742730916,
+     "W1": 346.09281289957653
+    },
+    "relative_rmse": 0.00775574661642492,
+    "linkk_rms": 0.0031683876205651253,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-15mM-145mV",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/15mM.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 15,
+   "potential_mV": 145,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "oldRE",
+   "default": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 75.83843816580762,
+     "R1": 201.60050867208315,
+     "C1": 5.166415348174078e-07,
+     "CPE2.Q": 0.0027998307202992713,
+     "CPE2.n": 0.5608772785788741
+    },
+    "relative_rmse": 0.06599558675262597,
+    "linkk_rms": 0.049696876732189345,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.14909063019656804,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 75.83843816580762,
+     "R1": 201.60050867208315,
+     "C1": 5.166415348174078e-07,
+     "CPE2.Q": 0.0027998307202992713,
+     "CPE2.n": 0.5608772785788741
+    },
+    "relative_rmse": 0.06599558675262597,
+    "linkk_rms": 0.049696876732189345,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-1mM-175mV",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/1mM.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 1,
+   "potential_mV": 175,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "oldRE",
+   "default": {
+    "selected": "R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 4.952192087635841,
+     "CPE1.Q": 1.1276033930940103e-05,
+     "CPE1.n": 0.3548409256248867,
+     "R1": 81.7480375985836,
+     "CPE2.Q": 1.2215337153418046e-06,
+     "CPE2.n": 0.9161618207206417,
+     "R2": 42196.4063736505,
+     "CPE3.Q": 1.996083104825335e-05,
+     "CPE3.n": 0.29398252963733734
+    },
+    "relative_rmse": 0.02084203631292424,
+    "linkk_rms": 0.014491960805053678,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.04347588241516104,
+   "rule": {
+    "selected": "p(CPE1,CPE2-R0)-R1",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": false,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "CPE1.Q": 1.4195538346374094e-06,
+     "CPE1.n": 0.9042950276351385,
+     "CPE2.Q": 2.2576918054376357e-05,
+     "CPE2.n": 0.26067576487794325,
+     "R0": 1238.1018473831425,
+     "R1": 80.69007878798486
+    },
+    "relative_rmse": 0.023774446883103314,
+    "linkk_rms": 0.014491960805053678,
+    "linkk_status": "pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-20mM-175mV",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/20mM.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 20,
+   "potential_mV": 175,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "oldRE",
+   "default": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 62.35383165818291,
+     "R1": 323.835370972728,
+     "C1": 4.0932535539971957e-07,
+     "CPE2.Q": 0.0031736387800193784,
+     "CPE2.n": 0.5638154012959915
+    },
+    "relative_rmse": 0.07622654499898918,
+    "linkk_rms": 0.049714795595462456,
+    "linkk_status": "conditional_pass"
+   },
+   "rule_level": 0.14914438678638736,
+   "rule": {
+    "selected": "R0-p(R1,C1)-CPE2",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 2 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "R0": 62.35383165818291,
+     "R1": 323.835370972728,
+     "C1": 4.0932535539971957e-07,
+     "CPE2.Q": 0.0031736387800193784,
+     "CPE2.n": 0.5638154012959915
+    },
+    "relative_rmse": 0.07622654499898918,
+    "linkk_rms": 0.049714795595462456,
+    "linkk_status": "conditional_pass"
+   }
+  },
+  {
+   "id": "GC-oldRE-5mM-175mV",
+   "file": "datasets/20261210/gcAntesDeCambiarRE/5mM.teq4Z",
+   "electrode": "GC-oldRE",
+   "diameter_mm": "3.0",
+   "concentration_mM": 5,
+   "potential_mV": 175,
+   "f_max_hz": "99999.9",
+   "f_min_hz": "0.1",
+   "points": "60",
+   "group": "oldRE",
+   "default": {
+    "selected": "L1-R0-p(CPE1,R1-p(CPE2,R2-CPE3))",
+    "state": "data_invalid",
+    "status": "Qualified",
+    "reason": "qualified decision with 1 warning(s)",
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "L1": 9.674286313946346e-06,
+     "R0": 0.0007466506121347449,
+     "CPE1.Q": 1.0139733862016558e-05,
+     "CPE1.n": 0.4188949936720357,
+     "R1": 89.24743983919872,
+     "CPE2.Q": 9.508788856815584e-07,
+     "CPE2.n": 0.9300716338790812,
+     "R2": 3715.009339290331,
+     "CPE3.Q": 0.000447693327569886,
+     "CPE3.n": 0.43439607521924756
+    },
+    "relative_rmse": 0.010950853240658495,
+    "linkk_rms": 0.007055415813107639,
+    "linkk_status": "pass"
+   },
+   "rule_level": 0.021166247439322917,
+   "rule": {
+    "selected": "p(CPE1,CPE2-R0)-R1",
+    "state": "data_invalid",
+    "status": "Valid",
+    "reason": null,
+    "committed": false,
+    "diffusion": false,
+    "diffusion_top5": true,
+    "z_diffusion_1hz": null,
+    "parameters": {
+     "CPE1.Q": 1.6268308143828636e-06,
+     "CPE1.n": 0.8820903050949487,
+     "CPE2.Q": 0.00034888191140785337,
+     "CPE2.n": 0.31924458512646076,
+     "R0": 2720.0629792430877,
+     "R1": 75.50972308219494
+    },
+    "relative_rmse": 0.019908852403143072,
+    "linkk_rms": 0.007055415813107639,
+    "linkk_status": "pass"
+   }
+  }
+ ]
+}
