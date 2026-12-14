@@ -1,0 +1,3643 @@
+{
+ "banks": {
+  "batterydev-all": [],
+  "batterydev-unlabeled": [],
+  "batterydev500": [],
+  "buchicchio": [
+   "10.17632/mbv3bx847g.3"
+  ],
+  "buchicchio-allsoc": [
+   "10.17632/ch3sydbbrg.2"
+  ],
+  "galeotti-lipo": [
+   "10.17632/stcppt2r68.1"
+  ],
+  "leonardi-18650q": [
+   "10.17632/g7ncmhrcrz.2"
+  ],
+  "lg3500-cathode-eis": [
+   "10.5281/zenodo.15536917"
+  ],
+  "liion-100kcycles": [
+   "10.6084/m9.figshare.32787192"
+  ],
+  "multistage-aging": [
+   "10.17632/mn9fb7xdx6.3"
+  ],
+  "mustafa-lfp": [
+   "10.17632/cb887gkmxw.2"
+  ],
+  "nasa-pcoe": [],
+  "nrel-capacity-eis": [],
+  "wisconsin-panasonic": [
+   "10.17632/wykht8y7tg.1"
+  ],
+  "zenodo-21700-eis": [
+   "10.5281/zenodo.15422339"
+  ],
+  "zhu-zenodo": [
+   "10.5281/zenodo.3633835"
+  ],
+  "neural-electrode-eis": [
+   "10.5281/zenodo.11624656"
+  ],
+  "organ-on-chip": [
+   "10.5281/zenodo.17085953"
+  ],
+  "tissue-bioimpedance": [
+   "10.5281/zenodo.20408128"
+  ],
+  "ammonia-gas-sensor": [
+   "10.5281/zenodo.20341379"
+  ],
+  "candida-aptasensor": [
+   "10.6084/m9.figshare.30986587"
+  ],
+  "cavallaro-pathogens": [
+   "10.5281/zenodo.10719208"
+  ],
+  "jaric-mmp2": [
+   "10.5281/zenodo.13857064"
+  ],
+  "kana-aptasensor": [
+   "10.5281/zenodo.15128334"
+  ],
+  "microneedle-eis": [
+   "10.5281/zenodo.13381456"
+  ],
+  "oect-il6": [
+   "10.5281/zenodo.10053241"
+  ],
+  "rgo-egt-immunosensor": [
+   "10.5281/zenodo.8138121"
+  ],
+  "skin-contact-impedance": [
+   "10.5281/zenodo.17691766"
+  ],
+  "textrode-mxene": [
+   "10.5281/zenodo.17691812"
+  ],
+  "tullii-p3ht": [
+   "10.5281/zenodo.3837333"
+  ],
+  "bronze-conservation": [
+   "10.17632/tkdg8wvw4h.1"
+  ],
+  "cobalt-corrosion": [
+   "10.1021/acsomega.6c01299.s001"
+  ],
+  "copper-inhibitors": [
+   "10.17632/mj6jd2cp75.4"
+  ],
+  "corrosion-bayesian": [
+   "10.5281/zenodo.13351508"
+  ],
+  "corrosion-bayesian-sets": [
+   "10.5281/zenodo.13351508"
+  ],
+  "gas-evolution-eis": [
+   "10.5281/zenodo.21890823"
+  ],
+  "graphene-epoxy-corrosion": [
+   "10.5281/zenodo.4985780"
+  ],
+  "siox-pdms": [
+   "10.5281/zenodo.18494794"
+  ],
+  "thermo-electrochemical-cell": [
+   "10.5281/zenodo.7467855"
+  ],
+  "zr-alloys-14981665": [
+   "10.5281/zenodo.14981665"
+  ],
+  "flexum-soec": [
+   "10.11583/DTU.32852171"
+  ],
+  "realhyfc-pem": [
+   "10.5281/zenodo.19068126"
+  ],
+  "carbon-microelectrode-eis": [
+   "10.5281/zenodo.16741479"
+  ],
+  "impedance-mixed": [
+   "10.5281/zenodo.10794584"
+  ],
+  "porous-microelectrode-eis": [
+   "10.5281/zenodo.18184436"
+  ],
+  "single-dispersion": [
+   "10.5281/zenodo.15795175"
+  ],
+  "eis-gpt": [
+   "10.5281/zenodo.19994257"
+  ],
+  "frozen500": [],
+  "dummy-randles-miranda": [
+   "10.5281/zenodo.22178264"
+  ],
+  "m9-impedancepy-a": [],
+  "dummy-diode-lentka": [
+   "10.34808/qsv8-v072"
+  ],
+  "dummy-lab-test7": [],
+  "test8-public": [
+   "10.5281/zenodo.22973936",
+   "10.5281/zenodo.23259842",
+   "10.5281/zenodo.24483084"
+  ],
+  "eisbench-d": [],
+  "dummy-beaunier-lentka": [
+   "10.34808/4gns-yv68",
+   "10.34808/6vsq-ge59",
+   "10.34808/zy3k-k339"
+  ],
+  "m9-impedancepy-b": [],
+  "dummy-lab-20260505": []
+ },
+ "dois": {
+  "10.1021/acsomega.6c01299.s001": {
+   "csl": {
+    "publisher": "American Chemical Society (ACS)",
+    "DOI": "10.1021/acsomega.6c01299.s001",
+    "type": "component",
+    "title": "Corrosion and Electrolysis Mechanisms of Elemental Cobalt in NaCl Solution",
+    "container-title": [],
+    "issued": {
+     "date-parts": [
+      [
+       null
+      ]
+     ]
+    },
+    "URL": "http://dx.doi.org/10.1021/acsomega.6c01299.s001"
+   },
+   "license": []
+  },
+  "10.11583/DTU.32852171": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Taubmann",
+      "given": "Julian"
+     },
+     {
+      "family": "Beyrami",
+      "given": "Javid"
+     },
+     {
+      "family": "Frandsen",
+      "given": "Henrik Lund"
+     },
+     {
+      "family": "Nemati",
+      "given": "Arash"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       7,
+       3
+      ]
+     ]
+    },
+    "DOI": "10.11583/DTU.32852171",
+    "publisher": "Technical University of Denmark",
+    "title": "Data for FLEXUM Work Package 2 - Impedance Spectroscopy",
+    "URL": "https://data.dtu.dk/articles/dataset/Data_for_FLEXUM_Work_Package_2_-_Impedance_Spectroscopy/32852171"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/cb887gkmxw.2": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Mustafa",
+      "given": "Hamza"
+     },
+     {
+      "family": "Bourelly",
+      "given": "Carmine"
+     },
+     {
+      "family": "Vitelli",
+      "given": "Michele"
+     },
+     {
+      "family": "Milano",
+      "given": "Fillippo "
+     },
+     {
+      "family": "Molinara",
+      "given": "Mario"
+     },
+     {
+      "family": "Ferrigno  ",
+      "given": "Luigi "
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       9,
+       16
+      ]
+     ]
+    },
+    "DOI": "10.17632/CB887GKMXW.2",
+    "publisher": "Mendeley Data",
+    "title": "SoC Estimation on Li-ion Batteries: A New EIS-based Dataset for data-driven applications",
+    "URL": "https://data.mendeley.com/datasets/cb887gkmxw/2"
+   },
+   "license": [
+    null,
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/ch3sydbbrg.2": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "literal": "Emanuele Buchicchio"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022,
+       4,
+       14
+      ]
+     ]
+    },
+    "DOI": "10.17632/CH3SYDBBRG.2",
+    "publisher": "Mendeley",
+    "title": "Data For: Dataset on broadband Electrochemical Impedance Spectroscopy of Lithium-Ion Batteries for Different Values of the State of Charge",
+    "URL": "https://data.mendeley.com/datasets/ch3sydbbrg/2"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/g7ncmhrcrz.2": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Leonardi",
+      "given": "Salvatore Gianluca"
+     },
+     {
+      "family": "Lucà Trombetta",
+      "given": "Giovanni"
+     },
+     {
+      "family": "Musicò",
+      "given": "Gioacchino "
+     },
+     {
+      "family": "Aloisio",
+      "given": "Davide"
+     },
+     {
+      "family": "Brunaccini",
+      "given": "Giovanni"
+     },
+     {
+      "family": "Sergi",
+      "given": "Francesco"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       2,
+       26
+      ]
+     ]
+    },
+    "DOI": "10.17632/G7NCMHRCRZ.2",
+    "publisher": "Mendeley Data",
+    "title": "Lithium-ion cells EIS dataset with fitting and degradation modes",
+    "URL": "https://data.mendeley.com/datasets/g7ncmhrcrz/2"
+   },
+   "license": [
+    null,
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/mbv3bx847g.3": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "literal": "Emanuele Buchicchio"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022,
+       6,
+       16
+      ]
+     ]
+    },
+    "DOI": "10.17632/MBV3BX847G.3",
+    "publisher": "Mendeley",
+    "title": "Dataset on broadband Electrochemical Impedance Spectroscopy of Lithium-Ion Batteries for Different Values of the State of Charge",
+    "URL": "https://data.mendeley.com/datasets/mbv3bx847g/3"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/mj6jd2cp75.4": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "M Nair",
+      "given": "Renjini"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020,
+       6,
+       6
+      ]
+     ]
+    },
+    "DOI": "10.17632/MJ6JD2CP75.4",
+    "publisher": "Mendeley",
+    "title": "An Eco-Friendly Green Polymer Blend for Corrosion Inhibition on Copper",
+    "URL": "https://data.mendeley.com/datasets/mj6jd2cp75/4"
+   },
+   "license": [
+    null,
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/mn9fb7xdx6.3": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "literal": "Muhammad Rashid"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       3,
+       7
+      ]
+     ]
+    },
+    "DOI": "10.17632/MN9FB7XDX6.3",
+    "publisher": "Mendeley",
+    "title": "DIB_Data",
+    "URL": "https://data.mendeley.com/datasets/mn9fb7xdx6/3"
+   },
+   "license": [
+    "Public Domain Dedication"
+   ]
+  },
+  "10.17632/stcppt2r68.1": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "literal": "Francesco Santoni"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       7,
+       13
+      ]
+     ]
+    },
+    "DOI": "10.17632/STCPPT2R68.1",
+    "publisher": "Mendeley",
+    "title": "LiPo Battery LP-503562-IS-3 EIS, Capacity, ECM Data",
+    "URL": "https://data.mendeley.com/datasets/stcppt2r68/1"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.17632/tkdg8wvw4h.1": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Bera",
+      "given": "Ines"
+     },
+     {
+      "family": "Martinez",
+      "given": "Sanja"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       10,
+       14
+      ]
+     ]
+    },
+    "DOI": "10.17632/TKDG8WVW4H.1",
+    "publisher": "Mendeley Data",
+    "title": "Data-Driven Classification of Barrier Levels of Conservation Coatings on Bronze from an EIS Dataset before and after Three Years of Urban Atmospheric Exposure",
+    "URL": "https://data.mendeley.com/datasets/tkdg8wvw4h/1"
+   },
+   "license": [
+    null,
+    "cc-by-nc-3.0"
+   ]
+  },
+  "10.17632/wykht8y7tg.1": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Kollmeyer",
+      "given": "Phillip"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018,
+       6,
+       21
+      ]
+     ]
+    },
+    "DOI": "10.17632/WYKHT8Y7TG.1",
+    "publisher": "Mendeley",
+    "title": "Panasonic 18650PF Li-ion Battery Data",
+    "URL": "https://data.mendeley.com/datasets/wykht8y7tg/1"
+   },
+   "license": [
+    null,
+    "cc-by-4.0"
+   ]
+  },
+  "10.34808/4gns-yv68": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Lentka",
+      "given": "Grzegorz"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "DOI": "10.34808/4GNS-YV68",
+    "publisher": "Gdańsk University of Technology",
+    "title": "Impedance spectra of RC model as a result of testing pulse excitation measurement method",
+    "URL": "https://mostwiedzy.pl/en/open-research-data/impedance-spectra-of-rc-model-as-a-result-of-testing-pulse-excitation-measurement-method,10301113271027465-0"
+   },
+   "license": []
+  },
+  "10.34808/6vsq-ge59": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Lentka",
+      "given": "Grzegorz"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.34808/6VSQ-GE59",
+    "publisher": "Gdańsk University of Technology",
+    "title": "Testing HIADAC high impedance analyzer in Trento University laboratory on Baunier's RC model using 3 wire probe",
+    "URL": "https://mostwiedzy.pl/en/open-research-data/testing-hiadac-high-impedance-analyzer-in-trento-university-laboratory-on-baunier-s-rc-model-using-3-wire-probe,429115930430126-0"
+   },
+   "license": []
+  },
+  "10.34808/qsv8-v072": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Lentka",
+      "given": "Grzegorz"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.34808/QSV8-V072",
+    "publisher": "Gdańsk University of Technology",
+    "title": "Testing impedance analyzer with potentiostat using RC model with Si diode at 0 V",
+    "URL": "https://mostwiedzy.pl/en/open-research-data/testing-impedance-analyzer-with-potentiostat-using-rc-model-with-si-diode-at-0-v,32904400333403-0"
+   },
+   "license": []
+  },
+  "10.34808/zy3k-k339": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Lentka",
+      "given": "Grzegorz"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.34808/ZY3K-K339",
+    "publisher": "Gdańsk University of Technology",
+    "title": "Testing HIADAC high impedance analyzer in Trento University laboratory on Baunier's RC model using 2 wire probe",
+    "URL": "https://mostwiedzy.pl/en/open-research-data/testing-hiadac-high-impedance-analyzer-in-trento-university-laboratory-on-baunier-s-rc-model-using-2-wire-probe,42911560949971-0"
+   },
+   "license": []
+  },
+  "10.5281/zenodo.10053241": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Diacci",
+      "given": "Chiara"
+     },
+     {
+      "family": "Burtscher",
+      "given": "Bernhard"
+     },
+     {
+      "family": "Berto",
+      "given": "Marcello"
+     },
+     {
+      "family": "Ruoko",
+      "given": "Tero-Petri"
+     },
+     {
+      "family": "Lienemann",
+      "given": "Samuel"
+     },
+     {
+      "family": "Greco",
+      "given": "Pierpaolo"
+     },
+     {
+      "family": "Berggren",
+      "given": "Magnus"
+     },
+     {
+      "family": "Borsari",
+      "given": "Marco"
+     },
+     {
+      "family": "Simon",
+      "given": "Daniel T."
+     },
+     {
+      "family": "Bortolotti",
+      "given": "Carlo Augusto"
+     },
+     {
+      "family": "Biscarini",
+      "given": "Fabio"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       11,
+       30
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.10053241",
+    "publisher": "Zenodo",
+    "title": "Organic electrochemical transistor aptasensor for interleukin-6 detection",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.10053241"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.10719208": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "McLamore",
+      "given": "Eric"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       2,
+       27
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.10719208",
+    "publisher": "Zenodo",
+    "title": "Electrochemical Sensor Data (Cavallaro et al)",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.10719208"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.10794584": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Danzer",
+      "given": "Michael A."
+     },
+     {
+      "family": "Plank",
+      "given": "Christian"
+     },
+     {
+      "family": "Rüther",
+      "given": "Tom"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       3,
+       7
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.10794584",
+    "publisher": "Zenodo",
+    "title": "Impedance data for various electrochemical and electrical systems",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.10794584",
+    "version": "1.0.0"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.11624656": {},
+  "10.5281/zenodo.13351508": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "ZHANG",
+      "given": "RUNZE"
+     },
+     {
+      "family": "Hattrick-Simpers",
+      "given": "Jason"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       8,
+       20
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.13351508",
+    "publisher": "Zenodo",
+    "title": "Dataset for Assessment of Commonly Used Equivalent Circuit Models for Corrosion Analysis and Frequency Reduction Analysis",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.13351508"
+   },
+   "license": [
+    "cc-by-4.0",
+    "mit"
+   ]
+  },
+  "10.5281/zenodo.13381456": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Holicky",
+      "given": "Martin"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       22
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.13381456",
+    "publisher": "Institute of Physics",
+    "title": "Wearable microneedle graphene field effect transistor sensors (supporting data)",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.13381456",
+    "version": "1"
+   },
+   "license": [
+    "cc-by-nc-4.0"
+   ]
+  },
+  "10.5281/zenodo.13857064": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Jarić",
+      "given": "Stefan"
+     },
+     {
+      "family": "Schobesberger",
+      "given": "Silvia"
+     },
+     {
+      "family": "Velicki",
+      "given": "Lazar"
+     },
+     {
+      "family": "Milovančev",
+      "given": "Aleksandra"
+     },
+     {
+      "family": "Nikolić",
+      "given": "Stanislava"
+     },
+     {
+      "family": "Ertl",
+      "given": "Peter"
+     },
+     {
+      "family": "Bobrinetskiy",
+      "given": "Ivan"
+     },
+     {
+      "family": "Knežević",
+      "given": "Nikola"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       4,
+       9
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.13857064",
+    "publisher": "Zenodo",
+    "title": "Direct electrochemical reduction of graphene oxide thin film for aptamer-based selective and highly sensitive detection of matrix metalloproteinase 2",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.13857064"
+   },
+   "license": [
+    "cc0-1.0"
+   ]
+  },
+  "10.5281/zenodo.14981665": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Sotniczuk",
+      "given": "Agata"
+     },
+     {
+      "family": "Chromiński",
+      "given": "Witold"
+     },
+     {
+      "family": "Kalita",
+      "given": "Damian"
+     },
+     {
+      "family": "Garbacz",
+      "given": "Halina"
+     },
+     {
+      "family": "Xie",
+      "given": "Chenyang"
+     },
+     {
+      "family": "Tang",
+      "given": "Junhui"
+     },
+     {
+      "family": "Dou",
+      "given": "Baojie"
+     },
+     {
+      "family": "Pisarek",
+      "given": "Marcin"
+     },
+     {
+      "family": "Baron-Wiecheć",
+      "given": "Aleksandra"
+     },
+     {
+      "family": "Kurpaska",
+      "given": "Łukasz"
+     },
+     {
+      "family": "Sun",
+      "given": "Fan"
+     },
+     {
+      "family": "Ogle",
+      "given": "Kevin"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       10,
+       8
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.14981665",
+    "publisher": "Zenodo",
+    "title": "Dataset: Effect of Zr addition on the corrosion resistance of Ti-Mo alloy in the H2O2-containing inflammatory environment",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.14981665"
+   },
+   "license": [
+    "cc0-1.0"
+   ]
+  },
+  "10.5281/zenodo.15128334": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Zheng",
+      "given": "Weidong"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       4,
+       3
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.15128334",
+    "publisher": "Zenodo",
+    "title": "Ultrasensitive and real-time detection of kanamycin residues in food using an aptasensor based on microfluidic capacitive strategy",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.15128334"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.15422339": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Moertelmaier",
+      "given": "Manuel"
+     },
+     {
+      "family": "Kasper",
+      "given": "Manuel"
+     },
+     {
+      "family": "Clark",
+      "given": "Simon"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       26
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.15422339",
+    "publisher": "Zenodo",
+    "title": "EIS data of 54 21700 cells",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.15422339",
+    "version": "1.0.0"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.15536917": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Kuhn",
+      "given": "Yannick"
+     },
+     {
+      "family": "Rana",
+      "given": "Bhawna"
+     },
+     {
+      "family": "Philipp",
+      "given": "Micha"
+     },
+     {
+      "family": "Schmitt",
+      "given": "Christina"
+     },
+     {
+      "family": "Scipioni",
+      "given": "Roberto"
+     },
+     {
+      "family": "Flores",
+      "given": "Eibar"
+     },
+     {
+      "family": "Kopljar",
+      "given": "Dennis"
+     },
+     {
+      "family": "Clark",
+      "given": "Simon"
+     },
+     {
+      "family": "Latz",
+      "given": "Arnulf"
+     },
+     {
+      "family": "Horstmann",
+      "given": "Birger"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       28
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.15536917",
+    "publisher": "Zenodo",
+    "title": "INR18650-LG-3500-MJ1 Cathode EIS Raw Data",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.15536917"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.15795175": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Dell'Osa",
+      "given": "Antonio Héctor"
+     },
+     {
+      "family": "Bravo",
+      "given": "Natalia Yudit"
+     },
+     {
+      "family": "Villanueva Jousset",
+      "given": "Tomás"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       7,
+       3
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.15795175",
+    "publisher": "Zenodo",
+    "title": "Single dispersion EIS measurements: a compilation",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.15795175"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.16741479": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Sombers",
+      "given": "Leslie"
+     },
+     {
+      "family": "McCarty",
+      "given": "Gregory"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       6,
+       13
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.16741479",
+    "publisher": "Zenodo",
+    "title": "Tracking Carbon Microelectrode Impedance during Fast-Scan Cyclic Voltammetry",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.16741479"
+   },
+   "license": [
+    "cc-by-4.0",
+    "(C) 2025 Leslie Sombers"
+   ]
+  },
+  "10.5281/zenodo.17085953": {
+   "csl": {
+    "type": "software",
+    "author": [
+     {
+      "family": "Marrero",
+      "given": "Denise"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       9,
+       9
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.17085953",
+    "publisher": "Zenodo",
+    "title": "Python tool for analyzing Electrochemical Impedance Spectroscopy data using CPE-based equivalent circuit model for tissue barriers",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.17085953",
+    "version": "V1"
+   },
+   "license": [
+    "mit"
+   ]
+  },
+  "10.5281/zenodo.17691766": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Wang",
+      "given": "Xi"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       11,
+       23
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.17691766",
+    "publisher": "Zenodo",
+    "title": "Skin contact impedance for MXene-Based Ecoflex Dry Electrodes (TextrodeMisc Project Dataset)",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.17691766",
+    "version": "1.0.0"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.17691812": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Wang",
+      "given": "Xi"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       11,
+       23
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.17691812",
+    "publisher": "Zenodo",
+    "title": "EIS Measurements for MXene-Based Ecoflex Dry Electrodes (TextrodeMisc Project Dataset)",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.17691812",
+    "version": "1.0.0"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.18184436": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Erenoglu",
+      "given": "Zeynep Izlen"
+     },
+     {
+      "family": "Hiendlmeier",
+      "given": "Lukas"
+     },
+     {
+      "family": "Del Duca",
+      "given": "Fulvia"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       1,
+       8
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.18184436",
+    "publisher": "Zenodo",
+    "title": "Rapid Prototyping of a 3D Well-shaped, Porous, Microelectrode Array for Extracellular Recordings from Cardiac Cell Layers and Cortical Organoids",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.18184436"
+   },
+   "license": [
+    "cc-by-4.0",
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.18494794": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Prüßner",
+      "given": "Tim"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       2,
+       5
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.18494794",
+    "publisher": "Zenodo",
+    "title": "Atmospheric corrosion protection of LPBF manufactured AlSi10Mg by combining SiOx-CVD and PDMS grafting",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.18494794"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.19068126": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Fensterle",
+      "given": "Eva"
+     },
+     {
+      "family": "Rabsahl",
+      "given": "Frank"
+     },
+     {
+      "family": "Hunger",
+      "given": "Jürgen"
+     },
+     {
+      "family": "Wilhelm",
+      "given": "Florian"
+     },
+     {
+      "family": "Scholta",
+      "given": "Joachim"
+     },
+     {
+      "family": "Hölzle",
+      "given": "Markus"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       6,
+       3
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.19068126",
+    "publisher": "Zentrum für Sonnenenergie- und Wasserstoff-Forschung Baden-Württemberg (ZSW)",
+    "title": "Spatially Resolved Current Density and Electrochemical Impedance Spectroscopy in PEM Fuel Cells",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.19068126"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.19994257": {
+   "csl": {
+    "type": "article-journal",
+    "author": [
+     {
+      "family": "Sun",
+      "given": "Jingwen"
+     },
+     {
+      "family": "ZHANG",
+      "given": "WEITONG"
+     },
+     {
+      "family": "Zhao",
+      "given": "Qingyue"
+     },
+     {
+      "family": "Gu",
+      "given": "Quanquan"
+     },
+     {
+      "family": "Liu",
+      "given": "Chong"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       5,
+       3
+      ]
+     ]
+    },
+    "container-title": "Zenodo",
+    "DOI": "10.5281/ZENODO.19994257",
+    "publisher": "Zenodo",
+    "title": "EIS-GPT: Transformer-based generation of equivalent circuit for electrochemical impedance spectroscopy",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.19994257"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.20341379": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Selim",
+      "given": "Abdul"
+     },
+     {
+      "family": "Jakl",
+      "given": "Michal"
+     },
+     {
+      "family": "Mergl",
+      "given": "Martin"
+     },
+     {
+      "family": "Vaclavu",
+      "given": "Tereza"
+     },
+     {
+      "family": "Plšek",
+      "given": "Jan"
+     },
+     {
+      "family": "Kalbac",
+      "given": "Martin"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       2,
+       19
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.20341379",
+    "publisher": "Zenodo",
+    "title": "Dataset for the article: Fe3O4 @MoS2 /MoO3 /rGO Nanocomposite for Ammonia Gas-Sensing at Room Temperature",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.20341379"
+   },
+   "license": [
+    "cc-by-4.0",
+    "Copyright © 2026 The Authors."
+   ]
+  },
+  "10.5281/zenodo.20408128": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Chiara Falagario"
+     },
+     {
+      "family": "Mattos",
+      "given": "Leonardo S."
+     },
+     {
+      "family": "DE MOMI",
+      "given": "ELENA"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       5,
+       27
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.20408128",
+    "publisher": "Zenodo",
+    "title": "In-vivo tissue bioimpedance dataset",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.20408128"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.21890823": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Seidenberg",
+      "given": "Jan Raphael"
+     },
+     {
+      "family": "Thissen",
+      "given": "Niklas"
+     },
+     {
+      "family": "Mechler",
+      "given": "Anna K."
+     },
+     {
+      "family": "Bongartz",
+      "given": "Dominik"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       8,
+       11
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.21890823",
+    "publisher": "Zenodo",
+    "title": "Dataset for Publication: Physically Motivated Impedance Expressions for Electrochemical Impedance Spectroscopy under Gas Evolution",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.21890823"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.22178264": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Gonzalez",
+      "given": "Kevin A."
+     },
+     {
+      "family": "Toledo",
+      "given": "Nicolás H."
+     },
+     {
+      "family": "Miranda",
+      "given": "David A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       8,
+       30
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.22178264",
+    "publisher": "Zenodo",
+    "title": "Data and code for: Counter-Electrode Dependence of the Working-Electrode Capacitance in Three-Electrode TiO2 + rGO Cells: Classical Controls and Interpretation within a Quantum-Discord Framework",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.22178264",
+    "version": "1.0.0"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.22973936": {
+   "csl": {
+    "type": "software",
+    "author": [
+     {
+      "family": "Zarkasi",
+      "given": "Ahmad"
+     },
+     {
+      "family": "Santoso",
+      "given": "Didik R."
+     },
+     {
+      "family": "Naba",
+      "given": "Agus"
+     },
+     {
+      "family": "Masruroh"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       9,
+       26
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.22973936",
+    "publisher": "Zenodo",
+    "title": "ElectroCore Analyzer: data and analysis scripts for the MethodsX method article",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.22973936",
+    "version": "v1.0.1"
+   },
+   "license": [
+    "mit"
+   ]
+  },
+  "10.5281/zenodo.23259842": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Aouichak",
+      "given": "ismail"
+     },
+     {
+      "family": "Le Bunetel",
+      "given": "Jean-Charles"
+     },
+     {
+      "family": "RAINGEAUD",
+      "given": "Yves"
+     },
+     {
+      "family": "Kergosien",
+      "given": "Yannick"
+     },
+     {
+      "family": "RAYAR",
+      "given": "Frédéric"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       10,
+       8
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.23259842",
+    "publisher": "Zenodo",
+    "title": "Broadband impedance measurements of passive components for converter EMI modelling",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.23259842"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.5281/zenodo.24483084": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Gulyás",
+      "given": "Péter"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       23
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.24483084",
+    "publisher": "Zenodo",
+    "title": "EIS artefacts 001",
+    "URL": "https://zenodo.org/doi/10.5281/zenodo.24483084"
+   },
+   "license": [
+    "cc-by-4.0",
+    "Copyright (C) 2026 The Authors"
+   ]
+  },
+  "10.5281/zenodo.3633835": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Zhang",
+      "given": "Yunwei"
+     },
+     {
+      "family": "Tang",
+      "given": "Qiaochu"
+     },
+     {
+      "family": "Zhang",
+      "given": "Yao"
+     },
+     {
+      "family": "Wang",
+      "given": "Jiabin"
+     },
+     {
+      "family": "Stimming",
+      "given": "Ulrich"
+     },
+     {
+      "family": "Lee",
+      "given": "Alpha A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020,
+       2,
+       1
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.3633835",
+    "publisher": "Zenodo",
+    "title": "Identifying degradation patterns of lithium ion batteries from impedance spectroscopy using machine learning",
+    "URL": "https://zenodo.org/record/3633835"
+   },
+   "license": [
+    "cc-by-4.0",
+    "Open Access"
+   ]
+  },
+  "10.5281/zenodo.3837333": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Tullii",
+      "given": "Gabriele"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019,
+       7,
+       29
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.3837333",
+    "publisher": "Zenodo",
+    "title": "DS1_LH_Tullii et al._ACS Appl. Mater. Interfaces_2019_EIS data",
+    "URL": "https://zenodo.org/record/3837333",
+    "version": "1.0"
+   },
+   "license": [
+    "cc-by-4.0",
+    "Open Access"
+   ]
+  },
+  "10.5281/zenodo.4985780": {},
+  "10.5281/zenodo.7467855": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Castro-Ruiz",
+      "given": "Sergio"
+     },
+     {
+      "family": "García Cañadas",
+      "given": "Jorge"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022,
+       12,
+       21
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.7467855",
+    "publisher": "Zenodo",
+    "title": "Raw data for the article \"Impedance spectroscopy analysis of a thermo-electrochemical cell under operating conditions\"",
+    "URL": "https://zenodo.org/record/7467855"
+   },
+   "license": [
+    "cc-by-4.0",
+    "Open Access"
+   ]
+  },
+  "10.5281/zenodo.8138121": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Sensi",
+      "given": "Matteo"
+     },
+     {
+      "family": "Furlan de Oliveira",
+      "given": "Rafael"
+     },
+     {
+      "family": "Berto",
+      "given": "Marcello"
+     },
+     {
+      "family": "Palmieri",
+      "given": "Marina"
+     },
+     {
+      "family": "Ruini",
+      "given": "Emilio"
+     },
+     {
+      "family": "Pietro Antonio",
+      "given": "Livio"
+     },
+     {
+      "family": "Conti",
+      "given": "Andrea"
+     },
+     {
+      "family": "Pinti",
+      "given": "Marcello"
+     },
+     {
+      "family": "Salvarani",
+      "given": "Carlo"
+     },
+     {
+      "family": "Cossarizza",
+      "given": "Andrea"
+     },
+     {
+      "family": "Cabot",
+      "given": "Joan Marc"
+     },
+     {
+      "family": "Ricart",
+      "given": "Jordi"
+     },
+     {
+      "family": "Casalini",
+      "given": "Stefano"
+     },
+     {
+      "family": "González-García",
+      "given": "María Begoña"
+     },
+     {
+      "family": "Fanjul-Bolado",
+      "given": "Pablo"
+     },
+     {
+      "family": "Bortolotti",
+      "given": "Carlo Augusto"
+     },
+     {
+      "family": "Samorì",
+      "given": "Paolo"
+     },
+     {
+      "family": "Biscarini",
+      "given": "Fabio"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       7,
+       12
+      ]
+     ]
+    },
+    "DOI": "10.5281/ZENODO.8138121",
+    "publisher": "Zenodo",
+    "title": "Reduced Graphene Oxide Electrolyte-Gated Transistor Immunosensor with Highly Selective Multiparametric Detection of Anti-Drug Antibodies",
+    "URL": "https://zenodo.org/record/8138121"
+   },
+   "license": [
+    "cc-by-4.0",
+    "Open Access"
+   ]
+  },
+  "10.6084/m9.figshare.30986587": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Monreal-Trigo",
+      "given": "Javier"
+     },
+     {
+      "family": "Contat Rodrigo",
+      "given": "Laura"
+     },
+     {
+      "family": "Vengut Tro",
+      "given": "Roberto"
+     },
+     {
+      "family": "Alcañiz",
+      "given": "Miguel"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       1,
+       2
+      ]
+     ]
+    },
+    "DOI": "10.6084/M9.FIGSHARE.30986587",
+    "publisher": "figshare",
+    "title": "Dataset: Impedimetric Aptasensor for <i>Candida albicans</i> Detection",
+    "URL": "https://figshare.com/articles/dataset/Dataset_Impedimetric_Aptasensor_for_i_Candida_albicans_i_Detection/30986587"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.6084/m9.figshare.32787192": {
+   "csl": {
+    "type": "dataset",
+    "author": [
+     {
+      "family": "Roy",
+      "given": "Arunabh"
+     },
+     {
+      "family": "Saha",
+      "given": "Pankaj"
+     },
+     {
+      "family": "Khanra",
+      "given": "Munmun"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       6,
+       30
+      ]
+     ]
+    },
+    "DOI": "10.6084/M9.FIGSHARE.32787192",
+    "publisher": "figshare",
+    "title": "Electrochemical Impedance Spectroscopy (EIS) measurements of Lithium-Ion Capacitor at different charge and health conditions.",
+    "URL": "https://figshare.com/articles/dataset/Electrochemical_Impedance_Spectroscopy_EIS_measurements_of_Lithium-Ion_Capacitor_at_different_charge_and_health_conditions_/32787192"
+   },
+   "license": [
+    "cc-by-4.0"
+   ]
+  },
+  "10.1002/adma.202211352": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Reduced Graphene Oxide Electrolyte‐Gated Transistor Immunosensor with Highly Selective Multiparametric Detection of Anti‐Drug Antibodies",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0002-0491-7161",
+      "authenticated-orcid": false,
+      "given": "Matteo",
+      "family": "Sensi",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-8980-3587",
+      "authenticated-orcid": false,
+      "given": "Rafael Furlan",
+      "family": "de Oliveira",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Université de Strasbourg, CNRS, ISIS  8 allée Gaspard Monge Strasbourg 67000 France"
+       },
+       {
+        "name": "Brazilian Nanotechnology National Laboratory (LNNano) Brazilian Center for Research in Energy and Materials (CNPEM)  Campinas 13083‐970 Brazil"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3356-8829",
+      "authenticated-orcid": false,
+      "given": "Marcello",
+      "family": "Berto",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Marina",
+      "family": "Palmieri",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Emilio",
+      "family": "Ruini",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0248-661X",
+      "authenticated-orcid": false,
+      "given": "Pietro Antonio",
+      "family": "Livio",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Université de Strasbourg, CNRS, ISIS  8 allée Gaspard Monge Strasbourg 67000 France"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4848-3817",
+      "authenticated-orcid": false,
+      "given": "Andrea",
+      "family": "Conti",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Dermatology Unit Surgical Medical and Dental Department of Morphological Sciences Related to Transplant Oncology and Regenerative Medicine University of Modena and Reggio Emilia  via del Pozzo 71 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Marcello",
+      "family": "Pinti",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-5426-5133",
+      "authenticated-orcid": false,
+      "given": "Carlo",
+      "family": "Salvarani",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Rheumatology Unit University of Modena and Reggio Emilia Medical School Azienda Ospedaliero‐Universitaria Policlinico di Modena  via del Pozzo 71 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5381-1558",
+      "authenticated-orcid": false,
+      "given": "Andrea",
+      "family": "Cossarizza",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Medical and Surgical Sciences for Children and Adults University of Modena and Reggio Emilia  Via Campi 287 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-3305-078X",
+      "authenticated-orcid": false,
+      "given": "Joan M.",
+      "family": "Cabot",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Leitat Technology Center  Innovació 2 Barcelona 08225 Spain"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Jordi",
+      "family": "Ricart",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Leitat Technology Center  Innovació 2 Barcelona 08225 Spain"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3609-1154",
+      "authenticated-orcid": false,
+      "given": "Stefano",
+      "family": "Casalini",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Université de Strasbourg, CNRS, ISIS  8 allée Gaspard Monge Strasbourg 67000 France"
+       },
+       {
+        "name": "Dipartimento di Scienze Chimiche University of Padova  via Marzolo 1 Padova 35131 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "María Begoña",
+      "family": "González‐García",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Metrohm DropSens S.L. Vivero Ciencias de la Salud C/Colegio Santo Domingo de Guzmán s/n  Oviedo 33010 Spain"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Pablo",
+      "family": "Fanjul‐Bolado",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Metrohm DropSens S.L. Vivero Ciencias de la Salud C/Colegio Santo Domingo de Guzmán s/n  Oviedo 33010 Spain"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-5701-5727",
+      "authenticated-orcid": false,
+      "given": "Carlo Augusto",
+      "family": "Bortolotti",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6256-8281",
+      "authenticated-orcid": false,
+      "given": "Paolo",
+      "family": "Samorì",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Université de Strasbourg, CNRS, ISIS  8 allée Gaspard Monge Strasbourg 67000 France"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-6648-5803",
+      "authenticated-orcid": false,
+      "given": "Fabio",
+      "family": "Biscarini",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Life Sciences University of Modena and Reggio Emilia  via Campi 103 Modena 41125 Italy"
+       },
+       {
+        "name": "Center for Translational Neurophysiology Istituto Italiano di Tecnologia  Via Fossato di Mortara 17–19 Ferrara 44121 Italy"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Wiley",
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       7,
+       28
+      ]
+     ]
+    },
+    "DOI": "10.1002/adma.202211352",
+    "container-title": "Advanced Materials",
+    "volume": "35"
+   },
+   "license": null
+  },
+  "10.1002/adsr.202500188": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Fe\n                    <sub>3</sub>\n                    O\n                    <sub>4</sub>\n                    @MoS\n                    <sub>2</sub>\n                    /MoO\n                    <sub>3</sub>\n                    /rGO Nanocomposite for Ammonia Gas‐Sensing at Room Temperature",
+    "author": [
+     {
+      "given": "Abdul",
+      "family": "Selim",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "Department of Low‐dimensional Systems, J. Heyrovský Institute of Physical Chemistry Czech Academy of Sciences  Prague Czech Republic"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Michal",
+      "family": "Jakl",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Low‐dimensional Systems, J. Heyrovský Institute of Physical Chemistry Czech Academy of Sciences  Prague Czech Republic"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Martin",
+      "family": "Mergl",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Low‐dimensional Systems, J. Heyrovský Institute of Physical Chemistry Czech Academy of Sciences  Prague Czech Republic"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Tereza",
+      "family": "Václavů",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Low‐dimensional Systems, J. Heyrovský Institute of Physical Chemistry Czech Academy of Sciences  Prague Czech Republic"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Jan",
+      "family": "Plšek",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Low‐dimensional Systems, J. Heyrovský Institute of Physical Chemistry Czech Academy of Sciences  Prague Czech Republic"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-9574-4368",
+      "authenticated-orcid": false,
+      "given": "Martin",
+      "family": "Kalbáč",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Low‐dimensional Systems, J. Heyrovský Institute of Physical Chemistry Czech Academy of Sciences  Prague Czech Republic"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     }
+    ],
+    "publisher": "Wiley",
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       2
+      ]
+     ]
+    },
+    "DOI": "10.1002/adsr.202500188",
+    "container-title": "Advanced Sensor Research",
+    "volume": "5"
+   },
+   "license": null
+  },
+  "10.1002/fuce.70057": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Spatially Resolved Current Density and Electrochemical Impedance Spectroscopy in PEM Fuel Cells",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0009-0008-1519-6532",
+      "authenticated-orcid": false,
+      "given": "Eva",
+      "family": "Fensterle",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "Zentrum Für Sonnenenergie‐ und Wasserstoff‐Forschung Baden‐Württemberg (ZSW)  Ulm Germany"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Frank",
+      "family": "Rabsahl",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Zentrum Für Sonnenenergie‐ und Wasserstoff‐Forschung Baden‐Württemberg (ZSW)  Ulm Germany"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Jürgen",
+      "family": "Hunger",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Zentrum Für Sonnenenergie‐ und Wasserstoff‐Forschung Baden‐Württemberg (ZSW)  Ulm Germany"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Florian",
+      "family": "Wilhelm",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Zentrum Für Sonnenenergie‐ und Wasserstoff‐Forschung Baden‐Württemberg (ZSW)  Ulm Germany"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Joachim",
+      "family": "Scholta",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Zentrum Für Sonnenenergie‐ und Wasserstoff‐Forschung Baden‐Württemberg (ZSW)  Ulm Germany"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Markus",
+      "family": "Hölzle",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Zentrum Für Sonnenenergie‐ und Wasserstoff‐Forschung Baden‐Württemberg (ZSW)  Ulm Germany"
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Wiley",
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       2,
+       27
+      ]
+     ]
+    },
+    "DOI": "10.1002/fuce.70057",
+    "container-title": "Fuel Cells",
+    "volume": "26"
+   },
+   "license": null
+  },
+  "10.1007/978-981-13-3498-6_30": {
+   "csl": {
+    "type": "book-chapter",
+    "title": "Bone Fracture Detection by Electrical Bioimpedance: Measurements in Ex-Vivo Mammalian Femur",
+    "author": [
+     {
+      "given": "Antonio H.",
+      "family": "Dell’Osa",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Alberto",
+      "family": "Concu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Fernando",
+      "family": "Dobarro",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "J. Carmelo",
+      "family": "Felice",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Springer Singapore",
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "DOI": "10.1007/978-981-13-3498-6_30",
+    "container-title": "IFMBE Proceedings",
+    "page": "203-207"
+   },
+   "license": null
+  },
+  "10.1016/j.electacta.2026.149693": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Physically motivated impedance expressions for electrochemical impedance spectroscopy under gas evolution",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0003-4810-9876",
+      "authenticated-orcid": false,
+      "given": "J. Raphael",
+      "family": "Seidenberg",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Niklas",
+      "family": "Thissen",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-0491-514X",
+      "authenticated-orcid": false,
+      "given": "Anna K.",
+      "family": "Mechler",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-1790-0235",
+      "authenticated-orcid": false,
+      "given": "Dominik",
+      "family": "Bongartz",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Elsevier BV",
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       11
+      ]
+     ]
+    },
+    "DOI": "10.1016/j.electacta.2026.149693",
+    "container-title": "Electrochimica Acta",
+    "volume": "576",
+    "page": "149693"
+   },
+   "license": null
+  },
+  "10.1016/j.est.2026.121144": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Automated electrochemical impedance spectroscopy fitting for quantitative analysis of degradation modes in lithium-ion batteries",
+    "author": [
+     {
+      "given": "Salvatore Gianluca",
+      "family": "Leonardi",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Gioacchino",
+      "family": "Musicò",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Giovanni",
+      "family": "Lucà Trombetta",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Davide",
+      "family": "Aloisio",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Giovanni",
+      "family": "Brunaccini",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Francesco",
+      "family": "Sergi",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Elsevier BV",
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       4
+      ]
+     ]
+    },
+    "DOI": "10.1016/j.est.2026.121144",
+    "container-title": "Journal of Energy Storage",
+    "volume": "154",
+    "page": "121144"
+   },
+   "license": null
+  },
+  "10.1021/acsomega.6c01299": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Corrosion and Electrolysis Mechanisms of Elemental Cobalt in NaCl Solution",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0009-0006-1446-1539",
+      "authenticated-orcid": true,
+      "given": "Shengjiao",
+      "family": "Yang",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "College of Construction Engineering",
+        "place": [
+         "Changchun, China"
+        ]
+       },
+       {
+        "name": "Jilin University",
+        "place": [
+         "Changchun, China"
+        ]
+       },
+       {
+        "name": "Key Laboratory of Drilling and Exploitation Technology in Complex Conditions",
+        "place": [
+         "Changchun, China"
+        ]
+       },
+       {
+        "name": "Ministry of Natural Resources (Jilin University)",
+        "place": [
+         "Changchun, China"
+        ]
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Baochang",
+      "family": "Liu",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "College of Construction Engineering",
+        "place": [
+         "Changchun, China"
+        ]
+       },
+       {
+        "name": "Jilin University",
+        "place": [
+         "Changchun, China"
+        ]
+       },
+       {
+        "name": "Key Laboratory of Drilling and Exploitation Technology in Complex Conditions",
+        "place": [
+         "Changchun, China"
+        ]
+       },
+       {
+        "name": "Ministry of Natural Resources (Jilin University)",
+        "place": [
+         "Changchun, China"
+        ]
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Weiyi",
+      "family": "Yang",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "College of Water Conservancy and Hydropower Engineering",
+        "place": [
+         "Lanzhou, China"
+        ]
+       },
+       {
+        "name": "Gansu Agricultural University",
+        "place": [
+         "Lanzhou, China"
+        ]
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Hongxia",
+      "family": "Tan",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "College of Civil Engineering",
+        "place": [
+         "Xiangtan, China"
+        ]
+       },
+       {
+        "name": "Xiangtan University",
+        "place": [
+         "Xiangtan, China"
+        ]
+       }
+      ],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "American Chemical Society (ACS)",
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       3,
+       5
+      ]
+     ]
+    },
+    "DOI": "10.1021/acsomega.6c01299",
+    "container-title": "ACS Omega",
+    "volume": "11",
+    "page": "16946-16959"
+   },
+   "license": null
+  },
+  "10.1038/s41467-020-15235-7": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Identifying degradation patterns of lithium ion batteries from impedance spectroscopy using machine learning",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0001-7856-9190",
+      "authenticated-orcid": false,
+      "given": "Yunwei",
+      "family": "Zhang",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Qiaochu",
+      "family": "Tang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3780-9711",
+      "authenticated-orcid": false,
+      "given": "Yao",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Jiabin",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Ulrich",
+      "family": "Stimming",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Alpha A.",
+      "family": "Lee",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "issued": {
+     "date-parts": [
+      [
+       2020,
+       4,
+       6
+      ]
+     ]
+    },
+    "DOI": "10.1038/s41467-020-15235-7",
+    "container-title": "Nature Communications",
+    "volume": "11"
+   },
+   "license": null
+  },
+  "10.1088/1742-6596/1272/1/012018": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Simplified geometrical adjustment of bioimpedance measured data to the complex plane with just three parameters",
+    "author": [
+     {
+      "given": "C A",
+      "family": "Gonzalez-Correa",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "IOP Publishing",
+    "issued": {
+     "date-parts": [
+      [
+       2019,
+       7,
+       1
+      ]
+     ]
+    },
+    "DOI": "10.1088/1742-6596/1272/1/012018",
+    "container-title": "Journal of Physics: Conference Series",
+    "volume": "1272",
+    "page": "012018"
+   },
+   "license": null
+  },
+  "10.1088/1758-5090/ae40a0": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Rapid prototyping of a 3D well-shaped, porous, microelectrode array for extracellular recordings from cardiac cell layers and cortical organoids",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0009-0005-1129-4221",
+      "authenticated-orcid": true,
+      "given": "Zeynep Izlen",
+      "family": "Erenoglu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-0219-6871",
+      "authenticated-orcid": false,
+      "given": "Lukas",
+      "family": "Hiendlmeier",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6684-173X",
+      "authenticated-orcid": true,
+      "given": "Fulvia Del",
+      "family": "Duca",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-4147-462X",
+      "authenticated-orcid": true,
+      "given": "Inola",
+      "family": "Kopic",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4408-6697",
+      "authenticated-orcid": false,
+      "given": "Sebastian",
+      "family": "Schmidt",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-6943-737X",
+      "authenticated-orcid": false,
+      "given": "Lennart J K",
+      "family": "Weiß",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-2723-8011",
+      "authenticated-orcid": true,
+      "given": "George Al",
+      "family": "Boustani",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-9462-7167",
+      "authenticated-orcid": true,
+      "given": "Tetsuhiko F",
+      "family": "Teshima",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0001-7224-8919",
+      "authenticated-orcid": false,
+      "given": "Gil",
+      "family": "Westmeyer",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-4438-3755",
+      "authenticated-orcid": true,
+      "given": "Bernhard",
+      "family": "Wolfrum",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "IOP Publishing",
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       3,
+       3
+      ]
+     ]
+    },
+    "DOI": "10.1088/1758-5090/ae40a0",
+    "container-title": "Biofabrication",
+    "volume": "18",
+    "page": "025005"
+   },
+   "license": null
+  },
+  "10.1109/IWIS57888.2022.9975126": {
+   "csl": {
+    "type": "proceedings-article",
+    "title": "Impedance Spectroscopy Analysis of a Thermo-Electrochemical Cell Under Operating Conditions",
+    "author": [
+     {
+      "given": "Sergio",
+      "family": "Castro-Ruiz",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "Universitat Jaume I,Department of Industrial Systems Engineering and Desing,Castell&#x00F3; de la Plana,Spain"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "given": "Jorge",
+      "family": "Garcia-Canadas",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Universitat Jaume I,Department of Industrial Systems Engineering and Desing,Castell&#x00F3; de la Plana,Spain"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     }
+    ],
+    "publisher": "IEEE",
+    "issued": {
+     "date-parts": [
+      [
+       2022,
+       9,
+       27
+      ]
+     ]
+    },
+    "DOI": "10.1109/iwis57888.2022.9975126",
+    "container-title": "2022 International Workshop on Impedance Spectroscopy (IWIS)",
+    "page": "25-27"
+   },
+   "license": null
+  },
+  "10.1149/1945-7111/ac2ebd": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Lithium-Ion Battery Life Model with Electrode Cracking and Early-Life Break-in Processes",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0001-7011-0377",
+      "authenticated-orcid": false,
+      "given": "Kandler",
+      "family": "Smith",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Paul",
+      "family": "Gasper",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Andrew M.",
+      "family": "Colclasure",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Yuta",
+      "family": "Shimonishi",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Shuhei",
+      "family": "Yoshida",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "The Electrochemical Society",
+    "issued": {
+     "date-parts": [
+      [
+       2021,
+       10,
+       1
+      ]
+     ]
+    },
+    "DOI": "10.1149/1945-7111/ac2ebd",
+    "container-title": "Journal of The Electrochemical Society",
+    "volume": "168",
+    "page": "100530"
+   },
+   "license": null
+  },
+  "10.1371/journal.pone.0156522": {
+   "csl": {
+    "type": "journal-article",
+    "title": "Detection and Classification of Measurement Errors in Bioimpedance Spectroscopy",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0001-7473-5083",
+      "authenticated-orcid": false,
+      "given": "David",
+      "family": "Ayllón",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Roberto",
+      "family": "Gil-Pita",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     },
+     {
+      "given": "Fernando",
+      "family": "Seoane",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+       {
+        "vocabulary": "crossref",
+        "role": "author"
+       }
+      ]
+     }
+    ],
+    "publisher": "Public Library of Science (PLoS)",
+    "issued": {
+     "date-parts": [
+      [
+       2016,
+       6,
+       30
+      ]
+     ]
+    },
+    "DOI": "10.1371/journal.pone.0156522",
+    "container-title": "PLOS ONE",
+    "volume": "11",
+    "page": "e0156522"
+   },
+   "license": null
+  },
+  "10.3390/data9060078": {
+   "csl": {
+    "type": "journal-article",
+    "title": "In Vivo and In Vitro Electrochemical Impedance Spectroscopy of Acute and Chronic Intracranial Electrodes",
+    "author": [
+     {
+      "ORCID": "https://orcid.org/0000-0002-1948-6528",
+      "authenticated-orcid": false,
+      "given": "Kyle",
+      "family": "O’Sullivan",
+      "sequence": "first",
+      "affiliation": [
+       {
+        "name": "Department of Biomedical Engineering, University of Utah, 36 S Wasatch Dr, Salt Lake City, UT 84112, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-7046-9125",
+      "authenticated-orcid": false,
+      "given": "Brian",
+      "family": "Philip",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Biomedical Engineering, University of Utah, 36 S Wasatch Dr, Salt Lake City, UT 84112, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-1779-8237",
+      "authenticated-orcid": false,
+      "given": "Jonathan",
+      "family": "Baker",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Brain and Mind Research Institute, Weill Cornell Medical College, 407 E 61st St, New York, NY 10065, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-8843-5468",
+      "authenticated-orcid": false,
+      "given": "John",
+      "family": "Rolston",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Brigham & Women’s Hospital, Harvard Medical School, Boston, MA 02215, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0003-3668-7767",
+      "authenticated-orcid": false,
+      "given": "Mark",
+      "family": "Orazem",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Chemical Engineering, Herbert Wertheim College of Engineering, University of Florida, 1030 Center Drive, P.O. Box 116005, Gainesville, FL 32611-6005, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2317-6194",
+      "authenticated-orcid": false,
+      "given": "Kevin",
+      "family": "Otto",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Biomedical Engineering, Herbert Wertheim College of Engineering, University of Florida, 1275 Center Drive, NEB 363, P.O. Box 116131, Gainesville, FL 32611, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     },
+     {
+      "ORCID": "https://orcid.org/0000-0002-2319-1263",
+      "authenticated-orcid": false,
+      "given": "Christopher",
+      "family": "Butson",
+      "sequence": "additional",
+      "affiliation": [
+       {
+        "name": "Department of Biomedical Engineering, University of Utah, 36 S Wasatch Dr, Salt Lake City, UT 84112, USA"
+       },
+       {
+        "name": "Department of Biomedical Engineering, Herbert Wertheim College of Engineering, University of Florida, 1275 Center Drive, NEB 363, P.O. Box 116131, Gainesville, FL 32611, USA"
+       },
+       {
+        "name": "Norman Fixel Institute for Neurological Diseases, University of Florida, 3009 Williston Road, Gainesville, FL 32608, USA"
+       }
+      ],
+      "role": [
+       {
+        "role": "author",
+        "vocabulary": "crossref"
+       }
+      ]
+     }
+    ],
+    "publisher": "MDPI AG",
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       6
+      ]
+     ]
+    },
+    "DOI": "10.3390/data9060078",
+    "container-title": "Data",
+    "volume": "9",
+    "page": "78"
+   },
+   "license": null
+  },
+  "10.48550/arXiv.2407.20297": {
+   "csl": {
+    "type": "article",
+    "title": "An Assessment of Commonly Used Equivalent Circuit Models for Corrosion Analysis: A Bayesian Approach to Electrochemical Impedance Spectroscopy",
+    "author": [
+     {
+      "family": "Zhang",
+      "given": "Runze"
+     },
+     {
+      "family": "Sur",
+      "given": "Debashish"
+     },
+     {
+      "family": "Li",
+      "given": "Kangming"
+     },
+     {
+      "family": "Witt",
+      "given": "Julia"
+     },
+     {
+      "family": "Black",
+      "given": "Robert"
+     },
+     {
+      "family": "Whittingham",
+      "given": "Alexander"
+     },
+     {
+      "family": "Scully",
+      "given": "John R."
+     },
+     {
+      "family": "Hattrick-Simpers",
+      "given": "Jason"
+     }
+    ],
+    "publisher": "arXiv",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.48550/ARXIV.2407.20297"
+   },
+   "license": null
+  }
+ },
+ "related": {
+  "neural-electrode-eis": [
+   "10.3390/data9060078"
+  ],
+  "single-dispersion": [
+   "10.1007/978-981-13-3498-6_30",
+   "10.1088/1742-6596/1272/1/012018",
+   "10.1371/journal.pone.0156522"
+  ],
+  "porous-microelectrode-eis": [
+   "10.1088/1758-5090/ae40a0"
+  ],
+  "realhyfc-pem": [
+   "10.1002/fuce.70057"
+  ],
+  "ammonia-gas-sensor": [
+   "10.1002/adsr.202500188"
+  ],
+  "gas-evolution-eis": [
+   "10.1016/j.electacta.2026.149693"
+  ],
+  "thermo-electrochemical-cell": [
+   "10.1109/IWIS57888.2022.9975126"
+  ],
+  "rgo-egt-immunosensor": [
+   "10.1002/adma.202211352"
+  ],
+  "leonardi-18650q": [
+   "10.1016/j.est.2026.121144"
+  ],
+  "zhu-zenodo": [
+   "10.1038/s41467-020-15235-7"
+  ],
+  "cobalt-corrosion": [
+   "10.1021/acsomega.6c01299"
+  ],
+  "corrosion-bayesian": [
+   "10.48550/arXiv.2407.20297"
+  ],
+  "corrosion-bayesian-sets": [
+   "10.48550/arXiv.2407.20297"
+  ],
+  "nrel-capacity-eis": [
+   "10.1149/1945-7111/ac2ebd"
+  ]
+ },
+ "single_dispersion_references": [
+  "Ayllón, D., Gil-Pita, R. & Seoane, F. Detection and classification of measurement errors in bioimpedance spectroscopy. PLoS ONE https://doi.org/10.1371/journal.pone.0156522 (2016).",
+  "De Lorenzo A, Andreoli A, Matthie J and Withers P 1997 Predicting body cell mass with bioimpedance by using theoretical methods: a technological review J. Appl. Physiol. 82",
+  "Dell'Osa, A.H., Concu, A., Dobarro, F., Felice, J.C. (2020). Bone Fracture Detection by Electrical Bioimpedance: Measurements in Ex-Vivo Mammalian Femur. In: Bertemes-Filho, P. (eds) 17th International Conference on Electrical Bioimpedance. ICEBI 2019. IFMBE Proceedings, vol 72. Springer, Singapore. https://doi.org/10.1007/978-981-13-3498-6_30",
+  "Gonzalez-Correa, C A. (2019) Simplified geometrical adjustment of bioimpedance measured data to the complex plane with just three parameters. 3rd Latin-American Conference on Bioimpedance 3–5 October 2018, Manizales, Colombia"
+ ],
+ "repositories": {
+  "autoecm": {
+   "title": "AutoECM: code and EIS data provided by QuantumScape",
+   "author": "Schaeffer, Joachim and Gasper, Paul and Goodall, Rhys and Schiek, Andrew and Desai, Tushar and Leduc, Hugo",
+   "year": 2023,
+   "url": "https://github.com/BatteryDEV/AutoECM",
+   "note": "commit 7eeb732c7e09a4db12a2f0fb00f7c60e47de9dd2; data CC BY 4.0 (data/LICENSE), code MIT; accessed 2026-12-14"
+  },
+  "nrel_repo": {
+   "title": "battery_capacity_from_eis",
+   "author": "Gasper, Paul and Schiek, Andrew and Smith, Kandler and Shimonishi, Yuta and Yoshida, Shuhei",
+   "year": 2022,
+   "url": "https://github.com/NatLabRockies/battery_capacity_from_eis",
+   "note": "commit 53a2b62f299991484460bd45e9ae79347bb19097; no licence declared; accessed 2026-12-14"
+  },
+  "nasa_repo": {
+   "title": "Prognostics Center of Excellence Data Set Repository, item 5: Batteries",
+   "author": "Saha, B. and Goebel, K.",
+   "year": 2007,
+   "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+   "note": "no licence stated; acknowledgement of the repository and the data donors requested; accessed 2026-12-14"
+  },
+  "eis_infer": {
+   "title": "EIS-Infer",
+   "author": "González, José Iván",
+   "year": 2026,
+   "url": "https://github.com/jigonzalez930209/eis-infer",
+   "note": "generators of frozen500, eisbench-d, synthetic-tests"
+  }
+ }
+}
