@@ -33,6 +33,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "paper"))
 import accuracy_window  # noqa: E402
 
 BINARY_SHA256 = "b6ed5638259e4a38f84e203d986231e0e45a1da0652c4c8da2d9e574b79a7c1a"
+# Confirmation run with graded drift (CONFIRMATION.md), engine a058d00.
+CONFIRMATION_SHA256 = "7cdf5e4d1afebbed6c10f0896dce1fa4a510cd129a895a4a4b8b5ffc7c68a904"
 BANK = ROOT / "datasets" / "banks" / "ferri-lab-test9"
 DEFAULT = accuracy_window.LEVELS[0]  # 0.3 %: no accuracy flag
 SELECTION_STATES = accuracy_window.SELECTION_STATES
@@ -159,7 +161,7 @@ def main() -> int:
     args = parser.parse_args()
 
     digest = hashlib.sha256(args.binary.read_bytes()).hexdigest()
-    if digest != BINARY_SHA256:
+    if digest not in (BINARY_SHA256, CONFIRMATION_SHA256):
         raise SystemExit(f"binary {digest} is not the registered engine {BINARY_SHA256}")
     frozen = dict(line.split()[::-1] for line in (BANK / "spectra.sha256").read_text().splitlines() if line)
     truth = list(csv.DictReader((BANK / "truth.csv").open(encoding="utf-8")))
