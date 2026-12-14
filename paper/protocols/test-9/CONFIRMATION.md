@@ -35,3 +35,17 @@ result of the first opening (`result.json`, which is kept unchanged). Both are
 reported: the first opening as a failure of the frozen engine, this run as a
 confirmation of the changed engine on data that motivated the change. A pass
 here is not evidence of prospective performance.
+
+## 4. Post hoc subset (added after the run)
+
+After the confirmation result was seen, the authors restricted the analysis
+to the spectra they judge free of spurious features: GC at 110 mV and Au at
+110, 135 and 140 mV of the main group. GC at 170 mV and the oldRE group are
+excluded for spurious features in the spectra; the two blanks (KCl only) are
+described without a gate. Because the subset was chosen after the result,
+it is reported as a post hoc description
+(`paper/evidence/test-9/posthoc-subset.json`), not as a test outcome, and the
+verdict of §3 (fail) stands. In it, GC at 110 mV selects a diffusion element
+in 4 of 5 spectra (all 5 in the five best) with a slope of ln Z_diff(1 Hz)
+against ln c of −0.99; Au selects one in 2 of 8 and returns three- and
+four-arc ladders at 110 mV; no commitment is wrong.

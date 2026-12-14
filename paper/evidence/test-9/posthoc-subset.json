@@ -1,0 +1,164 @@
+{
+ "standing": "post hoc: subset chosen by the authors after the confirmation result was seen; not a test outcome. The confirmation verdict (fail) stands.",
+ "criterion": "GC at 110 mV and Au at 110, 135 and 140 mV of the main group; GC at 170 mV and the oldRE group excluded for spurious features in the spectra; blanks (KCl only) described without a gate",
+ "engine": "a058d00",
+ "source": "paper/evidence/test-9/confirmation.json",
+ "diffusion_selected": {
+  "GC@110": [
+   4,
+   5
+  ],
+  "Au": [
+   2,
+   8
+  ]
+ },
+ "diffusion_top5": {
+  "GC@110": 5,
+  "Au": 3
+ },
+ "wrong_commitments": 0,
+ "gc110_slope_ln_zdiff_ln_c": {
+  "slope": -0.9863056157248804,
+  "n": 4
+ },
+ "rows": [
+  {
+   "id": "GC-10mM-110mV",
+   "selected": "R0-p(R1,C1)-p(R2,CPE2)-CPE3-Ws1",
+   "state": "parameters_not_identifiable",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 182.70461734790084
+  },
+  {
+   "id": "GC-15mM-110mV",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 255.17334339385425
+  },
+  {
+   "id": "GC-1mM-110mV",
+   "selected": "R0-p(CPE1,R1-Wo1)",
+   "state": "predictively_equivalent",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 2770.6799523982468
+  },
+  {
+   "id": "GC-20mM-110mV",
+   "selected": "R0-p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-G1",
+   "state": "parameters_not_identifiable",
+   "diffusion": false,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "GC-5mM-110mV",
+   "selected": "R0-p(R1,CPE1)-W1",
+   "state": "topology_dependent",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 723.7870605151908
+  },
+  {
+   "id": "Au-10mM-110mV",
+   "selected": "p(R1,CPE1)-p(R2,CPE2)-p(R3,CPE3)-p(R4,CPE4)",
+   "state": "parameters_not_identifiable",
+   "diffusion": false,
+   "diffusion_top5": false,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "Au-10mM-135mV",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "diffusion": false,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "Au-15mM-110mV",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "diffusion": false,
+   "diffusion_top5": false,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "Au-15mM-135mV",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)-W1",
+   "state": "parameters_not_identifiable",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 3648.5818900499194
+  },
+  {
+   "id": "Au-1mM-140mV",
+   "selected": "R0-p(CPE1,R1-p(R2,CPE2))-W1",
+   "state": "drift_corrected",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 7136.3740847707995
+  },
+  {
+   "id": "Au-20mM-110mV",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "topology_dependent",
+   "diffusion": false,
+   "diffusion_top5": false,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "Au-20mM-135mV",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-CPE3",
+   "state": "topology_dependent",
+   "diffusion": false,
+   "diffusion_top5": false,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "Au-5mM-110mV",
+   "selected": "p(R0,C0)-p(R1,C1)-p(R2,CPE2)-p(R3,CPE3)",
+   "state": "parameters_not_identifiable",
+   "diffusion": false,
+   "diffusion_top5": false,
+   "committed": false,
+   "z_diffusion_1hz": null
+  }
+ ],
+ "blanks": [
+  {
+   "id": "GC-0mM-170mV",
+   "selected": "R0-p(CPE1,R1-p(C1,R2-CPE3))",
+   "state": "topology_dependent",
+   "diffusion": false,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": null
+  },
+  {
+   "id": "Au-0mM-170mV",
+   "selected": "R0-p(CPE1,R1-W1)",
+   "state": "parameters_not_identifiable",
+   "diffusion": true,
+   "diffusion_top5": true,
+   "committed": false,
+   "z_diffusion_1hz": 76855.67455688353
+  }
+ ]
+}
