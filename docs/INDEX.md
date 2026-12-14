@@ -20,7 +20,7 @@ only points to them and does not restate their numbers.
 | development suite for engine changes | `scripts/fastsuite/` (`make fast-suite`) |
 | documentation site | `docs-site/` (`make docs`) |
 | reproduce a number | `docs/REPRODUCIBILITY.md`, `reproduction/README.md` |
-| the public dataset | `corpus/README.md`, DOI 10.5281/zenodo.23835930 |
+| the public dataset | `corpus/README.md`, DOI 10.5281/zenodo.25197195 |
 | all Markdown in one file | `ALL_MARKDOWN_DOCS.md` (generated) |
 
 ## 2. Code

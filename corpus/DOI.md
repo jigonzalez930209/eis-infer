@@ -6,7 +6,8 @@ transformation.
 
 | dataset | spectra | DOI |
 | --- | ---: | --- |
-| complete normalized corpus | 142,691 | [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930) |
+| complete normalized corpus (v2) | 145,672 | [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195) |
+| version 1 (corpus passes of the paper) | 142,691 | [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930) |
 
 ## Record files
 

@@ -36,7 +36,7 @@ truth:
 The full source catalogue (45 adapter slugs, 48 banks, 142 691 spectra) is
 summarised in the manuscript's data-availability statement. The complete corpus
 is published as a single normalized Zenodo dataset
-(`10.5281/zenodo.23835930`); it contains the engine-ready spectra, labels,
+(`10.5281/zenodo.25197195`, version 2; holds 145 672 spectra in 59 banks: the 142 691 of version 1, unchanged, plus the laboratory, reference-circuit and synthetic test sets.); it contains the engine-ready spectra, labels,
 per-bank source/transformation manifests, one `CHECKSUMS.txt` and the licence
 notes. `corpus/manifest.json` mirrors the global manifest, `corpus/DOI.md`
 records the DOI and `corpus/ZENODO.md` describes the deposit. The paper

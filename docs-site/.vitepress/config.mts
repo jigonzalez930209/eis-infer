@@ -140,7 +140,7 @@ export default defineConfig({
     outline: { level: [2, 3] },
     footer: {
       message: "Code dual-licensed under MIT or Apache-2.0.",
-      copyright: "Corpus: doi:10.5281/zenodo.23835930",
+      copyright: "Corpus: doi:10.5281/zenodo.25197195",
     },
   },
 });

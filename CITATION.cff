@@ -13,8 +13,8 @@ repository-code: "https://github.com/jigonzalez930209/eis-infer"
 abstract: "Rust engine, schemas, manuscript, final tables and figures, and a reproduction capsule for multimodel equivalent-circuit analysis of electrochemical impedance spectroscopy."
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.23835930"
-    description: "EIS corpus — normalized engine-ready spectra (complete dataset)"
+    value: "10.5281/zenodo.25197195"
+    description: "EIS corpus — normalized engine-ready spectra v2 (all spectra used to develop and test)"
 preferred-citation:
   type: article
   title: "Topological instability and parameter identifiability in an automated equivalent-circuit analysis engine"

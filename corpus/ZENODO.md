@@ -3,7 +3,13 @@
 The corpus is published as **one normalized dataset**, not as one record per
 sector:
 
-**DOI:** [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930)
+**Current version (v2):** [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195), built by
+`scripts/corpus/build_corpus_v2.py` and deposited with `scripts/corpus/zenodo_draft_v2.py`.
+Version 2 holds 145 672 spectra in 59 banks: the 142 691 of version 1, unchanged, plus the laboratory, reference-circuit and synthetic test sets.
+
+The rest of this file describes version 1.
+
+**DOI (v1):** [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930)
 
 The record contains:
 

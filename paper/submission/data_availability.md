@@ -15,11 +15,11 @@ normalized dataset in Zenodo:
 
 | dataset | spectra | DOI |
 | --- | ---: | --- |
-| normalized complete corpus | 142 691 | [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930) |
+| normalized complete corpus (v2) | 145 672 | [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195) |
 
 The record contains the engine-ready spectra (`id,label,frequency_hz,z_re,z_im`),
 the circuit labels where available, optional parameters/metadata, and a manifest
-with the source DOI/URL, adapter and transformation for each of the 48 banks. It
+with the source DOI/URL, adapter and transformation for each of the 59 banks. It
 also includes `FORMAT.md`, `PROVENANCE.md`, `LICENSE-NOTES.md`, validation tools
 and one `CHECKSUMS.txt`. The raw source archives are not redistributed. `corpus/`
 contains the build/upload metadata and `corpus/DOI.md` is the generated DOI

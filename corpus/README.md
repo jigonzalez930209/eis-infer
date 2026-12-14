@@ -1,10 +1,13 @@
 # EIS corpus — normalized engine-ready spectra
 
-**142 691 spectra · 48 banks · 7 sectors · 7 580 436 points.**
+**145 672 spectra · 59 banks · 7 739 200 points (version 2).**
+
+Version 2 holds 145 672 spectra in 59 banks: the 142 691 of version 1, unchanged, plus the laboratory, reference-circuit and synthetic test sets. It is built by
+`scripts/corpus/build_corpus_v2.py`; the file list below describes version 1.
 
 This directory documents the single public dataset:
 
-**DOI:** [10.5281/zenodo.23835930](https://doi.org/10.5281/zenodo.23835930)
+**DOI:** [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195)
 
 The dataset contains the **exact normalized output used by the engine**, not a
 copy of the raw source archives. Every bank has a tidy `spectra.csv`

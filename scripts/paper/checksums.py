@@ -31,7 +31,7 @@ def collect() -> dict[str, str]:
     """Every paper artefact except the checksum record itself."""
     files = {}
     for path in sorted(PAPER.rglob("*")):
-        if not path.is_file() or path in EXCLUDE:
+        if not path.is_file() or path in EXCLUDE or "runs" in path.parts:  # runs/ is gitignored
             continue
         if path.suffix.lower() not in SUFFIXES:
             continue

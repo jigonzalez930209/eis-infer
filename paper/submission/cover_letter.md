@@ -50,7 +50,7 @@ and on two model-generated datasets the difference exceeded the limit of the
 evaluation plan. Code, spectra,
 protocols and results are public
 (`https://github.com/jigonzalez930209/eis-infer`; corpus
-doi:10.5281/zenodo.23835930).
+doi:10.5281/zenodo.25197195).
 
 **Highlights**
 
