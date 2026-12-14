@@ -3,7 +3,7 @@
  "measured": {
   "n": 32062,
   "coverage": {
-   "numerator": 27446,
+   "numerator": 27452,
    "denominator": 32062
   },
   "states": {
@@ -15,7 +15,11 @@
    "denominator": 32062
   },
   "data_invalid": {
-   "numerator": 5612,
+   "numerator": 3536,
+   "denominator": 32062
+  },
+  "drift_corrected": {
+   "numerator": 151,
    "denominator": 32062
   }
  },
@@ -28,10 +32,22 @@
   "states": {
    "numerator": 6738,
    "denominator": 28319
+  },
+  "kk_fail": {
+   "numerator": 1,
+   "denominator": 28319
+  },
+  "data_invalid": {
+   "numerator": 2,
+   "denominator": 28319
+  },
+  "drift_corrected": {
+   "numerator": 0,
+   "denominator": 28319
   }
  },
  "errors": 0,
- "engine": "1dda2ea",
+ "engine": "a058d00",
  "mode": "quick --no-uncertainty",
  "reserved_excluded": 798
 }

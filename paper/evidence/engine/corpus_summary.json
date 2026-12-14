@@ -4,57 +4,59 @@
   "spectra": 141893,
   "errors": 0,
   "status": {
-   "Qualified": 80798,
-   "Valid": 56459,
-   "Rejected": 4636
+   "Qualified": 80864,
+   "Rejected": 4630,
+   "Valid": 56399
   },
   "evidence_band": {
-   "Resolved": 109083,
-   "none": 3835,
-   "Weak": 18915,
-   "Ambiguous": 10060
+   "Resolved": 108920,
+   "Ambiguous": 10065,
+   "Weak": 18612,
+   "none": 4296
   },
   "resolved_states": 17501,
   "states": {
-   "library_insufficient": 99444,
+   "library_insufficient": 100279,
    "ambiguous_selection": 16316,
-   "parameters_not_identifiable": 13237,
-   "data_invalid": 5614,
-   "topology_dependent": 2891,
-   "predictively_equivalent": 2250,
+   "parameters_not_identifiable": 13599,
+   "data_invalid": 3538,
+   "topology_dependent": 3267,
+   "predictively_equivalent": 2457,
    "stable_selection": 1185,
-   "noise_correlated": 956
+   "noise_correlated": 1101,
+   "drift_corrected": 151
   },
   "kk_fail": 2662,
-  "seconds": 232208.2
+  "seconds": 222944.9
  },
  "real": {
   "spectra": 60381,
   "errors": 0,
   "status": {
-   "Qualified": 29092,
-   "Valid": 26653,
-   "Rejected": 4636
+   "Qualified": 29158,
+   "Rejected": 4630,
+   "Valid": 26593
   },
   "evidence_band": {
-   "Resolved": 42898,
-   "none": 3745,
-   "Weak": 8081,
-   "Ambiguous": 5657
+   "Resolved": 42735,
+   "Ambiguous": 5662,
+   "Weak": 7778,
+   "none": 4206
   },
   "resolved_states": 17240,
   "states": {
-   "library_insufficient": 18753,
+   "library_insufficient": 19588,
    "ambiguous_selection": 16055,
-   "parameters_not_identifiable": 12906,
-   "data_invalid": 5614,
-   "topology_dependent": 2799,
-   "predictively_equivalent": 2197,
+   "parameters_not_identifiable": 13268,
+   "data_invalid": 3538,
+   "topology_dependent": 3175,
+   "predictively_equivalent": 2404,
    "stable_selection": 1185,
-   "noise_correlated": 872
+   "noise_correlated": 1017,
+   "drift_corrected": 151
   },
   "kk_fail": 2662,
-  "seconds": 117329.2
+  "seconds": 108065.8
  },
  "synthetic": {
   "spectra": 81512,
@@ -85,110 +87,112 @@
   "spectra": 53584,
   "errors": 0,
   "status": {
-   "Valid": 25066,
-   "Qualified": 23987,
+   "Valid": 25013,
+   "Qualified": 24040,
    "Rejected": 4531
   },
   "evidence_band": {
-   "Weak": 6979,
-   "Resolved": 38075,
-   "Ambiguous": 4853,
-   "none": 3677
+   "Weak": 6689,
+   "Resolved": 37858,
+   "Ambiguous": 4891,
+   "none": 4146
   },
   "resolved_states": 15800,
   "states": {
-   "library_insufficient": 18742,
+   "library_insufficient": 19557,
    "ambiguous_selection": 15215,
-   "parameters_not_identifiable": 9293,
-   "data_invalid": 5036,
-   "predictively_equivalent": 2093,
-   "topology_dependent": 1806,
-   "noise_correlated": 814,
-   "stable_selection": 585
+   "parameters_not_identifiable": 9418,
+   "data_invalid": 3442,
+   "predictively_equivalent": 2245,
+   "topology_dependent": 2098,
+   "noise_correlated": 924,
+   "stable_selection": 585,
+   "drift_corrected": 100
   },
   "kk_fail": 2615,
-  "seconds": 94298.6
+  "seconds": 86264.8
  },
  "sector:biointerfaces-tissue": {
   "spectra": 1155,
   "errors": 0,
   "status": {
-   "Qualified": 688,
-   "Valid": 462,
+   "Qualified": 698,
+   "Valid": 452,
    "Rejected": 5
   },
   "evidence_band": {
-   "Ambiguous": 206,
-   "Resolved": 710,
-   "Weak": 234,
+   "Ambiguous": 188,
+   "Resolved": 737,
+   "Weak": 225,
    "none": 5
   },
   "resolved_states": 139,
   "states": {
-   "parameters_not_identifiable": 505,
-   "data_invalid": 299,
-   "topology_dependent": 163,
+   "parameters_not_identifiable": 665,
+   "topology_dependent": 214,
    "ambiguous_selection": 132,
-   "predictively_equivalent": 29,
-   "noise_correlated": 18,
+   "drift_corrected": 48,
+   "predictively_equivalent": 41,
+   "noise_correlated": 35,
+   "data_invalid": 11,
    "stable_selection": 7,
    "library_insufficient": 2
   },
   "kk_fail": 1,
-  "seconds": 1662.9
+  "seconds": 1254.8
  },
  "sector:biosensors": {
   "spectra": 1060,
   "errors": 0,
   "status": {
-   "Qualified": 589,
-   "Valid": 415,
-   "Rejected": 56
+   "Qualified": 593,
+   "Rejected": 50,
+   "Valid": 417
   },
   "evidence_band": {
-   "Resolved": 686,
-   "none": 21,
-   "Weak": 184,
-   "Ambiguous": 169
+   "Resolved": 683,
+   "Ambiguous": 172,
+   "Weak": 190,
+   "none": 15
   },
   "resolved_states": 193,
   "states": {
-   "parameters_not_identifiable": 599,
+   "parameters_not_identifiable": 631,
    "ambiguous_selection": 193,
-   "topology_dependent": 143,
-   "data_invalid": 93,
-   "predictively_equivalent": 16,
-   "noise_correlated": 15,
-   "library_insufficient": 1
+   "topology_dependent": 150,
+   "data_invalid": 31,
+   "library_insufficient": 21,
+   "predictively_equivalent": 17,
+   "noise_correlated": 16,
+   "drift_corrected": 1
   },
   "kk_fail": 29,
-  "seconds": 2256.1
+  "seconds": 1754.0
  },
  "sector:corrosion-coatings": {
   "spectra": 3059,
   "errors": 0,
   "status": {
-   "Qualified": 2970,
-   "Valid": 88,
+   "Qualified": 2971,
+   "Valid": 87,
    "Rejected": 1
   },
   "evidence_band": {
-   "Resolved": 2162,
-   "Weak": 556,
-   "Ambiguous": 340,
-   "none": 1
+   "Resolved": 2161,
+   "Weak": 558,
+   "Ambiguous": 340
   },
   "resolved_states": 361,
   "states": {
-   "parameters_not_identifiable": 1989,
-   "topology_dependent": 643,
+   "parameters_not_identifiable": 2003,
+   "topology_dependent": 647,
    "ambiguous_selection": 361,
-   "predictively_equivalent": 33,
-   "data_invalid": 21,
-   "noise_correlated": 12
+   "predictively_equivalent": 34,
+   "noise_correlated": 12,
+   "data_invalid": 2
   },
   "kk_fail": 1,
-  "seconds": 5318.6
+  "seconds": 5281.0
  },
  "sector:fuel-cells": {
   "spectra": 98,
@@ -219,29 +223,30 @@
   "spectra": 1425,
   "errors": 0,
   "status": {
-   "Valid": 572,
-   "Qualified": 813,
+   "Qualified": 811,
+   "Valid": 574,
    "Rejected": 40
   },
   "evidence_band": {
-   "Ambiguous": 83,
-   "Resolved": 1185,
-   "Weak": 116,
-   "none": 41
+   "Resolved": 1216,
+   "Weak": 104,
+   "Ambiguous": 65,
+   "none": 40
   },
   "resolved_states": 740,
   "states": {
    "stable_selection": 593,
-   "parameters_not_identifiable": 464,
-   "data_invalid": 165,
+   "parameters_not_identifiable": 495,
    "ambiguous_selection": 147,
-   "topology_dependent": 26,
-   "predictively_equivalent": 21,
+   "predictively_equivalent": 62,
+   "data_invalid": 52,
+   "topology_dependent": 48,
+   "noise_correlated": 21,
    "library_insufficient": 5,
-   "noise_correlated": 4
+   "drift_corrected": 2
   },
   "kk_fail": 16,
-  "seconds": 13602.3
+  "seconds": 13320.6
  },
  "sector:synthetic": {
   "spectra": 81512,

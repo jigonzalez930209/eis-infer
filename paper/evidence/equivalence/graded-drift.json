@@ -1,0 +1,164 @@
+{
+ "engine": "a058d00 (graded sweep drift)",
+ "previous_engine": "be536a4 default (binary b6ed5638...)",
+ "rule": "The drift correction acts only on a spectrum whose Lin-KK drift test fires, so only spectra the previous engine left DataInvalid can change. Evidence sets with no flagged spectrum are carried over unchanged; sets with flagged spectra were re-run (their DataInvalid spectra, or the whole set) with engine a058d00.",
+ "drift_flagged_by_input_set": {
+  "batterydev-all": {
+   "n": 80,
+   "drift": 0,
+   "error": 0
+  },
+  "batterydev500": {
+   "n": 504,
+   "drift": 0,
+   "error": 0
+  },
+  "bronze-conservation": {
+   "n": 40,
+   "drift": 3,
+   "error": 0
+  },
+  "buchicchio": {
+   "n": 80,
+   "drift": 0,
+   "error": 0
+  },
+  "cobalt-corrosion": {
+   "n": 13,
+   "drift": 6,
+   "error": 0
+  },
+  "corrosion-bayesian-sets": {
+   "n": 300,
+   "drift": 0,
+   "error": 0
+  },
+  "dummy-beaunier-lentka": {
+   "n": 3,
+   "drift": 0,
+   "error": 0
+  },
+  "dummy-diode-lentka": {
+   "n": 1,
+   "drift": 0,
+   "error": 0
+  },
+  "dummy-lab-20260505": {
+   "n": 18,
+   "drift": 0,
+   "error": 0
+  },
+  "dummy-lab-test7": {
+   "n": 33,
+   "drift": 0,
+   "error": 0
+  },
+  "dummy-randles-miranda": {
+   "n": 8,
+   "drift": 0,
+   "error": 0
+  },
+  "eisbench-d": {
+   "n": 384,
+   "drift": 0,
+   "error": 0
+  },
+  "frozen500": {
+   "n": 512,
+   "drift": 0,
+   "error": 0
+  },
+  "galeotti-lipo": {
+   "n": 549,
+   "drift": 0,
+   "error": 0
+  },
+  "leonardi-18650q": {
+   "n": 500,
+   "drift": 0,
+   "error": 0
+  },
+  "lg3500-cathode-eis": {
+   "n": 0,
+   "drift": 0,
+   "error": 0
+  },
+  "m9-impedancepy-a": {
+   "n": 240,
+   "drift": 0,
+   "error": 0
+  },
+  "m9-impedancepy-b": {
+   "n": 240,
+   "drift": 0,
+   "error": 0
+  },
+  "mustafa-lfp": {
+   "n": 440,
+   "drift": 0,
+   "error": 0
+  },
+  "nrel-capacity-eis": {
+   "n": 402,
+   "drift": 1,
+   "error": 0
+  },
+  "realhyfc-pem": {
+   "n": 30,
+   "drift": 0,
+   "error": 0
+  },
+  "single-dispersion": {
+   "n": 202,
+   "drift": 41,
+   "error": 0
+  },
+  "siox-pdms": {
+   "n": 13,
+   "drift": 3,
+   "error": 0
+  },
+  "test8-public": {
+   "n": 393,
+   "drift": 51,
+   "error": 0
+  },
+  "wisconsin-panasonic": {
+   "n": 20,
+   "drift": 3,
+   "error": 0
+  },
+  "zenodo-21700-eis": {
+   "n": 0,
+   "drift": 0,
+   "error": 0
+  },
+  "S3-draw": {
+   "n": 330,
+   "drift": 44,
+   "error": 0
+  },
+  "s3-replicate": {
+   "n": 330,
+   "drift": 46,
+   "error": 0
+  },
+  "reserved": {
+   "n": 798,
+   "drift": 151,
+   "error": 0
+  }
+ },
+ "paired_identity_check": {
+  "spectra": 3045,
+  "banks": 18,
+  "mode": "quick, seed 42",
+  "identical_state_selected_top5": 2954,
+  "changed_with_drift": 91,
+  "changed_without_drift": 0
+ },
+ "unit_and_suite": {
+  "unit_tests": "504 passed",
+  "fast_suite": "drift2 vs sw4: promote (paper/evidence/engine/fastsuite.json)"
+ }
+}

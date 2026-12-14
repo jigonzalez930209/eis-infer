@@ -10,17 +10,17 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.795,
-      "numerator": 159,
+      "value": 0.785,
+      "numerator": 157,
       "denominator": 200,
-      "rate": 0.795,
+      "rate": 0.785,
       "unit": "fraction",
       "ci95": {
-        "low": 0.7337430194757748,
-        "high": 0.8451382379616379
+        "low": 0.7229769265100339,
+        "high": 0.8362812374549242
       },
-      "display": "79.5 % (159/200)",
-      "display_ci": "79.5 % (159/200); 95 % CI 73.4–84.5",
+      "display": "78.5 % (157/200)",
+      "display_ci": "78.5 % (157/200); 95 % CI 72.3–83.6",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -44,17 +44,17 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.93,
-      "numerator": 186,
+      "value": 0.915,
+      "numerator": 183,
       "denominator": 200,
-      "rate": 0.93,
+      "rate": 0.915,
       "unit": "fraction",
       "ci95": {
-        "low": 0.8859451911438936,
-        "high": 0.9578478281716571
+        "low": 0.8681041292843443,
+        "high": 0.9462542498225244
       },
-      "display": "93.0 % (186/200)",
-      "display_ci": "93.0 % (186/200); 95 % CI 88.6–95.8",
+      "display": "91.5 % (183/200)",
+      "display_ci": "91.5 % (183/200); 95 % CI 86.8–94.6",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -164,7 +164,7 @@
     },
     {
       "id": "R-S3-DRIFT",
-      "label": "S3 drifting spectra flagged DataInvalid",
+      "label": "S3 drifting spectra flagged (DataInvalid or DriftCorrected)",
       "kind": "rate",
       "scope": "development",
       "status": "certified",
@@ -197,7 +197,7 @@
     },
     {
       "id": "R-S3-FALSE-INVALID",
-      "label": "S3 consistent spectra flagged DataInvalid",
+      "label": "S3 consistent spectra flagged (DataInvalid or DriftCorrected)",
       "kind": "rate",
       "scope": "development",
       "status": "certified",
@@ -777,17 +777,17 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.7933333333333333,
-      "numerator": 119,
+      "value": 0.8,
+      "numerator": 120,
       "denominator": 150,
-      "rate": 0.7933333333333333,
+      "rate": 0.8,
       "unit": "fraction",
       "ci95": {
-        "low": 0.7216063981873552,
-        "high": 0.8504110584500398
+        "low": 0.7288586692020037,
+        "high": 0.8561591841771504
       },
-      "display": "79.3 % (119/150)",
-      "display_ci": "79.3 % (119/150); 95 % CI 72.2–85.0",
+      "display": "80.0 % (120/150)",
+      "display_ci": "80.0 % (120/150); 95 % CI 72.9–85.6",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -866,9 +866,9 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.00521244990837986,
+      "value": 0.005160592125994191,
       "unit": "",
-      "display": "5.21e-03",
+      "display": "5.16e-03",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -889,9 +889,9 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.006516635704949193,
+      "value": 0.005962925182357036,
       "unit": "",
-      "display": "6.52e-03",
+      "display": "5.96e-03",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -912,17 +912,17 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.6833333333333333,
-      "numerator": 41,
+      "value": 0.6666666666666666,
+      "numerator": 40,
       "denominator": 60,
-      "rate": 0.6833333333333333,
+      "rate": 0.6666666666666666,
       "unit": "fraction",
       "ci95": {
-        "low": 0.5576623297382323,
-        "high": 0.7869413244763347
+        "low": 0.5405686645211968,
+        "high": 0.7727073847647731
       },
-      "display": "68.3 % (41/60)",
-      "display_ci": "68.3 % (41/60); 95 % CI 55.8–78.7",
+      "display": "66.7 % (40/60)",
+      "display_ci": "66.7 % (40/60); 95 % CI 54.1–77.3",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1406,17 +1406,17 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.8773333333333333,
-      "numerator": 658,
+      "value": 0.8866666666666667,
+      "numerator": 665,
       "denominator": 750,
-      "rate": 0.8773333333333333,
+      "rate": 0.8866666666666667,
       "unit": "fraction",
       "ci95": {
-        "low": 0.8519134845546662,
-        "high": 0.8989075181604772
+        "low": 0.8619815602500628,
+        "high": 0.907410986701851
       },
-      "display": "87.7 % (658/750)",
-      "display_ci": "87.7 % (658/750); 95 % CI 85.2–89.9",
+      "display": "88.7 % (665/750)",
+      "display_ci": "88.7 % (665/750); 95 % CI 86.2–90.7",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1437,14 +1437,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0085,
+      "value": -0.0178,
       "ci95": {
-        "low": -0.0429,
-        "high": 0.0257
+        "low": -0.0518,
+        "high": 0.0158
       },
       "unit": "fraction",
-      "display": "−0.9 pp",
-      "display_ci": "−0.9 pp (95 % CI −4.3 to +2.6)",
+      "display": "−1.8 pp",
+      "display_ci": "−1.8 pp (95 % CI −5.2 to +1.6)",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1652,14 +1652,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0018,
+      "value": -0.0158,
       "ci95": {
-        "low": -0.0453,
-        "high": 0.0419
+        "low": -0.0446,
+        "high": 0.0132
       },
       "unit": "fraction",
-      "display": "−0.2 pp",
-      "display_ci": "−0.2 pp (95 % CI −4.5 to +4.2)",
+      "display": "−1.6 pp",
+      "display_ci": "−1.6 pp (95 % CI −4.5 to +1.3)",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1730,17 +1730,17 @@
       "scope": "descriptive",
       "status": "certified",
       "notes": "",
-      "value": 0.8560289439211528,
-      "numerator": 27446,
+      "value": 0.8562160813423991,
+      "numerator": 27452,
       "denominator": 32062,
-      "rate": 0.8560289439211528,
+      "rate": 0.8562160813423991,
       "unit": "fraction",
       "ci95": {
-        "low": 0.8521436020277424,
-        "high": 0.8598289819232678
+        "low": 0.8523327950211631,
+        "high": 0.8600140189345521
       },
-      "display": "85.6 % (27 446/32 062)",
-      "display_ci": "85.6 % (27 446/32 062); 95 % CI 85.2–86.0",
+      "display": "85.6 % (27 452/32 062)",
+      "display_ci": "85.6 % (27 452/32 062); 95 % CI 85.2–86.0",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1821,6 +1821,72 @@
       },
       "used_in": [
         "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-INVALID",
+      "label": "Full-corpus DataInvalid, measured spectra",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.1102863202545069,
+      "numerator": 3536,
+      "denominator": 32062,
+      "rate": 0.1102863202545069,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.106904122053523,
+        "high": 0.11376189314859068
+      },
+      "display": "11.0 % (3536/32 062)",
+      "display_ci": "11.0 % (3536/32 062); 95 % CI 10.7–11.4",
+      "source": {
+        "files": [
+          "paper/evidence/engine/summary.json"
+        ],
+        "json_pointers": [
+          "/corpus/measured/data_invalid"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "1dda2ea",
+        "generated_at": "2026-11-22"
+      },
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-CORPUS-DRIFTCORR",
+      "label": "Full-corpus DriftCorrected, measured spectra",
+      "kind": "rate",
+      "scope": "descriptive",
+      "status": "certified",
+      "notes": "",
+      "value": 0.004709625101366103,
+      "numerator": 151,
+      "denominator": 32062,
+      "rate": 0.004709625101366103,
+      "unit": "fraction",
+      "ci95": {
+        "low": 0.004017247529757856,
+        "high": 0.0055206733513598
+      },
+      "display": "0.5 % (151/32 062)",
+      "display_ci": "0.5 % (151/32 062); 95 % CI 0.4–0.6",
+      "source": {
+        "files": [
+          "paper/evidence/engine/summary.json"
+        ],
+        "json_pointers": [
+          "/corpus/measured/drift_corrected"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "1dda2ea",
+        "generated_at": "2026-11-22"
+      },
+      "used_in": [
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -2661,17 +2727,17 @@
       "scope": "replicate",
       "status": "certified",
       "notes": "",
-      "value": 0.815,
-      "numerator": 163,
+      "value": 0.81,
+      "numerator": 162,
       "denominator": 200,
-      "rate": 0.815,
+      "rate": 0.81,
       "unit": "fraction",
       "ci95": {
-        "low": 0.7554293723884824,
-        "high": 0.8626980719938395
+        "low": 0.7499876129240015,
+        "high": 0.8583282847220932
       },
-      "display": "81.5 % (163/200)",
-      "display_ci": "81.5 % (163/200); 95 % CI 75.5–86.3",
+      "display": "81.0 % (162/200)",
+      "display_ci": "81.0 % (162/200); 95 % CI 75.0–85.8",
       "source": {
         "files": [
           "paper/evidence/s3-replicate/results.json"
@@ -2999,12 +3065,12 @@
       "scope": "replicate",
       "status": "certified",
       "notes": "",
-      "value": 0.815,
-      "numerator": 163,
+      "value": 0.81,
+      "numerator": 162,
       "denominator": 200,
-      "rate": 0.815,
+      "rate": 0.81,
       "unit": "fraction",
-      "display": "163/200",
+      "display": "162/200",
       "source": {
         "files": [
           "paper/evidence/s3-replicate/sensitivity.json"
@@ -3028,12 +3094,12 @@
       "scope": "replicate",
       "status": "certified",
       "notes": "",
-      "value": 0.815,
-      "numerator": 163,
+      "value": 0.81,
+      "numerator": 162,
       "denominator": 200,
-      "rate": 0.815,
+      "rate": 0.81,
       "unit": "fraction",
-      "display": "163/200",
+      "display": "162/200",
       "source": {
         "files": [
           "paper/evidence/s3-replicate/sensitivity.json"
@@ -3113,12 +3179,12 @@
       "scope": "replicate",
       "status": "certified",
       "notes": "",
-      "value": 0.76,
-      "numerator": 152,
+      "value": 0.755,
+      "numerator": 151,
       "denominator": 200,
-      "rate": 0.76,
+      "rate": 0.755,
       "unit": "fraction",
-      "display": "152/200",
+      "display": "151/200",
       "source": {
         "files": [
           "paper/evidence/s3-replicate/sensitivity.json"
@@ -3434,17 +3500,17 @@
       "scope": "descriptive",
       "status": "certified",
       "notes": "",
-      "value": 0.8599900193375335,
-      "numerator": 27573,
+      "value": 0.8594286070737945,
+      "numerator": 27555,
       "denominator": 32062,
-      "rate": 0.8599900193375335,
+      "rate": 0.8594286070737945,
       "unit": "fraction",
       "ci95": {
-        "low": 0.8561486653864266,
-        "high": 0.8637451203308365
+        "low": 0.8555809569611346,
+        "high": 0.863190138742014
       },
-      "display": "86.0 % (27 573/32 062)",
-      "display_ci": "86.0 % (27 573/32 062); 95 % CI 85.6–86.4",
+      "display": "85.9 % (27 555/32 062)",
+      "display_ci": "85.9 % (27 555/32 062); 95 % CI 85.6–86.3",
       "source": {
         "files": [
           "paper/evidence/equivalence/quick-vs-full.json"
@@ -3468,17 +3534,17 @@
       "scope": "descriptive",
       "status": "certified",
       "notes": "",
-      "value": 0.8080905745118833,
-      "numerator": 25909,
+      "value": 0.7900318133616119,
+      "numerator": 25330,
       "denominator": 32062,
-      "rate": 0.8080905745118833,
+      "rate": 0.7900318133616119,
       "unit": "fraction",
       "ci95": {
-        "low": 0.8037432328704623,
-        "high": 0.8123640982086511
+        "low": 0.7855390787296883,
+        "high": 0.7944550568954054
       },
-      "display": "80.8 % (25 909/32 062)",
-      "display_ci": "80.8 % (25 909/32 062); 95 % CI 80.4–81.2",
+      "display": "79.0 % (25 330/32 062)",
+      "display_ci": "79.0 % (25 330/32 062); 95 % CI 78.6–79.4",
       "source": {
         "files": [
           "paper/evidence/equivalence/quick-vs-full.json"
@@ -4492,9 +4558,9 @@
       "scope": "descriptive",
       "status": "certified",
       "notes": "",
-      "value": 127.0,
+      "value": 154.0,
       "unit": "",
-      "display": "127",
+      "display": "154",
       "source": {
         "files": [
           "paper/evidence/engine/pni-causes.json"
@@ -6114,12 +6180,12 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.795,
-      "numerator": 159,
+      "value": 0.785,
+      "numerator": 157,
       "denominator": 200,
-      "rate": 0.795,
+      "rate": 0.785,
       "unit": "fraction",
-      "display": "159/200",
+      "display": "157/200",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -6154,12 +6220,12 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.695,
-      "numerator": 139,
+      "value": 0.685,
+      "numerator": 137,
       "denominator": 200,
-      "rate": 0.695,
+      "rate": 0.685,
       "unit": "fraction",
-      "display": "139/200",
+      "display": "137/200",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -6194,12 +6260,12 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.75,
-      "numerator": 150,
+      "value": 0.735,
+      "numerator": 147,
       "denominator": 200,
-      "rate": 0.75,
+      "rate": 0.735,
       "unit": "fraction",
-      "display": "150/200",
+      "display": "147/200",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -6431,12 +6497,12 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.09696969696969697,
-      "numerator": 32,
+      "value": 0.11818181818181818,
+      "numerator": 39,
       "denominator": 330,
-      "rate": 0.09696969696969697,
+      "rate": 0.11818181818181818,
       "unit": "fraction",
-      "display": "32/330",
+      "display": "39/330",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -6470,12 +6536,12 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.06666666666666667,
-      "numerator": 22,
+      "value": 0.07878787878787878,
+      "numerator": 26,
       "denominator": 330,
-      "rate": 0.06666666666666667,
+      "rate": 0.07878787878787878,
       "unit": "fraction",
-      "display": "22/330",
+      "display": "26/330",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -6537,7 +6603,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZA-CLASS",
@@ -6574,7 +6642,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZA-COMMIT",
@@ -6648,7 +6718,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZB-TOP1",
@@ -6685,7 +6757,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZB-CLASS",
@@ -6722,7 +6796,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZB-COMMIT",
@@ -6796,7 +6872,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZCA-TOP1",
@@ -6833,7 +6911,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZCA-CLASS",
@@ -6870,7 +6950,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZCA-COMMIT",
@@ -6944,7 +7026,10 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZCB-TOP1",
@@ -6981,7 +7066,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZCB-CLASS",
@@ -7018,7 +7105,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZCB-COMMIT",
@@ -7092,7 +7181,10 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZRA-TOP1",
@@ -7166,7 +7258,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZRA-COMMIT",
@@ -7240,7 +7334,10 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZRB-TOP1",
@@ -7314,7 +7411,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-OZRB-COMMIT",
@@ -7388,7 +7487,10 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-PROPA-COMMIT",
@@ -7462,7 +7564,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-M9-PROPB-COMMIT",
@@ -7536,7 +7640,9 @@
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
-      "used_in": []
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
     },
     {
       "id": "R-RES-N-RESERVED",
@@ -7701,14 +7807,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0139,
+      "value": -0.0237,
       "ci95": {
-        "low": -0.0334,
-        "high": 0.0055
+        "low": -0.043,
+        "high": -0.0044
       },
       "unit": "fraction",
-      "display": "−1.4 pp",
-      "display_ci": "−1.4 pp (95 % CI −3.3 to +0.5)",
+      "display": "−2.4 pp",
+      "display_ci": "−2.4 pp (95 % CI −4.3 to −0.4)",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -7743,14 +7849,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0085,
+      "value": -0.0178,
       "ci95": {
-        "low": -0.0345,
-        "high": 0.0212
+        "low": -0.0504,
+        "high": 0.016
       },
       "unit": "fraction",
-      "display": "−0.9 pp",
-      "display_ci": "−0.9 pp (95 % CI −3.5 to +2.1)",
+      "display": "−1.8 pp",
+      "display_ci": "−1.8 pp (95 % CI −5.0 to +1.6)",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -8103,12 +8209,12 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.8,
-      "numerator": 160,
+      "value": 0.795,
+      "numerator": 159,
       "denominator": 200,
-      "rate": 0.8,
+      "rate": 0.795,
       "unit": "fraction",
-      "display": "160/200",
+      "display": "159/200",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",

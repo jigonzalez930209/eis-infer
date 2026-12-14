@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "fastsuite"))
 import accuracy_window  # noqa: E402
 import physical_set  # noqa: E402
 
-BINARY_SHA256 = "ed3fdea1121aec9d206af82ad39eb9911e19116f99400559f87665c0e2486209"
+BINARY_SHA256 = "7cdf5e4d1afebbed6c10f0896dce1fa4a510cd129a895a4a4b8b5ffc7c68a904"
 DEFAULT = accuracy_window.LEVELS[0]  # 0.3 %: no accuracy flag
 SELECTION_STATES = accuracy_window.SELECTION_STATES
 WARBURG = re.compile(r"\bW[os]?\d*\b")

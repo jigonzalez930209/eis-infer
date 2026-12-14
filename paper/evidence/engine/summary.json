@@ -28,11 +28,11 @@
   },
   "S3": {
    "top1": {
-    "numerator": 159,
+    "numerator": 157,
     "denominator": 200
    },
    "top5": {
-    "numerator": 186,
+    "numerator": 183,
     "denominator": 200
    },
    "resolved_correct": {
@@ -73,22 +73,22 @@
     "numerator": 25,
     "denominator": 150
    },
-   "median_test_relative_rmse": 0.00521244990837986
+   "median_test_relative_rmse": 0.005160592125994191
   },
   "U3": {
    "coverage": {
-    "numerator": 119,
+    "numerator": 120,
     "denominator": 150
    },
    "resolved": {
     "numerator": 27,
     "denominator": 150
    },
-   "median_test_relative_rmse": 0.006516635704949193
+   "median_test_relative_rmse": 0.005962925182357036
   },
   "ST3": {
    "stable": {
-    "numerator": 41,
+    "numerator": 40,
     "denominator": 60
    }
   }
@@ -287,13 +287,13 @@
      "denominator": 709
     },
     "R3_data_invalid": {
-     "numerator": 167,
+     "numerator": 55,
      "denominator": 709
     }
    },
    "control": {
     "R1_coverage": {
-     "numerator": 658,
+     "numerator": 665,
      "denominator": 750
     },
     "R2_selection_state": {
@@ -305,16 +305,16 @@
      "denominator": 750
     },
     "R3_data_invalid": {
-     "numerator": 178,
+     "numerator": 70,
      "denominator": 750
     }
    },
    "shift": {
     "R1_coverage": {
-     "difference": -0.0085,
+     "difference": -0.0178,
      "ci95": [
-      -0.0429,
-      0.0257
+      -0.0518,
+      0.0158
      ]
     },
     "R2_selection_state": {
@@ -332,10 +332,10 @@
      ]
     },
     "R3_data_invalid": {
-     "difference": -0.0018,
+     "difference": -0.0158,
      "ci95": [
-      -0.0453,
-      0.0419
+      -0.0446,
+      0.0132
      ]
     }
    }
@@ -445,7 +445,7 @@
   "measured": {
    "n": 32062,
    "coverage": {
-    "numerator": 27446,
+    "numerator": 27452,
     "denominator": 32062
    },
    "states": {
@@ -457,7 +457,11 @@
     "denominator": 32062
    },
    "data_invalid": {
-    "numerator": 5612,
+    "numerator": 3536,
+    "denominator": 32062
+   },
+   "drift_corrected": {
+    "numerator": 151,
     "denominator": 32062
    }
   },
@@ -470,10 +474,22 @@
    "states": {
     "numerator": 6738,
     "denominator": 28319
+   },
+   "kk_fail": {
+    "numerator": 1,
+    "denominator": 28319
+   },
+   "data_invalid": {
+    "numerator": 2,
+    "denominator": 28319
+   },
+   "drift_corrected": {
+    "numerator": 0,
+    "denominator": 28319
    }
   },
   "errors": 0,
-  "engine": "1dda2ea",
+  "engine": "a058d00",
   "mode": "quick --no-uncertainty",
   "reserved_excluded": 798
  }

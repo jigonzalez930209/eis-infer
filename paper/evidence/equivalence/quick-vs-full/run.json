@@ -1,5 +1,5 @@
 {
- "binary": "target/release/eis",
+ "binary": "/home/alukard/eis-dev-work/bin/eis-a058d00",
  "flags": [
   "--mode",
   "full",
@@ -12,5 +12,6 @@
   "batterydev-all",
   "batterydev-unlabeled",
   "batterydev500"
- ]
+ ],
+ "note": "stored pass of the previous engine with every data_invalid spectrum re-run by engine a058d00 (graded drift); other spectra cannot change"
 }

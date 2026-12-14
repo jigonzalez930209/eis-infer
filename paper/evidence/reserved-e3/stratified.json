@@ -5,24 +5,24 @@
  "endpoints": {
   "R1_coverage": {
    "pooled_newcombe": {
-    "difference": -0.0085,
+    "difference": -0.0178,
     "ci95": [
-     -0.0429,
-     0.0257
+     -0.0518,
+     0.0158
     ]
    },
    "mantel_haenszel": {
-    "difference": -0.0139,
+    "difference": -0.0237,
     "ci95": [
-     -0.0334,
-     0.0055
+     -0.043,
+     -0.0044
     ]
    },
    "dataset_bootstrap": {
-    "difference": -0.0085,
+    "difference": -0.0178,
     "ci95": [
-     -0.0345,
-     0.0212
+     -0.0504,
+     0.016
     ],
     "reps": 20000,
     "seed": 20261211
@@ -80,24 +80,24 @@
   },
   "R3_data_invalid": {
    "pooled_newcombe": {
-    "difference": -0.0018,
+    "difference": -0.0158,
     "ci95": [
-     -0.0453,
-     0.0419
+     -0.0446,
+     0.0132
     ]
    },
    "mantel_haenszel": {
-    "difference": 0.0067,
+    "difference": -0.0068,
     "ci95": [
-     -0.0217,
-     0.0351
+     -0.03,
+     0.0165
     ]
    },
    "dataset_bootstrap": {
-    "difference": -0.0018,
+    "difference": -0.0158,
     "ci95": [
-     -0.0468,
-     0.036
+     -0.0619,
+     0.0223
     ],
     "reps": 20000,
     "seed": 20261211

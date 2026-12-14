@@ -47,8 +47,8 @@ SPEC: list[tuple] = [
     ("R-S3-RESOLVED", "S3 in-library spectra with a selection state", DEV, "/fastsuite/S3/resolved_in_library", "fraction"),
     ("R-S3-RESOLVED-CORRECT", "S3 selection states naming the truth", DEV, "/fastsuite/S3/resolved_correct", "rate"),
     ("R-S3-OOL-FALSE", "S3 out-of-library spectra given a selection state", DEV, "/fastsuite/S3/out_of_library_false_certainty", "rate"),
-    ("R-S3-DRIFT", "S3 drifting spectra flagged DataInvalid", DEV, "/fastsuite/S3/drift_detected", "rate"),
-    ("R-S3-FALSE-INVALID", "S3 consistent spectra flagged DataInvalid", DEV, "/fastsuite/S3/false_data_invalid", "rate"),
+    ("R-S3-DRIFT", "S3 drifting spectra flagged (DataInvalid or DriftCorrected)", DEV, "/fastsuite/S3/drift_detected", "rate"),
+    ("R-S3-FALSE-INVALID", "S3 consistent spectra flagged (DataInvalid or DriftCorrected)", DEV, "/fastsuite/S3/false_data_invalid", "rate"),
     ("R-S3-NOISEFREE", "S3 noise-free spectra flagged", DEV, "/fastsuite/S3/noise_free_flagged", "fraction"),
     ("R-S3-NOISEFREE-FALSE", "S3 noisy spectra flagged noise-free", DEV, "/fastsuite/S3/noise_free_false_flag", "fraction"),
     # Independent simulator (M9).
@@ -114,6 +114,8 @@ CORPUS_SPEC: list[tuple] = [
     ("R-CORPUS-COVERAGE", "Full-corpus coverage, measured spectra", DESCRIPTIVE, "/corpus/measured/coverage", "rate"),
     ("R-CORPUS-STATES", "Full-corpus selection states, measured spectra", DESCRIPTIVE, "/corpus/measured/states", "rate"),
     ("R-CORPUS-KK", "Full-corpus Lin-KK failures, measured spectra", DESCRIPTIVE, "/corpus/measured/kk_fail", "rate"),
+    ("R-CORPUS-INVALID", "Full-corpus DataInvalid, measured spectra", DESCRIPTIVE, "/corpus/measured/data_invalid", "rate"),
+    ("R-CORPUS-DRIFTCORR", "Full-corpus DriftCorrected, measured spectra", DESCRIPTIVE, "/corpus/measured/drift_corrected", "rate"),
 ]
 
 # Measured-data policy (reference-standard calibration, declared accuracy,

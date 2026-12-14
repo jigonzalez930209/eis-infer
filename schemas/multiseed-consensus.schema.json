@@ -117,7 +117,8 @@
                 "topology_dependent",
                 "train_subset_insufficient",
                 "optimization_unresolved",
-                "noise_correlated"
+                "noise_correlated",
+                "drift_corrected"
               ]
             },
             "reason_codes": {"type": "array", "items": {"type": "string"}},

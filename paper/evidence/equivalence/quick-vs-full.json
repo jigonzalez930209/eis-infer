@@ -1,6 +1,6 @@
 {
  "quick_run": {
-  "binary": "/home/alukard/eis-dev-work/bin/eis-1dda2ea",
+  "binary": "/home/alukard/eis-dev-work/bin/eis-a058d00",
   "flags": [
    "--mode",
    "quick",
@@ -13,10 +13,11 @@
    "batterydev-all",
    "batterydev-unlabeled",
    "batterydev500"
-  ]
+  ],
+  "note": "stored pass of the previous engine with every data_invalid spectrum re-run by engine a058d00 (graded drift); other spectra cannot change"
  },
  "full_run": {
-  "binary": "target/release/eis",
+  "binary": "/home/alukard/eis-dev-work/bin/eis-a058d00",
   "flags": [
    "--mode",
    "full",
@@ -29,7 +30,8 @@
    "batterydev-all",
    "batterydev-unlabeled",
    "batterydev500"
-  ]
+  ],
+  "note": "stored pass of the previous engine with every data_invalid spectrum re-run by engine a058d00 (graded drift); other spectra cannot change"
  },
  "paired": 32062,
  "quick_only": 0,
@@ -37,42 +39,44 @@
  "quick": {
   "n": 32062,
   "errors": 0,
-  "coverage": 27446,
+  "coverage": 27452,
   "states": 10502,
   "kk_fail": 2661,
-  "data_invalid": 5612,
+  "data_invalid": 3536,
   "state_counts": {
-   "parameters_not_identifiable": 10817,
+   "parameters_not_identifiable": 11179,
    "ambiguous_selection": 9317,
-   "data_invalid": 5612,
-   "topology_dependent": 2658,
-   "predictively_equivalent": 1401,
+   "data_invalid": 3536,
+   "topology_dependent": 3034,
+   "predictively_equivalent": 1608,
+   "library_insufficient": 1331,
    "stable_selection": 1185,
-   "noise_correlated": 576,
-   "library_insufficient": 496
+   "noise_correlated": 721,
+   "drift_corrected": 151
   }
  },
  "full": {
   "n": 32062,
   "errors": 0,
-  "coverage": 27573,
+  "coverage": 27555,
   "states": 10458,
   "kk_fail": 2661,
-  "data_invalid": 5612,
+  "data_invalid": 3536,
   "state_counts": {
-   "parameters_not_identifiable": 11253,
+   "parameters_not_identifiable": 11785,
    "ambiguous_selection": 9213,
-   "data_invalid": 5612,
-   "topology_dependent": 2295,
-   "predictively_equivalent": 1734,
+   "data_invalid": 3536,
+   "topology_dependent": 2741,
+   "predictively_equivalent": 1875,
    "stable_selection": 1245,
-   "noise_correlated": 471,
-   "library_insufficient": 239
+   "library_insufficient": 975,
+   "noise_correlated": 552,
+   "drift_corrected": 140
   }
  },
  "agreement": {
-  "state": 25909,
-  "selected": 19126,
+  "state": 25330,
+  "selected": 19053,
   "selected_when_both_states": 5909,
   "data_invalid": 32062,
   "kk_status": 32062
@@ -91,34 +95,36 @@
     "coverage": 20754,
     "states": 9062,
     "kk_fail": 2614,
-    "data_invalid": 5034,
+    "data_invalid": 3440,
     "state_counts": {
      "ambiguous_selection": 8477,
-     "parameters_not_identifiable": 7204,
-     "data_invalid": 5034,
-     "topology_dependent": 1665,
-     "predictively_equivalent": 1297,
+     "parameters_not_identifiable": 7329,
+     "data_invalid": 3440,
+     "topology_dependent": 1957,
+     "predictively_equivalent": 1449,
+     "library_insufficient": 1300,
+     "noise_correlated": 628,
      "stable_selection": 585,
-     "noise_correlated": 518,
-     "library_insufficient": 485
+     "drift_corrected": 100
     }
    },
    "full": {
     "n": 25265,
     "errors": 0,
-    "coverage": 20876,
+    "coverage": 20852,
     "states": 9056,
     "kk_fail": 2614,
-    "data_invalid": 5034,
+    "data_invalid": 3440,
     "state_counts": {
      "ambiguous_selection": 8394,
-     "parameters_not_identifiable": 7555,
-     "data_invalid": 5034,
-     "predictively_equivalent": 1627,
-     "topology_dependent": 1336,
+     "parameters_not_identifiable": 7840,
+     "data_invalid": 3440,
+     "predictively_equivalent": 1722,
+     "topology_dependent": 1673,
+     "library_insufficient": 947,
      "stable_selection": 662,
-     "noise_correlated": 426,
-     "library_insufficient": 231
+     "noise_correlated": 481,
+     "drift_corrected": 106
     }
    }
   },
@@ -129,14 +135,15 @@
     "coverage": 1150,
     "states": 139,
     "kk_fail": 1,
-    "data_invalid": 299,
+    "data_invalid": 11,
     "state_counts": {
-     "parameters_not_identifiable": 505,
-     "data_invalid": 299,
-     "topology_dependent": 163,
+     "parameters_not_identifiable": 665,
+     "topology_dependent": 214,
      "ambiguous_selection": 132,
-     "predictively_equivalent": 29,
-     "noise_correlated": 18,
+     "drift_corrected": 48,
+     "predictively_equivalent": 41,
+     "noise_correlated": 35,
+     "data_invalid": 11,
      "stable_selection": 7,
      "library_insufficient": 2
     }
@@ -147,14 +154,15 @@
     "coverage": 1149,
     "states": 112,
     "kk_fail": 1,
-    "data_invalid": 299,
+    "data_invalid": 11,
     "state_counts": {
-     "parameters_not_identifiable": 515,
-     "data_invalid": 299,
-     "topology_dependent": 178,
+     "parameters_not_identifiable": 678,
+     "topology_dependent": 242,
      "ambiguous_selection": 105,
-     "predictively_equivalent": 39,
-     "noise_correlated": 9,
+     "predictively_equivalent": 58,
+     "drift_corrected": 30,
+     "noise_correlated": 21,
+     "data_invalid": 11,
      "stable_selection": 7,
      "library_insufficient": 3
     }
@@ -164,35 +172,37 @@
    "quick": {
     "n": 1060,
     "errors": 0,
-    "coverage": 1004,
+    "coverage": 1010,
     "states": 193,
     "kk_fail": 29,
-    "data_invalid": 93,
+    "data_invalid": 31,
     "state_counts": {
-     "parameters_not_identifiable": 599,
+     "parameters_not_identifiable": 631,
      "ambiguous_selection": 193,
-     "topology_dependent": 143,
-     "data_invalid": 93,
-     "predictively_equivalent": 16,
-     "noise_correlated": 15,
-     "library_insufficient": 1
+     "topology_dependent": 150,
+     "data_invalid": 31,
+     "library_insufficient": 21,
+     "predictively_equivalent": 17,
+     "noise_correlated": 16,
+     "drift_corrected": 1
     }
    },
    "full": {
     "n": 1060,
     "errors": 0,
-    "coverage": 1004,
+    "coverage": 1010,
     "states": 330,
     "kk_fail": 29,
-    "data_invalid": 93,
+    "data_invalid": 31,
     "state_counts": {
-     "parameters_not_identifiable": 387,
+     "parameters_not_identifiable": 418,
      "ambiguous_selection": 330,
-     "topology_dependent": 196,
-     "data_invalid": 93,
-     "predictively_equivalent": 32,
-     "noise_correlated": 21,
-     "library_insufficient": 1
+     "topology_dependent": 201,
+     "predictively_equivalent": 36,
+     "data_invalid": 31,
+     "noise_correlated": 22,
+     "library_insufficient": 21,
+     "drift_corrected": 1
     }
    }
   },
@@ -203,14 +213,14 @@
     "coverage": 3058,
     "states": 361,
     "kk_fail": 1,
-    "data_invalid": 21,
+    "data_invalid": 2,
     "state_counts": {
-     "parameters_not_identifiable": 1989,
-     "topology_dependent": 643,
+     "parameters_not_identifiable": 2003,
+     "topology_dependent": 647,
      "ambiguous_selection": 361,
-     "predictively_equivalent": 33,
-     "data_invalid": 21,
-     "noise_correlated": 12
+     "predictively_equivalent": 34,
+     "noise_correlated": 12,
+     "data_invalid": 2
     }
    },
    "full": {
@@ -219,14 +229,15 @@
     "coverage": 3058,
     "states": 252,
     "kk_fail": 1,
-    "data_invalid": 21,
+    "data_invalid": 2,
     "state_counts": {
-     "parameters_not_identifiable": 2218,
-     "topology_dependent": 539,
+     "parameters_not_identifiable": 2229,
+     "topology_dependent": 544,
      "ambiguous_selection": 252,
-     "data_invalid": 21,
      "predictively_equivalent": 19,
-     "noise_correlated": 10
+     "noise_correlated": 12,
+     "data_invalid": 2,
+     "drift_corrected": 1
     }
    }
   },
@@ -271,16 +282,17 @@
     "coverage": 1385,
     "states": 740,
     "kk_fail": 16,
-    "data_invalid": 165,
+    "data_invalid": 52,
     "state_counts": {
      "stable_selection": 593,
-     "parameters_not_identifiable": 464,
-     "data_invalid": 165,
+     "parameters_not_identifiable": 495,
      "ambiguous_selection": 147,
-     "topology_dependent": 26,
-     "predictively_equivalent": 21,
+     "predictively_equivalent": 62,
+     "data_invalid": 52,
+     "topology_dependent": 48,
+     "noise_correlated": 21,
      "library_insufficient": 5,
-     "noise_correlated": 4
+     "drift_corrected": 2
     }
    },
    "full": {
@@ -289,16 +301,17 @@
     "coverage": 1391,
     "states": 706,
     "kk_fail": 16,
-    "data_invalid": 165,
+    "data_invalid": 52,
     "state_counts": {
      "stable_selection": 576,
-     "parameters_not_identifiable": 527,
-     "data_invalid": 165,
+     "parameters_not_identifiable": 569,
      "ambiguous_selection": 130,
-     "topology_dependent": 13,
-     "predictively_equivalent": 12,
-     "library_insufficient": 1,
-     "noise_correlated": 1
+     "data_invalid": 52,
+     "topology_dependent": 48,
+     "predictively_equivalent": 35,
+     "noise_correlated": 12,
+     "drift_corrected": 2,
+     "library_insufficient": 1
     }
    }
   }
