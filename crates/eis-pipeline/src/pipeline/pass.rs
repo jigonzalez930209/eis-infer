@@ -26,9 +26,17 @@ pub(super) fn analyze_pass(
     // consistent band (`kk_band`), and the report records the cut.
     let full_kk = lin_kk(&imported.spectrum, &config.kk)?;
     let band = kk_band::consistent_band(imported, &full_kk, &config.kk)?;
-    let (imported, mut lin_kk) = match &band {
+    let (imported, lin_kk) = match &band {
         Some(band) => (&band.imported, band.report.clone()),
         None => (imported, full_kk),
+    };
+    // A measurement that changed linearly during the sweep is analysed
+    // divided by that drift (`drift`); a change the correction does not remove
+    // leaves the measurement invalid.
+    let corrected = drift::corrected_for_drift(imported, &lin_kk, &config.kk)?;
+    let (imported, mut lin_kk) = match &corrected {
+        Some(corrected) => (&corrected.imported, corrected.report.clone()),
+        None => (imported, lin_kk),
     };
     // The Lin-KK error profile separates the stochastic error of the
     // residuals from their structured deviation. It decides whether a

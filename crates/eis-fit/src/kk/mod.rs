@@ -29,7 +29,7 @@ use serde::{Deserialize, Serialize};
 
 pub use crate::weighting::Weighting;
 pub use error_profile::{error_profile, interpolate_log, ErrorBand, ErrorProfile, SIGMA_FLOOR};
-pub use report::{BandCut, KkConfig, KkPoint, KkReport, KkValidity};
+pub use report::{BandCut, CorrectedDrift, KkConfig, KkPoint, KkReport, KkValidity};
 
 /// Lin-KK residual below which a spectrum is exact to the ladder: no
 /// instrument reaches a relative noise of 1e-5.
@@ -394,6 +394,7 @@ pub fn lin_kk(spectrum: &Spectrum, config: &KkConfig) -> anyhow::Result<KkReport
         drift_f_statistic,
         drift_fraction,
         sweep_drift,
+        corrected_drift: None,
         full_spectrum_status: None,
         band_cut: None,
         error_profile: None,

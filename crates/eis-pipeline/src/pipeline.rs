@@ -136,6 +136,7 @@ pub(super) fn pass_seed(seed: u64, pass: usize) -> u64 {
 pub mod accuracy;
 mod calibration;
 mod design;
+mod drift;
 mod evidence;
 mod fit_pool;
 mod helpers;

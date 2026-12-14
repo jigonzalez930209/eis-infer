@@ -173,3 +173,26 @@ fn correlated_residuals_withhold_the_selection_states() {
         "\"noise_correlated\""
     );
 }
+
+#[test]
+fn a_drift_corrected_measurement_withholds_the_selection_states() {
+    // Without the drift correction this run would be StableSelection; the
+    // primary model and the alternatives are still reported.
+    let single = one_run_with_alternative(120.0);
+    let criteria = eis_pipeline::report::model::analysis::DecisionCriteria {
+        drift_corrected: true,
+        ..eis_pipeline::report::model::analysis::DecisionCriteria::default()
+    };
+    let decision = eis_pipeline::report::model::analysis::ModelSetDecision::from_aggregate(
+        &single, None, None, true, true, criteria,
+    );
+    assert_eq!(
+        decision.state,
+        eis_pipeline::report::model::analysis::DecisionState::DriftCorrected
+    );
+    assert!(decision.primary_model.is_some());
+    assert_eq!(
+        serde_json::to_string(&decision.state).unwrap(),
+        "\"drift_corrected\""
+    );
+}

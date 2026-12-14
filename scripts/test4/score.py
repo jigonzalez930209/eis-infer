@@ -46,12 +46,21 @@ ROOT = Path(__file__).resolve().parents[2]
 MIRROR = Path(os.environ.get("EIS_MIRROR", Path.home() / "github" / "eis-infer-final-eval"))
 WORK = Path(os.environ.get("EIS_DEV_WORK", Path.home() / "eis-dev-work")) / "score"
 TEST3 = MIRROR / "paper-evaluation" / "test-3"
-TEST3_MANIFEST = ROOT / "paper" / "manifests" / "test-3-manifest.json"
-DRAWS = {"S3": ROOT / "paper" / "manifests" / "test-3" / "synthetic",
-         "V1": ROOT / "paper" / "protocols" / "test-4" / "development" / "draws" / "V1",
-         "V2": ROOT / "paper" / "protocols" / "test-4" / "development" / "draws" / "V2"}
-DEV_LISTS = {"DA": ROOT / "paper" / "protocols" / "test-3" / "development" / "devA.txt",
-             "DB": ROOT / "paper" / "protocols" / "test-3" / "development" / "devB.txt"}
+ARCHIVE = ROOT / "evidence" / "archive" / "paper-development"
+
+
+def located(*parts: str) -> Path:
+    """A test-3/test-4 file under paper/, or where the package pruning archived it."""
+    path = ROOT.joinpath("paper", *parts)
+    return path if path.exists() else ARCHIVE.joinpath(*parts)
+
+
+TEST3_MANIFEST = located("manifests", "test-3-manifest.json")
+DRAWS = {"S3": located("manifests", "test-3", "synthetic"),
+         "V1": located("protocols", "test-4", "development", "draws", "V1"),
+         "V2": located("protocols", "test-4", "development", "draws", "V2")}
+DEV_LISTS = {"DA": located("protocols", "test-3", "development", "devA.txt"),
+             "DB": located("protocols", "test-3", "development", "devB.txt")}
 SINGLE = ("S3", "V1", "V2", "M3", "U3")
 STABILITY = ("ST3", "DA", "DB")
 TIERS = {"T1": ("S3", "M3", "U3"), "T2": ("V1", "V2", "ST3"), "T3": ("DA", "DB")}

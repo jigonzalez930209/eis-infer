@@ -40,6 +40,10 @@ pub enum DecisionState {
     /// the information criterion does not hold, so its ranking cannot single
     /// out one circuit. The model set is still reported.
     NoiseCorrelated,
+    /// The measurement drifted during the sweep and was analysed divided by
+    /// the fitted linear drift. The circuits fitted to it depend on that drift
+    /// model, so no selection state is granted; the model set is reported.
+    DriftCorrected,
 }
 
 /// Explicit thresholds used by the descriptive state classifier.
@@ -70,6 +74,10 @@ pub struct DecisionCriteria {
     /// selection state is granted (`NoiseCorrelated`).
     #[serde(default = "default_true")]
     pub residuals_independent: bool,
+    /// The measurement was corrected for a drift during the sweep. When
+    /// true, no selection state is granted (`DriftCorrected`).
+    #[serde(default)]
+    pub drift_corrected: bool,
     /// The reference-standard calibration is identifiable. When false, the
     /// model-set state is `CalibrationNotIdentifiable` and the top-5 is still
     /// reported. True by default so runs without a calibration request keep
@@ -124,6 +132,7 @@ impl Default for DecisionCriteria {
             require_certified_candidate: default_require_certified_candidate(),
             topology_support_window: default_topology_support_window(),
             residuals_independent: true,
+            drift_corrected: false,
             calibration_identifiable: true,
             accuracy_primary: None,
         }
@@ -319,6 +328,17 @@ impl ModelSetDecision {
             reasons.push("correlated_residuals".to_string());
             return Self::build(
                 DecisionState::NoiseCorrelated,
+                reasons,
+                aggregate,
+                confidence_set_size,
+            );
+        }
+        // A selection on a drift-corrected measurement would rest on the
+        // assumed drift model as much as on the cell.
+        if criteria.drift_corrected {
+            reasons.push("drift_corrected".to_string());
+            return Self::build(
+                DecisionState::DriftCorrected,
                 reasons,
                 aggregate,
                 confidence_set_size,

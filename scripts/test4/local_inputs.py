@@ -64,7 +64,10 @@ def main() -> int:
             shutil.copytree(spectra.parent, target)
     print(f"banks unpacked into {benchmarks}")
 
-    manifest = json.loads((ROOT / "paper" / "manifests" / "test-3-manifest.json").read_text())
+    manifest_path = ROOT / "paper" / "manifests" / "test-3-manifest.json"
+    if not manifest_path.exists():  # archived by the package pruning
+        manifest_path = ROOT / "evidence" / "archive" / "paper-development" / "manifests" / "test-3-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
     available = {path.name for path in benchmarks.iterdir() if (path / "spectra.csv").exists()}
     covered = [item for item in manifest["spectra"] if item["bank"] in available]
     missing = sorted({item["bank"] for item in manifest["spectra"]} - available)

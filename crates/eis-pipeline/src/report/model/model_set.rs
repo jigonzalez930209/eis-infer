@@ -51,6 +51,7 @@ pub fn decision_for_spectrum_with(
         .as_ref()
         .and_then(|split| split.support_prediction.as_ref());
     criteria.residuals_independent = report.decision.residuals_independent.unwrap_or(true);
+    criteria.drift_corrected = report.decision.drift_corrected.unwrap_or(false);
     criteria.calibration_identifiable = report
         .calibration
         .as_ref()
@@ -84,6 +85,7 @@ pub fn competition_conditions_with(
         .as_ref()
         .and_then(|split| split.support_prediction.as_ref());
     criteria.residuals_independent = report.decision.residuals_independent.unwrap_or(true);
+    criteria.drift_corrected = report.decision.drift_corrected.unwrap_or(false);
     criteria.calibration_identifiable = report
         .calibration
         .as_ref()

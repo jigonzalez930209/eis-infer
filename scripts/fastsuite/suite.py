@@ -49,7 +49,7 @@ WORK = score.WORK.parent
 PHYS = WORK / "phys"
 PS_BANK = WORK / "inputs" / "PS"
 PS_SEED = 20261109
-SCORECARDS = ROOT / "paper" / "protocols" / "test-4" / "development" / "scorecards"
+SCORECARDS = score.located("protocols", "test-4", "development", "scorecards")
 STEPS = ("PH", "S3", "M3", "U3", "ST3")
 PHYSICAL_ARGS = ["--mode", "full", "--multistarts", "1024", "--seed", "42", "--artifacts", "report"]
 # Seeds of the stability step: the first six of the sealed tests' eleven. On the

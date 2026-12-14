@@ -161,6 +161,9 @@ impl ResultSchema {
                     .is_none_or(|z| z >= eis_fit::kk::STRUCTURED_RUNS_Z)
                 || report.lin_kk.validity == Some(eis_fit::kk::KkValidity::SubInstrumentBias),
         );
+        if report.lin_kk.corrected_drift.is_some() {
+            schema.decision.drift_corrected = Some(true);
+        }
         schema.decision.effective_max_relative_rmse = Some(absolute_limit);
         if let Some(selection) = &report.accuracy_selection {
             schema.decision.accuracy_primary = Some(selection.circuit.clone());
@@ -450,6 +453,7 @@ fn decision_result(report: &AnalysisReport) -> DecisionResult {
             .collect(),
         data_valid: None,
         residuals_independent: None,
+        drift_corrected: None,
         accuracy_primary: None,
         instrument_accuracy: None,
         effective_max_relative_rmse: None,

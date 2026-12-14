@@ -35,6 +35,7 @@ class Run:
     top5: tuple[str, ...]
     noise_free: bool
     test_relative_rmse: float | None
+    drift_corrected: bool = False
 
     @property
     def resolved(self) -> bool:
@@ -43,6 +44,12 @@ class Run:
     @property
     def data_invalid(self) -> bool:
         return self.state == "data_invalid"
+
+    @property
+    def flagged_nonstationary(self) -> bool:
+        """Flagged by the validity checks: invalid, or analysed corrected for
+        a drift during the sweep (which withholds any selection state)."""
+        return self.data_invalid or self.drift_corrected
 
 
 def read_run(key: str, final_report: Path) -> Run:
@@ -61,6 +68,7 @@ def read_run(key: str, final_report: Path) -> Run:
         # The baseline engine has no such field: it never flags a spectrum.
         noise_free=bool(payload["lin_kk"].get("noise_free", False)),
         test_relative_rmse=split.get("test_relative_rmse"),
+        drift_corrected=payload["lin_kk"].get("corrected_drift") is not None,
     )
 
 
@@ -155,8 +163,8 @@ def synthetic_endpoints(truth: dict[str, dict], candidate: dict[str, Run], basel
     result["E4"] = {"population": len(out_kk), "resolved": false_certain,
                     "rate": false_certain / len(out_kk), "gate": false_certain / len(out_kk) <= 0.10}
 
-    detected = sum(candidate[key].data_invalid for key in drift)
-    false_invalid = sum(candidate[key].data_invalid for key in kk_all)
+    detected = sum(candidate[key].flagged_nonstationary for key in drift)
+    false_invalid = sum(candidate[key].flagged_nonstationary for key in kk_all)
     result["E5"] = {"drift": len(drift), "detected": detected, "sensitivity": detected / len(drift),
                     "kk_consistent": len(kk_all), "false_data_invalid": false_invalid,
                     "false_rate": false_invalid / len(kk_all),

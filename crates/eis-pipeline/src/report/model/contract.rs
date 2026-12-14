@@ -209,6 +209,10 @@ pub struct DecisionResult {
     /// error model of the information criterion); `None` in older reports.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub residuals_independent: Option<bool>,
+    /// The measurement was analysed corrected for a drift during the sweep;
+    /// `None` when no correction was made.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub drift_corrected: Option<bool>,
     /// Effective absolute relative-RMSE limit used by the decision.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub effective_max_relative_rmse: Option<f64>,

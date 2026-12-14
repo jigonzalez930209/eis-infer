@@ -168,10 +168,15 @@ pub struct KkReport {
     pub drift_fraction: Option<f64>,
     /// The measurement changed during the sweep: the drift regressor is
     /// significant (`F > SWEEP_DRIFT_F`) and the change is at least
-    /// [`SWEEP_DRIFT_FRACTION`]. The data are not stationary; the report
-    /// marks them invalid but still states the best circuit.
+    /// [`SWEEP_DRIFT_FRACTION`], and dividing the measurement by the fitted
+    /// linear drift does not remove it. The data are not stationary; the
+    /// report marks them invalid but still states the best circuit.
     #[serde(default)]
     pub sweep_drift: bool,
+    /// The drift that was removed when this report describes the measurement
+    /// corrected for a linear drift over the sweep (`None`: no correction).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub corrected_drift: Option<CorrectedDrift>,
     /// Status of the full spectrum when this report describes its
     /// Kramers–Kronig-consistent band (`None`: the report is the full one).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -245,6 +250,17 @@ impl KkValidity {
             Self::Correlated
         }
     }
+}
+
+/// A linear drift over the sweep removed from the measurement: each point was
+/// divided by `1 + fraction · t`, `t` running from 0 to 1 over the points in
+/// increasing frequency, as the drift test fits it.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CorrectedDrift {
+    /// Relative change of the impedance over the sweep before the correction.
+    pub fraction: f64,
+    /// F statistic of the drift regressor before the correction.
+    pub f_statistic: f64,
 }
 
 /// Points removed from one edge to reach a Kramers–Kronig-consistent band.
