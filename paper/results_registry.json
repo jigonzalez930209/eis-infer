@@ -66,12 +66,14 @@
         "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
-      "used_in": []
+      "used_in": [
+        "paper/MANUSCRIPT.md"
+      ]
     },
     {
       "id": "R-S3-RESOLVED",
       "label": "S3 in-library spectra with a selection state",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "development",
       "status": "certified",
       "notes": "",
@@ -80,7 +82,12 @@
       "denominator": 200,
       "rate": 0.35,
       "unit": "fraction",
-      "display": "70/200",
+      "ci95": {
+        "low": 0.28728824127358077,
+        "high": 0.4183653566395992
+      },
+      "display": "35.0 % (70/200)",
+      "display_ci": "35.0 % (70/200); 95 % CI 28.7–41.8",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -575,7 +582,7 @@
     {
       "id": "R-E1-ENGINE-EXACT",
       "label": "E1 engine exact topology",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "external comparison",
       "status": "certified",
       "notes": "",
@@ -584,7 +591,12 @@
       "denominator": 80,
       "rate": 0.9625,
       "unit": "fraction",
-      "display": "77/80",
+      "ci95": {
+        "low": 0.8954527990995489,
+        "high": 0.9871654310800886
+      },
+      "display": "96.2 % (77/80)",
+      "display_ci": "96.2 % (77/80); 95 % CI 89.5–98.7",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -630,7 +642,7 @@
     {
       "id": "R-E1-AUTOEIS-ANSWERED",
       "label": "E1 AutoEIS answered",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "external comparison",
       "status": "certified",
       "notes": "",
@@ -639,7 +651,12 @@
       "denominator": 80,
       "rate": 0.6125,
       "unit": "fraction",
-      "display": "49/80",
+      "ci95": {
+        "low": 0.5029365721075572,
+        "high": 0.7117543487469493
+      },
+      "display": "61.2 % (49/80)",
+      "display_ci": "61.2 % (49/80); 95 % CI 50.3–71.2",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -658,7 +675,7 @@
     {
       "id": "R-E1-AUTOEIS-EXACT",
       "label": "E1 AutoEIS exact topology",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "external comparison",
       "status": "certified",
       "notes": "",
@@ -667,7 +684,12 @@
       "denominator": 80,
       "rate": 0.0375,
       "unit": "fraction",
-      "display": "3/80",
+      "ci95": {
+        "low": 0.012834568919911402,
+        "high": 0.10454720090045115
+      },
+      "display": "3.8 % (3/80)",
+      "display_ci": "3.8 % (3/80); 95 % CI 1.3–10.5",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -686,7 +708,7 @@
     {
       "id": "R-E1-AUTOEIS-CLASS",
       "label": "E1 AutoEIS time-constant class",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "external comparison",
       "status": "certified",
       "notes": "",
@@ -695,7 +717,12 @@
       "denominator": 80,
       "rate": 0.2125,
       "unit": "fraction",
-      "display": "17/80",
+      "ci95": {
+        "low": 0.13712386717696146,
+        "high": 0.31422155730596657
+      },
+      "display": "21.2 % (17/80)",
+      "display_ci": "21.2 % (17/80); 95 % CI 13.7–31.4",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -3627,6 +3654,345 @@
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
         "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-FIRST-INVALID",
+      "label": "Test 9, first opening (frozen engine), spectra DataInvalid",
+      "kind": "fraction",
+      "scope": "blind external",
+      "status": "certified",
+      "notes": "",
+      "value": 0.896551724137931,
+      "numerator": 26,
+      "denominator": 29,
+      "rate": 0.896551724137931,
+      "unit": "fraction",
+      "display": "26/29",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/first_invalid"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-CONF-INVALID",
+      "label": "Test 9, confirmation (graded drift), spectra DataInvalid",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.034482758620689655,
+      "numerator": 1,
+      "denominator": 29,
+      "rate": 0.034482758620689655,
+      "unit": "fraction",
+      "display": "1/29",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/conf_invalid"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-CONF-T1",
+      "label": "Test 9, confirmation, diffusion element selected (T1, ferricyanide spectra)",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.4444444444444444,
+      "numerator": 8,
+      "denominator": 18,
+      "rate": 0.4444444444444444,
+      "unit": "fraction",
+      "display": "8/18",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/conf_t1"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-GC-DIFF",
+      "label": "Test 9 post hoc, GC at 110 mV, diffusion element selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.8,
+      "numerator": 4,
+      "denominator": 5,
+      "rate": 0.8,
+      "unit": "fraction",
+      "display": "4/5",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/gc_diff"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-GC-TOP5",
+      "label": "Test 9 post hoc, GC at 110 mV, diffusion element among the five best",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 1.0,
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1.0,
+      "unit": "fraction",
+      "display": "5/5",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/gc_top5"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-AU-DIFF",
+      "label": "Test 9 post hoc, Au at 110 mV, diffusion element selected",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 4,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/4",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/au_diff"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-AU-TOP5",
+      "label": "Test 9 post hoc, Au at 110 mV, diffusion element among the five best",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 4,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/4",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/au_top5"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-SLOPE",
+      "label": "Test 9 post hoc, GC at 110 mV, slope of ln Z_diff(1 Hz) against ln c",
+      "kind": "scalar",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": -0.9863056157248804,
+      "unit": "",
+      "display": "-0.99",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/slope"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-SLOPE-SE",
+      "label": "Test 9 post hoc, standard error of that slope",
+      "kind": "scalar",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.1997757555776561,
+      "unit": "",
+      "display": "0.20",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/slope_se"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-SLOPE-N",
+      "label": "Test 9 post hoc, spectra in that slope",
+      "kind": "count",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 4,
+      "unit": "count",
+      "display": "4",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/slope_n"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-T9-COMMIT",
+      "label": "Test 9 post hoc subset, spectra with a commitment",
+      "kind": "fraction",
+      "scope": "development",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 11,
+      "rate": 0.0,
+      "unit": "fraction",
+      "display": "0/11",
+      "source": {
+        "files": [
+          "paper/evidence/test-9/result.json",
+          "paper/evidence/test-9/confirmation.json",
+          "paper/evidence/test-9/posthoc-subset.json"
+        ],
+        "json_pointers": [
+          "/t9/commitments"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "be536a4",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -8205,7 +8571,7 @@
     {
       "id": "R-S3-CLASS",
       "label": "S3, in-library consistent spectra, class match of the dummy cells",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "development",
       "status": "certified",
       "notes": "",
@@ -8214,7 +8580,12 @@
       "denominator": 200,
       "rate": 0.795,
       "unit": "fraction",
-      "display": "159/200",
+      "ci95": {
+        "low": 0.7337430194757748,
+        "high": 0.8451382379616379
+      },
+      "display": "79.5 % (159/200)",
+      "display_ci": "79.5 % (159/200); 95 % CI 73.4–84.5",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -8245,7 +8616,7 @@
     {
       "id": "R-M9A-CLASS",
       "label": "M9 panel a, class match of the dummy cells",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "development",
       "status": "certified",
       "notes": "",
@@ -8254,7 +8625,12 @@
       "denominator": 240,
       "rate": 0.975,
       "unit": "fraction",
-      "display": "234/240",
+      "ci95": {
+        "low": 0.9465407405415174,
+        "high": 0.9884930355140018
+      },
+      "display": "97.5 % (234/240)",
+      "display_ci": "97.5 % (234/240); 95 % CI 94.7–98.8",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -8285,7 +8661,7 @@
     {
       "id": "R-M9B-CLASS",
       "label": "M9 panel b, class match of the dummy cells",
-      "kind": "fraction",
+      "kind": "rate",
       "scope": "development",
       "status": "certified",
       "notes": "",
@@ -8294,7 +8670,12 @@
       "denominator": 240,
       "rate": 0.8833333333333333,
       "unit": "fraction",
-      "display": "212/240",
+      "ci95": {
+        "low": 0.8365512512191454,
+        "high": 0.9180374101589929
+      },
+      "display": "88.3 % (212/240)",
+      "display_ci": "88.3 % (212/240); 95 % CI 83.7–91.8",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",

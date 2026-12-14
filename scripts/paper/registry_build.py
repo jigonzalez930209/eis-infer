@@ -44,7 +44,7 @@ SPEC: list[tuple] = [
     # Labelled synthetic spectra (S3).
     ("R-S3-TOP1", "S3 top-1 truth, in-library Lin-KK-consistent spectra", DEV, "/fastsuite/S3/top1", "rate"),
     ("R-S3-TOP5", "S3 truth among the five best", DEV, "/fastsuite/S3/top5", "rate"),
-    ("R-S3-RESOLVED", "S3 in-library spectra with a selection state", DEV, "/fastsuite/S3/resolved_in_library", "fraction"),
+    ("R-S3-RESOLVED", "S3 in-library spectra with a selection state", DEV, "/fastsuite/S3/resolved_in_library", "rate"),
     ("R-S3-RESOLVED-CORRECT", "S3 selection states naming the truth", DEV, "/fastsuite/S3/resolved_correct", "rate"),
     ("R-S3-OOL-FALSE", "S3 out-of-library spectra given a selection state", DEV, "/fastsuite/S3/out_of_library_false_certainty", "rate"),
     ("R-S3-DRIFT", "S3 drifting spectra flagged (DataInvalid or DriftCorrected)", DEV, "/fastsuite/S3/drift_detected", "rate"),
@@ -64,11 +64,11 @@ SPEC: list[tuple] = [
     ("R-M9-SECONDS", "M9 median wall time per spectrum (s)", DEV, "/m9/a/median_seconds", "scalar", "{:.1f}"),
     # AutoEIS comparison (E1).
     ("R-E1-ENGINE-ANSWERED", "E1 engine answered", EXTERNAL, "/e1/all/engine/answered", "fraction"),
-    ("R-E1-ENGINE-EXACT", "E1 engine exact topology", EXTERNAL, "/e1/all/engine/exact", "fraction"),
+    ("R-E1-ENGINE-EXACT", "E1 engine exact topology", EXTERNAL, "/e1/all/engine/exact", "rate"),
     ("R-E1-ENGINE-CLASS", "E1 engine time-constant class", EXTERNAL, "/e1/all/engine/class", "fraction"),
-    ("R-E1-AUTOEIS-ANSWERED", "E1 AutoEIS answered", EXTERNAL, "/e1/all/autoeis/answered", "fraction"),
-    ("R-E1-AUTOEIS-EXACT", "E1 AutoEIS exact topology", EXTERNAL, "/e1/all/autoeis/exact", "fraction"),
-    ("R-E1-AUTOEIS-CLASS", "E1 AutoEIS time-constant class", EXTERNAL, "/e1/all/autoeis/class", "fraction"),
+    ("R-E1-AUTOEIS-ANSWERED", "E1 AutoEIS answered", EXTERNAL, "/e1/all/autoeis/answered", "rate"),
+    ("R-E1-AUTOEIS-EXACT", "E1 AutoEIS exact topology", EXTERNAL, "/e1/all/autoeis/exact", "rate"),
+    ("R-E1-AUTOEIS-CLASS", "E1 AutoEIS time-constant class", EXTERNAL, "/e1/all/autoeis/class", "rate"),
     ("R-E1-AUTOEIS-SECONDS", "E1 AutoEIS median wall time per spectrum (s)", EXTERNAL, "/e1/autoeis_median_seconds", "scalar", "{:.0f}"),
     # Measured spectra.
     ("R-M3-COVERAGE", "M3 coverage", DEV, "/fastsuite/M3/coverage", "rate"),
@@ -144,6 +144,8 @@ CALIBRATED_SOURCES = {
     "validity": "paper/evidence/engine/validity-sensitivity.json",
     "qvf": "paper/evidence/equivalence/quick-vs-full.json",
     "t8p": "paper/evidence/test-8-public/result.json",
+    "t9": ["paper/evidence/test-9/result.json", "paper/evidence/test-9/confirmation.json",
+           "paper/evidence/test-9/posthoc-subset.json"],
     "e1cpe": "paper/evidence/engine/e1_rows.json",
     "t7all": "paper/evidence/test-7/results.json",
     "review": ["paper/evidence/test-7/strict.json", "paper/evidence/calibration/fixture-floor.json",
@@ -216,6 +218,17 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-QF-STATE-AGREE", "Measured corpus, same validity or selection state in quick and full mode", DESCRIPTIVE, "/qvf/state_agree", "rate"),
     ("R-QF-RESOLVED-AGREE", "Measured corpus, same answer to whether a selection state is reached", DESCRIPTIVE, "/qvf/resolved_agree", "rate"),
     ("R-QF-SELECTED-AGREE", "Measured corpus, same selected circuit where both modes reach a selection state", DESCRIPTIVE, "/qvf/selected_agree", "rate"),
+    ("R-T9-FIRST-INVALID", "Test 9, first opening (frozen engine), spectra DataInvalid", BLIND, "/t9/first_invalid", "fraction"),
+    ("R-T9-CONF-INVALID", "Test 9, confirmation (graded drift), spectra DataInvalid", DEV, "/t9/conf_invalid", "fraction"),
+    ("R-T9-CONF-T1", "Test 9, confirmation, diffusion element selected (T1, ferricyanide spectra)", DEV, "/t9/conf_t1", "fraction"),
+    ("R-T9-GC-DIFF", "Test 9 post hoc, GC at 110 mV, diffusion element selected", DEV, "/t9/gc_diff", "fraction"),
+    ("R-T9-GC-TOP5", "Test 9 post hoc, GC at 110 mV, diffusion element among the five best", DEV, "/t9/gc_top5", "fraction"),
+    ("R-T9-AU-DIFF", "Test 9 post hoc, Au at 110 mV, diffusion element selected", DEV, "/t9/au_diff", "fraction"),
+    ("R-T9-AU-TOP5", "Test 9 post hoc, Au at 110 mV, diffusion element among the five best", DEV, "/t9/au_top5", "fraction"),
+    ("R-T9-SLOPE", "Test 9 post hoc, GC at 110 mV, slope of ln Z_diff(1 Hz) against ln c", DEV, "/t9/slope", "scalar", "{:.2f}"),
+    ("R-T9-SLOPE-SE", "Test 9 post hoc, standard error of that slope", DEV, "/t9/slope_se", "scalar", "{:.2f}"),
+    ("R-T9-SLOPE-N", "Test 9 post hoc, spectra in that slope", DEV, "/t9/slope_n", "count"),
+    ("R-T9-COMMIT", "Test 9 post hoc subset, spectra with a commitment", DEV, "/t9/commitments", "fraction"),
     ("R-T8P-N", "Test 8P, spectra analysed (groups A and D)", BLIND, "/t8p/n", "count"),
     ("R-T8P-G", "Test 8P, gated RC spectra (group A)", BLIND, "/t8p/g", "count"),
     ("R-T8P-Q1", "Test 8P, noise-floor rule, built class selected, group A", BLIND, "/t8p/q1", "fraction"),
@@ -349,9 +362,9 @@ CALIBRATED_SPEC: list[tuple] = [
     ("R-AB-LIST-PARS", "E1 ablation, fixed list, parsimony rule, no correlation factor, exact", "external comparison", "/review/ab/list-parsimony", "fraction"),
     ("R-AB-LIST-DEFAULT", "E1 ablation, fixed list, default ranking, exact", "external comparison", "/review/ab/list-default", "fraction"),
     ("R-AB-LIB-PLAIN", "E1 ablation, full candidate generation, plain AICc, exact", "external comparison", "/review/ab/library-plain", "fraction"),
-    ("R-S3-CLASS", "S3, in-library consistent spectra, class match of the dummy cells", DEV, "/review/syn/S3/class", "fraction"),
-    ("R-M9A-CLASS", "M9 panel a, class match of the dummy cells", DEV, "/review/syn/M9A/class", "fraction"),
-    ("R-M9B-CLASS", "M9 panel b, class match of the dummy cells", DEV, "/review/syn/M9B/class", "fraction"),
+    ("R-S3-CLASS", "S3, in-library consistent spectra, class match of the dummy cells", DEV, "/review/syn/S3/class", "rate"),
+    ("R-M9A-CLASS", "M9 panel a, class match of the dummy cells", DEV, "/review/syn/M9A/class", "rate"),
+    ("R-M9B-CLASS", "M9 panel b, class match of the dummy cells", DEV, "/review/syn/M9B/class", "rate"),
     ("R-M9A-TOP5", "M9 panel a, generating circuit among the five best", DEV, "/review/syn/M9A/top5", "rate"),
     ("R-M9B-TOP5", "M9 panel b, generating circuit among the five best", DEV, "/review/syn/M9B/top5", "rate"),
     ("R-M9A-FITTED", "M9 panel a, generating circuit among the fitted candidates", DEV, "/review/syn/M9A/fitted", "fraction"),
@@ -480,6 +493,22 @@ def e1cpe_block() -> dict:
     return {tool: _frac(exact(tool), len(rows)) for tool in ("autoeis", "engine")}
 
 
+def t9_block() -> dict:
+    """Test 9: first opening (frozen engine), confirmation (graded drift), post hoc subset."""
+    first = json.loads((ROOT / "paper/evidence/test-9/result.json").read_text(encoding="utf-8"))
+    conf = json.loads((ROOT / "paper/evidence/test-9/confirmation.json").read_text(encoding="utf-8"))
+    sub = json.loads((ROOT / "paper/evidence/test-9/posthoc-subset.json").read_text(encoding="utf-8"))
+    invalid = lambda doc: _frac(sum(r["default"]["state"] == "data_invalid" for r in doc["rows"]), len(doc["rows"]))
+    pair = lambda v: _frac(v[0], v[1])
+    return {"first_invalid": invalid(first), "conf_invalid": invalid(conf),
+            "conf_t1": _frac(conf["default"]["T1"]["k"], conf["default"]["T1"]["n"]) if isinstance(conf["default"].get("T1"), dict) else None,
+            "gc_diff": pair(sub["diffusion_selected"]["GC"]), "gc_top5": pair(sub["diffusion_top5"]["GC"]),
+            "au_diff": pair(sub["diffusion_selected"]["Au"]), "au_top5": pair(sub["diffusion_top5"]["Au"]),
+            "slope": sub["gc_slope_ln_zdiff_ln_c"]["slope"], "slope_se": sub["gc_slope_ln_zdiff_ln_c"]["standard_error"],
+            "slope_n": sub["gc_slope_ln_zdiff_ln_c"]["n"],
+            "commitments": _frac(sub["commitments"], len(sub["rows"]) + len(sub["blanks"]))}
+
+
 def t8p_block() -> dict:
     d = _load("t8p")
     r, f = d["rule_runs"], d["default_runs"]
@@ -588,6 +617,7 @@ def calibrated_document() -> dict:
         "validity": validity_block(),
         "qvf": qvf_block(),
         "t8p": t8p_block(),
+        "t9": t9_block(),
         "e1cpe": e1cpe_block(),
         "review": review_block(),
         "t7all": {"class": _frac(sum(bool(r["top1_class"]) for r in _load("t7all")["rows"]), len(_load("t7all")["rows"]))},

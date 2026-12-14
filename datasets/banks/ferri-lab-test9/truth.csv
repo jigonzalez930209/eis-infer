@@ -1,30 +1,12 @@
 id,file,electrode,diameter_mm,concentration_mM,potential_mV,f_max_hz,f_min_hz,points,group
 GC-0mM-170mV,datasets/20261210/GC/0mM.teq4Z,GC,3.0,0,170,99999.9,0.1,60,main
 GC-10mM-110mV,datasets/20261210/GC/10mM-110.teq4Z,GC,3.0,10,110,99999.9,0.1,60,main
-GC-10mM-170mV,datasets/20261210/GC/10mM-170.teq4Z,GC,3.0,10,170,99999.9,0.1,60,main
 GC-15mM-110mV,datasets/20261210/GC/15mM-110.teq4Z,GC,3.0,15,110,99999.9,0.1,60,main
-GC-15mM-170mV,datasets/20261210/GC/15mM-170.teq4Z,GC,3.0,15,170,99999.9,0.1,60,main
 GC-1mM-110mV,datasets/20261210/GC/1mM-110.teq4Z,GC,3.0,1,110,99999.9,0.1,60,main
-GC-1mM-170mV,datasets/20261210/GC/1mM-170.teq4Z,GC,3.0,1,170,99999.9,0.1,60,main
 GC-20mM-110mV,datasets/20261210/GC/20mM-110.teq4Z,GC,3.0,20,110,99999.9,0.1,60,main
-GC-20mM-170mV,datasets/20261210/GC/20mM-170.teq4Z,GC,3.0,20,170,99999.9,0.1,60,main
 GC-5mM-110mV,datasets/20261210/GC/5mM-110.teq4Z,GC,3.0,5,110,99999.9,0.1,60,main
-GC-5mM-170mV,datasets/20261210/GC/5mM-170.teq4Z,GC,3.0,5,170,99999.9,0.1,60,main
 Au-0mM-170mV,datasets/20261210/11au/0mM.teq4Z,Au,0.8,0,170,99999.9,0.1,60,main
 Au-10mM-110mV,datasets/20261210/11au/10mM-110mV.teq4Z,Au,0.8,10,110,99999.9,0.1,60,main
-Au-10mM-135mV,datasets/20261210/11au/10mM-135mV.teq4Z,Au,0.8,10,135,99999.9,0.1,60,main
 Au-15mM-110mV,datasets/20261210/11au/15mM-110mV.teq4Z,Au,0.8,15,110,99999.9,0.1,60,main
-Au-15mM-135mV,datasets/20261210/11au/15mM135.teq4Z,Au,0.8,15,135,99999.9,0.1,60,main
-Au-1mM-140mV,datasets/20261210/11au/1mM.teq4Z,Au,0.8,1,140,99999.9,0.1,60,main
 Au-20mM-110mV,datasets/20261210/11au/20mM-110mV.teq4Z,Au,0.8,20,110,99999.9,0.1,60,main
-Au-20mM-135mV,datasets/20261210/11au/20mM135.teq4Z,Au,0.8,20,135,99999.9,0.1,60,main
 Au-5mM-110mV,datasets/20261210/11au/5mM.teq4Z,Au,0.8,5,110,99999.9,0.1,60,main
-GC-oldRE-0mM-175mV,datasets/20261210/gcAntesDeCambiarRE/0mM.teq4Z,GC-oldRE,3.0,0,175,99999.9,0.1,60,oldRE
-GC-oldRE-10mM-110mV-1Hz,datasets/20261210/gcAntesDeCambiarRE/10mM-1Hz y 110mV.teq4Z,GC-oldRE,3.0,10,110,99999.0,1.0,50,oldRE
-GC-oldRE-10mM-125mV-1Hz,datasets/20261210/gcAntesDeCambiarRE/10mM-1Hz y 125mV.teq4Z,GC-oldRE,3.0,10,125,99999.0,1.0,50,oldRE
-GC-oldRE-10mM-145mV,datasets/20261210/gcAntesDeCambiarRE/10mM.teq4Z,GC-oldRE,3.0,10,145,99999.9,0.1,60,oldRE
-GC-oldRE-15mM-125mV-1Hz,datasets/20261210/gcAntesDeCambiarRE/15mM-1Hz y 125mV.teq4Z,GC-oldRE,3.0,15,125,99999.0,1.0,50,oldRE
-GC-oldRE-15mM-145mV,datasets/20261210/gcAntesDeCambiarRE/15mM.teq4Z,GC-oldRE,3.0,15,145,99999.9,0.1,60,oldRE
-GC-oldRE-1mM-175mV,datasets/20261210/gcAntesDeCambiarRE/1mM.teq4Z,GC-oldRE,3.0,1,175,99999.9,0.1,60,oldRE
-GC-oldRE-20mM-175mV,datasets/20261210/gcAntesDeCambiarRE/20mM.teq4Z,GC-oldRE,3.0,20,175,99999.9,0.1,60,oldRE
-GC-oldRE-5mM-175mV,datasets/20261210/gcAntesDeCambiarRE/5mM.teq4Z,GC-oldRE,3.0,5,175,99999.9,0.1,60,oldRE
