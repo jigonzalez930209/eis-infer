@@ -22,7 +22,7 @@
 - [ ] Suggested reviewers completed by the PI
 - [ ] Journal-specific LaTeX class, if required (JES/ECS template)
 - [ ] Word source file (ECS recommends Word; LaTeX is accepted in limited form): no converter (pandoc, LibreOffice) is installed here
-- [x] Manufacturer of the TEQ4Z potentiostat: NanoTEQ, Argentina (city not given)
+- [x] Potentiostat named as TEQ4Z only; no manufacturer given
 
 ## Preflight
 

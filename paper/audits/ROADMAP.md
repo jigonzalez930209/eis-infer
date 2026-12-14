@@ -222,5 +222,5 @@ En M9 pasado por la cadena medida (fixture S1), el motor por defecto se comprome
 Roles CRediT confirmados por cada autor, ORCID de todos, DOI de Zenodo del
 software (release de GitHub al final) y revisores sugeridos con sus
 afiliaciones actuales. Eduardo Mayo Yanes figura como "Independent
-researcher". Falta el nombre del autor dueño de NanoTEQ para la declaración de
-conflicto de interés.
+researcher". El potenciostato se nombra solo como TEQ4Z, sin fabricante ni
+conflicto de interés declarado (decisión del 2026-12-14).
