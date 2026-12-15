@@ -7,7 +7,7 @@ Version 2 holds 145 672 spectra in 59 banks: the 142 691 of version 1, unchanged
 
 This directory documents the single public dataset:
 
-**DOI:** [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195)
+**DOI:** [10.5281/zenodo.25241406](https://doi.org/10.5281/zenodo.25241406)
 
 The dataset contains the **exact normalized output used by the engine**, not a
 copy of the raw source archives. Every bank has a tidy `spectra.csv`

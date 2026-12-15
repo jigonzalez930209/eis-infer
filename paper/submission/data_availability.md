@@ -15,7 +15,7 @@ normalized dataset in Zenodo:
 
 | dataset | spectra | DOI |
 | --- | ---: | --- |
-| normalized complete corpus (v2) | 145 672 | [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195) |
+| normalized complete corpus (v2) | 145 672 | [10.5281/zenodo.25241406](https://doi.org/10.5281/zenodo.25241406) |
 
 The record contains the engine-ready spectra (`id,label,frequency_hz,z_re,z_im`),
 the circuit labels where available, optional parameters/metadata, and a manifest

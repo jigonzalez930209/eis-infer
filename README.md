@@ -12,7 +12,7 @@ small artefacts needed to audit a published number.
 ## Dataset
 
 The normalized, engine-ready corpus (145 672 spectra, 59 banks) is published in
-Zenodo: [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195). It
+Zenodo: [10.5281/zenodo.25241406](https://doi.org/10.5281/zenodo.25241406). It
 contains the exact `spectra.csv` used by the library, with the source reference,
 adapter and transformation recorded for every bank.
 

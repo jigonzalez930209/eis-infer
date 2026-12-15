@@ -85,7 +85,7 @@ The complete corpus is published as a single normalized dataset in Zenodo:
 
 | dataset | spectra | DOI |
 | --- | ---: | --- |
-| normalized complete corpus (v2) | 145 672 | [10.5281/zenodo.25197195](https://doi.org/10.5281/zenodo.25197195) |
+| normalized complete corpus (v2) | 145 672 | [10.5281/zenodo.25241406](https://doi.org/10.5281/zenodo.25241406) |
 
 The record contains the engine-ready spectra for all 59 banks, with the source
 DOI/URL, adapter and transformation in each bank manifest, plus one
