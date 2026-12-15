@@ -39,7 +39,7 @@
    "10.5281/zenodo.3633835"
   ],
   "neural-electrode-eis": [
-   "10.5281/zenodo.11624656"
+   "10.5061/dryad.8931zcrvw"
   ],
   "organ-on-chip": [
    "10.5281/zenodo.17085953"
@@ -99,7 +99,7 @@
    "10.5281/zenodo.21890823"
   ],
   "graphene-epoxy-corrosion": [
-   "10.5281/zenodo.4985780"
+   "10.5061/dryad.mkkwh70vk"
   ],
   "siox-pdms": [
    "10.5281/zenodo.18494794"
@@ -722,7 +722,6 @@
     "cc-by-4.0"
    ]
   },
-  "10.5281/zenodo.11624656": {},
   "10.5281/zenodo.13351508": {
    "csl": {
     "type": "dataset",
@@ -1684,7 +1683,6 @@
     "Open Access"
    ]
   },
-  "10.5281/zenodo.4985780": {},
   "10.5281/zenodo.7467855": {
    "csl": {
     "type": "dataset",
@@ -3556,6 +3554,100 @@
     "DOI": "10.48550/ARXIV.2407.20297"
    },
    "license": null
+  },
+  "10.5061/dryad.8931zcrvw": {
+   "csl": {
+    "type": "dataset",
+    "title": "In vivo and in vitro electrochemical impedance spectroscopy analysis of acute and chronic intracranial electrodes",
+    "author": [
+     {
+      "family": "O'Sullivan",
+      "given": "Kyle"
+     },
+     {
+      "family": "Philip",
+      "given": "Brian"
+     },
+     {
+      "family": "Baker",
+      "given": "Jonathan"
+     },
+     {
+      "family": "Orazem",
+      "given": "Mark"
+     },
+     {
+      "family": "Otto",
+      "given": "Kevin"
+     },
+     {
+      "family": "Butson",
+      "given": "Christopher"
+     },
+     {
+      "family": "Rolston",
+      "given": "John"
+     }
+    ],
+    "publisher": "Dryad",
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       6,
+       12
+      ]
+     ]
+    },
+    "DOI": "10.5061/DRYAD.8931ZCRVW",
+    "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.8931zcrvw"
+   },
+   "license": [
+    "cc0-1.0"
+   ]
+  },
+  "10.5061/dryad.mkkwh70vk": {
+   "csl": {
+    "type": "dataset",
+    "title": "Data from: Corrosion resistance of graphene/waterborne epoxy composite coatings in CO2-satarated NaCl solution",
+    "author": [
+     {
+      "family": "Xu",
+      "given": "Hao"
+     },
+     {
+      "family": "Hu",
+      "given": "Haijun"
+     },
+     {
+      "family": "Wang",
+      "given": "Hongmei"
+     },
+     {
+      "family": "Li",
+      "given": "Yongjun"
+     },
+     {
+      "family": "Li",
+      "given": "Yun"
+     }
+    ],
+    "publisher": "Dryad",
+    "issued": {
+     "date-parts": [
+      [
+       2020,
+       4,
+       13
+      ]
+     ]
+    },
+    "DOI": "10.5061/DRYAD.MKKWH70VK",
+    "URL": "https://datadryad.org/dataset/doi:10.5061/dryad.mkkwh70vk"
+   },
+   "license": [
+    "cc0-1.0"
+   ]
   }
  },
  "related": {
@@ -3639,5 +3731,9 @@
    "url": "https://github.com/jigonzalez930209/eis-infer",
    "note": "generators of frozen500, eisbench-d, synthetic-tests"
   }
+ },
+ "superseded_dois": {
+  "10.5281/zenodo.11624656": "10.5061/dryad.8931zcrvw",
+  "10.5281/zenodo.4985780": "10.5061/dryad.mkkwh70vk"
  }
 }

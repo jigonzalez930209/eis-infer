@@ -818,12 +818,12 @@ each bank were available during development (main text).
 | `candida-aptasensor` | Figshare 10.6084/m9.figshare.30986587 [@monrealtrigo2026candida] |
 | `cavallaro-pathogens` | Zenodo 10.5281/zenodo.10719208 [@mclamore2024cavallaro] |
 | `flexum-soec` | Figshare 10.11583/DTU.32852171 [@taubmann2026flexum] |
-| `graphene-epoxy-corrosion` | Zenodo 10.5281/zenodo.4985780 [@xu2020graphene] |
+| `graphene-epoxy-corrosion` | Zenodo 10.5061/dryad.mkkwh70vk [@xu2020graphene] |
 | `jaric-mmp2` | Zenodo 10.5281/zenodo.13857064 [@jaric2024mmp2] |
 | `liion-100kcycles` | Figshare 10.6084/m9.figshare.32787192 [@roy2026lic] |
 | `multistage-aging` | Mendeley Data 10.17632/mn9fb7xdx6.3 [@rashid2023aging] |
 | `nasa-pcoe` | NASA Ames Prognostics Data Repository, Battery Data Set [@saha2007nasa] |
-| `neural-electrode-eis` | Zenodo 10.5281/zenodo.11624656 [@osullivan2024neural] |
+| `neural-electrode-eis` | Zenodo 10.5061/dryad.8931zcrvw [@osullivan2024neural] |
 | `organ-on-chip` | Zenodo 10.5281/zenodo.17085953 [@marrero2025organ] |
 | `single-dispersion` | Zenodo 10.5281/zenodo.15795175 [@dellosa2025single] |
 | `skin-contact-impedance` | Zenodo 10.5281/zenodo.17691766 [@wang2025skin] |

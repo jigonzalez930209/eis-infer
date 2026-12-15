@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create or refresh the Zenodo draft of corpus v2. It never publishes.
 
-A new version of record 23835930 keeps the concept DOI. Review the draft on the
+A new version of the record keeps the concept DOI. Review the draft on the
 web and press Publish there.
 
     ZENODO_TOKEN=... python3 scripts/corpus/zenodo_draft_v2.py
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from zenodo_common import API, md5, request_with_retries, token_from_environment  # noqa: E402
 
 RECORD = ROOT.parent / "eis-infer-corpus-release" / "v2" / "record"
-PUBLISHED = 23835930
+PUBLISHED = 25197195  # any published version of the concept record
 UBA = "Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires"
 IQUIFIB = "IQUIFIB, CONICET–Universidad de Buenos Aires"
 
@@ -50,7 +50,7 @@ def metadata() -> dict:
     both = f"{UBA}; {IQUIFIB}"
     return {
         "title": "EIS corpus — normalized engine-ready spectra (v2)",
-        "upload_type": "dataset", "version": "2.0.0", "language": "eng",
+        "upload_type": "dataset", "version": "2.0.1", "language": "eng",
         "access_right": "open", "license": "cc-by-4.0", "prereserve_doi": True,
         "creators": [{"name": "González, José Iván", "affiliation": both},
                      {"name": "Carballo, Romina", "affiliation": both},
@@ -67,7 +67,9 @@ def metadata() -> dict:
             "bank keeps the licence of its source, some are non-commercial (CC BY-NC) and "
             "some sources declare no licence. SOURCES.md lists the source, citation and "
             "licence of every bank; CITATIONS.bib gives the references. Cite the sources "
-            "of the banks you use.</p>"),
+            "of the banks you use.</p><p>Version 2.0.1 corrects two source DOIs that had moved from "
+            "Zenodo to Dryad (neural-electrode-eis, graphene-epoxy-corrosion) and normalizes "
+            "the licence names.</p>"),
         "keywords": ["electrochemical impedance spectroscopy", "EIS", "equivalent circuit",
                      "normalized dataset", "batteries", "corrosion", "fuel cells", "biosensors"],
         "related_identifiers": related,

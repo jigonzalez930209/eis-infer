@@ -188,9 +188,18 @@ def main() -> None:
             found = [x for d in sources["banks"].get(bank, [])
                      for x in (sources["dois"][d].get("license") or []) if x]
             spdx = [x for x in found if x.lower().startswith(("cc", "mit", "public"))]
-            lic = "; ".join(dict.fromkeys(spdx)) or "see source record"
+            names = {"cc-by-4.0": "CC BY 4.0", "cc-by-nc-4.0": "CC BY-NC 4.0", "cc0-1.0": "CC0 1.0",
+                     "cc-by-nc-3.0": "CC BY-NC 3.0", "mit": "MIT"}
+            lic = "; ".join(dict.fromkeys(names.get(x.lower(), x) for x in spdx)) or "see source record"
         b["citation_keys"], b["licence"] = keys, lic
         b["source_dois"] = sources["banks"].get(bank, [])
+        if b["source_dois"]:
+            b["source_doi"] = b["source_dois"][0]
+            b["source_url"] = "https://doi.org/" + b["source_dois"][0]
+        for old_doi, new_doi in sources.get("superseded_dois", {}).items():
+            if new_doi in b["source_dois"]:
+                b["source"] = b["source"].replace(
+                    f"Zenodo {old_doi}", f"Dryad {new_doi} (formerly Zenodo {old_doi})")
         d = OUT / "banks" / b["sector"] / bank
         b["files"] = {f.name: {"bytes": f.stat().st_size, "sha256": sha(f)}
                       for f in sorted(d.iterdir()) if f.name != "manifest.json"}
@@ -222,7 +231,7 @@ def main() -> None:
 
     totals = {"banks": len(rows), "spectra": sum(b["spectra"] for b in rows),
               "points": sum(b["points"] for b in rows)}
-    manifest.update(dataset=NAME, version="2.0.0", totals=totals, banks=rows,
+    manifest.update(dataset=NAME, version="2.0.1", totals=totals, banks=rows,
                     sectors=sorted({b["sector"] for b in rows}))
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     (OUT / "README.md").write_text(f"""# EIS corpus, normalized engine-ready spectra (v2)
