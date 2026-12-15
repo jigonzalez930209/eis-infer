@@ -55,7 +55,9 @@ def main() -> None:
     meta = {
         "title": "EIS-Infer: auditable, library-constrained equivalent-circuit analysis of impedance spectra",
         "upload_type": "software", "version": f"commit {commit[:7]}", "language": "eng",
-        "access_right": "open", "license": "mit", "prereserve_doi": True,
+        "access_right": "restricted",
+        "access_conditions": "Private until the manuscript is submitted; request access from the authors.",
+        "license": "mit", "prereserve_doi": True,
         "creators": [{"name": "González, José Iván", "affiliation": both},
                      {"name": "Carballo, Romina", "affiliation": both},
                      {"name": "Bonetto, María Celina", "affiliation": both},
