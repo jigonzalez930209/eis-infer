@@ -7,5 +7,5 @@ report. The reproduction capsule is
 `reproduction/`; the smoke test is `make smoke`.
 The exact evaluated inputs, labels and manifests are in `datasets/`. The final
 artifacts are `paper/MANUSCRIPT.pdf`, `paper/SUPPLEMENT.pdf`,
-`paper/EIS-INFER-complete.pdf` and `paper/figures/jes/`. An archival release DOI is
-assigned at acceptance.
+`paper/EIS-INFER-complete.pdf` and `paper/figures/jes/`. The repository is
+archived at Zenodo, doi:[10.5281/zenodo.25250501](https://doi.org/10.5281/zenodo.25250501).

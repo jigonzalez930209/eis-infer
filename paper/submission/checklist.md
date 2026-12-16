@@ -16,6 +16,7 @@
 - [x] `paper/submission/code_availability.md`
 - [x] `paper/submission/data_availability.md`
 - [x] `paper/submission/conflict_of_interest.md`
+- [x] Software archived at Zenodo (draft 25250501, DOI 10.5281/zenodo.25250501 reserved and cited; commit `95f7b3c`)
 - [x] Eduardo Mayo Yanes is listed without an affiliation, at his request.
 - [ ] **Blocking:** CRediT roles of the four co-authors, confirmed by each author
 - [ ] ORCID of every author (none invented)
@@ -41,5 +42,6 @@
 
 - Reviewer names.
 - Make the code repository public with the library release and re-check the URL.
+- Publish the Zenodo software record (25250501) at submission; re-run `scripts/corpus/zenodo_software_draft.py` first if the repository changed.
 - External review and reproduction.
 - Expert panel.
