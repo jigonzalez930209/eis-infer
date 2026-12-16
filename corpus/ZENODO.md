@@ -60,7 +60,7 @@ the size and MD5 returned by Zenodo, and writes the DOI to
 
 The DOI is cited in:
 
-- `paper/MANUSCRIPT.md` §Data and code availability;
+- `paper/MANUSCRIPT.md` §Data availability;
 - `paper/submission/data_availability.md`;
 - `datasets/README.md`;
 - `corpus/README.md`;

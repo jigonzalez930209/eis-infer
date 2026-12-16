@@ -3,7 +3,7 @@ PYTHON ?= python3
 # Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
 FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 
-.PHONY: smoke verify figures paper docx complete check checksums python-test python-develop docs docs-dev fast-suite
+.PHONY: smoke verify figures paper docx submission complete check checksums python-test python-develop docs docs-dev fast-suite
 
 smoke:
 	$(PYTHON) scripts/paper/capsule.py
@@ -18,6 +18,9 @@ paper:
 
 docx:
 	$(PYTHON) scripts/paper/make_docx.py --input paper/MANUSCRIPT.md --output paper/MANUSCRIPT.docx
+
+submission: complete docx
+	$(PYTHON) scripts/paper/submission_package.py
 
 complete: paper
 	cd paper && if command -v tectonic >/dev/null; then tectonic complete.tex; \

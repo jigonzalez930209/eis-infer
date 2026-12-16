@@ -9,7 +9,7 @@
 - [x] `paper/figures/jes/` (figures 1–6, PDF and TIFF, 8.2 cm, 600 dpi, RGB; panel letters lowercase)
 - [x] `paper/EIS-INFER-complete.pdf` (manuscript and supplement)
 - [x] `paper/submission/cover_letter.md` and `cover_letter.pdf` (`make paper`)
-- [x] `paper/submission/highlights.md` (five bullets of at most 85 characters, also in the cover letter)
+- [x] `paper/submission/highlights.md` (five bullets of at most 85 characters, no jargon or acronyms; uploaded as `Highlights.docx`; also in the cover letter)
 - [x] `paper/submission/keywords.md` (entered in the submission system, not the manuscript)
 - [x] `paper/submission/graphical_abstract.md` and the separate image `GA_eis_infer.png` (600 dpi)
 - [x] `paper/submission/author_contributions.md` (author statement: authors, affiliations, CRediT, declaration)
@@ -25,6 +25,13 @@
 - [x] Journal template: ECS provides no LaTeX class and requires no template; the Word file uses the ECS research-manuscript template
 - [x] Word source file `paper/MANUSCRIPT.docx` (`make docx`: pandoc with the ECS research-manuscript template in `paper/submission/templates/`)
 - [x] Potentiostat named as TEQ4Z only; no manufacturer given
+
+- [x] Upload folder `paper/submission/upload/` (`make submission`): file names of letters, numerals and underscores only, as ECS requires
+- [x] Data availability statement after the Acknowledgments, under "Data availability" (IOP standard data policy, adopted by JES)
+- [x] Figure S1 (Nyquist) marks labeled frequencies and has equal axes (ECS style for EIS plots)
+- [ ] **Blocking:** every author, co-authors included, has an ECS ScholarOne account with an ORCID iD linked by the author in person
+- [ ] Affiliation of Eduardo Mayo Yanes: the manuscript says "Independent researcher", the author statement says none; make them agree
+- [ ] AI disclosure: add model and version of each tool used (ECS asks for tool, version and model, provider and use)
 
 ## Preflight
 

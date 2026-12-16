@@ -551,6 +551,21 @@ def figure_s1_spectra() -> None:
                                         color=color, lw=0.9,
                                         label=f"{curve['circuit']}, relative RMS error "
                                               f"{100 * curve['relative_rmse']:.1f} %")[0])
+            # ECS style for EIS plots: a Nyquist plot marks some frequencies.
+            # Each label sits inside the arc, away from the curve (equal axes: one unit both ways).
+            xs = [p[1] / scale for p in measured]
+            ys = [-p[2] / scale for p in measured]
+            centre = ((min(xs) + max(xs)) / 2, 0.3 * max(ys))
+            for point in decade_points(measured):
+                x, y = point[1] / scale, -point[2] / scale
+                dx, dy = centre[0] - x, centre[1] - y
+                norm = math.hypot(dx, dy) or 1.0
+                ux, uy = dx / norm, dy / norm
+                nyq.plot(x, y, "o", ms=2.6, color=base.INK, zorder=5)
+                nyq.annotate(frequency_label(point[0]), (x, y), xytext=(9 * ux, 9 * uy),
+                             textcoords="offset points", fontsize=7, color=base.INK,
+                             ha="left" if ux > 0.3 else "right" if ux < -0.3 else "center",
+                             va="bottom" if uy > 0.3 else "top" if uy < -0.3 else "center")
             nyq.set_xlabel(f"$Z'$ ({unit})")
             nyq.set_ylabel(f"$-Z''$ ({unit})")
             nyq.set_aspect("equal", adjustable="datalim")
@@ -562,6 +577,26 @@ def figure_s1_spectra() -> None:
                        ncol=1, borderaxespad=0.0, handlelength=1.8, labelspacing=0.25)
             letter(fig, nyq, ("a", "b")[row])
         jes_save(fig, "figureS1")
+
+
+def decade_points(measured: list, most: int = 4) -> list:
+    """The measured points nearest each decade of frequency, at most ``most`` of them, spread evenly."""
+    frequencies = [p[0] for p in measured if p[0] > 0]
+    low, high = math.ceil(math.log10(min(frequencies))), math.floor(math.log10(max(frequencies)))
+    decades = list(range(low, high + 1))
+    step = max(1, math.ceil(len(decades) / most))
+    chosen = []
+    for decade in decades[::step]:
+        nearest = min(measured, key=lambda p: abs(math.log10(p[0]) - decade) if p[0] > 0 else math.inf)
+        if abs(math.log10(nearest[0]) - decade) < 0.15 and nearest not in chosen:
+            chosen.append(nearest)
+    return chosen
+
+
+def frequency_label(frequency: float) -> str:
+    exponent = round(math.log10(frequency))
+    return {0: "1 Hz", 1: "10 Hz", 2: "100 Hz", 3: "1 kHz", 4: "10 kHz", 5: "100 kHz",
+            6: "1 MHz", -1: "0.1 Hz", -2: "10 mHz", -3: "1 mHz"}.get(exponent, f"$10^{{{exponent}}}$ Hz")
 
 
 def main() -> int:
