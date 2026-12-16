@@ -19,7 +19,7 @@ PAPER = ROOT / "paper"
 OUT = PAPER / "CHECKSUMS.json"
 REPRO = ROOT / "reproduction" / "CHECKSUMS.txt"
 EXCLUDE = {OUT}
-SUFFIXES = {".md", ".pdf", ".json", ".svg", ".png", ".csv", ".txt", ".cff"}
+SUFFIXES = {".md", ".pdf", ".docx", ".json", ".svg", ".png", ".csv", ".txt", ".cff"}
 
 
 def digest(path: Path) -> str:

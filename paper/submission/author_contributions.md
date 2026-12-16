@@ -44,5 +44,4 @@ José Iván González (corresponding author), on behalf of all authors.
 
 ## Open before submission
 
-- Each co-author confirms the CRediT roles above.
-- ORCID of the co-authors, if the journal asks for them (José Iván González: done).
+- ORCID of the co-authors (José Iván González: done). The CRediT roles above are confirmed by each author.

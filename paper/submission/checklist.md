@@ -18,12 +18,12 @@
 - [x] `paper/submission/conflict_of_interest.md`
 - [x] Software archived at Zenodo (draft 25250501, DOI 10.5281/zenodo.25250501 reserved and cited; commit `95f7b3c`)
 - [x] Eduardo Mayo Yanes is listed without an affiliation, at his request.
-- [x] CRediT roles of all five authors (assigned by the corresponding author, 2026-12-16; each co-author to confirm)
+- [x] CRediT roles of all five authors, confirmed by each author (2026-12-16)
 - [x] ORCID of the corresponding author (0009-0008-0561-3451)
-- [ ] ORCID of the co-authors, if required (none invented)
+- [ ] **Before submission:** ORCID of the co-authors (none invented)
 - [ ] Suggested reviewers completed by the PI
-- [ ] Journal-specific LaTeX class, if required (JES/ECS template)
-- [ ] Word source file (ECS recommends Word; LaTeX is accepted in limited form): no converter (pandoc, LibreOffice) is installed here
+- [x] Journal template: ECS provides no LaTeX class and requires no template; the Word file uses the ECS research-manuscript template
+- [x] Word source file `paper/MANUSCRIPT.docx` (`make docx`: pandoc with the ECS research-manuscript template in `paper/submission/templates/`)
 - [x] Potentiostat named as TEQ4Z only; no manufacturer given
 
 ## Preflight
