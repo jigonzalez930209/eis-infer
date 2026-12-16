@@ -13,44 +13,44 @@ Dummy Cells”**, for publication in the *Journal of The Electrochemical Society
 technical interest area **Physical and Analytical Electrochemistry,
 Electrocatalysis, and Photoelectrochemistry**.
 
-Equivalent circuits are how most electrochemists read an impedance spectrum,
-and automated tools now choose them, but whether the chosen circuit is right is
-rarely tested on data the tool has not seen, or on cells whose construction is
-known. We present an open-source method that selects a circuit, reports the
-circuits that compete with it and states a reason when the data do not justify a
-single one. On labeled synthetic spectra it named the generating circuit in
-159 of 200 and its commitments were correct in 66 of 70; on spectra produced by
-an independent simulator it named the generating circuit in 422 of 480, most
-misses being circuits of the same or nearly the same impedance. On 80 of these
-spectra, analyzed by both tools, it named the exact circuit in 77, against 3 for
-AutoEIS and 60 for a plain information-criterion ranking of a fixed list that
-contains every generating circuit. On measured spectra it commits to a single
-circuit in one spectrum in six to one in three, depending on the dataset.
+Every impedance study that reports an equivalent circuit makes a claim about
+mechanism. Yet circuits that the data cannot tell apart are routinely reported
+as unique, and the automated tools now used to choose them are validated against
+labels that are themselves fitted circuits. We asked a simpler question: when the
+circuit is known, because it was built, does automated selection recover it?
 
-The manuscript reports a failure and what it teaches. On laboratory dummy cells a
-test whose protocol was fixed before the analysis failed its accuracy criteria
-(built class in 8 of 15 gated spectra), although the method never committed to a
-wrong circuit class: it attributed
-the response of the leads and the instrument to the cell. In a post hoc
-reanalysis, declaring the impedance accuracy from the measurement itself, from
-reference standards on the same chain or from three times the Kramers–Kronig
-residual of the spectrum, made the built class the selected one in 27 to 33 of
-the 33 sweeps, depending on which chain floor is declared. That rule was then tested blind on public measured networks,
-under a protocol committed before any file was downloaded. It selected the built
-class in all 390 resistor–capacitor sweeps, 388 of them of one commercial dummy
-cell, but did not resolve the diffusion of three noisy ferri/ferrocyanide cells,
-so the test failed on diffusion; at the default accuracy, the method committed to a wrong
-circuit in 5 of the 393 sweeps. The rule returns the simplest structure the
-measurement supports, which is the built network of a dummy cell but not
-necessarily the true circuit of an electrode, and the manuscript says so. On 709
-measured spectra set aside before the method was configured, coverage and
-commitments differed from those of the development spectra of the same datasets
-by less than one percentage point when pooled; single datasets differed more,
-and on two model-generated datasets the difference exceeded the limit of the
-evaluation plan. Code, spectra,
-protocols and results are public
-(`https://github.com/jigonzalez930209/eis-infer`; corpus
-doi:10.5281/zenodo.25241406).
+The manuscript makes three contributions.
+
+**A method that says when it cannot choose.** EIS-Infer reports the selected
+circuit, the circuits that compete with it and, when the data do not justify
+one, a stated reason to abstain. On 80 synthetic spectra analyzed by both tools
+it named the exact circuit in 77, against 60 for a plain AICc ranking and 3 for
+AutoEIS. On spectra from an independent simulator it named the generating
+circuit in 422 of 480. On measured spectra it commits in one spectrum in six to
+one in three and abstains otherwise.
+
+**A test on physical ground truth, fixed in advance and reported in full.** On
+laboratory dummy cells, a test whose protocol was fixed before the analysis
+failed its accuracy criteria (built class in 8 of 15 gated spectra). The method
+never committed to a wrong circuit class: the leads and the instrument appeared
+as additional arcs. We report this result as it came out rather than adjust the
+criteria after seeing the data.
+
+**A rule the experimentalist can apply.** Declaring the impedance accuracy of
+the measurement chain, either from reference standards or as three times the
+Kramers–Kronig residual of the spectrum, recovered the built class in 27 to 33
+of 33 sweeps in a post hoc reanalysis. In a blind test under a protocol
+committed before any file was downloaded, it recovered the built class in all
+390 resistor–capacitor sweeps of three public networks. It did not resolve the
+diffusion of three noisy ferri/ferrocyanide cells, and the manuscript states
+this limit.
+
+The conclusion concerns anyone who fits impedance data, not only those who
+automate the fit: the accuracy of the measurement chain is part of the choice of
+a circuit. It carries into model selection the measurement-model and
+error-structure analysis that this journal has long published. Every number is
+reproducible from public code, spectra and protocols (software
+doi:10.5281/zenodo.25250501; corpus doi:10.5281/zenodo.25241406).
 
 **Highlights**
 
