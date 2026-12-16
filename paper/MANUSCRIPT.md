@@ -179,7 +179,7 @@ EIS-Infer selects an equivalent circuit automatically, lists the circuits that c
 
 ## Data and code availability
 
-Code, spectra, protocols and results are at https://github.com/jigonzalez930209/eis-infer, archived at Zenodo (doi: [to be inserted on deposit]); the spectra also form one normalized dataset [@gonzalez2026corpus] (doi:10.5281/zenodo.25241406). The software version, its configuration and the script behind every number are listed in the supplementary material (Sections S1 and S9).
+Code, spectra, protocols and results are at https://github.com/jigonzalez930209/eis-infer, archived at Zenodo (doi:10.5281/zenodo.25250501); the spectra also form one normalized dataset [@gonzalez2026corpus] (doi:10.5281/zenodo.25241406). The software version, its configuration and the script behind every number are listed in the supplementary material (Sections S1 and S9).
 
 ## Acknowledgments
 

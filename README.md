@@ -16,6 +16,10 @@ Zenodo: [10.5281/zenodo.25241406](https://doi.org/10.5281/zenodo.25241406). It
 contains the exact `spectra.csv` used by the library, with the source reference,
 adapter and transformation recorded for every bank.
 
+## Software archive
+
+This repository is archived at Zenodo: [10.5281/zenodo.25250501](https://doi.org/10.5281/zenodo.25250501).
+
 ## Quick start
 
 ```bash

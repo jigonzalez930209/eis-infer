@@ -37,12 +37,13 @@ measurements the default ranking did not recover the schematic network
 | sealed-test protocols and opening records | `paper/protocols/`, `paper/manifests/` |
 | evaluated spectra, labels and manifests | `datasets/` |
 | the complete normalised corpus | [doi:10.5281/zenodo.25241406](https://doi.org/10.5281/zenodo.25241406) |
+| the archived repository (software) | [doi:10.5281/zenodo.25250501](https://doi.org/10.5281/zenodo.25250501) |
 | reproduction | [Reproducibility](./reproducibility), `make check`, `make smoke` |
 
 ## How to cite
 
-See `CITATION.cff` in the repository. Cite the corpus as
-doi:10.5281/zenodo.25241406.
+See `CITATION.cff` in the repository. Cite the software as
+doi:10.5281/zenodo.25250501 and the corpus as doi:10.5281/zenodo.25241406.
 
 ## Acknowledgments
 

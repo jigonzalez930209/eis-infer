@@ -24,3 +24,7 @@ also includes `FORMAT.md`, `PROVENANCE.md`, `LICENSE-NOTES.md`, validation tools
 and one `CHECKSUMS.txt`. The raw source archives are not redistributed. `corpus/`
 contains the build/upload metadata and `corpus/DOI.md` is the generated DOI
 table.
+
+The repository itself (engine, schemas, scripts, manuscript, evidence and
+reproduction capsule) is archived at Zenodo:
+[10.5281/zenodo.25250501](https://doi.org/10.5281/zenodo.25250501).
