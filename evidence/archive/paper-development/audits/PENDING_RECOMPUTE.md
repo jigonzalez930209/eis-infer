@@ -31,7 +31,7 @@ stops unless each reclassified state equals the stored one (3 300/3 300).
 - Repository DOI: deposit the submitted release on Zenodo and replace
   "[to be inserted on deposit]" in Data and code availability and `submission/code_availability.md`.
 - Suggested reviewers in the cover letter: verify affiliations, add emails.
-- D1: send `submission/d1_query_email.md`; update SUPPLEMENT S21 with the answer.
+- D1: no query will be sent to the dataset authors (decided 2026-12-16); S21 stays as written.
 - Length: the main text is about 12 200 words. Two alternatives are built under `proposals/`
   (concise: body about 9 800 words; accessible: about 10 200); decide which, if any, replaces production.
 - Cover letter PDF: rebuilt with tectonic (2026-11-11); current text.

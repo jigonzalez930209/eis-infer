@@ -18,8 +18,9 @@
 - [x] `paper/submission/conflict_of_interest.md`
 - [x] Software archived at Zenodo (draft 25250501, DOI 10.5281/zenodo.25250501 reserved and cited; commit `95f7b3c`)
 - [x] Eduardo Mayo Yanes is listed without an affiliation, at his request.
-- [ ] **Blocking:** CRediT roles of the four co-authors, confirmed by each author
-- [ ] ORCID of every author (none invented)
+- [x] CRediT roles of all five authors (assigned by the corresponding author, 2026-12-16; each co-author to confirm)
+- [x] ORCID of the corresponding author (0009-0008-0561-3451)
+- [ ] ORCID of the co-authors, if required (none invented)
 - [ ] Suggested reviewers completed by the PI
 - [ ] Journal-specific LaTeX class, if required (JES/ECS template)
 - [ ] Word source file (ECS recommends Word; LaTeX is accepted in limited form): no converter (pandoc, LibreOffice) is installed here
