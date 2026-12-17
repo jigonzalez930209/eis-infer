@@ -26,13 +26,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_pdf import PDF_AUTHOR, inline  # noqa: E402
 
 PREAMBLE = r"""\documentclass[11pt]{article}
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{fontspec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Cover letter},pdfauthor={%s}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{7pt}
+\setlength{\parskip}{5pt}
 \pagestyle{empty}
 \begin{document}
 """
@@ -57,7 +57,7 @@ def convert(markdown: str) -> str:
             paragraph.clear()
         if items:
             env = "enumerate" if kind == "ol" else "itemize"
-            body.append(f"\\begin{{{env}}}[leftmargin=*,itemsep=2pt]")
+            body.append(f"\\begin{{{env}}}[leftmargin=*,itemsep=1pt,topsep=0pt]")
             body.extend(r"\item " + inline(item) for item in items)
             body.append(f"\\end{{{env}}}")
             body.append("")

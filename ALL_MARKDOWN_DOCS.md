@@ -8475,7 +8475,7 @@ that would help most. They are read from the evidence, not from a template.
 
 **Topological instability, predictive disagreement and parameter
 identifiability in automated equivalent-circuit analysis of impedance
-spectra.** José Iván González, Romina Carballo, María Celina Bonetto, Santiago
+spectra.** José Iván González Jorge, Romina Carballo, María Celina Bonetto, Santiago
 Sobral and Eduardo Mayo Yanes. Manuscript submitted to the *Journal of The
 Electrochemical Society*.
 
@@ -10302,13 +10302,13 @@ Registry values not listed in the sections above, so that every registry row has
 
 # Topological instability and parameter identifiability in automated equivalent-circuit analysis of impedance spectra
 
-**José Iván González^1,2,\*^, Romina Carballo^1,2^, María Celina Bonetto^1,2^, Santiago Sobral^2^, Eduardo Mayo Yanes**
+**José Iván González Jorge^1,2,\*^, Romina Carballo^1,2^, María Celina Bonetto^1,2^, Santiago Sobral^2^, Eduardo Mayo Yanes**
 
 *^1^ Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina*
 
 *^2^ Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina*
 
-*^\*^ Corresponding author: jigonzalez930209@gmail.com*
+*^\*^ Corresponding author: jigonzalez@docente.ffyb.uba.ar*
 
 ---
 
@@ -15965,7 +15965,7 @@ identifiability in automated equivalent-circuit analysis of impedance spectra.
 
 | # | author | affiliation | role |
 | --- | --- | --- | --- |
-| 1 | José Iván González | 1, 2 | first and corresponding author (jigonzalez930209@gmail.com) |
+| 1 | José Iván González Jorge | 1, 2 | first and corresponding author (jigonzalez@docente.ffyb.uba.ar) |
 | 2 | Romina Carballo, PhD | 1, 2 | |
 | 3 | María Celina Bonetto | 1, 2 | |
 | 4 | Santiago Sobral | 2 | |
@@ -15978,7 +15978,7 @@ Eduardo Mayo Yanes is listed without an affiliation at his request.
 
 ## Contributions (CRediT taxonomy)
 
-**José Iván González** — conceptualization, methodology, software, formal
+**José Iván González Jorge** — conceptualization, methodology, software, formal
 analysis, data curation, writing (original draft), writing (review and
 editing), visualization, project administration.
 
@@ -15999,7 +15999,7 @@ contributed to. The manuscript is original, has not been published and is not
 under consideration elsewhere. Every person who meets the authorship criteria
 is listed; no one who meets them has been left out.
 
-José Iván González (corresponding author), on behalf of all authors.
+José Iván González Jorge (corresponding author), on behalf of all authors.
 
 ## Open before submission
 
@@ -16186,12 +16186,12 @@ Thank you for considering our work.
 
 Yours sincerely,
 
-José Iván González\
-Corresponding author, on behalf of José Iván González, Romina Carballo,
+José Iván González Jorge\
+Corresponding author, on behalf of José Iván González Jorge, Romina Carballo,
 María Celina Bonetto, Santiago Sobral and Eduardo Mayo Yanes\
 Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina\
 Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina\
-jigonzalez930209@gmail.com
+jigonzalez@docente.ffyb.uba.ar
 
 ---
 

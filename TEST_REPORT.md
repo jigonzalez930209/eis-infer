@@ -16,7 +16,7 @@ index is `paper/FINAL_NUMBERS.md`.
 | Rust tests | `cargo test --workspace --release` | 507 passed, 0 failed, 0 ignored |
 | paper-package tests | `python3 -m unittest discover -s scripts/tests -t .` | 11 passed |
 | Python package tests | `make python-test` (native extension rebuilt) | PASS, native and CLI backends agree |
-| cover letter | `python3 scripts/paper/cover_letter.py` (part of `make paper`) | `paper/submission/cover_letter.pdf`, 2 pages |
+| cover letter | `python3 scripts/paper/cover_letter.py` (part of `make paper`) | `paper/submission/cover_letter.pdf`, 1 page |
 | documentation-site tests | `node --test docs-site/tests/lab.test.mjs` | 17 passed |
 | documentation-site build | `DOCS_BASE=/eis-infer/ npx vitepress build` | PASS |
 | formatting | `cargo fmt --all -- --check` | clean |

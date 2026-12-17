@@ -13,9 +13,13 @@ default accuracy (pre-specified test, 16/33), the same sweeps with the accuracy
 declared from the measurement chain (post hoc, 27–33/33 over the floors of the
 three fixtures, hatched so that it does not read as a test result), and the 390 public resistor–capacitor sweeps of the
 blind test under the noise-floor rule (three networks, 390/390). A line below
-says that the pre-specified test never committed to a wrong circuit class (0/33),
-the next gives the cost (Warburg element selected in 0/3 ferri/ferrocyanide cells) and a
-last line the 80 synthetic spectra of known circuit (exact circuit 77/80, against
-60/80 for a plain AICc ranking of a fixed list and 3/80 for AutoEIS). Text is at
+says that the pre-specified test never committed to a wrong circuit class (0/33).
+The next gives diffusion on the laboratory ferricyanide spectra: selected in
+8/18 in the pre-specified confirmation test, which failed, and, labelled post
+hoc, the glassy-carbon diffusion impedance scaling with concentration as
+c^−0.99 against c^−1 for planar diffusion (registry tokens `R-T9-CONF-T1` and
+`R-T9-SLOPE`). The last gives the cost, in orange: the noise-floor rule missed
+diffusion on the noisy public ferri/ferrocyanide cells (Warburg element in 0/3).
+Text is at
 least 10 pt at 9 cm, legible when printed 5 cm wide. No logo or reference
 appears.

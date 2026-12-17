@@ -661,7 +661,7 @@ def fig09_physical() -> None:
 # Every figure of the manuscript and the supplementary material is drawn at its
 # final one-column width (8.2 cm), in one sans-serif family at 7-8 pt, with the
 # Okabe-Ito palette; the default engine is blue in every figure. Each figure is
-# written as figureN.tif (600 dpi, LZW) for the journal and figureN.pdf for the
+# written as figureN.tif (300 dpi, as ECS requires, LZW) for the journal and figureN.pdf for the
 # PDF build, in paper/figures/jes/.
 
 JES = ROOT / "paper" / "figures" / "jes"
@@ -709,7 +709,7 @@ def letter(fig, ax, text: str, x: float = 0.015) -> None:
 
 
 def jes_save(fig, name: str) -> None:
-    """TIFF (600 dpi, LZW) and PDF at the exact final size; no letter below 7 pt."""
+    """TIFF (300 dpi as ECS requires, LZW) and PDF at the exact final size; no letter below 7 pt."""
     small = [item.get_text() for item in fig.findobj(matplotlib.text.Text)
              if item.get_text().strip() and item.get_fontsize() < MIN_PT - 1e-6]
     if small:
@@ -718,13 +718,13 @@ def jes_save(fig, name: str) -> None:
     # The exact canvas (no tight crop), so the file is 8.2 cm wide.
     with plt.rc_context({"savefig.bbox": "standard"}):
         fig.savefig(JES / f"{name}.pdf", metadata={"CreationDate": None})
-        fig.savefig(JES / f"{name}.tif", dpi=600, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
+        fig.savefig(JES / f"{name}.tif", dpi=300, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
     plt.close(fig)
     # The journal takes RGB artwork: drop the alpha channel of the TIFF.
     from PIL import Image
     with Image.open(JES / f"{name}.tif") as image:
         rgb = image.convert("RGB")
-    rgb.save(JES / f"{name}.tif", format="TIFF", compression="tiff_lzw", dpi=(600, 600))
+    rgb.save(JES / f"{name}.tif", format="TIFF", compression="tiff_lzw", dpi=(300, 300))
 
 
 def figure1_steps() -> None:

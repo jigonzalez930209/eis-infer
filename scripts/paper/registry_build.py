@@ -661,7 +661,9 @@ def entry(identifier, label, scope, pointer, kind, fmt=None, document=None) -> d
     elif kind == "count":
         out.update(value=int(node), unit="count", display=grouped(int(node)))
     elif kind == "scalar":
-        out.update(value=float(node), unit="", display=fmt.format(float(node)))
+        text = fmt.format(float(node))
+        # A leading minus is the typographic minus sign, as in the shifts; exponents keep theirs.
+        out.update(value=float(node), unit="", display="\u2212" + text[1:] if text.startswith("-") else text)
     elif kind == "shift":
         d, (lo, hi) = node["difference"], node["ci95"]
         sign = lambda x: f"{100 * x:+.1f}".replace("-", "−")  # noqa: E731

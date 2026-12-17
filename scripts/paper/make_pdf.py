@@ -98,7 +98,7 @@ def affiliated(text: str) -> str:
 
 
 # The PDF metadata name the corresponding author.
-PDF_AUTHOR = "José Iván González"
+PDF_AUTHOR = "José Iván González Jorge"
 
 
 def table(lines: list[str], caption: str = "") -> str:
@@ -538,7 +538,7 @@ def main() -> int:
 \newunicodechar{≤}{\ensuremath{\leq}}
 \newunicodechar{⊃}{\ensuremath{\supset}}
 \newunicodechar{⇒}{\ensuremath{\Rightarrow}}
-\newunicodechar{−}{-}
+\newunicodechar{−}{\ensuremath{-}}
 \newunicodechar{χ}{\ensuremath{\chi}}
 \newunicodechar{²}{\textsuperscript{2}}
 \newunicodechar{…}{\ldots}

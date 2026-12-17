@@ -10,8 +10,11 @@ the built class selected on the 33 laboratory sweeps at the default accuracy
 (pre-specified test), with the accuracy declared from the chain (post hoc;
 the bar spans the floors of the three fixtures, the lighter part being reached
 only at the largest), and on the public resistor-capacitor cells of the blind
-test; the lines below give the commitments to a wrong class in the test (none), the cost (ferri/ferrocyanide cells) and the comparison with
-AutoEIS. Values come from `paper/evidence/test-7/results.json`,
+test; the lines below give the commitments to a wrong class in the test
+(none), diffusion on the laboratory ferricyanide spectra (the pre-specified
+test, and the post hoc glassy-carbon subset, labelled as such) and the cost of
+the noise-floor rule on the noisy public ferri/ferrocyanide cells. Values come
+from the registry of the manuscript (test 9) and from `paper/evidence/test-7/results.json`,
 `paper/evidence/accuracy-window/summary.json`,
 `paper/evidence/calibration/fixture-floor.json`,
 `paper/evidence/test-8-public/result.json` and
@@ -30,6 +33,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from PIL import Image  # noqa: E402
+
+import sys  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import registry_tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "paper" / "evidence"
@@ -64,8 +72,10 @@ def main() -> int:
     lowest = min(arm["class"] for arm in load("calibration/fixture-floor.json")["arms"].values())
     blind = test8["rule_runs"]["Q1"]
     warburg = test8["rule_runs"]["Q5"]
-    e1 = summary["e1"]["all"]
-    aicc = load("engine/e1_aicc_baseline.json")["summary"]["all"]
+    registry = registry_tokens.load()
+
+    def value(token: str) -> str:
+        return registry_tokens.render("{{" + token + "}}", registry).replace("-", "\u2212")
     # (label, k, n, colour, hatch): the post hoc reanalysis is hatched so it
     # does not read as a result of the same standing as the two tests.
     bars = (("laboratory cells,\npre-specified test", default, len(test7["rows"]), LIGHT, None),
@@ -97,12 +107,12 @@ def main() -> int:
             ax.spines[side].set_visible(False)
         fig.text(0.05, from_top(6.45), f"pre-specified test: never committed to a\nwrong circuit class ({wrong}/{len(test7['rows'])})",
                  fontsize=10, color=INK, va="center")
-        fig.text(0.05, from_top(7.6), f"cost: diffusion unresolved on noisy ferri/ferrocyanide\ncells (Warburg selected in "
-                 f"{warburg['k']}/{warburg['n']})", fontsize=10, color=VERMILION, va="center")
-        fig.text(0.05, from_top(8.75), f"80 synthetic spectra, exact circuit: {e1['engine']['exact']['numerator']}/"
-                 f"{e1['engine']['exact']['denominator']}\n(plain AICc ranking {aicc['exact']}/{aicc['n']}, "
-                 f"AutoEIS {e1['autoeis']['exact']['numerator']}/{e1['autoeis']['exact']['denominator']})",
+        fig.text(0.05, from_top(7.6), f"lab ferricyanide: diffusion in {value('R-T9-CONF-T1')}, test failed;\n"
+                 f"post hoc, glassy carbon: $Z_\\mathrm{{diff}} \\propto c^{{{value('R-T9-SLOPE')}}}$ (planar: $c^{{-1}}$)",
                  fontsize=10, color=INK, va="center")
+        fig.text(0.05, from_top(8.75), f"cost: noise rule missed diffusion on noisy public\n"
+                 f"ferri/ferrocyanide cells (Warburg in {warburg['k']}/{warburg['n']})", fontsize=10, color=VERMILION,
+                 va="center")
         fig.savefig(OUT.with_suffix(".png"), dpi=600)
         fig.savefig(OUT.with_suffix(".tif"), dpi=600, format="tiff", pil_kwargs={"compression": "tiff_lzw"})
         plt.close(fig)

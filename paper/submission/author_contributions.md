@@ -6,7 +6,7 @@
 
 | # | author | affiliation | role |
 | --- | --- | --- | --- |
-| 1 | José Iván González | 1, 2 | first and corresponding author (jigonzalez930209@gmail.com); ORCID [0009-0008-0561-3451](https://orcid.org/0009-0008-0561-3451) |
+| 1 | José Iván González Jorge | 1, 2 | first and corresponding author (jigonzalez@docente.ffyb.uba.ar); ORCID [0009-0008-0561-3451](https://orcid.org/0009-0008-0561-3451) |
 | 2 | Romina Carballo | 1, 2 | |
 | 3 | María Celina Bonetto | 1, 2 | |
 | 4 | Santiago Sobral | 2 | |
@@ -19,7 +19,7 @@ Eduardo Mayo Yanes is listed without an affiliation at his request.
 
 ## Contributions (CRediT taxonomy)
 
-**José Iván González** — conceptualization, methodology, software, formal
+**José Iván González Jorge** — conceptualization, methodology, software, formal
 analysis, data curation, investigation (all experiments), writing (original
 draft), writing (review and editing), visualization, project administration.
 
@@ -40,8 +40,8 @@ contributed to. The manuscript is original, has not been published and is not
 under consideration elsewhere. Every person who meets the authorship criteria
 is listed; no one who meets them has been left out.
 
-José Iván González (corresponding author), on behalf of all authors.
+José Iván González Jorge (corresponding author), on behalf of all authors.
 
 ## Open before submission
 
-- ORCID of the co-authors (José Iván González: done). The CRediT roles above are confirmed by each author.
+- ORCID of the co-authors (José Iván González Jorge: done). The CRediT roles above are confirmed by each author.

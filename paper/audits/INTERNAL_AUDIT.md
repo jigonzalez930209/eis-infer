@@ -34,6 +34,8 @@ números del 2026-11-24, cuyos puntos están corregidos aquí.
 | `code_availability.md` | `paper/tables/final/`, `paper/figures/final/` (no existen) | `paper/EIS-INFER-complete.pdf`, `paper/figures/jes/` | — |
 | Tabla S10 | `∠` fuera de modo matemático (el suplemento no compilaba) | `$g\angle{\varphi}$` | `make paper` |
 | `CHECKSUMS.json` | 297 entradas de archivos ya inexistentes | regenerado | `checksums.py --check` |
+| abstract (2026-12-17) | "selected the generating circuit in 80 %" (159/200 es la coincidencia de clase, `R-S3-CLASS`) | "79 %" | `R-S3-TOP1` = 157/200 = 78.5 %, Figura 2a |
+| pendiente de la Sección S11 y del manuscrito (2026-12-17) | "-0.99" con guion | "−0.99" con signo menos | `registry_build.py`: los escalares negativos llevan U+2212 |
 
 ## 2. Figuras
 

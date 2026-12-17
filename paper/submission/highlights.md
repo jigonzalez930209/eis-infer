@@ -1,8 +1,8 @@
 # Highlights
 
 Five bullets of at most 85 characters each, including spaces, without jargon or
-acronyms (ECS); uploaded as the separate Word file `Highlights.docx`. The same
-bullets appear in the cover letter.
+acronyms (ECS author instructions 1.6); uploaded as the separate Word file
+`Highlights.docx` and also given in the cover letter, as the ECS template asks.
 
 - The method picks an equivalent circuit, lists rivals and says why it abstains
 - Exact circuit in 77 of 80 simulated spectra; a plain ranking found 60, AutoEIS 3
