@@ -132,7 +132,9 @@ CALIBRATED_SOURCES = {
     "e1sub": "paper/evidence/engine/e1_rows.json",
     "aicc": "paper/evidence/engine/e1_aicc_baseline.json",
     "sens": "paper/evidence/s3-replicate/sensitivity.json",
-    "chat": "paper/evidence/s3-replicate/profile-chat.json",
+    # The ĉ-scaled profile threshold and its paired default rerun, both with the
+    # graded-drift engine, in the sensitivity runs of S3R.
+    "chat": "paper/evidence/s3-replicate/sensitivity.json",
     "e1nf": "paper/evidence/engine/e1_rows_nofilter.json",
     "cstab": "paper/evidence/engine/commitment-stability.json",
     "t7ae": "paper/evidence/test-7/autoeis.json",

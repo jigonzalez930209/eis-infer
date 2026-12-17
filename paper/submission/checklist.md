@@ -58,3 +58,36 @@
 - Publish the Zenodo software record (25250501) at submission; re-run `scripts/corpus/zenodo_software_draft.py` first if the repository changed.
 - External review and reproduction.
 - Expert panel.
+
+## Open questions from the review of 2026-12-17
+
+Decisions for the authors; nothing below has been changed in the paper yet.
+
+- [ ] **Engine provenance.** The supplement says "Every result comes from one
+  engine, source commit `be536a4`", but on 2026-12-14 every evidence set with a
+  drift-flagged spectrum was re-run with the graded-drift engine `a058d00`
+  (binary `7cdf5e4d…`; `paper/evidence/equivalence/graded-drift.json`): the
+  measured corpus (quick and full), the reserved partition, test 8P, S3, the S3
+  replicate with its sensitivity runs and the S3 extrapolation. On 3045 paired
+  spectra without drift nothing changed. Table S13 lacks the `a058d00` build,
+  and the Method says all results come from one version.
+- [ ] **Reserved partition: which result is primary?** The plan's run (build
+  `1dda2ea`, once) gave coverage −0.85 pp (95 % CI −4.3 to +2.6); the re-run with
+  `a058d00`, which the paper now reports without saying so, gives −1.8 pp (−5.2
+  to +1.6), and its Mantel–Haenszel interval excludes zero (−4.3 to −0.4).
+  Commitments are +0.8 pp in both. The Method says the reserved spectra "were
+  analyzed once with a fixed version". Options: (a, recommended) the prospective
+  result as primary and the re-run as a declared later analysis; (b) keep the
+  re-run as primary and declare it, with the prospective numbers beside it. The
+  original evidence is in git (`24ac0a8:paper/evidence/reserved-e3/`).
+- [ ] **Test 8P re-run.** The blind result was committed once (`fb81e2a`); the
+  file now holds the `a058d00` re-run. Every gate count the paper reports is
+  identical in both (only unreported agreement counters changed), but the re-run
+  should be declared.
+- [ ] **Reference electrode of test 9.** The ferricyanide spectra are reported
+  at 110 mV, but neither the protocol nor the laboratory record names the
+  reference electrode (type and filling). JES expects "vs …".
+- [ ] **Zenodo software record 25250501** should archive the engine that
+  produced the reported results (`a058d00` or later), and the repository must be
+  public before submission: the paper calls its protocols commits of a public
+  repository.

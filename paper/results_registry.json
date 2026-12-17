@@ -1722,6 +1722,7 @@
         "generated_at": "2026-11-22"
       },
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -5408,15 +5409,15 @@
       "scope": "replicate",
       "status": "certified",
       "notes": "",
-      "value": 0.815,
-      "numerator": 163,
+      "value": 0.81,
+      "numerator": 162,
       "denominator": 200,
-      "rate": 0.815,
+      "rate": 0.81,
       "unit": "fraction",
-      "display": "163/200",
+      "display": "162/200",
       "source": {
         "files": [
-          "paper/evidence/s3-replicate/profile-chat.json"
+          "paper/evidence/s3-replicate/sensitivity.json"
         ],
         "json_pointers": [
           "/chat/chat/top1"
@@ -5445,7 +5446,7 @@
       "display": "80/86",
       "source": {
         "files": [
-          "paper/evidence/s3-replicate/profile-chat.json"
+          "paper/evidence/s3-replicate/sensitivity.json"
         ],
         "json_pointers": [
           "/chat/chat/resolved"
@@ -5471,7 +5472,7 @@
       "display": "6",
       "source": {
         "files": [
-          "paper/evidence/s3-replicate/profile-chat.json"
+          "paper/evidence/s3-replicate/sensitivity.json"
         ],
         "json_pointers": [
           "/chat/chat/wrong"
@@ -5500,7 +5501,7 @@
       "display": "9/78",
       "source": {
         "files": [
-          "paper/evidence/s3-replicate/profile-chat.json"
+          "paper/evidence/s3-replicate/sensitivity.json"
         ],
         "json_pointers": [
           "/chat/chat/ool"
@@ -5529,7 +5530,7 @@
       "display": "83/89",
       "source": {
         "files": [
-          "paper/evidence/s3-replicate/profile-chat.json"
+          "paper/evidence/s3-replicate/sensitivity.json"
         ],
         "json_pointers": [
           "/chat/default/resolved"
@@ -8043,6 +8044,7 @@
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
       "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
