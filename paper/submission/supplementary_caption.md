@@ -8,7 +8,7 @@ field of the submission system.
 **Caption**
 
 Supplementary material for "EIS-Infer: Automated Equivalent-Circuit Selection
-That Abstains, Tested on Simulated Spectra and Dummy Cells" (PDF, 24 pages):
+That Abstains, Tested on Simulated Spectra and Dummy Cells" (PDF, 25 pages):
 terms and configuration of the method (Section S1), validity states, checked in
 order (S2), ranking, fitting and element equations (S3), evaluation data
 (S4), comparison with AutoEIS (S5), reserved partition (S6), laboratory dummy

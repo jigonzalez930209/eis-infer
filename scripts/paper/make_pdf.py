@@ -101,6 +101,27 @@ def affiliated(text: str) -> str:
 PDF_AUTHOR = "José Iván González Jorge"
 
 
+# Lines (of the body \baselineskip) a table may take and still move whole to the
+# next page; a longer one starts at the top of a page, below at most a heading.
+LONG_TABLE = 45
+NEARLY_A_PAGE = 50
+
+
+def table_lines(lines: list[str]) -> int:
+    """Printed lines of a Markdown table, wrapped as table() sets its columns."""
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines]
+    rows = [row for row in rows if not all(re.fullmatch(r":?-{2,}:?", cell) for cell in row)]
+    if not rows:
+        return 0
+    columns = max(len(row) for row in rows)
+    lengths = [max((min(len(re.sub(r"[*`{}\\]", "", row[column])), 60) for row in rows
+                    if column < len(row)), default=0) for column in range(columns)]
+    weights = [max(length, 4) ** 0.5 for length in lengths]
+    fractions = [weight / sum(weights) for weight in weights]
+    return sum(max(math.ceil(len(re.sub(r"[*`{}\\]", "", cell)) / max(fraction * 110, 1)) or 1
+                   for cell, fraction in zip(row, fractions)) for row in rows)
+
+
 def table(lines: list[str], caption: str = "") -> str:
     rows = []
     for line in lines:
@@ -140,21 +161,32 @@ def table(lines: list[str], caption: str = "") -> str:
                    for cell, fraction in zip(row, fractions))
 
     head = sum(lines_of(row) for row in rows[:4])
-    keep = min(max(len(rows) + (6 if caption else 4), head + (6 if caption else 4)) if len(rows) <= 8
-               else head + (6 if caption else 4), 30)
+    # A table must never start where it does not fit: when a table runs past
+    # the foot of the page, TeX takes the page break at longtable's own start,
+    # and longtable then prints its continuation header above the caption on
+    # the next page. So \needspace keeps the whole table (it moves whole) or,
+    # for a table longer than LONG_TABLE lines, nearly a page (it starts at the
+    # top of a page; the text block holds about 56 lines).
+    whole = sum(lines_of(row) for row in rows) + (math.ceil(len(caption) / 110) + 2 if caption else 2)
+    keep = max(whole, head + (6 if caption else 4)) + 3
+    keep = keep if keep <= LONG_TABLE else NEARLY_A_PAGE
     output = [
         rf"\needspace{{{keep}\baselineskip}}",
         r"\begin{center}" + size + r"\setlength{\tabcolsep}{3pt}",
         rf"\begin{{longtable}}{{{spec}}}",
     ]
+    # A starred row end forbids a page break after the row: the caption, the
+    # header and the first two rows stay together, so a table near the foot of a
+    # page moves whole instead of leaving its header alone on either page.
     if caption:
-        output.append(r"\caption*{\normalsize " + inline(caption) + r"}\\[-2pt]")
-    header = " & ".join(inline(cell) for cell in rows[0]) + r" \\"
+        output.append(r"\caption*{\normalsize " + inline(caption) + r"}\\*[-2pt]")
+    header = " & ".join(inline(cell) for cell in rows[0]) + r" \\*"
     # The header row repeats on every page a long table runs onto.
     output += [r"\toprule", header, r"\midrule", r"\endfirsthead",
                r"\toprule", header, r"\midrule", r"\endhead"]
-    for row in rows[1:]:
-        output.append(" & ".join(inline(cell) for cell in row) + r" \\")
+    for number, row in enumerate(rows[1:]):
+        end = r" \\*" if number < 2 and len(rows) > 4 else r" \\"
+        output.append(" & ".join(inline(cell) for cell in row) + end)
     output += [r"\bottomrule", r"\end{longtable}", r"\end{center}"]
     return "\n".join(output)
 
@@ -162,13 +194,22 @@ def table(lines: list[str], caption: str = "") -> str:
 def heading_space(lines: list[str], index: int, base: int) -> int:
     """Lines to keep free under a heading: enough for the table that follows it."""
     ahead = index + 1
-    while ahead < len(lines) and not lines[ahead].strip():
+    caption = 0
+    # A "**Table N.**" caption may sit between the heading and its table.
+    while ahead < len(lines) and (not lines[ahead].strip() or lines[ahead].strip().startswith("**Table")):
+        if lines[ahead].strip():
+            caption += math.ceil(len(lines[ahead].strip()) / 110) + 1
         ahead += 1
-    rows = 0
+    block = []
     while ahead < len(lines) and lines[ahead].strip().startswith("|"):
-        rows += 1
+        block.append(lines[ahead])
         ahead += 1
-    return min(base + rows + 4, 34) if rows else base
+    rows = table_lines(block)
+    if not rows:
+        return base
+    whole = caption + rows + 3
+    # The heading keeps room for its table as table() does, plus its own lines.
+    return base + (whole if whole <= LONG_TABLE else NEARLY_A_PAGE)
 
 
 # JES: one column is 8.2 cm wide; every figure is generated at its final width.

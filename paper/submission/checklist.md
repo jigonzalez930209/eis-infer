@@ -21,7 +21,7 @@
 - [x] CRediT roles of all five authors, confirmed by each author (2026-12-16)
 - [x] ORCID of the corresponding author (0009-0008-0561-3451); ECS takes it from the ScholarOne account, never from the manuscript (author instructions 3.1a)
 - [ ] **Before submission:** ORCID of the co-authors (none invented)
-- [ ] Suggested reviewers completed by the PI: verify current affiliations and add institutional emails (entered in the submission system; the cover letter names them)
+- [ ] Suggested reviewers completed by the PI: verify current affiliations and add institutional emails (entered in the submission system from `suggested_reviewers.md`; the cover letter no longer lists them)
 - [x] Journal template: ECS provides no LaTeX class and requires no template; the Word file uses the ECS research-manuscript template
 - [x] Word source file `paper/MANUSCRIPT.docx` (`make docx`: pandoc with the ECS research-manuscript template in `paper/submission/templates/`; ECS styles by name, no duplicate or undefined styles; figures and tables where they are referenced, as the author instructions ask for the initial submission (1.3); equations numbered on their line; passes `wordcraft-cli validate`)
 - [x] Potentiostat named as TEQ4Z only; no manufacturer given
