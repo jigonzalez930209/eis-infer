@@ -1,8 +1,9 @@
 # Hoja de ruta: lo más difícil de resolver
 
-Escrita el 2026-12-04, después de la revisión final del texto. El manuscrito ya
-declara todos estos puntos como límites, así que **ninguno impide enviar el
-paper**. Cada tarea está en una de cuatro categorías:
+Escrita el 2026-12-04, después de la revisión final del texto; actualizada el
+2026-12-17. Las categorías A–E son límites que el manuscrito ya declara y
+**ninguna impide enviar el paper**; la sección F (2026-12-17), en cambio, debe
+decidirse antes de enviar. Cada tarea está en una de cuatro categorías:
 
 - **A, recomendado antes de enviar:** si no se hace, es probable que un revisor
   lo pida. Es barato.
@@ -15,6 +16,20 @@ paper**. Cada tarea está en una de cuatro categorías:
 
 Al final van los roles CRediT, la afiliación, los ORCID, el DOI y los revisores
 sugeridos.
+
+## Estado (2026-12-17)
+
+Paquete de envío a JES completo y regenerado (`make submission`); `verify.py`
+pasa y `wordcraft-cli validate` pasa sobre el Word. Lo hecho desde el
+2026-12-09:
+
+| tarea | estado |
+| --- | --- |
+| Test 9 (ferricianuro, GC y Au) | Hecho y reportado (S11): falló la apertura (26/29 `DataInvalid`), se desarrolló la deriva graduada (motor `a058d00`), falló la confirmación (difusión 8/18); subconjunto post hoc a 110 mV: GC difusión 4/5, pendiente −0.99 ± 0.20 (4 espectros); Au 0/4. En abstract, resultados, conclusión, tabla 2 y GA. |
+| Paquete JES | Hecho: Word desde el Markdown con la plantilla ECS (figuras y tablas donde se citan), PDF de revisión convertido desde el Word con WordCraft, figuras TIFF a 300 dpi, `Highlights.docx`, GA, leyenda del suplemento, carta de presentación directa de una página con los titulares, revisores en `paper/submission/suggested_reviewers.md`. Autor de correspondencia José Iván González Jorge, jigonzalez@docente.ffyb.uba.ar. |
+| Abstract | 198 palabras; corregido 80 % → 79 % (157/200: 80 % era la coincidencia de clase). |
+| Tablas largas en los PDF LaTeX | Hecho: ninguna tabla empieza donde no entra (`make_pdf.py`); el suplemento tiene 25 páginas. |
+| Revisión profunda (2026-12-17) | Aplicada (commit `2f365aa`): referencias a la figura S1 y a S5, conteos de AutoEIS en el laboratorio, consenso de semillas 7/13, umbral de perfil con ĉ leído del motor actual (162/200, 12 cambios de estado), ortografía y formato. Quedan las decisiones de la sección F. |
 
 ## Estado (2026-12-09)
 
@@ -34,6 +49,7 @@ sugeridos.
 | 2026-12-07 | A1 (lanzar), C1, C2 | cómputo, sin laboratorio |
 | 2026-12-14 | A2; depositar el protocolo de B1 y medir la primera sesión | laboratorio |
 | 2026-12-21 | B1, segunda sesión; apertura | laboratorio y cómputo |
+| antes de enviar | F1–F5 (decisiones de integridad, electrodo de referencia, Zenodo y repositorio público) | texto, registro y administración |
 | después | D1–D3; roles, afiliación, ORCID y DOI | motor y administración |
 
 ## A1. Comparación con AutoEIS: segunda configuración (A)
@@ -156,6 +172,103 @@ compromisos correctos y falsa certeza fuera de biblioteca, como en la
 sensibilidad de constantes de S10. Lleva unas horas de cómputo.
 
 **Criterio de cierre.** Una línea en S10 con el rango de resultados.
+
+## F. Integridad y procedencia (revisión 2026-12-17): decidir antes de enviar
+
+Ninguna se aplicó todavía; están también en `paper/submission/checklist.md`
+("Open questions"). Todas son **A**: un revisor las encuentra en la evidencia
+pública.
+
+### F1. Procedencia del motor
+
+**Problema.** El suplemento dice "Every result comes from one engine, source
+commit `be536a4`" y el Método dice que todo sale de una versión. Pero el
+2026-12-14 (commit `05988a5`) todo conjunto con un espectro marcado por deriva
+se recorrió con `a058d00` (binario `7cdf5e4d…`): corpus medido (rápido y
+completo), partición reservada, test 8P, S3, la réplica S3R con sensibilidad y
+riesgo-cobertura, y la división extrapolante de S3. Los demás se arrastraron:
+en 3045 espectros pareados sin deriva no cambió nada
+(`paper/evidence/equivalence/graded-drift.json`). La tabla S13 no tiene el
+build `a058d00`.
+
+**Cómo se resuelve.** Reescribir el primer párrafo del suplemento y la frase
+del Método: "`a058d00` (= `be536a4` + deriva graduada) para los conjuntos con
+deriva; `be536a4` para los demás, idénticos sin deriva". Agregar la fila de
+`a058d00` a la tabla S13 con su hash y lo que corrió. Revisar las fuentes del
+registro (`engine_commit` dice `be536a4` en todas las entradas).
+
+**Criterio de cierre.** Ninguna frase del paper atribuye un resultado a un
+build que no lo produjo.
+
+### F2. Partición reservada: qué resultado es el principal
+
+**Problema.** El plan corrió una vez con `1dda2ea`. El paper reporta la
+recorrida con `a058d00` sin decirlo y afirma que los reservados "were analyzed
+once with a fixed version".
+
+| criterio | prospectivo (`1dda2ea`) | recorrida (`a058d00`) |
+| --- | --- | --- |
+| cobertura, agrupada | −0.85 pp (IC −4.3 a +2.6) | −1.8 pp (IC −5.2 a +1.6) |
+| cobertura, Mantel–Haenszel | −1.4 pp (IC −3.3 a +0.6) | −2.4 pp (IC −4.3 a −0.4) |
+| compromisos | +0.8 pp | +0.8 pp |
+| `DataInvalid`, agrupada | −0.2 pp | −1.6 pp |
+
+**Opciones.** (a, recomendada) el resultado del plan es el principal (figura
+6, texto) y la recorrida va declarada como análisis posterior; (b) mantener la
+recorrida como principal, declararla y dar al lado las cifras prospectivas.
+La evidencia original está en git: `24ac0a8:paper/evidence/reserved-e3/`
+(restaurarla como `paper/evidence/reserved-e3/prospective/` y apuntar el
+registro a ella si se elige a).
+
+**Criterio de cierre.** El Método, la sección de resultados, la figura 6 y S6
+dicen qué corrida es cada número.
+
+### F3. Test 8P recorrido
+
+**Problema.** El resultado ciego se comprometió una vez (`fb81e2a`, binario
+`ed3fdea1…`); `paper/evidence/test-8-public/result.json` contiene hoy la
+recorrida con `a058d00`. Todas las cifras que cita el paper son idénticas en
+ambas (solo cambiaron `agreement` y `rule_runs/canonical`, que no se usan).
+
+**Cómo se resuelve.** Una frase en S7: la recorrida con el motor de deriva
+graduada reprodujo cada cifra de las compuertas. Opcional: guardar el archivo
+original junto al nuevo.
+
+### F4. Electrodo de referencia del test 9
+
+**Problema.** Los espectros se dan "a 110 mV" (y 135, 140, 170 mV), pero ni el
+protocolo ni el registro dicen contra qué electrodo de referencia (tipo y
+relleno). JES pide "vs …".
+
+**Cómo se resuelve.** Que el laboratorio confirme el electrodo de la serie
+principal (2026-12-11) y el anterior al cambio; escribirlo en S11 y en el
+manuscrito. Si no se sabe, declararlo en S11 como no registrado.
+
+### F5. Zenodo y repositorio público
+
+**Problema.** El registro de software 25250501 tiene que archivar el motor que
+produjo los resultados (`a058d00` o posterior), y el paper llama a sus
+protocolos "commits of our public repository", pero el repositorio sigue
+privado (y no se publica sin el visto bueno de los autores).
+
+**Cómo se resuelve.** Antes de enviar: release de GitHub del commit final,
+nueva versión en Zenodo con ese release, repositorio público. Comprobar que el
+DOI del manuscrito y de la carta resuelve a esa versión.
+
+## Cómo retomar
+
+1. Leer esta sección F y la checklist (`paper/submission/checklist.md`).
+2. Decidir F2 y obtener el dato de F4; luego aplicar F1–F3 en
+   `paper/MANUSCRIPT.md`, `paper/SUPPLEMENT.md` y, si cambian fuentes de cifras,
+   en `scripts/paper/registry_build.py`.
+3. Regenerar y verificar:
+   `python3 scripts/paper/registry_build.py --write`,
+   `make submission`, `python3 scripts/paper/checksums.py --write`,
+   `python3 scripts/paper/verify.py`,
+   `wordcraft-cli validate paper/MANUSCRIPT.docx`.
+4. Revisar visualmente `paper/submission/upload/manuscript.pdf` (31 páginas) y
+   `paper/SUPPLEMENT.pdf` (25 páginas), y que la carta siga en una página.
+5. F5, y completar la fecha de la carta, el día del envío.
 
 ## D. Futuro del motor (no para este paper)
 
