@@ -49,7 +49,7 @@
 - [x] ECS template: title of at most 15 words, abstract of at most 200 words, headings Introduction, Method, Results, Discussion, Conclusion (author instructions 1.2); abstract without undefined acronyms or references to figures, tables or equations; supplementary material cited as Sections, Tables and Figures S; no Bode and Nyquist plots of the same data (Figure S1 is Nyquist only).
 - [x] Track changes and comments removed: no insertions, deletions or comment marks, and no comments part in `MANUSCRIPT.docx` (author instructions 1.2)
 - [x] Descriptive caption of the supplementary file written in `paper/submission/supplementary_caption.md` (author instructions 1.3: "Label these files clearly, providing a descriptive caption for each file"); paste it at upload
-- [ ] Files opened from a clean environment.
+- [x] Clean environment (2026-12-18): in a fresh clone, `verify.py` passes and `evidence_summary.py` and `registry_build.py --write` reproduce the committed files byte for byte. The upload folder is gitignored and rebuilt by `make submission` (pandoc and Tectonic needed); still open the uploaded PDFs and the Word file once by hand before submitting.
 
 ## Human-only blockers
 
