@@ -1,0 +1,1267 @@
+{
+ "measured": {
+  "reserved": {
+   "n": 709,
+   "R1_coverage": {
+    "k": 616,
+    "share": 0.8688
+   },
+   "R2_selection_state": {
+    "k": 120,
+    "share": 0.1693
+   },
+   "R3_kk_fail": {
+    "k": 37,
+    "share": 0.0522
+   },
+   "R3_data_invalid": {
+    "k": 55,
+    "share": 0.0776
+   },
+   "R4_median_seconds": 2.05
+  },
+  "control": {
+   "n": 750,
+   "R1_coverage": {
+    "k": 665,
+    "share": 0.8867
+   },
+   "R2_selection_state": {
+    "k": 121,
+    "share": 0.1613
+   },
+   "R3_kk_fail": {
+    "k": 50,
+    "share": 0.0667
+   },
+   "R3_data_invalid": {
+    "k": 70,
+    "share": 0.0933
+   },
+   "R4_median_seconds": 2.66
+  },
+  "shift": {
+   "R1_coverage": {
+    "difference": -0.0178,
+    "ci95": [
+     -0.0518,
+     0.0158
+    ]
+   },
+   "R2_selection_state": {
+    "difference": 0.0079,
+    "ci95": [
+     -0.0302,
+     0.0462
+    ]
+   },
+   "R3_kk_fail": {
+    "difference": -0.0145,
+    "ci95": [
+     -0.0391,
+     0.0101
+    ]
+   },
+   "R3_data_invalid": {
+    "difference": -0.0158,
+    "ci95": [
+     -0.0446,
+     0.0132
+    ]
+   }
+  }
+ },
+ "model_generated": {
+  "reserved": {
+   "n": 80,
+   "R1_coverage": {
+    "k": 80,
+    "share": 1.0
+   },
+   "R2_selection_state": {
+    "k": 18,
+    "share": 0.225
+   },
+   "R3_kk_fail": {
+    "k": 0,
+    "share": 0.0
+   },
+   "R3_data_invalid": {
+    "k": 0,
+    "share": 0.0
+   },
+   "R4_median_seconds": 1.6
+  },
+  "control": {
+   "n": 80,
+   "R1_coverage": {
+    "k": 80,
+    "share": 1.0
+   },
+   "R2_selection_state": {
+    "k": 33,
+    "share": 0.4125
+   },
+   "R3_kk_fail": {
+    "k": 0,
+    "share": 0.0
+   },
+   "R3_data_invalid": {
+    "k": 0,
+    "share": 0.0
+   },
+   "R4_median_seconds": 2.91
+  },
+  "shift": {
+   "R1_coverage": {
+    "difference": 0.0,
+    "ci95": [
+     -0.0458,
+     0.0458
+    ]
+   },
+   "R2_selection_state": {
+    "difference": -0.1875,
+    "ci95": [
+     -0.3217,
+     -0.043
+    ]
+   },
+   "R3_kk_fail": {
+    "difference": 0.0,
+    "ci95": [
+     -0.0458,
+     0.0458
+    ]
+   },
+   "R3_data_invalid": {
+    "difference": 0.0,
+    "ci95": [
+     -0.0458,
+     0.0458
+    ]
+   }
+  }
+ },
+ "all_reserved": {
+  "n": 798,
+  "R1_coverage": {
+   "k": 702,
+   "share": 0.8797
+  },
+  "R2_selection_state": {
+   "k": 140,
+   "share": 0.1754
+  },
+  "R3_kk_fail": {
+   "k": 40,
+   "share": 0.0501
+  },
+  "R3_data_invalid": {
+   "k": 58,
+   "share": 0.0727
+  },
+  "R4_median_seconds": 2.0
+ },
+ "by_bank": {
+  "ammonia-gas-sensor": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 18,
+     "share": 0.45
+    },
+    "R2_selection_state": {
+     "k": 1,
+     "share": 0.025
+    },
+    "R3_kk_fail": {
+     "k": 19,
+     "share": 0.475
+    },
+    "R3_data_invalid": {
+     "k": 19,
+     "share": 0.475
+    },
+    "R4_median_seconds": 7.4
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 25,
+     "share": 0.625
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 15,
+     "share": 0.375
+    },
+    "R3_data_invalid": {
+     "k": 15,
+     "share": 0.375
+    },
+    "R4_median_seconds": 14.81
+   }
+  },
+  "batterydev-all": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 9,
+     "share": 0.225
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.41
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 22,
+     "share": 0.55
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.96
+   }
+  },
+  "batterydev-unlabeled": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 9,
+     "share": 0.225
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.89
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 11,
+     "share": 0.275
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.78
+   }
+  },
+  "bronze-conservation": {
+   "reserved": {
+    "n": 37,
+    "R1_coverage": {
+     "k": 37,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 1,
+     "share": 0.027
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.68
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 3,
+     "share": 0.075
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.48
+   }
+  },
+  "buchicchio": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 13,
+     "share": 0.325
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 0.8
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 6,
+     "share": 0.15
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 0.88
+   }
+  },
+  "buchicchio-allsoc": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 3,
+     "share": 0.075
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 0.5
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 11,
+     "share": 0.275
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.23
+   }
+  },
+  "candida-aptasensor": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 9,
+     "share": 0.225
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.43
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 5,
+     "share": 0.125
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 3.4
+   }
+  },
+  "cavallaro-pathogens": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 22,
+     "share": 0.55
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 3.71
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 24,
+     "share": 0.6
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 4.88
+   }
+  },
+  "corrosion-bayesian-sets": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 5,
+     "share": 0.125
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.11
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.15
+   }
+  },
+  "flexum-soec": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 6,
+     "share": 0.15
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.98
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 3,
+     "share": 0.075
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.86
+   }
+  },
+  "graphene-epoxy-corrosion": {
+   "reserved": {
+    "n": 6,
+    "R1_coverage": {
+     "k": 5,
+     "share": 0.8333
+    },
+    "R2_selection_state": {
+     "k": 1,
+     "share": 0.1667
+    },
+    "R3_kk_fail": {
+     "k": 1,
+     "share": 0.1667
+    },
+    "R3_data_invalid": {
+     "k": 3,
+     "share": 0.5
+    },
+    "R4_median_seconds": 1.68
+   },
+   "control": {
+    "n": 12,
+    "R1_coverage": {
+     "k": 11,
+     "share": 0.9167
+    },
+    "R2_selection_state": {
+     "k": 5,
+     "share": 0.4167
+    },
+    "R3_kk_fail": {
+     "k": 1,
+     "share": 0.0833
+    },
+    "R3_data_invalid": {
+     "k": 2,
+     "share": 0.1667
+    },
+    "R4_median_seconds": 1.98
+   }
+  },
+  "jaric-mmp2": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 5,
+     "share": 0.125
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.46
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 2,
+     "share": 0.05
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.52
+   }
+  },
+  "kana-aptasensor": {
+   "reserved": {
+    "n": 1,
+    "R1_coverage": {
+     "k": 1,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": null
+   },
+   "control": {
+    "n": 2,
+    "R1_coverage": {
+     "k": 2,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 2,
+     "share": 1.0
+    },
+    "R4_median_seconds": null
+   }
+  },
+  "liion-100kcycles": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 1,
+     "share": 0.025
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 11,
+     "share": 0.275
+    },
+    "R4_median_seconds": 1.83
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 16,
+     "share": 0.4
+    },
+    "R4_median_seconds": null
+   }
+  },
+  "multistage-aging": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 5,
+     "share": 0.125
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.97
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 4,
+     "share": 0.1
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 3.41
+   }
+  },
+  "nasa-pcoe": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 9,
+     "share": 0.225
+    },
+    "R3_data_invalid": {
+     "k": 12,
+     "share": 0.3
+    },
+    "R4_median_seconds": 1.59
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 22,
+     "share": 0.55
+    },
+    "R3_data_invalid": {
+     "k": 22,
+     "share": 0.55
+    },
+    "R4_median_seconds": null
+   }
+  },
+  "neural-electrode-eis": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 4,
+     "share": 0.1
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.79
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 6,
+     "share": 0.15
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.84
+   }
+  },
+  "organ-on-chip": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 9,
+     "share": 0.225
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.71
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 10,
+     "share": 0.25
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.74
+   }
+  },
+  "porous-microelectrode-eis": {
+   "reserved": {
+    "n": 1,
+    "R1_coverage": {
+     "k": 1,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.21
+   },
+   "control": {
+    "n": 8,
+    "R1_coverage": {
+     "k": 8,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 1.98
+   }
+  },
+  "rgo-egt-immunosensor": {
+   "reserved": {
+    "n": 1,
+    "R1_coverage": {
+     "k": 1,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": null
+   },
+   "control": {
+    "n": 2,
+    "R1_coverage": {
+     "k": 2,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.56
+   }
+  },
+  "single-dispersion": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 24,
+     "share": 0.6
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 11.22
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 8.54
+   }
+  },
+  "skin-contact-impedance": {
+   "reserved": {
+    "n": 4,
+    "R1_coverage": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 3,
+     "share": 0.75
+    },
+    "R3_data_invalid": {
+     "k": 3,
+     "share": 0.75
+    },
+    "R4_median_seconds": 1.56
+   },
+   "control": {
+    "n": 12,
+    "R1_coverage": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 12,
+     "share": 1.0
+    },
+    "R3_data_invalid": {
+     "k": 12,
+     "share": 1.0
+    },
+    "R4_median_seconds": null
+   }
+  },
+  "tissue-bioimpedance": {
+   "reserved": {
+    "n": 9,
+    "R1_coverage": {
+     "k": 7,
+     "share": 0.7778
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 1,
+     "share": 0.1111
+    },
+    "R4_median_seconds": 0.47
+   },
+   "control": {
+    "n": 12,
+    "R1_coverage": {
+     "k": 11,
+     "share": 0.9167
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 1,
+     "share": 0.0833
+    },
+    "R4_median_seconds": 0.96
+   }
+  },
+  "wisconsin-panasonic": {
+   "reserved": {
+    "n": 30,
+    "R1_coverage": {
+     "k": 30,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 4,
+     "share": 0.1333
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.13
+   },
+   "control": {
+    "n": 28,
+    "R1_coverage": {
+     "k": 28,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 6,
+     "share": 0.2143
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 3.31
+   }
+  },
+  "zenodo-21700-eis": {
+   "reserved": {
+    "n": 20,
+    "R1_coverage": {
+     "k": 20,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 10,
+     "share": 0.5
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.06
+   },
+   "control": {
+    "n": 34,
+    "R1_coverage": {
+     "k": 34,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 20,
+     "share": 0.5882
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 2.59
+   }
+  },
+  "zhu-zenodo": {
+   "reserved": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 34,
+     "share": 0.85
+    },
+    "R2_selection_state": {
+     "k": 19,
+     "share": 0.475
+    },
+    "R3_kk_fail": {
+     "k": 5,
+     "share": 0.125
+    },
+    "R3_data_invalid": {
+     "k": 6,
+     "share": 0.15
+    },
+    "R4_median_seconds": 2.33
+   },
+   "control": {
+    "n": 40,
+    "R1_coverage": {
+     "k": 40,
+     "share": 1.0
+    },
+    "R2_selection_state": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_kk_fail": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R3_data_invalid": {
+     "k": 0,
+     "share": 0.0
+    },
+    "R4_median_seconds": 3.27
+   }
+  }
+ },
+ "banks_reserved_only": [
+  "carbon-microelectrode-eis",
+  "corrosion-bayesian",
+  "impedance-mixed",
+  "microneedle-eis",
+  "thermo-electrochemical-cell"
+ ]
+}

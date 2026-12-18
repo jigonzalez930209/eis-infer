@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "release": "engine be536a4; reports identical to build 1dda2ea, which ran the prospective evaluations",
+  "release": "engine a058d00 (be536a4 with graded drift); each entry's source.engine_commit names the build that produced it; build 1dda2ea ran the prospective evaluations",
   "note": "Every value is computed from the paper evidence; do not edit by hand.",
   "entries": [
     {
@@ -29,7 +29,7 @@
           "/fastsuite/S3/top1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -63,7 +63,7 @@
           "/fastsuite/S3/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -96,7 +96,7 @@
           "/fastsuite/S3/resolved_in_library"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -129,7 +129,7 @@
           "/fastsuite/S3/resolved_correct"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -162,7 +162,7 @@
           "/fastsuite/S3/out_of_library_false_certainty"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -195,7 +195,7 @@
           "/fastsuite/S3/drift_detected"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -228,7 +228,7 @@
           "/fastsuite/S3/false_data_invalid"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -256,7 +256,7 @@
           "/fastsuite/S3/noise_free_flagged"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -284,7 +284,7 @@
           "/fastsuite/S3/noise_free_false_flag"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -790,7 +790,7 @@
           "/fastsuite/M3/coverage"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -823,7 +823,7 @@
           "/fastsuite/U3/coverage"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -851,7 +851,7 @@
           "/fastsuite/M3/resolved"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -879,7 +879,7 @@
           "/fastsuite/U3/resolved"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -904,7 +904,7 @@
           "/fastsuite/M3/median_test_relative_rmse"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": []
@@ -927,7 +927,7 @@
           "/fastsuite/U3/median_test_relative_rmse"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": []
@@ -958,7 +958,7 @@
           "/fastsuite/ST3/stable"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1099,7 +1099,7 @@
           "/fastsuite/PH/top1_class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1127,7 +1127,7 @@
           "/fastsuite/PH/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": []
@@ -1153,7 +1153,7 @@
           "/fastsuite/PH/false_certainty_class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1181,7 +1181,7 @@
           "/fastsuite/PH/noise_free"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": []
@@ -1433,17 +1433,17 @@
       "scope": "development",
       "status": "certified",
       "notes": "",
-      "value": 0.8866666666666667,
-      "numerator": 665,
+      "value": 0.8773333333333333,
+      "numerator": 658,
       "denominator": 750,
-      "rate": 0.8866666666666667,
+      "rate": 0.8773333333333333,
       "unit": "fraction",
       "ci95": {
-        "low": 0.8619815602500628,
-        "high": 0.907410986701851
+        "low": 0.8519134845546662,
+        "high": 0.8989075181604772
       },
-      "display": "88.7 % (665/750)",
-      "display_ci": "88.7 % (665/750); 95 % CI 86.2–90.7",
+      "display": "87.7 % (658/750)",
+      "display_ci": "87.7 % (658/750); 95 % CI 85.2–89.9",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1464,14 +1464,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0178,
+      "value": -0.0085,
       "ci95": {
-        "low": -0.0518,
-        "high": 0.0158
+        "low": -0.0429,
+        "high": 0.0257
       },
       "unit": "fraction",
-      "display": "−1.8 pp",
-      "display_ci": "−1.8 pp (95 % CI −5.2 to +1.6)",
+      "display": "−0.9 pp",
+      "display_ci": "−0.9 pp (95 % CI −4.3 to +2.6)",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1679,14 +1679,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0158,
+      "value": -0.0018,
       "ci95": {
-        "low": -0.0446,
-        "high": 0.0132
+        "low": -0.0453,
+        "high": 0.0419
       },
       "unit": "fraction",
-      "display": "−1.6 pp",
-      "display_ci": "−1.6 pp (95 % CI −4.5 to +1.3)",
+      "display": "−0.2 pp",
+      "display_ci": "−0.2 pp (95 % CI −4.5 to +4.2)",
       "source": {
         "files": [
           "paper/evidence/engine/summary.json"
@@ -1744,7 +1744,7 @@
           "/corpus/n"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1777,7 +1777,7 @@
           "/corpus/measured/coverage"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1810,7 +1810,7 @@
           "/corpus/measured/states"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1844,7 +1844,7 @@
           "/corpus/measured/kk_fail"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1878,7 +1878,7 @@
           "/corpus/measured/data_invalid"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
@@ -1911,10 +1911,173 @@
           "/corpus/measured/drift_corrected"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "1dda2ea",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RESX-FLAGGED",
+      "label": "Reserved spectra with a drift flag",
+      "kind": "count",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 151,
+      "unit": "count",
+      "display": "151",
+      "source": {
+        "files": [
+          "paper/evidence/reserved-e3/graded-drift-rerun/results.json",
+          "paper/evidence/reserved-e3/graded-drift-rerun/stratified.json",
+          "paper/evidence/equivalence/graded-drift.json"
+        ],
+        "json_pointers": [
+          "/resrerun/flagged"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "a058d00",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RESX-COVERAGE-SHIFT",
+      "label": "Reserved minus control coverage (measured), graded-drift re-run",
+      "kind": "shift",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": -0.0178,
+      "ci95": {
+        "low": -0.0518,
+        "high": 0.0158
+      },
+      "unit": "fraction",
+      "display": "−1.8 pp",
+      "display_ci": "−1.8 pp (95 % CI −5.2 to +1.6)",
+      "source": {
+        "files": [
+          "paper/evidence/reserved-e3/graded-drift-rerun/results.json",
+          "paper/evidence/reserved-e3/graded-drift-rerun/stratified.json",
+          "paper/evidence/equivalence/graded-drift.json"
+        ],
+        "json_pointers": [
+          "/resrerun/shift/R1_coverage"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "a058d00",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RESX-STATES-SHIFT",
+      "label": "Reserved minus control selection states (measured), graded-drift re-run",
+      "kind": "shift",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": 0.0079,
+      "ci95": {
+        "low": -0.0302,
+        "high": 0.0462
+      },
+      "unit": "fraction",
+      "display": "+0.8 pp",
+      "display_ci": "+0.8 pp (95 % CI −3.0 to +4.6)",
+      "source": {
+        "files": [
+          "paper/evidence/reserved-e3/graded-drift-rerun/results.json",
+          "paper/evidence/reserved-e3/graded-drift-rerun/stratified.json",
+          "paper/evidence/equivalence/graded-drift.json"
+        ],
+        "json_pointers": [
+          "/resrerun/shift/R2_selection_state"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "a058d00",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RESX-INVALID-SHIFT",
+      "label": "Reserved minus control DataInvalid (measured), graded-drift re-run",
+      "kind": "shift",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": -0.0158,
+      "ci95": {
+        "low": -0.0446,
+        "high": 0.0132
+      },
+      "unit": "fraction",
+      "display": "−1.6 pp",
+      "display_ci": "−1.6 pp (95 % CI −4.5 to +1.3)",
+      "source": {
+        "files": [
+          "paper/evidence/reserved-e3/graded-drift-rerun/results.json",
+          "paper/evidence/reserved-e3/graded-drift-rerun/stratified.json",
+          "paper/evidence/equivalence/graded-drift.json"
+        ],
+        "json_pointers": [
+          "/resrerun/shift/R3_data_invalid"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "a058d00",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/SUPPLEMENT.md"
+      ]
+    },
+    {
+      "id": "R-RESX-COVERAGE-MH",
+      "label": "Reserved minus control coverage, Mantel–Haenszel, graded-drift re-run",
+      "kind": "shift",
+      "scope": "exploratory",
+      "status": "certified",
+      "notes": "",
+      "value": -0.0237,
+      "ci95": {
+        "low": -0.043,
+        "high": -0.0044
+      },
+      "unit": "fraction",
+      "display": "−2.4 pp",
+      "display_ci": "−2.4 pp (95 % CI −4.3 to −0.4)",
+      "source": {
+        "files": [
+          "paper/evidence/reserved-e3/graded-drift-rerun/results.json",
+          "paper/evidence/reserved-e3/graded-drift-rerun/stratified.json",
+          "paper/evidence/equivalence/graded-drift.json"
+        ],
+        "json_pointers": [
+          "/resrerun/strat/R1_coverage/mantel_haenszel"
+        ],
+        "script": "scripts/paper/registry_build.py",
+        "engine_commit": "a058d00",
+        "generated_at": "2026-11-22"
+      },
+      "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
+      "used_in": [
+        "paper/MANUSCRIPT.md",
         "paper/SUPPLEMENT.md"
       ]
     },
@@ -2774,7 +2937,7 @@
           "/s3r/top1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -2808,7 +2971,7 @@
           "/s3r/resolved"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -2842,7 +3005,7 @@
           "/s3r/ool"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -2872,7 +3035,7 @@
           "/riskcov/engine_cov"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -2901,7 +3064,7 @@
           "/riskcov/engine_risk"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -2930,7 +3093,7 @@
           "/riskcov/naive_cov"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -2959,7 +3122,7 @@
           "/riskcov/naive_risk"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3107,7 +3270,7 @@
           "/sens/top1_min"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3136,7 +3299,7 @@
           "/sens/top1_max"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3163,7 +3326,7 @@
           "/sens/prec_min"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3192,7 +3355,7 @@
           "/sens/prec_max"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3221,7 +3384,7 @@
           "/sens/pars2"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3250,7 +3413,7 @@
           "/sens/pars16"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3279,7 +3442,7 @@
           "/sens/ool_max"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3478,7 +3641,7 @@
           "/qvf/states_full"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3513,7 +3676,7 @@
           "/qvf/states_quick"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3547,7 +3710,7 @@
           "/qvf/coverage_full"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3581,7 +3744,7 @@
           "/qvf/state_agree"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3615,7 +3778,7 @@
           "/qvf/resolved_agree"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3649,7 +3812,7 @@
           "/qvf/selected_agree"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3713,7 +3876,7 @@
           "/t9/conf_invalid"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3745,7 +3908,7 @@
           "/t9/conf_t1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3777,7 +3940,7 @@
           "/t9/gc_diff"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3809,7 +3972,7 @@
           "/t9/gc_top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3840,7 +4003,7 @@
           "/t9/au_diff"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3872,7 +4035,7 @@
           "/t9/au_top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3900,7 +4063,7 @@
           "/t9/slope"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3929,7 +4092,7 @@
           "/t9/slope_se"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3958,7 +4121,7 @@
           "/t9/slope_n"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -3989,7 +4152,7 @@
           "/t9/commitments"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4015,7 +4178,7 @@
           "/t8p/n"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4041,7 +4204,7 @@
           "/t8p/g"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4070,7 +4233,7 @@
           "/t8p/q1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4097,7 +4260,7 @@
           "/t8p/q1_low"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4127,7 +4290,7 @@
           "/t8p/q2"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4157,7 +4320,7 @@
           "/t8p/q3"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4187,7 +4350,7 @@
           "/t8p/q5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4217,7 +4380,7 @@
           "/t8p/committed"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4247,7 +4410,7 @@
           "/t8p/udc"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4277,7 +4440,7 @@
           "/t8p/def_q1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4307,7 +4470,7 @@
           "/t8p/def_q3"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4337,7 +4500,7 @@
           "/t8p/def_q5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4364,7 +4527,7 @@
           "/t8p/d_level_min"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4391,7 +4554,7 @@
           "/t8p/d_level_max"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4447,7 +4610,7 @@
           "/t8p/at_floor"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4474,7 +4637,7 @@
           "/t8p/d_kk_min"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4501,7 +4664,7 @@
           "/t8p/d_kk_max"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4936,7 +5099,7 @@
           "/pni/only_exponent_near_one/denominator"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4962,7 +5125,7 @@
           "/pni/only_exponent_near_one/numerator"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -4988,7 +5151,7 @@
           "/pni/exponent_near_one_among_others/numerator"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5423,7 +5586,7 @@
           "/chat/chat/top1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5452,7 +5615,7 @@
           "/chat/chat/resolved"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5478,7 +5641,7 @@
           "/chat/chat/wrong"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5507,7 +5670,7 @@
           "/chat/chat/ool"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5536,7 +5699,7 @@
           "/chat/default/resolved"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5565,7 +5728,7 @@
           "/qvf/stable_of_states"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -5594,7 +5757,7 @@
           "/qvf/battery_share"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6571,7 +6734,7 @@
           "/review/s3x/random-log-frequency/top1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6611,7 +6774,7 @@
           "/review/s3x/high-tail/top1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6651,7 +6814,7 @@
           "/review/s3x/low-tail/top1"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6691,7 +6854,7 @@
           "/review/s3x/high-tail/correct"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6731,7 +6894,7 @@
           "/review/s3x/low-tail/correct"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6771,7 +6934,7 @@
           "/review/s3x/high-tail/ool"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6810,7 +6973,7 @@
           "/review/s3x/low-tail/ool"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6849,7 +7012,7 @@
           "/review/s3x/random-log-frequency/unstable"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6888,7 +7051,7 @@
           "/review/s3x/high-tail/unstable"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -6927,7 +7090,7 @@
           "/review/s3x/low-tail/unstable"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8039,7 +8202,7 @@
           "/review/strat_n/reserved"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8076,7 +8239,7 @@
           "/review/strat_n/control"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8117,7 +8280,7 @@
           "/review/strat/R2_selection_state/mantel_haenszel"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8159,7 +8322,7 @@
           "/review/strat/R2_selection_state/dataset_bootstrap"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8175,14 +8338,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0237,
+      "value": -0.0139,
       "ci95": {
-        "low": -0.043,
-        "high": -0.0044
+        "low": -0.0334,
+        "high": 0.0055
       },
       "unit": "fraction",
-      "display": "−2.4 pp",
-      "display_ci": "−2.4 pp (95 % CI −4.3 to −0.4)",
+      "display": "−1.4 pp",
+      "display_ci": "−1.4 pp (95 % CI −3.3 to +0.5)",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -8201,7 +8364,7 @@
           "/review/strat/R1_coverage/mantel_haenszel"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8217,14 +8380,14 @@
       "scope": "prospective",
       "status": "certified",
       "notes": "",
-      "value": -0.0178,
+      "value": -0.0085,
       "ci95": {
-        "low": -0.0504,
-        "high": 0.016
+        "low": -0.0345,
+        "high": 0.0212
       },
       "unit": "fraction",
-      "display": "−1.8 pp",
-      "display_ci": "−1.8 pp (95 % CI −5.0 to +1.6)",
+      "display": "−0.9 pp",
+      "display_ci": "−0.9 pp (95 % CI −3.5 to +2.1)",
       "source": {
         "files": [
           "paper/evidence/test-7/strict.json",
@@ -8243,7 +8406,7 @@
           "/review/strat/R1_coverage/dataset_bootstrap"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "1dda2ea",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8606,7 +8769,7 @@
           "/review/syn/S3/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8651,7 +8814,7 @@
           "/review/syn/M9A/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8696,7 +8859,7 @@
           "/review/syn/M9B/class"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8741,7 +8904,7 @@
           "/review/syn/M9A/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8785,7 +8948,7 @@
           "/review/syn/M9B/top5"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8824,7 +8987,7 @@
           "/review/syn/M9A/fitted"
         ],
         "script": "scripts/paper/registry_build.py",
-        "engine_commit": "be536a4",
+        "engine_commit": "a058d00",
         "generated_at": "2026-11-22"
       },
       "derivation": "counted over the per-spectrum rows of the source by scripts/paper/registry_build.py::calibrated_document",
@@ -8874,7 +9037,7 @@
     }
   ],
   "generated_from": {
-    "engine_commit": "1dda2ea",
+    "engine_commit": "a058d00",
     "environment_lock": "Cargo.lock",
     "environment_lock_sha256": "43b1eca9f5cacb44312c9df355d2a62cf9cb9d27a349600fb3cb5f1aa9b3290b",
     "generated_at": "2026-11-22",

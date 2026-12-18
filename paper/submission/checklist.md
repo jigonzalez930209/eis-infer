@@ -17,7 +17,7 @@
 - [x] `paper/submission/data_availability.md`
 - [x] `paper/submission/conflict_of_interest.md`
 - [x] Software archived at Zenodo (draft 25250501, DOI 10.5281/zenodo.25250501 reserved and cited; commit `95f7b3c`)
-- [x] Eduardo Mayo Yanes is listed without an affiliation, at his request.
+- [x] Eduardo Mayo Yanes is listed as "Independent researcher" (affiliation 3) in the manuscript, the author statement and `CITATION.cff`.
 - [x] CRediT roles of all five authors, confirmed by each author (2026-12-16)
 - [x] ORCID of the corresponding author (0009-0008-0561-3451); ECS takes it from the ScholarOne account, never from the manuscript (author instructions 3.1a)
 - [ ] **Before submission:** ORCID of the co-authors (none invented)
@@ -34,13 +34,13 @@
 - [x] No ECS member, retired or deceased author to mark (*, r, †)
 - [x] Figure S1 (Nyquist) marks labeled frequencies and has equal axes (ECS style for EIS plots)
 - [ ] **Blocking:** every author, co-authors included, has an ECS ScholarOne account with an ORCID iD linked by the author in person
-- [ ] Affiliation of Eduardo Mayo Yanes: the manuscript says "Independent researcher", the author statement says none; make them agree
+- [x] Affiliation of Eduardo Mayo Yanes agrees everywhere: "Independent researcher" (decision of 2026-12-11)
 - [x] AI disclosure in the Acknowledgments: tool and model (Claude Opus 5.5), version (claude-opus-5-5), provider (Anthropic) and use, as the ECS generative AI policy asks
 
 ## Preflight
 
 - [x] Every result in the body text is a registry token resolved from `paper/evidence/engine/summary.json` and, for the calibrated reanalysis and the declared-accuracy rules, `paper/evidence/accuracy-window/` (`scripts/paper/registry_build.py`, `registry_tokens.py --check`); numbers written out (abstract, conclusions, highlights, cover letter, Tables S5 and S8–S11) were checked against the registry and the evidence (`paper/audits/REVIEW_AUDIT.md`).
-- [x] One engine, `be536a4` (binary SHA-256 `b98b82ce…f8e3`); its default configuration reproduces every full-corpus report of build `1dda2ea`, which ran the prospective evaluations. The analyses of Section S10 ran on a rebuild of the same source (`ed5a615e…55f6`).
+- [x] Engine provenance: the engine of the paper is `a058d00` (`be536a4` with the opt-in `--profile-overdispersion` flag and graded drift; binary SHA-256 `7cdf5e4d…a904`). Every evidence set with a drift-flagged spectrum was re-run with it; the others are carried over, since it leaves every report without a drift flag unchanged (3045 paired spectra). The prospective evaluations (build `1dda2ea`) are reported as run. The opening paragraph of the supplement and Table S13 say so, and each registry entry names its build in `source.engine_commit`.
 - [x] Development and prospective sets labelled in Table 2; only the laboratory dummy cells and the reserved partition are prospective.
 - [x] Laboratory acceptance criteria of the protocol (Q1 75 %, Q2 90 %): the prospective run fails Q1 and Q2 and passes Q3 and Q4; the calibrated and noise-floor reanalyses are labelled post hoc and exploratory.
 - [x] AutoEIS comparison run step by step with its documented configuration; environment pinned.
@@ -61,9 +61,9 @@
 
 ## Open questions from the review of 2026-12-17
 
-Decisions for the authors; nothing below has been changed in the paper yet.
+Decisions for the authors. The first three were applied on 2026-12-18; the description under each is the problem as found.
 
-- [ ] **Engine provenance.** The supplement says "Every result comes from one
+- [x] **Engine provenance** (resolved 2026-12-18: supplement opening paragraph, Sections S8 and S9, Table S13 with `a058d00`, per-entry `engine_commit` in the registry). The supplement says "Every result comes from one
   engine, source commit `be536a4`", but on 2026-12-14 every evidence set with a
   drift-flagged spectrum was re-run with the graded-drift engine `a058d00`
   (binary `7cdf5e4d…`; `paper/evidence/equivalence/graded-drift.json`): the
@@ -71,7 +71,7 @@ Decisions for the authors; nothing below has been changed in the paper yet.
   replicate with its sensitivity runs and the S3 extrapolation. On 3045 paired
   spectra without drift nothing changed. Table S13 lacks the `a058d00` build,
   and the Method says all results come from one version.
-- [ ] **Reserved partition: which result is primary?** The plan's run (build
+- [x] **Reserved partition: which result is primary?** Resolved 2026-12-18 with option (a): the plan's run (`1dda2ea`) is primary again in `paper/evidence/reserved-e3/`, Figure 6 and the text; the `a058d00` re-run is in `graded-drift-rerun/` and reported as a later analysis (Method, Results, Section S6, tokens `R-RESX-*`). The plan's run (build
   `1dda2ea`, once) gave coverage −0.85 pp (95 % CI −4.3 to +2.6); the re-run with
   `a058d00`, which the paper now reports without saying so, gives −1.8 pp (−5.2
   to +1.6), and its Mantel–Haenszel interval excludes zero (−4.3 to −0.4).
@@ -80,7 +80,7 @@ Decisions for the authors; nothing below has been changed in the paper yet.
   result as primary and the re-run as a declared later analysis; (b) keep the
   re-run as primary and declare it, with the prospective numbers beside it. The
   original evidence is in git (`24ac0a8:paper/evidence/reserved-e3/`).
-- [ ] **Test 8P re-run.** The blind result was committed once (`fb81e2a`); the
+- [x] **Test 8P re-run** (resolved 2026-12-18: the blind result is kept as `paper/evidence/test-8-public/result-blind.json`; Section S7 declares the re-run, which reproduces all 17 values the paper takes from it). The blind result was committed once (`fb81e2a`); the
   file now holds the `a058d00` re-run. Every gate count the paper reports is
   identical in both (only unreported agreement counters changed), but the re-run
   should be declared.

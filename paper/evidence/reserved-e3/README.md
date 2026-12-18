@@ -1,5 +1,8 @@
 # E3 on the reserved partition (2026-11-22)
 
+The files in this folder are the run of the plan, the primary result the
+paper reports. `graded-drift-rerun/` holds a later re-run (see the end).
+
 Plan: `paper/protocols/reserved/EVALUATION.md` (committed `3d25011` before the
 run). Engine: build `1dda2ea` (binary SHA-256 `d6e14a3c…92ba`), quick mode,
 `--no-uncertainty`. Reserved: 798 spectra (31 banks). Development control:
@@ -29,3 +32,23 @@ reported as such. Its source is the control's composition: the first 40
 the simplest), while the reserved 40 span nine families picked by hash
 (R2 22/40 vs 9/40). The homogeneous `batterydev-unlabeled` bank gives 9/40
 (reserved) vs 11/40 (control).
+
+## Files
+
+- `results.json`: the run of the plan (build `1dda2ea`), every endpoint per bank.
+- `stratified.json`: Mantel–Haenszel and dataset-bootstrap shifts of the same
+  run (`scripts/paper/reserved_stratified.py`, 2026-12-11).
+- `hash-control.json`: post hoc control drawn by the same salted hash
+  (2026-12-08, same binary and flags); Section S6.
+
+## Re-run with graded drift (2026-12-14, post hoc)
+
+`graded-drift-rerun/` holds the same three analyses re-run with engine
+`a058d00` (binary SHA-256 `7cdf5e4d…a904`), which corrects a linear drift
+instead of rejecting the spectrum. 151 of the 798 reserved spectra carry a
+drift flag; spectra without one cannot change
+(`paper/evidence/equivalence/graded-drift.json`). Selection states and Lin-KK
+failures are identical to the run of the plan; `DataInvalid` falls and the
+control's coverage rises (measured coverage shift −1.8 pp, 95 % CI −5.2 to
++1.6; Mantel–Haenszel −2.4 pp, −4.3 to −0.4). The paper reports the run of the
+plan as primary and this re-run as a later analysis (Section S6).

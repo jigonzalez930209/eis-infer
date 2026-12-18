@@ -17,6 +17,18 @@ decidirse antes de enviar. Cada tarea está en una de cuatro categorías:
 Al final van los roles CRediT, la afiliación, los ORCID, el DOI y los revisores
 sugeridos.
 
+## Estado (2026-12-18)
+
+| tarea | estado |
+| --- | --- |
+| F1 | Hecho: el motor del paper es `a058d00` (`be536a4` + flag opcional + deriva graduada); párrafo inicial del suplemento, S8, S9 y tabla S13 con su hash; cada entrada del registro nombra su build (`source.engine_commit`: 129 `be536a4`, 104 `a058d00`, 45 `1dda2ea`). |
+| F2 | Hecho, opción (a): la corrida del plan (`1dda2ea`) vuelve a ser la principal en `paper/evidence/reserved-e3/`, la figura 6 y el texto; la recorrida con `a058d00` está en `graded-drift-rerun/` y se reporta como análisis posterior (Método, Resultados, S6; tokens `R-RESX-*`). |
+| F3 | Hecho: resultado ciego guardado en `paper/evidence/test-8-public/result-blind.json`; S7 declara la recorrida, que reproduce los 17 valores que usa el paper. |
+| Afiliación de Mayo Yanes | Hecho: "Independent researcher" en el manuscrito, la declaración de autores y `CITATION.cff`. |
+| Word | La descripción interna de las figuras ya no es una ruta temporal (`make_docx.py`). |
+| PDF LaTeX | No hay pdflatex en esta máquina; las PDF se compilan con tectonic (mismas páginas; los emails salen como enlace sin ligaduras). |
+| F4, F5 | Pendientes: el electrodo de referencia lo da el laboratorio; Zenodo y repositorio público necesitan el visto bueno de los autores. |
+
 ## Estado (2026-12-17)
 
 Paquete de envío a JES completo y regenerado (`make submission`); `verify.py`
@@ -258,14 +270,14 @@ DOI del manuscrito y de la carta resuelve a esa versión.
 ## Cómo retomar
 
 1. Leer esta sección F y la checklist (`paper/submission/checklist.md`).
-2. Decidir F2 y obtener el dato de F4; luego aplicar F1–F3 en
-   `paper/MANUSCRIPT.md`, `paper/SUPPLEMENT.md` y, si cambian fuentes de cifras,
-   en `scripts/paper/registry_build.py`.
+2. F1–F3 están aplicados (2026-12-18). Falta el dato de F4: escribirlo en S11
+   y en el manuscrito.
 3. Regenerar y verificar:
    `python3 scripts/paper/registry_build.py --write`,
    `make submission`, `python3 scripts/paper/checksums.py --write`,
    `python3 scripts/paper/verify.py`,
-   `wordcraft-cli validate paper/MANUSCRIPT.docx`.
+   `wordcraft-cli info paper/MANUSCRIPT.docx` (ya no hay `validate`). `make docx` necesita
+   pandoc en el PATH.
 4. Revisar visualmente `paper/submission/upload/manuscript.pdf` (31 páginas) y
    `paper/SUPPLEMENT.pdf` (25 páginas), y que la carta siga en una página.
 5. F5, y completar la fecha de la carta, el día del envío.

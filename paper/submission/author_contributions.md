@@ -10,12 +10,11 @@
 | 2 | Romina Carballo | 1, 2 | |
 | 3 | María Celina Bonetto | 1, 2 | |
 | 4 | Santiago Sobral | 2 | |
-| 5 | Eduardo Mayo Yanes | none listed, at the author's request | |
-
-Eduardo Mayo Yanes is listed without an affiliation at his request.
+| 5 | Eduardo Mayo Yanes | 3 | |
 
 1. Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina.
 2. Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina.
+3. Independent researcher.
 
 ## Contributions (CRediT taxonomy)
 

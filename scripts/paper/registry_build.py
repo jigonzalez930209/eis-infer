@@ -123,6 +123,30 @@ CORPUS_SPEC: list[tuple] = [
 # dummy-cell spectra, so every entry is exploratory.
 EXPLORATORY = "exploratory"
 CALIBRATED_ENGINE = "be536a4"
+# The engine of the paper is a058d00: be536a4 plus the opt-in
+# --profile-overdispersion flag and graded sweep drift. Drift correction acts
+# only on a spectrum whose drift test fires, so every evidence set that held a
+# flagged spectrum was re-run with it (2026-12-14); the others are carried over
+# from the build that produced them (paper/evidence/equivalence/graded-drift.json).
+# Each entry names the build behind its value: the pointer's longest matching
+# prefix below, else ENGINE_COMMIT (summary.json) or CALIBRATED_ENGINE.
+DRIFT_ENGINE = "a058d00"
+ENGINE_BY_POINTER = {
+    "/fastsuite": DRIFT_ENGINE, "/corpus": DRIFT_ENGINE,
+    "/s3r": DRIFT_ENGINE, "/riskcov": DRIFT_ENGINE, "/sens": DRIFT_ENGINE, "/chat": DRIFT_ENGINE,
+    "/qvf": DRIFT_ENGINE, "/t8p": DRIFT_ENGINE, "/pni": DRIFT_ENGINE,
+    "/t9": DRIFT_ENGINE, "/t9/first_invalid": CALIBRATED_ENGINE,
+    "/review/syn": DRIFT_ENGINE, "/review/s3x": DRIFT_ENGINE,
+    "/review/strat": ENGINE_COMMIT, "/review/strat_n": ENGINE_COMMIT,
+    "/resrerun": DRIFT_ENGINE,
+}
+
+
+def engine_for(pointer: str, default: str) -> str:
+    matches = [p for p in ENGINE_BY_POINTER if pointer == p or pointer.startswith(p + "/")]
+    return ENGINE_BY_POINTER[max(matches, key=len)] if matches else default
+
+
 CALIBRATED_SOURCES = {
     "window": "paper/evidence/accuracy-window/summary.json",
     "m9rule": "paper/evidence/accuracy-window/m9-noise-rule.json",
@@ -150,6 +174,9 @@ CALIBRATED_SOURCES = {
            "paper/evidence/test-9/posthoc-subset.json"],
     "e1cpe": "paper/evidence/engine/e1_rows.json",
     "t7all": "paper/evidence/test-7/results.json",
+    "resrerun": ["paper/evidence/reserved-e3/graded-drift-rerun/results.json",
+                 "paper/evidence/reserved-e3/graded-drift-rerun/stratified.json",
+                 "paper/evidence/equivalence/graded-drift.json"],
     "review": ["paper/evidence/test-7/strict.json", "paper/evidence/calibration/fixture-floor.json",
                "paper/evidence/engine/cpe-exponent.json", "paper/evidence/engine/cluster-counts.json",
                "paper/evidence/reserved-e3/stratified.json", "paper/evidence/engine/e1_reduced.json",
@@ -162,6 +189,12 @@ REPLICATE = "replicate"
 
 
 CALIBRATED_SPEC: list[tuple] = [
+    # Reserved partition re-run with graded drift (post hoc; the plan's run is primary).
+    ("R-RESX-FLAGGED", "Reserved spectra with a drift flag", EXPLORATORY, "/resrerun/flagged", "count"),
+    ("R-RESX-COVERAGE-SHIFT", "Reserved minus control coverage (measured), graded-drift re-run", EXPLORATORY, "/resrerun/shift/R1_coverage", "shift"),
+    ("R-RESX-STATES-SHIFT", "Reserved minus control selection states (measured), graded-drift re-run", EXPLORATORY, "/resrerun/shift/R2_selection_state", "shift"),
+    ("R-RESX-INVALID-SHIFT", "Reserved minus control DataInvalid (measured), graded-drift re-run", EXPLORATORY, "/resrerun/shift/R3_data_invalid", "shift"),
+    ("R-RESX-COVERAGE-MH", "Reserved minus control coverage, Mantel–Haenszel, graded-drift re-run", EXPLORATORY, "/resrerun/strat/R1_coverage/mantel_haenszel", "shift"),
     ("R-CAL-CHAIN", "Chain floor of the standards, largest over the three calibrations (%)", EXPLORATORY, "/window/chain_percent", "scalar", "{:.1f} %"),
     ("R-T7C-CLASS", "Laboratory cells calibrated, chain-floor accuracy, class match", EXPLORATORY, "/window/t7_chain/class", "fraction"),
     ("R-T7C-CANONICAL", "Laboratory cells calibrated, chain-floor accuracy, canonical topology", EXPLORATORY, "/window/t7_chain/canonical", "fraction"),
@@ -572,6 +605,13 @@ def review_block() -> dict:
     }
 
 
+def resrerun_block() -> dict:
+    """Reserved partition re-run with the graded-drift engine (post hoc)."""
+    results, strat, drift = (json.loads((ROOT / f).read_text(encoding="utf-8")) for f in CALIBRATED_SOURCES["resrerun"])
+    return {"flagged": drift["drift_flagged_by_input_set"]["reserved"]["drift"],
+            "shift": results["measured"]["shift"], "strat": strat["endpoints"]}
+
+
 def calibrated_document() -> dict:
     """Numerator/denominator pairs of the declared-accuracy evidence."""
     window = json.loads((ROOT / CALIBRATED_SOURCES["window"]).read_text(encoding="utf-8"))
@@ -622,6 +662,7 @@ def calibrated_document() -> dict:
         "t9": t9_block(),
         "e1cpe": e1cpe_block(),
         "review": review_block(),
+        "resrerun": resrerun_block(),
         "t7all": {"class": _frac(sum(bool(r["top1_class"]) for r in _load("t7all")["rows"]), len(_load("t7all")["rows"]))},
         "m9rule": {name: {"top1": {"numerator": panel["rule_top1"], "denominator": panel["n"]}}
                    for name, panel in json.loads((ROOT / CALIBRATED_SOURCES["m9rule"]).read_text(encoding="utf-8"))["panels"].items()},
@@ -672,7 +713,7 @@ def entry(identifier, label, scope, pointer, kind, fmt=None, document=None) -> d
         out.update(value=d, ci95={"low": lo, "high": hi}, unit="fraction",
                    display=f"{sign(d)} pp", display_ci=f"{sign(d)} pp (95 % CI {sign(lo)} to {sign(hi)})")
     out["source"] = {"files": [SUMMARY], "json_pointers": [pointer], "script": "scripts/paper/registry_build.py",
-                     "engine_commit": ENGINE_COMMIT, "generated_at": GENERATED_AT}
+                     "engine_commit": engine_for(pointer, ENGINE_COMMIT), "generated_at": GENERATED_AT}
     return out
 
 
@@ -700,7 +741,7 @@ def build() -> dict:
     for item in CALIBRATED_SPEC:
         record = entry(*item, document=calibrated)
         source = CALIBRATED_SOURCES[item[3].strip("/").split("/")[0]]
-        record["source"].update(files=source if isinstance(source, list) else [source], engine_commit=CALIBRATED_ENGINE)
+        record["source"].update(files=source if isinstance(source, list) else [source], engine_commit=engine_for(item[3], CALIBRATED_ENGINE))
         record["derivation"] = ("counted over the per-spectrum rows of the source by "
                                 "scripts/paper/registry_build.py::calibrated_document")
         record["used_in"] = used_in(record["id"])
@@ -708,10 +749,11 @@ def build() -> dict:
     lock = ROOT / "Cargo.lock"
     return {
         "schema_version": "2.0",
-        "release": f"engine {CALIBRATED_ENGINE}; reports identical to build {ENGINE_COMMIT}, which ran the prospective evaluations",
+        "release": (f"engine {DRIFT_ENGINE} ({CALIBRATED_ENGINE} with graded drift); each entry's source.engine_commit "
+                    f"names the build that produced it; build {ENGINE_COMMIT} ran the prospective evaluations"),
         "note": "Every value is computed from the paper evidence; do not edit by hand.",
         "entries": entries,
-        "generated_from": {"engine_commit": ENGINE_COMMIT, "environment_lock": "Cargo.lock",
+        "generated_from": {"engine_commit": DRIFT_ENGINE, "environment_lock": "Cargo.lock",
                            "environment_lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
                            "generated_at": GENERATED_AT, "generator": "scripts/paper/registry_build.py"},
     }
