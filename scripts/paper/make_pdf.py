@@ -60,6 +60,21 @@ def breakable(code: str) -> str:
     return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", code)
 
 
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def mailto(address: str) -> str:
+    """An e-mail address as a mailto link, its f-ligatures broken so the address
+    copies out of the PDF as typed (Tectonic maps them to U+FB00…FB02)."""
+    return r"\href{mailto:%s}{%s}" % (address, re.sub(r"f(?=[fil])", "f{}", escape(address)))
+
+
+def plain(text: str) -> str:
+    """Escape text, keeping e-mail addresses as links."""
+    parts = re.split(f"({EMAIL.pattern})", text)
+    return "".join(mailto(part) if index % 2 else escape(part) for index, part in enumerate(parts))
+
+
 def inline(text: str) -> str:
     """Convert inline Markdown to LaTeX, protecting code and math."""
     placeholders = {}
@@ -72,6 +87,7 @@ def inline(text: str) -> str:
     text = re.sub(r"`([^`]+)`", lambda match: hold(r"\texttt{" + breakable(escape(match.group(1))) + "}"), text)
     text = re.sub(r"(doi:|https?://)(\S+?)(\.?)(?=\s|$)",
                   lambda match: hold(match.group(1) + breakable(escape(match.group(2))) + match.group(3)), text)
+    text = EMAIL.sub(lambda match: hold(mailto(match.group(0))), text)
     text = re.sub(r"\$([^$]+)\$", lambda match: hold("$" + match.group(1) + "$"), text)
     text = re.sub(r"\\\((.*?)\\\)", lambda match: hold(r"\(" + match.group(1) + r"\)"), text)
     text = escape(text)
@@ -92,7 +108,7 @@ def affiliated(text: str) -> str:
     """Escape a front-matter line, turning ``^1,2^`` marks into superscripts."""
     parts = re.split(r"\^([^^]+)\^", text)
     return "".join(
-        r"\textsuperscript{" + part.replace("\\*", "*") + "}" if index % 2 else escape(part)
+        r"\textsuperscript{" + part.replace("\\*", "*") + "}" if index % 2 else plain(part)
         for index, part in enumerate(parts)
     )
 

@@ -248,7 +248,9 @@ def to_pandoc(markdown: str, workdir: Path) -> str:
         elif (match := FIGURE.fullmatch(stripped)):
             png = raster(match.group(1), workdir)
             caption = figure_caption(match.group(1), match.group(2))
-            out.extend(["", f"![{caption}]({png})" if png else f"*[{match.group(1)}]* {caption}", ""])
+            # The bare file name (found through --resource-path): pandoc copies the
+            # image path into the picture's name, and a temporary path would leak.
+            out.extend(["", f"![{caption}]({png.name})" if png else f"*[{match.group(1)}]* {caption}", ""])
         elif (match := TABLE_CAPTION.fullmatch(stripped)):
             # Pandoc's table caption syntax: a ": caption" line right after the table.
             ahead = index + 1
