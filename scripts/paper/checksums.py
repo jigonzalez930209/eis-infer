@@ -19,6 +19,9 @@ PAPER = ROOT / "paper"
 OUT = PAPER / "CHECKSUMS.json"
 REPRO = ROOT / "reproduction" / "CHECKSUMS.txt"
 EXCLUDE = {OUT}
+# Gitignored build outputs: the upload folder is rebuilt by `make submission`,
+# and two of its files (the Word-converted PDF, Highlights.docx) are not byte-reproducible.
+UPLOAD = PAPER / "submission" / "upload"
 SUFFIXES = {".md", ".pdf", ".docx", ".json", ".svg", ".png", ".csv", ".txt", ".cff"}
 
 
@@ -31,7 +34,7 @@ def collect() -> dict[str, str]:
     """Every paper artefact except the checksum record itself."""
     files = {}
     for path in sorted(PAPER.rglob("*")):
-        if not path.is_file() or path in EXCLUDE or "runs" in path.parts:  # runs/ is gitignored
+        if not path.is_file() or path in EXCLUDE or "runs" in path.parts or UPLOAD in path.parents:  # gitignored
             continue
         if path.suffix.lower() not in SUFFIXES:
             continue
