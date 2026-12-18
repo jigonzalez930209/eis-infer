@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile the manuscript Markdown to a PDF with Tectonic.
+"""Compile the manuscript Markdown to a PDF with pdflatex (Tectonic when pdflatex is missing).
 
 The ECS author guidelines do not require a specific LaTeX template for a
 research article; this script uses a clean single-column `article` layout,
@@ -578,7 +578,7 @@ def main() -> int:
         pdf_title = f"{title}: {manuscript.splitlines()[0].lstrip('# ').strip()}"
     if author:
         center.append(r"{\large %s}" % affiliated(author))
-    engine = "tectonic" if shutil.which("tectonic") else "pdflatex"
+    engine = "pdflatex" if shutil.which("pdflatex") else "tectonic"
     font_preamble = r"""\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}

@@ -84,7 +84,7 @@ Decisions for the authors. The first three were applied on 2026-12-18; the descr
   file now holds the `a058d00` re-run. Every gate count the paper reports is
   identical in both (only unreported agreement counters changed), but the re-run
   should be declared.
-- [ ] **Reference electrode of test 9.** The ferricyanide spectra are reported
+- [x] **Reference electrode of test 9** (resolved 2026-12-18: a chlorided silver wire immersed in the solution, Ag/AgCl quasi-reference, the laboratory standard; the 2026-12-10 set used an earlier wire of the same kind; stated in the Results and Section S11). The ferricyanide spectra are reported
   at 110 mV, but neither the protocol nor the laboratory record names the
   reference electrode (type and filling). JES expects "vs …".
 - [ ] **Zenodo software record 25250501** should archive the engine that

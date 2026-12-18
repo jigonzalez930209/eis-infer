@@ -23,9 +23,9 @@ submission: complete docx
 	$(PYTHON) scripts/paper/submission_package.py
 
 complete: paper
-	cd paper && if command -v tectonic >/dev/null; then tectonic complete.tex; \
-	else pdflatex -interaction=nonstopmode complete.tex >/dev/null && pdflatex -interaction=nonstopmode complete.tex >/dev/null \
-	&& rm -f complete.aux complete.log complete.out; fi && mv -f complete.pdf EIS-INFER-complete.pdf
+	cd paper && if command -v pdflatex >/dev/null; then pdflatex -interaction=nonstopmode complete.tex >/dev/null \
+	&& pdflatex -interaction=nonstopmode complete.tex >/dev/null && rm -f complete.aux complete.log complete.out; \
+	else tectonic complete.tex; fi && mv -f complete.pdf EIS-INFER-complete.pdf
 
 check:
 	$(PYTHON) scripts/paper/verify.py
