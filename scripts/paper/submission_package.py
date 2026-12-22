@@ -28,6 +28,7 @@ VALID = re.compile(r"[A-Za-z0-9_]+\.[a-z]+")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_docx  # noqa: E402
+import paper_date  # noqa: E402
 
 FILES = {
     "manuscript.docx": PAPER / "MANUSCRIPT.docx",
@@ -47,8 +48,9 @@ def highlights(target: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         reference = make_docx.reference_doc(TEMPLATE, Path(tmp) / "reference.docx")
         subprocess.run(["pandoc", "--from", "markdown", "--to", "docx", "--reference-doc", str(reference),
-                        "-o", str(target)], input="\n".join(bullets) + "\n", text=True, check=True)
-    make_docx.finish(target)
+                        "-o", str(target)], input="\n".join(bullets) + "\n", text=True, check=True,
+                       env=paper_date.environment())
+    make_docx.finish(target, title="Highlights")
 
 
 def manuscript_pdf(target: Path) -> None:

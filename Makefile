@@ -1,5 +1,8 @@
 # Public paper release targets.
 PYTHON ?= python3
+# Date of the paper documents: scripts/paper/paper_date.py (the complete PDF
+# below takes it from there too).
+export SOURCE_DATE_EPOCH ?= $(shell $(PYTHON) -c "import sys; sys.path.insert(0, 'scripts/paper'); import paper_date; print(paper_date.EPOCH)")
 # Figures use the repository's own environment when it exists (scripts/setup_envs.sh).
 FIGPY ?= $(if $(wildcard .venv/paper/bin/python),.venv/paper/bin/python,$(PYTHON))
 

@@ -16,8 +16,9 @@
 - [x] `paper/submission/code_availability.md`
 - [x] `paper/submission/data_availability.md`
 - [x] `paper/submission/conflict_of_interest.md`
+- [x] `paper/submission/scholarone_form.md`: what to enter at each step of the ScholarOne form, including title, abstract, keywords, authors, file designations, funding, declarations, open access and copyright (from the ECS author instructions, read 2026-12-21)
 - [x] Software archived at Zenodo (draft 25250501, DOI 10.5281/zenodo.25250501 reserved and cited; commit `95f7b3c`)
-- [x] Eduardo Mayo Yanes is listed as "Independent researcher" (affiliation 3) in the manuscript, the author statement and `CITATION.cff`.
+- [x] Eduardo Mayo Yanes is listed with the Department of Chemistry, Guangdong Technion-Israel Institute of Technology, Shantou, China (affiliation 3, changed 2026-12-22) in the manuscript, the author statement and `CITATION.cff`.
 - [x] CRediT roles of all five authors, confirmed by each author (2026-12-16)
 - [x] ORCID of the corresponding author (0009-0008-0561-3451); ECS takes it from the ScholarOne account, never from the manuscript (author instructions 3.1a)
 - [ ] **Before submission:** ORCID of the co-authors (none invented)
@@ -34,7 +35,7 @@
 - [x] No ECS member, retired or deceased author to mark (*, r, †)
 - [x] Figure S1 (Nyquist) marks labeled frequencies and has equal axes (ECS style for EIS plots)
 - [ ] **Blocking:** every author, co-authors included, has an ECS ScholarOne account with an ORCID iD linked by the author in person
-- [x] Affiliation of Eduardo Mayo Yanes agrees everywhere: "Independent researcher" (decision of 2026-12-11)
+- [x] Affiliation of Eduardo Mayo Yanes agrees everywhere: Department of Chemistry, Guangdong Technion-Israel Institute of Technology (decision of 2026-12-22, replaces "Independent researcher")
 - [x] AI disclosure in the Acknowledgments: tool and model (Claude Opus 5.5), version (claude-opus-5-5), provider (Anthropic) and use, as the ECS generative AI policy asks
 
 ## Preflight
@@ -91,3 +92,22 @@ Decisions for the authors. The first three were applied on 2026-12-18; the descr
   produced the reported results (`a058d00` or later), and the repository must be
   public before submission: the paper calls its protocols commits of a public
   repository.
+
+## Review of 2026-12-21 (fixed in the documents only)
+
+The engine and its results are unchanged. These changes were made to the text,
+the figures and the layout:
+
+- [x] Abstract: AutoEIS result qualified (neither tool recovered the laboratory dummy cells reliably); wrong commitments through a measured chain stated (up to 47 %); the post hoc glassy-carbon subset is left out of the abstract; 198 words.
+- [x] Conclusion: share of stable commitments over the corpus; operational limit of the noise-floor rule on diffusion and nested systems through an uncalibrated chain; gold result beside glassy carbon.
+- [x] Discussion: seventh limit states that the benefit of $\hat c$ is not shown and that the profile is two-point; ninth limit adds the operational consequence; eleventh limit added (constant-phase exponent above 1 from the nested refit).
+- [x] Test 9: the absence of ferrocyanide (no reversible rest potential, net reduction current under DC bias) given as the likely cause of the drift (Results, Section S11); chloride adsorption on gold named as a candidate cause.
+- [x] Notation: series order does not matter (`L0-R0-…` and `R0-L0-…` are one circuit; tables show the report's spelling).
+- [x] "described in the Method" removed (ECS: no references to section titles).
+- [x] Figure 1a and Figure 5a caption: the rule at an accuracy of 1 % or more picks the simplest converged circuit, certified or not (as `accuracy.rs` and Table S2 say).
+- [x] Figure 2b: room for the count after the bar; Figure 3b: shorter panel title; Figure 4a: y range −75 to 50 %, and the caption explains the 100 kHz point.
+- [x] Tables S4 and S6: natural column widths, counts set flush right (`make_pdf.py`).
+- [x] Cover page of `EIS-INFER-complete.pdf`: affiliation 3 of Eduardo Mayo Yanes.
+- [x] AI disclosure: figure-generation scripts named; figures drawn from the authors' data.
+- [x] Dates: cover letter and cover page of the complete PDF dated 22 December 2026; every PDF and Word file carries that date, the title and the author in its metadata (`scripts/paper/paper_date.py`, fixed PDF trailer /ID), so two builds give identical bytes.
+- [ ] Not fixable in the documents (they need engine changes or new runs): bounding the constant-phase exponent at 1 in the nested refit; an ablation of $\hat c$ on correlated noise; multi-seed runs for every evaluation; a test of the rules with a calibrated chain on diffusion systems; LCR measurement of the components; an equimolar ferri/ferrocyanide series.

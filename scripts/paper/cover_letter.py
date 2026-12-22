@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_pdf import PDF_AUTHOR, inline  # noqa: E402
+import paper_date  # noqa: E402
 
 PREAMBLE = r"""\documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.2cm]{geometry}
@@ -99,8 +100,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as directory:
         tex = Path(directory) / "letter.tex"
         tex.write_text(document, encoding="utf-8")
-        environment = dict(os.environ)
-        environment.setdefault("SOURCE_DATE_EPOCH", "0")
+        environment = paper_date.environment()
         command = [engine, str(tex)] if engine == "tectonic" else [engine, "-interaction=nonstopmode", str(tex)]
         process = subprocess.run(command, cwd=directory, capture_output=True, text=True, env=environment)
         if process.returncode != 0:

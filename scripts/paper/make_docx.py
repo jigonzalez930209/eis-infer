@@ -30,6 +30,7 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 JES = ROOT / "paper" / "figures" / "jes"
@@ -37,6 +38,7 @@ TEMPLATE = ROOT / "paper" / "submission" / "templates" / "ECS-Research-Manuscrip
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import references  # noqa: E402
 import registry_tokens  # noqa: E402
+import paper_date  # noqa: E402
 
 FIGURE = re.compile(r"\[\[FIGURE (\S+)(?: wrap| pair)?(?: width=\S+)? \| (.*)\]\]")
 TABLE_CAPTION = re.compile(r"\*\*(Table S?[0-9]+[a-z]?\..*?)\*\*(.*)")
@@ -44,6 +46,8 @@ TAG = re.compile(r"\\tag\{([^}]*)\}")
 
 # Style names of the ECS template (pandoc's custom-style takes the name).
 TITLE = "ECS Title Style"
+# Author in the document properties of the Word files, as in the PDF metadata.
+AUTHOR_META = "José Iván González Jorge"
 AUTHORS = "ECS Authors List Style"
 AFFILIATIONS = "ECS Affiliations Style"
 PRIMARY = "ECS Primary Subhead Style"
@@ -193,8 +197,9 @@ def numbered_equations(text: str) -> str:
     return re.sub(r"\$\$\n(.*?)\n\$\$", block, text, flags=re.S)
 
 
-def finish(docx: Path) -> None:
-    """Tidy what pandoc writes: footnote separators listed, no empty comments part.
+def finish(docx: Path, title: str = "", author: str = AUTHOR_META) -> None:
+    """Tidy what pandoc writes: footnote separators listed, no empty comments part,
+    and the title and author in the document properties (pandoc leaves them empty).
 
     Pandoc writes its own settings.xml without the ``footnotePr`` that names the
     separator notes of footnotes.xml; ECMA-376 says unlisted separators are not
@@ -211,6 +216,14 @@ def finish(docx: Path) -> None:
     if ids and "<w:footnotePr>" not in settings and "<w:compat>" in settings:
         listing = "<w:footnotePr>" + "".join(f'<w:footnote w:id="{i}"/>' for i in sorted(ids, key=int)) + "</w:footnotePr>"
         parts["word/settings.xml"] = settings.replace("<w:compat>", listing + "<w:compat>", 1)
+    core = parts.get("docProps/core.xml")
+    if core is not None:
+        for tag, value in (("dc:title", title), ("dc:creator", author)):
+            text = escape(value)
+            core = re.sub(rf"<{tag}>.*?</{tag}>|<{tag}/>", f"<{tag}>{text}</{tag}>", core, flags=re.S)
+        if "<cp:lastModifiedBy>" not in core:
+            core = core.replace("</cp:coreProperties>", f"<cp:lastModifiedBy>{escape(author)}</cp:lastModifiedBy></cp:coreProperties>")
+        parts["docProps/core.xml"] = core
     drop = set()
     if "word/comments.xml" in parts and "<w:comment " not in parts["word/comments.xml"]:
         drop.add("word/comments.xml")
@@ -294,9 +307,10 @@ def main() -> int:
              "--to", "docx", "--reference-doc", str(reference),
              "--lua-filter", str(workdir / "styles.lua"), "--resource-path", str(workdir),
              "-o", str(args.output)],
-            check=True,
+            check=True, env=paper_date.environment(),
         )
-        finish(args.output)
+        title = next((line[2:].strip() for line in source.splitlines() if line.startswith("# ")), "")
+        finish(args.output, title=title)
     shown = args.output.resolve()
     print(f"wrote {shown.relative_to(ROOT) if shown.is_relative_to(ROOT) else shown}")
     return 0

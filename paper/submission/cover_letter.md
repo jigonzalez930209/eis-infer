@@ -6,7 +6,7 @@ IQUIFIB, CONICET–Universidad de Buenos Aires\
 Junín 956, Buenos Aires, Argentina\
 jigonzalez@docente.ffyb.uba.ar
 
-Buenos Aires, [date of submission]
+Buenos Aires, 22 December 2026
 
 Dear Editor,
 
@@ -26,8 +26,8 @@ instead whether selection recovers a circuit that is known because it was built.
 
 The originality of this work lies in that test on physical ground truth:
 laboratory dummy cells and ferricyanide spectra, under criteria fixed in advance
-and reported in full, including the tests that failed. The method never
-committed to a wrong class, and declaring the impedance accuracy of the
+and reported in full, including the tests that failed. On the laboratory dummy cells the method
+never committed to a wrong class, and declaring the impedance accuracy of the
 measurement chain recovered the built class in a blind test. The accuracy of
 the measurement chain is therefore part of the choice of a circuit. Code,
 spectra and protocols are public on Zenodo: the software at

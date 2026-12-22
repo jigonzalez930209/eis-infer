@@ -14,7 +14,7 @@
 
 1. Facultad de Farmacia y Bioquímica, Universidad de Buenos Aires, Buenos Aires, Argentina.
 2. Instituto de Química y Fisicoquímica Biológicas (IQUIFIB), CONICET–Universidad de Buenos Aires, Buenos Aires, Argentina.
-3. Independent researcher.
+3. Department of Chemistry, Guangdong Technion-Israel Institute of Technology, 241 Daxue Road, Jinping, Shantou, Guangdong 515063, China.
 
 ## Contributions (CRediT taxonomy)
 

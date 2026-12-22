@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 FIGURES = ROOT / "paper" / "figures" / "final"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import references  # noqa: E402
+import paper_date  # noqa: E402
 import registry_tokens  # noqa: E402
 
 
@@ -123,16 +124,46 @@ LONG_TABLE = 45
 NEARLY_A_PAGE = 50
 
 
+def cell_length(cell: str) -> float:
+    """Printed width of a cell in characters; code (typewriter) is wider than text."""
+    length = len(re.sub(r"[*`{}\\]", "", cell))
+    return length * 1.15 if "`" in cell else length
+
+
+def column_weights(rows: list[list[str]]) -> list[float]:
+    """Relative column widths. When every column fits on the line at its natural
+    width (longest body cell, or longest header word), the widths follow it and
+    nothing wraps; otherwise they follow the square root of the longest cell, so
+    wide text columns wrap and the table stays inside the text block."""
+    columns = max(len(row) for row in rows)
+    def at(row, column):
+        return row[column] if column < len(row) else ""
+    natural = [max([max((cell_length(word) for word in at(rows[0], column).split()), default=0)]
+                   + [cell_length(at(row, column)) for row in rows[1:]]) + 1
+               for column in range(columns)]
+    if sum(natural) + 2 * columns <= 104:
+        return [max(length, 3) for length in natural]
+    lengths = [max(min(len(re.sub(r"[*`{}\\]", "", at(row, column))), 60) for row in rows)
+               for column in range(columns)]
+    return [max(length, 4) ** 0.5 for length in lengths]
+
+
+def right_aligned(lines: list[str], columns: int) -> list[bool]:
+    for line in lines:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-{2,}:?", cell) for cell in cells):
+            flags = [cell.endswith(":") and not cell.startswith(":") for cell in cells]
+            return flags + [False] * (columns - len(flags))
+    return [False] * columns
+
+
 def table_lines(lines: list[str]) -> int:
     """Printed lines of a Markdown table, wrapped as table() sets its columns."""
     rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines]
     rows = [row for row in rows if not all(re.fullmatch(r":?-{2,}:?", cell) for cell in row)]
     if not rows:
         return 0
-    columns = max(len(row) for row in rows)
-    lengths = [max((min(len(re.sub(r"[*`{}\\]", "", row[column])), 60) for row in rows
-                    if column < len(row)), default=0) for column in range(columns)]
-    weights = [max(length, 4) ** 0.5 for length in lengths]
+    weights = column_weights(rows)
     fractions = [weight / sum(weights) for weight in weights]
     return sum(max(math.ceil(len(re.sub(r"[*`{}\\]", "", cell)) / max(fraction * 110, 1)) or 1
                    for cell, fraction in zip(row, fractions)) for row in rows)
@@ -156,7 +187,7 @@ def table(lines: list[str], caption: str = "") -> str:
         max(min(len(re.sub(r"[*`{}\\]", "", row[column])), 60) for row in rows)
         for column in range(columns)
     ]
-    weights = [max(length, 4) ** 0.5 for length in lengths]
+    weights = column_weights(rows)
     total = sum(weights)
     # With many columns the padding (2 x 3 pt per column) exceeds the 10 % left
     # free, so the widths share what remains of the line after the padding.
@@ -164,7 +195,14 @@ def table(lines: list[str], caption: str = "") -> str:
         widths = [rf"\dimexpr({weight / total:.3f}\linewidth-6pt)\relax" for weight in weights]
     else:
         widths = [rf"{0.9 * weight / total:.3f}\linewidth" for weight in weights]
-    spec = "".join(rf">{{\raggedright\arraybackslash}}p{{{width}}}" for width in widths)
+    # Columns marked "---:" in the Markdown (counts) are set flush right.
+    right = right_aligned(lines, columns)
+    spec = ""
+    for index, (width, flush) in enumerate(zip(widths, right)):
+        # A flush-right count followed by flush-left text gets a wider gap.
+        if index and right[index - 1] and not flush:
+            spec += r"@{\hspace{14pt}}"
+        spec += rf">{{\{'raggedleft' if flush else 'raggedright'}\arraybackslash}}p{{{width}}}"
     size = r"\footnotesize" if columns >= 4 or max(lengths) > 30 else r"\small"
     # Short tables move to the next page whole instead of splitting after the
     # header. The space kept counts the wrapped lines of the header and the
@@ -671,6 +709,8 @@ __FONT_PREAMBLE__
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={__PDF_TITLE__},pdfauthor={__PDF_AUTHOR__}}
+% A fixed trailer /ID: pdfTeX otherwise derives it from the temporary path.
+\ifdefined\pdftrailerid\pdftrailerid{__PDF_TITLE__}\fi
 \usepackage{microtype}
 % No hanging punctuation in the monospace font: a hung period reads as overflow.
 \SetProtrusion[name=lmtt-none]{encoding=T1,family=lmtt}{. = {,0}, / = {,0}, - = {,0}, {,} = {,0}, ) = {,0}}
@@ -698,8 +738,7 @@ __FONT_PREAMBLE__
     with tempfile.TemporaryDirectory() as directory:
         tex_path = Path(directory) / "manuscript.tex"
         tex_path.write_text(document, encoding="utf-8")
-        environment = dict(os.environ)
-        environment.setdefault("SOURCE_DATE_EPOCH", "0")
+        environment = paper_date.environment()
         if engine == "tectonic":
             process = subprocess.run(
                 ["tectonic", "--keep-logs", str(tex_path)],

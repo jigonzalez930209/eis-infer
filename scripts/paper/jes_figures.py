@@ -58,7 +58,8 @@ def hbars(ax, labels, nodes, color):
         ax.text(100 * (p + hi) + 2, y, f"{node['numerator']}/{node['denominator']}", va="center", fontsize=7)
     ax.set_yticks(range(len(labels)), labels)
     ax.invert_yaxis()
-    ax.set_xlim(0, 112)
+    # Room at the right for the count written after the longest bar.
+    ax.set_xlim(0, 125)
     ax.set_xticks([0, 25, 50, 75, 100])
 
 
@@ -116,7 +117,7 @@ def figure3_test7() -> None:
                   for r in WINDOW["rows"] if r["arm"] == "lab-calibrated"]
     chain = 100 * WINDOW["chain_floor"]
     panels = [(frozen, "a", "pre-specified test, default declared accuracy (0.3 %)"),
-              (calibrated, "b", f"post hoc: chain corrected, accuracy at the largest chain floor ({chain:.1f} %)")]
+              (calibrated, "b", f"post hoc: chain corrected, largest chain floor ({chain:.1f} %)")]
     with plt.rc_context(JES_STYLE):
         fig = jes_figure(12.0)
         for index, (rows, label, title) in enumerate(panels):
@@ -232,8 +233,8 @@ def figure4_chain() -> None:
             ax.scatter(freq, [dev(z, built(f)) for z, f in zip(corrected, freq)], s=6, color=ENGINE,
                        label="corrected for the chain", zorder=4)
         ax_a.set_ylabel("|Z|/|Z$_{\\mathrm{built}}$| − 1 (%)")
-        ax_a.set_ylim(-140, 45)
-        ax_a.set_yticks([-100, -50, 0])
+        ax_a.set_ylim(-75, 50)
+        ax_a.set_yticks([-60, -30, 0, 30])
         ax_a.legend(loc="lower left", fontsize=7, handlelength=1.6, borderaxespad=0.2)
         ax_b.set_ylabel("phase − phase$_{\\mathrm{built}}$ (°)")
         letter(fig, ax_a, "a")
@@ -470,7 +471,7 @@ def figure1_steps() -> None:
         down(mid, d3 - hh / 2, d4 + hh / 2, "yes")
         hexagon(d4, "Declared accuracy $a$ ≥ 1 %?")
         right(d4, "yes")
-        box(exit_l, exit_r, d4, 0.62, [("fewest parameters", "normal"), ("within $a$", "normal")], base.BLUE)
+        box(exit_l, exit_r, d4, 0.62, [("simplest converged", "normal"), ("circuit within $a$", "normal")], base.BLUE)
         b5 = d4 - 0.95
         down(mid, d4 - hh / 2, b5 + 0.32, "no")
         box(main_l, main_r, b5, 0.64, [("lowest AICc (eqs. 2, 4), then", "normal"),
